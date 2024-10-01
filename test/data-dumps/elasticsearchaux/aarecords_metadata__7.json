@@ -137912,6 +137912,18 @@
 					{
 						"highlight": false,
 						"info": {
+							"description": "",
+							"label": "SHA-256",
+							"shortenvalue": true,
+							"website": "https://en.wikipedia.org/wiki/SHA-2"
+						},
+						"key": "sha256",
+						"masked_isbn": "",
+						"value": "659162deb94ffcd0eb0c51169f43615b052d98ba8a8a8d0b05f7c3f2b7c848cc"
+					},
+					{
+						"highlight": false,
+						"info": {
 							"description": "Anna\u2019s Archive Container identifier.",
 							"label": "AacId",
 							"shortenvalue": true,
@@ -137959,6 +137971,27 @@
 					{
 						"highlight": false,
 						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "de"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Original filepath in source library.",
+							"label": "Filepath"
+						},
+						"key": "filepath",
+						"masked_isbn": "",
+						"value": "trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub"
+					},
+					{
+						"highlight": false,
+						"info": {
 							"description": "Trantor ID.",
 							"label": "Trantor ID",
 							"url": "",
@@ -137971,21 +138004,23 @@
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%2092ZE1rYYLhPNJN2w%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%2092ZE1rYYLhPNJN2w.",
+				"filename": "Tr%C3%A4nen%20in%20Steingrau%20%28German%20Edition%29%20--%20Nasha%20Berend%20--%2092ZE1rYYLhPNJN2w%20--%20Anna%E2%80%99s%20Archive.epub",
+				"filename_without_annas_archive": "Tr%C3%A4nen%20in%20Steingrau%20%28German%20Edition%29%20--%20Nasha%20Berend%20--%2092ZE1rYYLhPNJN2w.epub",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
 				"ipfs_urls": [],
-				"most_likely_language_names": [],
+				"most_likely_language_names": [
+					"German [de]"
+				],
 				"ol_is_primary_linked": false,
-				"original_filename_best_name_only": "",
+				"original_filename_best_name_only": "Tr\u00e4nen in Steingrau (German Edition).epub",
 				"partner_url_paths": [],
 				"path": "/trantor/92ZE1rYYLhPNJN2w",
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "Nasha Berend",
 					"cover_missing_hue_deg": 211,
 					"cover_url": "",
 					"freeform_fields": [
@@ -137994,10 +138029,14 @@
 							"date open sourced"
 						]
 					],
-					"meta_information": [],
+					"meta_information": [
+						"Nasha Berend",
+						"Tr\u00e4nen in Steingrau (German Edition)",
+						"trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub"
+					],
 					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "trantor, \ud83d\udcd7 Book (unknown), Trantor 92ZE1rYYLhPNJN2w"
+					"title": "Tr\u00e4nen in Steingrau (German Edition)",
+					"top_row": "German [de], .epub, trantor, 0.3MB, \ud83d\udcd7 Book (unknown), Trantor 92ZE1rYYLhPNJN2w, trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub"
 				},
 				"torrent_paths": []
 			},
@@ -138007,7 +138046,7 @@
 					"date_trantor_meta_scrape": "2024-09-11"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "Nasha Berend",
 				"classifications_unified": {
 					"collection": [
 						"trantor"
@@ -138017,6 +138056,9 @@
 					],
 					"date_trantor_meta_scrape": [
 						"2024-09-11"
+					],
+					"lang": [
+						"de"
 					]
 				},
 				"comments_multiple": [],
@@ -138026,9 +138068,9 @@
 				"edition_varia_additional": [],
 				"edition_varia_best": "",
 				"extension_additional": [],
-				"extension_best": "",
+				"extension_best": "epub",
 				"filesize_additional": [],
-				"filesize_best": 0,
+				"filesize_best": 251803,
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_meaningful_problems": 0,
@@ -138041,24 +138083,34 @@
 					"aarecord_id": [
 						"trantor:92ZE1rYYLhPNJN2w"
 					],
+					"filepath": [
+						"trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub"
+					],
+					"sha256": [
+						"659162deb94ffcd0eb0c51169f43615b052d98ba8a8a8d0b05f7c3f2b7c848cc"
+					],
 					"trantor": [
 						"92ZE1rYYLhPNJN2w"
 					]
 				},
 				"ipfs_infos": [],
-				"language_codes": [],
+				"language_codes": [
+					"de"
+				],
 				"language_codes_detected": [],
-				"most_likely_language_codes": [],
+				"most_likely_language_codes": [
+					"de"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_additional": [],
-				"original_filename_best": "",
+				"original_filename_best": "trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub",
 				"problems": [],
 				"publisher_additional": [],
 				"publisher_best": "",
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "Tr\u00e4nen in Steingrau (German Edition)",
 				"year_additional": [],
 				"year_best": ""
 			},
@@ -138071,24 +138123,26 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-11",
-				"search_author": "",
+				"search_author": "Nasha Berend",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
 				"search_description_comments": "",
 				"search_doi": [],
 				"search_edition_varia": "",
-				"search_extension": "",
-				"search_filesize": 0,
+				"search_extension": "epub",
+				"search_filesize": 251803,
 				"search_isbn13": [],
-				"search_most_likely_language_code": [],
-				"search_original_filename": "",
+				"search_most_likely_language_code": [
+					"de"
+				],
+				"search_original_filename": "trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub",
 				"search_publisher": "",
 				"search_record_sources": [
 					"trantor"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\ntrantor:92ZE1rYYLhPNJN2w\n\naacid:aacid__trantor_records__20240911T134314Z__BAAHrjBHu943Ehof4Y3Wef aacid aacid__trantor_records__20240911T134314Z__BAAHrjBHu943Ehof4Y3Wef\naarecord_id:trantor:92ZE1rYYLhPNJN2w aarecord_id trantor:92ZE1rYYLhPNJN2w\ntrantor:92ZE1rYYLhPNJN2w\ncollection:trantor\ncontent_type:book_unknown content_type book_unknown\ndate_trantor_meta_scrape:2024-09-11 date_trantor_meta_scrape 2024-09-11\n\ntrantor 92ZE1rYYLhPNJN2w trantor records 20240911T134314Z BAAHrjBHu943Ehof4Y3Wef trantor records 20240911T134314Z BAAHrjBHu943Ehof4Y3Wef aarecord id trantor 92ZE1rYYLhPNJN2w aarecord id trantor 92ZE1rYYLhPNJN2w trantor 92ZE1rYYLhPNJN2w collection trantor content type book unknown content type book unknown date trantor meta scrape 2024 09 11 date trantor meta scrape 2024 09 11",
-				"search_title": "",
+				"search_score_base_rank": 11035,
+				"search_text": "Tr\u00e4nen in Steingrau (German Edition)\nNasha Berend\n\n\ntrantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub\ntrantor:92ZE1rYYLhPNJN2w\nepub\naacid:aacid__trantor_records__20240911T134314Z__BAAHrjBHu943Ehof4Y3Wef aacid aacid__trantor_records__20240911T134314Z__BAAHrjBHu943Ehof4Y3Wef\naarecord_id:trantor:92ZE1rYYLhPNJN2w aarecord_id trantor:92ZE1rYYLhPNJN2w\nfilepath:trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub filepath trantor/de/Nasha Berend/Tr\u00e4nen in Steingrau (German Edition).epub\nsha256:659162deb94ffcd0eb0c51169f43615b052d98ba8a8a8d0b05f7c3f2b7c848cc\ntrantor:92ZE1rYYLhPNJN2w\ncollection:trantor\ncontent_type:book_unknown content_type book_unknown\ndate_trantor_meta_scrape:2024-09-11 date_trantor_meta_scrape 2024-09-11\nlang:de\n\nGerman Edition trantor de German Edition trantor 92ZE1rYYLhPNJN2w trantor records 20240911T134314Z BAAHrjBHu943Ehof4Y3Wef trantor records 20240911T134314Z BAAHrjBHu943Ehof4Y3Wef aarecord id trantor 92ZE1rYYLhPNJN2w aarecord id trantor 92ZE1rYYLhPNJN2w trantor de German Edition trantor de German Edition sha256 659162deb94ffcd0eb0c51169f43615b052d98ba8a8a8d0b05f7c3f2b7c848cc trantor 92ZE1rYYLhPNJN2w collection trantor content type book unknown content type book unknown date trantor meta scrape 2024 09 11 date trantor meta scrape 2024 09 11 lang de",
+				"search_title": "Tr\u00e4nen in Steingrau (German Edition)",
 				"search_year": ""
 			},
 			"source_records": [

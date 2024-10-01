@@ -122081,17 +122081,64 @@
 						"key": "goodreads",
 						"masked_isbn": "",
 						"value": "203981051"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "fr"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "2024"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-10",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn10",
+						"masked_isbn": "2-38496-178-0",
+						"value": "2384961780"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-13",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn13",
+						"masked_isbn": "978-2-38496-178-8",
+						"value": "9782384961788"
 					}
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%20203981051%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%20203981051.",
+				"filename": "A%20quoi%20tu%20joues%2C%20Ayumu%20%3F%21%20T09%20%28French%20Edition%29%20--%20S%C5%8Dichir%C5%8D%20Yamamoto%20--%20PT%2C%202024%20--%20Nobi%20Nobi%20--%209782384961788%20--%20203981051%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "A%20quoi%20tu%20joues%2C%20Ayumu%20%3F%21%20T09%20%28French%20Edition%29%20--%20S%C5%8Dichir%C5%8D%20Yamamoto%20--%20PT%2C%202024%20--%20Nobi%20Nobi%20--%209782384961788%20--%20203981051.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
 				"ipfs_urls": [],
-				"most_likely_language_names": [],
+				"most_likely_language_names": [
+					"French [fr]"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_best_name_only": "",
 				"partner_url_paths": [],
@@ -122099,19 +122146,29 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "S\u014dichir\u014d Yamamoto",
 					"cover_missing_hue_deg": 69,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-13",
 							"date open sourced"
+						],
+						[
+							"C\u2019est lors de son voyage scolaire \u00e0 Kyoto qu\u2019Urushi a fini par admettre qu\u2019elle \u00e9tait amoureuse d\u2019Ayumu et cette prise de conscience n\u2019est pas sans cons\u00e9quence sur son comportement en pr\u00e9sence de son camarade. Bouff\u00e9es de chaleur et quiproquos font d\u00e9sormais partie du quotidien de la jeune fille.  Va-t-elle parvenir \u00e0 retrouver son naturel et \u00e9viter ainsi de d\u00e9voiler ses sentiments ?",
+							"description"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "goodreads, \ud83d\udcd7 Book (unknown), Goodreads 203981051"
+					"meta_information": [
+						"A quoi tu joues, Ayumu ?! T09 (French Edition)",
+						"C\u2019est lors de son voyage scolaire \u00e0 Kyoto qu\u2019Urushi a fini par admettre qu\u2019elle \u00e9tait amoureuse d\u2019Ay",
+						"Nobi Nobi",
+						"PT, 2024",
+						"S\u014dichir\u014d Yamamoto"
+					],
+					"publisher_and_edition": "Nobi Nobi, PT, 2024",
+					"title": "A quoi tu joues, Ayumu ?! T09 (French Edition)",
+					"top_row": "French [fr], goodreads, \ud83d\udcd7 Book (unknown), Goodreads 203981051"
 				},
 				"torrent_paths": []
 			},
@@ -122121,7 +122178,7 @@
 					"date_goodreads_meta_scrape": "2024-09-13"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "S\u014dichir\u014d Yamamoto",
 				"classifications_unified": {
 					"collection": [
 						"goodreads"
@@ -122131,6 +122188,12 @@
 					],
 					"date_goodreads_meta_scrape": [
 						"2024-09-13"
+					],
+					"lang": [
+						"fr"
+					],
+					"year": [
+						"2024"
 					]
 				},
 				"comments_multiple": [],
@@ -122138,7 +122201,7 @@
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "PT, 2024",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -122157,24 +122220,34 @@
 					],
 					"goodreads": [
 						"203981051"
+					],
+					"isbn10": [
+						"2384961780"
+					],
+					"isbn13": [
+						"9782384961788"
 					]
 				},
 				"ipfs_infos": [],
-				"language_codes": [],
+				"language_codes": [
+					"fr"
+				],
 				"language_codes_detected": [],
-				"most_likely_language_codes": [],
+				"most_likely_language_codes": [
+					"fr"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_additional": [],
 				"original_filename_best": "",
 				"problems": [],
 				"publisher_additional": [],
-				"publisher_best": "",
+				"publisher_best": "Nobi Nobi",
 				"stripped_description_additional": [],
-				"stripped_description_best": "",
+				"stripped_description_best": "C\u2019est lors de son voyage scolaire \u00e0 Kyoto qu\u2019Urushi a fini par admettre qu\u2019elle \u00e9tait amoureuse d\u2019Ayumu et cette prise de conscience n\u2019est pas sans cons\u00e9quence sur son comportement en pr\u00e9sence de son camarade. Bouff\u00e9es de chaleur et quiproquos font d\u00e9sormais partie du quotidien de la jeune fille.  Va-t-elle parvenir \u00e0 retrouver son naturel et \u00e9viter ainsi de d\u00e9voiler ses sentiments ?",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "A quoi tu joues, Ayumu ?! T09 (French Edition)",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "2024"
 			},
 			"id": "goodreads:203981051",
 			"indexes": [
@@ -122185,25 +122258,29 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-13",
-				"search_author": "",
+				"search_author": "S\u014dichir\u014d Yamamoto",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
-				"search_description_comments": "",
+				"search_description_comments": "C\u2019est lors de son voyage scolaire \u00e0 Kyoto qu\u2019Urushi a fini par admettre qu\u2019elle \u00e9tait amoureuse d\u2019Ayumu et cette prise de conscience n\u2019est pas sans cons\u00e9quence sur son comportement en pr\u00e9sence de son camarade. Bouff\u00e9es de chaleur et quiproquos font d\u00e9sormais partie du quotidien de la jeune fille.  Va-t-elle parvenir \u00e0 retrouver son naturel et \u00e9viter ainsi de d\u00e9voiler ses sentiments ?",
 				"search_doi": [],
-				"search_edition_varia": "",
+				"search_edition_varia": "PT, 2024",
 				"search_extension": "",
 				"search_filesize": 0,
-				"search_isbn13": [],
-				"search_most_likely_language_code": [],
+				"search_isbn13": [
+					"9782384961788"
+				],
+				"search_most_likely_language_code": [
+					"fr"
+				],
 				"search_original_filename": "",
-				"search_publisher": "",
+				"search_publisher": "Nobi Nobi",
 				"search_record_sources": [
 					"goodreads"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\ngoodreads:203981051\n\naacid:aacid__goodreads_records__20240913T115838Z__203981051__cppgua6ttn3BC7nfDQU8ej aacid aacid__goodreads_records__20240913T115838Z__203981051__cppgua6ttn3BC7nfDQU8ej\naarecord_id:goodreads:203981051 aarecord_id goodreads:203981051\ngoodreads:203981051\ncollection:goodreads\ncontent_type:book_unknown content_type book_unknown\ndate_goodreads_meta_scrape:2024-09-13 date_goodreads_meta_scrape 2024-09-13\n\ngoodreads 203981051 goodreads records 20240913T115838Z 203981051 cppgua6ttn3BC7nfDQU8ej goodreads records 20240913T115838Z 203981051 cppgua6ttn3BC7nfDQU8ej aarecord id goodreads 203981051 aarecord id goodreads 203981051 goodreads 203981051 collection goodreads content type book unknown content type book unknown date goodreads meta scrape 2024 09 13 date goodreads meta scrape 2024 09 13",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 10027,
+				"search_text": "A quoi tu joues, Ayumu ?! T09 (French Edition)\nS\u014dichir\u014d Yamamoto\nPT, 2024\nNobi Nobi\n\ngoodreads:203981051\n\naacid:aacid__goodreads_records__20240913T115838Z__203981051__cppgua6ttn3BC7nfDQU8ej aacid aacid__goodreads_records__20240913T115838Z__203981051__cppgua6ttn3BC7nfDQU8ej\naarecord_id:goodreads:203981051 aarecord_id goodreads:203981051\ngoodreads:203981051\nisbn10:2384961780\nisbn13:9782384961788\ncollection:goodreads\ncontent_type:book_unknown content_type book_unknown\ndate_goodreads_meta_scrape:2024-09-13 date_goodreads_meta_scrape 2024-09-13\nlang:fr\nyear:2024\n\nFrench Edition goodreads 203981051 goodreads records 20240913T115838Z 203981051 cppgua6ttn3BC7nfDQU8ej goodreads records 20240913T115838Z 203981051 cppgua6ttn3BC7nfDQU8ej aarecord id goodreads 203981051 aarecord id goodreads 203981051 goodreads 203981051 isbn10 2384961780 isbn13 9782384961788 collection goodreads content type book unknown content type book unknown date goodreads meta scrape 09 13 date goodreads meta scrape 09 13 lang fr year",
+				"search_title": "A quoi tu joues, Ayumu ?! T09 (French Edition)",
+				"search_year": "2024"
 			},
 			"source_records": [
 				{
@@ -122222,6 +122299,17 @@
 		"_source": {
 			"additional_SLOW_DATA_IMPORTS": {
 				"codes": [
+					{
+						"highlight": false,
+						"info": {
+							"description": "Amazon Standard Identification Number",
+							"label": "ASIN",
+							"url": "https://www.amazon.com/dp/%s"
+						},
+						"key": "asin",
+						"masked_isbn": "",
+						"value": "038506120X"
+					},
 					{
 						"highlight": false,
 						"info": {
@@ -122280,17 +122368,64 @@
 						"key": "goodreads",
 						"masked_isbn": "",
 						"value": "3929483"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "en"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "1973"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-10",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn10",
+						"masked_isbn": "0-385-06120-X",
+						"value": "038506120X"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-13",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn13",
+						"masked_isbn": "978-0-385-06120-9",
+						"value": "9780385061209"
 					}
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%203929483%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%203929483.",
+				"filename": "Encyclopedia%20of%20World%20Travel%20--%20Nelson%20Doubleday%3B%20C_%20Earl%20Cooley%3B%20Marjorie%20Zelko%3B%20Diana%20--%20Second%20Revised%20Edition%2C%20US%2C%201973%20--%20Doubleday%20--%209780385061209%20--%203929483%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Encyclopedia%20of%20World%20Travel%20--%20Nelson%20Doubleday%3B%20C_%20Earl%20Cooley%3B%20Marjorie%20Zelko%3B%20Diana%20--%20Second%20Revised%20Edition%2C%20US%2C%201973%20--%20Doubleday%20--%209780385061209%20--%203929483.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
 				"ipfs_urls": [],
-				"most_likely_language_names": [],
+				"most_likely_language_names": [
+					"English [en]"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_best_name_only": "",
 				"partner_url_paths": [],
@@ -122298,19 +122433,29 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "Nelson Doubleday; C. Earl Cooley; Marjorie Zelko; Diana Powell Ward",
 					"cover_missing_hue_deg": 93,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-13",
 							"date open sourced"
+						],
+						[
+							"8vo, Blue boards, silver letters. Leatherette. DJ shows light wear. Many photos. 652 pages. Second Revised Edition - Volume 1: United States, Canada, Mexico, Central America, Bermuda, The Caribbean, South America.",
+							"description"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "goodreads, \ud83d\udcd7 Book (unknown), Goodreads 3929483"
+					"meta_information": [
+						"8vo, Blue boards, silver letters. Leatherette. DJ shows light wear. Many photos. 652 pages. Second R",
+						"Doubleday",
+						"Encyclopedia of World Travel",
+						"Nelson Doubleday; C. Earl Cooley; Marjorie Zelko; Diana Powell Ward",
+						"Second Revised Edition, US, 1973"
+					],
+					"publisher_and_edition": "Doubleday, Second Revised Edition, US, 1973",
+					"title": "Encyclopedia of World Travel",
+					"top_row": "English [en], goodreads, \ud83d\udcd7 Book (unknown), Goodreads 3929483"
 				},
 				"torrent_paths": []
 			},
@@ -122320,7 +122465,7 @@
 					"date_goodreads_meta_scrape": "2024-09-13"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "Nelson Doubleday; C. Earl Cooley; Marjorie Zelko; Diana Powell Ward",
 				"classifications_unified": {
 					"collection": [
 						"goodreads"
@@ -122330,6 +122475,12 @@
 					],
 					"date_goodreads_meta_scrape": [
 						"2024-09-13"
+					],
+					"lang": [
+						"en"
+					],
+					"year": [
+						"1973"
 					]
 				},
 				"comments_multiple": [],
@@ -122337,7 +122488,7 @@
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "Second Revised Edition, US, 1973",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -122354,26 +122505,39 @@
 					"aarecord_id": [
 						"goodreads:3929483"
 					],
+					"asin": [
+						"038506120X"
+					],
 					"goodreads": [
 						"3929483"
+					],
+					"isbn10": [
+						"038506120X"
+					],
+					"isbn13": [
+						"9780385061209"
 					]
 				},
 				"ipfs_infos": [],
-				"language_codes": [],
+				"language_codes": [
+					"en"
+				],
 				"language_codes_detected": [],
-				"most_likely_language_codes": [],
+				"most_likely_language_codes": [
+					"en"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_additional": [],
 				"original_filename_best": "",
 				"problems": [],
 				"publisher_additional": [],
-				"publisher_best": "",
+				"publisher_best": "Doubleday",
 				"stripped_description_additional": [],
-				"stripped_description_best": "",
+				"stripped_description_best": "8vo, Blue boards, silver letters. Leatherette. DJ shows light wear. Many photos. 652 pages. Second Revised Edition - Volume 1: United States, Canada, Mexico, Central America, Bermuda, The Caribbean, South America.",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "Encyclopedia of World Travel",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "1973"
 			},
 			"id": "goodreads:3929483",
 			"indexes": [
@@ -122384,25 +122548,29 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-13",
-				"search_author": "",
+				"search_author": "Nelson Doubleday; C. Earl Cooley; Marjorie Zelko; Diana Powell Ward",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
-				"search_description_comments": "",
+				"search_description_comments": "8vo, Blue boards, silver letters. Leatherette. DJ shows light wear. Many photos. 652 pages. Second Revised Edition - Volume 1: United States, Canada, Mexico, Central America, Bermuda, The Caribbean, South America.",
 				"search_doi": [],
-				"search_edition_varia": "",
+				"search_edition_varia": "Second Revised Edition, US, 1973",
 				"search_extension": "",
 				"search_filesize": 0,
-				"search_isbn13": [],
-				"search_most_likely_language_code": [],
+				"search_isbn13": [
+					"9780385061209"
+				],
+				"search_most_likely_language_code": [
+					"en"
+				],
 				"search_original_filename": "",
-				"search_publisher": "",
+				"search_publisher": "Doubleday",
 				"search_record_sources": [
 					"goodreads"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\ngoodreads:3929483\n\naacid:aacid__goodreads_records__20240913T115838Z__3929483__4ohhdEPrWJBm2EqkZ88xVV aacid aacid__goodreads_records__20240913T115838Z__3929483__4ohhdEPrWJBm2EqkZ88xVV\naarecord_id:goodreads:3929483 aarecord_id goodreads:3929483\ngoodreads:3929483\ncollection:goodreads\ncontent_type:book_unknown content_type book_unknown\ndate_goodreads_meta_scrape:2024-09-13 date_goodreads_meta_scrape 2024-09-13\n\ngoodreads 3929483 goodreads records 20240913T115838Z 3929483 4ohhdEPrWJBm2EqkZ88xVV goodreads records 20240913T115838Z 3929483 4ohhdEPrWJBm2EqkZ88xVV aarecord id goodreads 3929483 aarecord id goodreads 3929483 goodreads 3929483 collection goodreads content type book unknown content type book unknown date goodreads meta scrape 2024 09 13 date goodreads meta scrape 2024 09 13",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 10032,
+				"search_text": "Encyclopedia of World Travel\nNelson Doubleday; C. Earl Cooley; Marjorie Zelko; Diana Powell Ward\nSecond Revised Edition, US, 1973\nDoubleday\n\ngoodreads:3929483\n\naacid:aacid__goodreads_records__20240913T115838Z__3929483__4ohhdEPrWJBm2EqkZ88xVV aacid aacid__goodreads_records__20240913T115838Z__3929483__4ohhdEPrWJBm2EqkZ88xVV\naarecord_id:goodreads:3929483 aarecord_id goodreads:3929483\nasin:038506120X\ngoodreads:3929483\nisbn10:038506120X\nisbn13:9780385061209\ncollection:goodreads\ncontent_type:book_unknown content_type book_unknown\ndate_goodreads_meta_scrape:2024-09-13 date_goodreads_meta_scrape 2024-09-13\nlang:en\nyear:1973\n\nC goodreads 3929483 goodreads records 20240913T115838Z 3929483 4ohhdEPrWJBm2EqkZ88xVV goodreads records 20240913T115838Z 3929483 4ohhdEPrWJBm2EqkZ88xVV aarecord id goodreads 3929483 aarecord id goodreads 3929483 asin 038506120X goodreads 3929483 isbn10 038506120X isbn13 9780385061209 collection goodreads content type book unknown content type book unknown date goodreads meta scrape 2024 09 13 date goodreads meta scrape 2024 09 13 lang en year",
+				"search_title": "Encyclopedia of World Travel",
+				"search_year": "1973"
 			},
 			"source_records": [
 				{

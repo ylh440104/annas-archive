@@ -131337,7 +131337,7 @@
 						},
 						"key": "content_type",
 						"masked_isbn": "",
-						"value": "book_unknown"
+						"value": "audiobook"
 					},
 					{
 						"highlight": false,
@@ -131353,6 +131353,17 @@
 					{
 						"highlight": false,
 						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "en"
+					},
+					{
+						"highlight": false,
+						"info": {
 							"description": "Libby ID.",
 							"label": "Libby ID",
 							"url": "",
@@ -131361,17 +131372,29 @@
 						"key": "libby",
 						"masked_isbn": "",
 						"value": "10371672"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "2024"
 					}
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%2010371672%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%2010371672.",
+				"filename": "Katerina%20Diamond%20Untitled%20Standalone%203%20--%20Katerina%20Diamond%3B%20to%20be%20announced%20--%20Unabridged%2C%202024%20--%20HarperCollins%20Publishers%20--%2010371672%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Katerina%20Diamond%20Untitled%20Standalone%203%20--%20Katerina%20Diamond%3B%20to%20be%20announced%20--%20Unabridged%2C%202024%20--%20HarperCollins%20Publishers%20--%2010371672.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
 				"ipfs_urls": [],
-				"most_likely_language_names": [],
+				"most_likely_language_names": [
+					"English [en]"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_best_name_only": "",
 				"partner_url_paths": [],
@@ -131379,19 +131402,28 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "Katerina Diamond; to be announced",
 					"cover_missing_hue_deg": 289,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-11",
 							"date open sourced"
+						],
+						[
+							"Alternative author",
+							"Diamond, Katerina; TBC"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "libby, \ud83d\udcd7 Book (unknown), Libby 10371672"
+					"meta_information": [
+						"HarperCollins Publishers",
+						"Katerina Diamond Untitled Standalone 3",
+						"Katerina Diamond; to be announced",
+						"Unabridged, 2024"
+					],
+					"publisher_and_edition": "HarperCollins Publishers, Unabridged, 2024",
+					"title": "Katerina Diamond Untitled Standalone 3",
+					"top_row": "English [en], libby, \ud83c\udfa7 Audiobook, Libby 10371672"
 				},
 				"torrent_paths": []
 			},
@@ -131400,25 +131432,33 @@
 				"added_date_unified": {
 					"date_libby_meta_scrape": "2024-09-11"
 				},
-				"author_additional": [],
-				"author_best": "",
+				"author_additional": [
+					"Diamond, Katerina; TBC"
+				],
+				"author_best": "Katerina Diamond; to be announced",
 				"classifications_unified": {
 					"collection": [
 						"libby"
 					],
 					"content_type": [
-						"book_unknown"
+						"audiobook"
 					],
 					"date_libby_meta_scrape": [
 						"2024-09-11"
+					],
+					"lang": [
+						"en"
+					],
+					"year": [
+						"2024"
 					]
 				},
 				"comments_multiple": [],
-				"content_type_best": "book_unknown",
+				"content_type_best": "audiobook",
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "Unabridged, 2024",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -131440,21 +131480,25 @@
 					]
 				},
 				"ipfs_infos": [],
-				"language_codes": [],
+				"language_codes": [
+					"en"
+				],
 				"language_codes_detected": [],
-				"most_likely_language_codes": [],
+				"most_likely_language_codes": [
+					"en"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_additional": [],
 				"original_filename_best": "",
 				"problems": [],
 				"publisher_additional": [],
-				"publisher_best": "",
+				"publisher_best": "HarperCollins Publishers",
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "Katerina Diamond Untitled Standalone 3",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "2024"
 			},
 			"id": "libby:10371672",
 			"indexes": [
@@ -131465,25 +131509,27 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-11",
-				"search_author": "",
+				"search_author": "Katerina Diamond; to be announced",
 				"search_bulk_torrents": "no_bulk_torrents",
-				"search_content_type": "book_unknown",
+				"search_content_type": "audiobook",
 				"search_description_comments": "",
 				"search_doi": [],
-				"search_edition_varia": "",
+				"search_edition_varia": "Unabridged, 2024",
 				"search_extension": "",
 				"search_filesize": 0,
 				"search_isbn13": [],
-				"search_most_likely_language_code": [],
+				"search_most_likely_language_code": [
+					"en"
+				],
 				"search_original_filename": "",
-				"search_publisher": "",
+				"search_publisher": "HarperCollins Publishers",
 				"search_record_sources": [
 					"libby"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\nlibby:10371672\n\naacid:aacid__libby_records__20240911T184811Z__10371672__CvAJTrx3LpWQvpgEF7jB9L aacid aacid__libby_records__20240911T184811Z__10371672__CvAJTrx3LpWQvpgEF7jB9L\naarecord_id:libby:10371672 aarecord_id libby:10371672\nlibby:10371672\ncollection:libby\ncontent_type:book_unknown content_type book_unknown\ndate_libby_meta_scrape:2024-09-11 date_libby_meta_scrape 2024-09-11\n\nlibby 10371672 libby records 20240911T184811Z 10371672 CvAJTrx3LpWQvpgEF7jB9L libby records 20240911T184811Z 10371672 CvAJTrx3LpWQvpgEF7jB9L aarecord id libby 10371672 aarecord id libby 10371672 libby 10371672 collection libby content type book unknown content type book unknown date libby meta scrape 2024 09 11 date libby meta scrape 2024 09 11",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 9957,
+				"search_text": "Katerina Diamond Untitled Standalone 3\nKaterina Diamond; to be announced\nDiamond, Katerina; TBC\nUnabridged, 2024\nHarperCollins Publishers\n\nlibby:10371672\n\naacid:aacid__libby_records__20240911T184811Z__10371672__CvAJTrx3LpWQvpgEF7jB9L aacid aacid__libby_records__20240911T184811Z__10371672__CvAJTrx3LpWQvpgEF7jB9L\naarecord_id:libby:10371672 aarecord_id libby:10371672\nlibby:10371672\ncollection:libby\ncontent_type:audiobook\ndate_libby_meta_scrape:2024-09-11 date_libby_meta_scrape 2024-09-11\nlang:en\nyear:2024\n\nlibby 10371672 libby records 20240911T184811Z 10371672 CvAJTrx3LpWQvpgEF7jB9L libby records 20240911T184811Z 10371672 CvAJTrx3LpWQvpgEF7jB9L aarecord id libby 10371672 aarecord id libby 10371672 libby 10371672 collection libby content type audiobook date libby meta scrape 09 11 date libby meta scrape 09 11 lang en year",
+				"search_title": "Katerina Diamond Untitled Standalone 3",
+				"search_year": "2024"
 			},
 			"source_records": [
 				{

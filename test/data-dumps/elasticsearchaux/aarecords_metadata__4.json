@@ -120900,6 +120900,18 @@
 						"key": "date_isbndb_scrape",
 						"masked_isbn": "",
 						"value": "2022-09-01"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-13",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn13",
+						"masked_isbn": "978-0-00-000000-2",
+						"value": "9780000000002"
 					}
 				],
 				"download_urls": [
@@ -120920,8 +120932,8 @@
 					]
 				],
 				"fast_partner_urls": [],
-				"filename": "Hiking%20the%20Allegheny%20National%20Forest%3A%20Exploring%20the%20--%20Mitchell%2C%20Jeff%20--%201%2C%202007%20--%20Stackpole%20Books%20--%209780000000002%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "Hiking%20the%20Allegheny%20National%20Forest%3A%20Exploring%20the%20--%20Mitchell%2C%20Jeff%20--%201%2C%202007%20--%20Stackpole%20Books%20--%209780000000002.",
+				"filename": "Hiking%20the%20Allegheny%20National%20Forest%3A%20Exploring%20the%20--%20Mitchell%2C%20Jeff%20--%201%2C%202007%20--%20Stackpole%20Books%20--%209780000000002%20--%209780000000002%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Hiking%20the%20Allegheny%20National%20Forest%3A%20Exploring%20the%20--%20Mitchell%2C%20Jeff%20--%201%2C%202007%20--%20Stackpole%20Books%20--%209780000000002%20--%209780000000002.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
@@ -121004,6 +121016,9 @@
 				"identifiers_unified": {
 					"aarecord_id": [
 						"isbndb:9780000000002"
+					],
+					"isbn13": [
+						"9780000000002"
 					]
 				},
 				"ipfs_infos": [],
@@ -121044,7 +121059,9 @@
 				"search_edition_varia": "1, 2007",
 				"search_extension": "",
 				"search_filesize": 0,
-				"search_isbn13": [],
+				"search_isbn13": [
+					"9780000000002"
+				],
 				"search_most_likely_language_code": [
 					"en"
 				],
@@ -121053,8 +121070,8 @@
 				"search_record_sources": [
 					"isbndb"
 				],
-				"search_score_base_rank": 10029,
-				"search_text": "Hiking the Allegheny National Forest: Exploring the Wilderness of Northwestern Pennsylvania\nMitchell, Jeff\n1, 2007\nStackpole Books\n\nisbndb:9780000000002\n\naarecord_id:isbndb:9780000000002 aarecord_id isbndb:9780000000002\ncollection:isbndb\ncontent_type:book_unknown content_type book_unknown\ndate_isbndb_scrape:2022-09-01 date_isbndb_scrape 2022-09-01\nlang:en\nyear:2007\n\nForest isbndb 9780000000002 aarecord id isbndb 9780000000002 aarecord id isbndb 9780000000002 collection isbndb content type book unknown content type book unknown date isbndb scrape 2022 09 01 date isbndb scrape 2022 09 01 lang en year",
+				"search_score_base_rank": 10031,
+				"search_text": "Hiking the Allegheny National Forest: Exploring the Wilderness of Northwestern Pennsylvania\nMitchell, Jeff\n1, 2007\nStackpole Books\n\nisbndb:9780000000002\n\naarecord_id:isbndb:9780000000002 aarecord_id isbndb:9780000000002\nisbn13:9780000000002\ncollection:isbndb\ncontent_type:book_unknown content_type book_unknown\ndate_isbndb_scrape:2022-09-01 date_isbndb_scrape 2022-09-01\nlang:en\nyear:2007\n\nForest isbndb 9780000000002 aarecord id isbndb 9780000000002 aarecord id isbndb 9780000000002 isbn13 9780000000002 collection isbndb content type book unknown content type book unknown date isbndb scrape 2022 09 01 date isbndb scrape 2022 09 01 lang en year",
 				"search_title": "Hiking the Allegheny National Forest: Exploring the Wilderness of Northwestern Pennsylvania",
 				"search_year": "2007"
 			},

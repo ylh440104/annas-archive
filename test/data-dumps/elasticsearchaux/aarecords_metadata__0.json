@@ -137266,6 +137266,418 @@
 		}
 	},
 	{
+		"_id": "nexusstc:6ct789dk2k58tnntfx1072pqb",
+		"_index": "aarecords_metadata__0",
+		"_score": 1,
+		"_source": {
+			"additional_SLOW_DATA_IMPORTS": {
+				"codes": [
+					{
+						"highlight": false,
+						"info": {
+							"description": "Repository ID for the non-fiction ('libgen') repository in Libgen.rs. Directly taken from the 'id' field in the 'updated' table. Corresponds to the 'thousands folder' torrents.",
+							"label": "Libgen.rs Non-Fiction",
+							"url": "https://libgen.is/json.php?fields=*&ids=%s",
+							"website": "/datasets/lgrs"
+						},
+						"key": "lgrsnf",
+						"masked_isbn": "",
+						"value": "3758514"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Repository ID for the non-fiction ('libgen') repository in Libgen.rs. Directly taken from the 'id' field in the 'updated' table. Corresponds to the 'thousands folder' torrents.",
+							"label": "Libgen.rs Non-Fiction",
+							"url": "https://libgen.is/json.php?fields=*&ids=%s",
+							"website": "/datasets/lgrs"
+						},
+						"key": "lgrsnf",
+						"masked_isbn": "",
+						"value": "4192195"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "",
+							"label": "MD5",
+							"shortenvalue": true,
+							"website": "https://en.wikipedia.org/wiki/MD5"
+						},
+						"key": "md5",
+						"masked_isbn": "",
+						"value": "3a662f5921336b88982ceea7169add23"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Anna\u2019s Archive Container identifier.",
+							"label": "AacId",
+							"shortenvalue": true,
+							"website": "/blog/annas-archive-containers.html"
+						},
+						"key": "aacid",
+						"masked_isbn": "",
+						"value": "aacid__nexusstc_records__20240516T152812Z__7ck1kAjKFPGL7hCYPT4ZPK"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Anna\u2019s Archive record ID.",
+							"label": "AA Record ID",
+							"shortenvalue": true,
+							"website": ""
+						},
+						"key": "aarecord_id",
+						"masked_isbn": "",
+						"value": "nexusstc:6ct789dk2k58tnntfx1072pqb"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Content Identifier (CID) of the InterPlanetary File System (IPFS).",
+							"label": "IPFS CID",
+							"shortenvalue": true,
+							"url": "ipfs://%s",
+							"website": "https://ipfs.tech/"
+						},
+						"key": "ipfs_cid",
+						"masked_isbn": "",
+						"value": "bafk2bzaceaje5isdd5hujt27tillplle6zvlfnzk7mmfoiriq7u5otrxbmn6u"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Content type, determined by Anna\u2019s Archive.",
+							"label": "Content Type",
+							"url": "",
+							"website": ""
+						},
+						"key": "content_type",
+						"masked_isbn": "",
+						"value": "book_nonfiction"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Date Nexus/STC last updated this record.",
+							"label": "Nexus/STC Source Updated Date",
+							"website": "/datasets/nexusstc"
+						},
+						"key": "date_nexusstc_source_update",
+						"masked_isbn": "",
+						"value": "2024-05-16"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Date Nexus/STC reports in their issued_at field, which is the \u201cissuing time of the item described by record.\u201d",
+							"label": "Nexus/STC Source issued_at Date",
+							"website": "/datasets/nexusstc"
+						},
+						"key": "date_nexusstc_source_issued_at",
+						"masked_isbn": "",
+						"value": "2012-01-01"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "ID of an individual edition of a file in Nexus/STC.",
+							"label": "Nexus/STC",
+							"shortenvalue": true,
+							"url": "https://libstc.cc/#/stc/nid:%s",
+							"website": "/datasets/nexusstc"
+						},
+						"key": "nexusstc",
+						"masked_isbn": "",
+						"value": "6ct789dk2k58tnntfx1072pqb"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "fr"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Original filepath in source library.",
+							"label": "Filepath"
+						},
+						"key": "filepath",
+						"masked_isbn": "",
+						"value": "nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "2012"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-10",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn10",
+						"masked_isbn": "2-13-058825-5",
+						"value": "2130588255"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-13",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn13",
+						"masked_isbn": "978-2-13-058825-2",
+						"value": "9782130588252"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "Digital Object Identifier",
+							"label": "DOI",
+							"url": "https://doi.org/%s",
+							"website": "https://en.wikipedia.org/wiki/Digital_object_identifier"
+						},
+						"key": "doi",
+						"masked_isbn": "",
+						"value": "10.3917/puf.bauer.2012.01"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "International Standard Serial Number",
+							"label": "ISSN",
+							"url": "https://urn.issn.org/urn:issn:%s"
+						},
+						"key": "issn",
+						"masked_isbn": "",
+						"value": "07680066"
+					}
+				],
+				"download_urls": [
+					[
+						"(Nexus/STC files can be unreliable to download)",
+						"Nexus/STC",
+						"https://libstc.cc/#/stc/nid:6ct789dk2k58tnntfx1072pqb"
+					],
+					[
+						"(associated DOI might not be available in Sci-Hub)",
+						"Sci-Hub: 10.3917/puf.bauer.2012.01",
+						"https://sci-hub.ru/10.3917/puf.bauer.2012.01"
+					]
+				],
+				"fast_partner_urls": [],
+				"filename": "Les%20100%20lieux%20de%20la%20gastronomie%20--%20Alain%20Bauer%3B%20Laurent%20Plantier%20--%20Que%20sais-je%20%3F%2C%202012%20--%20Presses%20Universitaires%20de%20France%20--%209782130588252%20--%206ct789dk2k58tnntfx1072pqb%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Les%20100%20lieux%20de%20la%20gastronomie%20--%20Alain%20Bauer%3B%20Laurent%20Plantier%20--%20Que%20sais-je%20%3F%2C%202012%20--%20Presses%20Universitaires%20de%20France%20--%209782130588252%20--%206ct789dk2k58tnntfx1072pqb.",
+				"has_aa_downloads": 0,
+				"has_aa_exclusive_downloads": 0,
+				"has_scidb": 0,
+				"ipfs_urls": [],
+				"most_likely_language_names": [
+					"French [fr]"
+				],
+				"ol_is_primary_linked": false,
+				"original_filename_best_name_only": "3a662f5921336b88982ceea7169add23.epub",
+				"partner_url_paths": [],
+				"path": "/nexusstc/6ct789dk2k58tnntfx1072pqb",
+				"scidb_info": null,
+				"slow_partner_urls": [],
+				"top_box": {
+					"author": "Alain Bauer; Laurent Plantier",
+					"cover_missing_hue_deg": 264,
+					"cover_url": "",
+					"freeform_fields": [
+						[
+							"2024-05-16",
+							"date open sourced"
+						],
+						[
+							"metadata comments",
+							"{\"container_title\":\"Que sais-je ?\",\"isbns\":[\"0212243283\",\"2130588255\",\"9782130588252\"],\"issns\":[\"0768-0066\"],\"publisher\":\"Presses Universitaires de France\"}"
+						]
+					],
+					"meta_information": [
+						"Alain Bauer; Laurent Plantier",
+						"Les 100 lieux de la gastronomie",
+						"Presses Universitaires de France",
+						"Que sais-je ?, 2012",
+						"nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub"
+					],
+					"publisher_and_edition": "Presses Universitaires de France, Que sais-je ?, 2012",
+					"title": "Les 100 lieux de la gastronomie",
+					"top_row": "French [fr], nexusstc, \ud83d\udcd8 Book (non-fiction), Nexus/STC 6ct789dk2k58tnntfx1072pqb, nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub"
+				},
+				"torrent_paths": []
+			},
+			"file_unified_data": {
+				"added_date_best": "2024-05-16",
+				"added_date_unified": {
+					"date_nexusstc_source_issued_at": "2012-01-01",
+					"date_nexusstc_source_update": "2024-05-16"
+				},
+				"author_additional": [],
+				"author_best": "Alain Bauer; Laurent Plantier",
+				"classifications_unified": {
+					"collection": [
+						"nexusstc"
+					],
+					"content_type": [
+						"book_nonfiction"
+					],
+					"date_nexusstc_source_issued_at": [
+						"2012-01-01"
+					],
+					"date_nexusstc_source_update": [
+						"2024-05-16"
+					],
+					"lang": [
+						"fr"
+					],
+					"year": [
+						"2012"
+					]
+				},
+				"comments_multiple": [
+					"{\"container_title\":\"Que sais-je ?\",\"isbns\":[\"0212243283\",\"2130588255\",\"9782130588252\"],\"issns\":[\"0768-0066\"],\"publisher\":\"Presses Universitaires de France\"}"
+				],
+				"content_type_best": "book_nonfiction",
+				"cover_url_additional": [],
+				"cover_url_best": "",
+				"edition_varia_additional": [],
+				"edition_varia_best": "Que sais-je ?, 2012",
+				"extension_additional": [],
+				"extension_best": "",
+				"filesize_additional": [],
+				"filesize_best": 0,
+				"has_aa_downloads": 0,
+				"has_aa_exclusive_downloads": 0,
+				"has_meaningful_problems": 0,
+				"has_scidb": 0,
+				"has_torrent_paths": 0,
+				"identifiers_unified": {
+					"aacid": [
+						"aacid__nexusstc_records__20240516T152812Z__7ck1kAjKFPGL7hCYPT4ZPK"
+					],
+					"aarecord_id": [
+						"nexusstc:6ct789dk2k58tnntfx1072pqb"
+					],
+					"doi": [
+						"10.3917/puf.bauer.2012.01"
+					],
+					"filepath": [
+						"nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub"
+					],
+					"ipfs_cid": [
+						"bafk2bzaceaje5isdd5hujt27tillplle6zvlfnzk7mmfoiriq7u5otrxbmn6u"
+					],
+					"isbn10": [
+						"2130588255"
+					],
+					"isbn13": [
+						"9782130588252"
+					],
+					"issn": [
+						"07680066"
+					],
+					"lgrsnf": [
+						"3758514",
+						"4192195"
+					],
+					"md5": [
+						"3a662f5921336b88982ceea7169add23"
+					],
+					"nexusstc": [
+						"6ct789dk2k58tnntfx1072pqb"
+					]
+				},
+				"ipfs_infos": [],
+				"language_codes": [
+					"fr"
+				],
+				"language_codes_detected": [],
+				"most_likely_language_codes": [
+					"fr"
+				],
+				"ol_is_primary_linked": false,
+				"original_filename_additional": [],
+				"original_filename_best": "nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub",
+				"problems": [],
+				"publisher_additional": [],
+				"publisher_best": "Presses Universitaires de France",
+				"stripped_description_additional": [],
+				"stripped_description_best": "",
+				"title_additional": [],
+				"title_best": "Les 100 lieux de la gastronomie",
+				"year_additional": [],
+				"year_best": "2012"
+			},
+			"id": "nexusstc:6ct789dk2k58tnntfx1072pqb",
+			"indexes": [
+				"aarecords_metadata"
+			],
+			"search_only_fields": {
+				"search_access_types": [
+					"meta_explore"
+				],
+				"search_added_date": "2024-05-16",
+				"search_author": "Alain Bauer; Laurent Plantier",
+				"search_bulk_torrents": "no_bulk_torrents",
+				"search_content_type": "book_nonfiction",
+				"search_description_comments": "\n{\"container_title\":\"Que sais-je ?\",\"isbns\":[\"0212243283\",\"2130588255\",\"9782130588252\"],\"issns\":[\"0768-0066\"],\"publisher\":\"Presses Universitaires de France\"}",
+				"search_doi": [
+					"10.3917/puf.bauer.2012.01"
+				],
+				"search_edition_varia": "Que sais-je ?, 2012",
+				"search_extension": "",
+				"search_filesize": 0,
+				"search_isbn13": [
+					"9782130588252"
+				],
+				"search_most_likely_language_code": [
+					"fr"
+				],
+				"search_original_filename": "nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub",
+				"search_publisher": "Presses Universitaires de France",
+				"search_record_sources": [
+					"nexusstc"
+				],
+				"search_score_base_rank": 9924,
+				"search_text": "Les 100 lieux de la gastronomie\nAlain Bauer; Laurent Plantier\nQue sais-je ?, 2012\nPresses Universitaires de France\nnexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub\nnexusstc:6ct789dk2k58tnntfx1072pqb\n\naacid:aacid__nexusstc_records__20240516T152812Z__7ck1kAjKFPGL7hCYPT4ZPK aacid aacid__nexusstc_records__20240516T152812Z__7ck1kAjKFPGL7hCYPT4ZPK\naarecord_id:nexusstc:6ct789dk2k58tnntfx1072pqb aarecord_id nexusstc:6ct789dk2k58tnntfx1072pqb\ndoi:10.3917/puf.bauer.2012.01 doi 10.3917/puf.bauer.2012.01\nfilepath:nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub filepath nexusstc/Les 100 lieux de la gastronomie/3a662f5921336b88982ceea7169add23.epub\nipfs_cid:bafk2bzaceaje5isdd5hujt27tillplle6zvlfnzk7mmfoiriq7u5otrxbmn6u\nisbn10:2130588255\nisbn13:9782130588252\nissn:07680066\nlgrsnf:3758514\nlgrsnf:4192195\nmd5:3a662f5921336b88982ceea7169add23\nnexusstc:6ct789dk2k58tnntfx1072pqb\ncollection:nexusstc\ncontent_type:book_nonfiction content_type book_nonfiction\ndate_nexusstc_source_issued_at:2012-01-01 date_nexusstc_source_issued_at 2012-01-01\ndate_nexusstc_source_update:2024-05-16 date_nexusstc_source_update 2024-05-16\nlang:fr\nyear:2012\n\nsais je nexusstc 3a662f5921336b88982ceea7169add23 epub nexusstc 6ct789dk2k58tnntfx1072pqb nexusstc records 20240516T152812Z 7ck1kAjKFPGL7hCYPT4ZPK nexusstc records 20240516T152812Z 7ck1kAjKFPGL7hCYPT4ZPK aarecord id nexusstc 6ct789dk2k58tnntfx1072pqb aarecord id nexusstc 6ct789dk2k58tnntfx1072pqb 10 3917 puf bauer 01 10 3917 puf bauer 01 nexusstc 3a662f5921336b88982ceea7169add23 epub nexusstc 3a662f5921336b88982ceea7169add23 epub ipfs cid bafk2bzaceaje5isdd5hujt27tillplle6zvlfnzk7mmfoiriq7u5otrxbmn6u isbn10 2130588255 isbn13 9782130588252 issn 07680066 lgrsnf 3758514 lgrsnf 4192195 md5 3a662f5921336b88982ceea7169add23 nexusstc 6ct789dk2k58tnntfx1072pqb collection nexusstc content type book nonfiction content type book nonfiction date nexusstc source issued at 01 01 date nexusstc source issued at 01 01 date nexusstc source update 2024 05 16 date nexusstc source update 2024 05 16 lang fr year",
+				"search_title": "Les 100 lieux de la gastronomie",
+				"search_year": "2012"
+			},
+			"source_records": [
+				{
+					"source_record": {
+						"aa_nexusstc_derived": {
+							"cid_only_links": []
+						},
+						"id": "6ct789dk2k58tnntfx1072pqb",
+						"requested_value": "6ct789dk2k58tnntfx1072pqb"
+					},
+					"source_type": "aac_nexusstc"
+				}
+			]
+		}
+	},
+	{
 		"_id": "oclc:113",
 		"_index": "aarecords_metadata__0",
 		"_score": 1,

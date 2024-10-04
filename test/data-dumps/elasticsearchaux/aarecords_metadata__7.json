@@ -78219,19 +78219,31 @@
 						},
 						"key": "content_type",
 						"masked_isbn": "",
-						"value": "book_unknown"
+						"value": "journal_article"
 					},
 					{
 						"highlight": false,
 						"info": {
 							"description": "Czech metadata ID.",
-							"label": "Czech metadata ID",
+							"label": "Czech Metadata ID",
 							"url": "",
 							"website": "/datasets/czech_oo42hcks"
 						},
 						"key": "czech_oo42hcks",
 						"masked_isbn": "",
 						"value": "cccc_csv_1"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Czech metadata canonical filename.",
+							"label": "Czech Metadata Filename",
+							"url": "",
+							"website": "/datasets/czech_oo42hcks"
+						},
+						"key": "czech_oo42hcks_filename",
+						"masked_isbn": "",
+						"value": "CCCC/19290658.pdf"
 					},
 					{
 						"highlight": false,
@@ -78243,12 +78255,40 @@
 						"key": "date_czech_oo42hcks_meta_scrape",
 						"masked_isbn": "",
 						"value": "2024-09-17"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "1929"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "Digital Object Identifier",
+							"label": "DOI",
+							"url": "https://doi.org/%s",
+							"website": "https://en.wikipedia.org/wiki/Digital_object_identifier"
+						},
+						"key": "doi",
+						"masked_isbn": "",
+						"value": "10.1135/cccc19290658"
 					}
 				],
-				"download_urls": [],
+				"download_urls": [
+					[
+						"(associated DOI might not be available in Sci-Hub)",
+						"Sci-Hub: 10.1135/cccc19290658",
+						"https://sci-hub.ru/10.1135/cccc19290658"
+					]
+				],
 				"fast_partner_urls": [],
-				"filename": "%20--%20cccc_csv_1%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%20cccc_csv_1.",
+				"filename": "R%C3%A9duction%20catalytique%20des%20acides%20monooxybenzo%C3%AFques%20--%20F_%20Bala%C5%A1%20and%20L_%20%C5%A0rol%20--%201929%2C%20Vol_%201%2C%20Collect_%20Czech_%20Chem_%20Commun_%0A%20%20%20%20%201929%2C%201%2C%20--%2010_1135%2Fcccc19290658%20--%20cccc_csv_1%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "R%C3%A9duction%20catalytique%20des%20acides%20monooxybenzo%C3%AFques%20--%20F_%20Bala%C5%A1%20and%20L_%20%C5%A0rol%20--%201929%2C%20Vol_%201%2C%20Collect_%20Czech_%20Chem_%20Commun_%0A%20%20%20%20%201929%2C%201%2C%20--%2010_1135%2Fcccc19290658%20--%20cccc_csv_1.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
@@ -78261,19 +78301,27 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "F. Bala\u0161 and L. \u0160rol",
 					"cover_missing_hue_deg": 259,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-17",
 							"date open sourced"
+						],
+						[
+							"http://cccc.uochb.cas.cz/1/0/0658/",
+							"metadata comments"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "czech_oo42hcks, \ud83d\udcd7 Book (unknown), Czech metadata cccc_csv_1}"
+					"meta_information": [
+						"1929, Vol. 1, Collect. Czech. Chem. Commun.\n     1929, 1, 658-667\n\n  https://doi.org/10.1135/cccc19290658",
+						"F. Bala\u0161 and L. \u0160rol",
+						"R\u00e9duction catalytique des acides monooxybenzo\u00efques"
+					],
+					"publisher_and_edition": "1929, Vol. 1, Collect. Czech. Chem. Commun.\n     1929, 1, 658-667\n\n  https://doi.org/10.1135/cccc19290658",
+					"title": "R\u00e9duction catalytique des acides monooxybenzo\u00efques",
+					"top_row": "czech_oo42hcks, \ud83d\udcc4 Journal article, Czech metadata cccc_csv_1}"
 				},
 				"torrent_paths": []
 			},
@@ -78283,24 +78331,29 @@
 					"date_czech_oo42hcks_meta_scrape": "2024-09-17"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "F. Bala\u0161 and L. \u0160rol",
 				"classifications_unified": {
 					"collection": [
 						"czech_oo42hcks"
 					],
 					"content_type": [
-						"book_unknown"
+						"journal_article"
 					],
 					"date_czech_oo42hcks_meta_scrape": [
 						"2024-09-17"
+					],
+					"year": [
+						"1929"
 					]
 				},
-				"comments_multiple": [],
-				"content_type_best": "book_unknown",
+				"comments_multiple": [
+					"http://cccc.uochb.cas.cz/1/0/0658/"
+				],
+				"content_type_best": "journal_article",
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "1929, Vol. 1, Collect. Czech. Chem. Commun.\n     1929, 1, 658-667\n\n  https://doi.org/10.1135/cccc19290658",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -78319,6 +78372,12 @@
 					],
 					"czech_oo42hcks": [
 						"cccc_csv_1"
+					],
+					"czech_oo42hcks_filename": [
+						"CCCC/19290658.pdf"
+					],
+					"doi": [
+						"10.1135/cccc19290658"
 					]
 				},
 				"ipfs_infos": [],
@@ -78334,9 +78393,9 @@
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "R\u00e9duction catalytique des acides monooxybenzo\u00efques",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "1929"
 			},
 			"id": "czech_oo42hcks:cccc_csv_1",
 			"indexes": [
@@ -78347,12 +78406,14 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-17",
-				"search_author": "",
+				"search_author": "F. Bala\u0161 and L. \u0160rol",
 				"search_bulk_torrents": "no_bulk_torrents",
-				"search_content_type": "book_unknown",
-				"search_description_comments": "",
-				"search_doi": [],
-				"search_edition_varia": "",
+				"search_content_type": "journal_article",
+				"search_description_comments": "\nhttp://cccc.uochb.cas.cz/1/0/0658/",
+				"search_doi": [
+					"10.1135/cccc19290658"
+				],
+				"search_edition_varia": "1929, Vol. 1, Collect. Czech. Chem. Commun.\n     1929, 1, 658-667\n\n  https://doi.org/10.1135/cccc19290658",
 				"search_extension": "",
 				"search_filesize": 0,
 				"search_isbn13": [],
@@ -78362,10 +78423,10 @@
 				"search_record_sources": [
 					"czech_oo42hcks"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\nczech_oo42hcks:cccc_csv_1\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__RMzzyh9GxgHa6ErpPoQ8EX aacid aacid__czech_oo42hcks_records__20240917T175820Z__RMzzyh9GxgHa6ErpPoQ8EX\naarecord_id:czech_oo42hcks:cccc_csv_1 aarecord_id czech_oo42hcks:cccc_csv_1\nczech_oo42hcks:cccc_csv_1 czech_oo42hcks cccc_csv_1\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:book_unknown content_type book_unknown\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\n\nczech oo42hcks cccc csv 1 czech oo42hcks records 20240917T175820Z RMzzyh9GxgHa6ErpPoQ8EX czech oo42hcks records 20240917T175820Z RMzzyh9GxgHa6ErpPoQ8EX aarecord id czech oo42hcks cccc csv 1 aarecord id czech oo42hcks cccc csv 1 czech oo42hcks cccc csv 1 czech oo42hcks cccc csv 1 czech oo42hcks czech oo42hcks content type book unknown content type book unknown date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 9950,
+				"search_text": "R\u00e9duction catalytique des acides monooxybenzo\u00efques\nF. Bala\u0161 and L. \u0160rol\n1929, Vol. 1, Collect. Czech. Chem. Commun.\n     1929, 1, 658-667\n\n  https://doi.org/10.1135/cccc19290658\n\n\nczech_oo42hcks:cccc_csv_1\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__RMzzyh9GxgHa6ErpPoQ8EX aacid aacid__czech_oo42hcks_records__20240917T175820Z__RMzzyh9GxgHa6ErpPoQ8EX\naarecord_id:czech_oo42hcks:cccc_csv_1 aarecord_id czech_oo42hcks:cccc_csv_1\nczech_oo42hcks:cccc_csv_1 czech_oo42hcks cccc_csv_1\nczech_oo42hcks_filename:CCCC/19290658.pdf czech_oo42hcks_filename CCCC/19290658.pdf\ndoi:10.1135/cccc19290658 doi 10.1135/cccc19290658\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:journal_article content_type journal_article\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\nyear:1929\n\nF L Vol Collect Czech Chem Commun 658 667 https org 10 1135 cccc19290658 czech oo42hcks cccc csv 1 czech oo42hcks records 20240917T175820Z RMzzyh9GxgHa6ErpPoQ8EX czech oo42hcks records 20240917T175820Z RMzzyh9GxgHa6ErpPoQ8EX aarecord id czech oo42hcks cccc csv 1 aarecord id czech oo42hcks cccc csv 1 czech oo42hcks cccc csv 1 czech oo42hcks cccc csv 1 czech oo42hcks filename CCCC 19290658 pdf czech oo42hcks filename CCCC 19290658 pdf 10 1135 cccc19290658 10 1135 cccc19290658 czech oo42hcks czech oo42hcks content type journal article content type journal article date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17 year 1929",
+				"search_title": "R\u00e9duction catalytique des acides monooxybenzo\u00efques",
+				"search_year": "1929"
 			},
 			"source_records": [
 				{

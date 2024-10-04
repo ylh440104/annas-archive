@@ -71522,19 +71522,31 @@
 						},
 						"key": "content_type",
 						"masked_isbn": "",
-						"value": "book_unknown"
+						"value": "journal_article"
 					},
 					{
 						"highlight": false,
 						"info": {
 							"description": "Czech metadata ID.",
-							"label": "Czech metadata ID",
+							"label": "Czech Metadata ID",
 							"url": "",
 							"website": "/datasets/czech_oo42hcks"
 						},
 						"key": "czech_oo42hcks",
 						"masked_isbn": "",
 						"value": "archive_cccc_5"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Czech metadata canonical filename.",
+							"label": "Czech Metadata Filename",
+							"url": "",
+							"website": "/datasets/czech_oo42hcks"
+						},
+						"key": "czech_oo42hcks_filename",
+						"masked_isbn": "",
+						"value": "CCCC/19530151.pdf"
 					},
 					{
 						"highlight": false,
@@ -71546,12 +71558,40 @@
 						"key": "date_czech_oo42hcks_meta_scrape",
 						"masked_isbn": "",
 						"value": "2024-09-17"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "1953"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "Digital Object Identifier",
+							"label": "DOI",
+							"url": "https://doi.org/%s",
+							"website": "https://en.wikipedia.org/wiki/Digital_object_identifier"
+						},
+						"key": "doi",
+						"masked_isbn": "",
+						"value": "10.1135/cccc19530151"
 					}
 				],
-				"download_urls": [],
+				"download_urls": [
+					[
+						"(associated DOI might not be available in Sci-Hub)",
+						"Sci-Hub: 10.1135/cccc19530151",
+						"https://sci-hub.ru/10.1135/cccc19530151"
+					]
+				],
 				"fast_partner_urls": [],
-				"filename": "%20--%20archive_cccc_5%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%20archive_cccc_5.",
+				"filename": "The%20effect%20of%20alloxan%20on%20purified%20muscle%20phosphorylase%20--%20E_%20Talafant%20and%20M_%20%C5%A0evela%20--%201953%2C%20Vol_%2018%2C%20Issue%201%2C%20Collect_%20Czech_%20Chem_%20Commun_%2C%201953%2C%20--%2010_1135%2Fcccc19530151%20--%20archive_cccc_5%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "The%20effect%20of%20alloxan%20on%20purified%20muscle%20phosphorylase%20--%20E_%20Talafant%20and%20M_%20%C5%A0evela%20--%201953%2C%20Vol_%2018%2C%20Issue%201%2C%20Collect_%20Czech_%20Chem_%20Commun_%2C%201953%2C%20--%2010_1135%2Fcccc19530151%20--%20archive_cccc_5.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
@@ -71564,19 +71604,27 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "E. Talafant and M. \u0160evela",
 					"cover_missing_hue_deg": 162,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-17",
 							"date open sourced"
+						],
+						[
+							"http://cccc.uochb.cas.cz/18/1/0151/",
+							"metadata comments"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "czech_oo42hcks, \ud83d\udcd7 Book (unknown), Czech metadata archive_cccc_5}"
+					"meta_information": [
+						"1953, Vol. 18, Issue 1, Collect. Czech. Chem. Commun., 1953, 18, 151-159, https://doi.org/10.1135/cccc19530151",
+						"E. Talafant and M. \u0160evela",
+						"The effect of alloxan on purified muscle phosphorylase"
+					],
+					"publisher_and_edition": "1953, Vol. 18, Issue 1, Collect. Czech. Chem. Commun., 1953, 18, 151-159, https://doi.org/10.1135/cccc19530151",
+					"title": "The effect of alloxan on purified muscle phosphorylase",
+					"top_row": "czech_oo42hcks, \ud83d\udcc4 Journal article, Czech metadata archive_cccc_5}"
 				},
 				"torrent_paths": []
 			},
@@ -71586,24 +71634,29 @@
 					"date_czech_oo42hcks_meta_scrape": "2024-09-17"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "E. Talafant and M. \u0160evela",
 				"classifications_unified": {
 					"collection": [
 						"czech_oo42hcks"
 					],
 					"content_type": [
-						"book_unknown"
+						"journal_article"
 					],
 					"date_czech_oo42hcks_meta_scrape": [
 						"2024-09-17"
+					],
+					"year": [
+						"1953"
 					]
 				},
-				"comments_multiple": [],
-				"content_type_best": "book_unknown",
+				"comments_multiple": [
+					"http://cccc.uochb.cas.cz/18/1/0151/"
+				],
+				"content_type_best": "journal_article",
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "1953, Vol. 18, Issue 1, Collect. Czech. Chem. Commun., 1953, 18, 151-159, https://doi.org/10.1135/cccc19530151",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -71622,6 +71675,12 @@
 					],
 					"czech_oo42hcks": [
 						"archive_cccc_5"
+					],
+					"czech_oo42hcks_filename": [
+						"CCCC/19530151.pdf"
+					],
+					"doi": [
+						"10.1135/cccc19530151"
 					]
 				},
 				"ipfs_infos": [],
@@ -71637,9 +71696,9 @@
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "The effect of alloxan on purified muscle phosphorylase",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "1953"
 			},
 			"id": "czech_oo42hcks:archive_cccc_5",
 			"indexes": [
@@ -71650,12 +71709,14 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-17",
-				"search_author": "",
+				"search_author": "E. Talafant and M. \u0160evela",
 				"search_bulk_torrents": "no_bulk_torrents",
-				"search_content_type": "book_unknown",
-				"search_description_comments": "",
-				"search_doi": [],
-				"search_edition_varia": "",
+				"search_content_type": "journal_article",
+				"search_description_comments": "\nhttp://cccc.uochb.cas.cz/18/1/0151/",
+				"search_doi": [
+					"10.1135/cccc19530151"
+				],
+				"search_edition_varia": "1953, Vol. 18, Issue 1, Collect. Czech. Chem. Commun., 1953, 18, 151-159, https://doi.org/10.1135/cccc19530151",
 				"search_extension": "",
 				"search_filesize": 0,
 				"search_isbn13": [],
@@ -71665,10 +71726,10 @@
 				"search_record_sources": [
 					"czech_oo42hcks"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\nczech_oo42hcks:archive_cccc_5\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__L8awzAxEARfxubdXrok3QL aacid aacid__czech_oo42hcks_records__20240917T175820Z__L8awzAxEARfxubdXrok3QL\naarecord_id:czech_oo42hcks:archive_cccc_5 aarecord_id czech_oo42hcks:archive_cccc_5\nczech_oo42hcks:archive_cccc_5 czech_oo42hcks archive_cccc_5\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:book_unknown content_type book_unknown\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\n\nczech oo42hcks archive cccc 5 czech oo42hcks records 20240917T175820Z L8awzAxEARfxubdXrok3QL czech oo42hcks records 20240917T175820Z L8awzAxEARfxubdXrok3QL aarecord id czech oo42hcks archive cccc 5 aarecord id czech oo42hcks archive cccc 5 czech oo42hcks archive cccc 5 czech oo42hcks archive cccc 5 czech oo42hcks czech oo42hcks content type book unknown content type book unknown date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 9950,
+				"search_text": "The effect of alloxan on purified muscle phosphorylase\nE. Talafant and M. \u0160evela\n1953, Vol. 18, Issue 1, Collect. Czech. Chem. Commun., 1953, 18, 151-159, https://doi.org/10.1135/cccc19530151\n\n\nczech_oo42hcks:archive_cccc_5\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__L8awzAxEARfxubdXrok3QL aacid aacid__czech_oo42hcks_records__20240917T175820Z__L8awzAxEARfxubdXrok3QL\naarecord_id:czech_oo42hcks:archive_cccc_5 aarecord_id czech_oo42hcks:archive_cccc_5\nczech_oo42hcks:archive_cccc_5 czech_oo42hcks archive_cccc_5\nczech_oo42hcks_filename:CCCC/19530151.pdf czech_oo42hcks_filename CCCC/19530151.pdf\ndoi:10.1135/cccc19530151 doi 10.1135/cccc19530151\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:journal_article content_type journal_article\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\nyear:1953\n\nE M Vol Collect Czech Chem Commun , 151 159, https org 10 1135 cccc19530151 czech oo42hcks archive cccc 5 czech oo42hcks records 20240917T175820Z L8awzAxEARfxubdXrok3QL czech oo42hcks records 20240917T175820Z L8awzAxEARfxubdXrok3QL aarecord id czech oo42hcks archive cccc 5 aarecord id czech oo42hcks archive cccc 5 czech oo42hcks archive cccc 5 czech oo42hcks archive cccc 5 czech oo42hcks filename CCCC 19530151 pdf czech oo42hcks filename CCCC 19530151 pdf 10 1135 cccc19530151 10 1135 cccc19530151 czech oo42hcks czech oo42hcks content type journal article content type journal article date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17 year 1953",
+				"search_title": "The effect of alloxan on purified muscle phosphorylase",
+				"search_year": "1953"
 			},
 			"source_records": [
 				{
@@ -71721,19 +71782,31 @@
 						},
 						"key": "content_type",
 						"masked_isbn": "",
-						"value": "book_unknown"
+						"value": "journal_article"
 					},
 					{
 						"highlight": false,
 						"info": {
 							"description": "Czech metadata ID.",
-							"label": "Czech metadata ID",
+							"label": "Czech Metadata ID",
 							"url": "",
 							"website": "/datasets/czech_oo42hcks"
 						},
 						"key": "czech_oo42hcks",
 						"masked_isbn": "",
 						"value": "solen_papers_1"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Czech metadata canonical filename.",
+							"label": "Czech Metadata Filename",
+							"url": "",
+							"website": "/datasets/czech_oo42hcks"
+						},
+						"key": "czech_oo42hcks_filename",
+						"masked_isbn": "",
+						"value": "SolenPapers/Solen_uro-200001-0009.pdf"
 					},
 					{
 						"highlight": false,
@@ -71745,12 +71818,22 @@
 						"key": "date_czech_oo42hcks_meta_scrape",
 						"masked_isbn": "",
 						"value": "2024-09-17"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "2000"
 					}
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%20solen_papers_1%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%20solen_papers_1.",
+				"filename": "Z%C3%A1n%C4%9Bty%20prostaty%20--%20MUDr_%20Du%C5%A1an%20F%C3%BCgner1%2C%20MUDr_%20Karel%20Grepl2%20--%20Urologie%20pro%20praxi%2C%20%C4%8D%C3%ADslo%201Obsah%20%C4%8D%C3%ADsla%202000%2C%20%C4%8D%C3%ADslo%201%2C%20--%20solen_papers_1%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Z%C3%A1n%C4%9Bty%20prostaty%20--%20MUDr_%20Du%C5%A1an%20F%C3%BCgner1%2C%20MUDr_%20Karel%20Grepl2%20--%20Urologie%20pro%20praxi%2C%20%C4%8D%C3%ADslo%201Obsah%20%C4%8D%C3%ADsla%202000%2C%20%C4%8D%C3%ADslo%201%2C%20--%20solen_papers_1.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
@@ -71763,19 +71846,27 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "MUDr. Du\u0161an F\u00fcgner1, MUDr. Karel Grepl2",
 					"cover_missing_hue_deg": 66,
 					"cover_url": "",
 					"freeform_fields": [
 						[
 							"2024-09-17",
 							"date open sourced"
+						],
+						[
+							"https://www.urologiepropraxi.cz/artkey/uro-200001-0009_Zanety_prostaty.php",
+							"metadata comments"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "czech_oo42hcks, \ud83d\udcd7 Book (unknown), Czech metadata solen_papers_1}"
+					"meta_information": [
+						"MUDr. Du\u0161an F\u00fcgner1, MUDr. Karel Grepl2",
+						"Urologie pro praxi, \u010d\u00edslo 1Obsah \u010d\u00edsla 2000, \u010d\u00edslo 1, Urolog. pro Praxi, 2000; 1",
+						"Z\u00e1n\u011bty prostaty"
+					],
+					"publisher_and_edition": "Urologie pro praxi, \u010d\u00edslo 1Obsah \u010d\u00edsla 2000, \u010d\u00edslo 1, Urolog. pro Praxi, 2000; 1",
+					"title": "Z\u00e1n\u011bty prostaty",
+					"top_row": "czech_oo42hcks, \ud83d\udcc4 Journal article, Czech metadata solen_papers_1}"
 				},
 				"torrent_paths": []
 			},
@@ -71785,24 +71876,29 @@
 					"date_czech_oo42hcks_meta_scrape": "2024-09-17"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "MUDr. Du\u0161an F\u00fcgner1, MUDr. Karel Grepl2",
 				"classifications_unified": {
 					"collection": [
 						"czech_oo42hcks"
 					],
 					"content_type": [
-						"book_unknown"
+						"journal_article"
 					],
 					"date_czech_oo42hcks_meta_scrape": [
 						"2024-09-17"
+					],
+					"year": [
+						"2000"
 					]
 				},
-				"comments_multiple": [],
-				"content_type_best": "book_unknown",
+				"comments_multiple": [
+					"https://www.urologiepropraxi.cz/artkey/uro-200001-0009_Zanety_prostaty.php"
+				],
+				"content_type_best": "journal_article",
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "Urologie pro praxi, \u010d\u00edslo 1Obsah \u010d\u00edsla 2000, \u010d\u00edslo 1, Urolog. pro Praxi, 2000; 1",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -71821,6 +71917,9 @@
 					],
 					"czech_oo42hcks": [
 						"solen_papers_1"
+					],
+					"czech_oo42hcks_filename": [
+						"SolenPapers/Solen_uro-200001-0009.pdf"
 					]
 				},
 				"ipfs_infos": [],
@@ -71836,9 +71935,9 @@
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "Z\u00e1n\u011bty prostaty",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "2000"
 			},
 			"id": "czech_oo42hcks:solen_papers_1",
 			"indexes": [
@@ -71849,12 +71948,12 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-17",
-				"search_author": "",
+				"search_author": "MUDr. Du\u0161an F\u00fcgner1, MUDr. Karel Grepl2",
 				"search_bulk_torrents": "no_bulk_torrents",
-				"search_content_type": "book_unknown",
-				"search_description_comments": "",
+				"search_content_type": "journal_article",
+				"search_description_comments": "\nhttps://www.urologiepropraxi.cz/artkey/uro-200001-0009_Zanety_prostaty.php",
 				"search_doi": [],
-				"search_edition_varia": "",
+				"search_edition_varia": "Urologie pro praxi, \u010d\u00edslo 1Obsah \u010d\u00edsla 2000, \u010d\u00edslo 1, Urolog. pro Praxi, 2000; 1",
 				"search_extension": "",
 				"search_filesize": 0,
 				"search_isbn13": [],
@@ -71864,10 +71963,10 @@
 				"search_record_sources": [
 					"czech_oo42hcks"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\nczech_oo42hcks:solen_papers_1\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__c67KkGT593DQXyeXjUuvSi aacid aacid__czech_oo42hcks_records__20240917T175820Z__c67KkGT593DQXyeXjUuvSi\naarecord_id:czech_oo42hcks:solen_papers_1 aarecord_id czech_oo42hcks:solen_papers_1\nczech_oo42hcks:solen_papers_1 czech_oo42hcks solen_papers_1\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:book_unknown content_type book_unknown\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\n\nczech oo42hcks solen papers 1 czech oo42hcks records 20240917T175820Z c67KkGT593DQXyeXjUuvSi czech oo42hcks records 20240917T175820Z c67KkGT593DQXyeXjUuvSi aarecord id czech oo42hcks solen papers 1 aarecord id czech oo42hcks solen papers 1 czech oo42hcks solen papers 1 czech oo42hcks solen papers 1 czech oo42hcks czech oo42hcks content type book unknown content type book unknown date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 9950,
+				"search_text": "Z\u00e1n\u011bty prostaty\nMUDr. Du\u0161an F\u00fcgner1, MUDr. Karel Grepl2\nUrologie pro praxi, \u010d\u00edslo 1Obsah \u010d\u00edsla 2000, \u010d\u00edslo 1, Urolog. pro Praxi, 2000; 1\n\n\nczech_oo42hcks:solen_papers_1\n\naacid:aacid__czech_oo42hcks_records__20240917T175820Z__c67KkGT593DQXyeXjUuvSi aacid aacid__czech_oo42hcks_records__20240917T175820Z__c67KkGT593DQXyeXjUuvSi\naarecord_id:czech_oo42hcks:solen_papers_1 aarecord_id czech_oo42hcks:solen_papers_1\nczech_oo42hcks:solen_papers_1 czech_oo42hcks solen_papers_1\nczech_oo42hcks_filename:SolenPapers/Solen_uro-200001-0009.pdf czech_oo42hcks_filename SolenPapers/Solen_uro-200001-0009.pdf\ncollection:czech_oo42hcks collection czech_oo42hcks\ncontent_type:journal_article content_type journal_article\ndate_czech_oo42hcks_meta_scrape:2024-09-17 date_czech_oo42hcks_meta_scrape 2024-09-17\nyear:2000\n\nMUDr MUDr Urolog czech oo42hcks solen papers czech oo42hcks records 20240917T175820Z c67KkGT593DQXyeXjUuvSi czech oo42hcks records 20240917T175820Z c67KkGT593DQXyeXjUuvSi aarecord id czech oo42hcks solen papers aarecord id czech oo42hcks solen papers czech oo42hcks solen papers czech oo42hcks solen papers czech oo42hcks filename SolenPapers Solen uro 200001 0009 pdf czech oo42hcks filename SolenPapers Solen uro 200001 0009 pdf czech oo42hcks czech oo42hcks content type journal article content type journal article date czech oo42hcks meta scrape 2024 09 17 date czech oo42hcks meta scrape 2024 09 17 year 2000",
+				"search_title": "Z\u00e1n\u011bty prostaty",
+				"search_year": "2000"
 			},
 			"source_records": [
 				{

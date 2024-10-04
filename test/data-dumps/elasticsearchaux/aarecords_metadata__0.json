@@ -82162,17 +82162,64 @@
 						"key": "date_cerlalc_meta_scrape",
 						"masked_isbn": "",
 						"value": "2024-09-18"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "IETF language tag.",
+							"label": "Language",
+							"website": "https://en.wikipedia.org/wiki/IETF_language_tag"
+						},
+						"key": "lang",
+						"masked_isbn": "",
+						"value": "es"
+					},
+					{
+						"highlight": false,
+						"info": {
+							"description": "Publication year.",
+							"label": "Year"
+						},
+						"key": "year",
+						"masked_isbn": "",
+						"value": "1998"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-10",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn10",
+						"masked_isbn": "99905-0-000-2",
+						"value": "9990500002"
+					},
+					{
+						"highlight": true,
+						"info": {
+							"description": "",
+							"label": "ISBN-13",
+							"url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s",
+							"website": "https://en.wikipedia.org/wiki/ISBN"
+						},
+						"key": "isbn13",
+						"masked_isbn": "978-99905-0-000-4",
+						"value": "9789990500004"
 					}
 				],
 				"download_urls": [],
 				"fast_partner_urls": [],
-				"filename": "%20--%20cerlalc_bolivia__titulos__1%20--%20Anna%E2%80%99s%20Archive.",
-				"filename_without_annas_archive": "%20--%20cerlalc_bolivia__titulos__1.",
+				"filename": "Manual%20de%20quimioterapia%20antimicrobiana%20--%20Aranda%20Torrelio%2C%20Eduardo%20--%20Murillo%2C%201998-07-30%20--%20Eduardo%20Aranda%20Torrelio%20--%209789990500004%20--%20cerlalc_bolivia__titulos__1%20--%20Anna%E2%80%99s%20Archive.",
+				"filename_without_annas_archive": "Manual%20de%20quimioterapia%20antimicrobiana%20--%20Aranda%20Torrelio%2C%20Eduardo%20--%20Murillo%2C%201998-07-30%20--%20Eduardo%20Aranda%20Torrelio%20--%209789990500004%20--%20cerlalc_bolivia__titulos__1.",
 				"has_aa_downloads": 0,
 				"has_aa_exclusive_downloads": 0,
 				"has_scidb": 0,
 				"ipfs_urls": [],
-				"most_likely_language_names": [],
+				"most_likely_language_names": [
+					"Spanish [es]"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_best_name_only": "",
 				"partner_url_paths": [],
@@ -82180,7 +82227,7 @@
 				"scidb_info": null,
 				"slow_partner_urls": [],
 				"top_box": {
-					"author": "",
+					"author": "Aranda Torrelio, Eduardo",
 					"cover_missing_hue_deg": 108,
 					"cover_url": "",
 					"freeform_fields": [
@@ -82189,10 +82236,15 @@
 							"date open sourced"
 						]
 					],
-					"meta_information": [],
-					"publisher_and_edition": "",
-					"title": "",
-					"top_row": "cerlalc, \ud83d\udcd7 Book (unknown), Cerlalc cerlalc_bolivia__titulos__1}"
+					"meta_information": [
+						"Aranda Torrelio, Eduardo",
+						"Eduardo Aranda Torrelio",
+						"Manual de quimioterapia antimicrobiana",
+						"Murillo, 1998-07-30"
+					],
+					"publisher_and_edition": "Eduardo Aranda Torrelio, Murillo, 1998-07-30",
+					"title": "Manual de quimioterapia antimicrobiana",
+					"top_row": "Spanish [es], cerlalc, \ud83d\udcd7 Book (unknown), Cerlalc cerlalc_bolivia__titulos__1}"
 				},
 				"torrent_paths": []
 			},
@@ -82202,7 +82254,7 @@
 					"date_cerlalc_meta_scrape": "2024-09-18"
 				},
 				"author_additional": [],
-				"author_best": "",
+				"author_best": "Aranda Torrelio, Eduardo",
 				"classifications_unified": {
 					"collection": [
 						"cerlalc"
@@ -82212,6 +82264,12 @@
 					],
 					"date_cerlalc_meta_scrape": [
 						"2024-09-18"
+					],
+					"lang": [
+						"es"
+					],
+					"year": [
+						"1998"
 					]
 				},
 				"comments_multiple": [],
@@ -82219,7 +82277,7 @@
 				"cover_url_additional": [],
 				"cover_url_best": "",
 				"edition_varia_additional": [],
-				"edition_varia_best": "",
+				"edition_varia_best": "Murillo, 1998-07-30",
 				"extension_additional": [],
 				"extension_best": "",
 				"filesize_additional": [],
@@ -82238,24 +82296,34 @@
 					],
 					"cerlalc": [
 						"cerlalc_bolivia__titulos__1"
+					],
+					"isbn10": [
+						"9990500002"
+					],
+					"isbn13": [
+						"9789990500004"
 					]
 				},
 				"ipfs_infos": [],
-				"language_codes": [],
+				"language_codes": [
+					"es"
+				],
 				"language_codes_detected": [],
-				"most_likely_language_codes": [],
+				"most_likely_language_codes": [
+					"es"
+				],
 				"ol_is_primary_linked": false,
 				"original_filename_additional": [],
 				"original_filename_best": "",
 				"problems": [],
 				"publisher_additional": [],
-				"publisher_best": "",
+				"publisher_best": "Eduardo Aranda Torrelio",
 				"stripped_description_additional": [],
 				"stripped_description_best": "",
 				"title_additional": [],
-				"title_best": "",
+				"title_best": "Manual de quimioterapia antimicrobiana",
 				"year_additional": [],
-				"year_best": ""
+				"year_best": "1998"
 			},
 			"id": "cerlalc:cerlalc_bolivia__titulos__1",
 			"indexes": [
@@ -82266,25 +82334,29 @@
 					"meta_explore"
 				],
 				"search_added_date": "2024-09-18",
-				"search_author": "",
+				"search_author": "Aranda Torrelio, Eduardo",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
 				"search_description_comments": "",
 				"search_doi": [],
-				"search_edition_varia": "",
+				"search_edition_varia": "Murillo, 1998-07-30",
 				"search_extension": "",
 				"search_filesize": 0,
-				"search_isbn13": [],
-				"search_most_likely_language_code": [],
+				"search_isbn13": [
+					"9789990500004"
+				],
+				"search_most_likely_language_code": [
+					"es"
+				],
 				"search_original_filename": "",
-				"search_publisher": "",
+				"search_publisher": "Eduardo Aranda Torrelio",
 				"search_record_sources": [
 					"cerlalc"
 				],
-				"search_score_base_rank": 10004,
-				"search_text": "\n\n\n\n\ncerlalc:cerlalc_bolivia__titulos__1\n\naacid:aacid__cerlalc_records__20240918T044206Z__QjJWa9iensHF5DYrSWBVT3 aacid aacid__cerlalc_records__20240918T044206Z__QjJWa9iensHF5DYrSWBVT3\naarecord_id:cerlalc:cerlalc_bolivia__titulos__1 aarecord_id cerlalc:cerlalc_bolivia__titulos__1\ncerlalc:cerlalc_bolivia__titulos__1 cerlalc cerlalc_bolivia__titulos__1\ncollection:cerlalc\ncontent_type:book_unknown content_type book_unknown\ndate_cerlalc_meta_scrape:2024-09-18 date_cerlalc_meta_scrape 2024-09-18\n\nbolivia titulos 1 records 20240918T044206Z QjJWa9iensHF5DYrSWBVT3 records 20240918T044206Z QjJWa9iensHF5DYrSWBVT3 aarecord id bolivia titulos 1 aarecord id bolivia titulos 1 bolivia titulos 1 bolivia titulos 1 collection content type book unknown content type book unknown date meta scrape 2024 09 18 date meta scrape 2024 09 18",
-				"search_title": "",
-				"search_year": ""
+				"search_score_base_rank": 10024,
+				"search_text": "Manual de quimioterapia antimicrobiana\nAranda Torrelio, Eduardo\nMurillo, 1998-07-30\nEduardo Aranda Torrelio\n\ncerlalc:cerlalc_bolivia__titulos__1\n\naacid:aacid__cerlalc_records__20240918T044206Z__QjJWa9iensHF5DYrSWBVT3 aacid aacid__cerlalc_records__20240918T044206Z__QjJWa9iensHF5DYrSWBVT3\naarecord_id:cerlalc:cerlalc_bolivia__titulos__1 aarecord_id cerlalc:cerlalc_bolivia__titulos__1\ncerlalc:cerlalc_bolivia__titulos__1 cerlalc cerlalc_bolivia__titulos__1\nisbn10:9990500002\nisbn13:9789990500004\ncollection:cerlalc\ncontent_type:book_unknown content_type book_unknown\ndate_cerlalc_meta_scrape:2024-09-18 date_cerlalc_meta_scrape 2024-09-18\nlang:es\nyear:1998\n\n1998 07 30 bolivia titulos 1 records 20240918T044206Z QjJWa9iensHF5DYrSWBVT3 records 20240918T044206Z QjJWa9iensHF5DYrSWBVT3 aarecord id bolivia titulos 1 aarecord id bolivia titulos 1 bolivia titulos 1 bolivia titulos 1 isbn10 9990500002 isbn13 9789990500004 collection content type book unknown content type book unknown date meta scrape 2024 09 18 date meta scrape 2024 09 18 lang es year 1998",
+				"search_title": "Manual de quimioterapia antimicrobiana",
+				"search_year": "1998"
 			},
 			"source_records": [
 				{

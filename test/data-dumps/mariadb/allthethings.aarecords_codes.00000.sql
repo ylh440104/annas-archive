@@ -40906,7 +40906,7 @@ INSERT INTO `aarecords_codes` VALUES("content_type:book_unknown","duxiu_ssid:100
 ,("doi:10.1146/annurev.so.18.080192.001345","nexusstc:1040wjyuo9pwa31p5uquwt0wx","nexusstc",40899,19127,101,59)
 ,("doi:10.1146/annurev.so.18.080192.001345","nexusstc_download:1040wjyuo9pwa31p5uquwt0wx","nexusstc_download",40900,19127,14,11)
 ,("doi:10.1385/1592591930","md5:2ee1728013cc3326af7abc91da9e8e55","md5",40901,19128,2253,833)
-,("doi:10.17221/73/2014-JFS","czech_oo42hcks:j_forrest_sci_812","czech_oo42hcks",40902,19129,44,29)
+,("doi:10.17221/73/2014-jfs","czech_oo42hcks:j_forrest_sci_812","czech_oo42hcks",40902,19129,44,29)
 ,("doi:10.3390/curroncol30070478","nexusstc:1aq6gcl3bo1yxavod8lpw1t7h","nexusstc",40903,19130,102,60)
 ,("doi:10.3917/puf.bauer.2012.01","md5:3a662f5921336b88982ceea7169add23","md5",40904,19131,2254,834)
 ,("doi:10.3917/puf.bauer.2012.01","nexusstc:6ct789dk2k58tnntfx1072pqb","nexusstc",40905,19131,103,61)

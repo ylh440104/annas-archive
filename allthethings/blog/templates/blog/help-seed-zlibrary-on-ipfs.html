@@ -3,21 +3,19 @@
 {% block title %}Help seed Z-Library on IPFS{% endblock %}
 
 {% block meta_tags %}
-<meta name="description" content="YOU can help preserve access to this collection." />
+<meta name="description" content="YOU can help preserve access to this collection.">
 <meta name="twitter:card" value="summary">
-<meta property="og:title" content="Help seed Z-Library on IPFS" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="http://annas-archive.li/blog/help-seed-zlibrary-on-ipfs.html" />
-<meta property="og:description" content="YOU can help preserve access to this collection." />
+<meta property="og:title" content="Help seed Z-Library on IPFS">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://annas-archive.li/blog/help-seed-zlibrary-on-ipfs.html">
+<meta property="og:description" content="YOU can help preserve access to this collection.">
 {% endblock %}
 
 {% block body %}
-  <p>
-    Warning: this blog post has been deprecated. We’ve decided that IPFS is not yet ready for prime time. We’ll still link to files on IPFS from Anna’s Archive when possible, but we won’t host it ourselves anymore, nor do we recommend others to mirror using IPFS. Please see our Torrents page if you want to help preserve our collection.
-  </p>
+  <p>{{ gettext('blog.zlib-on-ipfs.deprecated') }}</p>
 
   <div style="opacity: 30%">
-    <h1>Help seed Z-Library on IPFS</h1>
+    <h1>{{ gettext('blog.zlib-on-ipfs.title') }}</h1>
     <p style="font-style: italic">
       annas-archive.li/blog, 2022-11-22
     </p>
@@ -29,6 +27,7 @@
     <h2>Bitswap vs DHT</h2>
 
     <p>
+        <!-- TODO: fix requirement to double-escape entities in translate-html -->
       One source of confusion for us was the difference between <code>ipfs bitswap reprovide</code> and <code>ipfs dht provide -r &lt;root-cid&gt;</code>. The former is much faster, but only seems to contact known peers. The latter is necessary for other peers in the network to discover you in the first place, but does not happen when you initially add the files using <code>ipfs daemon --offline</code> as we were doing. We are still not entirely sure about how all of this works exactly, so we opened a <a href="https://github.com/ipfs/kubo/issues/9429">docs ticket</a> — hopefully we can get this clarified soon!
     </p>
 

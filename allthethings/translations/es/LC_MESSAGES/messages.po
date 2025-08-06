@@ -1,16 +1,15 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-04 21:25+0000\n"
-"PO-Revision-Date: 2025-08-04 21:25+0000\n"
+"PO-Revision-Date: 2025-08-07 10:25+0000\n"
 "Last-Translator: Sofia <sofimanci2112@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.12.2\n"
 
@@ -1208,7 +1207,6 @@ msgstr "Comenzamos con una visualización básica nosotros mismos. En menos de 3
 msgid "blog.all-isbns-winners.opt.all"
 msgstr "Todos los ISBNs"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.md5"
 msgstr "Archivos en el Archivo de Anna"
 
@@ -1255,7 +1253,6 @@ msgstr "OpenLibrary"
 msgid "blog.all-isbns-winners.opt.rgb"
 msgstr "Biblioteca Estatal Rusa"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.trantor"
 msgstr "Biblioteca Imperial de Trantor"
 
@@ -1276,7 +1273,6 @@ msgstr "Por favor, consulte la <a %(all_isbns)s>entrada original del blog</a> pa
 msgid "blog.all-isbns-winner.text6"
 msgstr "Lanzamos un desafío para mejorar esto. Otorgaríamos un premio de $6,000 para el primer lugar, $3,000 para el segundo lugar y $1,000 para el tercer lugar. Debido a la abrumadora respuesta y las increíbles presentaciones, hemos decidido aumentar ligeramente el fondo de premios y otorgar un tercer lugar compartido de $500 cada uno. Los ganadores están a continuación, pero asegúrese de ver todas las presentaciones <a %(annas_archive)s>aquí</a>, o descargar nuestro <a %(a_2025_01_isbn_visualization_files)s>torrent combinado</a>."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first"
 msgstr "Primer lugar $6,000: phiresky"
 
@@ -1284,7 +1280,6 @@ msgstr "Primer lugar $6,000: phiresky"
 msgid "blog.all-isbns-winners.first.text1"
 msgstr "Esta <a %(phiresky_github)s>presentación</a> (<a %(annas_archive_note_2951)s>comentario en Gitlab</a>) es simplemente todo lo que queríamos, ¡y más! Nos gustaron especialmente las opciones de visualización increíblemente flexibles (incluso admitiendo shaders personalizados), pero con una lista completa de preajustes. También nos gustó lo rápido y fluido que es todo, la implementación simple (que ni siquiera tiene un backend), el ingenioso minimapa y la extensa explicación en su <a %(phiresky_github)s>entrada de blog</a>. ¡Increíble trabajo y un ganador bien merecido!"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.second"
 msgstr "Segundo lugar $3,000: hypha"
 
@@ -2184,9 +2179,8 @@ msgstr "¿Cuál sería un área de alto impacto en la que enfocarse? Si vas a pa
 msgid "blog.how-to.projects.domain.why.thinking"
 msgstr "¿Cuáles son las formas únicas en las que estás pensando sobre esto? Podrías tener algunas ideas o enfoques interesantes que otros podrían haber pasado por alto."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.text3"
-msgstr "En nuestro caso, nos preocupaba en particular la preservación a largo plazo de la ciencia. Sabíamos sobre Library Genesis, y cómo se había espejado completamente muchas veces usando torrents. Nos encantó esa idea. Luego, un día, uno de nosotros intentó encontrar algunos libros de texto científicos en Library Genesis, pero no pudo encontrarlos, poniendo en duda cuán completo realmente era. Luego buscamos esos libros de texto en línea y los encontramos en otros lugares, lo que plantó la semilla para nuestro proyecto. Incluso antes de saber sobre la Z-Library, teníamos la idea de no intentar recopilar todos esos libros manualmente, sino de enfocarnos en espejar colecciones existentes y contribuirlas de nuevo a Library Genesis."
+msgstr "En nuestro caso, nos preocupaba especialmente la preservación a largo plazo de la ciencia. Conocíamos Library Genesis y cómo se había replicado completamente muchas veces usando torrents. Nos encantó esa idea. Luego, un día, uno de nosotros intentó encontrar algunos libros de texto científicos en Library Genesis, pero no pudo encontrarlos, lo que puso en duda cuán completa era realmente. Luego buscamos esos libros de texto en línea y los encontramos en otros lugares, lo que plantó la semilla para nuestro proyecto. Incluso antes de conocer Z-Library, teníamos la idea de no intentar recopilar todos esos libros manualmente, sino de centrarnos en replicar colecciones existentes y contribuirlas de nuevo a Library Genesis."
 
 msgid "blog.how-to.projects.target"
 msgstr "2. Selección de objetivo"
@@ -2262,9 +2256,8 @@ msgstr "Fecha de añadido/modificado: para que puedas volver más tarde y descar
 msgid "blog.how-to.projects.metadata.notes"
 msgstr "Descripción, categoría, etiquetas, autores, idioma, etc."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text5"
-msgstr "Normalmente hacemos esto en dos etapas. Primero descargamos los archivos HTML sin procesar, generalmente directamente en MySQL (para evitar muchos archivos pequeños, de lo cual hablamos más abajo). Luego, en un paso separado, revisamos esos archivos HTML y los analizamos en tablas MySQL reales. De esta manera, no tienes que volver a descargar todo desde cero si descubres un error en tu código de análisis, ya que puedes simplemente reprocesar los archivos HTML con el nuevo código. También es a menudo más fácil paralelizar el paso de procesamiento, ahorrando así algo de tiempo (y puedes escribir el código de procesamiento mientras el raspado está en marcha, en lugar de tener que escribir ambos pasos a la vez)."
+msgstr "Normalmente hacemos esto en dos etapas. Primero descargamos los archivos HTML sin procesar, generalmente directamente en MySQL (para evitar muchos archivos pequeños, de los cuales hablamos más abajo). Luego, en un paso separado, revisamos esos archivos HTML y los analizamos en tablas MySQL reales. De esta manera, no tienes que volver a descargar todo desde cero si descubres un error en tu código de análisis, ya que puedes simplemente reprocesar los archivos HTML con el nuevo código. También suele ser más fácil paralelizar el paso de procesamiento, ahorrando así algo de tiempo (y puedes escribir el código de procesamiento mientras se ejecuta la extracción, en lugar de tener que escribir ambos pasos a la vez)."
 
 #, fuzzy
 msgid "blog.how-to.projects.metadata.text6"
@@ -2495,7 +2488,6 @@ msgstr "En tanto Z-Library/Libgen como Open Library hay muchos más libros que I
 msgid "blog.isbndb-dump.text12"
 msgstr "¿Cuántos de esos ISBN son únicos? Esto se ilustra mejor con un diagrama de Venn:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text13"
 msgstr "Para ser más precisos:"
 
@@ -2566,7 +2558,6 @@ msgstr "¿Por qué nos importan tanto los artículos y los libros? Dejemos de la
 msgid "blog.critical-window.priorities.text2"
 msgstr "Por megabyte de almacenamiento, el texto escrito almacena la mayor cantidad de información de todos los medios. Aunque nos importa tanto el conocimiento como la cultura, nos importa más el primero. En general, encontramos una jerarquía de densidad de información e importancia de la preservación que se ve aproximadamente así:"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.papers"
 msgstr "Artículos académicos, revistas, informes"
 
@@ -2589,7 +2580,6 @@ msgstr "Datos de medición como mediciones científicas, datos económicos, info
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "Sitios web de ciencia e ingeniería, discusiones en línea"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Revistas de no ficción, periódicos, manuales"
 
@@ -2682,7 +2672,6 @@ msgstr "El código puede ser de código abierto en Github, pero Github en su tot
 msgid "blog.critical-window.shadowlib.example.reddit"
 msgstr "Reddit es gratuito de usar, pero recientemente ha implementado medidas estrictas contra el raspado, a raíz del entrenamiento de LLM hambriento de datos (más sobre eso más adelante)"
 
-#, fuzzy
 msgid "blog.critical-window.copies"
 msgstr "Una multiplicación de copias"
 
@@ -2958,7 +2947,6 @@ msgstr "Servidor proxy: Varnish."
 msgid "blog.how-to-run.tools.management"
 msgstr "Gestión de servidores: Ansible, Checkmk, UFW."
 
-#, fuzzy
 msgid "blog.how-to-run.tools.dev"
 msgstr "Desarrollo: Gitlab, Weblate, Zulip."
 
@@ -3541,11 +3529,9 @@ msgstr "Registro de metadatos DuXiu SSID %(id)s"
 msgid "page.md5.header.meta_cadal_ssno"
 msgstr "Registro de metadatos CADAL SSNO %(id)s"
 
-#, fuzzy
 msgid "page.md5.header.meta_magzdb_id"
 msgstr "Registro de metadatos de MagzDB ID %(id)s"
 
-#, fuzzy
 msgid "page.md5.header.meta_nexus_stc_id"
 msgstr "Registro de metadatos de Nexus/STC ID %(id)s"
 
@@ -3670,7 +3656,6 @@ msgstr "(podría requerir <a %(a_browser)s>verificación del navegador</a> - ¡d
 msgid "page.md5.box.download.after_downloading"
 msgstr "Después de descargar:"
 
-#, fuzzy
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Abrir en nuestro visor"
 
@@ -3690,7 +3675,6 @@ msgstr "Todas las opciones de descarga tienen el mismo archivo, y deberían ser 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Para archivos grandes, recomendamos usar un gestor de descargas para evitar interrupciones."
 
-#, fuzzy
 msgid "page.md5.box.download.dl_managers.links"
 msgstr "Gestores de descargas recomendados: %(links)s"
 
@@ -3698,11 +3682,9 @@ msgstr "Gestores de descargas recomendados: %(links)s"
 msgid "page.md5.box.download.readers"
 msgstr "Necesitará un lector de ebooks o PDF para abrir el archivo, dependiendo del formato del archivo."
 
-#, fuzzy
 msgid "page.md5.box.download.readers.links"
 msgstr "Lectores de ebooks recomendados: %(links)s"
 
-#, fuzzy
 msgid "page.md5.box.download.aa_viewer"
 msgstr "Visor en línea de Archivo de Anna"
 
@@ -3710,7 +3692,6 @@ msgstr "Visor en línea de Archivo de Anna"
 msgid "page.md5.box.download.conversion"
 msgstr "Utilice herramientas en línea para convertir entre formatos."
 
-#, fuzzy
 msgid "page.md5.box.download.conversion.links"
 msgstr "Herramientas de conversión recomendadas: %(links)s"
 
@@ -3721,15 +3702,12 @@ msgstr "Puede enviar archivos PDF y EPUB a su Kindle o Kobo eReader."
 msgid "page.md5.box.download.sendtokindle.links"
 msgstr "Herramientas recomendadas: %(links)s"
 
-#, fuzzy
 msgid "page.md5.box.download.link.send_to_kindle"
 msgstr "“Enviar a Kindle” de Amazon"
 
-#, fuzzy
 msgid "page.md5.box.download.link.send_to_kobokindle"
 msgstr "“Enviar a Kobo/Kindle” de djazz"
 
-#, fuzzy
 msgid "page.md5.box.download.support"
 msgstr "Apoya a los autores y bibliotecas"
 
@@ -4310,7 +4288,6 @@ msgstr "Última actualización: %(date)s"
 msgid "page.datasets.common.aa_torrents"
 msgstr "Torrents por Anna’s Archive"
 
-#, fuzzy
 msgid "page.datasets.common.aa_example_record"
 msgstr "Ejemplo de registro en Anna’s Archive"
 
@@ -4370,7 +4347,6 @@ msgstr "La Agencia Internacional del ISBN publica regularmente los rangos que ha
 msgid "page.datasets.isbn_ranges.resources"
 msgstr "Recursos"
 
-#, fuzzy
 msgid "page.datasets.isbn_ranges.last_updated"
 msgstr "Última actualización: %(isbn_country_date)s (%(link)s)"
 
@@ -4426,15 +4402,12 @@ msgstr "Tenga en cuenta que los archivos torrent que se refieren a “libgen.is�
 msgid "page.datasets.libgen_li.description6"
 msgstr "Un recurso útil para usar los metadatos es <a %(a_href)s>esta página</a>."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.fiction_torrents"
 msgstr "Torrents de ficción en el Archivo de Anna"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.comics_torrents"
 msgstr "Torrents de cómics en el Archivo de Anna"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.magazines_torrents"
 msgstr "Torrents de revistas en el Archivo de Anna"
 
@@ -4508,18 +4481,15 @@ msgstr "Un recurso útil para usar los metadatos es <a %(a_metadata)s>esta pági
 msgid "page.datasets.libgen_rs.description.new_torrents"
 msgstr "A partir de 2024-03, se están publicando nuevos torrents en <a %(a_href)s>este hilo del foro</a> (bloquea rangos de IP, puede ser necesario usar VPN)."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.nonfiction_torrents"
 msgstr "Torrents de no ficción en el Archivo de Anna"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.fiction_torrents"
 msgstr "Torrents de ficción en el Archivo de Anna"
 
 msgid "page.datasets.libgen_rs.link_metadata"
 msgstr "Metadatos de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_metadata_fields"
 msgstr "Información de los campos de metadatos de Libgen.rs"
 
@@ -4551,11 +4521,9 @@ msgstr "Lanzamiento 1 (%(date)s)"
 msgid "page.datasets.libgen_rs.release1.intro"
 msgstr "Este <a %(blog_post)s>primer lanzamiento</a> es bastante pequeño: alrededor de 300GB de portadas de libros del fork de Libgen.rs, tanto de ficción como de no ficción. Están organizados de la misma manera en que aparecen en libgen.rs, por ejemplo:"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.nonfiction"
 msgstr "%(example)s para un libro de no ficción."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.fiction"
 msgstr "%(example)s para un libro de ficción."
 
@@ -4570,7 +4538,6 @@ msgstr "OCLC (WorldCat)"
 msgid "page.datasets.worldcat.description"
 msgstr "<a %(a_worldcat)s>WorldCat</a> es una base de datos propietaria de la organización sin fines de lucro <a %(a_oclc)s>OCLC</a>, que agrega registros de metadatos de bibliotecas de todo el mundo. Es probable que sea la colección de metadatos de bibliotecas más grande del mundo."
 
-#, fuzzy
 msgid "page.datasets.worldcat.description2.label"
 msgstr "Octubre de 2023, lanzamiento inicial:"
 
@@ -4578,9 +4545,8 @@ msgstr "Octubre de 2023, lanzamiento inicial:"
 msgid "page.datasets.worldcat.description2"
 msgstr "En octubre de 2023 <a %(a_scrape)s>lanzamos</a> una recopilación exhaustiva de la base de datos OCLC (WorldCat), en el <a %(a_aac)s>formato de Contenedores del Archivo de Anna</a>."
 
-#, fuzzy
 msgid "page.datasets.worldcat.torrents"
-msgstr "Torrents por el Archivo de Anna"
+msgstr "Torrents por Anna’s Archive"
 
 #, fuzzy
 msgid "page.datasets.worldcat.blog_announcement"
@@ -4630,7 +4596,6 @@ msgstr "Usamos los metadatos de Sci-Hub proporcionados por <a %(a_libgen_li)s>Li
 msgid "page.datasets.scihub.description4"
 msgstr "Tenga en cuenta que los torrents “smarch” están <a %(a_smarch)s>obsoletos</a> y por lo tanto no se incluyen en nuestra lista de torrents."
 
-#, fuzzy
 msgid "page.datasets.scihub.aa_torrents"
 msgstr "Torrents en el Archivo de Anna"
 
@@ -4652,9 +4617,8 @@ msgstr "Página de Wikipedia"
 msgid "page.datasets.scihub.link_podcast"
 msgstr "Entrevista de podcast"
 
-#, fuzzy
 msgid "page.datasets.upload.title"
-msgstr "Subidas al Archivo de Anna"
+msgstr "Subidas a Archivo de Anna"
 
 #, fuzzy
 msgid "page.datasets.upload.overview"
@@ -4816,9 +4780,8 @@ msgstr "Sub-sub-colecciones (representadas como directorios) del voluntario “w
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Archivos restantes de DuXiu del voluntario <q>woz9ts</q>, que no estaban en el formato propietario PDG de DuXiu (aún por convertir a PDF)."
 
-#, fuzzy
 msgid "page.datasets.upload.aa_torrents"
-msgstr "Torrents por el Archivo de Anna"
+msgstr "Torrents por Anna’s Archive"
 
 msgid "page.datasets.zlib.title"
 msgstr "Extracción de Z-Library"
@@ -4951,9 +4914,8 @@ msgstr "<strong>Actualización %(date)s:</strong> Hicimos la mayoría de nuestro
 msgid "page.datasets.zlib.historical.release2.description5.update2"
 msgstr "<strong>Actualización %(date)s:</strong> Todavía había demasiados archivos, así que los empaquetamos en archivos tar y lanzamos nuevos torrents nuevamente."
 
-#, fuzzy
 msgid "page.datasets.zlib.historical.release2.addendum.title"
-msgstr "Addendum del Lanzamiento 2 (%(date)s)"
+msgstr "Adenda de la versión 2 (%(date)s)"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.addendum.description1"
@@ -5158,7 +5120,6 @@ msgstr "<strong>Android:</strong> Haz clic en el menú de tres puntos en la part
 msgid "page.faq.mobile.ios"
 msgstr "<strong>iOS:</strong> Haz clic en el botón “Compartir” en la parte inferior y selecciona “Agregar a la pantalla de inicio”."
 
-#, fuzzy
 msgid "page.faq.api.title"
 msgstr "¿Tienen una API?"
 
@@ -5197,7 +5158,6 @@ msgstr "Sí, consulta la página de <a %(a_llm)s>datos de LLM</a>."
 msgid "page.faq.torrents.q3"
 msgstr "¿Puedo descargar solo un subconjunto de los archivos, como un idioma o tema en particular?"
 
-#, fuzzy
 msgid "page.faq.torrents.a3_short_answer"
 msgstr "Respuesta corta: no fácilmente."
 
@@ -5341,7 +5301,6 @@ msgstr "¿Quién es Anna?"
 msgid "page.faq.anna.text1"
 msgstr "¡Tú eres Anna!"
 
-#, fuzzy
 msgid "page.faq.favorite.title"
 msgstr "¿Cuáles son tus libros favoritos?"
 

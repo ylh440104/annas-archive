@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-14 06:23+0000\n"
+"PO-Revision-Date: 2025-08-14 06:23+0000\n"
+"Last-Translator: Amy Chen <amyvoice@163.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.12.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [%(websites)s]."
 
@@ -1654,24 +1670,20 @@ msgstr "現在取り組んでいる内容の一部をご紹介すると、最近
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM「仮想化」は23行で実装され、派手なライブラリは不要です！限られた時間で解決すべき実際の問題があるときに、こうした迅速で実用的なコードが生まれます。現在、遅いデバイスでも検索がうまく機能するとの報告があります！"
 
-#, fuzzy
 msgid "blog.annas-update-2022.open-source.text4"
-msgstr "もう一つの大きな取り組みは、データベースの構築を自動化することでした。ローンチ時には、異なるソースを無計画にまとめていました。今ではそれらを更新し続けたいので、2つのLibrary Genesisフォークから新しいmetadataをダウンロードし、それらを統合するスクリプトをいくつか書きました。目標は、私たちのアーカイブに役立つだけでなく、シャドウライブラリmetadataを扱いたい人々にとっても簡単にすることです。目標は、すべての種類の興味深いmetadataが利用可能なJupyterノートブックを作成し、<a %(blog)s>ISBNの何パーセントが永遠に保存されるか</a>を調べるような研究をさらに行うことです。"
+msgstr "もう一つの大きな取り組みは、データベースの構築を自動化することでした。ローンチを行う時には、異なるソースを無計画にまとめていました。今ではそれらを更新し続けたいので、2つのLibrary Genesisフォークから新しいmetadataをダウンロードし、それらを統合するスクリプトをいくつか書きました。目標は、私たちのアーカイブに役立つだけでなく、シャドウライブラリmetadataを扱いたい人々にとっても簡単にすることです。目標は、すべての種類の興味深いmetadataが利用可能なJupyterノートブックを作成し、<a %(blog)s>ISBNの何パーセントが永遠に保存されるか</a>を調べるような研究をさらに行うことです。"
 
-#, fuzzy
 msgid "blog.annas-update-2022.open-source.text5"
-msgstr "最後に、寄付システムを刷新しました。クレジットカードを使用して、暗号通貨について何も知らなくても、直接私たちの暗号ウォレットにお金を入金できるようになりました。これが実際にどれだけうまく機能するかを引き続き監視しますが、これは大きな進展です。"
+msgstr "最後に、寄付システムを刷新しました。クレジットカードを使用して、暗号通貨について何も知らなくても、直接私たちの暗号ウォレットにお金を入金できるようになっています。これが実際にどれだけうまく機能するかを引き続き監視しますが、とても大きな進展です。"
 
 msgid "blog.annas-update-2022.es"
 msgstr "ElasticSearchへの切り替え"
 
-#, fuzzy
 msgid "blog.annas-update-2022.es.text1"
-msgstr "私たちの<a %(annas_archive)s>チケット</a>の一つは、検索システムに関する問題の寄せ集めでした。すべてのデータをMySQLに持っていたので、MySQLの全文検索を使用しました。しかし、それには限界がありました："
+msgstr "私たちの<a %(annas_archive)s>チケット</a>の一つは、検索システムに関する問題の寄せ集めでした。すべてのデータをMySQLが持っていたので、MySQLの全文検索を使用しました。しかし、それには限界がありました："
 
-#, fuzzy
 msgid "blog.annas-update-2022.es.problem1"
-msgstr "一部のクエリは非常に時間がかかり、すべてのオープン接続を占有するほどでした。"
+msgstr "一部のクエリは非常に時間がかかり、すべてのオープン接続を使ってしまうほどでした。"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.problem2"
@@ -1679,19 +1691,18 @@ msgstr "デフォルトではMySQLには最小単語長があり、インデッ�
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.problem3"
-msgstr "検索はメモリに完全にロードされたときにのみやや速く、これを実行するためにより高価なマシンを取得し、起動時にインデックスをプリロードするためのいくつかのコマンドが必要でした。"
+msgstr "検索はメモリに完全にロードされたときのみやや速く、これを実行するためにより高価なマシンを手に入れ、起動時にインデックスをプリロードするためのいくつかのコマンドが必要でした。"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.problem4"
 msgstr "新しい機能を構築するために簡単に拡張することはできませんでした。例えば、非空白言語の<a %(wikipedia_cjk_characters)s>トークン化の改善</a>、フィルタリング/ファセット化、ソート、「もしかして」提案、オートコンプリートなどです。"
 
-#, fuzzy
 msgid "blog.annas-update-2022.es.text2"
-msgstr "多くの専門家と話した後、ElasticSearchに決定しました。完璧ではありません（デフォルトの「もしかして」提案とオートコンプリート機能はひどいです）が、全体的にはMySQLよりも検索においてはるかに良いです。ミッションクリティカルなデータに使用することにはまだ<a %(youtube)s>あまり乗り気ではありません</a>が（多くの<a %(elastic_co)s>進展</a>がありましたが）、全体的にはこの切り替えに非常に満足しています。"
+msgstr "多くの専門家と話した後、ElasticSearchに決定しました。方法は完璧ではありません（デフォルトの「もしかして」提案とオートコンプリート機能はひどいです）が、全体的にはMySQLよりも検索においてはるかに良いです。ミッションクリティカルなデータに使用することにはまだ<a %(youtube)s>あまり乗り気ではありません</a>が（多くの<a %(elastic_co)s>進展</a>がありましたが）、全体的にはこの切り替えに非常に満足しています。"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.text3"
-msgstr "現在のところ、より高速な検索、より良い言語サポート、より良い関連性のあるソート、異なるソートオプション、言語/書籍タイプ/ファイルタイプでのフィルタリングを実装しました。どのように機能するか興味がある場合は、<a %(annas_archive_l140)s>こちらを</a> <a %(annas_archive_l1115)s>ご覧</a> <a %(annas_archive_l1635)s>ください</a>。かなりアクセスしやすいですが、もう少しコメントが必要かもしれません…"
+msgstr "現在のところ、より高速な検索、より良い言語サポート、より良い関連性のあるソート、異なるソートオプション、言語/書籍タイプ/ファイルタイプでのフィルタリングを実装しました。どのように機能するか興味がありましたら、<a %(annas_archive_l140)s>こちらを</a> <a %(annas_archive_l1115)s>ご覧</a> <a %(annas_archive_l1635)s>ください</a>。かなりアクセスしやすいですが、もう少し意見が必要かもしれません…"
 
 #, fuzzy
 msgid "blog.annas-update-2022.covers"
@@ -1777,11 +1788,11 @@ msgstr "分析"
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.text1"
-msgstr "95TBがストレージクラスターに投入されると、そこに何があるのかを理解しようとします…重複を削除するなどしてサイズを少しでも減らせるかどうか分析しました。以下は私たちの発見の一部です："
+msgstr "95TBがストレージクラスターに投入されると、そこに何があるのかを理解しようとします…重複を削除するなどしてサイズを少しでも減らせられるかを分析しました。以下は私たちの発見の一部です："
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item1"
-msgstr "意味的な重複（同じ本の異なるスキャン）は理論的にはフィルタリング可能ですが、難しいです。コミックを手動で見ていると、誤検出が多すぎました。"
+msgstr "意味的な重複（同じ本の異なるスキャン）は理論的にはフィルタリング可能ですが、難しいです。コミックを手動で確認していると、誤検出がたくさん出てきました。"
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
 msgstr "MD5による純粋な重複もいくつかあり、これは比較的無駄ですが、それをフィルタリングしても約1%% inの節約にしかなりません。この規模ではそれでも約1TBですが、この規模では1TBはあまり重要ではありません。このプロセスでデータを誤って破壊するリスクを冒したくありません。"
@@ -1792,7 +1803,7 @@ msgstr "私たちは、コミックを原作とした映画のような、書籍
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item4"
-msgstr "最終的に、コレクションから削除できるものは数パーセントしか節約できませんでした。そして、私たちはデータホーダーであり、これをミラーリングする人々もデータホーダーであることを思い出しました。「削除って何のこと？！」 :)"
+msgstr "最終的に、コレクションから削除できたものはたった数パーセントしか節約できなかった。そして、私たちはデータホーダーであり、これをミラーリングする人々もデータホーダーであることを思い出しました。「削除って何のこと？！」 :)"
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.text2"
@@ -2000,7 +2011,7 @@ msgstr "どのようなスキルを持っていて、それをどのように活
 
 #, fuzzy
 msgid "blog.how-to.projects.domain.why.time"
-msgstr "これにどれくらいの時間を割けますか？私たちのアドバイスは、小さく始めて、慣れてきたら大きなプロジェクトに取り組むことですが、すべてを消費することもあります。"
+msgstr "これにどれくらいの時間を割けますか？私たちのアドバイスは、始めは小さく、慣れてきたら大きなプロジェクトに取り組むことですが、すべてを消費することもあります。"
 
 #, fuzzy
 msgid "blog.how-to.projects.domain.why.target"
@@ -6820,4 +6831,3 @@ msgstr "次へ"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
-

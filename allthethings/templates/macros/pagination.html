@@ -5,7 +5,7 @@
       window.pagination_code_loaded = true;
       document.addEventListener("keydown", e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (/^(?:input|textarea|select|button)$/i.test(e.target.tagName)) return;
+        if ((e.target.tagName.toLowerCase() == 'input' && ['text','search'].includes(e.target.type.toLowerCase())) || (e.target.tagName.toLowerCase() == 'textarea')) return;
         if (e.key === "<") {
           const el = document.querySelector('.js-pagination-prev-page');
           if (el) { el.click(); }

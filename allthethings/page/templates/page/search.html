@@ -53,75 +53,7 @@
   <form action="/search" method="get" role="search" class="js-search-form" onsubmit="for (el of document.querySelectorAll('.js-spinner')) { el.classList.remove('hidden'); }">
     <input type="hidden" name="index" value="{{ search_dict.search_index_short }}" class="js-search-form-index">
     <input type="hidden" name="page" value="1">
-
-    <div class="flex flex-wrap mb-1 text-black/64" role="tablist" aria-label="file tabs">
-      <a href="/search?q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == '' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.download') }} <span class="js-search-tab-count-aarecords"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-      <a href="/search?index=journals&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'journals' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.journals') }} <span class="js-search-tab-count-aarecords_journals"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-      <a href="/search?index=digital_lending&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'digital_lending' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.digital_lending') }} <span class="js-search-tab-count-aarecords_digital_lending"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-      <a href="/search?index=meta&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'meta' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.metadata') }} <span class="js-search-tab-count-aarecords_metadata"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-    </div>
-
-    <script>
-      fetch('/dyn/search_counts?q={{ search_input | urlencode }}').then(function(response) { return response.json() }).then(function(json) {
-        document.querySelector('.js-search-tab-count-aarecords').innerText = json.aarecords.value != -1 ? `(${json.aarecords.timed_out ? '~' : ''}${json.aarecords.value_formatted}${json.aarecords.relation == 'gte' ? '+' : ''})` : '';
-        document.querySelector('.js-search-tab-count-aarecords_journals').innerText = json.aarecords_journals.value != -1 ? `(${json.aarecords_journals.timed_out ? '~' : ''}${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''})` : '';
-        document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = json.aarecords_digital_lending.value != -1 ? `(${json.aarecords_digital_lending.timed_out ? '~' : ''}${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''})` : '';
-        document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `(${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''})` : '';
-
-        if (json.aarecords_journals.value > 0) {
-          for (el of document.querySelectorAll('.js-not-found-additional')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-journals')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-journals-count')) {
-            el.innerText = `${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''}`
-          }
-        } else if (json.aarecords_digital_lending.value > 0) {
-          for (el of document.querySelectorAll('.js-not-found-additional')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-digital_lending')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-digital_lending-count')) {
-            el.innerText = `${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''}`
-          }
-        } else if (json.aarecords_metadata.value > 0) {
-          for (el of document.querySelectorAll('.js-not-found-additional')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-meta')) {
-            el.classList.remove('hidden');
-          }
-          for (el of document.querySelectorAll('.js-not-found-meta-count')) {
-            el.innerText = `${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''}`
-          }
-        }
-      })
-    </script>
-
-    <div class="flex mb-2 items-center">
-      <a href="#" class="custom-a sm:hidden text-lg mr-2 opacity-50 hover:opacity-100" alt="Filter settings" title="Filter settings" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'"><span class="icon-[mingcute--settings-6-line]"></span></a>
-      <input type="search" name="q" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" class="js-slash-focus js-search-main-input grow bg-black/6.7 px-2 py-1 mr-2 rounded" {% if search_input == '' %}autofocus{% endif %}>
-      <script>
-        (function() {
-          const searchEl = document.querySelector('.js-search-main-input');
-          function updateSearchTabs() {
-            for (var el of document.querySelectorAll('.js-search-top-tab')) { 
-              el.href = el.href.substr(0, el.href.indexOf('q=')) + 'q=' + searchEl.value;
-            }
-          }
-          searchEl.addEventListener('change', updateSearchTabs);
-          searchEl.addEventListener('keydown', updateSearchTabs);
-          searchEl.addEventListener('keyup', updateSearchTabs);
-          updateSearchTabs();
-        })();
-      </script>
-      <button class="sm:hidden px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600" type="submit">{{ gettext('common.search.submit') }}</button>
-      <span class="sm:hidden"><span class="js-spinner hidden opacity-50 mb-[-0px] ml-2 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span></span>
-    </div>
+    <button type="submit" class="hidden"></button>
 
     <div class="flex w-full">
       <div aria-labelledby="{{ gettext('page.search.search_settings') }}" class="max-sm:hidden sm:text-sm max-sm:cursor-pointer js-search-filter-settings max-sm:fixed max-sm:top-0 max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:z-[999999999] max-sm:bg-[rgba(230,230,230,0.7)] max-sm:p-4 sm:w-1/4 sm:max-w-[240px] sm:shrink-0 md:pr-6 sm:pr-3" onclick="if(event.target === event.currentTarget) { event.preventDefault(); event.stopPropagation(); document.querySelector('.js-search-filter-settings').classList.add('max-sm:hidden'); document.body.style.overflow = 'unset' }">
@@ -129,12 +61,9 @@
           <div class="flex justify-between items-center mb-4 sm:hidden">
             <div class="font-bold text-lg">{{ gettext('page.search.search_settings') }}</div>
             <div class="">
-              <button class="opacity-50 focus:opacity-80 hover:opacity-100" type="submit" onclick="event.preventDefault(); event.stopPropagation(); document.querySelector('.js-search-filter-settings').classList.add('max-sm:hidden'); document.body.style.overflow = 'unset'">✕</button>
+              <button class="opacity-50 focus:opacity-80 hover:opacity-100" onclick="event.preventDefault(); event.stopPropagation(); document.querySelector('.js-search-filter-settings').classList.add('max-sm:hidden'); document.body.style.overflow = 'unset'">✕</button>
             </div>
           </div>
-
-          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600 mb-4" type="submit">{{ gettext('page.search.submit') }}</button>
-          <span class="js-spinner hidden opacity-50 mb-[-5px] ml-1 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
 
           {% if search_dict.had_primary_es_timeout and search_dict.max_search_aarecords_reached %}
             <div class="mb-4 text-xs text-gray-500">
@@ -146,11 +75,17 @@
             </div>
           {% endif %}
 
-          <div class="font-bold mb-1">{{ gettext('page.search.filters.display.header') }}</div>
+          <div class="font-bold mb-1">{{ gettext('page.search.filters.order_by.header') }}</div>
           <div>
-            <select class="pr-8 mb-4 bg-black/6.7 px-2 py-1 rounded max-w-full" name="display">
-              <option value="">{{ gettext('page.search.filters.display.list') }}</option>
-              <option value="table" {% if search_dict.display_value == 'table' %}selected{% endif %}>{{ gettext('page.search.filters.display.table') }}</option>
+            <select class="pr-8 mb-4 bg-black/6.7 px-2 py-1 rounded max-w-full" name="sort">
+              <option value="">{{ gettext('page.search.filters.sorting.most_relevant') }}</option>
+              <option value="newest" {% if search_dict.sort_value == 'newest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.newest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span></option>
+              <option value="oldest" {% if search_dict.sort_value == 'oldest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span></option>
+              <option value="largest" {% if search_dict.sort_value == 'largest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.largest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span></option>
+              <option value="smallest" {% if search_dict.sort_value == 'smallest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.smallest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span></option>
+              <option value="newest_added" {% if search_dict.sort_value == 'newest_added' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.newest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span></option>
+              <option value="oldest_added" {% if search_dict.sort_value == 'oldest_added' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span></option>
+              <option value="random" {% if search_dict.sort_value == 'random' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.random') }}</option>
             </select>
           </div>
 
@@ -261,17 +196,11 @@
             </div>
           {% endif %}
 
-          <div class="font-bold mb-1">{{ gettext('page.search.filters.order_by.header') }}</div>
+          <div class="font-bold mb-1">{{ gettext('page.search.filters.display.header') }}</div>
           <div>
-            <select class="pr-8 mb-4 bg-black/6.7 px-2 py-1 rounded max-w-full" name="sort">
-              <option value="">{{ gettext('page.search.filters.sorting.most_relevant') }}</option>
-              <option value="newest" {% if search_dict.sort_value == 'newest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.newest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span></option>
-              <option value="oldest" {% if search_dict.sort_value == 'oldest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span></option>
-              <option value="largest" {% if search_dict.sort_value == 'largest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.largest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span></option>
-              <option value="smallest" {% if search_dict.sort_value == 'smallest' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.smallest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span></option>
-              <option value="newest_added" {% if search_dict.sort_value == 'newest_added' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.newest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span></option>
-              <option value="oldest_added" {% if search_dict.sort_value == 'oldest_added' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-sm text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span></option>
-              <option value="random" {% if search_dict.sort_value == 'random' %}selected{% endif %}>{{ gettext('page.search.filters.sorting.random') }}</option>
+            <select class="pr-8 mb-4 bg-black/6.7 px-2 py-1 rounded max-w-full" name="display">
+              <option value="">{{ gettext('page.search.filters.display.list') }}</option>
+              <option value="table" {% if search_dict.display_value == 'table' %}selected{% endif %}>{{ gettext('page.search.filters.display.table') }}</option>
             </select>
           </div>
           
@@ -281,12 +210,23 @@
           {% if g.last_data_refresh_date %}
             <div class="mt-4 mb-2" style="font-size: 90%; color: #555">{{ gettext('page.search.header.update_info', last_data_refresh_date=(g.last_data_refresh_date | dateformat('long')), link_open_tag=('<a href="/datasets">' | safe)) }}</div>
 
-            <div class="mt-4 mb-2" style="font-size: 90%; color: #555">{{ gettext('page.search.header.codes_explorer', a_href=(' href=\"/member_codes\"' | safe) ) }}</div>
+            <div class="mt-4 mb-2 hidden" style="font-size: 90%; color: #555">{{ gettext('page.search.header.codes_explorer', a_href=(' href=\"/member_codes\"' | safe) ) }}</div>
           {% endif %}
         </div>
       </div>
 
       <div class="min-w-[0] w-full">
+        <div class="flex mb-2 items-center">
+          <input type="search" tabindex="0" name="q" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" class="js-slash-focus js-search-main-input grow bg-black/6.7 px-2 py-1 mr-2 rounded" {% if search_input == '' %}autofocus{% endif %}>
+          <span class="js-spinner hidden opacity-50 mb-[-0px] mr-2 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
+          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600" type="submit">{{ gettext('common.search.submit') }}</button>
+        </div>
+
+        <!-- TODO:TRANSLATE -->
+        <div class="sm:hidden mb-1">
+          <a href="#" class="custom-a text-xs mr-2 bg-[#777] hover:bg-[#999] text-white font-bold py-1 px-3 rounded shadow" alt="Search settings" title="Search settings" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'"><span class="icon-[mingcute--settings-6-line] text-lg align-[-4px]"></span> Search settings</a>
+        </div>
+
         <div class="text-xs flex flex-wrap mb-4">
           {% macro search_badge() -%}
             <a href="#" class="sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60 hover:opacity-80 aria-selected:opacity-100 custom-a" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'">{{ caller() }}</a><span class="max-sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60">{{ caller() }}</span>
@@ -334,6 +274,69 @@
             {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.language.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_most_likely_language_code | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
           {% endif %}
         </div>
+
+        <div class="flex flex-wrap mb-1 text-black/64" role="tablist" aria-label="file tabs">
+          <a href="/search?q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == '' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.download') }} <span class="js-search-tab-count-aarecords"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+          <a href="/search?index=journals&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'journals' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.journals') }} <span class="js-search-tab-count-aarecords_journals"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+          <a href="/search?index=digital_lending&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'digital_lending' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.digital_lending') }} <span class="js-search-tab-count-aarecords_digital_lending"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+          <a href="/search?index=meta&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'meta' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.metadata') }} <span class="js-search-tab-count-aarecords_metadata"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+        </div>
+
+        <script>
+            (function() {
+              const searchEl = document.querySelector('.js-search-main-input');
+              function updateSearchTabs() {
+                for (var el of document.querySelectorAll('.js-search-top-tab')) { 
+                  el.href = el.href.substr(0, el.href.indexOf('q=')) + 'q=' + searchEl.value;
+                }
+              }
+              searchEl.addEventListener('change', updateSearchTabs);
+              searchEl.addEventListener('keydown', updateSearchTabs);
+              searchEl.addEventListener('keyup', updateSearchTabs);
+              updateSearchTabs();
+            })();
+          </script>
+
+        <script>
+          fetch('/dyn/search_counts?q={{ search_input | urlencode }}').then(function(response) { return response.json() }).then(function(json) {
+            document.querySelector('.js-search-tab-count-aarecords').innerText = json.aarecords.value != -1 ? `(${json.aarecords.timed_out ? '~' : ''}${json.aarecords.value_formatted}${json.aarecords.relation == 'gte' ? '+' : ''})` : '';
+            document.querySelector('.js-search-tab-count-aarecords_journals').innerText = json.aarecords_journals.value != -1 ? `(${json.aarecords_journals.timed_out ? '~' : ''}${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''})` : '';
+            document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = json.aarecords_digital_lending.value != -1 ? `(${json.aarecords_digital_lending.timed_out ? '~' : ''}${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''})` : '';
+            document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `(${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''})` : '';
+
+            if (json.aarecords_journals.value > 0) {
+              for (el of document.querySelectorAll('.js-not-found-additional')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-journals')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-journals-count')) {
+                el.innerText = `${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''}`
+              }
+            } else if (json.aarecords_digital_lending.value > 0) {
+              for (el of document.querySelectorAll('.js-not-found-additional')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-digital_lending')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-digital_lending-count')) {
+                el.innerText = `${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''}`
+              }
+            } else if (json.aarecords_metadata.value > 0) {
+              for (el of document.querySelectorAll('.js-not-found-additional')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-meta')) {
+                el.classList.remove('hidden');
+              }
+              for (el of document.querySelectorAll('.js-not-found-meta-count')) {
+                el.innerText = `${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''}`
+              }
+            }
+          })
+        </script>
 
         {% if ((search_input | length) == 0) and ((search_dict.specific_search_fields | length) == 0) %}
           <div class="mb-4 p-6 overflow-hidden bg-black/5 break-words rounded">

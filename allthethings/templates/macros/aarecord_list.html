@@ -35,7 +35,7 @@
         }
 
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (/^(?:input|textarea|select|button)$/i.test(e.target.tagName)) {
+        if ((e.target.tagName.toLowerCase() == 'input' && ['text','search'].includes(e.target.type.toLowerCase())) || (e.target.tagName.toLowerCase() == 'textarea') || (e.target.tagName.toLowerCase() == 'select')) {
           if (e.key === "Escape") {
             e.preventDefault();
             fields[0].focus();

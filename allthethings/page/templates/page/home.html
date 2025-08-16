@@ -5,7 +5,7 @@
 {% block body %}
 
 <div class="max-lg:max-w-[450px] max-lg:mx-auto lg:flex lg:flex-wrap lg:justify-between">
-  <div class="lg:w-[485px]">
+  <div class="lg:w-[50%] pr-8">
     <h2 class="mt-4 text-xl font-bold">📚 {{ gettext('page.home.full_database.header') }}</h2>
 
     <form action="/search" method="get" role="search">
@@ -51,7 +51,7 @@
     </div>
   </div>
 
-  <div class="lg:w-[485px]">
+  <div class="lg:w-[50%] pr-8">
     {% if g.domain_lang_code == 'zh' %}
       <!-- <p class="mt-8 -mx-2 bg-yellow-100 p-2 rounded text-sm">
         [广告] 还在担心打不开各种学术网站？嘎嘎快加速器，加速全球，又快又稳。<a target="_blank" href="https://sososofast.com/">立即试用。</a>使用优惠码“annas-archive”在结账时立享9折优惠！

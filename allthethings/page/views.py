@@ -9152,7 +9152,6 @@ def search_page():
         search_dict['additional_search_aarecords'] = get_aarecords_mysql_debug([aarecord['id'] for aarecord in search_dict['additional_search_aarecords']])
 
     g.hide_search_bar = True
-    g.hide_menu_bar_on_mobile = True
 
     search_hashes = [record["id"].split("md5:")[1] for record in search_dict["search_aarecords"] if "md5:" in record["id"]]
     r = make_response((render_template(

@@ -395,7 +395,7 @@
             </div>
           </div>
 
-          <div class="mb-1.5">
+          <div class="">
             <div class="max-md:hidden">{{ g.header_tagline | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
             <div class="max-sm:hidden md:hidden">{{ g.header_tagline_mid | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
             <div class="sm:hidden text-sm">{{ g.header_tagline_short | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
@@ -408,7 +408,7 @@
             </div>
           </div> -->
 
-          <div class="hidden sm:flex text-xs mb-1 js-recent-downloads-container" aria-hidden="true">
+          <div class="hidden sm:flex text-xs mb-1 js-recent-downloads-container mt-1.5" aria-hidden="true">
             <!-- TODO:TRANSLATE ("Hide") -->
             <div class="font-bold shrink-0"><a href="#" title="Hide" class="js-recent-downloads-hide">✕</a> {{ gettext('layout.index.header.recent_downloads') }}&nbsp;&nbsp;</div>
             <div class="w-full overflow-hidden flex js-recent-downloads-scroll">
@@ -601,7 +601,7 @@
             }
           </script>
          
-          <div class="header-bar {% if not g.hide_menu_bar_on_mobile %}max-sm:hidden{% endif %}" data-testid="header-bar">
+          <div class="header-bar" data-testid="header-bar">
             <div class="header-links relative z-20">
               <a href="/" aria-expanded="false" onclick="topMenuToggle(event, 'js-top-menu-home')" class="sm:hidden header-link-first {{ 'header-link-active' if header_active.startswith('home') or header_active.startswith('account') }}" style="margin-right: 24px;">
                 <span class="header-link-normal">

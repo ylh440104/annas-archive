@@ -376,7 +376,7 @@ def llm_page():
 def browser_verification_page():
     return render_template("page/browser_verification.html", header_active="search")
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=24*60*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=24*60*60), condition=threading.Condition())
 def get_stats_data():
     with engine.connect() as connection:
         cursor = allthethings.utils.get_cursor_ping_conn(connection)
@@ -8486,7 +8486,7 @@ def md5_fast_download(md5_input, path_index, domain_index):
 def compute_download_speed(targeted_seconds, filesize, minimum, maximum):
     return min(maximum, max(minimum, int(filesize/1000/targeted_seconds)))
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=50000, ttl=3*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=50000, ttl=3*60), condition=threading.Condition())
 def get_daily_download_count_from_ip(data_pseudo_ipv4):
     with Session(mariapersist_engine) as mariapersist_session:
         data_hour_since_epoch = int(time.time() / 3600)
@@ -8656,7 +8656,7 @@ def search_query_aggs(search_index_long):
         "search_most_likely_language_code": { "terms": { "field": "search_only_fields.search_most_likely_language_code", "size": 100 } },
     }
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=60*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=60*60), condition=threading.Condition())
 def all_search_aggs(display_lang, search_index_long):
     try:
         search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=search_query_aggs(search_index_long), timeout=ES_TIMEOUT_ALL_AGG)

@@ -593,7 +593,7 @@ def donation_id_to_receipt_id(donation_id):
 def receipt_id_to_donation_id(receipt_id):
     return shortuuid.encode(shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").decode(receipt_id))
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), condition=threading.Condition())
 def usd_currency_rates_cached():
     # try:
     #     return forex_python.converter.CurrencyRates().get_rates('USD')
@@ -798,10 +798,10 @@ MEMBERSHIP_MAX_BONUS_DOWNLOADS = 10000
 
 def get_is_membership_double():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return now.strftime("%Y-%m") in ['2025-06'] # Remember to set to ONE MONTH LATER a few lines below
+    return now.strftime("%Y-%m") in ['2025-08'] # Remember to set to ONE MONTH LATER a few lines below
 def get_is_membership_double_with_leeway():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return get_is_membership_double() or (now.strftime("%Y-%m") == '2025-07' and now.day <= 2)
+    return get_is_membership_double() or (now.strftime("%Y-%m") == '2025-09' and now.day <= 2)
 
 def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
@@ -888,7 +888,7 @@ def membership_format_native_currency(locale, native_currency_code, cost_cents_n
         #         'cost_cents_native_currency_str_donation_page_instructions': f"{cost_cents_native_currency} “coffee” ({format_currency(cost_cents_native_currency * 5, 'USD', locale)})",
         #     }
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=60*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=60*60), condition=threading.Condition())
 def membership_costs_data(locale):
     usd_currency_rates = usd_currency_rates_cached()
 
@@ -2623,7 +2623,7 @@ def torrent_group_data_from_file_path(file_path):
 
     return { 'group': group, 'aac_meta_group': aac_meta_group }
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=30*60), lock=threading.Lock())
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=30*60), condition=threading.Condition())
 def get_torrents_data(mariapersist_engine):
     with mariapersist_engine.connect() as connection:
         cursor = get_cursor_ping_conn(connection)

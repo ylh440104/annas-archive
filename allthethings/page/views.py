@@ -7646,22 +7646,62 @@ def get_additional_for_aarecord(aarecord):
         # shown_click_get = True
     for source_record in source_records_by_type['lgli_file']:
         lglific_id = source_record['fiction_id']
-        if lglific_id > 0:
+        if lglific_id > 0 and lglific_id < 6695000: # 004_lgli_upload_hardlink.sh
             lglific_thousands_dir = (lglific_id // 1000) * 1000
             lglific_filename = f"{source_record['md5'].lower()}.{aarecord['file_unified_data']['extension_best']}"
             # Don't use torrents_json for this, because we have more files that don't get
             # torrented, because they overlap with our Z-Library torrents.
             # TODO: Verify overlap, and potentially add more torrents for what's missing?
             if lglific_thousands_dir >= 2201000 and lglific_thousands_dir <= 4259000:
-                lglific_path = f"g4/libgenli_fiction/libgenli_fiction/{lglific_thousands_dir}/{lglific_filename}"
-                add_partner_servers(lglific_path, '', aarecord, additional)
+                add_partner_servers(f"g4/libgenli_fiction/libgenli_fiction/{lglific_thousands_dir}/{lglific_filename}", '', aarecord, additional)
+            elif (lglific_thousands_dir, source_record['md5'].lower()) in [ # "these are the files that are not in the collections of zlib and libgen.is" "I haven't sorted out all the old folders yet, I'll upload more later."
+                (6641000, '702ef76be1d69d0aa271797e8562b7a7'),
+                (6641000, '8a44a9d68b9d4b6ec7b9fd3db5d0aa9a'),
+                (6641000, 'b4a5a3cc5aadaa09998589ff3efc62d5'),
+                (6645000, '0dcf3891b8e84cc2cd5015ecc88fc546'),
+                (6645000, 'adec418fbb7df57b30a44e5c3da9cc4e'),
+                (6660000, '207daaeb072995cd50608ac50b9b5e3e'),
+                (6660000, '459a4de52e7c7fcf7734087de4f0ee87'),
+                (6660000, '8d63c386082b73dfd7a179a7ae5ee25b'),
+                (6660000, 'ee1a79832f66874440378c05de844b66'),
+                (6665000, '18ef53960fd8fce77f0ba05fe040253d'),
+                (6665000, '28cf283038713ebd460cbb051d5139df'),
+                (6665000, '2ef81b60d74cae0030580642254f5b15'),
+                (6665000, 'b07835a33a6b981341626cf81f1d0167'),
+                (6665000, 'e466168067f2a29fead0df08e771d0db'),
+                (6665000, 'e7001ab2792d6f5e36be1bd377a37718'),
+                (6665000, 'f00dcd16b4858901c0864340f55ad9d2'),
+                (6665000, 'faf0c806120fe3be76660d21597acea3'),
+                (6677000, '0e370d5f541eb303d6cf45c158e9af7f'),
+                (6677000, '23c55d91900769fa7eb8ff4de10edd0d'),
+                (6677000, '4a4968fc1c938bc2d6dca0620f9d6af5'),
+                (6677000, '5fca1ba31164ed1e18732df27dde4369'),
+                (6677000, '630cc36125c0de1db0cbff1dd43648c9'),
+                (6677000, '71c4ffb772a220529ab9b382bc8a5e34'),
+                (6677000, '85fe47452b64d2fa857584358aae3302'),
+                (6677000, '86443801ef8cf8087bbd2488353c9637'),
+                (6677000, 'b23a7d0bee7db6d71c0d5b38f6224721'),
+                (6677000, 'b297d72f87440e1345cc71d2d0873608'),
+                (6677000, 'b455140f4341da41b548c307455927cf'),
+                (6677000, 'ca828a30fe4a177e269e835ca8159d36'),
+                (6677000, 'cae70e663ab646d0f4a2e30ab4e950e4'),
+                (6677000, 'cdf9867a454388e0c3a08ed340b6988a'),
+                (6677000, 'd9bed2b4833a5f20ea84f04c24272d94'),
+                (6677000, 'ef0526d49c97822b11792eb75c7767c6'),
+                (6677000, 'fbec01ffe8e121d3de67191c4c69ac96'),
+                (6694000, 'c9b471342cfb5a071ec9392a80bfef17'),
+                (6694000, 'ca074613ff3a97b8e74b62301b1de93b'),
+                (6694000, 'd6dd687b56f5bae4b6b5cf20dc7fba2d'),
+                (6694000, 'f71af97d6f3f2cfd913bcb7653021d12'),
+            ]:
+                add_partner_servers(f"gi/lglihard/fiction/{lglific_thousands_dir}/{lglific_filename}", '', aarecord, additional)
 
             lglific_torrent_path = f"external/libgen_li_fic/f_{lglific_thousands_dir}.torrent" # Note: no leading zeroes
             if lglific_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
                 additional['torrent_paths'].append({ "collection": "libgen_li_fic", "torrent_path": lglific_torrent_path, "file_level1": lglific_filename, "file_level2": "" })
 
         scimag_id = source_record['scimag_id']
-        if scimag_id > 0 and scimag_id <= 87599999: # 87637042 seems the max now in the libgenli db
+        if scimag_id > 0 and scimag_id <= 90299999: # 004_lgli_upload_hardlink.sh
             scimag_hundredthousand_dir = (scimag_id // 100000)
             scimag_thousand_dir = (scimag_id // 1000)
             scimag_filename = urllib.parse.quote(source_record['scimag_archive_path'].replace('\\', '/'))
@@ -7670,11 +7710,13 @@ def get_additional_for_aarecord(aarecord):
             if scimag_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
                 additional['torrent_paths'].append({ "collection": "scihub", "torrent_path": scimag_torrent_path, "file_level1": f"libgen.scimag{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999.zip", "file_level2": scimag_filename })
 
-            scimag_path = f"g4/scimag/{scimag_hundredthousand_dir:03}00000/{scimag_thousand_dir:05}000/{scimag_filename}"
-            add_partner_servers(scimag_path, 'scimag', aarecord, additional)
+            if scimag_id <= 87599999:
+                add_partner_servers(f"g4/scimag/{scimag_hundredthousand_dir:03}00000/{scimag_thousand_dir:05}000/{scimag_filename}", 'scimag', aarecord, additional)
+            else:
+                add_partner_servers(f"gi/lglihard/scimag/libgen.scimag{scimag_hundredthousand_dir:03}00000-{scimag_hundredthousand_dir:03}00999/{scimag_filename}", 'scimag', aarecord, additional)
 
         lglicomics_id = source_record['comics_id']
-        if lglicomics_id > 0 and lglicomics_id < 2792000: # 004_lgli_upload_hardlink.sh
+        if lglicomics_id > 0 and lglicomics_id < 2899000: # 004_lgli_upload_hardlink.sh
             lglicomics_thousands_dir = (lglicomics_id // 1000) * 1000
             lglicomics_filename = f"{source_record['md5'].lower()}.{aarecord['file_unified_data']['extension_best']}"
             if lglicomics_id < 2567000:
@@ -7687,7 +7729,7 @@ def get_additional_for_aarecord(aarecord):
                 additional['torrent_paths'].append({ "collection": "libgen_li_comics", "torrent_path": lglicomics_torrent_path, "file_level1": lglicomics_filename, "file_level2": "" }) # Note: no leading zero
 
         lglimagz_id = source_record['magz_id']
-        if lglimagz_id > 0 and lglimagz_id < 1748000: # 004_lgli_upload_hardlink.sh
+        if lglimagz_id > 0 and lglimagz_id < 1816000: # 004_lgli_upload_hardlink.sh
             lglimagz_thousands_dir = (lglimagz_id // 1000) * 1000
             lglimagz_filename = f"{source_record['md5'].lower()}.{aarecord['file_unified_data']['extension_best']}"
             if lglimagz_id < 1363000:

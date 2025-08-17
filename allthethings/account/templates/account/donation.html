@@ -595,6 +595,14 @@
 
         <p class="mb-4">
           {{ gettext('page.donation.amazon.confirm_automated', a_instr=(' href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GPC35Y68PEZYG3ED" ' |safe)) }}
+        </p>
+
+        <p class="mb-4">
+          <!-- TODO:TRANSLATE -->
+          If you’re still having issues, and resending doesn’t work, try resending it to this alternative domain: <span class="font-mono font-bold text-sm">giftcards+{{ donation_dict.receipt_id }}@annas-archive.li{{ copy_button('giftcards+' + donation_dict.receipt_id + '@annas-archive.li') }}</span>
+        </p>
+
+        <p class="mb-4">
           <span class="text-sm text-gray-500">{{ gettext('page.donation.amazon.doesnt_work') }}</span>
         </p>
 

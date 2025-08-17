@@ -11,6 +11,10 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+@blog.get("/an-update-from-the-team.html")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def an_update_from_the_team():
+    return render_template("blog/an-update-from-the-team.html")
 @blog.get("/all-isbns-winners.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def all_isbns_winners():
@@ -203,6 +207,13 @@ def rss_xml():
             description = "We got some incredible submissions to the $10,000 ISBN visualization bounty.",
             author = "Anna and the team",
             pubDate = datetime.datetime(2025,2,24),
+        ),
+        Item(
+            title = "An update from the team",
+            link = "https://annas-archive.li/blog/an-update-from-the-team.html",
+            description = "About recent events.",
+            author = "Anna and the team",
+            pubDate = datetime.datetime(2025,8,17),
         ),
     ]
 

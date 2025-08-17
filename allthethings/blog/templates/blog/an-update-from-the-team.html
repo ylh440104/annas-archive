@@ -1,0 +1,61 @@
+{% extends "layouts/blog.html" %}
+
+{% set title = gettext("blog.an-update-from-the-team.title") %}
+{% set tldr = gettext("blog.an-update-from-the-team.tldr") %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="{{ tldr }}">
+<meta name="twitter:card" value="summary">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://annas-archive.li/blog/an-update-from-the-team.html">
+<meta property="og:description" content="{{ tldr }}">
+<style>
+  .main {
+    max-width: unset;
+  }
+  h1, h2, p, ul, blockquote {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  figcaption {
+    margin-top: 0;
+    font-style: italic;
+    text-align: center;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+  <h1 style="font-size: 26px; margin-bottom: 0.25em">{{ gettext('blog.an-update-from-the-team.title') }}</h1>
+  <p style="font-style: italic; margin-top: 0">
+    annas-archive.li/blog, 2025-08-17
+  </p>
+
+  <p class="tldr" style="display: none">{{ gettext('blog.an-update-from-the-team.tldr') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text01') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text02') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text03') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text04') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text05') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text06') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text07') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text08') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text09') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.text10') }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.footer', reddit=({"href": "https://www.reddit.com/r/Annas_Archive/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</p>
+{% endblock %}

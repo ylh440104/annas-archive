@@ -1,0 +1,63 @@
+{% extends "layouts/blog.html" %}
+
+{% set title = gettext("blog.an-update-from-the-team.title") %}
+{% set tldr = gettext("blog.an-update-from-the-team.tldr") %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="{{ tldr }}" />
+<meta name="twitter:card" value="summary" />
+<meta property="og:title" content="{{ title }}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://annas-archive.li/blog/an-update-from-the-team.html" />
+<meta property="og:description" content="{{ tldr }}" />
+<style>
+  .main {
+    max-width: unset;
+  }
+  h1, h2, p, ul, blockquote {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  figcaption {
+    margin-top: 0;
+    font-style: italic;
+    text-align: center;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+  <h1 style="font-size: 26px; margin-bottom: 0.25em" t-msgid="blog.an-update-from-the-team.title">An update from the team</h1>
+  <p style="font-style: italic; margin-top: 0">
+    annas-archive.li/blog, 2025-08-17
+  </p>
+
+  <p class="tldr" t-msgid="blog.an-update-from-the-team.tldr" style="display: none">About recent events.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text01">We are still alive and kicking. In recent weeks we’ve seen increased attacks on our mission. We are taking steps to harden our infrastructure and operational security. The work of securing humanity’s legacy is worth fighting for.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text02">Since we started in 2022, we have liberated tens of millions of books, scientific articles, magazines, newspapers, and more. These are now forever protected from destruction by natural disasters, wars, budget cuts, and other catastrophes, thanks to everyone who helps with torrenting.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text03">Anna’s Archive itself has organized some of the largest scrapes: we acquired tens of millions of files from IA Controlled Digital Lending, HathiTrust, DuXiu, and many more.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text04">We have also scraped and published the largest book metadata collections in history: WorldCat, Google Books, and others. With this we’ll be able to identify which books are still missing from our collections, and prioritize saving the rarest ones.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text05">Much thanks to all of our volunteers for making these projects happen.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text06">We’ve forged some incredible partnerships. We’ve partnered with two LibGen forks, STC/Nexus, Z-Library. We’ve secured tens of millions additional files through these partnerships. And they are helping the mission by mirroring our files.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text07">Unfortunately we have seen the disappearance of one of the LibGen forks. We don’t have further information about what happened there, but are saddened by this development.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text08">There is a new entrant: WeLib. They appear to have mirrored most of our collection, and use a fork of our codebase. We have copied some of their user interface improvements, and are grateful for that push. Sadly, we are not seeing them share any new collections, nor share their codebase improvements. Since they haven’t shown commitment to contributing back to the ecosystem, we advise extreme caution. <em>We recommend not using them.</em></p>
+
+  <p t-msgid="blog.an-update-from-the-team.text09">In the meantime, we have some exciting projects in the works. We have hundreds of terabytes in new collections sitting on our servers, waiting to be processed. If you’re at all interested in helping out, feel free to check out our Volunteering and Donate pages. We run all of this on a minimal budget, so any help is greatly appreciated.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.text10">Keep fighting.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.footer">
+    - Anna and the team (<a href="https://www.reddit.com/r/Annas_Archive/">Reddit</a>)
+  </p>
+{% endblock %}

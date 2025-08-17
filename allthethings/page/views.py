@@ -8943,7 +8943,7 @@ def search_page():
             },
         }
 
-    max_display_results = 65
+    max_display_results = 50
 
     es_handle = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long]
 

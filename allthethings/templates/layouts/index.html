@@ -224,6 +224,18 @@
                 </div>
               </div>
             </div>
+
+            <!-- blue -->
+            <div class="bg-[#0195ff] hidden js-top-banner">
+              <div class="max-w-[1280px] mx-auto px-4 py-2 text-[#fff] flex justify-between">
+                <div>
+                  📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/an-update-from-the-team.html">An update from the team</a>
+                </div>
+                <div>
+                  <a href="#" class="custom-a ml-2 text-[#fff] hover:text-[#ddd] js-top-banner-close">✕</a>
+                </div>
+              </div>
+            </div>
           {% else %}
             <!-- <div class="[html:not(.aa-logged-in)_&]:hidden"> -->
             {% if g.domain_lang_code == 'zh' %}
@@ -328,7 +340,7 @@
           <script>
             (function() {
               if (document.querySelector('.js-top-banner')) {
-                var latestTopBannerType = '19';
+                var latestTopBannerType = '18';
                 var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
                 var topBannerType = '';
                 if (topBannerMatch) {
@@ -347,7 +359,7 @@
                 }
               }
               if (document.querySelector('.js-fundraiser-banner')) {
-                var latestFundraiserBannerType = '2';
+                var latestFundraiserBannerType = '3';
                 var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
                 var fundraiserBannerType = '';
                 if (fundraiserBannerMatch) {

@@ -216,93 +216,97 @@
       </div>
 
       <div class="min-w-[0] w-full">
-        <div class="flex mb-2 items-center">
-          <input type="search" tabindex="0" name="q" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" class="js-slash-focus js-search-main-input grow bg-black/6.7 px-2 py-1 mr-2 rounded" {% if search_input == '' %}autofocus{% endif %}>
-          <span class="js-spinner hidden opacity-50 mb-[-0px] mr-2 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
-          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600" type="submit">{{ gettext('common.search.submit') }}</button>
+        <div class="mb-4">
+          <div class="flex mb-2 items-center">
+            <input type="search" tabindex="0" name="q" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" class="js-slash-focus js-search-main-input grow bg-white px-2 py-1 mr-2 rounded-full" {% if search_input == '' %}autofocus{% endif %}>
+            <span class="js-spinner hidden opacity-50 mb-[-0px] mr-2 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
+            <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600" type="submit">{{ gettext('common.search.submit') }}</button>
+          </div>
+
+          <!-- TODO:TRANSLATE -->
+          <div class="sm:hidden mb-1">
+            <a href="#" class="custom-a text-xs mr-2 bg-[#777] hover:bg-[#999] text-white font-bold py-1 px-3 rounded shadow" alt="Search settings" title="Search settings" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'"><span class="icon-[mingcute--settings-6-line] text-lg align-[-4px]"></span> Search settings</a>
+          </div>
+
+          <div class="text-xs flex flex-wrap">
+            {% macro search_badge() -%}
+              <a href="#" class="sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60 hover:opacity-80 aria-selected:opacity-100 custom-a" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'">{{ caller() }}</a><span class="max-sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60">{{ caller() }}</span>
+            {%- endmacro %}
+
+            {% if search_dict.search_desc %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] px-1">{{ gettext('page.search.advanced.description_comments') }}</span>{% endcall %}
+            {% endif %}
+
+            {% for term_type, term_val in search_dict.specific_search_fields %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1">{{ term_type }}</span><span class="py-0.5 pr-1">{{ term_val }}</span>{% endcall %}
+            {% endfor %}
+
+            {% if (search_dict.aggregations.search_content_type | selectattr("selected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.content.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_content_type | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_content_type | selectattr("antiselected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.content.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_content_type | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_extension | selectattr("selected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.filetype.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_extension | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_extension | selectattr("antiselected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.filetype.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_extension | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_access_types | selectattr("selected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.access.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_access_types | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{% if bucket.key == 'aa_download' %}🚀 {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_access_types | selectattr("antiselected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.access.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_access_types | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{% if bucket.key == 'aa_download' %}🚀 {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_record_sources | selectattr("selected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.source.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_record_sources | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} [{{ bucket.key }}] ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_record_sources | selectattr("antiselected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.source.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_record_sources | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} [{{ bucket.key }}] ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if search_dict.sort_value != '' %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1">{{ gettext('page.search.filters.order_by.header') }}</span><span class="py-0.5 pr-1">{% if search_dict.sort_value == 'newest' %}{{ gettext('page.search.filters.sorting.newest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span>{% endif %}{% if search_dict.sort_value == 'oldest' %}{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span>{% endif %}{% if search_dict.sort_value == 'largest' %}{{ gettext('page.search.filters.sorting.largest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span>{% endif %}{% if search_dict.sort_value == 'smallest' %}{{ gettext('page.search.filters.sorting.smallest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span>{% endif %}{% if search_dict.sort_value == 'newest_added' %}{{ gettext('page.search.filters.sorting.newest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span>{% endif %}{% if search_dict.sort_value == 'oldest_added' %}{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span>{% endif %}{% if search_dict.sort_value == 'random' %}{{ gettext('page.search.filters.sorting.random') }}{% endif %}{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_most_likely_language_code | selectattr("selected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.language.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_most_likely_language_code | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+            {% if (search_dict.aggregations.search_most_likely_language_code | selectattr("antiselected") | list | length) > 0 %}
+              {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.language.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_most_likely_language_code | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
+            {% endif %}
+          </div>
         </div>
 
-        <!-- TODO:TRANSLATE -->
-        <div class="sm:hidden mb-1">
-          <a href="#" class="custom-a text-xs mr-2 bg-[#777] hover:bg-[#999] text-white font-bold py-1 px-3 rounded shadow" alt="Search settings" title="Search settings" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'"><span class="icon-[mingcute--settings-6-line] text-lg align-[-4px]"></span> Search settings</a>
-        </div>
-
-        <div class="text-xs flex flex-wrap mb-4">
-          {% macro search_badge() -%}
-            <a href="#" class="sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60 hover:opacity-80 aria-selected:opacity-100 custom-a" onclick="event.preventDefault(); document.querySelector('.js-search-filter-settings').classList.remove('max-sm:hidden'); document.body.style.overflow = 'hidden'">{{ caller() }}</a><span class="max-sm:hidden rounded-sm flex mb-1 mr-1 border border-[#ccc] opacity-60">{{ caller() }}</span>
-          {%- endmacro %}
-
-          {% if search_dict.search_desc %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] px-1">{{ gettext('page.search.advanced.description_comments') }}</span>{% endcall %}
-          {% endif %}
-
-          {% for term_type, term_val in search_dict.specific_search_fields %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1">{{ term_type }}</span><span class="py-0.5 pr-1">{{ term_val }}</span>{% endcall %}
-          {% endfor %}
-
-          {% if (search_dict.aggregations.search_content_type | selectattr("selected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.content.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_content_type | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_content_type | selectattr("antiselected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.content.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_content_type | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_extension | selectattr("selected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.filetype.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_extension | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_extension | selectattr("antiselected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.filetype.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_extension | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_access_types | selectattr("selected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.access.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_access_types | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{% if bucket.key == 'aa_download' %}🚀 {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_access_types | selectattr("antiselected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.access.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_access_types | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{% if bucket.key == 'aa_download' %}🚀 {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_record_sources | selectattr("selected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.source.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_record_sources | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} [{{ bucket.key }}] ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_record_sources | selectattr("antiselected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.source.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_record_sources | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} [{{ bucket.key }}] ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if search_dict.sort_value != '' %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1">{{ gettext('page.search.filters.order_by.header') }}</span><span class="py-0.5 pr-1">{% if search_dict.sort_value == 'newest' %}{{ gettext('page.search.filters.sorting.newest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span>{% endif %}{% if search_dict.sort_value == 'oldest' %}{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_publication_year') }}</span>{% endif %}{% if search_dict.sort_value == 'largest' %}{{ gettext('page.search.filters.sorting.largest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span>{% endif %}{% if search_dict.sort_value == 'smallest' %}{{ gettext('page.search.filters.sorting.smallest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_filesize') }}</span>{% endif %}{% if search_dict.sort_value == 'newest_added' %}{{ gettext('page.search.filters.sorting.newest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span>{% endif %}{% if search_dict.sort_value == 'oldest_added' %}{{ gettext('page.search.filters.sorting.oldest') }} <span class="text-gray-500">{{ gettext('page.search.filters.sorting.note_open_sourced') }}</span>{% endif %}{% if search_dict.sort_value == 'random' %}{{ gettext('page.search.filters.sorting.random') }}{% endif %}{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_most_likely_language_code | selectattr("selected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Include only" class="text-[#0095ff] icon-[fluent-mdl2--box-checkmark-solid] align-text-bottom"></span> {{ gettext('page.search.filters.language.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_most_likely_language_code | selectattr("selected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-          {% if (search_dict.aggregations.search_most_likely_language_code | selectattr("antiselected") | list | length) > 0 %}
-            {% call search_badge() %}<span class="py-0.5 bg-[#ccc] mr-1 px-1"><span title="Exclude" class="text-red-500 icon-[fluent-mdl2--box-multiply-solid] align-text-bottom"></span> {{ gettext('page.search.filters.language.header') }}</span><span class="py-0.5 pr-1">{% for bucket in search_dict.aggregations.search_most_likely_language_code | selectattr("antiselected") %}{% if loop.index0 > 0 %}, {% endif %}{{ bucket.label }} ({% if search_dict.had_primary_es_timeout %}~{% endif %}{{'{0:,}'.format(bucket.doc_count)}}){% endfor %}</span>{% endcall %}
-          {% endif %}
-        </div>
-
-        <div class="flex flex-wrap mb-1 text-black/64" role="tablist" aria-label="file tabs">
-          <a href="/search?q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == '' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.download') }} <span class="js-search-tab-count-aarecords"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-          <a href="/search?index=journals&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'journals' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.journals') }} <span class="js-search-tab-count-aarecords_journals"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-          <a href="/search?index=digital_lending&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'digital_lending' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.digital_lending') }} <span class="js-search-tab-count-aarecords_digital_lending"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
-          <a href="/search?index=meta&q=" class="custom-a mr-4 mb-2 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'meta' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.metadata') }} <span class="js-search-tab-count-aarecords_metadata"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+        <div class="overflow-x-scroll max-w-full">
+          <div class="flex text-sm md:text-base whitespace-nowrap text-black/64" role="tablist" aria-label="file tabs">
+            <a href="/search?q=" class="custom-a mr-2 py-1 px-1 sm:px-4 aria-selected:px-4 rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == '' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.download') }} <span class="js-search-tab-count-aarecords text-[7pt] align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal px-1 inline-block"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+            <a href="/search?index=journals&q=" class="custom-a mr-2 py-1 px-1 sm:px-4 aria-selected:px-4 rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'journals' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.journals') }} <span class="js-search-tab-count-aarecords_journals text-[7pt] align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal px-1 inline-block"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+            <a href="/search?index=digital_lending&q=" class="custom-a mr-2 py-1 px-1 sm:px-4 aria-selected:px-4 rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'digital_lending' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.digital_lending') }} <span class="js-search-tab-count-aarecords_digital_lending text-[7pt] align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal px-1 inline-block"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span></a>
+            <a href="/search?index=meta&q=" class="custom-a mr-2 py-1 px-1 sm:px-4 aria-selected:px-4 rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-search-top-tab" aria-selected="{{ 'true' if search_dict.search_index_short == 'meta' else 'false' }}" tabindex="0">{{ gettext('page.search.tabs.metadata') }}<!-- <span class="js-search-tab-count-aarecords_metadata text-[7pt] align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal px-1 inline-block"><span class="mb-[-1px] text-sm text-[#555] inline-block icon-[svg-spinners--ring-resize] opacity-50 mx-1"></span></span>--></a>
+          </div>
         </div>
 
         <script>
-            (function() {
-              const searchEl = document.querySelector('.js-search-main-input');
-              function updateSearchTabs() {
-                for (var el of document.querySelectorAll('.js-search-top-tab')) { 
-                  el.href = el.href.substr(0, el.href.indexOf('q=')) + 'q=' + searchEl.value;
-                }
+          (function() {
+            const searchEl = document.querySelector('.js-search-main-input');
+            function updateSearchTabs() {
+              for (var el of document.querySelectorAll('.js-search-top-tab')) { 
+                el.href = el.href.substr(0, el.href.indexOf('q=')) + 'q=' + searchEl.value;
               }
-              searchEl.addEventListener('change', updateSearchTabs);
-              searchEl.addEventListener('keydown', updateSearchTabs);
-              searchEl.addEventListener('keyup', updateSearchTabs);
-              updateSearchTabs();
-            })();
-          </script>
+            }
+            searchEl.addEventListener('change', updateSearchTabs);
+            searchEl.addEventListener('keydown', updateSearchTabs);
+            searchEl.addEventListener('keyup', updateSearchTabs);
+            updateSearchTabs();
+          })();
+        </script>
 
         <script>
           fetch('/dyn/search_counts?q={{ search_input | urlencode }}').then(function(response) { return response.json() }).then(function(json) {
-            document.querySelector('.js-search-tab-count-aarecords').innerText = json.aarecords.value != -1 ? `(${json.aarecords.timed_out ? '~' : ''}${json.aarecords.value_formatted}${json.aarecords.relation == 'gte' ? '+' : ''})` : '';
-            document.querySelector('.js-search-tab-count-aarecords_journals').innerText = json.aarecords_journals.value != -1 ? `(${json.aarecords_journals.timed_out ? '~' : ''}${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''})` : '';
-            document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = json.aarecords_digital_lending.value != -1 ? `(${json.aarecords_digital_lending.timed_out ? '~' : ''}${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''})` : '';
-            document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `(${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''})` : '';
+            document.querySelector('.js-search-tab-count-aarecords').innerText = json.aarecords.value != -1 ? `${json.aarecords.timed_out ? '~' : ''}${json.aarecords.value_formatted}${json.aarecords.relation == 'gte' ? '+' : ''}` : '';
+            document.querySelector('.js-search-tab-count-aarecords_journals').innerText = json.aarecords_journals.value != -1 ? `${json.aarecords_journals.timed_out ? '~' : ''}${json.aarecords_journals.value_formatted}${json.aarecords_journals.relation == 'gte' ? '+' : ''}` : '';
+            document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = json.aarecords_digital_lending.value != -1 ? `${json.aarecords_digital_lending.timed_out ? '~' : ''}${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''}` : '';
+            // document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''}` : '';
 
             if (json.aarecords_journals.value > 0) {
               for (el of document.querySelectorAll('.js-not-found-additional')) {
@@ -338,276 +342,283 @@
           })
         </script>
 
-        {% if ((search_input | length) == 0) and ((search_dict.specific_search_fields | length) == 0) %}
-          <div class="mb-4 p-6 overflow-hidden bg-black/5 break-words rounded">
-            {% if search_dict.search_index_short == '' %}
-              <p class="mb-4">
-                {{ gettext('page.search.results.search_downloads', count=g.header_stats.total_without_journals, a_preserve=(' href="/faq#what" ' | safe)) }}
-                {{ gettext('page.search.results.help_preserve', a_torrents=(' href="/torrents" ' | safe)) }}
-              </p>
-              <p class="mb-4">
-                {{ gettext('page.search.results.most_comprehensive', a_datasets=(' href="/datasets" ' | safe)) }}
-              </p>
-              <p class="text-sm">
-                {{ gettext('page.search.results.other_shadow_libs', email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}
-                {{ gettext('page.search.results.dmca', a_copyright=(' href="/copyright" ' | safe)) }}
-              </p>
+        <div class="bg-white px-2 inline-block w-full rounded-tr-lg rounded-b-lg shadow-lg">
+          {% if ((search_input | length) == 0) and ((search_dict.specific_search_fields | length) == 0) %}
+            <div class="text-sm mt-4 mb-4 break-words bg-yellow-100 p-4 rounded-lg sm:mx-6">
+              {% if search_dict.search_index_short == '' %}
+                <p class="mb-4">
+                  {{ gettext('page.search.results.search_downloads', count=g.header_stats.total_without_journals, a_preserve=(' href="/faq#what" ' | safe)) }}
+                  {{ gettext('page.search.results.help_preserve', a_torrents=(' href="/torrents" ' | safe)) }}
+                </p>
+                <p class="mb-4">
+                  {{ gettext('page.search.results.most_comprehensive', a_datasets=(' href="/datasets" ' | safe)) }}
+                </p>
+                <p class="mb-4">
+                  {{ gettext('page.search.results.other_shadow_libs', email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}
+                  {{ gettext('page.search.results.dmca', a_copyright=(' href="/copyright" ' | safe)) }}
+                </p>
 
-              <p class="max-sm:hidden text-sm text-gray-500 mt-4">
-                {{ gettext('page.search.results.shortcuts') }}
-              </p>
-            {% elif search_dict.search_index_short == 'journals' %}
-              <p class="mb-4">
+                <p class="text-gray-500 text-xs">
+                  {{ gettext('page.search.results.shortcuts') }}
+                </p>
+              {% elif search_dict.search_index_short == 'journals' %}
+                <p class="mb-4">
+                  <strong>{{ gettext('page.search.results.looking_for_papers') }}</strong>
+                  {{ gettext('page.home.scidb.scihub_paused', a_paused=(' href="https://www.reddit.com/r/scihub/comments/lofj0r/announcement_scihub_has_been_paused_no_new/" target="_blank" ' | safe)) }}
+                  {{ gettext('page.home.scidb.continuation') }}
+                  <a href="/scidb">{{ gettext('layout.index.header.learn_more') }}</a>
+                </p>
+
+                <p class="mb-4">
+                  You can also still use regular search. {{ gettext('page.search.results.search_journals', count=g.header_stats.journal_article, a_preserve=(' href="/faq#what" ' | safe)) }}
+                </p>
+
+                <p class="text-gray-500 text-xs">
+                  {{ gettext('page.search.results.shortcuts') }}
+                </p>
+              {% elif search_dict.search_index_short == 'digital_lending' %}
+                <p class="mb-4">
+                  {{ gettext('page.search.results.search_digital_lending') }}
+                </p>
+                <p class="mb-4">
+                  {{ gettext('page.search.results.digital_lending_info', a_datasets=(' href="/datasets" ' | safe)) }}
+                </p>
+                <p class="mb-4">
+                  {{ gettext('page.search.results.digital_lending_info_more', a_wikipedia=(' href="https://en.wikipedia.org/wiki/E-book_lending" ' | safe), a_mobileread=(' href="https://wiki.mobileread.com/wiki/EBook_Lending_Libraries" ' | safe)) }}
+                </p>
+
+                <p class="text-gray-500 text-xs">
+                  {{ gettext('page.search.results.shortcuts') }}
+                </p>
+              {% elif search_dict.search_index_short == 'meta' %}
+                <p class="mb-4">
+                  {{ gettext('page.search.results.search_metadata', a_request=(' href="/faq#request" ' | safe)) }}
+                </p>
+
+                <p class="mb-4">
+                  {{ gettext('page.search.results.metadata_info', a_datasets=(' href="/datasets" ' | safe)) }}
+                  {{ gettext('page.search.results.metadata_no_merging') }}
+                </p>
+
+                <p class="mb-4">
+                  {{ gettext('page.faq.metadata.inspiration',
+                      a_openlib=(dict(href="https://en.wikipedia.org/wiki/Open_Library") | xmlattr),
+                      a_blog=(dict(href="/blog/blog-isbndb-dump-how-many-books-are-preserved-forever.html") | xmlattr),
+                  ) }}
+                </p>
+
+                <p class="mb-4">
+                  {{ gettext('page.search.results.metadata_info_more', a_wikipedia=(' href="https://en.wikipedia.org/wiki/Wikipedia:Book_sources" ' | safe)) }}
+                </p>
+
+                <p class="text-gray-500 text-xs">
+                  {{ gettext('page.search.results.shortcuts') }}
+                </p>
+              {% else %}
+                <p class="mb-4">
+                  {{ gettext('page.search.results.search_generic') }}
+                </p>
+
+                <p class="text-gray-500 text-xs">
+                  {{ gettext('page.search.results.shortcuts') }}
+                </p>
+              {% endif %}
+            </div>
+          {% else %}
+            {% if search_dict.search_index_short == 'journals' %}
+              <div class="text-sm mt-4 mb-4 px-2 break-words bg-yellow-100 p-4 rounded-lg sm:mx-6">
                 <strong>{{ gettext('page.search.results.looking_for_papers') }}</strong>
                 {{ gettext('page.home.scidb.scihub_paused', a_paused=(' href="https://www.reddit.com/r/scihub/comments/lofj0r/announcement_scihub_has_been_paused_no_new/" target="_blank" ' | safe)) }}
                 {{ gettext('page.home.scidb.continuation') }}
                 <a href="/scidb">{{ gettext('layout.index.header.learn_more') }}</a>
-              </p>
-
-              <p>
-                You can also still use regular search. {{ gettext('page.search.results.search_journals', count=g.header_stats.journal_article, a_preserve=(' href="/faq#what" ' | safe)) }}
-              </p>
-
-              <p class="max-sm:hidden text-sm text-gray-500 mt-4">
-                {{ gettext('page.search.results.shortcuts') }}
-              </p>
-            {% elif search_dict.search_index_short == 'digital_lending' %}
-              <p class="mb-4">
-                {{ gettext('page.search.results.search_digital_lending') }}
-              </p>
-              <p class="mb-4">
-                {{ gettext('page.search.results.digital_lending_info', a_datasets=(' href="/datasets" ' | safe)) }}
-              </p>
-              <p class="">
-                {{ gettext('page.search.results.digital_lending_info_more', a_wikipedia=(' href="https://en.wikipedia.org/wiki/E-book_lending" ' | safe), a_mobileread=(' href="https://wiki.mobileread.com/wiki/EBook_Lending_Libraries" ' | safe)) }}
-              </p>
-
-              <p class="max-sm:hidden text-sm text-gray-500 mt-4">
-                {{ gettext('page.search.results.shortcuts') }}
-              </p>
+              </div>
             {% elif search_dict.search_index_short == 'meta' %}
-              <p class="mb-4">
-                {{ gettext('page.search.results.search_metadata', a_request=(' href="/faq#request" ' | safe)) }}
-              </p>
+              <div class="text-sm mt-4 mb-4 px-2 break-words bg-yellow-100 p-4 rounded-lg sm:mx-6">
+                <p class="mb-4">
+                  {{ gettext('page.search.results.these_are_records', classname=(' class="italic"' | safe)) }}
+                </p>
 
-              <p class="mb-4">
-                {{ gettext('page.search.results.metadata_info', a_datasets=(' href="/datasets" ' | safe)) }}
-                {{ gettext('page.search.results.metadata_no_merging') }}
-              </p>
-
-              <p class="mb-4 text-sm">
-                {{ gettext('page.faq.metadata.inspiration',
-                    a_openlib=(dict(href="https://en.wikipedia.org/wiki/Open_Library") | xmlattr),
-                    a_blog=(dict(href="/blog/blog-isbndb-dump-how-many-books-are-preserved-forever.html") | xmlattr),
-                ) }}
-              </p>
-
-              <p class="text-sm">
-                {{ gettext('page.search.results.metadata_info_more', a_wikipedia=(' href="https://en.wikipedia.org/wiki/Wikipedia:Book_sources" ' | safe)) }}
-              </p>
-
-              <p class="max-sm:hidden text-sm text-gray-500 mt-4">
-                {{ gettext('page.search.results.shortcuts') }}
-              </p>
-            {% else %}
-              <p class="">
-                {{ gettext('page.search.results.search_generic') }}
-              </p>
-
-              <p class="max-sm:hidden text-sm text-gray-500 mt-4">
-                {{ gettext('page.search.results.shortcuts') }}
-              </p>
-            {% endif %}
-          </div>
-        {% else %}
-          {% if search_dict.search_index_short == 'journals' %}
-            <div class="mb-4 p-6 overflow-hidden bg-black/5 break-words rounded">
-              <strong>{{ gettext('page.search.results.looking_for_papers') }}</strong>
-              {{ gettext('page.home.scidb.scihub_paused', a_paused=(' href="https://www.reddit.com/r/scihub/comments/lofj0r/announcement_scihub_has_been_paused_no_new/" target="_blank" ' | safe)) }}
-              {{ gettext('page.home.scidb.continuation') }}
-              <a href="/scidb">{{ gettext('layout.index.header.learn_more') }}</a>
-            </div>
-          {% elif search_dict.search_index_short == 'meta' %}
-            <div class="mb-4 p-6 overflow-hidden bg-black/5 break-words rounded">
-              <p class="mb-4">
-                {{ gettext('page.search.results.these_are_records', classname=(' class="italic"' | safe)) }}
-              </p>
-
-              <p class="mb-4">
-                {{ gettext('page.search.results.search_metadata', a_request=(' href="/faq#request" ' | safe)) }}
-              </p>
-              
-              <p class="">
-                {{ gettext('page.search.results.metadata_info', a_datasets=(' href="/datasets" ' | safe)) }}
-                {{ gettext('page.search.results.metadata_no_merging') }}
-              </p>
-            </div>
-          {% endif %}
-        {% endif %}
-
-        {% if search_dict.had_fatal_es_timeout %}
-          <p class="mt-4 font-bold">{{ gettext('page.search.results.error.header') }}</p>
-
-          <p class="mt-4">{{ gettext('page.search.results.error.unknown', a_reload=(' href="javascript:location.reload()" ' | safe), email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}</p>
-        {% else %}
-          {% if search_dict.had_es_timeout and (not search_dict.max_search_aarecords_reached) and ((search_dict.search_aarecords | length) > 0) %}
-            <div class="mt-4 text-sm text-gray-500 sm:hidden">
-              ❌ {{ gettext('page.search.too_inaccurate', a_reload=('href="javascript:location.reload()"' | safe)) }}
-            </div>
-          {% endif %}
-
-          {% if (search_dict.search_aarecords | length) == 0 %}
-            <div class="mt-4">
-              {% if search_dict.had_es_timeout %}
-                ❌ {{ gettext('page.search.too_inaccurate', a_reload=('href="javascript:location.reload()"' | safe)) }}
-              {% else %}
-                {{ gettext('page.search.results.none', classname=(' class="font-bold"' | safe)) }}
-
-                <div class="mt-4">
-                  {{ gettext('page.search.results.incorrectly_slow', a_attrs=(dict(href="javascript:location.reload()") | xmlattr)) }}
-                </div>
-              {% endif %}
-            </div>
-
-            {% if search_dict.search_index_short == '' %}
-              <div class="mt-4 js-not-found-additional hidden">
-                {{ gettext('page.search.found_matches.main', a_request=('href="/faq#request"' | safe), in=(((('<a class="hidden js-not-found-journals" href="/search?index=journals&q=' + (search_input | urlencode) + '">') | safe) + gettext('page.search.found_matches.journals', count=('<span class="js-not-found-journals-count">1</span>' | safe)) + (('</a><a class="hidden js-not-found-digital_lending" href="/search?index=digital_lending&q=' + (search_input | urlencode) + '">') | safe) + gettext('page.search.found_matches.digital_lending', count=('<span class="js-not-found-digital_lending-count">1</span>' | safe)) + ('</a><a class="hidden js-not-found-meta" href="/search?index=meta&q=' + (search_input | urlencode) + '">') | safe + gettext('page.search.found_matches.metadata', count=('<span class="js-not-found-meta-count">1</span>' | safe)) + ('</a>' | safe)) | safe)) }}
+                <p class="mb-4">
+                  {{ gettext('page.search.results.search_metadata', a_request=(' href="/faq#request" ' | safe)) }}
+                </p>
+                
+                <p class="">
+                  {{ gettext('page.search.results.metadata_info', a_datasets=(' href="/datasets" ' | safe)) }}
+                  {{ gettext('page.search.results.metadata_no_merging') }}
+                </p>
               </div>
             {% endif %}
           {% endif %}
 
-          {% if (search_dict.search_aarecords | length) > 0 %}
-            <div class="mt-4 uppercase text-xs text-gray-500">
-              {{ gettext('page.search.results.numbers_pages', from=((search_dict.page_value-1)*search_dict.max_display_results+1), to=(((search_dict.page_value-1)*search_dict.max_display_results)+(search_dict.search_aarecords | length)), total=((search_dict.primary_hits_total_obj.value | string) + ('+' if search_dict.primary_hits_total_obj.relation == 'gte' else ''))) }}
-            </div>
-          {% endif %}
+          {% if search_dict.had_fatal_es_timeout %}
+            <p class="mt-4 px-2 font-bold">{{ gettext('page.search.results.error.header') }}</p>
 
-          <div class="mb-4">
-            <div id="aarecord-list">
-              {% from 'macros/aarecord_list.html' import aarecord_list %}
-              {{ aarecord_list(search_dict.search_aarecords, table=(search_dict.display_value == 'table')) }}
-  
-              {% if (search_dict.additional_search_aarecords | length) > 0 %}
-                <div class="mt-8">
-                  <div class="bg-gray-100 mx-[-10px] px-[10px]">
-                    <div class="italic mt-2">{% if search_dict.max_additional_search_aarecords_reached %}{{ gettext('page.search.results.partial_more', num=(search_dict.additional_search_aarecords | length)) }}{% else %}{{ gettext('page.search.results.partial', num=(search_dict.additional_search_aarecords | length)) }}{% endif %}</div>
-                    {{ aarecord_list(search_dict.additional_search_aarecords, max_show_immediately=0, table=(search_dict.display_value == 'table')) }}
+            <p class="mt-4 px-2">{{ gettext('page.search.results.error.unknown', a_reload=(' href="javascript:location.reload()" ' | safe), email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}</p>
+          {% else %}
+            {% if search_dict.had_es_timeout and (not search_dict.max_search_aarecords_reached) and ((search_dict.search_aarecords | length) > 0) %}
+              <div class="mt-4 text-sm text-gray-500 sm:hidden">
+                ❌ {{ gettext('page.search.too_inaccurate', a_reload=('href="javascript:location.reload()"' | safe)) }}
+              </div>
+            {% endif %}
+
+            {% if (search_dict.search_aarecords | length) == 0 %}
+              <div class="mt-4 px-2">
+                {% if search_dict.had_es_timeout %}
+                  ❌ {{ gettext('page.search.too_inaccurate', a_reload=('href="javascript:location.reload()"' | safe)) }}
+                {% else %}
+                  {{ gettext('page.search.results.none', classname=(' class="font-bold"' | safe)) }}
+
+                  <div class="mt-4">
+                    {{ gettext('page.search.results.incorrectly_slow', a_attrs=(dict(href="javascript:location.reload()") | xmlattr)) }}
                   </div>
+                {% endif %}
+              </div>
+
+              {% if search_dict.search_index_short == '' %}
+                <div class="mt-4 px-2 js-not-found-additional hidden">
+                  {{ gettext('page.search.found_matches.main', a_request=('href="/faq#request"' | safe), in=(((('<a class="hidden js-not-found-journals" href="/search?index=journals&q=' + (search_input | urlencode) + '">') | safe) + gettext('page.search.found_matches.journals', count=('<span class="js-not-found-journals-count">1</span>' | safe)) + (('</a><a class="hidden js-not-found-digital_lending" href="/search?index=digital_lending&q=' + (search_input | urlencode) + '">') | safe) + gettext('page.search.found_matches.digital_lending', count=('<span class="js-not-found-digital_lending-count">1</span>' | safe)) + ('</a><a class="hidden js-not-found-meta" href="/search?index=meta&q=' + (search_input | urlencode) + '">') | safe + gettext('page.search.found_matches.metadata', count=('<span class="js-not-found-meta-count">1</span>' | safe)) + ('</a>' | safe)) | safe)) }}
                 </div>
-              {% endif %}  
-            </div>
-            
-            <script>
-              (function() {
-                const addDownloadedStatus = downloadEvent => {
-                  if ("{{ search_dict.display_value }}" == "table") {
-                    const coverContainer = document.getElementById("table_cover_aarecord_id__md5:" + downloadEvent["md5"]);
-                    const hoverContainer = document.getElementById("hover_cover_aarecord_id__md5:" + downloadEvent["md5"]);
+              {% endif %}
+            {% endif %}
 
-                    if (coverContainer) {
-                      coverContainer.insertAdjacentHTML("beforeend", `<div class="absolute bottom-0 left-0 right-0 p-1 bg-[rgba(200,200,200,0.9)]"></div>`);
-                    }
-                    if (hoverContainer) {
-                      hoverContainer.insertAdjacentHTML("beforeend", `
-                      <div class="absolute bottom-0 p-1 text-sm text-white w-full bg-[rgba(200,200,200,0.9)] leading-none">
-                        <span title="{{ gettext('page.search.results.download_time') }}">${downloadEvent["timestamp"]}</span>
-                      </div>`);
-                    }
-                  } else {
-                    const coverId = "list_cover_aarecord_id__md5:" + downloadEvent["md5"];
-                    const coverContainer = document.getElementById(coverId);
-                    
-                    if (coverContainer) {
-                      coverContainer.insertAdjacentHTML("beforeend", `
-                      <div class="absolute bottom-0 p-1 text-[10px] bg-[rgba(200,200,200,0.9)] leading-none">
-                        <span title="{{ gettext('page.search.results.download_time') }}">${downloadEvent["timestamp"]}</span>
-                      </div>`);
-                    } else {
-                      // It's a comment Node, due to render() behavior in aarecord_list.html
-                      // We could also use a MutationObserver, but this seems sufficient
-                      const walker = document.createTreeWalker(
-                        document.getElementById("aarecord-list"),
-                        NodeFilter.SHOW_COMMENT,
-                        {
-                          acceptNode(node) {
-                            if (node.nodeValue && node.nodeValue.includes(coverId)) {
-                              return NodeFilter.FILTER_ACCEPT;
-                            }
-                            return NodeFilter.FILTER_REJECT;
-                          }
-                        }
-                      );
-                      
-                      const node = walker.nextNode();
-                      if (!node || !node.nodeValue) {
-                        return;
+            {% if (search_dict.search_aarecords | length) > 0 %}
+              <!-- <div class="mt-2 px-2 mb-1 font-bold text-xs">
+                Page {{ search_dict.page_value }} of {{ search_dict.pagination_pages_with_dots_large[-1] }}
+              </div> -->
+
+              <div class="mt-2 px-2 mb-1 uppercase text-xs text-gray-500 hidden">
+                {{ gettext('page.search.results.numbers_pages', from=((search_dict.page_value-1)*search_dict.max_display_results+1), to=(((search_dict.page_value-1)*search_dict.max_display_results)+(search_dict.search_aarecords | length)), total=((search_dict.primary_hits_total_obj.value | string) + ('+' if search_dict.primary_hits_total_obj.relation == 'gte' else ''))) }}
+              </div>
+            {% endif %}
+
+            <div class="mb-4">
+              <div id="aarecord-list">
+                {% from 'macros/aarecord_list.html' import aarecord_list %}
+                {{ aarecord_list(search_dict.search_aarecords, table=(search_dict.display_value == 'table')) }}
+    
+                {% if (search_dict.additional_search_aarecords | length) > 0 %}
+                  <div class="mt-8">
+                    <div class="mx-[-10px] px-[10px]">
+                      <div class="italic my-2">{% if search_dict.max_additional_search_aarecords_reached %}{{ gettext('page.search.results.partial_more', num=(search_dict.additional_search_aarecords | length)) }}{% else %}{{ gettext('page.search.results.partial', num=(search_dict.additional_search_aarecords | length)) }}{% endif %}</div>
+                      {{ aarecord_list(search_dict.additional_search_aarecords, max_show_immediately=0, table=(search_dict.display_value == 'table')) }}
+                    </div>
+                  </div>
+                {% endif %}  
+              </div>
+              
+              <script>
+                (function() {
+                  const addDownloadedStatus = downloadEvent => {
+                    if ("{{ search_dict.display_value }}" == "table") {
+                      const coverContainer = document.getElementById("table_cover_aarecord_id__md5:" + downloadEvent["md5"]);
+                      const hoverContainer = document.getElementById("hover_cover_aarecord_id__md5:" + downloadEvent["md5"]);
+
+                      if (coverContainer) {
+                        coverContainer.insertAdjacentHTML("beforeend", `<div class="absolute bottom-0 left-0 right-0 p-1 bg-[rgba(200,200,200,0.9)]"></div>`);
                       }
-
-                      const tempContainer = document.createElement("div");
-                      tempContainer.innerHTML = node.nodeValue;
-
-                      const coverFrag = tempContainer.querySelector(`[id='${coverId}']`);
-                      if (coverFrag) {
-                        coverFrag.insertAdjacentHTML("beforeend", `
-                        <div class="absolute bottom-0 p-1 text-[10px] bg-[rgba(200,200,200,0.9)] leading-none">
+                      if (hoverContainer) {
+                        hoverContainer.insertAdjacentHTML("beforeend", `
+                        <div class="absolute bottom-0 p-1 text-sm text-white w-full bg-[rgba(200,200,200,0.9)] leading-none">
                           <span title="{{ gettext('page.search.results.download_time') }}">${downloadEvent["timestamp"]}</span>
                         </div>`);
                       }
+                    } else {
+                      const coverId = "list_cover_aarecord_id__md5:" + downloadEvent["md5"];
+                      const coverContainer = document.getElementById(coverId);
+                      
+                      if (coverContainer) {
+                        coverContainer.insertAdjacentHTML("beforeend", `
+                        <div class="absolute bottom-0 p-1 text-[10px] bg-[rgba(200,200,200,0.9)] leading-none">
+                          <span title="{{ gettext('page.search.results.download_time') }}">${downloadEvent["timestamp"]}</span>
+                        </div>`);
+                      } else {
+                        // It's a comment Node, due to render() behavior in aarecord_list.html
+                        // We could also use a MutationObserver, but this seems sufficient
+                        const walker = document.createTreeWalker(
+                          document.getElementById("aarecord-list"),
+                          NodeFilter.SHOW_COMMENT,
+                          {
+                            acceptNode(node) {
+                              if (node.nodeValue && node.nodeValue.includes(coverId)) {
+                                return NodeFilter.FILTER_ACCEPT;
+                              }
+                              return NodeFilter.FILTER_REJECT;
+                            }
+                          }
+                        );
+                        
+                        const node = walker.nextNode();
+                        if (!node || !node.nodeValue) {
+                          return;
+                        }
 
-                      node.nodeValue = tempContainer.innerHTML;
-                    }                  
-                  }
-                };
+                        const tempContainer = document.createElement("div");
+                        tempContainer.innerHTML = node.nodeValue;
 
-                let downloadedHashes = [];
-                for (const [key, value] of Object.entries(localStorage)) {
-                  if (key.startsWith("md5_download_counted_new_")) {
-                    let downloadEvent;
-                    try {
-                      downloadEvent = JSON.parse(value);
-                      if (!downloadEvent || typeof downloadEvent != "object") {
+                        const coverFrag = tempContainer.querySelector(`[id='${coverId}']`);
+                        if (coverFrag) {
+                          coverFrag.insertAdjacentHTML("beforeend", `
+                          <div class="absolute bottom-0 p-1 text-[10px] bg-[rgba(200,200,200,0.9)] leading-none">
+                            <span title="{{ gettext('page.search.results.download_time') }}">${downloadEvent["timestamp"]}</span>
+                          </div>`);
+                        }
+
+                        node.nodeValue = tempContainer.innerHTML;
+                      }                  
+                    }
+                  };
+
+                  let downloadedHashes = [];
+                  for (const [key, value] of Object.entries(localStorage)) {
+                    if (key.startsWith("md5_download_counted_new_")) {
+                      let downloadEvent;
+                      try {
+                        downloadEvent = JSON.parse(value);
+                        if (!downloadEvent || typeof downloadEvent != "object") {
+                          continue;
+                        }
+                      } catch {
                         continue;
                       }
-                    } catch {
-                      continue;
-                    }
 
-                    if ("md5" in downloadEvent && "timestamp" in downloadEvent) {
-                      addDownloadedStatus(downloadEvent);
-                      downloadedHashes.push(downloadEvent["md5"])
+                      if ("md5" in downloadEvent && "timestamp" in downloadEvent) {
+                        addDownloadedStatus(downloadEvent);
+                        downloadedHashes.push(downloadEvent["md5"])
+                      }
                     }
                   }
-                }
 
-                downloadedHashes.forEach(addDownloadedStatus);
+                  downloadedHashes.forEach(addDownloadedStatus);
 
-                const searchHashes = {{ search_hashes | tojson }}.filter(hash => !downloadedHashes.includes(hash));
-                if (searchHashes.length === 0) {
-                  return;
-                }
+                  const searchHashes = {{ search_hashes | tojson }}.filter(hash => !downloadedHashes.includes(hash));
+                  if (searchHashes.length === 0) {
+                    return;
+                  }
 
-                const params = new URLSearchParams({
-                  hashes: searchHashes
-                }).toString();
-                fetch(`/dyn/downloads/check_downloaded/?${params}`, { method: "POST" })
-                  .then(res => res.json())
-                  .then(json => {
-                    json.forEach(addDownloadedStatus);
-                  })
-                  .catch(e => {});
-              })();
-            </script>
-          </div>
-
-          {% if (search_dict.search_aarecords | length) > 0 %}
-            {% from 'macros/pagination.html' import pagination %}
-            <div class="mt-2 text-center hidden md:block">
-              {{ pagination(search_dict.pagination_pages_with_dots_large, search_dict.pagination_base_url, search_dict.page_value, True) }}
+                  const params = new URLSearchParams({
+                    hashes: searchHashes
+                  }).toString();
+                  fetch(`/dyn/downloads/check_downloaded/?${params}`, { method: "POST" })
+                    .then(res => res.json())
+                    .then(json => {
+                      json.forEach(addDownloadedStatus);
+                    })
+                    .catch(e => {});
+                })();
+              </script>
             </div>
-            <div class="mt-2 text-center md:hidden">
-              {{ pagination(search_dict.pagination_pages_with_dots_small, search_dict.pagination_base_url, search_dict.page_value, False) }}
-            </div>
+
           {% endif %}
+        </div>
+
+        {% if (search_dict.search_aarecords | length) > 0 %}
+          {% from 'macros/pagination.html' import pagination %}
+          <div class="mt-2 text-center hidden md:block">
+            {{ pagination(search_dict.pagination_pages_with_dots_large, search_dict.pagination_base_url, search_dict.page_value, True) }}
+          </div>
+          <div class="mt-2 text-center md:hidden">
+            {{ pagination(search_dict.pagination_pages_with_dots_small, search_dict.pagination_base_url, search_dict.page_value, False) }}
+          </div>
         {% endif %}
         
         {% if search_input != '' %}

@@ -52,7 +52,7 @@
       });
     </script>
   </head>
-  <body>
+  <body class="{% if g.gray_background %}bg-[#f2f2f2]{% endif %}">
     <script>
       (function() {
         if (location.hostname.includes('localhost')) {
@@ -657,7 +657,7 @@
             </div>
             {% if not g.hide_search_bar %}
               <form class="header-search hidden sm:flex" action="/search" method="get" role="search">
-                <input class="js-slash-focus rounded" name="q" type="search" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" title="Focus: '/' Scroll search results: 'j', 'k'">
+                <input class="js-slash-focus rounded-full" name="q" type="search" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" title="Focus: '/' Scroll search results: 'j', 'k'">
               </form>
             {% endif %}
             <!-- <div class="header-links header-links-right relative z-10 ml-auto items-center">

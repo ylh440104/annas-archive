@@ -125,7 +125,7 @@ margin-right: auto;
 flex-grow: 1;
 border: none;
 outline-offset: -1px;
-padding: 0 0.5em 1px;
+padding: 0 0.75em 1px;
 font-size: 0.9em;
 height: 2em;
 background: white;
@@ -170,5 +170,5 @@ opacity: 0;
 }
 
 input[type="text"],input[type="search"],select {
-  border: 1px solid white;
+  border: 1px solid rgba(255,255,255,0.5);
 }

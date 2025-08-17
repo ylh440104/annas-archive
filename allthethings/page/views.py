@@ -317,6 +317,7 @@ def home_page():
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
     torrents_data = allthethings.utils.get_torrents_data(mariapersist_engine)
+    g.gray_background = True
     return render_template("page/home.html", header_active="home/home", torrents_data=torrents_data)
 
 @page.get("/login")
@@ -8913,7 +8914,7 @@ def search_page():
             },
         }
 
-    max_display_results = 100
+    max_display_results = 65
 
     es_handle = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long]
 
@@ -9152,6 +9153,7 @@ def search_page():
         search_dict['additional_search_aarecords'] = get_aarecords_mysql_debug([aarecord['id'] for aarecord in search_dict['additional_search_aarecords']])
 
     g.hide_search_bar = True
+    g.gray_background = True
 
     search_hashes = [record["id"].split("md5:")[1] for record in search_dict["search_aarecords"] if "md5:" in record["id"]]
     r = make_response((render_template(

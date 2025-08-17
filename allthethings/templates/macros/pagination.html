@@ -18,7 +18,7 @@
     }
   </script>
 
-  <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm {% if large %}text-sm{% else %}text-xs{% endif %}" aria-label="Pagination">
+  <nav class="isolate inline-flex -space-x-px rounded-md shadow bg-white {% if large %}text-sm{% else %}text-xs{% endif %}" aria-label="Pagination">
     {% if page_value > 1 %}
       <a href="{{ pagination_base_url }}{{ page_value-1 }}" class="js-pagination-prev-page custom-a relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
         <span class="sr-only">{{ gettext('page.search.pagination.prev') }}</span>

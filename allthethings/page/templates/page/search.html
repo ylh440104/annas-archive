@@ -494,13 +494,13 @@
             <div class="mb-4">
               <div id="aarecord-list">
                 {% from 'macros/aarecord_list.html' import aarecord_list %}
-                {{ aarecord_list(search_dict.search_aarecords, table=(search_dict.display_value == 'table')) }}
+                {{ aarecord_list(search_dict.search_aarecords, display_value=search_dict.display_value) }}
     
                 {% if (search_dict.additional_search_aarecords | length) > 0 %}
                   <div class="mt-8">
                     <div class="mx-[-10px] px-[10px]">
                       <div class="italic my-2">{% if search_dict.max_additional_search_aarecords_reached %}{{ gettext('page.search.results.partial_more', num=(search_dict.additional_search_aarecords | length)) }}{% else %}{{ gettext('page.search.results.partial', num=(search_dict.additional_search_aarecords | length)) }}{% endif %}</div>
-                      {{ aarecord_list(search_dict.additional_search_aarecords, max_show_immediately=0, table=(search_dict.display_value == 'table')) }}
+                      {{ aarecord_list(search_dict.additional_search_aarecords, table=(search_dict.display_value == 'table')) }}
                     </div>
                   </div>
                 {% endif %}  

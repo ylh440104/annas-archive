@@ -1248,7 +1248,7 @@ msgid "blog.all-isbns-winners.first"
 msgstr "First place $6,000: phiresky"
 
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "This <a %(phiresky_github)s>submission</a> (<a %(annas_archive_note_2951)s>Gitlab comment</a>) is simply everything we wanted, and more! We especially liked the incredibly flexible visualization options (even supporting custom shaders), but with a comprehensive list of presets. We also liked how fast and smooth everything is, the simple implementation (that doesn’t even have a backend), the clever minimap, and extensive explanation in their <a %(phiresky_github)s>blog post</a>. Incredible work, and the well-deserved winner!"
+msgstr "This <a %(annas_archive)s>submission</a> (<a %(annas_archive_note_2951)s>Gitlab comment</a>) is simply everything we wanted, and more! We especially liked the incredibly flexible visualization options (even supporting custom shaders), but with a comprehensive list of presets. We also liked how fast and smooth everything is, the simple implementation (that doesn’t even have a backend), the clever minimap, and extensive explanation in their <a %(phiresky_github)s>blog post</a>. Incredible work, and the well-deserved winner!"
 
 msgid "blog.all-isbns-winners.second"
 msgstr "Second place $3,000: hypha"
@@ -1450,6 +1450,45 @@ msgstr "We can’t wait to see what you come up with. Good luck!"
 
 msgid "blog.all-isbns.signature"
 msgstr "- Anna and the team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+
+msgid "blog.an-update-from-the-team.title"
+msgstr "An update from the team"
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr "About recent events."
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr "We are still alive and kicking. In recent weeks we’ve seen increased attacks on our mission. We are taking steps to harden our infrastructure and operational security. The work of securing humanity’s legacy is worth fighting for."
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr "Since we started in 2022, we have liberated tens of millions of books, scientific articles, magazines, newspapers, and more. These are now forever protected from destruction by natural disasters, wars, budget cuts, and other catastrophes, thanks to everyone who helps with torrenting."
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr "Anna’s Archive itself has organized some of the largest scrapes: we acquired tens of millions of files from IA Controlled Digital Lending, HathiTrust, DuXiu, and many more."
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr "We have also scraped and published the largest book metadata collections in history: WorldCat, Google Books, and others. With this we’ll be able to identify which books are still missing from our collections, and prioritize saving the rarest ones."
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr "Much thanks to all of our volunteers for making these projects happen."
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr "We’ve forged some incredible partnerships. We’ve partnered with two LibGen forks, STC/Nexus, Z-Library. We’ve secured tens of millions additional files through these partnerships. And they are helping the mission by mirroring our files."
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr "Unfortunately we have seen the disappearance of one of the LibGen forks. We don’t have further information about what happened there, but are saddened by this development."
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr "There is a new entrant: WeLib. They appear to have mirrored most of our collection, and use a fork of our codebase. We have copied some of their user interface improvements, and are grateful for that push. Sadly, we are not seeing them share any new collections, nor share their codebase improvements. Since they haven’t shown commitment to contributing back to the ecosystem, we advise extreme caution. <em>We recommend not using them.</em>"
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr "In the meantime, we have some exciting projects in the works. We have hundreds of terabytes in new collections sitting on our servers, waiting to be processed. If you’re at all interested in helping out, feel free to check out our Volunteering and Donate pages. We run all of this on a minimal budget, so any help is greatly appreciated."
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr "Keep fighting."
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr "- Anna and the team (<a %(reddit)s>Reddit</a>)"
 
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Containers (AAC): standardizing releases from the world’s largest shadow library"
@@ -3197,14 +3236,11 @@ msgstr "You’ve run out of fast downloads for today."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "You downloaded this file recently. Links remain valid for a while."
 
-msgid "page.md5.box.download.option"
-msgstr "Option #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(open in viewer)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(no redirect)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(open in viewer)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Refer a friend, and both you and your friend get %(percentage)s%% bonus fast downloads!"
@@ -3230,6 +3266,9 @@ msgstr "After downloading:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Open in our viewer"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "All download options have the same file, and should be safe to use. That said, always be cautious when downloading files from the internet, especially from sites external to Anna’s Archive. For example, be sure to keep your devices updated."
+
 msgid "page.md5.box.external_downloads"
 msgstr "show external downloads"
 
@@ -3238,9 +3277,6 @@ msgstr "External downloads"
 
 msgid "page.md5.box.download.no_found"
 msgstr "No downloads found."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "All download options have the same file, and should be safe to use. That said, always be cautious when downloading files from the internet, especially from sites external to Anna’s Archive. For example, be sure to keep your devices updated."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "For large files, we recommend using a download manager to prevent interruptions."
@@ -5029,29 +5065,8 @@ msgstr "Exclude"
 msgid "page.search.icon.unchecked"
 msgstr "Unchecked"
 
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-msgid "page.search.tabs.journals"
-msgstr "Journal articles"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Lending"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Title, author, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Search"
-
 msgid "page.search.search_settings"
 msgstr "Search settings"
-
-msgid "page.search.submit"
-msgstr "Search"
 
 msgid "page.search.too_long_broad_query"
 msgstr "The search took too long, which is common for broad queries. The filter counts may not be accurate."
@@ -5059,14 +5074,35 @@ msgstr "The search took too long, which is common for broad queries. The filter 
 msgid "page.search.too_inaccurate"
 msgstr "The search took too long, which means you might see inaccurate results. Sometimes <a %(a_reload)s>reloading</a> the page helps."
 
-msgid "page.search.filters.display.header"
-msgstr "Display"
+msgid "page.search.filters.order_by.header"
+msgstr "Order by"
 
-msgid "page.search.filters.display.list"
-msgstr "List"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Most relevant"
 
-msgid "page.search.filters.display.table"
-msgstr "Table"
+msgid "page.search.filters.sorting.newest"
+msgstr "Newest"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(publication year)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Oldest"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Largest"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(filesize)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Smallest"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(open sourced)"
+
+msgid "page.search.filters.sorting.random"
+msgstr "Random"
 
 msgid "page.search.advanced.header"
 msgstr "Advanced"
@@ -5104,41 +5140,41 @@ msgstr "scraped and open-sourced by AA"
 msgid "page.search.filters.language.header"
 msgstr "Language"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Order by"
+msgid "page.search.filters.display.header"
+msgstr "Display"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Most relevant"
+msgid "page.search.filters.display.list"
+msgstr "List"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "Newest"
+msgid "page.search.filters.display.table"
+msgstr "Table"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(publication year)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Oldest"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Largest"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(filesize)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Smallest"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(open sourced)"
-
-msgid "page.search.filters.sorting.random"
-msgstr "Random"
+msgid "page.search.submit"
+msgstr "Search"
 
 msgid "page.search.header.update_info"
 msgstr "The search index is updated monthly. It currently includes entries up to %(last_data_refresh_date)s. For more technical information, see the %(link_open_tag)sdatasets page</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "To explore the search index by codes, use the <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Title, author, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Search"
+
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+msgid "page.search.tabs.journals"
+msgstr "Journal articles"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Lending"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 msgid "page.search.results.search_downloads"
 msgstr "Type in the box to search our catalog of %(count)s directly downloadable files, which we <a %(a_preserve)s>preserve forever</a>."
@@ -5377,23 +5413,20 @@ msgstr "We’re running a fundraiser for <a href=\"https://annas-blog.org/backed
 msgid "layout.index.header.recent_downloads"
 msgstr "Recent downloads:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Home"
+
 msgid "layout.index.header.nav.search"
 msgstr "Search"
 
 msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Improve metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Account"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Volunteering & Bounties"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Log in / Register"
 
 msgid "layout.index.header.nav.activity"
 msgstr "Activity"
@@ -5401,41 +5434,38 @@ msgstr "Activity"
 msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-msgid "layout.index.header.nav.home"
-msgstr "Home"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Translate ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Log in / Register"
-
-msgid "layout.index.header.nav.account"
-msgstr "Account"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Archive"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Stay in touch"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / copyright claims"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Advanced"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Improve metadata"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Volunteering & Bounties"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Translate ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Security"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / copyright claims"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatives"
@@ -5517,4 +5547,13 @@ msgstr "Next"
 
 #~ msgid "blog.all-isbns-winners.opt.trantor"
 #~ msgstr "Imperial Library of Trantor"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Option #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Archive"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Advanced"
 

@@ -1932,6 +1932,45 @@ msgstr "Kami teu sabar ningali naon anu anjeun hasilkeun. Wilujeng!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna sareng tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Kontainer Arsip Anna (AAC): nyetandarkeun rilis tina perpustakaan bayangan panggedéna di dunya"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Unduhan gancang</strong> Anjeun parantos ngaunduh file ieu anyar-anyar ieu. Tautan tetep valid kanggo sababaraha waktos."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Pilihan #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(buka dina pamirsa)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(teu aya alihan)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(buka dina pamirsa)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Buka dina pamirsa kami"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Sadaya pilihan undeuran gaduh file anu sami, sareng kedah aman dianggo. Sanajan kitu, sok waspada nalika ngundeur file tina internét, utamina tina situs anu sanés ti Arsipna Anna. Contona, pastikeun alat anjeun diropéa."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "tampilkeun unduhan éksternal"
 
@@ -4315,10 +4354,6 @@ msgstr "Unduhan éksternal"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Teu aya undeuran anu kapanggih."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Sadaya pilihan undeuran gaduh file anu sami, sareng kedah aman dianggo. Sanajan kitu, sok waspada nalika ngundeur file tina internét, utamina tina situs anu sanés ti Arsipna Anna. Contona, pastikeun alat anjeun diropéa."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Teu dipariksa"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Unduh"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Artikel jurnal"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Peminjaman Digital"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Judul, pangarang, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Milarian"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Setélan pilarian"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Pilarian"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Pilarian nyandak teuing lila, anu hartosna anjeun tiasa ningali hasil anu teu akurat. Kadang-kadang <a %(a_reload)s>ngamuat deui</a> halaman tiasa ngabantosan."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Témbongkeun"
+msgid "page.search.filters.order_by.header"
+msgstr "Urutkeun ku"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Daptar"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Paling relevan"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.newest"
+msgstr "Panganyarna"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(tahun publikasi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Pangkolotna"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Pangbadag"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ukuran file)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Pangleutik"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(sumber terbuka)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Acak"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Basa"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Urutkeun ku"
+msgid "page.search.filters.display.header"
+msgstr "Témbongkeun"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Paling relevan"
+msgid "page.search.filters.display.list"
+msgstr "Daptar"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Panganyarna"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(tahun publikasi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Pangkolotna"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Pangbadag"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ukuran file)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Pangleutik"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(sumber terbuka)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Acak"
+msgid "page.search.submit"
+msgstr "Pilarian"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Indéks pilarian diropéa bulanan. Ayeuna kalebet éntri dugi ka %(last_
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Pikeun ngajajah indéks pilarian ku kode, anggo <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Judul, pangarang, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Milarian"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Unduh"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Artikel jurnal"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Peminjaman Digital"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Unduhan panganyarna:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Tepas"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Milarian"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Ningkatkeun metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akun"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Sukarelawan & Hadiah"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Asup / Daptar"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Panalungtik Kode"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Data LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Tepas"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Parangkat Lunak Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tarjamahkeun ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Asup / Daptar"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Akun"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Arsipna Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Tetep nyambung"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / klaim hak cipta"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Canggih"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Ningkatkeun metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Sukarelawan & Hadiah"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tarjamahkeun ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Parangkat Lunak Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Kaamanan"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / klaim hak cipta"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Salajengna"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Pilihan #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arsipna Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Canggih"
 

@@ -1913,6 +1913,45 @@ msgstr "Nuk mund të presim të shohim çfarë do të krijoni. Fat të mbarë!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna dhe ekipi (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Kontejnerët e Arkivit të Annës (AAC): standardizimi i publikimeve nga biblioteka më e madhe hije në botë"
@@ -4224,16 +4263,13 @@ msgstr "<strong>🚀 Shkarkime të shpejta</strong> Ju keni mbaruar shkarkimet e
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Shkarkime të shpejta</strong> Ju e keni shkarkuar këtë skedar së fundmi. Lidhjet mbeten të vlefshme për një kohë."
 
-msgid "page.md5.box.download.option"
-msgstr "Opsioni #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(hap në shikues)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(pa ridrejtim)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(hap në shikues)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4267,6 +4303,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Hap në shikuesin tonë"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Të gjitha opsionet e shkarkimit kanë të njëjtin skedar dhe duhet të jenë të sigurta për t'u përdorur. Megjithatë, gjithmonë tregoni kujdes kur shkarkoni skedarë nga interneti, veçanërisht nga faqet e jashtme të Arkiva e Annës. Për shembull, sigurohuni që pajisjet tuaja të jenë të përditësuara."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "shfaq shkarkime të jashtme"
 
@@ -4277,10 +4317,6 @@ msgstr "Shkarkime të jashtme"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nuk u gjetën shkarkime."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Të gjitha opsionet e shkarkimit kanë të njëjtin skedar dhe duhet të jenë të sigurta për t'u përdorur. Megjithatë, gjithmonë tregoni kujdes kur shkarkoni skedarë nga interneti, veçanërisht nga faqet e jashtme të Arkiva e Annës. Për shembull, sigurohuni që pajisjet tuaja të jenë të përditësuara."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6659,34 +6695,8 @@ msgid "page.search.icon.unchecked"
 msgstr "E paprekur"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Shkarkoni"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Artikuj të revistave shkencore"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Huazim Digjital"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Titulli, autor, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Kërko"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Cilësimet e kërkimit"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Kërkoni"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6697,16 +6707,39 @@ msgid "page.search.too_inaccurate"
 msgstr "Kërkimi zgjati shumë, që do të thotë se mund të shihni rezultate të pasakta. Ndonjëherë <a %(a_reload)s>rifreskimi</a> i faqes ndihmon."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Shfaq"
+msgid "page.search.filters.order_by.header"
+msgstr "Rendit sipas"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Më relevante"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Më të rejat"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Listë"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(viti i botimit)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Më e vjetra"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Më i madhi"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabelë"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(madhësia e skedarit)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Më e vogla"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(me burim të hapur)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "E rastësishme"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6754,39 +6787,20 @@ msgid "page.search.filters.language.header"
 msgstr "Gjuhe"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Rendit sipas"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Më relevante"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Më të rejat"
+msgid "page.search.filters.display.header"
+msgstr "Shfaq"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(viti i botimit)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Më e vjetra"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Më i madhi"
+msgid "page.search.filters.display.list"
+msgstr "Listë"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(madhësia e skedarit)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Më e vogla"
+msgid "page.search.filters.display.table"
+msgstr "Tabelë"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(me burim të hapur)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "E rastësishme"
+msgid "page.search.submit"
+msgstr "Kërkoni"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6795,6 +6809,28 @@ msgstr "Indeksi i kërkimit përditësohet çdo muaj. Aktualisht përfshin hyrje
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Për të eksploruar indeksin e kërkimit me kode, përdorni <a %(a_href)s>Eksploruesin e Kodeve</a>."
+
+msgid "common.search.placeholder"
+msgstr "Titulli, autor, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Kërko"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Shkarkoni"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Artikuj të revistave shkencore"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Huazim Digjital"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7103,6 +7139,9 @@ msgstr "Ne po organizojmë një mbledhje fondesh për <a href=\"https://annas-bl
 msgid "layout.index.header.recent_downloads"
 msgstr "Shkarkimet e fundit:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Faqja kryesore"
+
 msgid "layout.index.header.nav.search"
 msgstr "Kërko"
 
@@ -7111,19 +7150,11 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Përmirësoni metadatat"
+msgid "layout.index.header.nav.account"
+msgstr "Llogaria"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Vullnetarizmi & Shpërblimet"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Hyni / Regjistrohuni"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7134,45 +7165,43 @@ msgid "layout.index.header.nav.codes"
 msgstr "Eksploruesi i Kodeve"
 
 #, fuzzy
-msgid "layout.index.header.nav.llm_data"
-msgstr "Të dhëna LLM"
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
 
-msgid "layout.index.header.nav.home"
-msgstr "Faqja kryesore"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Softueri i Anës ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Përkthejeni ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Hyni / Regjistrohuni"
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
 
 #, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Llogaria"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Arkivi i Anës"
+msgid "layout.index.header.nav.llm_data"
+msgstr "Të dhëna LLM"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Qëndroni në kontakt"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / pretendimet për të drejtën e autorit"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Avancuar"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Përmirësoni metadatat"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Vullnetarizmi & Shpërblimet"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Përkthejeni ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Softueri i Anës ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Siguria"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / pretendimet për të drejtën e autorit"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternativat"
@@ -7706,4 +7735,13 @@ msgstr "Tjetër"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsioni #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arkivi i Anës"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avancuar"
 

@@ -1914,6 +1914,45 @@ msgstr "Ni ne povas atendi por vidi kion vi elpensas. Bonŝancon!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna kaj la teamo (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Arkivo de Anna-Ujoj (AAU): normigado de eldonoj de la plej granda ombra biblioteko en la mondo"
@@ -4237,16 +4276,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Rapidaj elŝutoj</strong> Vi elŝutis ĉi tiun dosieron lastatempe. Ligiloj restas validaj dum iom da tempo."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opcio #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(malfermi en spektanto)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(sen redirekto)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(malfermi en spektanto)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4281,6 +4316,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Malfermi en nia spektanto"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ĉiuj elŝuteblaj opcioj havas la saman dosieron, kaj devus esti sekuraj por uzi. Tamen, ĉiam estu singarda kiam elŝutante dosierojn de la interreto, precipe de retejoj ekster la Arkivo de Anna. Ekzemple, certigu ke viaj aparatoj estas ĝisdatigitaj."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "montri eksterajn elŝutojn"
 
@@ -4291,10 +4330,6 @@ msgstr "Eksteraj elŝutoj"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Neniuj elŝutoj trovitaj."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ĉiuj elŝuteblaj opcioj havas la saman dosieron, kaj devus esti sekuraj por uzi. Tamen, ĉiam estu singarda kiam elŝutante dosierojn de la interreto, precipe de retejoj ekster la Arkivo de Anna. Ekzemple, certigu ke viaj aparatoj estas ĝisdatigitaj."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6678,36 +6713,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nekontrolita"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Elŝuti"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Revuoartikoloj"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Cifereca Pruntado"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadatenoj"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titolo, aŭtoro, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Serĉi"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Serĉaj agordoj"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Serĉi"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6718,16 +6725,44 @@ msgid "page.search.too_inaccurate"
 msgstr "La serĉo daŭris tro longe, kio signifas, ke vi eble vidos malprecizajn rezultojn. Kelkfoje <a %(a_reload)s>reŝargi</a> la paĝon helpas."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Montri"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordigi laŭ"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Listo"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Plej rilata"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabelo"
+msgid "page.search.filters.sorting.newest"
+msgstr "Plej nova"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(publikiga jaro)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Plej malnova"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Plej granda"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(dosiergrandeco)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Plej malgranda"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(malfermfonta)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Hazarda"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6778,44 +6813,20 @@ msgid "page.search.filters.language.header"
 msgstr "Lingvo"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordigi laŭ"
+msgid "page.search.filters.display.header"
+msgstr "Montri"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Plej rilata"
+msgid "page.search.filters.display.list"
+msgstr "Listo"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Plej nova"
+msgid "page.search.filters.display.table"
+msgstr "Tabelo"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(publikiga jaro)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Plej malnova"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Plej granda"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(dosiergrandeco)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Plej malgranda"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(malfermfonta)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Hazarda"
+msgid "page.search.submit"
+msgstr "Serĉi"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6824,6 +6835,30 @@ msgstr "La serĉindekso estas ĝisdatigita monate. Ĝi nuntempe inkluzivas eniro
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Por esplori la serĉindekson per kodoj, uzu la <a %(a_href)s>Kodan Esplorilon</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titolo, aŭtoro, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Serĉi"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Elŝuti"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Revuoartikoloj"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Cifereca Pruntado"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadatenoj"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7140,6 +7175,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Lastatempaj elŝutoj:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Hejmo"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Serĉi"
 
@@ -7147,21 +7186,11 @@ msgstr "Serĉi"
 msgid "layout.index.header.nav.faq"
 msgstr "Oftaj Demandoj"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Plibonigi metadatenojn"
+msgid "layout.index.header.nav.account"
+msgstr "Konto"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Volontulado & Recompencoj"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torentoj"
+msgid "layout.index.header.nav.login_register"
+msgstr "Ensaluti / Registri"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7172,45 +7201,44 @@ msgid "layout.index.header.nav.codes"
 msgstr "Koda Esploristo"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torentoj"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM-datenoj"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Hejmo"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "La Arkivo de Anna ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Traduki ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Ensaluti / Registri"
-
-msgid "layout.index.header.nav.account"
-msgstr "Konto"
-
-msgid "layout.index.footer.list1.header"
-msgstr "La arkivo de Anna"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Restu en kontakto"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / asertoj pri kopirajto"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Altnivela"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Plibonigi metadatenojn"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Volontulado & Recompencoj"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Traduki ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "La Arkivo de Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Sekureco"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / asertoj pri kopirajto"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternativoj"
@@ -7705,4 +7733,13 @@ msgstr "Sekva"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opcio #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "La arkivo de Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Altnivela"
 

@@ -1932,6 +1932,45 @@ msgstr "Allwn ni ddim aros i weld beth y byddwch chi'n dod i fyny â. Pob lwc!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna a'r tîm (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Cynwysyddion Archif Anna (AAC): safoni rhyddhau o lyfrgell cysgodol fwyaf y byd"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Lawrlwythiadau cyflym</strong> Rydych wedi lawrlwytho'r ffeil hon yn ddiweddar. Mae dolenni'n parhau'n ddilys am ychydig."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Dewis #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(agor yn y gwylwyr)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(dim ailgyfeirio)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(agor yn y gwylwyr)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Agor yn ein gwylwyr"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Mae gan bob opsiwn lawrlwytho yr un ffeil, ac mae'n ddiogel i'w defnyddio. Wedi dweud hynny, byddwch bob amser yn ofalus wrth lawrlwytho ffeiliau o'r rhyngrwyd, yn enwedig o safleoedd allanol i Archif Anna. Er enghraifft, sicrhewch eich bod yn cadw eich dyfeisiau wedi'u diweddaru."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "dangos lawrlwythiadau allanol"
 
@@ -4315,10 +4354,6 @@ msgstr "Lawrlwythiadau allanol"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Dim lawrlwythiadau wedi'u darganfod."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Mae gan bob opsiwn lawrlwytho yr un ffeil, ac mae'n ddiogel i'w defnyddio. Wedi dweud hynny, byddwch bob amser yn ofalus wrth lawrlwytho ffeiliau o'r rhyngrwyd, yn enwedig o safleoedd allanol i Archif Anna. Er enghraifft, sicrhewch eich bod yn cadw eich dyfeisiau wedi'u diweddaru."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6708,36 +6743,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Heb ei wirio"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Lawrlwytho"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Erthyglau cyfnodolion"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Benthyca Digidol"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Teitl, awdur, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Chwilio"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Gosodiadau chwilio"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Chwilio"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6748,16 +6755,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Cymerodd y chwiliad yn rhy hir, sy'n golygu efallai y gwelwch ganlyniadau anghywir. Weithiau mae <a %(a_reload)s>ail-lwytho</a> y dudalen yn helpu."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Dangos"
+msgid "page.search.filters.order_by.header"
+msgstr "Trefnu yn ôl"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Rhestr"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Mwyaf perthnasol"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabl"
+msgid "page.search.filters.sorting.newest"
+msgstr "Diweddaraf"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(blwyddyn cyhoeddi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Hynaf"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Mwyaf"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(maint ffeil)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Lleiaf"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ffynhonnell agored)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Ar hap"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6808,44 +6843,20 @@ msgid "page.search.filters.language.header"
 msgstr "Iaith"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Trefnu yn ôl"
+msgid "page.search.filters.display.header"
+msgstr "Dangos"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Mwyaf perthnasol"
+msgid "page.search.filters.display.list"
+msgstr "Rhestr"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Diweddaraf"
+msgid "page.search.filters.display.table"
+msgstr "Tabl"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(blwyddyn cyhoeddi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Hynaf"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Mwyaf"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(maint ffeil)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Lleiaf"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ffynhonnell agored)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Ar hap"
+msgid "page.search.submit"
+msgstr "Chwilio"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6854,6 +6865,30 @@ msgstr "Mae'r mynegai chwilio yn cael ei ddiweddaru'n fisol. Ar hyn o bryd mae'n
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "I archwilio'r mynegai chwilio yn ôl codau, defnyddiwch y <a %(a_href)s>Archwiliwr Codau</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Teitl, awdur, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Chwilio"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Lawrlwytho"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Erthyglau cyfnodolion"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Benthyca Digidol"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7172,6 +7207,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Lawrlwythiadau diweddar:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Hafan"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Chwilio"
 
@@ -7180,20 +7219,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Cwestiynau Cyffredin"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Gwella metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Cyfrif"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Gwirfoddoli & Gwobrau"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Setiau Data"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Mewngofnodi / Cofrestru"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7204,52 +7235,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Archwiliwr Codau"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Setiau Data"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Data LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Hafan"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Meddalwedd Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Cyfieithu ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Mewngofnodi / Cofrestru"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Cyfrif"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Archif Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Cadwch mewn cysylltiad"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "Hawliadau DMCA / hawlfraint"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Uwch"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Gwella metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Gwirfoddoli & Gwobrau"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Cyfieithu ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Meddalwedd Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Diogelwch"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "Hawliadau DMCA / hawlfraint"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7449,4 +7476,13 @@ msgstr "Nesaf"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Dewis #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Archif Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Uwch"
 

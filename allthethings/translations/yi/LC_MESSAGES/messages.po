@@ -1932,6 +1932,45 @@ msgstr "מיר קענען נישט וואַרטן צו זען וואָס איר 
 msgid "blog.all-isbns.signature"
 msgstr "- אַנאַ און די מאַנשאַפֿט (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "אַנאַ’ס אַרכיוו קאַנטיינערז (AAC): סטאַנדאַרדייזינג ריליסיז פון דער וועלט'ס גרעסטער שאָטן ביבליאָטעק"
@@ -4221,16 +4260,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 שנעלע אראפקאפיעס</strong> איר האָט לעצטנס אראפקאפט דעם טעקע. די לינקס בלייבן גילטיק פאר א וויילע."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "אפציע #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(עפֿענען אין ווײַזער)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ניט קיין ווײַטערפֿירונג)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(עפֿענען אין ווײַזער)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4265,6 +4300,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "עפֿענען אין אונדזער ווײַזער"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "אלע אראפקאפיע אפציעס האבן דעם זעלבן טעקע, און זאָלן זיין זיכער צו ניצן. דאך, זייט אלעמאל פארזיכטיק ווען איר אראפקאפט טעקעס פון דער אינטערנעץ, ספעציעל פון זייטלעך עקסטערנאל צו אַנאַ’ס אַרכיוו. צום ביישפיל, זייט זיכער צו האלטן אייערע געצייג אפדעיטעד."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "ווייַזן פונדרויסנדיק אראפקאפיעס"
 
@@ -4275,10 +4314,6 @@ msgstr "עקסטערנאלע אראפקאפיעס"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "קיין אראפקאפיעס געפונען."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "אלע אראפקאפיע אפציעס האבן דעם זעלבן טעקע, און זאָלן זיין זיכער צו ניצן. דאך, זייט אלעמאל פארזיכטיק ווען איר אראפקאפט טעקעס פון דער אינטערנעץ, ספעציעל פון זייטלעך עקסטערנאל צו אַנאַ’ס אַרכיוו. צום ביישפיל, זייט זיכער צו האלטן אייערע געצייג אפדעיטעד."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6662,36 +6697,8 @@ msgid "page.search.icon.unchecked"
 msgstr "אונגעטשעקט"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "אראפקאפיע"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "זשורנאַל אַרטיקלען"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "דיגיטאַל באָרגן"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "מעטאַדאַטאַ"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "טיטל, מחבר, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "זוכן"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "זוך באַשטעטיקונגען"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "זוכן"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6702,16 +6709,44 @@ msgid "page.search.too_inaccurate"
 msgstr "די זוך האָט גענומען צו לאַנג, וואָס מיינט אַז איר קען זען אומפּינקטלעכע רעזולטאַטן. אַ מאָל <a %(a_reload)s>רילאָודינג</a> די בלאַט העלפּט."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "ווייַזן"
+msgid "page.search.filters.order_by.header"
+msgstr "סאָרטירן לויט"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "ליסטע"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "די מערסט באַטייַטיק"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "טיש"
+msgid "page.search.filters.sorting.newest"
+msgstr "נײַסטע"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(יאָר פון פּובליקאַציע)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "אַלטעסט"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "גרעסטע"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(טעקע גרייס)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "קלענסטע"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(עפֿענען מקור)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "צופֿעליק"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6762,44 +6797,20 @@ msgid "page.search.filters.language.header"
 msgstr "שפּראַך"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "סאָרטירן לויט"
+msgid "page.search.filters.display.header"
+msgstr "ווייַזן"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "די מערסט באַטייַטיק"
+msgid "page.search.filters.display.list"
+msgstr "ליסטע"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "נײַסטע"
+msgid "page.search.filters.display.table"
+msgstr "טיש"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(יאָר פון פּובליקאַציע)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "אַלטעסט"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "גרעסטע"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(טעקע גרייס)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "קלענסטע"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(עפֿענען מקור)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "צופֿעליק"
+msgid "page.search.submit"
+msgstr "זוכן"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6808,6 +6819,30 @@ msgstr "דער זוך אינדעקס ווערט דערהייַנטיקט חוד�
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "צו ויספאָרשן די זוך אינדעקס דורך קאָודס, נוצן די <a %(a_href)s>קאָודס עקספּלאָרער</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "טיטל, מחבר, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "זוכן"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "אראפקאפיע"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "זשורנאַל אַרטיקלען"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "דיגיטאַל באָרגן"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "מעטאַדאַטאַ"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7126,6 +7161,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "לעצטע אראפקאפיעס:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "היים"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "זוכן"
 
@@ -7134,20 +7173,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "פֿאַרבעסערן מעטאַדאַטן"
+msgid "layout.index.header.nav.account"
+msgstr "קאָנטאָ"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "פֿרײַוויליקער אַרבעט & באָונטיז"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "טאָררענץ"
+msgid "layout.index.header.nav.login_register"
+msgstr "אַרײַנלאָגירן / רעגיסטרירן"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7158,52 +7189,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "קאָדעס עקספּלאָרער"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "טאָררענץ"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM דאַטן"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "היים"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "אַננאַ'ס סאָפטווער ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "יבערזעצן ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "אַרײַנלאָגירן / רעגיסטרירן"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "קאָנטאָ"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "אַננאַ'ס אַרכיוו"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "בלײַבן אין קאָנטאַקט"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / קאָפּירעכט קליימז"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "רעדיט"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "אַוואַנסירטע"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "פֿאַרבעסערן מעטאַדאַטן"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "פֿרײַוויליקער אַרבעט & באָונטיז"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "יבערזעצן ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "אַננאַ'ס סאָפטווער ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "זיכערהייט"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / קאָפּירעכט קליימז"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7403,4 +7430,13 @@ msgstr "ווייַטער"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "אפציע #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "אַננאַ'ס אַרכיוו"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "אַוואַנסירטע"
 

@@ -1902,6 +1902,45 @@ msgstr "ያም እንዴት እንደምታቀርቡ ማየት እንችላለ�
 msgid "blog.all-isbns.signature"
 msgstr "- አናና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "የአና መዝገብ መያዣዎች (AAC): ከዓለም ትልቁ የጥላ ቤተ-መጻሕፍት መልቀቅ ማስመሰል"
@@ -3994,16 +4033,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "ይህን ፋይል በቅርቡ አውርደዋል። አገናኝቶች ለጥቂት ጊዜ ተሳክተው ይቀራሉ።"
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "አማራጭ #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(በእይታ አክለል ክፈት)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ምንም አይመለስ)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(በእይታ አክለል ክፈት)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4038,6 +4073,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "በእኛ እይታ አክለል ክፈት"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "ሁሉም አውርድ አማራጮች አንድ ፋይል አላቸው፣ እና መጠቀም ይቻላል። እንደዚህ ቢሆንም፣ ከአማራጭ ድህረገፅ አናስ አርካይቭ ፋይሎችን ሲያውርዱ ሁልጊዜ ተጠንቀቁ። ለምሳሌ፣ መሣሪያዎችዎን ሁልጊዜ እንዲሆኑ ያስተካክሉ።"
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "ውጪ አውርዶችን አሳይ"
 
@@ -4048,10 +4087,6 @@ msgstr "ውጤታለም አውርድ"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "ምንም አውርድ አልተገኘም።"
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "ሁሉም አውርድ አማራጮች አንድ ፋይል አላቸው፣ እና መጠቀም ይቻላል። እንደዚህ ቢሆንም፣ ከአማራጭ ድህረገፅ አናስ አርካይቭ ፋይሎችን ሲያውርዱ ሁልጊዜ ተጠንቀቁ። ለምሳሌ፣ መሣሪያዎችዎን ሁልጊዜ እንዲሆኑ ያስተካክሉ።"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6435,36 +6470,8 @@ msgid "page.search.icon.unchecked"
 msgstr "ያልተረጋገጠ"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "አውርድ"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "የመጽሔት ጽሁፎች"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "ዲጂታል እቃ እየተበደረ"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "መረጃ አሰሳ"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "ርዕስ፣ ደራሲ፣ DOI፣ ISBN፣ MD5፣ …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "ፈልግ"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "የፍለጋ ቅንብሮች"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "ፈልግ"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6475,16 +6482,44 @@ msgid "page.search.too_inaccurate"
 msgstr "ፍለጋው በቆይ ምክንያት የተሳሳተ ውጤት ማየት ይችላሉ። አንዳንድ ጊዜ <a %(a_reload)s>ገጹን በድጋሚ መጫን</a> ይረዳል።"
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "አሳይ"
+msgid "page.search.filters.order_by.header"
+msgstr "ቅደም ተከተል በ"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "በጣም ተገቢ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.newest"
+msgstr "አዳዲስ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(የታተመበት ዓመት)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "አሮጌ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "ትልቁ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(የፋይል መጠን)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "ትንሹ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ክፍት ምንጭ)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
 msgstr "ዝርዝር"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "ሰንጠረዥ"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6535,44 +6570,20 @@ msgid "page.search.filters.language.header"
 msgstr "ቋንቋ"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "ቅደም ተከተል በ"
+msgid "page.search.filters.display.header"
+msgstr "አሳይ"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "በጣም ተገቢ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "አዳዲስ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(የታተመበት ዓመት)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "አሮጌ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "ትልቁ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(የፋይል መጠን)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "ትንሹ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ክፍት ምንጭ)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
+msgid "page.search.filters.display.list"
 msgstr "ዝርዝር"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "ሰንጠረዥ"
+
+#, fuzzy
+msgid "page.search.submit"
+msgstr "ፈልግ"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6581,6 +6592,30 @@ msgstr "የፍለጋ መዝገቡ በወር አንድ ጊዜ ይዘምናል። 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "የፍለጋ መዝገቡን በኮዶች ለማስረዳት <a %(a_href)s>ኮድ መሳሪያ</a>ን ይጠቀሙ።"
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "ርዕስ፣ ደራሲ፣ DOI፣ ISBN፣ MD5፣ …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "ፈልግ"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "አውርድ"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "የመጽሔት ጽሁፎች"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "ዲጂታል እቃ እየተበደረ"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "መረጃ አሰሳ"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6899,6 +6934,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "የቅርብ ጊዜ አውርዶች፦"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "መነሻ"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "ፈልግ"
 
@@ -6907,20 +6946,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "ተደጋጋሚ ጥያቄዎች"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "መታወቂያ መረጃ አሻሽል"
+msgid "layout.index.header.nav.account"
+msgstr "መለያ"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "በበጎ ፈቃድ እና በእንቅስቃሴ መሳተፍ"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "ቶረንቶች"
+msgid "layout.index.header.nav.login_register"
+msgstr "ግባ / ይመዝገቡ"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6931,52 +6962,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "ኮዶች መሳሪያ"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "ቶረንቶች"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM መረጃ"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "መነሻ"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "አና ሶፍትዌር ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "ተርጉም ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "ግባ / ይመዝገቡ"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "መለያ"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "አና አርካይቭ"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "በግንኙነት ውስጥ ቆይ"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / የቅጂ መብት ጥያቄዎች"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "ሬዲት"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "የበለፅ ፈልግ"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "መታወቂያ መረጃ አሻሽል"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "በበጎ ፈቃድ እና በእንቅስቃሴ መሳተፍ"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "ተርጉም ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "አና ሶፍትዌር ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "ደህንነት"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / የቅጂ መብት ጥያቄዎች"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7149,4 +7176,13 @@ msgstr "ቀጣይ"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "ቴሌግራም"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "አማራጭ #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "አና አርካይቭ"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "የበለፅ ፈልግ"
 

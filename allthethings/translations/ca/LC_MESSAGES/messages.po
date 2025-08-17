@@ -1585,6 +1585,45 @@ msgstr "No podem esperar a veure què se us acut. Bona sort!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna i l'equip (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Containers de l'Arxiu d'Anna (AAC): estandarditzant les publicacions de la biblioteca a l'ombra més gran del món"
@@ -3793,16 +3832,13 @@ msgstr "<strong>🚀 Descàrregues ràpides</strong>Heu exhaurit la vostra quota
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Descàrregues ràpides</strong> Us heu descarregat aquest fitxer recentment. L’enllaç serà vàlid durant una estona."
 
-msgid "page.md5.box.download.option"
-msgstr "Opció núm. %(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(obrir al visor)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(sense redirecció)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(obrir al visor)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Convideu un amic i tots dos aconseguireu un %(percentage)s%% més de descàrregues ràpides addicionals!"
@@ -3830,6 +3866,9 @@ msgstr "Després de descarregar:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Obrir al nostre visor"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Totes les opcions de descàrrega tenen el mateix fitxer i són segures. Dit això, aneu amb compte quan baixeu fitxers d’internet. Per exemple, manteniu els dispositius actualitzats."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "mostra descàrregues externes"
@@ -3839,9 +3878,6 @@ msgstr "Descàrregues externes"
 
 msgid "page.md5.box.download.no_found"
 msgstr "No s’ha trobat cap descàrrega."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Totes les opcions de descàrrega tenen el mateix fitxer i són segures. Dit això, aneu amb compte quan baixeu fitxers d’internet. Per exemple, manteniu els dispositius actualitzats."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6060,29 +6096,8 @@ msgstr "Excloure"
 msgid "page.search.icon.unchecked"
 msgstr "No verificat"
 
-msgid "page.search.tabs.download"
-msgstr "Descàrrega"
-
-msgid "page.search.tabs.journals"
-msgstr "Articles acadèmics"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Préstec digital"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadades"
-
-msgid "common.search.placeholder"
-msgstr "Títol, autor, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Cerca"
-
 msgid "page.search.search_settings"
 msgstr "Configuració de cerca"
-
-msgid "page.search.submit"
-msgstr "Cerca"
 
 msgid "page.search.too_long_broad_query"
 msgstr "La recerca va trigar massa, que és habitual per a consultes àmplies. És possible que els recomptes de filtres no siguin precisos."
@@ -6090,17 +6105,36 @@ msgstr "La recerca va trigar massa, que és habitual per a consultes àmplies. �
 msgid "page.search.too_inaccurate"
 msgstr "La cerca va trigar massa, la qual cosa significa que és possible que vegeu resultats inexactes. De vegades, tornar a <a %(a_reload)s>carregar </a> la pàgina ajuda."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Mostra"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordena per"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Més rellevant"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "El més recent"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(година на публикация)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "El més antic"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "El més gran"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(размер на файла)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "El més petit"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(alliberat)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Llista"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Taula"
+msgid "page.search.filters.sorting.random"
+msgstr "Aleatori"
 
 msgid "page.search.advanced.header"
 msgstr "Avançat"
@@ -6138,36 +6172,20 @@ msgstr "obtingut i alliberat com a codi obert per AA"
 msgid "page.search.filters.language.header"
 msgstr "Idioma"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Ordena per"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Més rellevant"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "El més recent"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(година на публикация)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "El més antic"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "El més gran"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(размер на файла)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "El més petit"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(alliberat)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Mostra"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Aleatori"
+msgid "page.search.filters.display.list"
+msgstr "Llista"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Taula"
+
+msgid "page.search.submit"
+msgstr "Cerca"
 
 msgid "page.search.header.update_info"
 msgstr "L’índex de cerca s’actualitza cada mes. Actualment, inclou entrades fins a la data següent: %(last_data_refresh_date)s. Per a obtenir més dades tècniques, vegeu la %(link_open_tag)spàgina de conjunts de dades</a>."
@@ -6175,6 +6193,24 @@ msgstr "L’índex de cerca s’actualitza cada mes. Actualment, inclou entrades
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Per explorar l'índex de cerca per codis, utilitzeu l'<a %(a_href)s>Explorador de Codis</a>."
+
+msgid "common.search.placeholder"
+msgstr "Títol, autor, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Cerca"
+
+msgid "page.search.tabs.download"
+msgstr "Descàrrega"
+
+msgid "page.search.tabs.journals"
+msgstr "Articles acadèmics"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Préstec digital"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadades"
 
 msgid "page.search.results.search_downloads"
 msgstr "Feu servir la capsa de text per cercar al nostre catàleg de %(count)s fitxers descarregables directament, un catàleg que <a %(a_preserve)s>preservem per sempre</a>."
@@ -6454,23 +6490,20 @@ msgstr "Estem duent a terme una campanya de recaptació de fons per tal de fer <
 msgid "layout.index.header.recent_downloads"
 msgstr "Descàrregues recents:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Pàgina principal"
+
 msgid "layout.index.header.nav.search"
 msgstr "Cerca"
 
 msgid "layout.index.header.nav.faq"
 msgstr "PMF"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Milloreu les metadades"
+msgid "layout.index.header.nav.account"
+msgstr "Compte"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Voluntariat i recompenses"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Conjunts de dades"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Inici de sessió / Registre"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6479,41 +6512,38 @@ msgstr "Activitat"
 msgid "layout.index.header.nav.codes"
 msgstr "Explorador de codis"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Conjunts de dades"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Dades de models de llengua grans (LLM)"
-
-msgid "layout.index.header.nav.home"
-msgstr "Pàgina principal"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Programari de l’Anna↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Traduccions ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Inici de sessió / Registre"
-
-msgid "layout.index.header.nav.account"
-msgstr "Compte"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Arxiu de l’Anna"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Contacte"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / reclamacions de drets d’autoria"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Avançat"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Milloreu les metadades"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Voluntariat i recompenses"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Traduccions ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Programari de l’Anna↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Seguretat"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / reclamacions de drets d’autoria"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatives"
@@ -7127,4 +7157,13 @@ msgstr "Següent"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opció núm. %(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arxiu de l’Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avançat"
 

@@ -1932,6 +1932,45 @@ msgstr "Avèm pas cap de paciéncia per veire çò que crearètz. Bona escasenç
 msgid "blog.all-isbns.signature"
 msgstr "- Anna e l'equipa (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Contenaires de l'Archiu d'Anna (CAA) : estandardizar las publicacions de la mai granda bibliotèca ombra del mond"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Descargaments rapids</strong> Avètz ja telecargat aqueste fichièr recentament. Los ligams demòran valids pendent un temps."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opcions #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(ouvert dins lo visor)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(pas de redireccion)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(ouvert dins lo visor)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Dobrir dins nòstre visor"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Totas las opcions de telecargament an lo meteis fichièr, e deurián èsser seguras d'utilizar. Ça que la, siatz totjorn prudent quand telecargatz de fichièrs d'internet, especialament dels sits extèrnes a l'Archiu d'Anna. Per exemple, asseguratz-vos de manténer vòstres dispositius actualizats."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "afichar los telecargaments extèrnes"
 
@@ -4315,10 +4354,6 @@ msgstr "Descargaments extèrnes"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Cap de descargament trobat."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Totas las opcions de telecargament an lo meteis fichièr, e deurián èsser seguras d'utilizar. Ça que la, siatz totjorn prudent quand telecargatz de fichièrs d'internet, especialament dels sits extèrnes a l'Archiu d'Anna. Per exemple, asseguratz-vos de manténer vòstres dispositius actualizats."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Desmarcat"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Telecargar"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Articles de revista"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Prèst Numeric"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadonadas"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Títol, autor, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Recèrca"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Paramètres de recèrca"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Recercar"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "La recèrca a pres tròp de temps, çò que significa que podètz veire de resultats pas exactes. A vegada <a %(a_reload)s>tornar cargar</a> la pagina ajuda."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Afichar"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordenar per"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Lista"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Lo mai pertinent"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Taula"
+msgid "page.search.filters.sorting.newest"
+msgstr "Lo mai recent"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(annada de publicacion)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Lo mai ancian"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Lo mai grand"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(talha del fichièr)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Lo mai pichon"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(còdi dobèrt)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Aleatòri"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Lenga"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordenar per"
+msgid "page.search.filters.display.header"
+msgstr "Afichar"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Lo mai pertinent"
+msgid "page.search.filters.display.list"
+msgstr "Lista"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Lo mai recent"
+msgid "page.search.filters.display.table"
+msgstr "Taula"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(annada de publicacion)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Lo mai ancian"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Lo mai grand"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(talha del fichièr)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Lo mai pichon"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(còdi dobèrt)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Aleatòri"
+msgid "page.search.submit"
+msgstr "Recercar"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "L’index de recèrca es mes a jorn cada mes. Actualament, inclutz d’e
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Per explorar l'indèx de recèrca per còdes, utilizatz l’<a %(a_href)s>Explorador de Còdes</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Títol, autor, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Recèrca"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Telecargar"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Articles de revista"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Prèst Numeric"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadonadas"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Telecargaments recents:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Acuèlh"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Recercar"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Ameliorar las metadonadas"
+msgid "layout.index.header.nav.account"
+msgstr "Compte"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Volontariat & Primas"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Connexion / Inscripcion"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Explorator de còdes"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Dònas LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Acuèlh"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Lo Logicial d’Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tradusir ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Connexion / Inscripcion"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Compte"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Los Archius d’Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Demoratz en contacte"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / reclamacions de dreches d'autor"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Avançat"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Ameliorar las metadonadas"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Volontariat & Primas"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tradusir ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Lo Logicial d’Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Seguretat"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / reclamacions de dreches d'autor"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Seguent"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opcions #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Los Archius d’Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avançat"
 

@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-14 06:23+0000\n"
-"PO-Revision-Date: 2025-08-15 06:25+0000\n"
-"Last-Translator: Zhengfei Li <clownpush3r@gmail.com>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: zh\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "无效的请求。请访问 %(websites)s。"
 
@@ -1573,6 +1558,45 @@ msgstr "我们迫不及待地想看看你会有什么创意。祝好运！"
 #, fuzzy
 msgid "blog.all-isbns.signature"
 msgstr "- 安娜和团队 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -3720,14 +3744,11 @@ msgstr "你已经用完了今日的高速下载次数。"
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "你最近下载过此文件。链接在一段时间内仍然有效。"
 
-msgid "page.md5.box.download.option"
-msgstr "选项 #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "（在查看器中打开）"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "（无重定向）"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "（在查看器中打开）"
 
 msgid "layout.index.header.banner.refer"
 msgstr "向一位朋友推广，你和你的朋友都能多获得 %(percentage)s%% 的高速下载次数！"
@@ -3753,6 +3774,9 @@ msgstr "下载后："
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "在我们的查看器中打开"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "所有选项下载的文件都相同，应该可以安全使用。即使这样，从互联网下载文件时始终要小心。例如，确保您的设备更新及时。"
+
 msgid "page.md5.box.external_downloads"
 msgstr "显示外部下载"
 
@@ -3761,9 +3785,6 @@ msgstr "外部下载"
 
 msgid "page.md5.box.download.no_found"
 msgstr "未找到下载。"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "所有选项下载的文件都相同，应该可以安全使用。即使这样，从互联网下载文件时始终要小心。例如，确保您的设备更新及时。"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "对于大文件，我们建议使用下载管理器以防止中断。"
@@ -5599,29 +5620,8 @@ msgstr "排除"
 msgid "page.search.icon.unchecked"
 msgstr "未选中"
 
-msgid "page.search.tabs.download"
-msgstr "下载"
-
-msgid "page.search.tabs.journals"
-msgstr "期刊文章"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "数字借阅"
-
-msgid "page.search.tabs.metadata"
-msgstr "元数据"
-
-msgid "common.search.placeholder"
-msgstr "SSID、DXID、标题、作者、DOI、ISBN、MD5……"
-
-msgid "common.search.submit"
-msgstr "搜索"
-
 msgid "page.search.search_settings"
 msgstr "搜索设置"
-
-msgid "page.search.submit"
-msgstr "搜索"
 
 msgid "page.search.too_long_broad_query"
 msgstr "搜索运行时间过长，一般是搜索条件太宽泛了。过滤器计数可能不准确。"
@@ -5629,14 +5629,35 @@ msgstr "搜索运行时间过长，一般是搜索条件太宽泛了。过滤器
 msgid "page.search.too_inaccurate"
 msgstr "搜索花费了太长时间，你可能会看到不准确的结果。有时<a %(a_reload)s>刷新一下</a>就能解决。"
 
-msgid "page.search.filters.display.header"
-msgstr "显示"
+msgid "page.search.filters.order_by.header"
+msgstr "排序"
 
-msgid "page.search.filters.display.list"
-msgstr "列表"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "最相关"
 
-msgid "page.search.filters.display.table"
-msgstr "表格"
+msgid "page.search.filters.sorting.newest"
+msgstr "最新"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(出版年份)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "最旧"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "最大"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(文件大小)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "最小"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "（已开源）"
+
+msgid "page.search.filters.sorting.random"
+msgstr "随机"
 
 msgid "page.search.advanced.header"
 msgstr "高级"
@@ -5674,41 +5695,41 @@ msgstr "安娜的档案抓取并开源"
 msgid "page.search.filters.language.header"
 msgstr "语言"
 
-msgid "page.search.filters.order_by.header"
-msgstr "排序"
+msgid "page.search.filters.display.header"
+msgstr "显示"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "最相关"
+msgid "page.search.filters.display.list"
+msgstr "列表"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "最新"
+msgid "page.search.filters.display.table"
+msgstr "表格"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(出版年份)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "最旧"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "最大"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(文件大小)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "最小"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "（已开源）"
-
-msgid "page.search.filters.sorting.random"
-msgstr "随机"
+msgid "page.search.submit"
+msgstr "搜索"
 
 msgid "page.search.header.update_info"
 msgstr "检索索引每月更新。目前它包含截至 %(last_data_refresh_date)s 的条目。欲了解更多技术信息，参见 %(link_open_tag)s数据集页面</a>。"
 
 msgid "page.search.header.codes_explorer"
 msgstr "要通过代码探索搜索索引，请使用<a %(a_href)s>代码浏览器</a>。"
+
+msgid "common.search.placeholder"
+msgstr "SSID、DXID、标题、作者、DOI、ISBN、MD5……"
+
+msgid "common.search.submit"
+msgstr "搜索"
+
+msgid "page.search.tabs.download"
+msgstr "下载"
+
+msgid "page.search.tabs.journals"
+msgstr "期刊文章"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "数字借阅"
+
+msgid "page.search.tabs.metadata"
+msgstr "元数据"
 
 msgid "page.search.results.search_downloads"
 msgstr "在框内输入文字以搜索我们共%(count)s个可直接下载的文件，我们会 <a %(a_preserve)s>永久保存</a>它们。"
@@ -5948,23 +5969,20 @@ msgstr "我们正在为<a href=\"https://annas-blog.org/backed-up-the-worlds-lar
 msgid "layout.index.header.recent_downloads"
 msgstr "近期下载："
 
+msgid "layout.index.header.nav.home"
+msgstr "主页"
+
 msgid "layout.index.header.nav.search"
 msgstr "搜索"
 
 msgid "layout.index.header.nav.faq"
 msgstr "常问问题"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "改进元数据"
+msgid "layout.index.header.nav.account"
+msgstr "账户"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "志愿服务与悬赏"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "数据集"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "种子"
+msgid "layout.index.header.nav.login_register"
+msgstr "登录 / 注册"
 
 msgid "layout.index.header.nav.activity"
 msgstr "活动"
@@ -5972,41 +5990,38 @@ msgstr "活动"
 msgid "layout.index.header.nav.codes"
 msgstr "代码浏览器"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "数据集"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "种子"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "大语言模型数据"
-
-msgid "layout.index.header.nav.home"
-msgstr "主页"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "安娜的软件 ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "翻译 ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "登录 / 注册"
-
-msgid "layout.index.header.nav.account"
-msgstr "账户"
-
-msgid "layout.index.footer.list1.header"
-msgstr "安娜的档案"
 
 msgid "layout.index.footer.list2.header"
 msgstr "关注我们"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "数字千年版权法(DCMA)/ 版权声明"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "高级"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "改进元数据"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "志愿服务与悬赏"
+
+msgid "layout.index.header.nav.translate"
+msgstr "翻译 ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "安娜的软件 ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "安全性"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "数字千年版权法(DCMA)/ 版权声明"
 
 msgid "layout.index.footer.list3.header"
 msgstr "镜像"
@@ -6619,3 +6634,13 @@ msgstr "下一页"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "选项 #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "安娜的档案"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "高级"
+

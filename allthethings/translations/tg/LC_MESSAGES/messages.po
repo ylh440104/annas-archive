@@ -1932,6 +1932,45 @@ msgstr "Мо наметавонем интизор шавем, ки шумо ч�
 msgid "blog.all-isbns.signature"
 msgstr "- Анна ва даста (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Контейнерҳои Бойгонии Анна (AAC): стандартсозии нашрҳо аз бузургтарин китобхонаи сояафкан дар ҷаҳон"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Зеркашиҳои зуд</strong> Шумо ин файлро ба наздикӣ зеркашӣ кардед. Пайвандҳо барои муддате эътибор доранд."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Имконият #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(дар намоишгар кушоед)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(бе равонакунӣ)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(дар намоишгар кушоед)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Дар намоишгари мо кушоед"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ҳамаи имконоти зеркашӣ як файли якхела доранд ва бояд бехатар бошанд. Бо вуҷуди ин, ҳамеша ҳангоми зеркашии файлҳо аз интернет эҳтиёт бошед, махсусан аз сайтҳои беруна ба Анна’s Archive. Масалан, боварӣ ҳосил кунед, ки дастгоҳҳои шумо навсозӣ шудаанд."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "нишон додани боргириҳои беруна"
 
@@ -4315,10 +4354,6 @@ msgstr "Зеркашии беруна"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Зеркашиҳо ёфт нашуданд."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ҳамаи имконоти зеркашӣ як файли якхела доранд ва бояд бехатар бошанд. Бо вуҷуди ин, ҳамеша ҳангоми зеркашии файлҳо аз интернет эҳтиёт бошед, махсусан аз сайтҳои беруна ба Анна’s Archive. Масалан, боварӣ ҳосил кунед, ки дастгоҳҳои шумо навсозӣ шудаанд."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Санҷида нашудааст"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Боргирӣ"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Мақолаҳои маҷалла"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Қарздиҳии рақамӣ"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Метамаълумот"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Унвон, муаллиф, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Ҷустуҷӯ"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Танзимоти ҷустуҷӯ"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Ҷустуҷӯ"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Ҷустуҷӯ вақти зиёд гирифт, ки маънои онро дорад, ки шумо метавонед натиҷаҳои нодурустро бинед. Баъзан <a %(a_reload)s>саҳифаро аз нав бор кардан</a> кӯмак мекунад."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Намоиш"
+msgid "page.search.filters.order_by.header"
+msgstr "Тартиб додан аз рӯи"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Рӯйхат"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Мутобиқтарин"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Ҷадвал"
+msgid "page.search.filters.sorting.newest"
+msgstr "Навтарин"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(соли нашр)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Кӯҳнатарин"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Бузургтарин"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ҳаҷми файл)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Хурдтарин"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(манбаи кушода)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Тасодуфӣ"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Забон"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Тартиб додан аз рӯи"
+msgid "page.search.filters.display.header"
+msgstr "Намоиш"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Мутобиқтарин"
+msgid "page.search.filters.display.list"
+msgstr "Рӯйхат"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Навтарин"
+msgid "page.search.filters.display.table"
+msgstr "Ҷадвал"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(соли нашр)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Кӯҳнатарин"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Бузургтарин"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ҳаҷми файл)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Хурдтарин"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(манбаи кушода)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Тасодуфӣ"
+msgid "page.search.submit"
+msgstr "Ҷустуҷӯ"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Индекси ҷустуҷӯ ҳар моҳ нав карда мешав
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Барои омӯхтани индекси ҷустуҷӯӣ бо рамзҳо, <a %(a_href)s>Codes Explorer</a>-ро истифода баред."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Унвон, муаллиф, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Ҷустуҷӯ"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Боргирӣ"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Мақолаҳои маҷалла"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Қарздиҳии рақамӣ"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Метамаълумот"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Боргириҳои охирин:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Саҳифаи асосӣ"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Ҷустуҷӯ"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Саволҳои маъмул"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Беҳтар кардани метамаълумот"
+msgid "layout.index.header.nav.account"
+msgstr "Ҳисоб"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Ихтиёрӣ ва мукофотҳо"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Маҷмӯаҳои маълумот"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Торрентҳо"
+msgid "layout.index.header.nav.login_register"
+msgstr "Вуруд / Сабти ном"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Кодҳои Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Маҷмӯаҳои маълумот"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Торрентҳо"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Маълумоти LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Саҳифаи асосӣ"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Нармафзори Анна ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Тарҷума ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Вуруд / Сабти ном"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Ҳисоб"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Бойгонии Анна"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Дар тамос бошед"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / даъвоҳои ҳуқуқи муаллиф"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Пешрафта"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Беҳтар кардани метамаълумот"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Ихтиёрӣ ва мукофотҳо"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Тарҷума ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Нармафзори Анна ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Амният"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / даъвоҳои ҳуқуқи муаллиф"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Баъдӣ"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Имконият #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Бойгонии Анна"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Пешрафта"
 

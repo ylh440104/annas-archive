@@ -1928,6 +1928,45 @@ msgstr "Nemôžeme sa dočkať, čo vymyslíte. Veľa šťastia!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna a tím (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annin Archív Kontajnery (AAC): štandardizácia vydaní z najväčšej tieňovej knižnice na svete"
@@ -4238,16 +4277,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Rýchle sťahovanie</strong> Tento súbor ste nedávno stiahli. Odkazy zostávajú platné ešte nejaký čas."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Možnosť #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(otvoriť v prehliadači)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(bez presmerovania)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(otvoriť v prehliadači)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4281,6 +4316,9 @@ msgstr "Po stiahnutí:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Otvoriť v našom prehliadači"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Na všetkých zrkadlách je umiestnený rovnaký súbor a ich používanie by malo byť bezpečné. Napriek tomu buďte vždy opatrný pri sťahovaní súborov z internetu. Napríklad nezabudnite aktualizovať softvér na vašich zariadeniach."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "zobraziť externé sťahovania"
@@ -4292,9 +4330,6 @@ msgstr "Externé sťahovanie"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Neboli nájdené žiadne súbory na stiahnutie."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Na všetkých zrkadlách je umiestnený rovnaký súbor a ich používanie by malo byť bezpečné. Napriek tomu buďte vždy opatrný pri sťahovaní súborov z internetu. Napríklad nezabudnite aktualizovať softvér na vašich zariadeniach."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6670,34 +6705,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nezačiarknuté"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Stiahnuť"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Články z časopisov"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitálne požičiavanie"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Vyhľadajte podľa názvu, autora, jazyka, typu súboru, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Vyhľadať"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Nastavenia vyhľadávania"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Hľadať"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6708,16 +6717,39 @@ msgid "page.search.too_inaccurate"
 msgstr "Vyhľadávanie trvalo príliš dlho, čo znamená, že výsledky môžu byť nepresné. Niekedy pomôže <a %(a_reload)s>obnovenie</a> stránky."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Zobraziť"
+msgid "page.search.filters.order_by.header"
+msgstr "Zoradiť podľa"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Najviac relevantné"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Najnovšie"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Zoznam"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(rok vydania)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Najstaršie"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Najväčší"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabuľka"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(veľkosť súboru)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Najmenší"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(open source)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Náhodné"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6765,39 +6797,20 @@ msgid "page.search.filters.language.header"
 msgstr "Jazyk"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Zoradiť podľa"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Najviac relevantné"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Najnovšie"
+msgid "page.search.filters.display.header"
+msgstr "Zobraziť"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(rok vydania)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Najstaršie"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Najväčší"
+msgid "page.search.filters.display.list"
+msgstr "Zoznam"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(veľkosť súboru)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Najmenší"
+msgid "page.search.filters.display.table"
+msgstr "Tabuľka"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(open source)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Náhodné"
+msgid "page.search.submit"
+msgstr "Hľadať"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6806,6 +6819,28 @@ msgstr "Index vyhľadávania sa aktualizuje mesačne. Aktuálne obsahuje záznam
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Ak chcete preskúmať vyhľadávací index podľa kódov, použite <a %(a_href)s>Prieskumník kódov</a>."
+
+msgid "common.search.placeholder"
+msgstr "Vyhľadajte podľa názvu, autora, jazyka, typu súboru, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Vyhľadať"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Stiahnuť"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Články z časopisov"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitálne požičiavanie"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7116,6 +7151,10 @@ msgstr "Organizujeme zbierku na <a href=\"https://annas-blog.org/backed-up-the-w
 msgid "layout.index.header.recent_downloads"
 msgstr "Nedávne sťahovania:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Domov"
+
 msgid "layout.index.header.nav.search"
 msgstr "Vyhľadávanie"
 
@@ -7124,19 +7163,11 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Zlepšiť metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Účet"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Dobrovoľníctvo a odmeny"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasety"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrenty"
+msgid "layout.index.header.nav.login_register"
+msgstr "Prihlásiť / Registrovať"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7146,48 +7177,45 @@ msgstr "Aktivita"
 msgid "layout.index.header.nav.codes"
 msgstr "Prieskumník kódov"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasety"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrenty"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Údaje LLM"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Domov"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Softvér Anny ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Preložiť ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Prihlásiť / Registrovať"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Účet"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Annin archív"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Sledujte nás na"
-
-#, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / nároky na autorské práva"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddite"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Pokročilé"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Zlepšiť metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Dobrovoľníctvo a odmeny"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Preložiť ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Softvér Anny ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Bezpečnosť"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / nároky na autorské práva"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatívy"
@@ -7806,4 +7834,13 @@ msgstr "Ďalšie"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Možnosť #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annin archív"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Pokročilé"
 

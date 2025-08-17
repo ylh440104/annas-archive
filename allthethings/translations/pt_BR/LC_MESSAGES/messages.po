@@ -1566,6 +1566,45 @@ msgstr "Mal podemos esperar para ver o que você vai criar. Boa sorte!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna e a equipe (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Contêineres do Acervo da Anna (AAC): padronizando lançamentos da maior biblioteca-sombra do mundo"
@@ -3720,15 +3759,12 @@ msgstr "Você ficou sem downloads rápidos por hoje."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Você baixou esse arquivo recentemente. Links continuam válidos por um tempo."
 
-msgid "page.md5.box.download.option"
-msgstr "Opção #%(num)d: %(link)s %(extra)s"
-
-msgid "page.md5.box.download.no_redirect"
-msgstr "(sem redirecionamento)"
-
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
 msgstr "(abrir no visualizador)"
+
+msgid "page.md5.box.download.no_redirect"
+msgstr "(sem redirecionamento)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Indique um amigo, e vocês dois recebem %(percentage)s%% downloads rápidos bônus!"
@@ -3756,6 +3792,9 @@ msgstr "Após o download:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Abrir no nosso visualizador"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Todas as opções de download contêm o mesmo arquivo e devem ser seguras para uso. Dito isso, tenha sempre cuidado ao baixar arquivos da internet, principalmente de sites externos ao Acervo da Anna. Por exemplo, certifique-se de manter seus dispositivos atualizados."
+
 msgid "page.md5.box.external_downloads"
 msgstr "mostrar downloads externos"
 
@@ -3764,9 +3803,6 @@ msgstr "Downloads externos"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Nenhum download encontrado."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Todas as opções de download contêm o mesmo arquivo e devem ser seguras para uso. Dito isso, tenha sempre cuidado ao baixar arquivos da internet, principalmente de sites externos ao Acervo da Anna. Por exemplo, certifique-se de manter seus dispositivos atualizados."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Para arquivos grandes, recomendamos o uso de um gerenciador de downloads para evitar interrupções."
@@ -5595,29 +5631,8 @@ msgstr "Excluir"
 msgid "page.search.icon.unchecked"
 msgstr "Não verificado"
 
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-msgid "page.search.tabs.journals"
-msgstr "Artigos de jornal"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Empréstimo digital"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadados"
-
-msgid "common.search.placeholder"
-msgstr "Pesquisar título, autor, idioma, tipo de arquivo, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Pesquisar"
-
 msgid "page.search.search_settings"
 msgstr "Configurações de busca"
-
-msgid "page.search.submit"
-msgstr "Buscar"
 
 msgid "page.search.too_long_broad_query"
 msgstr "A pesquisa demorou muito, o que é comum em consultas amplas. As contagens do filtro podem não ser precisas."
@@ -5625,14 +5640,36 @@ msgstr "A pesquisa demorou muito, o que é comum em consultas amplas. As contage
 msgid "page.search.too_inaccurate"
 msgstr "A pesquisa demorou muito, o que significa que você poderá ver resultados imprecisos. Às vezes, <a %(a_reload)s>recarregar</a> a página ajuda."
 
-msgid "page.search.filters.display.header"
-msgstr "Exibir"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordene por"
 
-msgid "page.search.filters.display.list"
-msgstr "Lista"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Mais relevante"
 
-msgid "page.search.filters.display.table"
-msgstr "Tabela"
+msgid "page.search.filters.sorting.newest"
+msgstr "Mais recente"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(ano de publicação)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Mais antigo"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Maior"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(tamanho do arquivo)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Menor"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(publicado gratuitamente)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Aleatório"
 
 msgid "page.search.advanced.header"
 msgstr "Avançado"
@@ -5670,42 +5707,41 @@ msgstr "raspado e de código aberto por AA"
 msgid "page.search.filters.language.header"
 msgstr "Idioma"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Ordene por"
+msgid "page.search.filters.display.header"
+msgstr "Exibir"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Mais relevante"
+msgid "page.search.filters.display.list"
+msgstr "Lista"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "Mais recente"
+msgid "page.search.filters.display.table"
+msgstr "Tabela"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(ano de publicação)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Mais antigo"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Maior"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(tamanho do arquivo)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Menor"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(publicado gratuitamente)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Aleatório"
+msgid "page.search.submit"
+msgstr "Buscar"
 
 msgid "page.search.header.update_info"
 msgstr "O índice de busca é atualizado mensalmente. Atualmente, ele possui arquivos até %(last_data_refresh_date)s. Para informações mais técnicas, veja a página do %(link_open_tag)sdatasets</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Para explorar o índice de busca por códigos, use o <a %(a_href)s>Explorador de Códigos</a>."
+
+msgid "common.search.placeholder"
+msgstr "Pesquisar título, autor, idioma, tipo de arquivo, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Pesquisar"
+
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+msgid "page.search.tabs.journals"
+msgstr "Artigos de jornal"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Empréstimo digital"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadados"
 
 msgid "page.search.results.search_downloads"
 msgstr "Digite na caixa para procurar em nosso catálogo de %(count)s arquivos de download direto, os quais nós <a %(a_preserve)s>preservamos para sempre</a>."
@@ -5947,23 +5983,20 @@ msgstr "Estamos fazendo uma campanha para <a href=\"https://annas-blog.org/backe
 msgid "layout.index.header.recent_downloads"
 msgstr "Downloads recentes:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Início"
+
 msgid "layout.index.header.nav.search"
 msgstr "Pesquisar"
 
 msgid "layout.index.header.nav.faq"
 msgstr "Perguntas frequentes"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Melhorar metadados"
+msgid "layout.index.header.nav.account"
+msgstr "Conta"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Voluntariado e recompensas"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Bancos de dados"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Entrar / Cadastrar"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -5972,41 +6005,38 @@ msgstr "Atividade"
 msgid "layout.index.header.nav.codes"
 msgstr "Explorador de códigos"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Bancos de dados"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Dados para LLM"
-
-msgid "layout.index.header.nav.home"
-msgstr "Início"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Programas da Anna ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Traduza ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Entrar / Cadastrar"
-
-msgid "layout.index.header.nav.account"
-msgstr "Conta"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Acervo da Anna"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Mantenha contato"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / Reivindicação de Direitos Autorais"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Avançado"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Melhorar metadados"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Voluntariado e recompensas"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Traduza ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Programas da Anna ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Segurança"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / Reivindicação de Direitos Autorais"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternativas"
@@ -6619,4 +6649,13 @@ msgstr "Próximo"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opção #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Acervo da Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avançado"
 

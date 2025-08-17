@@ -1932,6 +1932,45 @@ msgstr "Ní féidir linn fanacht le feiceáil cad a thiocfaidh tú suas leis. Á
 msgid "blog.all-isbns.signature"
 msgstr "- Anna agus an fhoireann (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Coimeádáin Chartlann Anna (CCA): caighdeánú ar eisiúintí ón leabharlann scáth is mó ar domhan"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Íoslódálacha tapa</strong> Íoslódáil tú an comhad seo le déanaí. Fanann na naisc bailí ar feadh tamaill."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Rogha #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(oscail i bhféachadóir)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(gan atreorú)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(oscail i bhféachadóir)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Oscail inár bhfeachadóir"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Tá an comhad céanna ag gach rogha íoslódála, agus ba cheart go mbeadh siad sábháilte le húsáid. É sin ráite, bí cúramach i gcónaí agus comhaid á n-íoslódáil ón idirlíon, go háirithe ó shuíomhanna seachtracha ar Chartlann Anna. Mar shampla, bí cinnte go gcoinníonn tú do ghléasanna cothrom le dáta."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "taispeáin íoslódálacha seachtracha"
 
@@ -4315,10 +4354,6 @@ msgstr "Íoslódálacha seachtracha"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Níor aimsíodh aon íoslódálacha."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Tá an comhad céanna ag gach rogha íoslódála, agus ba cheart go mbeadh siad sábháilte le húsáid. É sin ráite, bí cúramach i gcónaí agus comhaid á n-íoslódáil ón idirlíon, go háirithe ó shuíomhanna seachtracha ar Chartlann Anna. Mar shampla, bí cinnte go gcoinníonn tú do ghléasanna cothrom le dáta."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6708,36 +6743,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Neamhfhíoraithe"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Íoslódáil"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Ailt irisí"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Iasacht dhigiteach"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Meiteashonraí"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Teideal, údar, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Cuardaigh"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Socruithe cuardaigh"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Íoslódálacha le déanaí:"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6748,16 +6755,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Thóg an cuardach ró-fhada, rud a chiallaíonn go bhféadfadh torthaí míchruinne a bheith le feiceáil agat. Uaireanta cabhraíonn <a %(a_reload)s>athlódáil</a> an leathanaigh."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Taispeáin"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordú de réir"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Liosta"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Is ábhartha"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tábla"
+msgid "page.search.filters.sorting.newest"
+msgstr "Is nuaí"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(bliain fhoilsithe)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Is sine"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Is mó"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(méid comhaid)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Is lú"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(foinse oscailte)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Randamach"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6808,44 +6843,20 @@ msgid "page.search.filters.language.header"
 msgstr "Teanga"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordú de réir"
+msgid "page.search.filters.display.header"
+msgstr "Taispeáin"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Is ábhartha"
+msgid "page.search.filters.display.list"
+msgstr "Liosta"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Is nuaí"
+msgid "page.search.filters.display.table"
+msgstr "Tábla"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(bliain fhoilsithe)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Is sine"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Is mó"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(méid comhaid)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Is lú"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(foinse oscailte)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Randamach"
+msgid "page.search.submit"
+msgstr "Íoslódálacha le déanaí:"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6854,6 +6865,30 @@ msgstr "Déantar an t-innéacs cuardaigh a nuashonrú go míosúil. Faoi láthai
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Chun iniúchadh a dhéanamh ar an innéacs cuardaigh de réir cóid, bain úsáid as an <a %(a_href)s>Taiscéalaí Cóid</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Teideal, údar, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Cuardaigh"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Íoslódáil"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Ailt irisí"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Iasacht dhigiteach"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Meiteashonraí"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7172,6 +7207,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Íoslódálacha le déanaí:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Baile"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Cuardaigh"
 
@@ -7180,20 +7219,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "CC"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Feabhas a chur ar mheitadata"
+msgid "layout.index.header.nav.account"
+msgstr "Cuntas"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Deonach & Luaíochtaí"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Logáil isteach / Cláraigh"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7204,52 +7235,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Taiscéalaí Cód"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Sonraí LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Baile"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Bogearraí Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Aistrigh ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Logáil isteach / Cláraigh"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Cuntas"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Cartlann Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Fan i dteagmháil"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "Éilimh DMCA / cóipchirt"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Casta"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Feabhas a chur ar mheitadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Deonach & Luaíochtaí"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Aistrigh ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Bogearraí Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Slándáil"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "Éilimh DMCA / cóipchirt"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7449,4 +7476,13 @@ msgstr "Ar Aghaidh"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Rogha #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Cartlann Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Casta"
 

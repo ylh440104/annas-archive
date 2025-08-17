@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-04 21:25+0000\n"
-"PO-Revision-Date: 2025-08-07 10:25+0000\n"
-"Last-Translator: Natalia Kolesnikova <tasha.kolesnikova@gmail.com>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ru\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Неверный запрос. Посетите %(websites)s."
 
@@ -1583,6 +1568,45 @@ msgstr "Мы не можем дождаться, чтобы увидеть, чт
 #, fuzzy
 msgid "blog.all-isbns.signature"
 msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -3731,16 +3755,13 @@ msgstr "У вас закончились быстрые загрузки на с
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Вы недавно загружали этот файл. Ссылка останется действительной ещё на какое-то время."
 
-msgid "page.md5.box.download.option"
-msgstr "Опция #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(открыть в просмотрщике)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(без перенаправления)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(открыть в просмотрщике)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Пригласите друга и вы оба получите %(percentage)s%% бонусных быстрых загрузок!"
@@ -3768,6 +3789,9 @@ msgstr "После загрузки:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Открыть в нашем просмотрщике"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Все зеркала содержат один и тот же файл и должны быть безопасными при использовании. Тем не менее всегда будьте осторожны при загрузке файлов из интернета. Например, обязательно обновляйте свои устройства."
+
 msgid "page.md5.box.external_downloads"
 msgstr "показать внешние загрузки"
 
@@ -3776,9 +3800,6 @@ msgstr "Внешние загрузки"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Загрузки не найдены."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Все зеркала содержат один и тот же файл и должны быть безопасными при использовании. Тем не менее всегда будьте осторожны при загрузке файлов из интернета. Например, обязательно обновляйте свои устройства."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -5903,29 +5924,8 @@ msgstr "Исключить"
 msgid "page.search.icon.unchecked"
 msgstr "Непроверено"
 
-msgid "page.search.tabs.download"
-msgstr "Скачать"
-
-msgid "page.search.tabs.journals"
-msgstr "Журнальные статьи"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Цифровая выдача"
-
-msgid "page.search.tabs.metadata"
-msgstr "Метаданные"
-
-msgid "common.search.placeholder"
-msgstr "Название, автор, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Поиск"
-
 msgid "page.search.search_settings"
 msgstr "Настройки поиска"
-
-msgid "page.search.submit"
-msgstr "Поиск"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Поиск занял слишком много времени, что характерно для широких запросов. Количество фильтров может быть неточным."
@@ -5933,17 +5933,36 @@ msgstr "Поиск занял слишком много времени, что �
 msgid "page.search.too_inaccurate"
 msgstr "Поиск занял слишком много времени, поэтому вы можете увидеть неточные результаты. Попробуйте <a %(a_reload)s>перезагрузить</a> страницу."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Отобразить"
+msgid "page.search.filters.order_by.header"
+msgstr "Сортировать по"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Наиболее актуальными"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Новейшие"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(год публикации)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Самый старый"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Наибольшой"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(размер файла)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Наименьший"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(открытый источник)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Список"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Таблица"
+msgid "page.search.filters.sorting.random"
+msgstr "Случайный"
 
 msgid "page.search.advanced.header"
 msgstr "Продвинутое"
@@ -5982,36 +6001,20 @@ msgstr "собрано и выложено в открытый доступ АА
 msgid "page.search.filters.language.header"
 msgstr "Язык"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Сортировать по"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Наиболее актуальными"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Новейшие"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(год публикации)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Самый старый"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Наибольшой"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(размер файла)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Наименьший"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(открытый источник)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Отобразить"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Случайный"
+msgid "page.search.filters.display.list"
+msgstr "Список"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Таблица"
+
+msgid "page.search.submit"
+msgstr "Поиск"
 
 msgid "page.search.header.update_info"
 msgstr "Поисковый индекс обновляется ежемесячно. В настоящее время он включает в себя записи до %(last_data_refresh_date)s. Для получения более подробной технической информации перейдите на страницу %(link_open_tag)sнаборов данных</a>."
@@ -6019,6 +6022,24 @@ msgstr "Поисковый индекс обновляется ежемесяч�
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Чтобы исследовать поисковый индекс по кодам, используйте <a %(a_href)s>Исследователь кодов</a>."
+
+msgid "common.search.placeholder"
+msgstr "Название, автор, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Поиск"
+
+msgid "page.search.tabs.download"
+msgstr "Скачать"
+
+msgid "page.search.tabs.journals"
+msgstr "Журнальные статьи"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Цифровая выдача"
+
+msgid "page.search.tabs.metadata"
+msgstr "Метаданные"
 
 msgid "page.search.results.search_downloads"
 msgstr "Напишите в поле для поиска по нашему каталогу из %(count)s напрямую загружаемых файлов, которые мы <a%(a_preserve)s>сохраняем навсегда</a>."
@@ -6298,25 +6319,20 @@ msgstr "Мы проводим сбор средств на <a href=\"https://ann
 msgid "layout.index.header.recent_downloads"
 msgstr "Недавние скачивания:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Главная"
+
 msgid "layout.index.header.nav.search"
 msgstr "Поиск"
 
 msgid "layout.index.header.nav.faq"
 msgstr "ЧаВо"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Улучшить метаданные"
+msgid "layout.index.header.nav.account"
+msgstr "Аккаунт"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Волонтерство и вознаграждения"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Наборы данных"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Торренты"
+msgid "layout.index.header.nav.login_register"
+msgstr "Войти / Регистрация"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6326,41 +6342,40 @@ msgstr "Активность"
 msgid "layout.index.header.nav.codes"
 msgstr "Исследователь кодов"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Наборы данных"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Торренты"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Данные LLM"
-
-msgid "layout.index.header.nav.home"
-msgstr "Главная"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Программы Анны ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Помочь с переводом ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Войти / Регистрация"
-
-msgid "layout.index.header.nav.account"
-msgstr "Аккаунт"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Архив Анны"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Оставайтесь в курсе событий"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / претензии по авторским правам"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Дополнительно"
+#, fuzzy
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Улучшить метаданные"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Волонтерство и вознаграждения"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Помочь с переводом ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Программы Анны ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Безопасность"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / претензии по авторским правам"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Альтернативы"
@@ -6975,3 +6990,13 @@ msgstr "Следующая"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Опция #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Архив Анны"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Дополнительно"
+

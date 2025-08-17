@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-14 06:23+0000\n"
-"PO-Revision-Date: 2025-08-14 06:23+0000\n"
-"Last-Translator: Amy Chen <amyvoice@163.com>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ja\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [%(websites)s]."
 
@@ -1465,6 +1449,45 @@ msgstr "創造力あふれる挑戦をお待ちしています。健闘を祈り
 
 msgid "blog.all-isbns.signature"
 msgstr "- Annaとチーム (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
 
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Containers（AAC）：世界最大のシャドウライブラリによる配布形式の標準化"
@@ -3469,14 +3492,11 @@ msgstr "<strong>🚀 高速ダウンロード</strong> 今日の高速ダウン�
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀高速ダウンロード</strong>最近ダウンロード済みのファイルです。リンクはしばらく有効です。"
 
-msgid "page.md5.box.download.option"
-msgstr "オプション #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "（ビューアで開く）"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "（リダイレクトなし）"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "（ビューアで開く）"
 
 msgid "layout.index.header.banner.refer"
 msgstr "友達を紹介すると、あなたと友達の両方に%(percentage)s%%のボーナス高速ダウンロードがもらえます！"
@@ -3503,6 +3523,9 @@ msgstr "ダウンロード後:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "当社のビューアで開く"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "すべてのミラーは同じファイルを提供するため、安全に使用できます。 とはいえ、インターネットからファイルをダウンロードするときは常に注意が必要です。 たとえば、デバイスを最新の状態に保つようにしてください。"
+
 msgid "page.md5.box.external_downloads"
 msgstr "外部ダウンロードを表示"
 
@@ -3511,9 +3534,6 @@ msgstr "外部ダウンロード"
 
 msgid "page.md5.box.download.no_found"
 msgstr "ダウンロードが見つかりませんでした。"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "すべてのミラーは同じファイルを提供するため、安全に使用できます。 とはいえ、インターネットからファイルをダウンロードするときは常に注意が必要です。 たとえば、デバイスを最新の状態に保つようにしてください。"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -5751,30 +5771,8 @@ msgstr "除外する"
 msgid "page.search.icon.unchecked"
 msgstr "未確認"
 
-msgid "page.search.tabs.download"
-msgstr "ダウンロード"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "ジャーナル記事"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "デジタル貸出"
-
-msgid "page.search.tabs.metadata"
-msgstr "メタデータ"
-
-msgid "common.search.placeholder"
-msgstr "タイトル、著者、DOI、ISBN、MD5…"
-
-msgid "common.search.submit"
-msgstr "検索"
-
 msgid "page.search.search_settings"
 msgstr "検索設定"
-
-msgid "page.search.submit"
-msgstr "検索"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -5784,17 +5782,39 @@ msgstr "検索に時間がかかりすぎました。これは広範なクエリ
 msgid "page.search.too_inaccurate"
 msgstr "検索に時間がかかりすぎましたので、不正確な結果が表示される可能性があります。時々、<a %(a_reload)s>ページをリロードする</a>と役立つことがあります。"
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "表示"
+msgid "page.search.filters.order_by.header"
+msgstr "並び替え"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "最適な"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "最新"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "リスト"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "（出版年）"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "最も古い"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "最大"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "テーブル"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "（ファイルサイズ）"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "最小"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "（オープンソース）"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "ランダム"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -5838,39 +5858,20 @@ msgstr "AAによってスクレイピングされ、オープンソース化さ�
 msgid "page.search.filters.language.header"
 msgstr "言語"
 
-msgid "page.search.filters.order_by.header"
-msgstr "並び替え"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "最適な"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "最新"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "表示"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "（出版年）"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "最も古い"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "最大"
+msgid "page.search.filters.display.list"
+msgstr "リスト"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "（ファイルサイズ）"
+msgid "page.search.filters.display.table"
+msgstr "テーブル"
 
-msgid "page.search.filters.sorting.smallest"
-msgstr "最小"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "（オープンソース）"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "ランダム"
+msgid "page.search.submit"
+msgstr "検索"
 
 msgid "page.search.header.update_info"
 msgstr "この検索インデックスは毎月更新されます。現在、%(last_data_refresh_date)sまでのエントリーが含まれています。より詳細な技術情報については、%(link_open_tag)sデータセットのページ</a>をご覧ください。"
@@ -5878,6 +5879,25 @@ msgstr "この検索インデックスは毎月更新されます。現在、%(l
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "コードで検索インデックスを探索するには、<a %(a_href)s>コードエクスプローラー</a>を使用してください。"
+
+msgid "common.search.placeholder"
+msgstr "タイトル、著者、DOI、ISBN、MD5…"
+
+msgid "common.search.submit"
+msgstr "検索"
+
+msgid "page.search.tabs.download"
+msgstr "ダウンロード"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "ジャーナル記事"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "デジタル貸出"
+
+msgid "page.search.tabs.metadata"
+msgstr "メタデータ"
 
 msgid "page.search.results.search_downloads"
 msgstr "ここに入力して、%(count)s 件の直接ダウンロードできるファイルを検索しましょう。これらのファイルは<a %(a_preserve)s>永遠に保存されます</a>。"
@@ -6160,23 +6180,20 @@ msgstr "世界最大のコミックの影の図書館を<a href=\"https://annas-
 msgid "layout.index.header.recent_downloads"
 msgstr "最近のダウンロード："
 
+msgid "layout.index.header.nav.home"
+msgstr "ホーム"
+
 msgid "layout.index.header.nav.search"
 msgstr "検索"
 
 msgid "layout.index.header.nav.faq"
 msgstr "よくある質問"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "メタデータの修正"
+msgid "layout.index.header.nav.account"
+msgstr "アカウント"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "ボランティア参加とバグ報奨金制度"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "データセット"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "ログイン/登録"
 
 msgid "layout.index.header.nav.activity"
 msgstr "アクティビティ"
@@ -6184,41 +6201,38 @@ msgstr "アクティビティ"
 msgid "layout.index.header.nav.codes"
 msgstr "コードエクスプローラー"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "データセット"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLMデータ"
-
-msgid "layout.index.header.nav.home"
-msgstr "ホーム"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "アンナのソフトウェア↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "翻訳する ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "ログイン/登録"
-
-msgid "layout.index.header.nav.account"
-msgstr "アカウント"
-
-msgid "layout.index.footer.list1.header"
-msgstr "アンナのアーカイブ"
 
 msgid "layout.index.footer.list2.header"
 msgstr "連絡を取る"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA/著作権主張"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "高度な"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "メタデータの修正"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "ボランティア参加とバグ報奨金制度"
+
+msgid "layout.index.header.nav.translate"
+msgstr "翻訳する ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "アンナのソフトウェア↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "セキュリティ"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA/著作権主張"
 
 msgid "layout.index.footer.list3.header"
 msgstr "ミラーサイト"
@@ -6831,3 +6845,13 @@ msgstr "次へ"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "オプション #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "アンナのアーカイブ"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "高度な"
+

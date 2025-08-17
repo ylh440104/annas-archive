@@ -1701,6 +1701,45 @@ msgstr "ناتوانین چاوەڕوانی ئەوەی بینین کە دەتە�
 msgid "blog.all-isbns.signature"
 msgstr "- ئەنە و تیم (<a %(reddit)s>Reddit</a>، <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "کۆنەینەری ئەرشەفی ئانا (AAC): ستانداردکردنی بڵاوکردنەوەکان لە گەورەترین کتێبخانەی سێبەری ئەلیکترۆنیی جیهان"
@@ -3993,16 +4032,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 داگرتنی خێرا</strong> تۆ ئەم پەڕگەیە داگرتووە لەمەوبەر. بەستەرەکان ماوەیەکی درێژ بەردەست دەبن."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "هەڵبژاردن #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(کردنەوە لە بینەرەدا)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(بە بەرزکردنەوە)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(کردنەوە لە بینەرەدا)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4037,6 +4072,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "کردنەوە لە بینەری ئینتەرنێتییەکەماندا"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "هەموو هەڵبژاردنەکانی داگرتن هەمان پەڕگەیان هەیە، و دەبێت بە خۆشەویستی بەکاریان بهێنیت. بەڵام، هەمیشە کاتێک پەڕگە لە ئینتەرنێت دادەگریت، تایبەتمەندی بەرز بن، تایبەت لە ماڵپەڕەکانی دەرەوەی ئەرشیفی ئانا. بۆ نموونە، دڵنیابە کە ئامێرەکانت نوێکراوەتەوە."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "پیشاندانی داگرتنە دەرەکییەکان"
 
@@ -4047,10 +4086,6 @@ msgstr "داگرتنە دەرەکیەکان"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "هیچ داگرتنێک نەدۆزرایەوە."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "هەموو هەڵبژاردنەکانی داگرتن هەمان پەڕگەیان هەیە، و دەبێت بە خۆشەویستی بەکاریان بهێنیت. بەڵام، هەمیشە کاتێک پەڕگە لە ئینتەرنێت دادەگریت، تایبەتمەندی بەرز بن، تایبەت لە ماڵپەڕەکانی دەرەوەی ئەرشیفی ئانا. بۆ نموونە، دڵنیابە کە ئامێرەکانت نوێکراوەتەوە."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6433,36 +6468,8 @@ msgid "page.search.icon.unchecked"
 msgstr "نەکەوتوو"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "داگرتن"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "وتارە ژورنالەکان"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "عاریەدانە دیجیتاڵ"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "زانیارییەکان"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "ناونیشان، نووسەر، DOI، ISBN، MD5، …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "گەڕان"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "ڕێکخستنی گەڕان"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "گەڕان"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6473,16 +6480,44 @@ msgid "page.search.too_inaccurate"
 msgstr "گەڕانەکە زۆر کاتەوەی گرت، کە واتە لەوانەیە ئەنجامەکان ڕاست نەبن. هەندێک کات <a %(a_reload)s>نوێکردنەوەی</a> پەڕەکە یارمەتی دەدات."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "پیشاندان"
+msgid "page.search.filters.order_by.header"
+msgstr "ڕیزکردن بەپێی"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "لیست"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "گرنگترین"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "خشتە"
+msgid "page.search.filters.sorting.newest"
+msgstr "نوێترین"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(ساڵی بڵاوکراوە)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "کۆنترین"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "گەورەترین"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(قەبارەی پەڕگە)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "بچووکترین"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(سەرچاوەی کراوە)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "هەڕەمەکی"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6533,44 +6568,20 @@ msgid "page.search.filters.language.header"
 msgstr "زمان"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "ڕیزکردن بەپێی"
+msgid "page.search.filters.display.header"
+msgstr "پیشاندان"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "گرنگترین"
+msgid "page.search.filters.display.list"
+msgstr "لیست"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "نوێترین"
+msgid "page.search.filters.display.table"
+msgstr "خشتە"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(ساڵی بڵاوکراوە)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "کۆنترین"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "گەورەترین"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(قەبارەی پەڕگە)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "بچووکترین"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(سەرچاوەی کراوە)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "هەڕەمەکی"
+msgid "page.search.submit"
+msgstr "گەڕان"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6579,6 +6590,30 @@ msgstr "نیشانی گەڕان هەموو مانگێک نوێ دەکرێتەو�
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "بۆ گەڕان لە فهرستی گەڕانەکە بە کۆد، بەکارهێنە <a %(a_href)s>کۆدی گەڕان</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "ناونیشان، نووسەر، DOI، ISBN، MD5، …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "گەڕان"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "داگرتن"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "وتارە ژورنالەکان"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "عاریەدانە دیجیتاڵ"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "زانیارییەکان"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6897,6 +6932,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "داگرتنە نوێکان:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "ماڵەوە"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "گەڕان"
 
@@ -6905,20 +6944,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "پەیامە پەرانبەرەکان"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "چاککردنی زانیاریەکان"
+msgid "layout.index.header.nav.account"
+msgstr "هەژمار"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "خۆبەخشین و پاداشتەکان"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "داتاکان"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "تۆڕەکان"
+msgid "layout.index.header.nav.login_register"
+msgstr "چوونەژوورەوە / تۆمارکردن"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6929,52 +6960,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "کۆدی گەڕاوە"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "داتاکان"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "تۆڕەکان"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "زانیاری LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "ماڵەوە"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "نرماڵەی ئاننا ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "وەرگێڕان ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "چوونەژوورەوە / تۆمارکردن"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "هەژمار"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "ئەرشیفی ئاننا"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "پەیوەندیدا بمێنە"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / داوای مافی چاپمەنی"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "پێشکەوتوو"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "چاککردنی زانیاریەکان"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "خۆبەخشین و پاداشتەکان"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "وەرگێڕان ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "نرماڵەی ئاننا ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "پاراستن"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / داوای مافی چاپمەنی"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7174,4 +7201,13 @@ msgstr "دواتر"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "هەڵبژاردن #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "ئەرشیفی ئاننا"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "پێشکەوتوو"
 

@@ -1932,6 +1932,45 @@ msgstr "Таны гаргаж ирэх зүйлсийг харахыг тэсэ�
 msgid "blog.all-isbns.signature"
 msgstr "- Анна болон баг (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Аннагийн Архив Контейнерууд (AAC): дэлхийн хамгийн том сүүдрийн номын сангийн хувилбаруудыг стандартчилах"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Хурдан татаж авах</strong> Та энэ файлыг саяхан татаж авсан байна. Холбоосууд хэсэг хугацаанд хүчинтэй хэвээр байна."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Сонголт #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(үзэгчээр нээх)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(шилжүүлэлтгүй)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(үзэгчээр нээх)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Манай үзэгчээр нээх"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Бүх татан авалтын сонголтууд ижил файлыг агуулдаг бөгөөд ашиглахад аюулгүй байх ёстой. Гэсэн хэдий ч, интернетээс файлууд татаж авахдаа, ялангуяа Anna’s Archive-ээс гадуурх сайтуудаас татаж авахдаа үргэлж болгоомжтой байгаарай. Жишээлбэл, төхөөрөмжүүдээ шинэчилж байгаарай."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "гадны таталтуудыг харуулах"
 
@@ -4315,10 +4354,6 @@ msgstr "Гадаад татан авалт"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Татан авалт олдсонгүй."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Бүх татан авалтын сонголтууд ижил файлыг агуулдаг бөгөөд ашиглахад аюулгүй байх ёстой. Гэсэн хэдий ч, интернетээс файлууд татаж авахдаа, ялангуяа Anna’s Archive-ээс гадуурх сайтуудаас татаж авахдаа үргэлж болгоомжтой байгаарай. Жишээлбэл, төхөөрөмжүүдээ шинэчилж байгаарай."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Шалгаагүй"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Татах"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Сэтгүүлийн өгүүллүүд"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Цахим зээлдүүлэг"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Мета өгөгдөл"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Гарчиг, зохиогч, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Хайлт"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Хайх тохиргоо"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Хайх"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Хайлт хэтэрхий удаан үргэлжилсэн тул үр дүн нь үнэн зөв биш байж магадгүй. Заримдаа хуудсыг <a %(a_reload)s>дахин ачаалах</a> нь тусалдаг."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Дэлгэц"
+msgid "page.search.filters.order_by.header"
+msgstr "Эрэмбэлэх"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Жагсаалт"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Хамгийн хамааралтай"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Хүснэгт"
+msgid "page.search.filters.sorting.newest"
+msgstr "Хамгийн шинэ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(хэвлэгдсэн он)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Хамгийн хуучин"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Хамгийн том"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(файлын хэмжээ)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Хамгийн жижиг"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(нээлттэй эх сурвалж)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Санамсаргүй"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Хэл"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Эрэмбэлэх"
+msgid "page.search.filters.display.header"
+msgstr "Дэлгэц"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Хамгийн хамааралтай"
+msgid "page.search.filters.display.list"
+msgstr "Жагсаалт"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Хамгийн шинэ"
+msgid "page.search.filters.display.table"
+msgstr "Хүснэгт"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(хэвлэгдсэн он)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Хамгийн хуучин"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Хамгийн том"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(файлын хэмжээ)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Хамгийн жижиг"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(нээлттэй эх сурвалж)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Санамсаргүй"
+msgid "page.search.submit"
+msgstr "Хайх"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Хайлтын индекс сар бүр шинэчлэгддэг. Од
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Кодуудаар хайлтын индексийг судлахын тулд <a %(a_href)s>Кодуудын Судлаач</a>-ийг ашиглаарай."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Гарчиг, зохиогч, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Хайлт"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Татах"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Сэтгүүлийн өгүүллүүд"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Цахим зээлдүүлэг"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Мета өгөгдөл"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Сүүлийн татан авалтууд:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Нүүр хуудас"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Хайх"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Түгээмэл асуултууд"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Мета өгөгдлийг сайжруулах"
+msgid "layout.index.header.nav.account"
+msgstr "Данс"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Сайн дурын ажил ба шагналууд"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Өгөгдлийн багц"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Торрентууд"
+msgid "layout.index.header.nav.login_register"
+msgstr "Нэвтрэх / Бүртгүүлэх"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Кодын хайгуулч"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Өгөгдлийн багц"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Торрентууд"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM өгөгдөл"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Нүүр хуудас"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Аннагийн Архив ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Орчуулах ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Нэвтрэх / Бүртгүүлэх"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Данс"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Аннагийн Архив"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Холбоотой байгаарай"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / зохиогчийн эрхийн нэхэмжлэлүүд"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Нарийвчилсан"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Мета өгөгдлийг сайжруулах"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Сайн дурын ажил ба шагналууд"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Орчуулах ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Аннагийн Архив ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Аюулгүй байдал"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / зохиогчийн эрхийн нэхэмжлэлүүд"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Дараагийнх"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Сонголт #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Аннагийн Архив"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Нарийвчилсан"
 

@@ -1674,6 +1674,45 @@ msgstr "لا يمكننا الانتظار لرؤية ما ستتوصل إليه
 msgid "blog.all-isbns.signature"
 msgstr "- آنّا والفريق (<a %(reddit)s>Reddit</a>، <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "حاويات رَبيدةُ آنّا (AAC): توحيد الإصدارات من أكبر مكتبة ظل في العالم"
@@ -3908,16 +3947,13 @@ msgstr "<strong>🚀 تنزيلات سريعة</strong> أكملت تنزيلا�
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong> 🚀 تنزيلات سريعة</strong> نزّلت هذا الملف مؤخرًا. الروابط صالحة لفترة معينة."
 
-msgid "page.md5.box.download.option"
-msgstr "خيار #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(افتح في العارض)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(بدون إعادة توجيه)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(افتح في العارض)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "اذكر صديقًا لك ووتحصلان كلاكما على %(percentage)s تنزيلات سريعة إضافية!"
@@ -3946,6 +3982,9 @@ msgstr "بعد التحميل:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "افتح في العارض الخاص بنا"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "كلّ خيارات التنزيل آمنة وبها نفس الملف. إلّا أن الحذر واجب عند تنزيل الملفات من الشّابكة، وخاصة إن كانت من مواقع خارجية لا تتبع رَبيدة آنَّا. فتأكد من تحديث أجهزتك باستمرار كأقل أساليب الحماية."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "عرض التنزيلات الخارجية"
@@ -3955,9 +3994,6 @@ msgstr "تنزيلات خارجية"
 
 msgid "page.md5.box.download.no_found"
 msgstr "لا توجد تنزيلات."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "كلّ خيارات التنزيل آمنة وبها نفس الملف. إلّا أن الحذر واجب عند تنزيل الملفات من الشّابكة، وخاصة إن كانت من مواقع خارجية لا تتبع رَبيدة آنَّا. فتأكد من تحديث أجهزتك باستمرار كأقل أساليب الحماية."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6242,30 +6278,8 @@ msgstr "استبعاد"
 msgid "page.search.icon.unchecked"
 msgstr "غير مُراجَع"
 
-msgid "page.search.tabs.download"
-msgstr "نزل"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "مقالات المجلات"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "الإقراض الرقمي"
-
-msgid "page.search.tabs.metadata"
-msgstr "البيانات الوصفية"
-
-msgid "common.search.placeholder"
-msgstr "عنوان، المؤلف، DOI، ISBN، MD5، …"
-
-msgid "common.search.submit"
-msgstr "بحث"
-
 msgid "page.search.search_settings"
 msgstr "إعدادات البحث"
-
-msgid "page.search.submit"
-msgstr "بحث"
 
 msgid "page.search.too_long_broad_query"
 msgstr "استغرق البحث وقتًا طويلاً، وهو أمر شائع بالنسبة للاستعلامات واسعة النطاق. قد لا تكون أعداد التصفيات دقيقة."
@@ -6273,17 +6287,37 @@ msgstr "استغرق البحث وقتًا طويلاً، وهو أمر شائع
 msgid "page.search.too_inaccurate"
 msgstr "استغرق البحث وقتًا طويلاً، مما يعني أنك قد ترى نتائج غير دقيقة. في بعض الأحيان، تساعد <a %(a_reload)s>إعادة تحميل</a> الصفحة."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "عرض"
+msgid "page.search.filters.order_by.header"
+msgstr "ترتيب حسب"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "الأكثر صلة"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "الأحدث"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(سنة النشر)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "الأقدم"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "الأكبر"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(حجم الملف)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "الأصغر"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "قائمة"
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(مفتوح المصدر)"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "جدول"
+msgid "page.search.filters.sorting.random"
+msgstr "عشوائي"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6327,37 +6361,20 @@ msgstr "تم جمعها ومصدرها المفتوح بواسطة AA"
 msgid "page.search.filters.language.header"
 msgstr "لغة"
 
-msgid "page.search.filters.order_by.header"
-msgstr "ترتيب حسب"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "الأكثر صلة"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "الأحدث"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(سنة النشر)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "الأقدم"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "الأكبر"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(حجم الملف)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "الأصغر"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "عرض"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(مفتوح المصدر)"
+msgid "page.search.filters.display.list"
+msgstr "قائمة"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "عشوائي"
+msgid "page.search.filters.display.table"
+msgstr "جدول"
+
+msgid "page.search.submit"
+msgstr "بحث"
 
 msgid "page.search.header.update_info"
 msgstr "يتم تحديث فهرس البحث شهرياً. يتضمن حالياً مدخلات حتى تاريخ %(last_data_refresh_date)s. للمزيد من المعلومات اطلع على %(link_open_tag)s صفحة البيانات</a>."
@@ -6365,6 +6382,25 @@ msgstr "يتم تحديث فهرس البحث شهرياً. يتضمن حالي�
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "لاستكشاف فهرس البحث بواسطة الأكواد، استخدم <a %(a_href)s>مستكشف الأكواد</a>."
+
+msgid "common.search.placeholder"
+msgstr "عنوان، المؤلف، DOI، ISBN، MD5، …"
+
+msgid "common.search.submit"
+msgstr "بحث"
+
+msgid "page.search.tabs.download"
+msgstr "نزل"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "مقالات المجلات"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "الإقراض الرقمي"
+
+msgid "page.search.tabs.metadata"
+msgstr "البيانات الوصفية"
 
 msgid "page.search.results.search_downloads"
 msgstr "اكتب في المربع للبحث في كتالوجنا الذي يضم %(count)s من الملفات القابلة للتنزيل مباشرة، والتي <a %(a_preserve)s>نحتفظ بها إلى الأبد</a>."
@@ -6654,6 +6690,9 @@ msgstr "نحن ندير حملة لجمع التبرعات <a href=\"https://ann
 msgid "layout.index.header.recent_downloads"
 msgstr "أحدث التنزيلات:"
 
+msgid "layout.index.header.nav.home"
+msgstr "الصفحة الرئيسية"
+
 msgid "layout.index.header.nav.search"
 msgstr "بحث"
 
@@ -6661,19 +6700,11 @@ msgstr "بحث"
 msgid "layout.index.header.nav.faq"
 msgstr "الأسئلة الشائعة"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "تحسين البيانات الوصفية"
+msgid "layout.index.header.nav.account"
+msgstr "حساب"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "التطوع والمكافآت"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "مجموعات البيانات"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "ملفات تورنت"
+msgid "layout.index.header.nav.login_register"
+msgstr "دخول / تسجيل"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6683,42 +6714,40 @@ msgstr "نشاط"
 msgid "layout.index.header.nav.codes"
 msgstr "مستكشف الأكواد"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "مجموعات البيانات"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "ملفات تورنت"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "بيانات LLM"
 
-msgid "layout.index.header.nav.home"
-msgstr "الصفحة الرئيسية"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "برمجيات آنا ↖"
-
-msgid "layout.index.header.nav.translate"
-msgstr "ترجمة ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "دخول / تسجيل"
-
-msgid "layout.index.header.nav.account"
-msgstr "حساب"
-
-msgid "layout.index.footer.list1.header"
-msgstr "أرشيف آنا"
-
 msgid "layout.index.footer.list2.header"
 msgstr "للتواصل"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "مطالبات حقوق التأليف والنشر / DMCA"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "ريديت"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "متقدم"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "تحسين البيانات الوصفية"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "التطوع والمكافآت"
+
+msgid "layout.index.header.nav.translate"
+msgstr "ترجمة ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "برمجيات آنا ↖"
 
 msgid "layout.index.header.nav.security"
 msgstr "حماية"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "مطالبات حقوق التأليف والنشر / DMCA"
 
 msgid "layout.index.footer.list3.header"
 msgstr "البدائل"
@@ -7336,4 +7365,13 @@ msgstr "التالي"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "تليغرام"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "خيار #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "أرشيف آنا"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "متقدم"
 

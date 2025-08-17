@@ -1570,6 +1570,45 @@ msgstr "We kunnen niet wachten om te zien wat je bedenkt. Veel succes!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna en het team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archief Containers (AAC): standaardiseren van releases van 's werelds grootste schaduw bibliotheek"
@@ -3727,15 +3766,12 @@ msgstr "Je hebt alle snelle downloads van vandaag gebruikt."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Je hebt dit bestand onlangs gedownload. Links blijven een tijdje geldig."
 
-msgid "page.md5.box.download.option"
-msgstr "Optie #%(num)d: %(link)s %(extra)s"
-
-msgid "page.md5.box.download.no_redirect"
-msgstr "(geen omleiding)"
-
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
 msgstr "(open in viewer)"
+
+msgid "page.md5.box.download.no_redirect"
+msgstr "(geen omleiding)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Als je een vriend doorverwijst, krijgen jullie beiden %(percentage)s%% snelle bonusdownloads!"
@@ -3763,6 +3799,9 @@ msgstr "Na het downloaden:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Open in onze viewer"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Alle download opties zouden veilig moeten zijn. Dat gezegd hebbende: wees altijd voorzichtig met het downloaden van bestanden van het internet. Zorg bijvoorbeeld altijd dat je apparaat geüpdatet is."
+
 msgid "page.md5.box.external_downloads"
 msgstr "toon externe downloads"
 
@@ -3771,9 +3810,6 @@ msgstr "Externe downloads"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Geen downloads gevonden."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Alle download opties zouden veilig moeten zijn. Dat gezegd hebbende: wees altijd voorzichtig met het downloaden van bestanden van het internet. Zorg bijvoorbeeld altijd dat je apparaat geüpdatet is."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Voor grote bestanden raden we aan een downloadmanager te gebruiken om onderbrekingen te voorkomen."
@@ -5636,29 +5672,8 @@ msgstr "Uitsluiten"
 msgid "page.search.icon.unchecked"
 msgstr "Niet gecontroleerd"
 
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-msgid "page.search.tabs.journals"
-msgstr "Wetenschappelijke artikelen"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitaal lenen"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Zoek op titel, auteur, taal, bestandstype, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Zoeken"
-
 msgid "page.search.search_settings"
 msgstr "Zoekinstellingen"
-
-msgid "page.search.submit"
-msgstr "Zoeken"
 
 msgid "page.search.too_long_broad_query"
 msgstr "De zoekopdracht duurde te lang. Dit is gebruikelijk bij brede opdrachten. De filteraantallen kunnen onnauwkeurig zijn."
@@ -5666,14 +5681,36 @@ msgstr "De zoekopdracht duurde te lang. Dit is gebruikelijk bij brede opdrachten
 msgid "page.search.too_inaccurate"
 msgstr "De zoekopdracht duurde te lang. Dit kan betekenen dat je onnauwkeurige resultaten te zien krijgt. Soms helpt het om de pagina te <a %(a_reload)s>herladen</a>."
 
-msgid "page.search.filters.display.header"
-msgstr "Weergeven"
+msgid "page.search.filters.order_by.header"
+msgstr "Sorteren op"
 
-msgid "page.search.filters.display.list"
-msgstr "Lijst"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Meest relevant"
 
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nieuwste"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(publicatiejaar)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Oudste"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Grootste"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(bestandsgrootte)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Kleinste"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(open source)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Willekeurig"
 
 msgid "page.search.advanced.header"
 msgstr "Geavanceerd"
@@ -5711,42 +5748,41 @@ msgstr "gescrapet en open source door AA"
 msgid "page.search.filters.language.header"
 msgstr "Taal"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Sorteren op"
+msgid "page.search.filters.display.header"
+msgstr "Weergeven"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Meest relevant"
+msgid "page.search.filters.display.list"
+msgstr "Lijst"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "Nieuwste"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(publicatiejaar)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Oudste"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Grootste"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(bestandsgrootte)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Kleinste"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(open source)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Willekeurig"
+msgid "page.search.submit"
+msgstr "Zoeken"
 
 msgid "page.search.header.update_info"
 msgstr "De zoekindex wordt iedere maand geüpdatet. Momenteel bevat de index invoergegevens tot %(last_data_refresh_date)s. Voor meer technische informatie, ga naar de %(link_open_tag)sdatasets pagina</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Gebruik de <a %(a_href)s Codes Explorer</a> om de zoekindex te doorzoeken op codes."
+
+msgid "common.search.placeholder"
+msgstr "Zoek op titel, auteur, taal, bestandstype, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Zoeken"
+
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+msgid "page.search.tabs.journals"
+msgstr "Wetenschappelijke artikelen"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitaal lenen"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 msgid "page.search.results.search_downloads"
 msgstr "Typ in het veld om onze catalogus van %(count)s direct downloadbare bestanden te doorzoeken, die we <a %(a_preserve)s>voor altijd behouden</a>."
@@ -5991,23 +6027,20 @@ msgstr "We houden een fondsenwerving om <a href=\"https://annas-blog.org/backed-
 msgid "layout.index.header.recent_downloads"
 msgstr "Recente downloads:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Startpagina"
+
 msgid "layout.index.header.nav.search"
 msgstr "Zoeken"
 
 msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metadata verbeteren"
+msgid "layout.index.header.nav.account"
+msgstr "Account"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Vrijwilligerswerk & Premies"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Inloggen/registreren"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6016,41 +6049,38 @@ msgstr "Activiteit"
 msgid "layout.index.header.nav.codes"
 msgstr "Code Verkenner"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM-data"
-
-msgid "layout.index.header.nav.home"
-msgstr "Startpagina"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Vertalen ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Inloggen/registreren"
-
-msgid "layout.index.header.nav.account"
-msgstr "Account"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Archief"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Blijf in contact"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA-/auteursrechtclaims"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Geavanceerd"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metadata verbeteren"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Vrijwilligerswerk & Premies"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Vertalen ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Beveiliging"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA-/auteursrechtclaims"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatieven"
@@ -6662,4 +6692,13 @@ msgstr "Volgende"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Optie #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Archief"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Geavanceerd"
 

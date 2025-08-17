@@ -1932,6 +1932,45 @@ msgstr "Dili kami makahulat sa imong mga ideya. Maayong suwerte!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna ug ang team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Mga Kontenedor sa Arkibo ni Anna (AAC): pag-standardize sa mga pagpagawas gikan sa pinakadako nga shadow library sa kalibutan"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Pas-pas nga pag-download</strong> Na-download nimo kini nga file bag-ohay lang. Ang mga link magpabilin nga balido sulod sa pipila ka panahon."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opsyon #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(buksan sa viewer)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(walay pag-redirect)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(buksan sa viewer)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Buksan sa among viewer"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ang tanan nga kapilian sa pag-download adunay parehas nga file, ug angay nga luwas gamiton. Bisan pa, mag-amping kanunay sa pag-download og mga file gikan sa internet, labi na gikan sa mga site nga gawas sa Anna’s Archive. Pananglitan, siguroha nga updated ang imong mga device."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "ipakita ang external nga mga pag-download"
 
@@ -4315,10 +4354,6 @@ msgstr "Eksternal nga pag-download"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Walay nakit-an nga mga pag-download."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ang tanan nga kapilian sa pag-download adunay parehas nga file, ug angay nga luwas gamiton. Bisan pa, mag-amping kanunay sa pag-download og mga file gikan sa internet, labi na gikan sa mga site nga gawas sa Anna’s Archive. Pananglitan, siguroha nga updated ang imong mga device."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Wala pa masusi"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Pag-download"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Mga artikulo sa journal"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Lending"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titulo, awtor, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Pangitaa"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Mga setting sa pagpangita"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Pangitaa"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Ang pagpangita nagdugay kaayo, nga nagpasabot nga mahimo kang makakita og dili tukmang resulta. Usahay <a %(a_reload)s>i-reload</a> ang pahina makatabang."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Ipakita"
+msgid "page.search.filters.order_by.header"
+msgstr "Ihan-ay pinaagi sa"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Lista"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Pinakarelihiyoso"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Lamesa"
+msgid "page.search.filters.sorting.newest"
+msgstr "Pinakabag-o"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(tuig sa pagmantala)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Pinakadaan"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Pinakadako"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(filesize)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Pinakagamay"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(open sourced)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Random"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Pinulongan"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ihan-ay pinaagi sa"
+msgid "page.search.filters.display.header"
+msgstr "Ipakita"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Pinakarelihiyoso"
+msgid "page.search.filters.display.list"
+msgstr "Lista"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Pinakabag-o"
+msgid "page.search.filters.display.table"
+msgstr "Lamesa"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(tuig sa pagmantala)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Pinakadaan"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Pinakadako"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(filesize)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Pinakagamay"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(open sourced)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Random"
+msgid "page.search.submit"
+msgstr "Pangitaa"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Ang search index gi-update matag bulan. Sa pagkakaron, kini naglakip og 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Aron ma-explore ang search index pinaagi sa mga code, gamita ang <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titulo, awtor, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Pangitaa"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Pag-download"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Mga artikulo sa journal"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Lending"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Mga bag-ong pag-download:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Balay"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Pangitaa"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Pagpaayo sa metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Account"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Boluntaryo & Mga Ganti"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Sulod / Magparehistro"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Balay"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Software ni Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Hubad ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Sulod / Magparehistro"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Account"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Archive ni Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Padayon nga makig-uban"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / mga reklamo sa copyright"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Abante"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Pagpaayo sa metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Boluntaryo & Mga Ganti"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Hubad ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Software ni Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Seguridad"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / mga reklamo sa copyright"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Sunod"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsyon #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Archive ni Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Abante"
 

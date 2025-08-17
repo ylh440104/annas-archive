@@ -1932,6 +1932,45 @@ msgstr "Mipela i no inap wet long lukim wanem yu kamap wantaim. Lukim yu!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna na tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Kontena (AAC): standardaisim ol rilisim bilong bikpela sado laibreri bilong graun"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Kwikta daunlod</strong> Yu daunlodim dispela file bipo. Ol link bai stap gut liklik taim yet."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opsen #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(opin long viua)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nogat redirect)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(opin long viua)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Opim long viua bilong mipela"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ol opsen bilong daunlod i gat wankain file, na i orait long yusim. Tasol, yu mas lukaut taim yu daunlodim ol file long internet, speseli long ol sait ausait long Anna’s Archive. Eksampel, yu mas meksua ol divais bilong yu i apdet."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "soim ol ekstanal daunlod"
 
@@ -4315,10 +4354,6 @@ msgstr "Ekstanal daunlod"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nogat daunlod i painim."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ol opsen bilong daunlod i gat wankain file, na i orait long yusim. Tasol, yu mas lukaut taim yu daunlodim ol file long internet, speseli long ol sait ausait long Anna’s Archive. Eksampel, yu mas meksua ol divais bilong yu i apdet."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "No makim"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Daunlod"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Jurnal atikol"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Lending"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Title, aut, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Painim"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Sait bilong painim"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Painim"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Painim i kisim longpela taim, em i makim yu inap lukim rongpela risalts. Sampela taim <a %(a_reload)s>reloadim</a> peij i helpim."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Soim"
+msgid "page.search.filters.order_by.header"
+msgstr "Oda long"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "List"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Ol i bikpela samting tru"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tebol"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nupela"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(yia bilong pablikesen)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Olpela"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Bikpela"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(saiz bilong fael)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Liklik"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(opensos)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Rendom"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Tokples"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Oda long"
+msgid "page.search.filters.display.header"
+msgstr "Soim"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Ol i bikpela samting tru"
+msgid "page.search.filters.display.list"
+msgstr "List"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Nupela"
+msgid "page.search.filters.display.table"
+msgstr "Tebol"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(yia bilong pablikesen)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Olpela"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Bikpela"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(saiz bilong fael)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Liklik"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(opensos)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Rendom"
+msgid "page.search.submit"
+msgstr "Painim"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Sos indiks i apdeit olgeta mun. Nau em i gat ol entri inap long %(last_d
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Long painim searc indeks long kode, yusim <a %(a_href)s>Kode Eksplora</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Title, aut, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Painim"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Daunlod"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Jurnal atikol"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Lending"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Ol nupela daunlod:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Haus"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Sos"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Impruvim metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akaun"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Volunteering & Bounties"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Login / Register"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Haus"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Translet ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Login / Register"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Akaun"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Archive"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Stap long kontak"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / copyright claims"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Advan"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Impruvim metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Volunteering & Bounties"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Translet ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Sefti"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / copyright claims"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Neks"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsen #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Archive"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Advan"
 

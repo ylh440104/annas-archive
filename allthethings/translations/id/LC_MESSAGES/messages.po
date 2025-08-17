@@ -1668,6 +1668,45 @@ msgstr "Kami tidak sabar untuk melihat apa yang Anda buat. Semoga sukses!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna dan tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Arsip Anna Kontainer (AAC): standarisasi rilis dari shadow library terbesar di dunia"
@@ -3902,16 +3941,13 @@ msgstr "<strong>🚀 Jalur unduhan cepat</strong> Kuota unduhan kamu telah habis
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Kamu telah mengunduh berkas ini melalui <strong>🚀 Unduhan jalur cepat</strong> . Link masih dapat digunakan kembali untuk sementara waktu."
 
-msgid "page.md5.box.download.option"
-msgstr "Opsi #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(buka di penampil)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(tidak ada pengalihan)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(buka di penampil)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Bagikan ke teman dan dapatkan %(percentage)s%% bonus unduhan jalur cepat buat kamu dan temanmu!"
@@ -3940,6 +3976,9 @@ msgstr "Setelah mengunduh:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Buka di penampil kami"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Semua mirror melayani file yang sama, dan harusnya aman untuk digunakan. Walau begitu, selalu berhati-hatilah saat mengunduh file dari internet. Misalnya, pastikan untuk selalu memperbarui perangkat Anda."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "tampilkan unduhan eksternal"
@@ -3949,9 +3988,6 @@ msgstr "Unduhan eksternal"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Tidak ada unduhan yang ditemukan."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Semua mirror melayani file yang sama, dan harusnya aman untuk digunakan. Walau begitu, selalu berhati-hatilah saat mengunduh file dari internet. Misalnya, pastikan untuk selalu memperbarui perangkat Anda."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6249,29 +6285,8 @@ msgstr "Kecualikan"
 msgid "page.search.icon.unchecked"
 msgstr "Belum diperiksa"
 
-msgid "page.search.tabs.download"
-msgstr "Unduhan"
-
-msgid "page.search.tabs.journals"
-msgstr "Artikel jurnal"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Lending"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Cari judul, penulis, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Cari"
-
 msgid "page.search.search_settings"
 msgstr "Opsi pencarian"
-
-msgid "page.search.submit"
-msgstr "Cari"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Pencarian terlalu lama, kata kunci yang anda gunakan terlalu umum. Penyaringan kemungkinan kurang akurat."
@@ -6279,17 +6294,36 @@ msgstr "Pencarian terlalu lama, kata kunci yang anda gunakan terlalu umum. Penya
 msgid "page.search.too_inaccurate"
 msgstr "Pencarian terlalu lama, kemumgkinan hasil yang kamu dapatkan kurang akurat. Terkadang <a %(a_reload)s>memuat ulang</a> halaman dapat membantu."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Tampilkan"
+msgid "page.search.filters.order_by.header"
+msgstr "Urutkan berdasarkan"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Paling relevan"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Terbaru"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(tahun terbit)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Terlama"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Terbesar"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ukuran dokumen)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Terkecil"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(sumber terbuka)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Daftar"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.random"
+msgstr "Acak"
 
 msgid "page.search.advanced.header"
 msgstr "Tingkat lanjut"
@@ -6329,36 +6363,20 @@ msgstr "diambil dan dibuka oleh AA"
 msgid "page.search.filters.language.header"
 msgstr "Bahasa"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Urutkan berdasarkan"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Paling relevan"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Terbaru"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(tahun terbit)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Terlama"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Terbesar"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ukuran dokumen)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Terkecil"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(sumber terbuka)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Tampilkan"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Acak"
+msgid "page.search.filters.display.list"
+msgstr "Daftar"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
+
+msgid "page.search.submit"
+msgstr "Cari"
 
 msgid "page.search.header.update_info"
 msgstr "Indeks pencarian diperbarui setiap bulan. Saat ini, di dalam indeks pencarian terdapat entri hingga %(last_data_refresh_date)s. Untuk informasi teknis lebih lanjut, lihat %(link_open_tag)slaman dataset</a>."
@@ -6366,6 +6384,24 @@ msgstr "Indeks pencarian diperbarui setiap bulan. Saat ini, di dalam indeks penc
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Untuk menjelajahi indeks pencarian berdasarkan kode, gunakan <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Cari judul, penulis, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Cari"
+
+msgid "page.search.tabs.download"
+msgstr "Unduhan"
+
+msgid "page.search.tabs.journals"
+msgstr "Artikel jurnal"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Lending"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 msgid "page.search.results.search_downloads"
 msgstr "Ketikan kata kunci pada kotak untuk pencarian di katalog kami dari %(count)s dokumen yang dapat langsung diunduh, yang telah kami <a %(a_preserve)s>lestarikan selamanya</a>."
@@ -6649,6 +6685,9 @@ msgstr "Kami sedang menjalankan pengalangan dana untuk <a href=\"https://annas-b
 msgid "layout.index.header.recent_downloads"
 msgstr "Unduhan terahir:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Beranda"
+
 msgid "layout.index.header.nav.search"
 msgstr "Pencarian"
 
@@ -6656,19 +6695,11 @@ msgstr "Pencarian"
 msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Perbaiki metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akun"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Sukarelawan & Hadiah"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Dataset"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrent"
+msgid "layout.index.header.nav.login_register"
+msgstr "Masuk/Daftar"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6678,42 +6709,40 @@ msgstr "Aktivitas"
 msgid "layout.index.header.nav.codes"
 msgstr "Penjelajah Kode"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Dataset"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrent"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Data LLM"
 
-msgid "layout.index.header.nav.home"
-msgstr "Beranda"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Terjemahkan ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Masuk/Daftar"
-
-msgid "layout.index.header.nav.account"
-msgstr "Akun"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Archive"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Hubungi kami"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DCMA/klaim hak cipta"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Lanjutan"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Perbaiki metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Sukarelawan & Hadiah"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Terjemahkan ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Keamanan"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DCMA/klaim hak cipta"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatif"
@@ -7329,4 +7358,13 @@ msgstr "Berikutnya"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsi #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Archive"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Lanjutan"
 

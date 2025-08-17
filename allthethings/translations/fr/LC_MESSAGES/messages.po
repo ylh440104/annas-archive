@@ -1564,6 +1564,45 @@ msgstr "Nous avons hâte de voir ce que vous allez proposer. Bonne chance !"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna et l'équipe (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Conteneurs des Archives d’Anna (CAA) : standardiser les publications de la plus grande bibliothèque fantôme du monde"
@@ -3710,14 +3749,11 @@ msgstr "Vous avez épuisé votre quantité de téléchargements rapides pour auj
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Vous avez téléchargé ce fichier récemment. Les liens restent valides pendant un moment."
 
-msgid "page.md5.box.download.option"
-msgstr "Option #%(num)d : %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(ouvrir dans le visualiseur)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(pas de redirection)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(ouvrir dans le visualiseur)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Parrainez un ami, et bénéficiez tous les deux de %(percentage)s%% de téléchargements rapides en plus !"
@@ -3743,6 +3779,9 @@ msgstr "Après le téléchargement :"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Ouvrir dans notre visualiseur"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Toutes les options de téléchargement devraient pouvoir être utilisées en toute sécurité. Cela dit, soyez toujours prudent lorsque vous téléchargez des fichiers depuis internet. Par exemple, veillez à maintenir vos appareils à jour."
+
 msgid "page.md5.box.external_downloads"
 msgstr "afficher les téléchargements externes"
 
@@ -3751,9 +3790,6 @@ msgstr "Téléchargements externes"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Aucun téléchargement trouvé."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Toutes les options de téléchargement devraient pouvoir être utilisées en toute sécurité. Cela dit, soyez toujours prudent lorsque vous téléchargez des fichiers depuis internet. Par exemple, veillez à maintenir vos appareils à jour."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Pour les fichiers volumineux, nous recommandons d'utiliser un gestionnaire de téléchargements pour éviter les interruptions."
@@ -5698,29 +5734,8 @@ msgstr "Exclure"
 msgid "page.search.icon.unchecked"
 msgstr "Non vérifié"
 
-msgid "page.search.tabs.download"
-msgstr "Télécharger"
-
-msgid "page.search.tabs.journals"
-msgstr "Articles de journaux"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Prêt numérique"
-
-msgid "page.search.tabs.metadata"
-msgstr "Métadonnées"
-
-msgid "common.search.placeholder"
-msgstr "Recherche par titre, auteur, langue, type de fichier, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Rechercher"
-
 msgid "page.search.search_settings"
 msgstr "Paramètres de recherche"
-
-msgid "page.search.submit"
-msgstr "Recherche"
 
 msgid "page.search.too_long_broad_query"
 msgstr "La recherche a pris trop de temps, ce qui est courant pour les requêtes larges. Le nombre de filtres peut ne pas être précis."
@@ -5728,17 +5743,36 @@ msgstr "La recherche a pris trop de temps, ce qui est courant pour les requêtes
 msgid "page.search.too_inaccurate"
 msgstr "La recherche a pris trop de temps, ce qui risque de vous produire des résultats inexacts. <a %(a_reload)s>Recharger</a> la page peut être parfois utile."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Afficher"
+msgid "page.search.filters.order_by.header"
+msgstr "Trier par"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Le plus pertinent"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Le plus récent"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(année de parution)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Le plus ancien"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Le plus volumineux"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(taille du fichier)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Le moins volumineux"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(libéré par AA)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Liste"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tableau"
+msgid "page.search.filters.sorting.random"
+msgstr "Aléatoire"
 
 msgid "page.search.advanced.header"
 msgstr "Avancé"
@@ -5776,42 +5810,44 @@ msgstr "arpentés et libérés par AA"
 msgid "page.search.filters.language.header"
 msgstr "Langue"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Trier par"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Le plus pertinent"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Le plus récent"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(année de parution)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Le plus ancien"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Le plus volumineux"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(taille du fichier)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Le moins volumineux"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(libéré par AA)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Afficher"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Aléatoire"
+msgid "page.search.filters.display.list"
+msgstr "Liste"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Tableau"
+
+msgid "page.search.submit"
+msgstr "Recherche"
 
 msgid "page.search.header.update_info"
 msgstr "L'index de recherche est mis à jour mensuellement. Il comprend actuellement les entrées jusqu'au %(last_data_refresh_date)s. Pour plus d'informations techniques, voir %(link_open_tag)s la page concernant les jeux de données utilisés</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Pour explorer l'index de recherche par codes, utilisez <a %(a_href)s>l'Explorateur de Codes</a>."
+
+msgid "common.search.placeholder"
+msgstr "Recherche par titre, auteur, langue, type de fichier, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Rechercher"
+
+msgid "page.search.tabs.download"
+msgstr "Télécharger"
+
+msgid "page.search.tabs.journals"
+msgstr "Articles de journaux"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Prêt numérique"
+
+msgid "page.search.tabs.metadata"
+msgstr "Métadonnées"
 
 msgid "page.search.results.search_downloads"
 msgstr "Taper ici votre texte pour effectuer une recherche dans notre catalogue de %(count)s fichiers en téléchargement direct, que nous <a %(a_preserve)s>préservons pour toujours</a>."
@@ -6080,23 +6116,20 @@ msgstr "Nous menons une campagne de financement pour <a href=\"https://annas-blo
 msgid "layout.index.header.recent_downloads"
 msgstr "Téléchargements récents :"
 
+msgid "layout.index.header.nav.home"
+msgstr "Accueil"
+
 msgid "layout.index.header.nav.search"
 msgstr "Rechercher"
 
 msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Améliorer les métadonnées"
+msgid "layout.index.header.nav.account"
+msgstr "Compte"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Bénévolat & Récompenses"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Jeux de données"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Se connecter / S'inscrire"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6105,41 +6138,38 @@ msgstr "Activité"
 msgid "layout.index.header.nav.codes"
 msgstr "Explorateur de Codes"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Jeux de données"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Données de LLM"
-
-msgid "layout.index.header.nav.home"
-msgstr "Accueil"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Les Logiciels d'Anna ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Traduire ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Se connecter / S'inscrire"
-
-msgid "layout.index.header.nav.account"
-msgstr "Compte"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Les Archives d'Anna"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Restez en contact"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / réclamations de droits d'auteurs"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Avancé"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Améliorer les métadonnées"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Bénévolat & Récompenses"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Traduire ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Les Logiciels d'Anna ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Sécurité"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / réclamations de droits d'auteurs"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatives"
@@ -6754,4 +6784,13 @@ msgstr "Suivant"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Option #%(num)d : %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Les Archives d'Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avancé"
 

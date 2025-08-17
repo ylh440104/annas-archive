@@ -1772,6 +1772,45 @@ msgstr "Jedva čekamo vidjeti što ćete smisliti. Sretno!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna i tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annin Arhiv Kontejneri (AAC): standardizacija izdanja iz najveće svjetske sjene knjižnice"
@@ -4101,16 +4140,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Nedavno ste preuzeli ovu datoteku. Linkovi ostaju važeći neko vrijeme."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opcija #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(otvori u pregledniku)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(bez preusmjeravanja)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(otvori u pregledniku)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4145,6 +4180,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Otvori u našem pregledniku"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Sve opcije preuzimanja imaju istu datoteku i trebale bi biti sigurne za korištenje. Ipak, uvijek budite oprezni pri preuzimanju datoteka s interneta, posebno s web stranica izvan Annine Arhive. Na primjer, budite sigurni da su vaši uređaji ažurirani."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "prikaži vanjska preuzimanja"
 
@@ -4155,10 +4194,6 @@ msgstr "Vanjska preuzimanja"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nema pronađenih preuzimanja."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Sve opcije preuzimanja imaju istu datoteku i trebale bi biti sigurne za korištenje. Ipak, uvijek budite oprezni pri preuzimanju datoteka s interneta, posebno s web stranica izvan Annine Arhive. Na primjer, budite sigurni da su vaši uređaji ažurirani."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6541,36 +6576,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nije provjereno"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Preuzimanje"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Članci iz časopisa"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitalno posuđivanje"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metapodaci"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Naslov, autor, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Pretraži"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Postavke pretraživanja"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Pretraži"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6581,16 +6588,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Pretraga je trajala predugo, što znači da biste mogli vidjeti netočne rezultate. Ponekad <a %(a_reload)s>ponovno učitavanje</a> stranice pomaže."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Prikaz"
+msgid "page.search.filters.order_by.header"
+msgstr "Poredaj po"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Popis"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Najrelevantnije"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tablica"
+msgid "page.search.filters.sorting.newest"
+msgstr "Najnovije"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(godina izdanja)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Najstarije"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Najveći"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(veličina datoteke)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Najmanji"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(otvoreni kod)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Nasumično"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6641,44 +6676,20 @@ msgid "page.search.filters.language.header"
 msgstr "Jezik"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Poredaj po"
+msgid "page.search.filters.display.header"
+msgstr "Prikaz"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Najrelevantnije"
+msgid "page.search.filters.display.list"
+msgstr "Popis"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Najnovije"
+msgid "page.search.filters.display.table"
+msgstr "Tablica"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(godina izdanja)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Najstarije"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Najveći"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(veličina datoteke)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Najmanji"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(otvoreni kod)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Nasumično"
+msgid "page.search.submit"
+msgstr "Pretraži"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6687,6 +6698,30 @@ msgstr "Indeks pretraživanja ažurira se mjesečno. Trenutno uključuje unose d
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Za istraživanje indeksa pretraživanja po kodovima, koristite <a %(a_href)s>Istraživač kodova</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Naslov, autor, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Pretraži"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Preuzimanje"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Članci iz časopisa"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitalno posuđivanje"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metapodaci"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7004,6 +7039,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Nedavna preuzimanja:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Početna"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Pretraživanje"
 
@@ -7012,20 +7051,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Česta pitanja"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Poboljšajte metapodatke"
+msgid "layout.index.header.nav.account"
+msgstr "Račun"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Volontiranje i Nagrade"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Skupovi podataka"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrent datoteke"
+msgid "layout.index.header.nav.login_register"
+msgstr "Prijava / Registracija"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7036,52 +7067,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Istraživač kodova"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Skupovi podataka"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrent datoteke"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM podaci"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Početna"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annin Softver ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Prevedi ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Prijava / Registracija"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Račun"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annin Arhiv"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Ostanite u kontaktu"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / zahtjevi za autorska prava"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Napredno"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Poboljšajte metapodatke"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Volontiranje i Nagrade"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Prevedi ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annin Softver ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Sigurnost"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / zahtjevi za autorska prava"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7194,4 +7221,13 @@ msgstr "Sljedeće"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opcija #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annin Arhiv"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Napredno"
 

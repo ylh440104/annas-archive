@@ -1565,6 +1565,45 @@ msgstr "Neler ortaya koyacağınızı görmek için sabırsızlanıyoruz. İyi �
 msgid "blog.all-isbns.signature"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’nın Arşivi Konteynerleri (AAC): Dünyanın en büyük gölge kütüphanesinden sürümleri standartlaştırma"
@@ -3709,14 +3748,11 @@ msgstr "Bugün için hızlı indirme hakkınız tükendi."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Bu dosyayı yakın bir zamanda indirdiniz. Bağlantılar bir süreliğine geçerli kalır."
 
-msgid "page.md5.box.download.option"
-msgstr "Seçenek #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(görüntüleyicide aç)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(yönlendirme yok)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(görüntüleyicide aç)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Bir arkadaşınızı sitemize yönlendirin ve hem siz hem de arkadaşınız %(percentage)s%% bonus hızlı indirme kazanın!"
@@ -3742,6 +3778,9 @@ msgstr "İndirdikten sonra:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Görüntüleyicimizde aç"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Tüm aynalarda aynı dosya vardır ve kullanımları güvenli olmalıdır. Bununla birlikte, internetten dosya indirirken her zaman dikkatli olun. Örneğin, cihazlarınızı güncel tuttuğunuzdan emin olun."
+
 msgid "page.md5.box.external_downloads"
 msgstr "harici indirmeleri göster"
 
@@ -3750,9 +3789,6 @@ msgstr "Harici indirmeler"
 
 msgid "page.md5.box.download.no_found"
 msgstr "İndirme bulunamadı."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Tüm aynalarda aynı dosya vardır ve kullanımları güvenli olmalıdır. Bununla birlikte, internetten dosya indirirken her zaman dikkatli olun. Örneğin, cihazlarınızı güncel tuttuğunuzdan emin olun."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Büyük dosyalar için, kesintileri önlemek amacıyla bir indirme yöneticisi kullanmanızı öneririz."
@@ -5973,34 +6009,8 @@ msgid "page.search.icon.unchecked"
 msgstr "İşaretlenmemiş"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "İndir"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Dergi makaleleri"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Dijital Ödünç Verme"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Üstveri"
-
-msgid "common.search.placeholder"
-msgstr "Başlık, yazar, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Arama"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Arama ayarları"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Ara"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6011,16 +6021,39 @@ msgid "page.search.too_inaccurate"
 msgstr "Arama çok uzun sürdü, bu da yanlış sonuçlar görebileceğiniz anlamına gelir. Bazen sayfayı <a %(a_reload)s>yeniden yüklemek</a> yardımcı olabilir."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Göster"
+msgid "page.search.filters.order_by.header"
+msgstr "Sırala"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "En uygun"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "En yeni"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Liste"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(yayın yılı)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "En eski"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "En büyük"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tablo"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(dosya boyutu)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "En küçük"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(açık kaynaklı)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Rastgele"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6068,39 +6101,20 @@ msgid "page.search.filters.language.header"
 msgstr "Dil"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Sırala"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "En uygun"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "En yeni"
+msgid "page.search.filters.display.header"
+msgstr "Göster"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(yayın yılı)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "En eski"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "En büyük"
+msgid "page.search.filters.display.list"
+msgstr "Liste"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(dosya boyutu)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "En küçük"
+msgid "page.search.filters.display.table"
+msgstr "Tablo"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(açık kaynaklı)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Rastgele"
+msgid "page.search.submit"
+msgstr "Ara"
 
 msgid "page.search.header.update_info"
 msgstr "Arama dizini aylık olarak güncellenir. Şu anda %(last_data_refresh_date)s kadar öğe içeriyor. Daha fazla teknik bilgi için %(link_open_tag)sveri kümeleri sayfasına</a> bakın."
@@ -6108,6 +6122,28 @@ msgstr "Arama dizini aylık olarak güncellenir. Şu anda %(last_data_refresh_da
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kodlarla arama dizinini keşfetmek için <a %(a_href)s>Kodlar Gezgini</a>'ni kullanın."
+
+msgid "common.search.placeholder"
+msgstr "Başlık, yazar, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Arama"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "İndir"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Dergi makaleleri"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Dijital Ödünç Verme"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Üstveri"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6413,6 +6449,10 @@ msgstr "We’re running a fundraiser for <a href=\"https://annas-blog.org/backed
 msgid "layout.index.header.recent_downloads"
 msgstr "Son indirmeler:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Anasayfa"
+
 msgid "layout.index.header.nav.search"
 msgstr "Arama"
 
@@ -6420,20 +6460,11 @@ msgstr "Arama"
 msgid "layout.index.header.nav.faq"
 msgstr "SSS"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Üstveriyi iyileştir"
+msgid "layout.index.header.nav.account"
+msgstr "Hesap"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Gönüllülük ve Ödüller"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Veri kümeleri"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrentler"
+msgid "layout.index.header.nav.login_register"
+msgstr "Giriş yap / Kaydol"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6443,45 +6474,43 @@ msgstr "Etkinlik"
 msgid "layout.index.header.nav.codes"
 msgstr "Kod Gezgini"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Veri kümeleri"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrentler"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM verisi"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Anasayfa"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna'nın Yazılımı ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Çevir ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Giriş yap / Kaydol"
-
-msgid "layout.index.header.nav.account"
-msgstr "Hesap"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna'nın Arşivi"
-
 msgid "layout.index.footer.list2.header"
 msgstr "İletişim"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / telif hakkı talepleri"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Gelişmiş"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Üstveriyi iyileştir"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Gönüllülük ve Ödüller"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Çevir ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna'nın Yazılımı ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Güvenlik"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / telif hakkı talepleri"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatifler"
@@ -7100,4 +7129,13 @@ msgstr "Sonraki"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Seçenek #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna'nın Arşivi"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Gelişmiş"
 

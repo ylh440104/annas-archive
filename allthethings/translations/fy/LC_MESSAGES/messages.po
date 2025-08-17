@@ -1932,6 +1932,45 @@ msgstr "Wy kinne net wachtsje om te sjen wat jo betinke. In protte súkses!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna en it team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna's Argiven Containers (AAC): it standerdisearjen fan releases fan 'e grutste skaadbibleteek fan 'e wrâld"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Fluch downloads</strong> Jo hawwe dit bestân koartlyn downloade. Keppelings bliuwe in skoftke jildich."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opsje #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(iepenje yn besjogger)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(gjin trochferwizing)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(iepenje yn besjogger)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Iepenje yn ús besjogger"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Alle downloadopsjes hawwe itselde bestân, en moatte feilich wêze om te brûken. Dat sein hawwende, wês altyd foarsichtich by it downloaden fan bestannen fan it ynternet, benammen fan siden bûten Anna’s Archive. Hâld bygelyks jo apparaten bywurke."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "toan eksterne downloads"
 
@@ -4315,10 +4354,6 @@ msgstr "Eksterne downloads"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Gjin downloads fûn."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Alle downloadopsjes hawwe itselde bestân, en moatte feilich wêze om te brûken. Dat sein hawwende, wês altyd foarsichtich by it downloaden fan bestannen fan it ynternet, benammen fan siden bûten Anna’s Archive. Hâld bygelyks jo apparaten bywurke."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Net kontrolearre"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Tydskriftartikels"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitale Liening"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titel, auteur, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Sykje"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Sykynstellingen"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Sykje"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "De syktocht duorre te lang, wat betsjut dat jo miskien ûnkrekte resultaten sjogge. Soms helpt it <a %(a_reload)s>opnij laden</a> fan de side."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Display"
+msgid "page.search.filters.order_by.header"
+msgstr "Sortearje op"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "List"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Meast relevant"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nijste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(publikaasjejier)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Aldste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Grutste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(bestânsgrutte)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Lytste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(iepen boarne)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Willekeurich"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Taal"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Sortearje op"
+msgid "page.search.filters.display.header"
+msgstr "Display"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Meast relevant"
+msgid "page.search.filters.display.list"
+msgstr "List"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Nijste"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(publikaasjejier)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Aldste"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Grutste"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(bestânsgrutte)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Lytste"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(iepen boarne)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Willekeurich"
+msgid "page.search.submit"
+msgstr "Sykje"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "De sykyndeks wurdt moannebliks bywurke. It omfiemet op it stuit ynfierin
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Om de sykindex te ferkennen troch koades, brûk de <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titel, auteur, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Sykje"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Tydskriftartikels"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitale Liening"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Resinte downloads:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Thús"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Sykje"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Ferbetterje metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akkount"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Frijwilligerswurk & Bounties"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Ynlogge / Registrearje"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Koadesferkenner"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM-data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Thús"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Oersette ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Ynlogge / Registrearje"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Akkount"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Argyf"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Bliuw yn kontakt"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / auteurskipsaken"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Avansearre"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Ferbetterje metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Frijwilligerswurk & Bounties"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Oersette ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Feiligens"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / auteurskipsaken"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Folgjende"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsje #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Argyf"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avansearre"
 

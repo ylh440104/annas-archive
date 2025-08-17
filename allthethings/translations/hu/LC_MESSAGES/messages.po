@@ -1705,6 +1705,45 @@ msgstr "Alig várjuk, hogy lássuk, mit talál ki. Sok sikert!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna és a csapat (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna Archívuma Konténerek (AAC): a világ legnagyobb árnyékkönyvtárának kiadásainak szabványosítása"
@@ -3964,16 +4003,13 @@ msgstr "<strong>🚀 Gyors letöltések</strong> A mai napon elfogytak a gyors l
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Gyors letöltések</strong> Ezt a fájlt nemrég töltötted le. A linkek egy ideig érvényesek maradnak."
 
-msgid "page.md5.box.download.option"
-msgstr "Opció #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(megnyitás nézőben)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nincs átirányítás)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(megnyitás nézőben)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4006,6 +4042,9 @@ msgstr "Letöltés után:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Megnyitás a nézőnkben"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Minden tükör ugyanazt a fájlt szolgálja ki, és biztonságosan használhatónak kell lennie. Ennek ellenére mindig legyen óvatos, amikor fájlokat tölt le az internetről. Például ügyeljen arra, hogy eszközeit folyamatosan frissítse."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "külső letöltések megjelenítése"
@@ -4016,9 +4055,6 @@ msgstr "Külső letöltések"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Nem található letöltés."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Minden tükör ugyanazt a fájlt szolgálja ki, és biztonságosan használhatónak kell lennie. Ennek ellenére mindig legyen óvatos, amikor fájlokat tölt le az internetről. Például ügyeljen arra, hogy eszközeit folyamatosan frissítse."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6334,30 +6370,8 @@ msgstr "Kizárja"
 msgid "page.search.icon.unchecked"
 msgstr "Ellenőrizetlen"
 
-msgid "page.search.tabs.download"
-msgstr "Letöltés"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Folyóiratcikkek"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitális Kölcsönzés"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metaadat"
-
-msgid "common.search.placeholder"
-msgstr "Keresés cím, szerző, nyelv, fájltípus, ISBN, MD5,…"
-
-msgid "common.search.submit"
-msgstr "Keresés"
-
 msgid "page.search.search_settings"
 msgstr "Keresési beállítások"
-
-msgid "page.search.submit"
-msgstr "Keresés"
 
 msgid "page.search.too_long_broad_query"
 msgstr "A keresés túl sokáig tartott, ami általános a széles körű lekérdezéseknél. Előfordulhat, hogy a szűrőszámlálások nem pontosak."
@@ -6365,17 +6379,37 @@ msgstr "A keresés túl sokáig tartott, ami általános a széles körű lekér
 msgid "page.search.too_inaccurate"
 msgstr "A keresés túl sokáig tartott, ami azt jelenti, hogy pontatlan eredményeket láthat. Néha az oldal <a %(a_reload)s>újratöltése</a> segít."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Megjelenítés"
+msgid "page.search.filters.order_by.header"
+msgstr "Rendezés"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Legrelevánsabb"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Legújabb"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(megjelenési év)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Legrégebbi"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Legnagyobb"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(fájl méret)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Legkisebb"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Lista"
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(nyílt forráskódú)"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Táblázat"
+msgid "page.search.filters.sorting.random"
+msgstr "Véletlenszerű"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6419,37 +6453,20 @@ msgstr "kaparva és nyílt forráskódúvá téve az AA által"
 msgid "page.search.filters.language.header"
 msgstr "Nyelv"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Rendezés"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Legrelevánsabb"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Legújabb"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(megjelenési év)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Legrégebbi"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Legnagyobb"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(fájl méret)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Legkisebb"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Megjelenítés"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(nyílt forráskódú)"
+msgid "page.search.filters.display.list"
+msgstr "Lista"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Véletlenszerű"
+msgid "page.search.filters.display.table"
+msgstr "Táblázat"
+
+msgid "page.search.submit"
+msgstr "Keresés"
 
 msgid "page.search.header.update_info"
 msgstr "A keresési index havonta frissül. Jelenleg %(last_data_refresh_date)s-ig tartalmaz bejegyzéseket. Technikai részletekért lásd az %(link_open_tag)sadatbázisok oldalt</a>."
@@ -6457,6 +6474,25 @@ msgstr "A keresési index havonta frissül. Jelenleg %(last_data_refresh_date)s-
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "A kódok szerinti keresési index felfedezéséhez használja a <a %(a_href)s>Codes Explorer</a> eszközt."
+
+msgid "common.search.placeholder"
+msgstr "Keresés cím, szerző, nyelv, fájltípus, ISBN, MD5,…"
+
+msgid "common.search.submit"
+msgstr "Keresés"
+
+msgid "page.search.tabs.download"
+msgstr "Letöltés"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Folyóiratcikkek"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitális Kölcsönzés"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metaadat"
 
 msgid "page.search.results.search_downloads"
 msgstr "A mezőbe beírva kereshetsz a %(count)s közvetlenül letölthető fájlok katalógusában, amelyeket <a %(a_preserve)s>örökre megőrzünk</a>."
@@ -6747,6 +6783,9 @@ msgstr "Adományt gyűjtünk a világ legnagyobb képregény-árnyékkönyvtár�
 msgid "layout.index.header.recent_downloads"
 msgstr "Legutóbbi letöltések:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Főoldal"
+
 msgid "layout.index.header.nav.search"
 msgstr "Keresés"
 
@@ -6754,19 +6793,11 @@ msgstr "Keresés"
 msgid "layout.index.header.nav.faq"
 msgstr "GYIK"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metaadatok javítása"
+msgid "layout.index.header.nav.account"
+msgstr "Fiók"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Önkéntesség és Jutalmak"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Adatbázisok"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrentek"
+msgid "layout.index.header.nav.login_register"
+msgstr "Bejelentkezés / Regisztráció"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6776,42 +6807,40 @@ msgstr "Tevékenység"
 msgid "layout.index.header.nav.codes"
 msgstr "Kódok Felfedezője"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Adatbázisok"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrentek"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM adat"
 
-msgid "layout.index.header.nav.home"
-msgstr "Főoldal"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna Szoftvere ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Fordítás ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Bejelentkezés / Regisztráció"
-
-msgid "layout.index.header.nav.account"
-msgstr "Fiók"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna Archívuma"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Tartsd a kapcsolatot"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / jogvédelmi kérelmek"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Haladó"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metaadatok javítása"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Önkéntesség és Jutalmak"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Fordítás ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna Szoftvere ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Biztonság"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / jogvédelmi kérelmek"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatívák"
@@ -7429,4 +7458,13 @@ msgstr "Következő"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opció #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna Archívuma"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Haladó"
 

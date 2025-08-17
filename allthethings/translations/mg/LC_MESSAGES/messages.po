@@ -1932,6 +1932,45 @@ msgstr "Tsy andrinay ny hahita izay ho vokatrao. Mirary soa!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna sy ny ekipa (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Containers (AAC): fanamafisana ny famoahana avy amin'ny tranomboky aloka lehibe indrindra eran-tany"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Fandefasana haingana</strong> Naka ity rakitra ity ianao vao haingana. Mbola manan-kery mandritra ny fotoana fohy ny rohy."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Safidy #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(sokafy amin'ny mpijery)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(tsy misy redirect)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(sokafy amin'ny mpijery)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Sokafy amin'ny mpijery anay"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ny safidy fandefasana rehetra dia manana ny rakitra mitovy, ary tokony ho azo antoka ny fampiasana azy. Na izany aza, mitandrema foana rehefa misintona rakitra avy amin'ny aterineto, indrindra fa avy amin'ny tranokala ivelan'ny Anna’s Archive. Ohatra, ataovy azo antoka fa havaozina ny fitaovanao."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "asehoy ny fampidinana ivelany"
 
@@ -4315,10 +4354,6 @@ msgstr "Fandefasana ivelany"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Tsy misy fandefasana hita."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ny safidy fandefasana rehetra dia manana ny rakitra mitovy, ary tokony ho azo antoka ny fampiasana azy. Na izany aza, mitandrema foana rehefa misintona rakitra avy amin'ny aterineto, indrindra fa avy amin'ny tranokala ivelan'ny Anna’s Archive. Ohatra, ataovy azo antoka fa havaozina ny fitaovanao."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Tsy voamarina"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Alaina"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Lahatsoratra an-gazety"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Fampindramam-bola nomerika"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Lohateny, mpanoratra, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Fikarohana"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Fikirakirana fikarohana"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Karohy"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Naharitra ela loatra ny fikarohana, izay midika fa mety hahita valiny tsy marina ianao. Indraindray <a %(a_reload)s>mamerina ny pejy</a> dia manampy."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Asehoy"
+msgid "page.search.filters.order_by.header"
+msgstr "Andalana araka"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Lisitra"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Tena mifandraika indrindra"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Latabatra"
+msgid "page.search.filters.sorting.newest"
+msgstr "Vaovao indrindra"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(taona namoahana)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Taloha indrindra"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Lehibe indrindra"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(haben'ny rakitra)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Kely indrindra"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(navoaka ampahibemaso)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Kisendrasendra"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Fiteny"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Andalana araka"
+msgid "page.search.filters.display.header"
+msgstr "Asehoy"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Tena mifandraika indrindra"
+msgid "page.search.filters.display.list"
+msgstr "Lisitra"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Vaovao indrindra"
+msgid "page.search.filters.display.table"
+msgstr "Latabatra"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(taona namoahana)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Taloha indrindra"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Lehibe indrindra"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(haben'ny rakitra)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Kely indrindra"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(navoaka ampahibemaso)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Kisendrasendra"
+msgid "page.search.submit"
+msgstr "Karohy"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Ny fanavaozana ny index fikarohana dia isam-bolana. Amin’izao fotoana 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Mba hijerena ny fanondroana fikarohana amin’ny alalan’ny kaody, ampiasao ny <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Lohateny, mpanoratra, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Fikarohana"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Alaina"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Lahatsoratra an-gazety"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Fampindramam-bola nomerika"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Fisintomana vao haingana:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Fandraisana"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Karoka"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Hatsarao ny metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Kaonty"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Fanampiana & Valisoa"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Hiditra / Hisoratra anarana"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Fandraisana"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Rindrambaiko Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Adikao ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Hiditra / Hisoratra anarana"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Kaonty"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Arisivan’i Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Mifandraisa"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / fitakiana zon'ny mpamorona"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Mandroso"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Hatsarao ny metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Fanampiana & Valisoa"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Adikao ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Rindrambaiko Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Fiarovana"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / fitakiana zon'ny mpamorona"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Manaraka"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Safidy #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arisivan’i Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Mandroso"
 

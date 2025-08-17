@@ -1932,6 +1932,45 @@ msgstr "موږ نشو کولی چې وګورو تاسو څه رامینځته ک
 msgid "blog.all-isbns.signature"
 msgstr "- انا او ټیم (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "د انا آرکائيو کانټینرونه (AAC): د نړۍ د تر ټولو لوی سیوري کتابتون څخه خپرونې معیاري کول"
@@ -4260,16 +4299,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 چټک ډاونلوډونه</strong> تاسو دا فایل په دې وروستیو کې ډاونلوډ کړی دی. لینکونه د یو څه وخت لپاره معتبر پاتې کیږي."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "اختیار #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(په ننداره کې خلاص کړئ)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(نه لېږدول)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(په ننداره کې خلاص کړئ)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4304,6 +4339,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "په زموږ ننداره کې خلاص کړئ"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "ټولې ډاونلوډ اختیارونه ورته فایل لري، او باید د کارولو لپاره خوندي وي. دا وویل، تل د انټرنیټ څخه د فایلونو ډاونلوډ کولو پر مهال محتاط اوسئ، په ځانګړي توګه د Anna’s Archive څخه بهر سایټونو څخه. د مثال په توګه، ډاډ ترلاسه کړئ چې ستاسو وسایل تازه وساتئ."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "بهرني ډاونلوډونه وښایاست"
 
@@ -4314,10 +4353,6 @@ msgstr "بهرني ډاونلوډونه"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "هیڅ ډاونلوډ ونه موندل شو."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "ټولې ډاونلوډ اختیارونه ورته فایل لري، او باید د کارولو لپاره خوندي وي. دا وویل، تل د انټرنیټ څخه د فایلونو ډاونلوډ کولو پر مهال محتاط اوسئ، په ځانګړي توګه د Anna’s Archive څخه بهر سایټونو څخه. د مثال په توګه، ډاډ ترلاسه کړئ چې ستاسو وسایل تازه وساتئ."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6701,36 +6736,8 @@ msgid "page.search.icon.unchecked"
 msgstr "ناکتل شوی"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "ډاونلوډ"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "ژورنال مقالې"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "ډیجیټل پور ورکول"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "میټاډاټا"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "سرلیک، لیکوال، DOI، ISBN، MD5، …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "لټون"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "د لټون تنظیمات"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "لټون"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6741,16 +6748,44 @@ msgid "page.search.too_inaccurate"
 msgstr "لټون ډیر وخت ونیوه، چې دا معنی لري چې تاسو ممکن ناسمې پایلې وګورئ. ځینې وختونه <a %(a_reload)s>د پاڼې بیا تازه کول</a> مرسته کوي."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "ښکاره کول"
+msgid "page.search.filters.order_by.header"
+msgstr "ترتیب له مخې"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "لړلیک"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "تر ټولو اړونده"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "جدول"
+msgid "page.search.filters.sorting.newest"
+msgstr "نوی"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(د خپرولو کال)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "زوړ"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "لوی"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(د فایل اندازه)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "کوچنی"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(خلاص سرچینه)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "تصادفي"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6801,44 +6836,20 @@ msgid "page.search.filters.language.header"
 msgstr "ژبه"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "ترتیب له مخې"
+msgid "page.search.filters.display.header"
+msgstr "ښکاره کول"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "تر ټولو اړونده"
+msgid "page.search.filters.display.list"
+msgstr "لړلیک"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "نوی"
+msgid "page.search.filters.display.table"
+msgstr "جدول"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(د خپرولو کال)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "زوړ"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "لوی"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(د فایل اندازه)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "کوچنی"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(خلاص سرچینه)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "تصادفي"
+msgid "page.search.submit"
+msgstr "لټون"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6847,6 +6858,30 @@ msgstr "د لټون شاخص هره میاشت تازه کیږي. دا اوس م
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "د کوډونو په واسطه د لټون شاخص سپړلو لپاره، <a %(a_href)s>کوډ سپړونکی</a> وکاروئ."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "سرلیک، لیکوال، DOI، ISBN، MD5، …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "لټون"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "ډاونلوډ"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "ژورنال مقالې"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "ډیجیټل پور ورکول"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "میټاډاټا"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7165,6 +7200,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "وروستي ډاونلوډونه:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "کور"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "لټون"
 
@@ -7173,20 +7212,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "پرله پسې پوښتنې"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "د میټاډاټا ښه کول"
+msgid "layout.index.header.nav.account"
+msgstr "اکاونټ"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "رضاکارانه کار او انعامونه"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "ډیټا سیټونه"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "ټورنټونه"
+msgid "layout.index.header.nav.login_register"
+msgstr "ننوتل / راجستر کول"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7197,52 +7228,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "کوډ اکسپلورر"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "ډیټا سیټونه"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "ټورنټونه"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM ډاټا"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "کور"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "د انا سافټویر ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "ژباړه ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "ننوتل / راجستر کول"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "اکاونټ"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "د انا آرشیف"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "په اړیکه کې اوسئ"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / د چاپ حق ادعاوې"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "پرمختللی"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "د میټاډاټا ښه کول"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "رضاکارانه کار او انعامونه"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "ژباړه ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "د انا سافټویر ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "امنیت"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / د چاپ حق ادعاوې"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7442,4 +7469,13 @@ msgstr "بل"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "اختیار #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "د انا آرشیف"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "پرمختللی"
 

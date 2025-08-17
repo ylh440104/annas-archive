@@ -1932,6 +1932,45 @@ msgstr "Zure ideiak ikusteko irrikitan gaude. Zorte on!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna eta taldea (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna-ren Artxibo Edukiontziak (AAC): munduko itzal liburutegi handienaren argitalpenak estandarizatzea"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Deskarga azkarrak</strong> Fitxategi hau berriki deskargatu duzu. Estekak denbora batez baliozkoak dira."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Aukera #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(ikuslean ireki)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ez birbiderik)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(ikuslean ireki)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Gure ikuslean ireki"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Deskarga aukera guztiek fitxategi bera dute, eta erabiltzeko seguruak izan beharko lukete. Hala ere, beti izan zaitez kontuz internetetik fitxategiak deskargatzean, bereziki Annan Artxibotik kanpoko guneetatik. Adibidez, ziurtatu zure gailuak eguneratuta mantentzen dituzula."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "kanpoko deskargak erakutsi"
 
@@ -4315,10 +4354,6 @@ msgstr "Kanpoko deskargak"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Ez da deskargarik aurkitu."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Deskarga aukera guztiek fitxategi bera dute, eta erabiltzeko seguruak izan beharko lukete. Hala ere, beti izan zaitez kontuz internetetik fitxategiak deskargatzean, bereziki Annan Artxibotik kanpoko guneetatik. Adibidez, ziurtatu zure gailuak eguneratuta mantentzen dituzula."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Egiaztatu gabe"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Deskargatu"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Aldizkari artikuluak"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Mailegu Digitala"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadatuak"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Izenburua, egilea, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Bilatu"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Bilaketa ezarpenak"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Bilatu"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Bilaketak denbora gehiegi hartu du, eta horrek esan nahi du emaitza zehaztugabeak ikus ditzakezula. Batzuetan <a %(a_reload)s>orria berriro kargatzeak</a> laguntzen du."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Bistaratu"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordenatu"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Zerrenda"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Gehien garrantzitsua"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Taula"
+msgid "page.search.filters.sorting.newest"
+msgstr "Berriena"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(argitalpen urtea)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Zaharrena"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Handiena"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(fitxategi-tamaina)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Txikiena"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(iturburu irekikoa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Ausazkoa"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Hizkuntza"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordenatu"
+msgid "page.search.filters.display.header"
+msgstr "Bistaratu"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Gehien garrantzitsua"
+msgid "page.search.filters.display.list"
+msgstr "Zerrenda"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Berriena"
+msgid "page.search.filters.display.table"
+msgstr "Taula"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(argitalpen urtea)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Zaharrena"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Handiena"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(fitxategi-tamaina)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Txikiena"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(iturburu irekikoa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Ausazkoa"
+msgid "page.search.submit"
+msgstr "Bilatu"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Bilaketa indizea hilean behin eguneratzen da. Gaur egun %(last_data_refr
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kodeen arabera bilaketa indizea arakatzeko, erabili <a %(a_href)s>Kodeen Arakatzailea</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Izenburua, egilea, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Bilatu"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Deskargatu"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Aldizkari artikuluak"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Mailegu Digitala"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadatuak"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Azken deskargak:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Hasiera"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Bilatu"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metadatuak hobetu"
+msgid "layout.index.header.nav.account"
+msgstr "Kontua"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Boluntariotza eta Sariak"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrentak"
+msgid "layout.index.header.nav.login_register"
+msgstr "Saioa hasi / Erregistratu"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kodeen Esploratzailea"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrentak"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM datuak"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Hasiera"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annaren Softwarea ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Itzuli ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Saioa hasi / Erregistratu"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Kontua"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annaren Artxiboa"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Harremanetan egon"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / copyright erreklamazioak"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Aurreratua"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metadatuak hobetu"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Boluntariotza eta Sariak"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Itzuli ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annaren Softwarea ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Segurtasuna"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / copyright erreklamazioak"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Hurrengoa"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Aukera #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annaren Artxiboa"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Aurreratua"
 

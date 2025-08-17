@@ -1785,6 +1785,45 @@ msgstr "Nu putem aștepta să vedem ce vei crea. Mult noroc!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna și echipa (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Containerele Arhivei Annei (AAC): standardizarea lansărilor din cea mai mare bibliotecă de umbră din lume"
@@ -4086,16 +4125,13 @@ msgstr "<strong>🚀 Descărcări rapide</strong> Ați epuizat descărcările ra
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Descărcări rapide</strong> Ați descărcat acest fișier recent. Linkurile rămân valabile pentru o perioadă."
 
-msgid "page.md5.box.download.option"
-msgstr "Opțiunea #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(deschide în vizualizator)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(fără redirecționare)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(deschide în vizualizator)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4129,6 +4165,9 @@ msgstr "După descărcare:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Deschide în vizualizatorul nostru"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Toate opțiunile descărcate ar trebui să fie sigure pentru folosire. Acestea fiind spuse, te rugăm să fii precaut când descarci fișiere de pe internet. De exemplu, asigură-te că dispozitivele tale sunt updatate la zi."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "arată descărcările externe"
@@ -4140,9 +4179,6 @@ msgstr "Descărcări externe"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nu s-au găsit descărcări."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Toate opțiunile descărcate ar trebui să fie sigure pentru folosire. Acestea fiind spuse, te rugăm să fii precaut când descarci fișiere de pe internet. De exemplu, asigură-te că dispozitivele tale sunt updatate la zi."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6513,34 +6549,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Necorespunzător"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Descarcă"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Articole de jurnal"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Împrumut Digital"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadate"
-
-msgid "common.search.placeholder"
-msgstr "Caută titlu, autor, limbă, tip de fișier, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Caută"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Setări de căutare"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Căutare"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6551,16 +6561,39 @@ msgid "page.search.too_inaccurate"
 msgstr "Căutarea a durat prea mult, ceea ce înseamnă că s-ar putea să vedeți rezultate inexacte. Uneori <a %(a_reload)s>reîncărcarea</a> paginii ajută."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Afișare"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordonează după"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Cel mai relevant"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Cel mai nou"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Listă"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(anul publicării)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Cel mai vechi"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Cel mai mare"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(dimensiunea fișierului)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Cel mai mic"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(cod sursă deschis)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Aleatoriu"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6608,39 +6641,20 @@ msgid "page.search.filters.language.header"
 msgstr "Limbă"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordonează după"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Cel mai relevant"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Cel mai nou"
+msgid "page.search.filters.display.header"
+msgstr "Afișare"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(anul publicării)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Cel mai vechi"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Cel mai mare"
+msgid "page.search.filters.display.list"
+msgstr "Listă"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(dimensiunea fișierului)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Cel mai mic"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(cod sursă deschis)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Aleatoriu"
+msgid "page.search.submit"
+msgstr "Căutare"
 
 msgid "page.search.header.update_info"
 msgstr "Indexul de căutare este updatat lunar. Momentan include înregistrări până la %(last_data_refresh_date)s. Pentru mai multă informație tehnică, vezi %(link_open_tag)spagina seturilor de date</a>."
@@ -6648,6 +6662,28 @@ msgstr "Indexul de căutare este updatat lunar. Momentan include înregistrări 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Pentru a explora indexul de căutare după coduri, utilizați <a %(a_href)s>Exploratorul de Coduri</a>."
+
+msgid "common.search.placeholder"
+msgstr "Caută titlu, autor, limbă, tip de fișier, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Caută"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Descarcă"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Articole de jurnal"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Împrumut Digital"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadate"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6957,6 +6993,10 @@ msgstr "Organizăm o strângere de fonduri pentru <a href=\"https://annas-blog.o
 msgid "layout.index.header.recent_downloads"
 msgstr "Descărcări recente:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Acasă"
+
 msgid "layout.index.header.nav.search"
 msgstr "Caută"
 
@@ -6965,19 +7005,11 @@ msgid "layout.index.header.nav.faq"
 msgstr "Întrebări frecvente"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Îmbunătățiți metadatele"
+msgid "layout.index.header.nav.account"
+msgstr "Cont"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Voluntariat & Recompense"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Seturi de date"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrente"
+msgid "layout.index.header.nav.login_register"
+msgstr "Autentificare / Inregistreaza-te"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6987,47 +7019,44 @@ msgstr "Activitate"
 msgid "layout.index.header.nav.codes"
 msgstr "Explorator de Coduri"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Seturi de date"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrente"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Date LLM"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Acasă"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Software-ul Annei ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Tradu ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Autentificare / Inregistreaza-te"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Cont"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Arhiva Annei"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Contact"
-
-#, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / reclamații de copyright"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Avansat"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Îmbunătățiți metadatele"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Voluntariat & Recompense"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Tradu ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Software-ul Annei ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Securitate"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / reclamații de copyright"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternative"
@@ -7642,4 +7671,13 @@ msgstr "Următorul"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegramă"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opțiunea #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arhiva Annei"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avansat"
 

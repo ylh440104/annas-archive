@@ -1563,6 +1563,45 @@ msgstr "Нямаме търпение да видим какво ще измис
 msgid "blog.all-isbns.signature"
 msgstr "- Анна и екипът (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Архивът на Анна Контейнери (AAC): стандартизиране на изданията от най-голямата библиотека в сянка в света"
@@ -3709,14 +3748,11 @@ msgstr "Изчерпали сте бързите изтегляния за дн�
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Изтеглили сте този файл наскоро. Връзките остават валидни за известно време."
 
-msgid "page.md5.box.download.option"
-msgstr "Опция №%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(отвори във визуализатор)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(без пренасочване)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(отвори във визуализатор)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Препоръчайте приятел и двамата ще получите %(percentage)s%% бонус бързи изтегляния!"
@@ -3742,6 +3778,9 @@ msgstr "След изтегляне:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Отвори в нашия визуализатор"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Всички сървъри огледало обслужват един и същ файл и трябва да са безопасни за използване. Въпреки това винаги бъдете внимателни, когато изтегляте файлове от интернет. Например, не забравяйте да актуализирате устройствата си."
+
 msgid "page.md5.box.external_downloads"
 msgstr "покажи външни изтегляния"
 
@@ -3750,9 +3789,6 @@ msgstr "Външни изтегляния"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Няма намерени изтегляния."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Всички сървъри огледало обслужват един и същ файл и трябва да са безопасни за използване. Въпреки това винаги бъдете внимателни, когато изтегляте файлове от интернет. Например, не забравяйте да актуализирате устройствата си."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "За големи файлове препоръчваме използването на мениджър за изтегляне, за да се предотвратят прекъсвания."
@@ -5590,29 +5626,8 @@ msgstr "Изключете"
 msgid "page.search.icon.unchecked"
 msgstr "Непроверено"
 
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-msgid "page.search.tabs.journals"
-msgstr "Статии от списания"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Дигитално кредитиране"
-
-msgid "page.search.tabs.metadata"
-msgstr "Метаданни"
-
-msgid "common.search.placeholder"
-msgstr "Заглавие за търсене, автор, език, тип файл, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Търси"
-
 msgid "page.search.search_settings"
 msgstr "Настройки за търсене"
-
-msgid "page.search.submit"
-msgstr "Търсене"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Търсенето отне твърде дълго време, което е обичайно за обширни заявки. Преброяването на филтъра може да не е точно."
@@ -5620,14 +5635,35 @@ msgstr "Търсенето отне твърде дълго време, коет
 msgid "page.search.too_inaccurate"
 msgstr "Търсенето отне твърде дълго време, което означава, че може да видите неточни резултати. Понякога <a %(a_reload)s>презареждането</a> на страницата помага."
 
-msgid "page.search.filters.display.header"
-msgstr "Показване"
+msgid "page.search.filters.order_by.header"
+msgstr "Подредени по"
 
-msgid "page.search.filters.display.list"
-msgstr "Списък"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Най-уместени"
 
-msgid "page.search.filters.display.table"
-msgstr "Таблица"
+msgid "page.search.filters.sorting.newest"
+msgstr "Най-нови"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(година на публикация)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Най-стари"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Най-голям"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(размер на файла)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Малък"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(с отворен код)"
+
+msgid "page.search.filters.sorting.random"
+msgstr "Случайно"
 
 msgid "page.search.advanced.header"
 msgstr "Разширено"
@@ -5665,41 +5701,41 @@ msgstr "извлечени и с отворен код от AA"
 msgid "page.search.filters.language.header"
 msgstr "Език"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Подредени по"
+msgid "page.search.filters.display.header"
+msgstr "Показване"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Най-уместени"
+msgid "page.search.filters.display.list"
+msgstr "Списък"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "Най-нови"
+msgid "page.search.filters.display.table"
+msgstr "Таблица"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(година на публикация)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Най-стари"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Най-голям"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(размер на файла)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Малък"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(с отворен код)"
-
-msgid "page.search.filters.sorting.random"
-msgstr "Случайно"
+msgid "page.search.submit"
+msgstr "Търсене"
 
 msgid "page.search.header.update_info"
 msgstr "Индексът за търсене се актуализира ежемесечно. В момента включва записи до %(last_data_refresh_date)s. За повече техническа информация вижте %(link_open_tag)sстраница с набори от данни</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "За да разгледате индекса за търсене по кодове, използвайте <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Заглавие за търсене, автор, език, тип файл, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Търси"
+
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+msgid "page.search.tabs.journals"
+msgstr "Статии от списания"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Дигитално кредитиране"
+
+msgid "page.search.tabs.metadata"
+msgstr "Метаданни"
 
 msgid "page.search.results.search_downloads"
 msgstr "Въведете в полето, за да търсите в нашия каталог с файлове %(count)s за директно изтегляне, които ние<a %(a_preserve)s>запазваме завинаги</a>."
@@ -5939,23 +5975,20 @@ msgstr "Провеждаме кампания за набиране на сре�
 msgid "layout.index.header.recent_downloads"
 msgstr "Последни изтегляния:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Начална страница"
+
 msgid "layout.index.header.nav.search"
 msgstr "Търси"
 
 msgid "layout.index.header.nav.faq"
 msgstr "ЧЗВ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Подобрете метаданните"
+msgid "layout.index.header.nav.account"
+msgstr "Акаунт"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Доброволчество & награди"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Датасетс"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Торенти"
+msgid "layout.index.header.nav.login_register"
+msgstr "Вход / Регистрация"
 
 msgid "layout.index.header.nav.activity"
 msgstr "Активност"
@@ -5963,41 +5996,38 @@ msgstr "Активност"
 msgid "layout.index.header.nav.codes"
 msgstr "Изследовател на кодове"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Датасетс"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Торенти"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM данни"
-
-msgid "layout.index.header.nav.home"
-msgstr "Начална страница"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Софтуерът на Анна ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Превеждане ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Вход / Регистрация"
-
-msgid "layout.index.header.nav.account"
-msgstr "Акаунт"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Архивът на Анна"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Поддържате връзка"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / искове за авторски права"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Разширено"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Подобрете метаданните"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Доброволчество & награди"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Превеждане ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Софтуерът на Анна ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Сигурност"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / искове за авторски права"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Алтернативи"
@@ -6610,4 +6640,13 @@ msgstr "Следващ"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Телеграм"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Опция №%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Архивът на Анна"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Разширено"
 

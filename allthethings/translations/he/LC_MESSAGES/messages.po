@@ -1727,6 +1727,45 @@ msgstr "אנחנו לא יכולים לחכות לראות מה תמציאו. ב
 msgid "blog.all-isbns.signature"
 msgstr "- אנה והצוות (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "מכולות ארכיון אנה (AAC): סטנדרטיזציה של שחרורים מהספרייה הגדולה ביותר בעולם"
@@ -4021,16 +4060,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 הורדות מהירות</strong> הורדת קובץ זה לאחרונה. הקישורים נשארים תקפים לזמן מה."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "אפשרות #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(פתח בצופה)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ללא הפניה)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(פתח בצופה)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4064,6 +4099,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "פתח בצופה שלנו"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "כל אפשרויות ההורדה מכילות את אותו הקובץ, והן אמורות להיות בטוחות לשימוש. עם זאת, תמיד יש לנקוט בזהירות בעת הורדת קבצים מהאינטרנט, במיוחד מאתרים חיצוניים לארכיון של אנה. לדוגמה, ודאו שהמכשירים שלכם מעודכנים."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "הצג הורדות חיצוניות"
 
@@ -4074,10 +4113,6 @@ msgstr "הורדות חיצוניות"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "לא נמצאו הורדות."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "כל אפשרויות ההורדה מכילות את אותו הקובץ, והן אמורות להיות בטוחות לשימוש. עם זאת, תמיד יש לנקוט בזהירות בעת הורדת קבצים מהאינטרנט, במיוחד מאתרים חיצוניים לארכיון של אנה. לדוגמה, ודאו שהמכשירים שלכם מעודכנים."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6455,36 +6490,8 @@ msgid "page.search.icon.unchecked"
 msgstr "לא מסומן"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "הורדה"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "מאמרי כתבי עת"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "השאלה דיגיטלית"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "מטה-דאטה"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "כותרת, מחבר, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "חיפוש"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "הגדרות חיפוש"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "חיפוש"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6495,16 +6502,44 @@ msgid "page.search.too_inaccurate"
 msgstr "החיפוש לקח יותר מדי זמן, מה שאומר שייתכן שתראו תוצאות לא מדויקות. לפעמים <a %(a_reload)s>רענון</a> הדף עוזר."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "הצג"
+msgid "page.search.filters.order_by.header"
+msgstr "סדר לפי"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "רשימה"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "הכי רלוונטי"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "טבלה"
+msgid "page.search.filters.sorting.newest"
+msgstr "החדש ביותר"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(שנת פרסום)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "הכי ישן"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "הגדול ביותר"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(גודל קובץ)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "הקטן ביותר"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(קוד פתוח)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "אקראי"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6555,44 +6590,20 @@ msgid "page.search.filters.language.header"
 msgstr "שפה"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "סדר לפי"
+msgid "page.search.filters.display.header"
+msgstr "הצג"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "הכי רלוונטי"
+msgid "page.search.filters.display.list"
+msgstr "רשימה"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "החדש ביותר"
+msgid "page.search.filters.display.table"
+msgstr "טבלה"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(שנת פרסום)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "הכי ישן"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "הגדול ביותר"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(גודל קובץ)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "הקטן ביותר"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(קוד פתוח)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "אקראי"
+msgid "page.search.submit"
+msgstr "חיפוש"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6601,6 +6612,30 @@ msgstr "אינדקס החיפוש מתעדכן מדי חודש. הוא כולל 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "כדי לחקור את אינדקס החיפוש לפי קודים, השתמשו ב-<a %(a_href)s>חוקר הקודים</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "כותרת, מחבר, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "חיפוש"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "הורדה"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "מאמרי כתבי עת"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "השאלה דיגיטלית"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "מטה-דאטה"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6917,6 +6952,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "הורדות אחרונות:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "דף הבית"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "חיפוש"
 
@@ -6925,20 +6964,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "שאלות נפוצות"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "שפרו מטה-דאטה"
+msgid "layout.index.header.nav.account"
+msgstr "חשבון"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "התנדבות ופרסים"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "טורנטים"
+msgid "layout.index.header.nav.login_register"
+msgstr "התחברות / הרשמה"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6949,51 +6980,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "חוקר קודים"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "טורנטים"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "נתוני LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "דף הבית"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "התוכנה של אנה ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "תרגם ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "התחברות / הרשמה"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "חשבון"
-
-msgid "layout.index.footer.list1.header"
-msgstr "הארכיון של אנה"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "שמרו על קשר"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "תביעות DMCA / זכויות יוצרים"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "מתקדם"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "שפרו מטה-דאטה"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "התנדבות ופרסים"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "תרגם ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "התוכנה של אנה ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "אבטחה"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "תביעות DMCA / זכויות יוצרים"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7383,4 +7411,13 @@ msgstr "הבא"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "אפשרות #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "הארכיון של אנה"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "מתקדם"
 

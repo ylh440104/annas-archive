@@ -1932,6 +1932,45 @@ msgstr "Sizning nima yaratishingizni ko‘rishni sabrsizlik bilan kutmoqdamiz. O
 msgid "blog.all-isbns.signature"
 msgstr "- Anna va jamoa (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna Arxivi Konteynerlari (AAC): dunyodagi eng katta soyali kutubxonadan chiqarilishlarni standartlashtirish"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Tez yuklamalar</strong> Siz yaqinda ushbu faylni yuklab oldingiz. Havolalar bir muddat amal qiladi."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Variant #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(tomoshabinda ochish)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(yo'naltirish yo'q)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(tomoshabinda ochish)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Bizning tomoshabinda ochish"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Barcha yuklab olish variantlari bir xil faylni o‘z ichiga oladi va foydalanish uchun xavfsiz bo‘lishi kerak. Shunday bo‘lsa-da, internetdan fayllarni yuklab olayotganda, ayniqsa, Anna’s Archive’dan tashqaridagi saytlardan ehtiyot bo‘ling. Masalan, qurilmalaringizni yangilab turishni unutmang."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "tashqi yuklab olishlarni ko'rsatish"
 
@@ -4315,10 +4354,6 @@ msgstr "Tashqi yuklab olishlar"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Yuklab olishlar topilmadi."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Barcha yuklab olish variantlari bir xil faylni o‘z ichiga oladi va foydalanish uchun xavfsiz bo‘lishi kerak. Shunday bo‘lsa-da, internetdan fayllarni yuklab olayotganda, ayniqsa, Anna’s Archive’dan tashqaridagi saytlardan ehtiyot bo‘ling. Masalan, qurilmalaringizni yangilab turishni unutmang."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Tekshirilmagan"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Yuklab olish"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Jurnal maqolalari"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Raqamli qarz berish"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metama'lumotlar"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Sarlavha, muallif, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Qidiruv"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Qidiruv sozlamalari"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Qidiruv"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Qidiruv juda uzoq davom etdi, bu esa noto'g'ri natijalarni ko'rishingiz mumkinligini anglatadi. Ba'zan sahifani <a %(a_reload)s>qayta yuklash</a> yordam beradi."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Ko‘rsatish"
+msgid "page.search.filters.order_by.header"
+msgstr "Saralash"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Ro‘yxat"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Eng dolzarb"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Jadval"
+msgid "page.search.filters.sorting.newest"
+msgstr "Eng yangi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(nashr yili)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Eng eski"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Eng katta"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(fayl hajmi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Eng kichik"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ochiq manba)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Tasodifiy"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Til"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Saralash"
+msgid "page.search.filters.display.header"
+msgstr "Ko‘rsatish"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Eng dolzarb"
+msgid "page.search.filters.display.list"
+msgstr "Ro‘yxat"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Eng yangi"
+msgid "page.search.filters.display.table"
+msgstr "Jadval"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(nashr yili)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Eng eski"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Eng katta"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(fayl hajmi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Eng kichik"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ochiq manba)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Tasodifiy"
+msgid "page.search.submit"
+msgstr "Qidiruv"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Qidiruv indeksi har oy yangilanadi. Hozirda u %(last_data_refresh_date)s
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kodlar bo'yicha qidiruv indeksini o'rganish uchun <a %(a_href)s>Kodlar Explorer</a> dan foydalaning."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Sarlavha, muallif, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Qidiruv"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Yuklab olish"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Jurnal maqolalari"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Raqamli qarz berish"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metama'lumotlar"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "So‘nggi yuklamalar:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Bosh sahifa"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Qidiruv"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Tez-tez so‘raladigan savollar"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metama'lumotlarni yaxshilash"
+msgid "layout.index.header.nav.account"
+msgstr "Hisob"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Ko‘ngillilik va mukofotlar"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Ma'lumotlar to‘plamlari"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Kirish / Ro‘yxatdan o‘tish"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kodlar tadqiqotchisi"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Ma'lumotlar to‘plamlari"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM ma'lumotlari"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Bosh sahifa"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Dasturi ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tarjima qilish ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Kirish / Ro‘yxatdan o‘tish"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Hisob"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Anna arxivi"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Aloqada bo'ling"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / mualliflik huquqi da'volari"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Kengaytirilgan"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metama'lumotlarni yaxshilash"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Ko‘ngillilik va mukofotlar"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tarjima qilish ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Dasturi ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Xavfsizlik"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / mualliflik huquqi da'volari"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Keyingi"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Variant #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna arxivi"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Kengaytirilgan"
 

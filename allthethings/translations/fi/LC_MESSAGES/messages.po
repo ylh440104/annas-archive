@@ -1932,6 +1932,45 @@ msgstr "Emme malta odottaa, mitä keksit. Onnea matkaan!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna ja tiimi (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annan Arkiston Kontit (AAC): maailman suurimman varjokirjaston julkaisujen standardointi"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Nopeat lataukset</strong> Olet ladannut tämän tiedoston äskettäin. Linkit pysyvät voimassa jonkin aikaa."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Vaihtoehto #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(avaa katselijassa)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ei uudelleenohjausta)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(avaa katselijassa)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Avaa katselijassamme"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Kaikissa latausvaihtoehdoissa on sama tiedosto, ja niiden pitäisi olla turvallisia käyttää. Siitä huolimatta ole aina varovainen ladatessasi tiedostoja internetistä, erityisesti Anna’s Archiven ulkopuolisilta sivustoilta. Esimerkiksi varmista, että laitteesi ovat ajan tasalla."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "näytä ulkoiset lataukset"
 
@@ -4315,10 +4354,6 @@ msgstr "Ulkoiset lataukset"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Ei latauksia löytynyt."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Kaikissa latausvaihtoehdoissa on sama tiedosto, ja niiden pitäisi olla turvallisia käyttää. Siitä huolimatta ole aina varovainen ladatessasi tiedostoja internetistä, erityisesti Anna’s Archiven ulkopuolisilta sivustoilta. Esimerkiksi varmista, että laitteesi ovat ajan tasalla."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Tarkistamaton"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Lataa"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Tiedelehdet"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitaalinen lainaus"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metatiedot"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Otsikko, tekijä, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Haku"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Hakuasetukset"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Hae"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Haku kesti liian kauan, mikä tarkoittaa, että saatat nähdä epätarkkoja tuloksia. Joskus <a %(a_reload)s>sivun uudelleenlataaminen</a> auttaa."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Näytä"
+msgid "page.search.filters.order_by.header"
+msgstr "Järjestä"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Luettelo"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Merkityksellisin"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Taulukko"
+msgid "page.search.filters.sorting.newest"
+msgstr "Uusimmat"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(julkaisuvuosi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Vanhin"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Suurin"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(tiedostokoko)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Pienin"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(avoin lähdekoodi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Satunnainen"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Kieli"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Järjestä"
+msgid "page.search.filters.display.header"
+msgstr "Näytä"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Merkityksellisin"
+msgid "page.search.filters.display.list"
+msgstr "Luettelo"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Uusimmat"
+msgid "page.search.filters.display.table"
+msgstr "Taulukko"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(julkaisuvuosi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Vanhin"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Suurin"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(tiedostokoko)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Pienin"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(avoin lähdekoodi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Satunnainen"
+msgid "page.search.submit"
+msgstr "Hae"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Hakemisto päivitetään kuukausittain. Se sisältää tällä hetkellä
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Tutkiaksesi hakemistoa koodeittain, käytä <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Otsikko, tekijä, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Haku"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Lataa"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Tiedelehdet"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitaalinen lainaus"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metatiedot"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Viimeisimmät lataukset:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Koti"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Haku"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "UKK"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Paranna metatietoja"
+msgid "layout.index.header.nav.account"
+msgstr "Tili"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Vapaaehtoistyö & Palkkiot"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrentit"
+msgid "layout.index.header.nav.login_register"
+msgstr "Kirjaudu sisään / Rekisteröidy"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Koodien tutkija"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrentit"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM-data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Koti"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annan ohjelmisto ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Käännä ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Kirjaudu sisään / Rekisteröidy"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Tili"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annan Arkisto"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Pidä yhteyttä"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / tekijänoikeusvaatimukset"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Edistynyt"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Paranna metatietoja"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Vapaaehtoistyö & Palkkiot"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Käännä ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annan ohjelmisto ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Turvallisuus"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / tekijänoikeusvaatimukset"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Seuraava"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Vaihtoehto #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annan Arkisto"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Edistynyt"
 

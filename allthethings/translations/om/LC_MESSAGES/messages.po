@@ -1932,6 +1932,45 @@ msgstr "Waan ati fiddu arguu hin eeggannu. Milkaa'ina!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna fi garee (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Qabiyyeewwan Kuusaa Annaa (AAC): gadhiifamoota kuusaa madda ifaa addunyaa irraa sirreessuu"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Buufata ariifachiisaa</strong> Faayilii kana yeroo dhiyoo as buufatteetta. Linkiin yeroo muraasaaf tura."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Filannoo #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(banadhu ilaalaa)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(duwwaa hin jijjiiramu)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(banadhu ilaalaa)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Ilaalcha keenya keessatti banadhu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Filannoo buufata hundi faayilii walfakkaataa qabu, fayyadamuuf nagaa ta’uu qabu. Kana jechuunis, yeroo interneetii irraa faayilii buufattu, keessumaa bakka Anna’s Archive alaa irraa, of eeggannoo gochuu qabda. Fakkeenyaaf, meeshaalee keessan yeroo yerootti haaromsaa."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "buufata alaa agarsiisi"
 
@@ -4315,10 +4354,6 @@ msgstr "Buufata alaa"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Buufata hin argamne."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Filannoo buufata hundi faayilii walfakkaataa qabu, fayyadamuuf nagaa ta’uu qabu. Kana jechuunis, yeroo interneetii irraa faayilii buufattu, keessumaa bakka Anna’s Archive alaa irraa, of eeggannoo gochuu qabda. Fakkeenyaaf, meeshaalee keessan yeroo yerootti haaromsaa."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Hin hin"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Buufadhu"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Maqaa maxxansaa"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Eegumsa Dijitaalaa"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Meetaadaataa"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Mata-duree, barreessaa, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Barbaadi"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Qindeessuu barbaachisaa"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Barbaadi"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Barbaachisni yeroo dheeraa fudhate, kanaaf bu'aan sirrii ta'uu dhiisuu danda'a. Yeroo tokko tokko <a %(a_reload)s>fuula haaromsuu</a> ni gargaara."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Mul'ata"
+msgid "page.search.filters.order_by.header"
+msgstr "Waliin qindeessi"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Tarree"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Kanneen barbaachisoo ta'an"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Gabatee"
+msgid "page.search.filters.sorting.newest"
+msgstr "Haaraa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(waggaa maxxansaa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Moofaa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Guddaa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(gosa faayilii)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Xinnaa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(source banaa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Garagaraa"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Afaan"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Waliin qindeessi"
+msgid "page.search.filters.display.header"
+msgstr "Mul'ata"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Kanneen barbaachisoo ta'an"
+msgid "page.search.filters.display.list"
+msgstr "Tarree"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Haaraa"
+msgid "page.search.filters.display.table"
+msgstr "Gabatee"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(waggaa maxxansaa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Moofaa"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Guddaa"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(gosa faayilii)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Xinnaa"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(source banaa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Garagaraa"
+msgid "page.search.submit"
+msgstr "Barbaadi"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Indeksoonni barbaachisummaa ji'a ji'aan haaromfamu. Amma galmeewwan hang
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Search index koodiiwwan ilaaluuf, <a %(a_href)s>Codes Explorer</a> fayyadami."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Mata-duree, barreessaa, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Barbaadi"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Buufadhu"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Maqaa maxxansaa"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Eegumsa Dijitaalaa"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Meetaadaataa"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Buufata haaraa:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Mana"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Barbaadi"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Gaaffilee yeroo baay’ee gaafataman"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Meetaadaataa fooyyeessi"
+msgid "layout.index.header.nav.account"
+msgstr "Eenyummaa"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Fedhii fi Badhaasa"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Seeni / Galmaa’i"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Koodii Sakatta’aa"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Mana"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Hiiki ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Seeni / Galmaa’i"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Eenyummaa"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Galmee Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Haa waliin turaa"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / himannaa mirga qabeenyaa"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Cimdaa"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Meetaadaataa fooyyeessi"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Fedhii fi Badhaasa"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Hiiki ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Nageenya"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / himannaa mirga qabeenyaa"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Booda"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Filannoo #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Galmee Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Cimdaa"
 

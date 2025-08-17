@@ -1564,6 +1564,45 @@ msgstr "여러분이 무엇을 만들어낼지 기대됩니다. 행운을 빕니
 msgid "blog.all-isbns.signature"
 msgstr "- 안나와 팀 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "안나의 아카이브 컨테이너(AAC): 세계 최대의 섀도우 라이브러리에서 릴리스를 표준화하기"
@@ -3708,14 +3747,11 @@ msgstr "오늘의 고속 다운로드 한도를 초과했습니다."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "이 파일을 최근에 다운로드했습니다. 링크는 한동안 유효합니다."
 
-msgid "page.md5.box.download.option"
-msgstr "옵션 #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(뷰어로 열기)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(리디렉션 없음)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(뷰어로 열기)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "친구를 추천하면, 당신과 친구 모두 %(percentage)s%% 보너스 고속 다운로드를 받습니다!"
@@ -3741,6 +3777,9 @@ msgstr "다운로드 후:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "내부 뷰어로 열기"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "모든 다운로드 옵션은 동일한 파일을 제공하며, 사용하기에 안전합니다. 그렇지만 인터넷에서 파일을 다운로드할 때, 특히 Anna’s Archive가 아닌 외부 사이트에서 다운로드할 때는 항상 주의하십시오. 예를 들어, 기기가 최신 업데이트가 돼있는지 확인하세요."
+
 msgid "page.md5.box.external_downloads"
 msgstr "외부 다운로드 보기"
 
@@ -3749,9 +3788,6 @@ msgstr "외부 다운로드"
 
 msgid "page.md5.box.download.no_found"
 msgstr "다운로드를 찾을 수 없습니다."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "모든 다운로드 옵션은 동일한 파일을 제공하며, 사용하기에 안전합니다. 그렇지만 인터넷에서 파일을 다운로드할 때, 특히 Anna’s Archive가 아닌 외부 사이트에서 다운로드할 때는 항상 주의하십시오. 예를 들어, 기기가 최신 업데이트가 돼있는지 확인하세요."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "대용량 파일의 경우, 중도에 멈추는 것을 방지하기 위해 다운로드 매니저를 사용하는 것을 권장합니다."
@@ -5544,29 +5580,8 @@ msgstr "제외"
 msgid "page.search.icon.unchecked"
 msgstr "체크 해제됨"
 
-msgid "page.search.tabs.download"
-msgstr "다운로드"
-
-msgid "page.search.tabs.journals"
-msgstr "저널 기사"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "디지털 대출"
-
-msgid "page.search.tabs.metadata"
-msgstr "메타데이터"
-
-msgid "common.search.placeholder"
-msgstr "제목, 저자, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "검색"
-
 msgid "page.search.search_settings"
 msgstr "검색 설정"
-
-msgid "page.search.submit"
-msgstr "검색"
 
 msgid "page.search.too_long_broad_query"
 msgstr "검색 시간이 너무 오래 걸렸습니다. 이는 광범위한 쿼리에서 흔히 발생합니다. 필터 수치가 정확하지 않을 수 있습니다."
@@ -5574,14 +5589,35 @@ msgstr "검색 시간이 너무 오래 걸렸습니다. 이는 광범위한 쿼�
 msgid "page.search.too_inaccurate"
 msgstr "검색 시간이 너무 오래 걸려 부정확한 결과가 표시될 수 있습니다. 때때로 <a %(a_reload)s>페이지를 새로 고침</a>하면 도움이 됩니다."
 
-msgid "page.search.filters.display.header"
-msgstr "화면(디스플레이)"
+msgid "page.search.filters.order_by.header"
+msgstr "정렬 기준"
 
-msgid "page.search.filters.display.list"
-msgstr "목록"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "가장 관련성 높은"
 
-msgid "page.search.filters.display.table"
-msgstr "(작업)테이블"
+msgid "page.search.filters.sorting.newest"
+msgstr "최신"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(출판 연도)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "가장 오래된"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "가장 큰"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(파일 크기)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "가장 작은"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(오픈 소스)"
+
+msgid "page.search.filters.sorting.random"
+msgstr "무작위"
 
 msgid "page.search.advanced.header"
 msgstr "고급"
@@ -5619,41 +5655,41 @@ msgstr "AA에 의해 스크랩되고 오픈 소스화됨"
 msgid "page.search.filters.language.header"
 msgstr "언어"
 
-msgid "page.search.filters.order_by.header"
-msgstr "정렬 기준"
+msgid "page.search.filters.display.header"
+msgstr "화면(디스플레이)"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "가장 관련성 높은"
+msgid "page.search.filters.display.list"
+msgstr "목록"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "최신"
+msgid "page.search.filters.display.table"
+msgstr "(작업)테이블"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(출판 연도)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "가장 오래된"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "가장 큰"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(파일 크기)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "가장 작은"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(오픈 소스)"
-
-msgid "page.search.filters.sorting.random"
-msgstr "무작위"
+msgid "page.search.submit"
+msgstr "검색"
 
 msgid "page.search.header.update_info"
 msgstr "검색 인덱스는 매월 업데이트됩니다. 현재 %(last_data_refresh_date)s까지의 항목이 포함되어 있습니다. 더 기술적인 정보는 %(link_open_tag)s데이터셋 페이지</a>를 참조하세요."
 
 msgid "page.search.header.codes_explorer"
 msgstr "코드로 검색 인덱스를 탐색하려면 <a %(a_href)s>코드 탐색기</a>를 사용하세요."
+
+msgid "common.search.placeholder"
+msgstr "제목, 저자, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "검색"
+
+msgid "page.search.tabs.download"
+msgstr "다운로드"
+
+msgid "page.search.tabs.journals"
+msgstr "저널 기사"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "디지털 대출"
+
+msgid "page.search.tabs.metadata"
+msgstr "메타데이터"
 
 msgid "page.search.results.search_downloads"
 msgstr "입력 상자에 입력하여 %(count)s 직접 다운로드 가능한 파일들의 카탈로그에서 검색해보세요. 저희는 이를 <a %(a_preserve)s>영원히 보존합니다</a>."
@@ -5893,23 +5929,20 @@ msgstr "우리는 세계에서 가장 큰 만화 쉐도우 라이브러리를 �
 msgid "layout.index.header.recent_downloads"
 msgstr "최근 다운로드:"
 
+msgid "layout.index.header.nav.home"
+msgstr "홈"
+
 msgid "layout.index.header.nav.search"
 msgstr "검색"
 
 msgid "layout.index.header.nav.faq"
 msgstr "자주 묻는 질문"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "메타데이터 개선"
+msgid "layout.index.header.nav.account"
+msgstr "계정"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "자원봉사 & 현상금"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "데이터 세트"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "토렌트(torrent)"
+msgid "layout.index.header.nav.login_register"
+msgstr "“로그인 / 회원가입"
 
 msgid "layout.index.header.nav.activity"
 msgstr "활동"
@@ -5917,41 +5950,38 @@ msgstr "활동"
 msgid "layout.index.header.nav.codes"
 msgstr "코드 탐험가"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "데이터 세트"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "토렌트(torrent)"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-msgid "layout.index.header.nav.home"
-msgstr "홈"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "번역 ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "“로그인 / 회원가입"
-
-msgid "layout.index.header.nav.account"
-msgstr "계정"
-
-msgid "layout.index.footer.list1.header"
-msgstr "안나의 아카이브"
 
 msgid "layout.index.footer.list2.header"
 msgstr "연락하기"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / 저작권 청구"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit(레딧)"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "고급"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "메타데이터 개선"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "자원봉사 & 현상금"
+
+msgid "layout.index.header.nav.translate"
+msgstr "번역 ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "보안"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / 저작권 청구"
 
 msgid "layout.index.footer.list3.header"
 msgstr "대안"
@@ -6441,4 +6471,13 @@ msgstr "다음"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram(텔레그램)"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "옵션 #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "안나의 아카이브"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "고급"
 

@@ -1932,6 +1932,45 @@ msgstr "ვერ ვითმენთ, რომ ვნახოთ, რას
 msgid "blog.all-isbns.signature"
 msgstr "- ანა და გუნდი (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "ანა არქივის კონტეინერები (AAC): მსოფლიოს უდიდესი ჩრდილოვანი ბიბლიოთეკის გამოშვებების სტანდარტიზაცია"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 სწრაფი ჩამოტვირთვები</strong> თქვენ ახლახან ჩამოტვირთეთ ეს ფაილი. ბმულები გარკვეული დროით ვალიდურია."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "ვარიანტი #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(გახსნა მაყურებელში)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(არ გადამისამართდეს)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(გახსნა მაყურებელში)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "გახსნა ჩვენს მაყურებელში"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "ყველა ჩამოტვირთვის ვარიანტს აქვს იგივე ფაილი და უნდა იყოს უსაფრთხო გამოსაყენებლად. მიუხედავად ამისა, ყოველთვის იყავით ფრთხილად ინტერნეტიდან ფაილების ჩამოტვირთვისას, განსაკუთრებით ანას არქივის გარეთ საიტებიდან. მაგალითად, დარწმუნდით, რომ თქვენი მოწყობილობები განახლებულია."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "გარე ჩამოტვირთვების ჩვენება"
 
@@ -4315,10 +4354,6 @@ msgstr "გარე ჩამოტვირთვები"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "ჩამოტვირთვები ვერ მოიძებნა."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "ყველა ჩამოტვირთვის ვარიანტს აქვს იგივე ფაილი და უნდა იყოს უსაფრთხო გამოსაყენებლად. მიუხედავად ამისა, ყოველთვის იყავით ფრთხილად ინტერნეტიდან ფაილების ჩამოტვირთვისას, განსაკუთრებით ანას არქივის გარეთ საიტებიდან. მაგალითად, დარწმუნდით, რომ თქვენი მოწყობილობები განახლებულია."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6700,36 +6735,8 @@ msgid "page.search.icon.unchecked"
 msgstr "შეუმოწმებელი"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "გადმოწერა"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "ჟურნალის სტატიები"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "ციფრული სესხება"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "მეტამონაცემები"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "სათაური, ავტორი, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "ძიება"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "ძიების პარამეტრები"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "ძიება"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6740,16 +6747,44 @@ msgid "page.search.too_inaccurate"
 msgstr "ძიება ძალიან დიდხანს გაგრძელდა, რაც ნიშნავს, რომ შეიძლება ნახოთ არაზუსტი შედეგები. ზოგჯერ <a %(a_reload)s>გვერდის განახლება</a> ეხმარება."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "ჩვენება"
+msgid "page.search.filters.order_by.header"
+msgstr "დალაგება"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "სია"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "ყველაზე შესაბამისი"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "ცხრილი"
+msgid "page.search.filters.sorting.newest"
+msgstr "უახლესი"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(გამოცემის წელი)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "უძველესი"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "ყველაზე დიდი"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ფაილის ზომა)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "ყველაზე პატარა"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ღია წყარო)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "შემთხვევითი"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6800,44 +6835,20 @@ msgid "page.search.filters.language.header"
 msgstr "ენა"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "დალაგება"
+msgid "page.search.filters.display.header"
+msgstr "ჩვენება"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "ყველაზე შესაბამისი"
+msgid "page.search.filters.display.list"
+msgstr "სია"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "უახლესი"
+msgid "page.search.filters.display.table"
+msgstr "ცხრილი"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(გამოცემის წელი)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "უძველესი"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "ყველაზე დიდი"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ფაილის ზომა)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "ყველაზე პატარა"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ღია წყარო)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "შემთხვევითი"
+msgid "page.search.submit"
+msgstr "ძიება"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6846,6 +6857,30 @@ msgstr "საძიებო ინდექსი განახლდებ�
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "კოდების მიხედვით საძიებო ინდექსის შესასწავლად გამოიყენეთ <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "სათაური, ავტორი, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "ძიება"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "გადმოწერა"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "ჟურნალის სტატიები"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "ციფრული სესხება"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "მეტამონაცემები"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7164,6 +7199,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "ბოლო ჩამოტვირთვები:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "მთავარი"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "ძიება"
 
@@ -7172,20 +7211,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "ხშირად დასმული კითხვები"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "მეტამონაცემების გაუმჯობესება"
+msgid "layout.index.header.nav.account"
+msgstr "ანგარიში"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "მოხალისეობა და ჯილდოები"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "მონაცემთა ნაკრები"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "ტორენტები"
+msgid "layout.index.header.nav.login_register"
+msgstr "შესვლა / რეგისტრაცია"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7196,52 +7227,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "კოდების მკვლევარი"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "მონაცემთა ნაკრები"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "ტორენტები"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM მონაცემები"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "მთავარი"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "ანა-ს პროგრამა ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "თარგმნა ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "შესვლა / რეგისტრაცია"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "ანგარიში"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "ანა-ს არქივი"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "დარჩით კავშირზე"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / საავტორო უფლებების პრეტენზიები"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "გაფართოებული"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "მეტამონაცემების გაუმჯობესება"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "მოხალისეობა და ჯილდოები"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "თარგმნა ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "ანა-ს პროგრამა ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "უსაფრთხოება"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / საავტორო უფლებების პრეტენზიები"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7441,4 +7468,13 @@ msgstr "შემდეგი"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "ვარიანტი #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "ანა-ს არქივი"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "გაფართოებული"
 

@@ -1882,6 +1882,45 @@ msgstr "Ανυπομονούμε να δούμε τι θα δημιουργήσ�
 msgid "blog.all-isbns.signature"
 msgstr "- Άννα και η ομάδα (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Κοντέινερ Αρχείου της Άννας (AAC): τυποποίηση εκδόσεων από τη μεγαλύτερη σκιώδη βιβλιοθήκη του κόσμου"
@@ -4184,16 +4223,13 @@ msgstr "<strong>🚀 Γρήγορες λήψεις</strong> Έχετε εξαν�
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Γρήγορες λήψεις</strong> Κατεβάσατε αυτό το αρχείο πρόσφατα. Οι σύνδεσμοι παραμένουν έγκυροι για λίγο καιρό."
 
-msgid "page.md5.box.download.option"
-msgstr "Επιλογή #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(άνοιγμα στον προβολέα)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(χωρίς ανακατεύθυνση)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(άνοιγμα στον προβολέα)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4227,6 +4263,9 @@ msgstr "Μετά τη λήψη:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Άνοιγμα στον προβολέα μας"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Όλοι τα mirrors εξυπηρετούν το ίδιο αρχείο και θα πρέπει είναι ασφαλείς για χρήση. Ωστόσο, να είστε πάντα προσεκτικοί κατά τη λήψη αρχείων από το Διαδίκτυο. Για παράδειγμα, φροντίστε να διατηρείτε τις συσκευές σας ενημερωμένες."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "εμφάνιση εξωτερικών λήψεων"
@@ -4238,9 +4277,6 @@ msgstr "Εξωτερικές λήψεις"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Δεν βρέθηκαν λήψεις."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Όλοι τα mirrors εξυπηρετούν το ίδιο αρχείο και θα πρέπει είναι ασφαλείς για χρήση. Ωστόσο, να είστε πάντα προσεκτικοί κατά τη λήψη αρχείων από το Διαδίκτυο. Για παράδειγμα, φροντίστε να διατηρείτε τις συσκευές σας ενημερωμένες."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6612,34 +6648,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Ανεξέλεγκτο"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Λήψη"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Επιστημονικά άρθρα"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Ψηφιακός Δανεισμός"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Μεταδεδομένα"
-
-msgid "common.search.placeholder"
-msgstr "Αναζήτηση τίτλου, συγγραφέα, γλώσσα, τύπο αρχείου, ISBN, MD5,…"
-
-msgid "common.search.submit"
-msgstr "Αναζήτηση"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Ρυθμίσεις αναζήτησης"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Αναζήτηση"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6650,16 +6660,41 @@ msgid "page.search.too_inaccurate"
 msgstr "Η αναζήτηση πήρε πολύ χρόνο, που σημαίνει ότι μπορεί να δείτε ανακριβή αποτελέσματα. Μερικές φορές <a %(a_reload)s>η ανανέωση</a> της σελίδας βοηθάει."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Προβολή"
+msgid "page.search.filters.order_by.header"
+msgstr "Ταξινόμηση κατά"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Το πιο σχετικό"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Νεότερο"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Λίστα"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(έτος έκδοσης)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Το πιο παλιό"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Πίνακας"
+msgid "page.search.filters.sorting.largest"
+msgstr "Μεγαλύτερο"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(μέγεθος αρχείου)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Μικρότερο"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ανοιχτού κώδικα)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Τυχαία"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6707,41 +6742,20 @@ msgid "page.search.filters.language.header"
 msgstr "Γλώσσα"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ταξινόμηση κατά"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Το πιο σχετικό"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Νεότερο"
+msgid "page.search.filters.display.header"
+msgstr "Προβολή"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(έτος έκδοσης)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Το πιο παλιό"
+msgid "page.search.filters.display.list"
+msgstr "Λίστα"
 
 #, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Μεγαλύτερο"
+msgid "page.search.filters.display.table"
+msgstr "Πίνακας"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(μέγεθος αρχείου)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Μικρότερο"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ανοιχτού κώδικα)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Τυχαία"
+msgid "page.search.submit"
+msgstr "Αναζήτηση"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6750,6 +6764,28 @@ msgstr "Ο δείκτης αναζήτησης ενημερώνεται μηνι
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Για να εξερευνήσετε τον δείκτη αναζήτησης με κωδικούς, χρησιμοποιήστε το <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Αναζήτηση τίτλου, συγγραφέα, γλώσσα, τύπο αρχείου, ISBN, MD5,…"
+
+msgid "common.search.submit"
+msgstr "Αναζήτηση"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Λήψη"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Επιστημονικά άρθρα"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Ψηφιακός Δανεισμός"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Μεταδεδομένα"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7060,6 +7096,10 @@ msgstr "Διεξάγουμε μια εκστρατεία συγκέντρωση�
 msgid "layout.index.header.recent_downloads"
 msgstr "Πρόσφατες λήψεις:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Αρχική"
+
 msgid "layout.index.header.nav.search"
 msgstr "Αναζήτηση"
 
@@ -7068,19 +7108,11 @@ msgid "layout.index.header.nav.faq"
 msgstr "Συχνές Ερωτήσεις"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Βελτιώστε τα μεταδεδομένα"
+msgid "layout.index.header.nav.account"
+msgstr "Λογαριασμός"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Εθελοντισμός & Αμοιβές"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Σύνολα δεδομένων"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Σύνδεση / Εγγραφείτε"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7090,48 +7122,45 @@ msgstr "Δραστηριότητα"
 msgid "layout.index.header.nav.codes"
 msgstr "Εξερευνητής Κωδικών"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Σύνολα δεδομένων"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Δεδομένα LLM"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Αρχική"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Το Λογισμικό της Άννας ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Μεταφράζω ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Σύνδεση / Εγγραφείτε"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Λογαριασμός"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Το Αρχείο της Άννας (Anna’s Archive)"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Μείνετε σε επαφή μαζί μας"
-
-#, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "Αξιώσεις DMCA / πνευματικών δικαιωμάτων"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Προχωρημένο"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Βελτιώστε τα μεταδεδομένα"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Εθελοντισμός & Αμοιβές"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Μεταφράζω ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Το Λογισμικό της Άννας ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Ασφάλεια"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "Αξιώσεις DMCA / πνευματικών δικαιωμάτων"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Εναλλακτικές"
@@ -7751,4 +7780,13 @@ msgstr "Επόμενο"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Επιλογή #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Το Αρχείο της Άννας (Anna’s Archive)"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Προχωρημένο"
 

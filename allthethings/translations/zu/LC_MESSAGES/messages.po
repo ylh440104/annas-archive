@@ -1932,6 +1932,45 @@ msgstr "Asikwazi ukulinda ukubona ukuthi uzokwenza ini. Inhlanhla!"
 msgid "blog.all-isbns.signature"
 msgstr "- U-Anna nethimba (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Iziqukathi Zika-Anna’s Archive (AAC): ukujwayelela ukukhishwa kwelabhulali enkulu kunazo zonke emhlabeni"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Ukulanda okusheshayo</strong> Ululande leli fayela muva nje. Izixhumanisi zihlala zisebenza isikhashana."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Inketho #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(vula kumhloli)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(akukho ukuqondisa kabusha)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(vula kumhloli)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Vula kumhloli wethu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Zonke izinketho zokulanda zinefayela elifanayo, futhi kufanele ziphephe ukusetshenziswa. Lokho kusho ukuthi, hlala uqaphele uma ulayisha amafayela ku-inthanethi, ikakhulukazi kusuka kumasayithi angaphandle kwe-Anna’s Archive. Isibonelo, qiniseka ukuthi amadivayisi akho avuselelwe."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "bonisa ukulanda kwangaphandle"
 
@@ -4315,10 +4354,6 @@ msgstr "Ukulanda okungaphandle"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Azikho izilandi ezitholakele."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Zonke izinketho zokulanda zinefayela elifanayo, futhi kufanele ziphephe ukusetshenziswa. Lokho kusho ukuthi, hlala uqaphele uma ulayisha amafayela ku-inthanethi, ikakhulukazi kusuka kumasayithi angaphandle kwe-Anna’s Archive. Isibonelo, qiniseka ukuthi amadivayisi akho avuselelwe."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Akubhekwe"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Landa"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Izihloko zamajenali"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Ukubolekwa Kwedijithali"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Imininingwane"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Isihloko, umbhali, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Sesha"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Izilungiselelo zokusesha"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Sesha"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Ukusesha kuthathe isikhathi eside kakhulu, okusho ukuthi ungase ubone imiphumela engeyona. Kwesinye isikhathi <a %(a_reload)s>ukuvuselela</a> ikhasi kuyasiza."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Bonisa"
+msgid "page.search.filters.order_by.header"
+msgstr "Hlela ngokulandelana"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Uhlu"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Okubaluleke kakhulu"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Ithebula"
+msgid "page.search.filters.sorting.newest"
+msgstr "Okusha kakhulu"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(unyaka wokushicilela)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Okudala kakhulu"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Okukhulu kakhulu"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(usayizi wefayela)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Okuncane kakhulu"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(okuvulekile)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Okungahleliwe"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Ulimi"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Hlela ngokulandelana"
+msgid "page.search.filters.display.header"
+msgstr "Bonisa"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Okubaluleke kakhulu"
+msgid "page.search.filters.display.list"
+msgstr "Uhlu"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Okusha kakhulu"
+msgid "page.search.filters.display.table"
+msgstr "Ithebula"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(unyaka wokushicilela)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Okudala kakhulu"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Okukhulu kakhulu"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(usayizi wefayela)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Okuncane kakhulu"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(okuvulekile)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Okungahleliwe"
+msgid "page.search.submit"
+msgstr "Sesha"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Inkomba yokusesha ibuyekezwa njalo ngenyanga. Njengamanje ifaka izinto e
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Ukuze uhlole inkomba yokusesha ngamakhodi, sebenzisa <a %(a_href)s>i-Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Isihloko, umbhali, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Sesha"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Landa"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Izihloko zamajenali"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Ukubolekwa Kwedijithali"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Imininingwane"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Okulandiwe muva nje:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Ikhaya"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Sesha"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Imibuzo Evame Ukubuzwa"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Thuthukisa imininingwane"
+msgid "layout.index.header.nav.account"
+msgstr "I-akhawunti"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Ukuvolontiya & Imiklomelo"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "AmaDatasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "AmaTorrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Ngena / Bhalisa"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Umhloli Wamakhodi"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "AmaDatasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "AmaTorrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Idatha ye-LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Ikhaya"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Isofthiwe ka-Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Humusha ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Ngena / Bhalisa"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "I-akhawunti"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "I-Archive ka-Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Hlala uxhumekile"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "Izimangalo ze-DMCA / copyright"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Okuthuthukile"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Thuthukisa imininingwane"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Ukuvolontiya & Imiklomelo"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Humusha ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Isofthiwe ka-Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Ezokuphepha"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "Izimangalo ze-DMCA / copyright"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Okulandelayo"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Inketho #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "I-Archive ka-Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Okuthuthukile"
 

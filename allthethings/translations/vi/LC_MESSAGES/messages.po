@@ -1564,6 +1564,45 @@ msgstr "Chúng tôi rất mong chờ những gì bạn sẽ tạo ra. Chúc may 
 msgid "blog.all-isbns.signature"
 msgstr "- Anna và đội ngũ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Các Container của Lưu trữ Anna (AAC): tiêu chuẩn hóa các phát hành từ thư viện bóng tối lớn nhất thế giới"
@@ -3710,14 +3749,11 @@ msgstr "Bạn đã hết lượt tải xuống nhanh cho hôm nay."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Bạn đã tải xuống tệp này gần đây. Liên kết vẫn còn hiệu lực trong một khoảng thời gian."
 
-msgid "page.md5.box.download.option"
-msgstr "Tùy chọn #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(mở trong trình xem)"
 
 msgid "page.md5.box.download.no_redirect"
 msgstr "(không chuyển hướng)"
-
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(mở trong trình xem)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Giới thiệu bạn bè, và cả bạn và bạn bè của bạn sẽ nhận được thêm %(percentage)s%% lượt tải nhanh!"
@@ -3743,6 +3779,9 @@ msgstr "Sau khi tải xuống:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Mở trong trình xem của chúng tôi"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Tất cả các tùy chọn tải xuống đều có cùng một tệp và thường sẽ an toàn khi sử dụng. Tuy vật, hãy luôn thận trọng khi tải xuống tệp từ Internet, đặc biệt là từ các trang bên ngoài Anna's Archive. Ví dụ: hãy đảm bảo cập nhật thiết bị của bạn."
+
 msgid "page.md5.box.external_downloads"
 msgstr "hiển thị tải xuống bên ngoài"
 
@@ -3751,9 +3790,6 @@ msgstr "Tải xuống bên ngoài"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Không tìm thấy nội dung tải xuống nào."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Tất cả các tùy chọn tải xuống đều có cùng một tệp và thường sẽ an toàn khi sử dụng. Tuy vật, hãy luôn thận trọng khi tải xuống tệp từ Internet, đặc biệt là từ các trang bên ngoài Anna's Archive. Ví dụ: hãy đảm bảo cập nhật thiết bị của bạn."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Đối với các tệp lớn, chúng tôi khuyên bạn nên sử dụng trình quản lý tải xuống để tránh gián đoạn."
@@ -5589,29 +5625,8 @@ msgstr "Loại trừ"
 msgid "page.search.icon.unchecked"
 msgstr "Chưa kiểm tra"
 
-msgid "page.search.tabs.download"
-msgstr "Tải xuống"
-
-msgid "page.search.tabs.journals"
-msgstr "Bài báo tạp chí"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Cho mượn kỹ thuật số"
-
-msgid "page.search.tabs.metadata"
-msgstr "Dữ liệu số"
-
-msgid "common.search.placeholder"
-msgstr "Tên, tác giả, DOI, ISBN, MD5,.…"
-
-msgid "common.search.submit"
-msgstr "Tìm kiếm"
-
 msgid "page.search.search_settings"
 msgstr "Thiết lập tìm kiếm"
-
-msgid "page.search.submit"
-msgstr "Tìm kiếm"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Quá trình tìm kiếm mất quá nhiều thời gian, điều này thường xảy ra với các truy vấn rộng. Số lượng bộ lọc có thể không chính xác."
@@ -5619,14 +5634,35 @@ msgstr "Quá trình tìm kiếm mất quá nhiều thời gian, điều này th�
 msgid "page.search.too_inaccurate"
 msgstr "Quá trình tìm kiếm mất quá nhiều thời gian, và bạn có thể thấy kết quả không chính xác. Đôi khi việc <a %(a_reload)s>tải lại</a> trang sẽ hữu ích."
 
-msgid "page.search.filters.display.header"
-msgstr "Hiển thị"
+msgid "page.search.filters.order_by.header"
+msgstr "Sắp xếp bằng"
 
-msgid "page.search.filters.display.list"
-msgstr "Danh sách"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Liên quan nhất"
 
-msgid "page.search.filters.display.table"
-msgstr "Bảng"
+msgid "page.search.filters.sorting.newest"
+msgstr "Mới nhất"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(năm phát hành)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Già nhất"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Lớn nhất"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(Kích thước tập tin)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Nhỏ nhất"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(mã nguồn mở)"
+
+msgid "page.search.filters.sorting.random"
+msgstr "Ngẫu nhiên"
 
 msgid "page.search.advanced.header"
 msgstr "Tuỳ chọn nâng cao"
@@ -5664,41 +5700,41 @@ msgstr "dược thu thập dữ liệu và tạo thành nguồn mở bởi Anna'
 msgid "page.search.filters.language.header"
 msgstr "Ngôn ngữ"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Sắp xếp bằng"
+msgid "page.search.filters.display.header"
+msgstr "Hiển thị"
 
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Liên quan nhất"
+msgid "page.search.filters.display.list"
+msgstr "Danh sách"
 
-msgid "page.search.filters.sorting.newest"
-msgstr "Mới nhất"
+msgid "page.search.filters.display.table"
+msgstr "Bảng"
 
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(năm phát hành)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Già nhất"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Lớn nhất"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(Kích thước tập tin)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Nhỏ nhất"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(mã nguồn mở)"
-
-msgid "page.search.filters.sorting.random"
-msgstr "Ngẫu nhiên"
+msgid "page.search.submit"
+msgstr "Tìm kiếm"
 
 msgid "page.search.header.update_info"
 msgstr "Chỉ mục tìm kiếm được cập nhật hàng tháng. Nó hiện bao gồm các mục nhập tối đa %(last_data_refresh_date)s. Để biết thêm thông tin kỹ thuật, hãy xem trang %(link_open_tag)sdatasets</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Để khám phá chỉ mục tìm kiếm bằng mã, hãy sử dụng <a %(a_href)s>Khám phá Mã (Codes Explorer)</a>."
+
+msgid "common.search.placeholder"
+msgstr "Tên, tác giả, DOI, ISBN, MD5,.…"
+
+msgid "common.search.submit"
+msgstr "Tìm kiếm"
+
+msgid "page.search.tabs.download"
+msgstr "Tải xuống"
+
+msgid "page.search.tabs.journals"
+msgstr "Bài báo tạp chí"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Cho mượn kỹ thuật số"
+
+msgid "page.search.tabs.metadata"
+msgstr "Dữ liệu số"
 
 msgid "page.search.results.search_downloads"
 msgstr "Nhập vào hộp để tìm kiếm danh mục các tệp có thể tải xuống trực tiếp %(count)s của chúng tôi mà chúng tôi <a %(a_preserve)s>lưu giữ mãi mãi</a>."
@@ -5938,23 +5974,20 @@ msgstr "Chúng tôi đang tổ chức một chiến dịch gây quỹ để <a h
 msgid "layout.index.header.recent_downloads"
 msgstr "Tải xuống gần đây:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Trang Chủ"
+
 msgid "layout.index.header.nav.search"
 msgstr "Tìm kiếm"
 
 msgid "layout.index.header.nav.faq"
 msgstr "Những câu hỏi thường gặp"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Cải thiện dữ liệu số"
+msgid "layout.index.header.nav.account"
+msgstr "Tài khoản"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Tình nguyện & Tiền thưởng"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Bộ dữ liệu"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Tải về qua Torrent"
+msgid "layout.index.header.nav.login_register"
+msgstr "Đăng nhập / Đăng ký"
 
 msgid "layout.index.header.nav.activity"
 msgstr "Hoạt động"
@@ -5962,41 +5995,38 @@ msgstr "Hoạt động"
 msgid "layout.index.header.nav.codes"
 msgstr "Khám phá Mã"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Bộ dữ liệu"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Tải về qua Torrent"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Dữ liệu cho mô hình ngôn ngữ lớn"
-
-msgid "layout.index.header.nav.home"
-msgstr "Trang Chủ"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Phần mềm của Anna ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Phiên dịch ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Đăng nhập / Đăng ký"
-
-msgid "layout.index.header.nav.account"
-msgstr "Tài khoản"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Kho lưu trữ của Anna"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Liên hệ"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / khiếu nại bản quyền"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Nâng cao"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Cải thiện dữ liệu số"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Tình nguyện & Tiền thưởng"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Phiên dịch ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Phần mềm của Anna ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Bảo mật"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / khiếu nại bản quyền"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Dự phòng"
@@ -6507,4 +6537,13 @@ msgstr "Tiếp theo"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Tùy chọn #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Kho lưu trữ của Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Nâng cao"
 

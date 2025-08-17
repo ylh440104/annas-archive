@@ -1897,6 +1897,45 @@ msgstr "हम यह देखने के लिए इंतजार नह
 msgid "blog.all-isbns.signature"
 msgstr "- अन्ना और टीम (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "अन्ना का संग्रह कंटेनर (AAC): दुनिया के सबसे बड़े शैडो लाइब्रेरी से रिलीज़ को मानकीकृत करना"
@@ -4188,16 +4227,13 @@ msgstr "<strong>🚀 तेज़ डाउनलोड</strong> आपने �
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 तेज़ डाउनलोड</strong> आपने यह फ़ाइल हाल ही में डाउनलोड की है। लिंक कुछ समय के लिए वैध रहते हैं."
 
-msgid "page.md5.box.download.option"
-msgstr "Option #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(दर्शक में खोलें)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(कोई पुनर्निर्देशन नहीं)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(दर्शक में खोलें)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4230,6 +4266,9 @@ msgstr "डाउनलोड करने के बाद:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "हमारे दर्शक में खोलें"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "सभी डाउनलोड विकल्प एक ही फ़ाइल का उपयोग करते हैं, और उपयोग करने के लिए सुरक्षित होने चाहिए। उस ने कहा, इंटरनेट से फ़ाइलें डाउनलोड करते समय हमेशा सतर्क रहें। उदाहरण के लिए, अपने उपकरणों को अपडेट रखना सुनिश्चित करें।"
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "बाहरी डाउनलोड दिखाएं"
@@ -4241,9 +4280,6 @@ msgstr "बाहरी डाउनलोड्स"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "कोई डाउनलोड नहीं मिला।"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "सभी डाउनलोड विकल्प एक ही फ़ाइल का उपयोग करते हैं, और उपयोग करने के लिए सुरक्षित होने चाहिए। उस ने कहा, इंटरनेट से फ़ाइलें डाउनलोड करते समय हमेशा सतर्क रहें। उदाहरण के लिए, अपने उपकरणों को अपडेट रखना सुनिश्चित करें।"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6607,34 +6643,8 @@ msgid "page.search.icon.unchecked"
 msgstr "अजांचित"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "डाउनलोड करें"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "जर्नल लेख"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "डिजिटल उधार"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "मेटाडेटा"
-
-msgid "common.search.placeholder"
-msgstr "खोज शीर्षक, लेखक, भाषा, फ़ाइल प्रकार, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "खोज"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "खोज सेटिंग्स"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "खोजें"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6645,16 +6655,39 @@ msgid "page.search.too_inaccurate"
 msgstr "खोज में अधिक समय लग गया, जिसका अर्थ है कि आपको गलत परिणाम दिखाई दे सकते हैं। कभी-कभी <a %(a_reload)s>पृष्ठ को पुनः लोड करना</a> मदद करता है।"
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "प्रदर्शित करें"
+msgid "page.search.filters.order_by.header"
+msgstr "क्रमबद्ध करें"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "सबसे अधिक प्रासंगिक"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "नवीनतम"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "सूची"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(प्रकाशन वर्ष)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "सबसे पुराने"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "सबसे बड़ा"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "तालिका"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(फाइल का आकार)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "सबसे छोटा"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ओपन सोर्स्ड)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "रैंडम"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6702,39 +6735,20 @@ msgid "page.search.filters.language.header"
 msgstr "भाषा"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "क्रमबद्ध करें"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "सबसे अधिक प्रासंगिक"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "नवीनतम"
+msgid "page.search.filters.display.header"
+msgstr "प्रदर्शित करें"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(प्रकाशन वर्ष)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "सबसे पुराने"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "सबसे बड़ा"
+msgid "page.search.filters.display.list"
+msgstr "सूची"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(फाइल का आकार)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "सबसे छोटा"
+msgid "page.search.filters.display.table"
+msgstr "तालिका"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ओपन सोर्स्ड)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "रैंडम"
+msgid "page.search.submit"
+msgstr "खोजें"
 
 msgid "page.search.header.update_info"
 msgstr "खोज अनुक्रमणिका मासिक रूप से अद्यतन की जाती है। इसमें वर्तमान में %(last_data_refresh_date)s तक प्रविष्टियां शामिल हैं। अधिक तकनीकी जानकारी के लिए, %(link_open_tag)sडेटासेट पेज</a> देखें।"
@@ -6742,6 +6756,28 @@ msgstr "खोज अनुक्रमणिका मासिक रूप �
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "कोड्स द्वारा खोज सूचकांक का अन्वेषण करने के लिए, <a %(a_href)s>Codes Explorer</a> का उपयोग करें।"
+
+msgid "common.search.placeholder"
+msgstr "खोज शीर्षक, लेखक, भाषा, फ़ाइल प्रकार, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "खोज"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "डाउनलोड करें"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "जर्नल लेख"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "डिजिटल उधार"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "मेटाडेटा"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7052,6 +7088,10 @@ msgstr "हम दुनिया के सबसे बड़े कॉमि�
 msgid "layout.index.header.recent_downloads"
 msgstr "हाल के डाउनलोड:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "मुख्य पृष्ठ"
+
 msgid "layout.index.header.nav.search"
 msgstr "खोज"
 
@@ -7059,20 +7099,12 @@ msgstr "खोज"
 msgid "layout.index.header.nav.faq"
 msgstr "सामान्य प्रश्न"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "मेटाडेटा में सुधार करें"
+msgid "layout.index.header.nav.account"
+msgstr "खाता"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "स्वयंसेवा और इनाम"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "डटसेट्स"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "टॉरेंट्स"
+msgid "layout.index.header.nav.login_register"
+msgstr "लॉग इन करें / पंजीकरण करें"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7082,46 +7114,43 @@ msgstr "गतिविधि"
 msgid "layout.index.header.nav.codes"
 msgstr "कोड्स एक्सप्लोरर"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "डटसेट्स"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "टॉरेंट्स"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM डेटा"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "मुख्य पृष्ठ"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s सॉफ़्टवेयर ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "अनुवाद ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "लॉग इन करें / पंजीकरण करें"
-
-msgid "layout.index.header.nav.account"
-msgstr "खाता"
-
-msgid "layout.index.footer.list1.header"
-msgstr "अन्ना का पुरालेख"
-
 msgid "layout.index.footer.list2.header"
 msgstr "सम्पर्क बनाये रखें"
-
-#, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / कॉपीराइट दावे"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "रेड्डिट"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "उन्नत"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "मेटाडेटा में सुधार करें"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "स्वयंसेवा और इनाम"
+
+msgid "layout.index.header.nav.translate"
+msgstr "अनुवाद ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s सॉफ़्टवेयर ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "सुरक्षा"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / कॉपीराइट दावे"
 
 msgid "layout.index.footer.list3.header"
 msgstr "वैकल्पिक"
@@ -7741,4 +7770,13 @@ msgstr "अगला"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "टेलीग्राम"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Option #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "अन्ना का पुरालेख"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "उन्नत"
 

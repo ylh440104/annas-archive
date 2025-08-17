@@ -1621,6 +1621,45 @@ msgstr "Nemůžeme se dočkat, co vymyslíte. Hodně štěstí!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna a tým (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Kontejnery Annina archivu (AAC): standardizace vydání z největší stínové knihovny na světě"
@@ -3826,16 +3865,13 @@ msgstr "Pro dnešek jste vyčerpali možnosti rychlého stahování."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Tento soubor jste nedávno stáhli. Odkaz zůstává po určitou dobu platný."
 
-msgid "page.md5.box.download.option"
-msgstr "Varianta #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(otevřít v prohlížeči)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(bez přesměrování)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(otevřít v prohlížeči)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Pozvěte kamaráda a oba dva získáte %(percentage)s bonusových rychlých stažení!"
@@ -3863,6 +3899,9 @@ msgstr "Po stažení:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Otevřít v našem prohlížeči"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Všechny odkazy vedou na stejný soubor a měly by být bezpečné. Přesto buďte při stahování opatrní, obzvláště ze stránek mimo Annin archiv. Například se ujistěte, že je software na vašem zařízení aktualizovaný."
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "zobrazit externí stahování"
@@ -3872,9 +3911,6 @@ msgstr "Externí stahování"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Nenalezena žádná stažení."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Všechny odkazy vedou na stejný soubor a měly by být bezpečné. Přesto buďte při stahování opatrní, obzvláště ze stránek mimo Annin archiv. Například se ujistěte, že je software na vašem zařízení aktualizovaný."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6076,29 +6112,8 @@ msgstr "Vyloučit"
 msgid "page.search.icon.unchecked"
 msgstr "Nezaškrtnuto"
 
-msgid "page.search.tabs.download"
-msgstr "Stažení"
-
-msgid "page.search.tabs.journals"
-msgstr "Odborné články"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitální výpůjčka"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Název, autor, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Vyhledat"
-
 msgid "page.search.search_settings"
 msgstr "Nastavení vyhledávání"
-
-msgid "page.search.submit"
-msgstr "Hledat"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Vyhledávání trvalo příliš dlouho (pro nespecifické vyhledávání je toto normální). Vypsaný počet výsledků nemusí být přesný."
@@ -6106,17 +6121,36 @@ msgstr "Vyhledávání trvalo příliš dlouho (pro nespecifické vyhledávání
 msgid "page.search.too_inaccurate"
 msgstr "Vyhledávání trvalo příliš dlouho a je možné, že uvidíte nepřesné výsledky. Občas pomáhá <a %(a_reload)s>obnovení</a> stránky."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Zobrazit"
+msgid "page.search.filters.order_by.header"
+msgstr "Seřadit podle"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Nejrelevantnější"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Nejnovější"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(rok vydání)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Nejstarší"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Největší"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(velikost souboru)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Nejmenší"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(otevřeno veřejnosti)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Seznam"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabulka"
+msgid "page.search.filters.sorting.random"
+msgstr "Náhodné"
 
 msgid "page.search.advanced.header"
 msgstr "Pokročilé"
@@ -6154,42 +6188,44 @@ msgstr "data získána a zpřístupněna Anniným archivem"
 msgid "page.search.filters.language.header"
 msgstr "Jazyk"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Seřadit podle"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Nejrelevantnější"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Nejnovější"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(rok vydání)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Nejstarší"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Největší"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(velikost souboru)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Nejmenší"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(otevřeno veřejnosti)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Zobrazit"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Náhodné"
+msgid "page.search.filters.display.list"
+msgstr "Seznam"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Tabulka"
+
+msgid "page.search.submit"
+msgstr "Hledat"
 
 msgid "page.search.header.update_info"
 msgstr "Index vyhledávání je aktualizován jednou měsíčně. Poslední aktualizace: %(last_data_refresh_date)s. Více technických informací najdete na stránce %(link_open_tag)sDatasety</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Chcete-li prozkoumat index vyhledávání podle kódů, využijte <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Název, autor, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Vyhledat"
+
+msgid "page.search.tabs.download"
+msgstr "Stažení"
+
+msgid "page.search.tabs.journals"
+msgstr "Odborné články"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitální výpůjčka"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 msgid "page.search.results.search_downloads"
 msgstr "Procházejte náš katalog %(count)s souborů ke stažení, které <a %(a_preserve)s>uchováváme navždy</a>."
@@ -6467,23 +6503,20 @@ msgstr "Pořádáme finanční sbírku na <a href=\"https://annas-blog.org/backe
 msgid "layout.index.header.recent_downloads"
 msgstr "Nedávno staženo:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Domů"
+
 msgid "layout.index.header.nav.search"
 msgstr "Vyhledat"
 
 msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Zlepšit metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Účet"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Dobrovolnictví a odměny"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasety"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrenty"
+msgid "layout.index.header.nav.login_register"
+msgstr "Přihlásit / Registrovat"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6492,41 +6525,38 @@ msgstr "Aktivita"
 msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasety"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrenty"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "Data pro LLM"
-
-msgid "layout.index.header.nav.home"
-msgstr "Domů"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annin software ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Překlad ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Přihlásit / Registrovat"
-
-msgid "layout.index.header.nav.account"
-msgstr "Účet"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Annin archiv"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Buďte v kontaktu"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / nárokování autorských práv"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Pokročilé"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Zlepšit metadata"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Dobrovolnictví a odměny"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Překlad ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annin software ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Bezpečnost"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / nárokování autorských práv"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternativní domény"
@@ -7021,4 +7051,13 @@ msgstr "Další"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Varianta #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annin archiv"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Pokročilé"
 

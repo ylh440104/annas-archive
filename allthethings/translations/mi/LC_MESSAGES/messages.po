@@ -1932,6 +1932,45 @@ msgstr "E kore e taea e mātou te tatari ki te kite i āu mahi. Kia waimarie!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna me te rōpū (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Ngā Ipu o te Pūranga a Anna (AAC): te whakatauira i ngā tukunga mai i te whare pukapuka marumaru nui rawa o te ao"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Tikiake tere</strong> Kua tikiakehia e koe tēnei kōnae inā tata nei. Ka noho whaimana ngā hononga mō tētahi wā."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Kōwhiringa #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(whakatuwheratia i te kaitirotiro)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(kāore he aronga anō)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(whakatuwheratia i te kaitirotiro)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Whakatuwheratia i tā mātou kaitirotiro"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "He kōnae kotahi ngā kōwhiringa tikiake katoa, ā, me noho haumaru ki te whakamahi. Ahakoa tēnā, kia tūpato i ngā wā katoa i a koe e tikiake ana i ngā kōnae mai i te ipurangi, inarā mai i ngā pae waho o te Anna’s Archive. Hei tauira, kia mau tonu ngā whakahōutanga o ō taputapu."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "whakaatu tikiake o waho"
 
@@ -4315,10 +4354,6 @@ msgstr "Tikiake waho"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Kāore he tikiake i kitea."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "He kōnae kotahi ngā kōwhiringa tikiake katoa, ā, me noho haumaru ki te whakamahi. Ahakoa tēnā, kia tūpato i ngā wā katoa i a koe e tikiake ana i ngā kōnae mai i te ipurangi, inarā mai i ngā pae waho o te Anna’s Archive. Hei tauira, kia mau tonu ngā whakahōutanga o ō taputapu."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Takahia"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Tikiake"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Ngā tuhinga hautaka"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Tuku Pukapuka Mamati"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Raraunga"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Taitara, kaituhi, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Rapu"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Tautuhinga rapu"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Rapu"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "He roa rawa te rapu, arā pea kāore e tika ana ngā hua. I ētahi wā ka āwhina te <a %(a_reload)s>utauta anō</a> i te whārangi."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Whakaatu"
+msgid "page.search.filters.order_by.header"
+msgstr "Raupapa mā"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Rārangi"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Tino hāngai"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tepu"
+msgid "page.search.filters.sorting.newest"
+msgstr "Hou"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(tau whakaputanga)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Tawhito"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Rahi rawa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(rāhi kōnae)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Iti rawa"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(kua tuwhera te puna)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Matapōkere"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Reo"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Raupapa mā"
+msgid "page.search.filters.display.header"
+msgstr "Whakaatu"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Tino hāngai"
+msgid "page.search.filters.display.list"
+msgstr "Rārangi"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Hou"
+msgid "page.search.filters.display.table"
+msgstr "Tepu"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(tau whakaputanga)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Tawhito"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Rahi rawa"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(rāhi kōnae)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Iti rawa"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(kua tuwhera te puna)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Matapōkere"
+msgid "page.search.submit"
+msgstr "Rapu"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Ka whakahōungia te rārangi rapu ia marama. Kei roto i tēnei wā ngā 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Hei torotoro i te rārangi rapu mā ngā waehere, whakamahia te <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Taitara, kaituhi, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Rapu"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Tikiake"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Ngā tuhinga hautaka"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Tuku Pukapuka Mamati"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Raraunga"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Ngā tikiake tata nei:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Kāinga"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Rapu"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Whakapai ake i ngā raraunga"
+msgid "layout.index.header.nav.account"
+msgstr "Pūkete"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Mahi tūao & Ngā utu"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Raraunga"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Tōrere"
+msgid "layout.index.header.nav.login_register"
+msgstr "Takiuru / Rēhita"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kōwae Waehere"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Raraunga"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Tōrere"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Raraunga LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Kāinga"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Pūmanawa a Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Whakamāori ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Takiuru / Rēhita"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Pūkete"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Pūranga a Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Noho piri tonu"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / kerēme manatārua"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Arā Atu Anō"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Whakapai ake i ngā raraunga"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Mahi tūao & Ngā utu"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Whakamāori ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Pūmanawa a Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Haumarutanga"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / kerēme manatārua"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Panuku"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Kōwhiringa #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Pūranga a Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Arā Atu Anō"
 

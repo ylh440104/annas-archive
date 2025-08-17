@@ -1932,6 +1932,45 @@ msgstr "Em nikarin bisekinin ku hûn çi têkildar dikin. Serkeftinê!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna û tîm (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Arşîva Anna (AAC): standardkirina weşanên ji pirtûkxaneya şehê herî mezin a cîhanê"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Dawîna zû</strong> Hûn vê pelê dawî kiribûn. Girêdanek heye ku hîn jî derbas dibe."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Vebijêrk # %(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(vekirin di temaşevanê de)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nebihêj)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(vekirin di temaşevanê de)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Vekirin di temaşevana me de"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Hemû vebijêrkên dawîna heman pelê hene, û divê ew ewle bin ku bikar bînin. Ji bo vê gotinê, her dem agahdar bin dema ku pelan ji malperên derveyî yên Arşîva Anna dakêşin. Mînakî, divê hûn her dem cîhazên xwe nûve bikin."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "daxuyanên derveyî nîşan bide"
 
@@ -4315,10 +4354,6 @@ msgstr "Dawîna derveyî"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Dawîna nehat dîtin."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Hemû vebijêrkên dawîna heman pelê hene, û divê ew ewle bin ku bikar bînin. Ji bo vê gotinê, her dem agahdar bin dema ku pelan ji malperên derveyî yên Arşîva Anna dakêşin. Mînakî, divê hûn her dem cîhazên xwe nûve bikin."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nehatirîn"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Daxistin"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Gotarên kovarê"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Qerza Dijîtal"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Sernav, nivîskar, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Lêgerîn"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Mîhengên lêgerînê"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Lêgerîn"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Lêgerîn dirêj ket, ku wateya vê ye ku hûn dikarin encamên ne rast bibînin. Hinek caran <a %(a_reload)s>rûpelê nû bikin</a> alîkar dike."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Pêşkêşkirin"
+msgid "page.search.filters.order_by.header"
+msgstr "Rêz bikin"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Lîste"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Herî girîng"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nûherîn"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(salên weşanê)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Kevnarîn"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Mezin"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(mezintirî pelê)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Biçûk"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(çavkanîya vekirî)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Rastgeh"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Ziman"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Rêz bikin"
+msgid "page.search.filters.display.header"
+msgstr "Pêşkêşkirin"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Herî girîng"
+msgid "page.search.filters.display.list"
+msgstr "Lîste"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Nûherîn"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(salên weşanê)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Kevnarîn"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Mezin"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(mezintirî pelê)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Biçûk"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(çavkanîya vekirî)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Rastgeh"
+msgid "page.search.submit"
+msgstr "Lêgerîn"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Nîşanên lêgerînê her mehê nûve dikin. Niha tê de nîşanên het
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Ji bo lêgerîna lêgerînê bi koda, <a %(a_href)s>Codes Explorer</a> bikar bînin."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Sernav, nivîskar, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Lêgerîn"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Daxistin"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Gotarên kovarê"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Qerza Dijîtal"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Daxistinên dawî:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Mal"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Lêgerîn"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Pirsên Pir Tên Pirsîn"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metadata çêtir bikin"
+msgid "layout.index.header.nav.account"
+msgstr "Hesab"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Xebatkarî & Bounties"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Têkevin / Tomar bikin"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Daneyên LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Mal"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Bernameya Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Wergirtin ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Têkevin / Tomar bikin"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Hesab"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Arşîva Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Bi hevdîtin"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / daxwazên mafê mîlkiyetê"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Pêşkeftî"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metadata çêtir bikin"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Xebatkarî & Bounties"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Wergirtin ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Bernameya Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Ewlehî"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / daxwazên mafê mîlkiyetê"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Piştî"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Vebijêrk # %(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arşîva Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Pêşkeftî"
 

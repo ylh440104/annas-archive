@@ -1567,6 +1567,45 @@ msgstr "Negalime sulaukti, ką sugalvosite. Sėkmės!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna ir komanda (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anos Archyvo Konteineriai (AAC): didžiausios pasaulyje šešėlinės bibliotekos leidimų standartizavimas"
@@ -3722,15 +3761,12 @@ msgstr "Jūs išnaudojote greitų atsisiuntimų dienos limitą."
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Jūs neseniai atsisiuntėte šį failą. Nuorodos galioja tam tikrą laiką."
 
-msgid "page.md5.box.download.option"
-msgstr "Pasirinkimas %(num)d: %(link)s %(extra)s"
-
-msgid "page.md5.box.download.no_redirect"
-msgstr "(be nukreipimo)"
-
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
 msgstr "(atidaryti peržiūros programoje)"
+
+msgid "page.md5.box.download.no_redirect"
+msgstr "(be nukreipimo)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Pakvieskite draugą, ir jūs abu gausite %(percentage)s%% papildomų greitų atsisiuntimų!"
@@ -3758,6 +3794,9 @@ msgstr "Po atsisiuntimo:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Atidaryti mūsų peržiūros programoje"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Visi parsiuntimo metodai turi tą patį failą ir turi būti saugus parsisiųsti, tačiau visada reikia būti atsargiam parsisiunčiant failus iš interneto. Pavyzdžiui, reguliariai atnaujinti savo programinę įrangą."
+
 msgid "page.md5.box.external_downloads"
 msgstr "rodyti išorinius atsisiuntimus"
 
@@ -3766,9 +3805,6 @@ msgstr "Išoriniai atsisiuntimai"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Jokių atsisiuntimų nerasta."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Visi parsiuntimo metodai turi tą patį failą ir turi būti saugus parsisiųsti, tačiau visada reikia būti atsargiam parsisiunčiant failus iš interneto. Pavyzdžiui, reguliariai atnaujinti savo programinę įrangą."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Dideliems failams rekomenduojame naudoti atsisiuntimo tvarkyklę, kad išvengtumėte trigdžių."
@@ -5952,34 +5988,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nepatikrinta"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Atsisiųsti"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Žurnalų straipsniai"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Skaitmeninė skolinimo paslauga"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metaduomenys"
-
-msgid "common.search.placeholder"
-msgstr "Pavadinimas, autorius, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Ieškoti"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Paieškos nustatymai"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Paieška"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -5990,16 +6000,39 @@ msgid "page.search.too_inaccurate"
 msgstr "Paieška užtruko per ilgai, todėl galite matyti netikslius rezultatus. Kartais padeda <a %(a_reload)s>puslapio perkrovimas</a>."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Rodyti"
+msgid "page.search.filters.order_by.header"
+msgstr "Rūšiuoti pagal"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Labiausiai atitinka"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Naujausia"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Sąrašas"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(leidimo metai)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Seniausia"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Didžiausia"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Lentelė"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(bylos dydis)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Mažiausia"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(atviro kodo)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Atsitiktinis"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6047,39 +6080,20 @@ msgid "page.search.filters.language.header"
 msgstr "Kalba"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Rūšiuoti pagal"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Labiausiai atitinka"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Naujausia"
+msgid "page.search.filters.display.header"
+msgstr "Rodyti"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(leidimo metai)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Seniausia"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Didžiausia"
+msgid "page.search.filters.display.list"
+msgstr "Sąrašas"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(bylos dydis)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Mažiausia"
+msgid "page.search.filters.display.table"
+msgstr "Lentelė"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(atviro kodo)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Atsitiktinis"
+msgid "page.search.submit"
+msgstr "Paieška"
 
 msgid "page.search.header.update_info"
 msgstr "Paieškos indeksas yra atnaujinamas kas mėnesį. Šiuo momentu jis yra iš %(last_data_refresh_date)s. Dėl daugiau techninės informacijos, atsidarykite %(link_open_tag)sduomenų rinkinių puslapį</a>."
@@ -6087,6 +6101,28 @@ msgstr "Paieškos indeksas yra atnaujinamas kas mėnesį. Šiuo momentu jis yra 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Norėdami tyrinėti paieškos indeksą pagal kodus, naudokite <a %(a_href)s>Kodo tyrinėtoją</a>."
+
+msgid "common.search.placeholder"
+msgstr "Pavadinimas, autorius, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Ieškoti"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Atsisiųsti"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Žurnalų straipsniai"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Skaitmeninė skolinimo paslauga"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metaduomenys"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6392,6 +6428,9 @@ msgstr "Renkame lėšų didžiausios komiksų šešėlinės bibliotekos <a href=
 msgid "layout.index.header.recent_downloads"
 msgstr "Naujausi parsisiuntimai:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Pradžia"
+
 msgid "layout.index.header.nav.search"
 msgstr "Ieškoti"
 
@@ -6399,20 +6438,11 @@ msgstr "Ieškoti"
 msgid "layout.index.header.nav.faq"
 msgstr "DUK"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Tobulinti metaduomenis"
+msgid "layout.index.header.nav.account"
+msgstr "Paskyra"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Savanorystė ir atlyginimai"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Duomenų rinkiniai"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torentai"
+msgid "layout.index.header.nav.login_register"
+msgstr "Prisijungti / Registruotis"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6422,43 +6452,42 @@ msgstr "Veikla"
 msgid "layout.index.header.nav.codes"
 msgstr "Koduotės tyrinėtojas"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Duomenų rinkiniai"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torentai"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM duomenys"
 
-msgid "layout.index.header.nav.home"
-msgstr "Pradžia"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anos programa ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Versti ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Prisijungti / Registruotis"
-
-msgid "layout.index.header.nav.account"
-msgstr "Paskyra"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anos archyvas"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Susisiekti"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / autorinės teisės"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Išplėstinė"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Tobulinti metaduomenis"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Savanorystė ir atlyginimai"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Versti ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anos programa ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Saugumas"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / autorinės teisės"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Alternatyvos"
@@ -7055,4 +7084,13 @@ msgstr "Kitas"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Pasirinkimas %(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anos archyvas"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Išplėstinė"
 

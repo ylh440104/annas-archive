@@ -1820,6 +1820,45 @@ msgstr "আমরা দেখতে অপেক্ষা করতে পা�
 msgid "blog.all-isbns.signature"
 msgstr "- আন্না এবং দল (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "আন্নার আর্কাইভ কন্টেইনারস (AAC): বিশ্বের বৃহত্তম ছায়া গ্রন্থাগার থেকে রিলিজগুলি মানকরণ করা"
@@ -4103,16 +4142,13 @@ msgstr "<strong>🚀 দ্রুত ডাউনলোড</strong> আপনি
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 দ্রুত ডাউনলোড</strong> আপনি সম্প্রতি এই ফাইলটি ডাউনলোড করেছেন। লিঙ্কগুলি কিছু সময়ের জন্য বৈধ থাকে।"
 
-msgid "page.md5.box.download.option"
-msgstr "অপশন #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(দর্শকে খুলুন)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(কোনও পুনঃনির্দেশ নয়)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(দর্শকে খুলুন)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4146,6 +4182,9 @@ msgstr "ডাউনলোড করার পর:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "আমাদের দর্শকে খুলুন"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "সমস্ত আয়না একই ফাইল পরিবেশন করে, এবং ব্যবহার করা নিরাপদ হওয়া উচিত। এটি বলেছে, ইন্টারনেট থেকে ফাইল ডাউনলোড করার সময় সর্বদা সতর্ক থাকুন। উদাহরণস্বরূপ, আপনার ডিভাইসগুলিকে আপডেট রাখতে ভুলবেন না।"
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "বাহ্যিক ডাউনলোড দেখান"
@@ -4156,9 +4195,6 @@ msgstr "বাহ্যিক ডাউনলোড"
 
 msgid "page.md5.box.download.no_found"
 msgstr "কোনো ডাউনলোড পাওয়া যায়নি।"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "সমস্ত আয়না একই ফাইল পরিবেশন করে, এবং ব্যবহার করা নিরাপদ হওয়া উচিত। এটি বলেছে, ইন্টারনেট থেকে ফাইল ডাউনলোড করার সময় সর্বদা সতর্ক থাকুন। উদাহরণস্বরূপ, আপনার ডিভাইসগুলিকে আপডেট রাখতে ভুলবেন না।"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6512,32 +6548,9 @@ msgstr "বর্জন করুন"
 msgid "page.search.icon.unchecked"
 msgstr "অপরীক্ষিত"
 
-msgid "page.search.tabs.download"
-msgstr "ডাউনলোড"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "জার্নাল প্রবন্ধ"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "ডিজিটাল লেন্ডিং"
-
-msgid "page.search.tabs.metadata"
-msgstr "উপতথ্য"
-
-msgid "common.search.placeholder"
-msgstr "অনুসন্ধান শিরোনাম, লেখক, ভাষা, ফাইলের ধরন, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "অনুসন্ধান করুন"
-
 #, fuzzy
 msgid "page.search.search_settings"
 msgstr "সার্চ সেটিংস"
-
-msgid "page.search.submit"
-msgstr "অনুসন্ধান"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6548,16 +6561,38 @@ msgid "page.search.too_inaccurate"
 msgstr "অনুসন্ধানটি অনেক সময় নিয়েছে, যার মানে আপনি ভুল ফলাফল দেখতে পারেন। কখনও কখনও <a %(a_reload)s>পৃষ্ঠাটি পুনরায় লোড করা</a> সাহায্য করে।"
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "প্রদর্শন"
+msgid "page.search.filters.order_by.header"
+msgstr "ক্রম অনুসারে সাজান"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "সবচেয়ে প্রাসঙ্গিক"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "নবীনতম"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "তালিকা"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(প্রকাশনার বছর)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "প্রবীণতম"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "বৃহত্তম"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ফাইল আকার)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "ক্ষুদ্রতম"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "তালিকা"
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(ওপেন সোর্সড)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "এলোমেলো"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6602,38 +6637,19 @@ msgid "page.search.filters.language.header"
 msgstr "ভাষা"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "ক্রম অনুসারে সাজান"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "সবচেয়ে প্রাসঙ্গিক"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "নবীনতম"
+msgid "page.search.filters.display.header"
+msgstr "প্রদর্শন"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(প্রকাশনার বছর)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "প্রবীণতম"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "বৃহত্তম"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ফাইল আকার)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "ক্ষুদ্রতম"
+msgid "page.search.filters.display.list"
+msgstr "তালিকা"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(ওপেন সোর্সড)"
+msgid "page.search.filters.display.table"
+msgstr "তালিকা"
 
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "এলোমেলো"
+msgid "page.search.submit"
+msgstr "অনুসন্ধান"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6642,6 +6658,26 @@ msgstr "অনুসন্ধান সূচকটি মাসিক আপড
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "কোড দ্বারা অনুসন্ধান সূচক অন্বেষণ করতে, <a %(a_href)s>কোড এক্সপ্লোরার</a> ব্যবহার করুন।"
+
+msgid "common.search.placeholder"
+msgstr "অনুসন্ধান শিরোনাম, লেখক, ভাষা, ফাইলের ধরন, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "অনুসন্ধান করুন"
+
+msgid "page.search.tabs.download"
+msgstr "ডাউনলোড"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "জার্নাল প্রবন্ধ"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "ডিজিটাল লেন্ডিং"
+
+msgid "page.search.tabs.metadata"
+msgstr "উপতথ্য"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6950,6 +6986,9 @@ msgstr "আমরা বিশ্বের বৃহত্তম কমিক্
 msgid "layout.index.header.recent_downloads"
 msgstr "সাম্প্রতিক ডাউনলোডসমূহ:"
 
+msgid "layout.index.header.nav.home"
+msgstr "মূলপাতা"
+
 msgid "layout.index.header.nav.search"
 msgstr "অনুসন্ধান করুন"
 
@@ -6957,19 +6996,11 @@ msgstr "অনুসন্ধান করুন"
 msgid "layout.index.header.nav.faq"
 msgstr "প্রায়শই জিজ্ঞাসিত প্রশ্নাবলী"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "মেটাডেটা উন্নত করুন"
+msgid "layout.index.header.nav.account"
+msgstr "একাউন্ট"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "স্বেচ্ছাসেবা ও বাউন্টি"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "ডেটাসেট"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "টরেন্ট"
+msgid "layout.index.header.nav.login_register"
+msgstr "লগ ইন / নতুন নিবন্ধন"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6979,43 +7010,41 @@ msgstr "কার্যকলাপ"
 msgid "layout.index.header.nav.codes"
 msgstr "কোডস এক্সপ্লোরার"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "ডেটাসেট"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "টরেন্ট"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM ডেটা"
 
-msgid "layout.index.header.nav.home"
-msgstr "মূলপাতা"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "অ্যানাজ সফটওয়্যার ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "অনুবাদ করা ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "লগ ইন / নতুন নিবন্ধন"
-
-msgid "layout.index.header.nav.account"
-msgstr "একাউন্ট"
-
-msgid "layout.index.footer.list1.header"
-msgstr "আনার আর্কাইভ"
-
 msgid "layout.index.footer.list2.header"
 msgstr "সাথেই থাকুন"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / কপিরাইট দাবি"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "রেডিট"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "উন্নত"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "মেটাডেটা উন্নত করুন"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "স্বেচ্ছাসেবা ও বাউন্টি"
+
+msgid "layout.index.header.nav.translate"
+msgstr "অনুবাদ করা ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "অ্যানাজ সফটওয়্যার ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "নিরাপত্তা"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / কপিরাইট দাবি"
 
 msgid "layout.index.footer.list3.header"
 msgstr "বিকল্প"
@@ -7633,4 +7662,13 @@ msgstr "পরবর্তী"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "টেলিগ্রাম"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "অপশন #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "আনার আর্কাইভ"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "উন্নত"
 

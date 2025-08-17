@@ -1932,6 +1932,45 @@ msgstr "Hatuwezi kusubiri kuona unachokuja nacho. Bahati njema!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna na timu (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Makontena ya Kumbukumbu ya Anna (AAC): kusanifisha matoleo kutoka maktaba kubwa zaidi ya kivuli duniani"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Upakuaji wa haraka</strong> Umeipakua faili hii hivi karibuni. Viungo vinabaki halali kwa muda."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Chaguo #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(fungua katika kionyeshi)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(hakuna kuelekeza upya)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(fungua katika kionyeshi)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Fungua katika kionyeshi chetu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Chaguzi zote za upakuaji zina faili sawa, na zinapaswa kuwa salama kutumia. Hata hivyo, kuwa mwangalifu kila wakati unapopakua faili kutoka kwenye mtandao, hasa kutoka kwenye tovuti za nje za Anna’s Archive. Kwa mfano, hakikisha vifaa vyako vimesasishwa."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "onyesha upakuaji wa nje"
 
@@ -4315,10 +4354,6 @@ msgstr "Upakuaji wa nje"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Hakuna upakuaji uliopatikana."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Chaguzi zote za upakuaji zina faili sawa, na zinapaswa kuwa salama kutumia. Hata hivyo, kuwa mwangalifu kila wakati unapopakua faili kutoka kwenye mtandao, hasa kutoka kwenye tovuti za nje za Anna’s Archive. Kwa mfano, hakikisha vifaa vyako vimesasishwa."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Haijakaguliwa"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Pakua"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Makala za jarida"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Ukopeshaji wa Kidijitali"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Kichwa, mwandishi, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Tafuta"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Mipangilio ya utafutaji"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Tafuta"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Utafutaji umechukua muda mrefu, ambayo inamaanisha unaweza kuona matokeo yasiyo sahihi. Wakati mwingine <a %(a_reload)s>kupakia upya</a> ukurasa husaidia."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Onyesha"
+msgid "page.search.filters.order_by.header"
+msgstr "Panga kwa"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Orodha"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Inayohusiana zaidi"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Jedwali"
+msgid "page.search.filters.sorting.newest"
+msgstr "Mpya zaidi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(mwaka wa kuchapishwa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Ya zamani zaidi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Kubwa zaidi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(saizi ya faili)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Ndogo zaidi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(iliyowekwa wazi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Nasibu"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Lugha"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Panga kwa"
+msgid "page.search.filters.display.header"
+msgstr "Onyesha"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Inayohusiana zaidi"
+msgid "page.search.filters.display.list"
+msgstr "Orodha"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Mpya zaidi"
+msgid "page.search.filters.display.table"
+msgstr "Jedwali"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(mwaka wa kuchapishwa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Ya zamani zaidi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Kubwa zaidi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(saizi ya faili)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Ndogo zaidi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(iliyowekwa wazi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Nasibu"
+msgid "page.search.submit"
+msgstr "Tafuta"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Kielezo cha utafutaji kinasasishwa kila mwezi. Hivi sasa kinajumuisha ma
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Ili kuchunguza faharasa ya utafutaji kwa kutumia misimbo, tumia <a %(a_href)s>Mchunguzi wa Msimbo</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Kichwa, mwandishi, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Tafuta"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Pakua"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Makala za jarida"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Ukopeshaji wa Kidijitali"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Upakuaji wa hivi karibuni:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Nyumbani"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Tafuta"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Maswali Yanayoulizwa Mara kwa Mara"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Boresha metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akaunti"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Kujitolea & Zawadi"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torenti"
+msgid "layout.index.header.nav.login_register"
+msgstr "Ingia / Jisajili"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Mtafiti wa Nambari"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torenti"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Takwimu za LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Nyumbani"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Programu ya Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tafsiri ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Ingia / Jisajili"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Akaunti"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Arki za Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Kaa katika mawasiliano"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / madai ya hakimiliki"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Pepe"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Boresha metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Kujitolea & Zawadi"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tafsiri ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Programu ya Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Usalama"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / madai ya hakimiliki"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Ifuatayo"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Chaguo #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Arki za Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Pepe"
 

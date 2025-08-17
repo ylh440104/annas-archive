@@ -1932,6 +1932,45 @@ msgstr "Non possumus exspectare quid excogitaveris. Bonam fortunam!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna et turma (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annae Archivum Containera (AAC): emissiones ex maxima bibliotheca umbrae mundi standardizans"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Celeres detractiones</strong> Hunc fasciculum nuper detraxisti. Nexus manent validi per aliquod tempus."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Optio #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(apere in visore)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nulla redirectio)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(apere in visore)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Aperire in nostro visore"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Omnes optiones downloadii idem fasciculum habent, et tutum esse debent ad usum. Id dictum, semper cave cum fasciculos ex interrete downloadas, praesertim ex locis externis ad Archivum Annae. Exempli gratia, cura ut machinas tuas renovatas habeas."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "ostende descensiones externas"
 
@@ -4315,10 +4354,6 @@ msgstr "Externa downloadia"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nulla downloadia inventa."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Omnes optiones downloadii idem fasciculum habent, et tutum esse debent ad usum. Id dictum, semper cave cum fasciculos ex interrete downloadas, praesertim ex locis externis ad Archivum Annae. Exempli gratia, cura ut machinas tuas renovatas habeas."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Non inspectum"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Deponere"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Articuli ephemeridum"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Mutuum Digitalis"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titulus, auctor, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Quaerere"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Optiones quaerendi"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Quaerere"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Quaestio nimis diu duravit, quod significat te videre posse eventus inaccuratos. Interdum <a %(a_reload)s>reloading</a> paginae adiuvat."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Display"
+msgid "page.search.filters.order_by.header"
+msgstr "Ordina per"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Index"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Maxime pertinens"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabula"
+msgid "page.search.filters.sorting.newest"
+msgstr "Novissimum"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(annus publicationis)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Antiquissimum"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Maximus"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(magnitudo fasciculi)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Minimus"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(fons apertus)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Fortuitus"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Lingua"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Ordina per"
+msgid "page.search.filters.display.header"
+msgstr "Display"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Maxime pertinens"
+msgid "page.search.filters.display.list"
+msgstr "Index"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Novissimum"
+msgid "page.search.filters.display.table"
+msgstr "Tabula"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(annus publicationis)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Antiquissimum"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Maximus"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(magnitudo fasciculi)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Minimus"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(fons apertus)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Fortuitus"
+msgid "page.search.submit"
+msgstr "Quaerere"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Index quaestionis mensibus renovatur. Nunc comprehendit inscriptiones us
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Ad explorandum indicem quaestionis per codices, utere <a %(a_href)s>Exploratore Codicum</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titulus, auctor, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Quaerere"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Deponere"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Articuli ephemeridum"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Mutuum Digitalis"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Recentes downloadia:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Domus"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Quaerere"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metadata emendare"
+msgid "layout.index.header.nav.account"
+msgstr "Rationem"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Voluntariatus & Praemia"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrentes"
+msgid "layout.index.header.nav.login_register"
+msgstr "Coniungere / Registrare"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codices Explorator"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrentes"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Domus"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Software Annae ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Translate ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Coniungere / Registrare"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Rationem"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Archivum Annae"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "In tactu mane"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / iura auctorum"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Provectus"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metadata emendare"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Voluntariatus & Praemia"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Translate ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Software Annae ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Securitas"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / iura auctorum"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Proximus"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Optio #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Archivum Annae"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Provectus"
 

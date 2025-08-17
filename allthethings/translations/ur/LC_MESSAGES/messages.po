@@ -1929,6 +1929,45 @@ msgstr "ہم یہ دیکھنے کے لیے بے تاب ہیں کہ آپ کیا �
 msgid "blog.all-isbns.signature"
 msgstr "- انا اور ٹیم (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "آنا کا آرکائیو کنٹینرز (AAC): دنیا کی سب سے بڑی شیڈو لائبریری سے ریلیزز کو معیاری بنانا"
@@ -4231,16 +4270,13 @@ msgstr "<strong>🚀 تیز ڈاؤنلوڈز</strong> آپ نے آج کے لیے
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 تیز ڈاؤن لوڈز</strong> آپ نے حال ہی میں یہ فائل ڈاؤن لوڈ کی ہے۔ لنکس کچھ دیر کے لیے درست رہتے ہیں۔"
 
-msgid "page.md5.box.download.option"
-msgstr "اختیار #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(ناظر میں کھولیں)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(کوئی ری ڈائریکٹ نہیں)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(ناظر میں کھولیں)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4274,6 +4310,9 @@ msgstr "ڈاؤن لوڈ کرنے کے بعد:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "ہمارے ناظر میں کھولیں"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "ڈاؤنلوڈ کے دئے گئے تمام طریقہ کار محفوظ ہیں۔ تاہم، انٹرنیٹ سے فائلز ڈاؤنلوڈ کرتے وقت ہمیشہ احتیاط برتیں۔ مثلاً، اپنی ڈیوائس کو اپڈیٹ رکھیں۔"
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "بیرونی ڈاؤن لوڈز دکھائیں"
@@ -4285,9 +4324,6 @@ msgstr "بیرونی ڈاؤن لوڈز"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "کوئی ڈاؤن لوڈ نہیں ملا۔"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "ڈاؤنلوڈ کے دئے گئے تمام طریقہ کار محفوظ ہیں۔ تاہم، انٹرنیٹ سے فائلز ڈاؤنلوڈ کرتے وقت ہمیشہ احتیاط برتیں۔ مثلاً، اپنی ڈیوائس کو اپڈیٹ رکھیں۔"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6660,34 +6696,8 @@ msgid "page.search.icon.unchecked"
 msgstr "غیر چیک شدہ"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "ڈاؤن لوڈ کریں"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "جرنل مضامین"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "ڈیجیٹل قرضہ"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "میٹا ڈیٹا"
-
-msgid "common.search.placeholder"
-msgstr "نام کتاب، مصنف، ‫DOI‏، ‫ISBN‏، MD5، …"
-
-msgid "common.search.submit"
-msgstr "تلاش"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "تلاش کی ترتیبات"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "تلاش کریں"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6698,16 +6708,39 @@ msgid "page.search.too_inaccurate"
 msgstr "تلاش میں زیادہ وقت لگ گیا، جس کا مطلب ہے کہ آپ کو غیر درست نتائج نظر آ سکتے ہیں۔ کبھی کبھی <a %(a_reload)s>صفحہ دوبارہ لوڈ کرنا</a> مددگار ثابت ہوتا ہے۔"
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "ڈسپلے"
+msgid "page.search.filters.order_by.header"
+msgstr "ترتیب دیں"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "موزوں ترین"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "تازہ ترین"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "فہرست"
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(اشاعت کا سال)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "قدیم ترین"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "سب سے بڑا"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "جدول"
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(فائل سائز)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "سب سے چھوٹا"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(اوپن سورسڈ)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "بے ترتیب"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6755,39 +6788,20 @@ msgid "page.search.filters.language.header"
 msgstr "زبان"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "ترتیب دیں"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "موزوں ترین"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "تازہ ترین"
+msgid "page.search.filters.display.header"
+msgstr "ڈسپلے"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(اشاعت کا سال)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "قدیم ترین"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "سب سے بڑا"
+msgid "page.search.filters.display.list"
+msgstr "فہرست"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(فائل سائز)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "سب سے چھوٹا"
+msgid "page.search.filters.display.table"
+msgstr "جدول"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(اوپن سورسڈ)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "بے ترتیب"
+msgid "page.search.submit"
+msgstr "تلاش کریں"
 
 msgid "page.search.header.update_info"
 msgstr "سرچ انڈیکس ہر ماہ اپڈیٹ کیا جاتا ہے۔ اِس وقت اس میں ‫%(last_data_refresh_date)s‏ تک کا مواد موجود ہے۔ مزید تکنیکی تفصیلات کیلئے ‫%(link_open_tag)s‏ڈیٹاسیٹ کا صفحہ‫</a>‏ دیکھیں۔"
@@ -6795,6 +6809,28 @@ msgstr "سرچ انڈیکس ہر ماہ اپڈیٹ کیا جاتا ہے۔ اِس
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "کوڈز کے ذریعے سرچ انڈیکس کو دریافت کرنے کے لیے، <a %(a_href)s>Codes Explorer</a> استعمال کریں۔"
+
+msgid "common.search.placeholder"
+msgstr "نام کتاب، مصنف، ‫DOI‏، ‫ISBN‏، MD5، …"
+
+msgid "common.search.submit"
+msgstr "تلاش"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "ڈاؤن لوڈ کریں"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "جرنل مضامین"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "ڈیجیٹل قرضہ"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "میٹا ڈیٹا"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7104,6 +7140,10 @@ msgstr "ہم دنیا کی سب سے بڑی کامکس شیڈو لائبریری
 msgid "layout.index.header.recent_downloads"
 msgstr "حالیہ ڈاؤن لوڈز:"
 
+#, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "مرکزی صفحہ"
+
 msgid "layout.index.header.nav.search"
 msgstr "تلاش"
 
@@ -7112,19 +7152,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "عمومی سوالات"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "میٹا ڈیٹا بہتر کریں"
+msgid "layout.index.header.nav.account"
+msgstr "اکاؤنٹ"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "رضاکارانہ خدمات اور انعامات"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "ڈیٹاسیٹ"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "ٹورینٹس"
+msgid "layout.index.header.nav.login_register"
+msgstr "لاگ ان / رجسٹر کریں"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7134,48 +7167,44 @@ msgstr "سرگرمی"
 msgid "layout.index.header.nav.codes"
 msgstr "کوڈز ایکسپلورر"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "ڈیٹاسیٹ"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "ٹورینٹس"
+
 #, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM ڈیٹا"
 
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "مرکزی صفحہ"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "اینا کا سافٹویئر ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "ترجمہ کریں ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "لاگ ان / رجسٹر کریں"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "اکاؤنٹ"
-
-msgid "layout.index.footer.list1.header"
-msgstr "ایناز آرکائیو"
-
 msgid "layout.index.footer.list2.header"
 msgstr "رابطے میں رہئے"
-
-#, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / کاپی رائٹ دعوے"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "ریڈِٹ"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "ایڈوانسڈ"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "میٹا ڈیٹا بہتر کریں"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "رضاکارانہ خدمات اور انعامات"
+
+msgid "layout.index.header.nav.translate"
+msgstr "ترجمہ کریں ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "اینا کا سافٹویئر ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "سیکیورٹی"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / کاپی رائٹ دعوے"
 
 msgid "layout.index.footer.list3.header"
 msgstr "متبادلات"
@@ -7793,4 +7822,13 @@ msgstr "اگلا"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "ٹیلی گرام"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "اختیار #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "ایناز آرکائیو"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "ایڈوانسڈ"
 

@@ -1932,6 +1932,45 @@ msgstr "Mēs nevaram sagaidīt, ko jūs izdomāsiet. Veiksmi!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna un komanda (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annas Arhīva Konteineri (AAC): pasaules lielākās ēnu bibliotēkas izlaidumu standartizēšana"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Ātras lejupielādes</strong> Jūs nesen lejupielādējāt šo failu. Saites paliek derīgas kādu laiku."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opcija #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(atvērt skatītājā)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nav bez novirzīšanas)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(atvērt skatītājā)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Atvērt mūsu skatītājā"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Visas lejupielādes iespējas satur to pašu failu un būtu drošas lietošanai. Tomēr vienmēr esiet piesardzīgi, lejupielādējot failus no interneta, īpaši no vietnēm ārpus Annas Arhīva. Piemēram, pārliecinieties, ka jūsu ierīces ir atjauninātas."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "rādīt ārējās lejupielādes"
 
@@ -4315,10 +4354,6 @@ msgstr "Ārējas lejupielādes"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nav atrastas lejupielādes."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Visas lejupielādes iespējas satur to pašu failu un būtu drošas lietošanai. Tomēr vienmēr esiet piesardzīgi, lejupielādējot failus no interneta, īpaši no vietnēm ārpus Annas Arhīva. Piemēram, pārliecinieties, ka jūsu ierīces ir atjauninātas."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6704,36 +6739,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Nepārbaudīts"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Lejupielādēt"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Žurnālu raksti"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digitālā aizdošana"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadati"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Nosaukums, autors, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Meklēt"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Meklēšanas iestatījumi"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Meklēt"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6744,16 +6751,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Meklēšana aizņēma pārāk ilgu laiku, kas nozīmē, ka rezultāti var būt neprecīzi. Dažreiz <a %(a_reload)s>lapas pārlādēšana</a> palīdz."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Parādīt"
+msgid "page.search.filters.order_by.header"
+msgstr "Kārtot pēc"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Saraksts"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Visatbilstošākais"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabula"
+msgid "page.search.filters.sorting.newest"
+msgstr "Jaunākie"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(publicēšanas gads)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Vecākie"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Lielākie"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(faila izmērs)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Mazākie"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(atvērtais kods)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Nejauši"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6804,44 +6839,20 @@ msgid "page.search.filters.language.header"
 msgstr "Valoda"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Kārtot pēc"
+msgid "page.search.filters.display.header"
+msgstr "Parādīt"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Visatbilstošākais"
+msgid "page.search.filters.display.list"
+msgstr "Saraksts"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Jaunākie"
+msgid "page.search.filters.display.table"
+msgstr "Tabula"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(publicēšanas gads)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Vecākie"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Lielākie"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(faila izmērs)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Mazākie"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(atvērtais kods)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Nejauši"
+msgid "page.search.submit"
+msgstr "Meklēt"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6850,6 +6861,30 @@ msgstr "Meklēšanas indekss tiek atjaunināts katru mēnesi. Pašlaik tas ietve
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Lai izpētītu meklēšanas indeksu pēc kodiem, izmantojiet <a %(a_href)s>Kodu izpētītāju</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Nosaukums, autors, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Meklēt"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Lejupielādēt"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Žurnālu raksti"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digitālā aizdošana"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadati"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7168,6 +7203,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Nesenās lejupielādes:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Sākums"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Meklēt"
 
@@ -7176,20 +7215,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "BUJ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Uzlabot metadatus"
+msgid "layout.index.header.nav.account"
+msgstr "Konts"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Brīvprātīgie un atlīdzības"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datu kopas"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrenti"
+msgid "layout.index.header.nav.login_register"
+msgstr "Pieteikties / Reģistrēties"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7200,52 +7231,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kodu izpēte"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datu kopas"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrenti"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM dati"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Sākums"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annas Programmatūra ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tulkot ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Pieteikties / Reģistrēties"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Konts"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annas Arhīvs"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Sazinieties ar mums"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / autortiesību prasības"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Paplašināts"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Uzlabot metadatus"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Brīvprātīgie un atlīdzības"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tulkot ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annas Programmatūra ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Drošība"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / autortiesību prasības"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7445,4 +7472,13 @@ msgstr "Nākamais"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opcija #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annas Arhīvs"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Paplašināts"
 

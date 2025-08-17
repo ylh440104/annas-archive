@@ -1932,6 +1932,45 @@ msgstr "Ntitwihanganira kubona ibyo uzakora. Amahirwe masa!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna n'itsinda (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Ibikoresho bya Anna’s Archive (AAC): gushyira ku murongo ibyo dusohora mu isomero rinini ry'ibanga ku isi"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Kwihuta mu gukuramo inyandiko</strong> Wakuyemo iyi dosiye vuba aha. Amahugurwa aracyakomeza kuba akora igihe kirekire."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Amahitamo #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(fungura mu mwirebera)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ntabwo yoherejwe)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(fungura mu mwirebera)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Fungura mu mwirebera wacu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Amahitamo yose yo gukuramo afite dosiye imwe, kandi bikwiye kuba bifite umutekano. Ibyo bivuze ko, ugomba kwitonda igihe ukura dosiye kuri interineti, cyane cyane ku mbuga ziri hanze ya Anna’s Archive. Urugero, jya wibuka kuvugurura ibikoresho byawe."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "erekana gukuramo hanze"
 
@@ -4315,10 +4354,6 @@ msgstr "Kohereza hanze"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Nta byo gukuraho byabonetse."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Amahitamo yose yo gukuramo afite dosiye imwe, kandi bikwiye kuba bifite umutekano. Ibyo bivuze ko, ugomba kwitonda igihe ukura dosiye kuri interineti, cyane cyane ku mbuga ziri hanze ya Anna’s Archive. Urugero, jya wibuka kuvugurura ibikoresho byawe."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Ntabigenzuwe"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Kuramo"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Inyandiko z’inyandiko"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Gutiza Digital"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Umutwe, umwanditsi, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Shakisha"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Ibyifuzo by’ubushakashatsi"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Shakisha"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Gushakisha byafashe igihe kirekire, bivuze ko ushobora kubona ibisubizo bitari byo. Rimwe na rimwe <a %(a_reload)s>gusubiramo</a> urupapuro birafasha."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Erekana"
+msgid "page.search.filters.order_by.header"
+msgstr "Tondeka hakurikijwe"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Urutonde"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Bihuye cyane"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Imbonerahamwe"
+msgid "page.search.filters.sorting.newest"
+msgstr "Bishya"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(umwaka w’itangwa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Byakera"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Binini"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ingano y'inyandiko)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Bito"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(bisohotse ku mugaragaro)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Ibihurizo"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Ururimi"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Tondeka hakurikijwe"
+msgid "page.search.filters.display.header"
+msgstr "Erekana"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Bihuye cyane"
+msgid "page.search.filters.display.list"
+msgstr "Urutonde"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Bishya"
+msgid "page.search.filters.display.table"
+msgstr "Imbonerahamwe"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(umwaka w’itangwa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Byakera"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Binini"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ingano y'inyandiko)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Bito"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(bisohotse ku mugaragaro)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Ibihurizo"
+msgid "page.search.submit"
+msgstr "Shakisha"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Urutonde rw’ibishakishwa ruvugururwa buri kwezi. Ubu rufite inyandiko 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kugira ngo usuzume urutonde rw'ubushakashatsi ukoresheje amacode, kanda kuri <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Umutwe, umwanditsi, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Shakisha"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Kuramo"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Inyandiko z’inyandiko"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Gutiza Digital"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Ibikururwa biheruka:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Ahabanza"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Shakisha"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Ibibazo Bikunze Kubazwa"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Kunoza amakuru"
+msgid "layout.index.header.nav.account"
+msgstr "Konti"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Gukorera bushake & Ibihembo"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Injira / Iyandikishe"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Umushakashatsi w’Amakode"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Amakuru ya LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Ahabanza"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Porogaramu ya Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Hindura ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Injira / Iyandikishe"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Konti"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Ububiko bwa Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Guma mu makuru"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / ibirego by'uburenganzira"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Byimbitse"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Kunoza amakuru"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Gukorera bushake & Ibihembo"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Hindura ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Porogaramu ya Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Umutekano"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / ibirego by'uburenganzira"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7440,4 +7467,13 @@ msgstr "Ibikurikira"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Amahitamo #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Ububiko bwa Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Byimbitse"
 

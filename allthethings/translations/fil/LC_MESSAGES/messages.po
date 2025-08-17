@@ -1736,6 +1736,45 @@ msgstr "Hindi na kami makapaghintay na makita kung ano ang iyong maiisip. Good l
 msgid "blog.all-isbns.signature"
 msgstr "- Anna at ang koponan (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Mga Container ng Arkibo ni Anna (AAC): pag-standardize ng mga release mula sa pinakamalaking shadow library sa mundo"
@@ -4060,16 +4099,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Mabilis na pag-download</strong> Na-download mo na ang file na ito kamakailan. Mananatiling valid ang mga link nang ilang sandali."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Opsyon #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(buksan sa viewer)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(walang pag-redirect)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(buksan sa viewer)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4104,6 +4139,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Buksan sa aming viewer"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ang lahat ng mga opsyon sa pag-download ay may parehong file, at dapat ligtas gamitin. Gayunpaman, palaging mag-ingat kapag nagda-download ng mga file mula sa internet, lalo na mula sa mga site na panlabas sa Anna’s Archive. Halimbawa, tiyaking palaging updated ang iyong mga device."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "ipakita ang mga panlabas na pag-download"
 
@@ -4114,10 +4153,6 @@ msgstr "Panlabas na pag-download"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Walang nahanap na pag-download."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ang lahat ng mga opsyon sa pag-download ay may parehong file, at dapat ligtas gamitin. Gayunpaman, palaging mag-ingat kapag nagda-download ng mga file mula sa internet, lalo na mula sa mga site na panlabas sa Anna’s Archive. Halimbawa, tiyaking palaging updated ang iyong mga device."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6288,29 +6323,8 @@ msgstr "Huwag isama"
 msgid "page.search.icon.unchecked"
 msgstr "Hindi pa nasusuri"
 
-msgid "page.search.tabs.download"
-msgstr "I-download"
-
-msgid "page.search.tabs.journals"
-msgstr "Mga artikulo sa journal"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Lending"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "Pamagat, may-akda, DOI, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Maghanap"
-
 msgid "page.search.search_settings"
 msgstr "Mga setting ng paghahanap"
-
-msgid "page.search.submit"
-msgstr "Maghanap"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Masyadong matagal ang paghahanap, na karaniwan para sa malawak na mga query. Maaaring hindi tumpak ang bilang ng mga filter."
@@ -6318,17 +6332,36 @@ msgstr "Masyadong matagal ang paghahanap, na karaniwan para sa malawak na mga qu
 msgid "page.search.too_inaccurate"
 msgstr "Masyadong matagal ang paghahanap, na nangangahulugang maaaring hindi tumpak ang mga resulta. Minsan nakakatulong ang <a %(a_reload)s>pag-reload</a> ng pahina."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Ipakita"
+msgid "page.search.filters.order_by.header"
+msgstr "Ayusin ayon sa"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Pinaka-nauugnay"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Pinakabago"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(taon ng publikasyon)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Pinakamatanda"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Pinakamalaki"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(laki ng file)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Pinakamaliit"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(bukas na pinagmulan)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Listahan"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Talaan"
+msgid "page.search.filters.sorting.random"
+msgstr "Random"
 
 msgid "page.search.advanced.header"
 msgstr "Advanced"
@@ -6366,36 +6399,20 @@ msgstr "kinuha at open-source ng AA"
 msgid "page.search.filters.language.header"
 msgstr "Wika"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Ayusin ayon sa"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Pinaka-nauugnay"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Pinakabago"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(taon ng publikasyon)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Pinakamatanda"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Pinakamalaki"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(laki ng file)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Pinakamaliit"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(bukas na pinagmulan)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Ipakita"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Random"
+msgid "page.search.filters.display.list"
+msgstr "Listahan"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Talaan"
+
+msgid "page.search.submit"
+msgstr "Maghanap"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6403,6 +6420,24 @@ msgstr "Ina-update buwan-buwan ang search index. Sa kasalukuyan, kasama nito ang
 
 msgid "page.search.header.codes_explorer"
 msgstr "Upang tuklasin ang search index sa pamamagitan ng mga code, gamitin ang <a %(a_href)s>Codes Explorer</a>."
+
+msgid "common.search.placeholder"
+msgstr "Pamagat, may-akda, DOI, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Maghanap"
+
+msgid "page.search.tabs.download"
+msgstr "I-download"
+
+msgid "page.search.tabs.journals"
+msgstr "Mga artikulo sa journal"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Lending"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -6701,23 +6736,20 @@ msgstr "Nagsasagawa kami ng fundraiser para sa <a href=\"https://annas-blog.org/
 msgid "layout.index.header.recent_downloads"
 msgstr "Mga recent download:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Home"
+
 msgid "layout.index.header.nav.search"
 msgstr "Maghanap"
 
 msgid "layout.index.header.nav.faq"
 msgstr "Mga FAQ"
 
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Pagbutihin ang metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Account"
 
-msgid "layout.index.header.nav.volunteering"
-msgstr "Pagboboluntaryo at Mga Pabuya"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Mag-log in / Magrehistro"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6726,41 +6758,38 @@ msgstr "Aktibidad"
 msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-msgid "layout.index.header.nav.home"
-msgstr "Home"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Software ni Anna ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Isalin ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Mag-log in / Magrehistro"
-
-msgid "layout.index.header.nav.account"
-msgstr "Account"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Anna's Archive"
 
 msgid "layout.index.footer.list2.header"
 msgstr "Manatiling nakikipag-ugnayan"
 
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / mga reklamo sa copyright"
-
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
-msgid "layout.index.header.nav.advanced"
-msgstr "Advanced"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Pagbutihin ang metadata"
+
+msgid "layout.index.header.nav.volunteering"
+msgstr "Pagboboluntaryo at Mga Pabuya"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Isalin ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Software ni Anna ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Seguridad"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / mga reklamo sa copyright"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Mga Alternatibo"
@@ -6952,4 +6981,13 @@ msgstr "Susunod"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Opsyon #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna's Archive"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Advanced"
 

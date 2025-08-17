@@ -1610,6 +1610,45 @@ msgstr "我們迫不及待地想看看您會做出什麼。祝好運！"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna 和團隊 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "安娜的檔案容器（AAC）：標準化全球最大影子圖書館的發佈"
@@ -3839,16 +3878,13 @@ msgstr "您今天的快速下載已用完。"
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "您最近下載了這個檔案。連結將在一段時間內保持有效。"
 
-msgid "page.md5.box.download.option"
-msgstr "選擇 #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "（在查看器中打開）"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "（無重定向）"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "（在查看器中打開）"
 
 msgid "layout.index.header.banner.refer"
 msgstr "推薦朋友，您和您的朋友都可以獲得 %(percentage)s%% 獎勵快速下載！"
@@ -3877,6 +3913,9 @@ msgstr "下載後："
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "在我們的查看器中打開"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "所有鏡像都提供相同的文件，使用起來應該是安全的。 也就是說，下載文件時始終要小心。 例如，確保您的設備保持更新。"
+
 #, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "顯示外部下載"
@@ -3886,9 +3925,6 @@ msgstr "外部下載"
 
 msgid "page.md5.box.download.no_found"
 msgstr "未找到下載檔案。"
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "所有鏡像都提供相同的文件，使用起來應該是安全的。 也就是說，下載文件時始終要小心。 例如，確保您的設備保持更新。"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6170,29 +6206,8 @@ msgstr "排除"
 msgid "page.search.icon.unchecked"
 msgstr "未檢查"
 
-msgid "page.search.tabs.download"
-msgstr "下載"
-
-msgid "page.search.tabs.journals"
-msgstr "期刊文章"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "數位貸款"
-
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-msgid "common.search.placeholder"
-msgstr "SSID、DXID、搜索標題、作者、語言、文件類型、ISBN、MD5、……"
-
-msgid "common.search.submit"
-msgstr "搜索"
-
 msgid "page.search.search_settings"
 msgstr "搜尋設定"
-
-msgid "page.search.submit"
-msgstr "搜尋"
 
 msgid "page.search.too_long_broad_query"
 msgstr "搜尋時間太長，這對於廣泛的查詢來說很常見。過濾器計數可能不準確。"
@@ -6200,17 +6215,36 @@ msgstr "搜尋時間太長，這對於廣泛的查詢來說很常見。過濾器
 msgid "page.search.too_inaccurate"
 msgstr "搜尋時間太長，這意味著您可能會看到不準確的結果。有時<a %(a_reload)s>重新載入</a>頁面會有所幫助。"
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "顯示"
+msgid "page.search.filters.order_by.header"
+msgstr "訂購依據"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "最相關"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "最新"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(出版年份)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "最舊"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "最大"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "（檔案大小）"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "最小"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "（開源）"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "列表"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "表格"
+msgid "page.search.filters.sorting.random"
+msgstr "隨機"
 
 msgid "page.search.advanced.header"
 msgstr "進階"
@@ -6249,36 +6283,20 @@ msgstr "由安娜的檔案抓取並開源"
 msgid "page.search.filters.language.header"
 msgstr "語言"
 
-msgid "page.search.filters.order_by.header"
-msgstr "訂購依據"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "最相關"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "最新"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(出版年份)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "最舊"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "最大"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "（檔案大小）"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "最小"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "（開源）"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "顯示"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "隨機"
+msgid "page.search.filters.display.list"
+msgstr "列表"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "表格"
+
+msgid "page.search.submit"
+msgstr "搜尋"
 
 msgid "page.search.header.update_info"
 msgstr "檢索索引每月更新。目前它包含截至 %(last_data_refresh_date)s 的條目。欲了解更多技術信息，參見 %(link_open_tag)s數據集頁面</a>。"
@@ -6286,6 +6304,24 @@ msgstr "檢索索引每月更新。目前它包含截至 %(last_data_refresh_dat
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "要通過代碼探索搜索索引，請使用<a %(a_href)s>代碼探索器</a>。"
+
+msgid "common.search.placeholder"
+msgstr "SSID、DXID、搜索標題、作者、語言、文件類型、ISBN、MD5、……"
+
+msgid "common.search.submit"
+msgstr "搜索"
+
+msgid "page.search.tabs.download"
+msgstr "下載"
+
+msgid "page.search.tabs.journals"
+msgstr "期刊文章"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "數位貸款"
+
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 msgid "page.search.results.search_downloads"
 msgstr "在框中輸入內容以搜尋 %(count)s 個可直接下載檔案的目錄，我們<a %(a_preserve)s>永遠保留這些檔案</a>。"
@@ -6565,25 +6601,20 @@ msgstr "我們正在舉辦一個籌款活動，目的是為了<a href=\"https://
 msgid "layout.index.header.recent_downloads"
 msgstr "最近下載記錄："
 
+msgid "layout.index.header.nav.home"
+msgstr "家"
+
 msgid "layout.index.header.nav.search"
 msgstr "搜索"
 
 msgid "layout.index.header.nav.faq"
 msgstr "常见問題"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "改進元數據"
+msgid "layout.index.header.nav.account"
+msgstr "帳戶"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "志願服務與懸賞"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "數據集"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "种子"
+msgid "layout.index.header.nav.login_register"
+msgstr "登入 / 註冊"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6593,42 +6624,40 @@ msgstr "活動"
 msgid "layout.index.header.nav.codes"
 msgstr "代碼探索者"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "數據集"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "种子"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM 数据"
 
-msgid "layout.index.header.nav.home"
-msgstr "家"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "安娜的軟件 ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "翻譯 ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "登入 / 註冊"
-
-msgid "layout.index.header.nav.account"
-msgstr "帳戶"
-
-msgid "layout.index.footer.list1.header"
-msgstr "安娜的檔案"
-
 msgid "layout.index.footer.list2.header"
 msgstr "保持聯繫"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "數碼千禧年版權法案（DCMA） / 版權申索"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "進階"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "改進元數據"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "志願服務與懸賞"
+
+msgid "layout.index.header.nav.translate"
+msgstr "翻譯 ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "安娜的軟件 ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "安全"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "數碼千禧年版權法案（DCMA） / 版權申索"
 
 msgid "layout.index.footer.list3.header"
 msgstr "備擇方案"
@@ -7240,4 +7269,13 @@ msgstr "下一個"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "選擇 #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "安娜的檔案"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "進階"
 

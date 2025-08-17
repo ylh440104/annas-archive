@@ -1932,6 +1932,45 @@ msgstr "Við getum ekki beðið eftir að sjá hvað þú kemur með. Gangi þé
 msgid "blog.all-isbns.signature"
 msgstr "- Anna og liðið (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Gagnasöfn Önnu: staðla útgáfur frá stærsta skuggabókasafni heims"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Hraðar niðurhalanir</strong> Þú hefur nýlega hlaðið þessu skrá niður. Tenglar eru enn í gildi í einhvern tíma."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Valkostur #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(opna í skoðara)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(engin tilvísun)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(opna í skoðara)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Opna í skoðara okkar"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Allir niðurhalsvalkostir hafa sama skrá og ættu að vera öruggir í notkun. Það sagt, vertu alltaf varkár þegar þú hleður niður skrám af internetinu, sérstaklega frá síðum utan Söfnum Önnu. Til dæmis, vertu viss um að halda tækjunum þínum uppfærðum."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "sýna ytri niðurhal"
 
@@ -4315,10 +4354,6 @@ msgstr "Ytri niðurhöl"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Engar niðurhalanir fundust."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Allir niðurhalsvalkostir hafa sama skrá og ættu að vera öruggir í notkun. Það sagt, vertu alltaf varkár þegar þú hleður niður skrám af internetinu, sérstaklega frá síðum utan Söfnum Önnu. Til dæmis, vertu viss um að halda tækjunum þínum uppfærðum."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Óskoðað"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Sækja"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Tímaritsgreinar"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Stafræn útlán"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Lýsigögn"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titill, höfundur, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Leita"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Leitarstillingar"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Leita"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Leitin tók of langan tíma, sem þýðir að þú gætir séð ónákvæmar niðurstöður. Stundum hjálpar að <a %(a_reload)s>endurræsa</a> síðuna."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Birta"
+msgid "page.search.filters.order_by.header"
+msgstr "Raða eftir"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Listi"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Mest viðeigandi"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tafla"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nýjasta"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(útgáfuár)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Elst"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Stærst"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(skráarstærð)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Minnst"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(opinn hugbúnaður)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Handahófi"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Tungumál"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Raða eftir"
+msgid "page.search.filters.display.header"
+msgstr "Birta"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Mest viðeigandi"
+msgid "page.search.filters.display.list"
+msgstr "Listi"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Nýjasta"
+msgid "page.search.filters.display.table"
+msgstr "Tafla"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(útgáfuár)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Elst"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Stærst"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(skráarstærð)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Minnst"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(opinn hugbúnaður)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Handahófi"
+msgid "page.search.submit"
+msgstr "Leita"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Leitarvísitalan er uppfærð mánaðarlega. Hún inniheldur nú færslu
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Til að skoða leitarvísitöluna eftir kóðum, notaðu <a %(a_href)s>Kóða Skoðara</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titill, höfundur, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Leita"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Sækja"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Tímaritsgreinar"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Stafræn útlán"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Lýsigögn"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Nýleg niðurhöl:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Heim"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Leita"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Algengar spurningar"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Bæta við lýsigögnum"
+msgid "layout.index.header.nav.account"
+msgstr "Reikningur"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Sjálfboðaliðastarf & Verðlaun"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Skrá inn / Skráning"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kóða könnuður"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM gögn"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Heim"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Hugbúnaður Önnu ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Þýða ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Skrá inn / Skráning"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Reikningur"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Örkin hennar Önnu"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Vertu í sambandi"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / höfundarréttarkröfur"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Ítarlegt"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Bæta við lýsigögnum"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Sjálfboðaliðastarf & Verðlaun"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Þýða ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Hugbúnaður Önnu ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Öryggi"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / höfundarréttarkröfur"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Næst"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Valkostur #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Örkin hennar Önnu"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Ítarlegt"
 

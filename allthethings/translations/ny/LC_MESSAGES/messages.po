@@ -1932,6 +1932,45 @@ msgstr "Sitingadikire kuti tiwone zomwe mudzabweretse. Zabwino zonse!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna ndi gulu (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Zotengera za Anna’s Archive (AAC): kukhazikitsa kutulutsidwa kuchokera ku laibulale yayikulu kwambiri ya mthunzi padziko lonse"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Kutsitsa mwachangu</strong> Mwatenga fayilo iyi posachedwa. Maulalo akhalabe ogwira ntchito kwa nthawi yayitali."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Njira #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(tsegulani mu wowerenga)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(palibe kutumiza)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(tsegulani mu wowerenga)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Tsegulani mu wowerenga wathu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Zosankha zonse zotsitsa zili ndi fayilo yomweyo, ndipo ziyenera kukhala zotetezeka kugwiritsa ntchito. Komabe, khalani tcheru nthawi zonse mukamatsitsa mafayilo pa intaneti, makamaka kuchokera kumawebusaiti akunja kwa Archive ya Anna. Mwachitsanzo, onetsetsani kuti zida zanu zili zosinthidwa."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "onetsani kutsitsa kwakunja"
 
@@ -4315,10 +4354,6 @@ msgstr "Kutsitsa kunja"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Palibe zotsitsa zomwe zapezeka."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Zosankha zonse zotsitsa zili ndi fayilo yomweyo, ndipo ziyenera kukhala zotetezeka kugwiritsa ntchito. Komabe, khalani tcheru nthawi zonse mukamatsitsa mafayilo pa intaneti, makamaka kuchokera kumawebusaiti akunja kwa Archive ya Anna. Mwachitsanzo, onetsetsani kuti zida zanu zili zosinthidwa."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Osasankhidwa"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Tsitsani"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Nkhani za magazini"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Kubwereka kwa Digito"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Mutu, wolemba, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Sakani"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Zokonda zosakira"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Sakani"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Kusaka kunatenga nthawi yaitali, zomwe zikutanthauza kuti mungawone zotsatira zolakwika. Nthawi zina <a %(a_reload)s>kubwezeretsanso</a> tsamba kumathandiza."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Onetsani"
+msgid "page.search.filters.order_by.header"
+msgstr "Sanja ndi"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Mndandanda"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Zofunikira kwambiri"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tebulo"
+msgid "page.search.filters.sorting.newest"
+msgstr "Zatsopano"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(chaka chofalitsidwa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Zakale"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Zazikulu"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(kukula kwa fayilo)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Zazing'ono"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(zotseguka)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Zosiyanasiyana"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Chiyankhulo"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Sanja ndi"
+msgid "page.search.filters.display.header"
+msgstr "Onetsani"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Zofunikira kwambiri"
+msgid "page.search.filters.display.list"
+msgstr "Mndandanda"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Zatsopano"
+msgid "page.search.filters.display.table"
+msgstr "Tebulo"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(chaka chofalitsidwa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Zakale"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Zazikulu"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(kukula kwa fayilo)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Zazing'ono"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(zotseguka)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Zosiyanasiyana"
+msgid "page.search.submit"
+msgstr "Sakani"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Chizindikiro chosakira chimakonzedwa mwezi uliwonse. Pakali pano chimaph
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kuti mufufuze kachitidwe ka kachidindo, gwiritsani ntchito <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Mutu, wolemba, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Sakani"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Tsitsani"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Nkhani za magazini"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Kubwereka kwa Digito"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Zotsitsa zaposachedwa:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Home"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Sakani"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Konzani metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Akaunti"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Kudzipereka & Mphotho"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Lowani / Lembetsani"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Codes Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Home"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Mapulogalamu a Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Tanthauzirani ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Lowani / Lembetsani"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Akaunti"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Chikwatu cha Anna"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Khalani olumikizidwa"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / zonena za ufulu wa olemba"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Zapamwamba"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Konzani metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Kudzipereka & Mphotho"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Tanthauzirani ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Mapulogalamu a Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Chitetezo"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / zonena za ufulu wa olemba"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Yotsatira"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Njira #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Chikwatu cha Anna"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Zapamwamba"
 

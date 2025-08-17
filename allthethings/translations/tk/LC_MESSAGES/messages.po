@@ -1932,6 +1932,45 @@ msgstr "Näme bilen çykjakdygyňyzy görmek üçin sabyrsyzlyk bilen garaşýar
 msgid "blog.all-isbns.signature"
 msgstr "- Anna we topar (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna Arhiwi Konteýnerleri (AAC): dünýäniň iň uly kölege kitaphanasynyň neşirlerini standartlaşdyrmak"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Çalt göçürip almak</strong> Bu faýly ýakynda göçürip aldyňyz. Baglanyşyklar birneme wagtlap güýje eýe bolýar."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Wariant #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(görmekde aç)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(hiç ugrukdyrma)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(görmekde aç)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Biziň görmeçämizde aç"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Ähli ýükleme opsiýalarynda şol bir faýl bar we ulanmak howpsuz bolmaly. Şeýle-de bolsa, internetden, esasanam Anna’s Archive-den daşarky saýtlarndan faýllary ýükleýän wagtyňyz hemişe seresap boluň. Mysal üçin, enjamlaryňyzy täzeläp duruň."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "daşarky ýüklemeleri görkezmek"
 
@@ -4315,10 +4354,6 @@ msgstr "Daşarky göçürip almak"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Göçürip almak tapylmady."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Ähli ýükleme opsiýalarynda şol bir faýl bar we ulanmak howpsuz bolmaly. Şeýle-de bolsa, internetden, esasanam Anna’s Archive-den daşarky saýtlarndan faýllary ýükleýän wagtyňyz hemişe seresap boluň. Mysal üçin, enjamlaryňyzy täzeläp duruň."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Barlanmadyk"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "İndir"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Dergi makaleleri"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Dijital Ödünç Verme"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Meta veriler"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Başlık, yazar, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Gözleg"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Gözleg sazlamalary"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Gözleg"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Gözleg gaty köp wagt aldy, bu bolsa netijeleriň nädogry bolup biljekdigini aňladýar. Käwagt sahypany <a %(a_reload)s>gaýtadan ýüklemek</a> kömek edýär."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Görkez"
+msgid "page.search.filters.order_by.header"
+msgstr "Tertiplemek"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Sanaw"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Iň degişli"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tablisa"
+msgid "page.search.filters.sorting.newest"
+msgstr "Täzesi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(neşir ýyly)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Könesi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Iň ulusy"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(faýl ululygy)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Iň kiçisi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(açyk çeşme)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Tötänleýin"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Dil"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Tertiplemek"
+msgid "page.search.filters.display.header"
+msgstr "Görkez"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Iň degişli"
+msgid "page.search.filters.display.list"
+msgstr "Sanaw"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Täzesi"
+msgid "page.search.filters.display.table"
+msgstr "Tablisa"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(neşir ýyly)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Könesi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Iň ulusy"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(faýl ululygy)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Iň kiçisi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(açyk çeşme)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Tötänleýin"
+msgid "page.search.submit"
+msgstr "Gözleg"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Gözleg indeksi her aý täzelenýär. Häzirki wagtda %(last_data_refre
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Kodlar boýunça gözleg indeksini öwrenmek üçin <a %(a_href)s>Kodlar Gözlegçisi</a>-ni ulanyň."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Başlık, yazar, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Gözleg"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "İndir"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Dergi makaleleri"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Dijital Ödünç Verme"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Meta veriler"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Soňky ýükläp alnanlar:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Baş sahypa"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Gözleg"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Sorag-jogap"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Metadatalary gowulandyrmak"
+msgid "layout.index.header.nav.account"
+msgstr "Hasap"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Meýletinçilik we Sylaglar"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Giriň / Hasaba alyň"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Kodlar Gözlegçisi"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM maglumatlary"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Baş sahypa"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Anna’s Software ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Terjime ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Giriň / Hasaba alyň"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Hasap"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annanyň Arhiwi"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Habarlaşyň"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / awtorlyk hukuklary baradaky talaplar"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Ösen"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Metadatalary gowulandyrmak"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Meýletinçilik we Sylaglar"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Terjime ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Anna’s Software ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Howpsuzlyk"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / awtorlyk hukuklary baradaky talaplar"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Indiki"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Wariant #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annanyň Arhiwi"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Ösen"
 

@@ -1899,6 +1899,45 @@ msgstr "เรารอไม่ไหวที่จะเห็นสิ่ง
 msgid "blog.all-isbns.signature"
 msgstr "- แอนนาและทีมงาน (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Containers (AAC): การมาตรฐานการเผยแพร่จากห้องสมุดเงาที่ใหญ่ที่สุดในโลก"
@@ -4226,16 +4265,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 ดาวน์โหลดรวดเร็ว</strong> คุณดาวน์โหลดไฟล์นี้เมื่อเร็วๆ นี้ ลิงก์ยังคงใช้งานได้สักระยะหนึ่ง"
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "ตัวเลือก #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(เปิดในโปรแกรมดู)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ไม่มีการเปลี่ยนเส้นทาง)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(เปิดในโปรแกรมดู)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4270,6 +4305,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "เปิดในโปรแกรมดูของเรา"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "ตัวเลือกการดาวน์โหลดทั้งหมดมีไฟล์เดียวกัน และควรปลอดภัยในการใช้งาน อย่างไรก็ตาม ควรระมัดระวังเสมอเมื่อดาวน์โหลดไฟล์จากอินเทอร์เน็ต โดยเฉพาะจากเว็บไซต์ภายนอก Anna’s Archive ตัวอย่างเช่น ควรอัปเดตอุปกรณ์ของคุณเสมอ"
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "แสดงการดาวน์โหลดภายนอก"
 
@@ -4280,10 +4319,6 @@ msgstr "การดาวน์โหลดภายนอก"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "ไม่พบการดาวน์โหลด"
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "ตัวเลือกการดาวน์โหลดทั้งหมดมีไฟล์เดียวกัน และควรปลอดภัยในการใช้งาน อย่างไรก็ตาม ควรระมัดระวังเสมอเมื่อดาวน์โหลดไฟล์จากอินเทอร์เน็ต โดยเฉพาะจากเว็บไซต์ภายนอก Anna’s Archive ตัวอย่างเช่น ควรอัปเดตอุปกรณ์ของคุณเสมอ"
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6665,36 +6700,8 @@ msgid "page.search.icon.unchecked"
 msgstr "ไม่ได้ตรวจสอบ"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "ดาวน์โหลด"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "บทความวารสาร"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "การยืมหนังสือดิจิทัล"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "ข้อมูลเมตา"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "ชื่อเรื่อง, ผู้แต่ง, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "ค้นหา"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "การตั้งค่าการค้นหา"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "ค้นหา"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6705,16 +6712,44 @@ msgid "page.search.too_inaccurate"
 msgstr "การค้นหานานเกินไป ซึ่งอาจทำให้คุณเห็นผลลัพธ์ที่ไม่ถูกต้อง บางครั้ง <a %(a_reload)s>รีโหลด</a> หน้าช่วยได้"
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "แสดง"
+msgid "page.search.filters.order_by.header"
+msgstr "เรียงตาม"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "รายการ"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "ที่เกี่ยวข้องมากที่สุด"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "ตาราง"
+msgid "page.search.filters.sorting.newest"
+msgstr "ใหม่ล่าสุด"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(ปีที่ตีพิมพ์)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "เก่าสุด"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "ใหญ่ที่สุด"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(ขนาดไฟล์)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "เล็กที่สุด"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(โอเพ่นซอร์ส)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "สุ่ม"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6765,44 +6800,20 @@ msgid "page.search.filters.language.header"
 msgstr "ภาษา"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "เรียงตาม"
+msgid "page.search.filters.display.header"
+msgstr "แสดง"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "ที่เกี่ยวข้องมากที่สุด"
+msgid "page.search.filters.display.list"
+msgstr "รายการ"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "ใหม่ล่าสุด"
+msgid "page.search.filters.display.table"
+msgstr "ตาราง"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(ปีที่ตีพิมพ์)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "เก่าสุด"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "ใหญ่ที่สุด"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(ขนาดไฟล์)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "เล็กที่สุด"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(โอเพ่นซอร์ส)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "สุ่ม"
+msgid "page.search.submit"
+msgstr "ค้นหา"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6811,6 +6822,30 @@ msgstr "ดัชนีการค้นหาจะอัปเดตทุก
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "ในการสำรวจดัชนีการค้นหาโดยใช้รหัส ใช้ <a %(a_href)s>Codes Explorer</a>"
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "ชื่อเรื่อง, ผู้แต่ง, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "ค้นหา"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "ดาวน์โหลด"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "บทความวารสาร"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "การยืมหนังสือดิจิทัล"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "ข้อมูลเมตา"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7129,6 +7164,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "ดาวน์โหลดล่าสุด:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "หน้าแรก"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "ค้นหา"
 
@@ -7137,20 +7176,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "คำถามที่พบบ่อย"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "ปรับปรุงข้อมูลเมตา"
+msgid "layout.index.header.nav.account"
+msgstr "บัญชี"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "การอาสาสมัครและรางวัล"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "ทอร์เรนต์"
+msgid "layout.index.header.nav.login_register"
+msgstr "เข้าสู่ระบบ / ลงทะเบียน"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7161,52 +7192,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "สำรวจโค้ด"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "ทอร์เรนต์"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "ข้อมูล LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "หน้าแรก"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "ซอฟต์แวร์ของแอนนา ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "แปล ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "เข้าสู่ระบบ / ลงทะเบียน"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "บัญชี"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "คลังแอนนา"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "ติดต่อเรา"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "การเรียกร้องลิขสิทธิ์ / DMCA"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "ขั้นสูง"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "ปรับปรุงข้อมูลเมตา"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "การอาสาสมัครและรางวัล"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "แปล ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "ซอฟต์แวร์ของแอนนา ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "ความปลอดภัย"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "การเรียกร้องลิขสิทธิ์ / DMCA"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7406,4 +7433,13 @@ msgstr "ถัดไป"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "ตัวเลือก #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "คลังแอนนา"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "ขั้นสูง"
 

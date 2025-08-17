@@ -1571,6 +1571,45 @@ msgstr "Ми не можемо дочекатися, щоб побачити, щ
 msgid "blog.all-isbns.signature"
 msgstr "- Анна та команда (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Контейнери Архіву Анни (AAC): стандартизація випусків з найбільшої у світі тіньової бібліотеки"
@@ -3731,16 +3770,13 @@ msgstr "<strong>🚀 Швидкі завантаження</strong> У вас з
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Швидкі завантаження</strong> Ви вже завантажили цей файл нещодавно. Посилання залишаються дійсними протягом деякого часу."
 
-msgid "page.md5.box.download.option"
-msgstr "Опція #%(num)d: %(link)s %(extra)s"
+#, fuzzy
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(відкрити у переглядачі)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(без перенаправлення)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(відкрити у переглядачі)"
 
 msgid "layout.index.header.banner.refer"
 msgstr "Запросіть друга, і ви і ваш друг отримаєте %(percentage)s%% бонусних швидких завантажень!"
@@ -3768,6 +3804,9 @@ msgstr "Після завантаження:"
 msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Відкрити у нашому переглядачі"
 
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Всі варіанти завантаження мають один і той самий файл і мають бути безпечними у використанні. Тим не менш, завжди будьте обережні, завантажуючи файли з інтернету, особливо з сайтів, що не належать до Архіву Анни. Наприклад, обов'язково оновлюйте свої пристрої."
+
 msgid "page.md5.box.external_downloads"
 msgstr "показати зовнішні завантаження"
 
@@ -3776,9 +3815,6 @@ msgstr "Зовнішні завантаження"
 
 msgid "page.md5.box.download.no_found"
 msgstr "Не знайдено жодного завантаження."
-
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Всі варіанти завантаження мають один і той самий файл і мають бути безпечними у використанні. Тим не менш, завжди будьте обережні, завантажуючи файли з інтернету, особливо з сайтів, що не належать до Архіву Анни. Наприклад, обов'язково оновлюйте свої пристрої."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -5717,29 +5753,8 @@ msgstr "Виключити"
 msgid "page.search.icon.unchecked"
 msgstr "Не перевірено"
 
-msgid "page.search.tabs.download"
-msgstr "Завантажити"
-
-msgid "page.search.tabs.journals"
-msgstr "Журнальні статті"
-
-msgid "page.search.tabs.digital_lending"
-msgstr "Цифрове позичання"
-
-msgid "page.search.tabs.metadata"
-msgstr "Метадані"
-
-msgid "common.search.placeholder"
-msgstr "Пошук по назві, автору, DOi, ISBN, MD5, …"
-
-msgid "common.search.submit"
-msgstr "Пошук"
-
 msgid "page.search.search_settings"
 msgstr "Налаштування пошуку"
-
-msgid "page.search.submit"
-msgstr "Пошук"
 
 msgid "page.search.too_long_broad_query"
 msgstr "Пошук зайняв занадто багато часу, що характерно для великих запитів. Кількість фільтрів може бути неточною."
@@ -5747,17 +5762,36 @@ msgstr "Пошук зайняв занадто багато часу, що ха�
 msgid "page.search.too_inaccurate"
 msgstr "Пошук зайняв занадто багато часу, а це означає, що ви можете побачити неточні результати. Іноді <a %(a_reload)s>перезавантаження</a> сторінки допомагає."
 
-#, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Відображення"
+msgid "page.search.filters.order_by.header"
+msgstr "Порядок за"
+
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Найбільш релевантні"
+
+msgid "page.search.filters.sorting.newest"
+msgstr "Найновіші"
+
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(рік видання)"
+
+msgid "page.search.filters.sorting.oldest"
+msgstr "Найстаріші"
+
+msgid "page.search.filters.sorting.largest"
+msgstr "Найбільші"
+
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(розмір файлу)"
+
+msgid "page.search.filters.sorting.smallest"
+msgstr "Найменші"
+
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(з відкритих джерел)"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Список"
-
-#, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Таблиця"
+msgid "page.search.filters.sorting.random"
+msgstr "Випадковий"
 
 msgid "page.search.advanced.header"
 msgstr "Розширений"
@@ -5797,36 +5831,20 @@ msgstr "зібрано та опубліковано у відкритому д�
 msgid "page.search.filters.language.header"
 msgstr "Мова"
 
-msgid "page.search.filters.order_by.header"
-msgstr "Порядок за"
-
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Найбільш релевантні"
-
-msgid "page.search.filters.sorting.newest"
-msgstr "Найновіші"
-
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(рік видання)"
-
-msgid "page.search.filters.sorting.oldest"
-msgstr "Найстаріші"
-
-msgid "page.search.filters.sorting.largest"
-msgstr "Найбільші"
-
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(розмір файлу)"
-
-msgid "page.search.filters.sorting.smallest"
-msgstr "Найменші"
-
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(з відкритих джерел)"
+#, fuzzy
+msgid "page.search.filters.display.header"
+msgstr "Відображення"
 
 #, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Випадковий"
+msgid "page.search.filters.display.list"
+msgstr "Список"
+
+#, fuzzy
+msgid "page.search.filters.display.table"
+msgstr "Таблиця"
+
+msgid "page.search.submit"
+msgstr "Пошук"
 
 msgid "page.search.header.update_info"
 msgstr "Пошуковий індекс оновлюється щомісяця. Наразі він включає записи до %(last_data_refresh_date)s. Для отримання додаткової технічної інформації дивіться %(link_open_tag)sсторінку про базу даних</a>."
@@ -5834,6 +5852,24 @@ msgstr "Пошуковий індекс оновлюється щомісяця.
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Щоб дослідити пошуковий індекс за кодами, скористайтеся <a %(a_href)s>Дослідником кодів</a>."
+
+msgid "common.search.placeholder"
+msgstr "Пошук по назві, автору, DOi, ISBN, MD5, …"
+
+msgid "common.search.submit"
+msgstr "Пошук"
+
+msgid "page.search.tabs.download"
+msgstr "Завантажити"
+
+msgid "page.search.tabs.journals"
+msgstr "Журнальні статті"
+
+msgid "page.search.tabs.digital_lending"
+msgstr "Цифрове позичання"
+
+msgid "page.search.tabs.metadata"
+msgstr "Метадані"
 
 msgid "page.search.results.search_downloads"
 msgstr "Введіть у поле для пошуку в нашому каталозі %(count)s файли, які можна завантажити безпосередньо, які ми <a %(a_preserve)s>збережемо назавжди</a>."
@@ -6117,6 +6153,9 @@ msgstr "Ми проводимо збір коштів на <a href=\"https://ann
 msgid "layout.index.header.recent_downloads"
 msgstr "Нещодавні завантаження:"
 
+msgid "layout.index.header.nav.home"
+msgstr "Головна сторінка"
+
 msgid "layout.index.header.nav.search"
 msgstr "Пошук"
 
@@ -6124,19 +6163,11 @@ msgstr "Пошук"
 msgid "layout.index.header.nav.faq"
 msgstr "ЧаПи"
 
-#, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Покращити метадані"
+msgid "layout.index.header.nav.account"
+msgstr "Обліковий запис"
 
-#, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Волонтерство та нагороди"
-
-msgid "layout.index.header.nav.datasets"
-msgstr "Бази даних"
-
-msgid "layout.index.header.nav.torrents"
-msgstr "Торренти"
+msgid "layout.index.header.nav.login_register"
+msgstr "Увійти / Зареєструватися"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -6146,42 +6177,40 @@ msgstr "Активність"
 msgid "layout.index.header.nav.codes"
 msgstr "Дослідник кодів"
 
+msgid "layout.index.header.nav.datasets"
+msgstr "Бази даних"
+
+msgid "layout.index.header.nav.torrents"
+msgstr "Торренти"
+
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM дані"
 
-msgid "layout.index.header.nav.home"
-msgstr "Головна сторінка"
-
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Аннине програмне забезпечення ↗"
-
-msgid "layout.index.header.nav.translate"
-msgstr "Перекладати ↗"
-
-msgid "layout.index.header.nav.login_register"
-msgstr "Увійти / Зареєструватися"
-
-msgid "layout.index.header.nav.account"
-msgstr "Обліковий запис"
-
-msgid "layout.index.footer.list1.header"
-msgstr "Архів Анни"
-
 msgid "layout.index.footer.list2.header"
 msgstr "Контакти"
-
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / Закон про авторське право"
 
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Розширений"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Покращити метадані"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Волонтерство та нагороди"
+
+msgid "layout.index.header.nav.translate"
+msgstr "Перекладати ↗"
+
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Аннине програмне забезпечення ↗"
 
 msgid "layout.index.header.nav.security"
 msgstr "Безпека"
+
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / Закон про авторське право"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Альтернативи"
@@ -6797,4 +6826,13 @@ msgstr "Наступна"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Опція #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Архів Анни"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Розширений"
 

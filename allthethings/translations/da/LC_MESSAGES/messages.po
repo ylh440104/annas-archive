@@ -1874,6 +1874,45 @@ msgstr "Vi kan ikke vente med at se, hvad du finder på. Held og lykke!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna og teamet (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Annas Arkiv Beholdere (AAC): standardisering af udgivelser fra verdens største skyggebibliotek"
@@ -4203,16 +4242,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Hurtige downloads</strong> Du har downloadet denne fil for nylig. Links forbliver gyldige i et stykke tid."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Option #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(åbn i fremviser)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ingen omdirigering)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(åbn i fremviser)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4247,6 +4282,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Åbn i vores fremviser"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Alle downloadmuligheder har den samme fil og bør være sikre at bruge. Når det er sagt, vær altid forsigtig, når du downloader filer fra internettet, især fra eksterne sider til Anna’s Arkiv. For eksempel, sørg for at holde dine enheder opdaterede."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "vis eksterne downloads"
 
@@ -4257,10 +4296,6 @@ msgstr "Eksterne downloads"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Ingen downloads fundet."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Alle downloadmuligheder har den samme fil og bør være sikre at bruge. Når det er sagt, vær altid forsigtig, når du downloader filer fra internettet, især fra eksterne sider til Anna’s Arkiv. For eksempel, sørg for at holde dine enheder opdaterede."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6644,36 +6679,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Ikke markeret"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Download"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Tidsskriftsartikler"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Digital Udlån"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Metadata"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Titel, forfatter, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Søg"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Søgeindstillinger"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Søg"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6684,16 +6691,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Søgningen tog for lang tid, hvilket betyder, at du måske ser unøjagtige resultater. Nogle gange hjælper det at <a %(a_reload)s>genindlæse</a> siden."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Visning"
+msgid "page.search.filters.order_by.header"
+msgstr "Sorter efter"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Liste"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Mest relevant"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tabel"
+msgid "page.search.filters.sorting.newest"
+msgstr "Nyeste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(udgivelsesår)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Ældste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Største"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(filstørrelse)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Mindste"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(open sourced)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Tilfældig"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6744,44 +6779,20 @@ msgid "page.search.filters.language.header"
 msgstr "Sprog"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Sorter efter"
+msgid "page.search.filters.display.header"
+msgstr "Visning"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Mest relevant"
+msgid "page.search.filters.display.list"
+msgstr "Liste"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Nyeste"
+msgid "page.search.filters.display.table"
+msgstr "Tabel"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(udgivelsesår)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Ældste"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Største"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(filstørrelse)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Mindste"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(open sourced)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Tilfældig"
+msgid "page.search.submit"
+msgstr "Søg"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6790,6 +6801,30 @@ msgstr "Søgeindekset opdateres månedligt. Det inkluderer i øjeblikket poster 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "For at udforske søgeindekset efter koder, brug <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Titel, forfatter, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Søg"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Download"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Tidsskriftsartikler"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Digital Udlån"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Metadata"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7108,6 +7143,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Seneste downloads:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Hjem"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Søg"
 
@@ -7116,20 +7155,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "FAQ"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Forbedr metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Konto"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Frivilligt arbejde & dusører"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasæt"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Log ind / Registrer"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7140,52 +7171,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Koder Explorer"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasæt"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "LLM data"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Hjem"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Annas Software ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Oversæt ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Log ind / Registrer"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Konto"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Annas Arkiv"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Hold kontakten"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / ophavsretskrav"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Avanceret"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Forbedr metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Frivilligt arbejde & dusører"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Oversæt ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Annas Software ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Sikkerhed"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / ophavsretskrav"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7385,4 +7412,13 @@ msgstr "Næste"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Option #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Annas Arkiv"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Avanceret"
 

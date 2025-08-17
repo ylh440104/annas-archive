@@ -1932,6 +1932,45 @@ msgstr "Ba za mu iya jira mu ga abin da za ku zo da shi ba. Sa'a mai kyau!"
 msgid "blog.all-isbns.signature"
 msgstr "- Anna da tawaga (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
+msgid "blog.an-update-from-the-team.title"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.tldr"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text01"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text02"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text03"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text04"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text05"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text06"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text07"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text08"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text09"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.text10"
+msgstr ""
+
+msgid "blog.an-update-from-the-team.footer"
+msgstr ""
+
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Kundin Anna (AAC): daidaita fitarwa daga mafi girman ɗakin karatu na inuwa a duniya"
@@ -4261,16 +4300,12 @@ msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "<strong>🚀 Zazzagewa cikin sauri</strong> Kun zazzage wannan fayil ɗin kwanan nan. Hanyoyin suna nan har tsawon lokaci."
 
 #, fuzzy
-msgid "page.md5.box.download.option"
-msgstr "Zaɓi #%(num)d: %(link)s %(extra)s"
+msgid "page.md5.box.download.open_in_viewer"
+msgstr "(buɗe a cikin mai kallo)"
 
 #, fuzzy
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ba a mayarwa)"
-
-#, fuzzy
-msgid "page.md5.box.download.open_in_viewer"
-msgstr "(buɗe a cikin mai kallo)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
@@ -4305,6 +4340,10 @@ msgid "page.md5.box.download.open_in_our_viewer"
 msgstr "Buɗe a cikin mai kallon mu"
 
 #, fuzzy
+msgid "page.md5.box.download.no_issues_notice"
+msgstr "Duk zaɓuɓɓukan saukarwa suna da fayil ɗaya, kuma ya kamata su kasance lafiya don amfani. Duk da haka, koyaushe ku kasance masu hankali lokacin saukar da fayiloli daga intanet, musamman daga shafukan da ba na Anna’s Archive ba. Misali, ku tabbata kuna sabunta na'urorinku."
+
+#, fuzzy
 msgid "page.md5.box.external_downloads"
 msgstr "nuna saukarwa daga waje"
 
@@ -4315,10 +4354,6 @@ msgstr "Saukar da na waje"
 #, fuzzy
 msgid "page.md5.box.download.no_found"
 msgstr "Babu saukarwa da aka samu."
-
-#, fuzzy
-msgid "page.md5.box.download.no_issues_notice"
-msgstr "Duk zaɓuɓɓukan saukarwa suna da fayil ɗaya, kuma ya kamata su kasance lafiya don amfani. Duk da haka, koyaushe ku kasance masu hankali lokacin saukar da fayiloli daga intanet, musamman daga shafukan da ba na Anna’s Archive ba. Misali, ku tabbata kuna sabunta na'urorinku."
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
@@ -6702,36 +6737,8 @@ msgid "page.search.icon.unchecked"
 msgstr "Ba a duba ba"
 
 #, fuzzy
-msgid "page.search.tabs.download"
-msgstr "Zazzage"
-
-#, fuzzy
-msgid "page.search.tabs.journals"
-msgstr "Makalolin mujallu"
-
-#, fuzzy
-msgid "page.search.tabs.digital_lending"
-msgstr "Hayar Dijital"
-
-#, fuzzy
-msgid "page.search.tabs.metadata"
-msgstr "Bayanan Meta"
-
-#, fuzzy
-msgid "common.search.placeholder"
-msgstr "Suna, marubuci, DOI, ISBN, MD5, …"
-
-#, fuzzy
-msgid "common.search.submit"
-msgstr "Bincike"
-
-#, fuzzy
 msgid "page.search.search_settings"
 msgstr "Saitunan bincike"
-
-#, fuzzy
-msgid "page.search.submit"
-msgstr "Bincike"
 
 #, fuzzy
 msgid "page.search.too_long_broad_query"
@@ -6742,16 +6749,44 @@ msgid "page.search.too_inaccurate"
 msgstr "Binciken ya ɗauki lokaci mai tsawo, wanda ke nufin kuna iya ganin sakamako marasa daidai. Wani lokaci <a %(a_reload)s>sake loda</a> shafin yana taimakawa."
 
 #, fuzzy
-msgid "page.search.filters.display.header"
-msgstr "Nuna"
+msgid "page.search.filters.order_by.header"
+msgstr "Tsara ta"
 
 #, fuzzy
-msgid "page.search.filters.display.list"
-msgstr "Jerin"
+msgid "page.search.filters.sorting.most_relevant"
+msgstr "Mafi dacewa"
 
 #, fuzzy
-msgid "page.search.filters.display.table"
-msgstr "Tebur"
+msgid "page.search.filters.sorting.newest"
+msgstr "Sabbi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_publication_year"
+msgstr "(shekarar wallafa)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.oldest"
+msgstr "Tsofaffi"
+
+#, fuzzy
+msgid "page.search.filters.sorting.largest"
+msgstr "Mafi girma"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_filesize"
+msgstr "(girman fayil)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.smallest"
+msgstr "Mafi ƙanƙanta"
+
+#, fuzzy
+msgid "page.search.filters.sorting.note_open_sourced"
+msgstr "(buɗaɗɗen tushe)"
+
+#, fuzzy
+msgid "page.search.filters.sorting.random"
+msgstr "Bazuwar"
 
 #, fuzzy
 msgid "page.search.advanced.header"
@@ -6802,44 +6837,20 @@ msgid "page.search.filters.language.header"
 msgstr "Harshe"
 
 #, fuzzy
-msgid "page.search.filters.order_by.header"
-msgstr "Tsara ta"
+msgid "page.search.filters.display.header"
+msgstr "Nuna"
 
 #, fuzzy
-msgid "page.search.filters.sorting.most_relevant"
-msgstr "Mafi dacewa"
+msgid "page.search.filters.display.list"
+msgstr "Jerin"
 
 #, fuzzy
-msgid "page.search.filters.sorting.newest"
-msgstr "Sabbi"
+msgid "page.search.filters.display.table"
+msgstr "Tebur"
 
 #, fuzzy
-msgid "page.search.filters.sorting.note_publication_year"
-msgstr "(shekarar wallafa)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.oldest"
-msgstr "Tsofaffi"
-
-#, fuzzy
-msgid "page.search.filters.sorting.largest"
-msgstr "Mafi girma"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_filesize"
-msgstr "(girman fayil)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.smallest"
-msgstr "Mafi ƙanƙanta"
-
-#, fuzzy
-msgid "page.search.filters.sorting.note_open_sourced"
-msgstr "(buɗaɗɗen tushe)"
-
-#, fuzzy
-msgid "page.search.filters.sorting.random"
-msgstr "Bazuwar"
+msgid "page.search.submit"
+msgstr "Bincike"
 
 #, fuzzy
 msgid "page.search.header.update_info"
@@ -6848,6 +6859,30 @@ msgstr "Ana sabunta ma'aunin bincike kowane wata. A halin yanzu yana ƙunshe da 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
 msgstr "Don bincika ma'aunin bincike ta lambobi, yi amfani da <a %(a_href)s>Codes Explorer</a>."
+
+#, fuzzy
+msgid "common.search.placeholder"
+msgstr "Suna, marubuci, DOI, ISBN, MD5, …"
+
+#, fuzzy
+msgid "common.search.submit"
+msgstr "Bincike"
+
+#, fuzzy
+msgid "page.search.tabs.download"
+msgstr "Zazzage"
+
+#, fuzzy
+msgid "page.search.tabs.journals"
+msgstr "Makalolin mujallu"
+
+#, fuzzy
+msgid "page.search.tabs.digital_lending"
+msgstr "Hayar Dijital"
+
+#, fuzzy
+msgid "page.search.tabs.metadata"
+msgstr "Bayanan Meta"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
@@ -7166,6 +7201,10 @@ msgid "layout.index.header.recent_downloads"
 msgstr "Saukarwa na kwanan nan:"
 
 #, fuzzy
+msgid "layout.index.header.nav.home"
+msgstr "Gida"
+
+#, fuzzy
 msgid "layout.index.header.nav.search"
 msgstr "Bincike"
 
@@ -7174,20 +7213,12 @@ msgid "layout.index.header.nav.faq"
 msgstr "Tambayoyi akai-akai"
 
 #, fuzzy
-msgid "layout.index.header.nav.improve_metadata"
-msgstr "Inganta bayanan metadata"
+msgid "layout.index.header.nav.account"
+msgstr "Asusu"
 
 #, fuzzy
-msgid "layout.index.header.nav.volunteering"
-msgstr "Aiki na sa kai & Kyaututtuka"
-
-#, fuzzy
-msgid "layout.index.header.nav.datasets"
-msgstr "Datasets"
-
-#, fuzzy
-msgid "layout.index.header.nav.torrents"
-msgstr "Torrents"
+msgid "layout.index.header.nav.login_register"
+msgstr "Shiga / Rijista"
 
 #, fuzzy
 msgid "layout.index.header.nav.activity"
@@ -7198,52 +7229,48 @@ msgid "layout.index.header.nav.codes"
 msgstr "Masu Binciken Lambobi"
 
 #, fuzzy
+msgid "layout.index.header.nav.datasets"
+msgstr "Datasets"
+
+#, fuzzy
+msgid "layout.index.header.nav.torrents"
+msgstr "Torrents"
+
+#, fuzzy
 msgid "layout.index.header.nav.llm_data"
 msgstr "Bayanai na LLM"
-
-#, fuzzy
-msgid "layout.index.header.nav.home"
-msgstr "Gida"
-
-#, fuzzy
-msgid "layout.index.header.nav.annassoftware"
-msgstr "Manhajar Anna ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.translate"
-msgstr "Fassara ↗"
-
-#, fuzzy
-msgid "layout.index.header.nav.login_register"
-msgstr "Shiga / Rijista"
-
-#, fuzzy
-msgid "layout.index.header.nav.account"
-msgstr "Asusu"
-
-#, fuzzy
-msgid "layout.index.footer.list1.header"
-msgstr "Anna’s Archive"
 
 #, fuzzy
 msgid "layout.index.footer.list2.header"
 msgstr "Kasance da hulɗa"
 
 #, fuzzy
-msgid "layout.index.footer.list2.dmca_copyright"
-msgstr "DMCA / da'awar haƙƙin mallaka"
-
-#, fuzzy
 msgid "layout.index.footer.list2.reddit"
 msgstr "Reddit"
 
 #, fuzzy
-msgid "layout.index.header.nav.advanced"
-msgstr "Ci gaba"
+msgid "layout.index.header.nav.improve_metadata"
+msgstr "Inganta bayanan metadata"
+
+#, fuzzy
+msgid "layout.index.header.nav.volunteering"
+msgstr "Aiki na sa kai & Kyaututtuka"
+
+#, fuzzy
+msgid "layout.index.header.nav.translate"
+msgstr "Fassara ↗"
+
+#, fuzzy
+msgid "layout.index.header.nav.annassoftware"
+msgstr "Manhajar Anna ↗"
 
 #, fuzzy
 msgid "layout.index.header.nav.security"
 msgstr "Tsaro"
+
+#, fuzzy
+msgid "layout.index.footer.list2.dmca_copyright"
+msgstr "DMCA / da'awar haƙƙin mallaka"
 
 #, fuzzy
 msgid "layout.index.footer.list3.header"
@@ -7443,4 +7470,13 @@ msgstr "Na gaba"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
+
+#~ msgid "page.md5.box.download.option"
+#~ msgstr "Zaɓi #%(num)d: %(link)s %(extra)s"
+
+#~ msgid "layout.index.footer.list1.header"
+#~ msgstr "Anna’s Archive"
+
+#~ msgid "layout.index.header.nav.advanced"
+#~ msgstr "Ci gaba"
 

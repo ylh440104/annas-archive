@@ -48,7 +48,7 @@
     </p>
   {% endif %}
 
-  <div class="mb-4 p-6 overflow-hidden bg-black/5 break-words rounded">
+  <div class="mb-4 p-6 overflow-hidden bg-white break-words rounded-lg shadow-lg">
     <div class="float-right w-[25%] ml-4 pb-4 aspect-[0.64] relative">
       <div id="cover_aarecord_id__{{ aarecord.id }}" class="relative overflow-hidden w-full h-full flex flex-col justify-center">
         <img class="w-full max-h-full absolute" src="{{aarecord.additional.top_box.cover_url}}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.removeChild(this)" onload="cbg = document.querySelector('.js-cover-background'); cbg.style.aspectRatio = this.clientWidth / this.clientHeight; cbg.style.marginTop = 0" loading="lazy" decoding="async"/>
@@ -135,7 +135,7 @@
       <div>
         {% for code_from_additional in aarecord.additional.codes %}
           {% set code_item = make_code_for_display(code_from_additional) %}
-          <div id="md5-codes-panel-{{ loop.index }}" role="tabpanel" aria-labelledby="md5-codes-tab-{{ loop.index }}" hidden class="text-sm mt-2">
+          <div id="md5-codes-panel-{{ loop.index }}" role="tabpanel" style="contain: layout" aria-labelledby="md5-codes-tab-{{ loop.index }}" hidden class="text-sm mt-2">
             <div><strong>{{ code_item.info.label or code_item.key }}:</strong>
             {% if code_item.masked_isbn %}{{ code_item.masked_isbn }} {{ copy_button(code_item.masked_isbn) }} / {% endif %}{{ code_item.value }} {{ copy_button(code_item.value) }}</div>
             {% if code_item.info.description %}<div class="">{{ code_item.info.description }}</div>{% endif %}
@@ -176,14 +176,16 @@
     </div> -->
   {% endif %}
 
-  <div class="flex flex-wrap mb-1 text-black/64" role="tablist" aria-label="file tabs">
-    <button class="mr-4 mb-1 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold js-md5-tab-downloads" aria-selected="true" id="md5-tab-downloads" aria-controls="md5-panel-downloads" tabindex="0">{% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}{{ gettext('page.md5.tabs.downloads', count=((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length))) }}{% elif aarecord_id_split[0] == 'ia' %}{{ gettext('page.md5.tabs.borrow', count=((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length))) }}{% elif aarecord_id_split[0] in ['isbn', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk'] %}{{ gettext('page.md5.tabs.explore_metadata', count=((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length))) }}{% endif %}</button>
-    {% if aarecord_id_split[0] == 'md5' %}
-      <button class="mr-4 mb-1 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-discussion" aria-controls="md5-panel-discussion" tabindex="0">{{ gettext('page.md5.tabs.comments', count=('<span class="js-md5-tab-discussion">–</span>' | safe)) }}</button>
-      <button class="mr-4 mb-1 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-lists" aria-controls="md5-panel-lists" tabindex="0">{{ gettext('page.md5.tabs.lists', count=('<span class="js-md5-tab-lists">–</span>' | safe)) }}</button>
-      <button class="mr-4 mb-1 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-stats" aria-controls="md5-panel-stats" tabindex="0">{{ gettext('page.md5.tabs.stats', count=('<span class="js-md5-tab-stats">–</span>' | safe)) }}</button>
-    {% endif %}
-    <button class="mr-4 mb-1 border-b-[3px] border-transparent aria-selected:border-[#0095ff] aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-details" aria-controls="md5-panel-details" tabindex="0">{{ gettext('common.tech_details') }}</button>
+  <div class="overflow-x-scroll max-w-full">
+    <div class="flex whitespace-nowrap text-black/64" role="tablist" aria-label="file tabs">
+      <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-md5-tab-downloads" aria-selected="true" id="md5-tab-downloads" aria-controls="md5-panel-downloads" tabindex="0">{% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}{{ gettext('page.md5.tabs.downloads', count=(('<span class="text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">' + ((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length)) | string + '</span>') | safe)) | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] == 'ia' %}{{ gettext('page.md5.tabs.borrow', count=(('<span class="text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">' + ((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length)) | string + '</span>') | safe)) | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] in ['isbn', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk'] %}{{ gettext('page.md5.tabs.explore_metadata', count=(('<span class="text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">' + ((aarecord.additional.fast_partner_urls | length) + (aarecord.additional.slow_partner_urls | length) + (aarecord.additional.download_urls | length)) | string + '</span>') | safe)) | replace('(','') | replace(')','') }}{% endif %}</button>
+      {% if aarecord_id_split[0] == 'md5' %}
+        <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-discussion" aria-controls="md5-panel-discussion" tabindex="0">{{ gettext('page.md5.tabs.comments', count=('<span class="js-md5-tab-discussion text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
+        <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-lists" aria-controls="md5-panel-lists" tabindex="0">{{ gettext('page.md5.tabs.lists', count=('<span class="js-md5-tab-lists text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
+        <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-stats" aria-controls="md5-panel-stats" tabindex="0">{{ gettext('page.md5.tabs.stats', count=('<span class="js-md5-tab-stats text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
+      {% endif %}
+      <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-details" aria-controls="md5-panel-details" tabindex="0">{{ gettext('common.tech_details') }}</button>
+    </div>
   </div>
 
   {% if aarecord_id_split[0] == 'md5' %}
@@ -260,7 +262,7 @@
     </script>
   {% endif %}
 
-  <div id="md5-panel-downloads" role="tabpanel" tabindex="0" aria-labelledby="md5-tab-downloads">
+  <div id="md5-panel-downloads" role="tabpanel" class="bg-white px-4 rounded-tr-lg rounded-b-lg shadow-lg" style="contain: layout" tabindex="0" aria-labelledby="md5-tab-downloads">
     {% if aarecord.file_unified_data.has_meaningful_problems %}
       <p class="">{{ gettext('page.md5.box.issues.text1') }}</p>
       <ul class="list-inside ml-1">
@@ -289,10 +291,9 @@
         <ul class="list-inside mb-4 ml-1">
           {% for label, url, extra in aarecord.additional.fast_partner_urls %}
             {% if label %}
-              <!-- <li class="list-disc">{{ gettext('page.md5.box.download.option', num=loop.index, link=(("<a href='" + url + "'" + 'rel="noopener noreferrer nofollow" class="js-download-link">' + label + '</a>') | safe), extra=((((('<a class="text-xs" href="' | safe) + url + ('?no_redirect=1">' | safe) + gettext('page.md5.box.download.no_redirect') + ('</a> ') | safe) | safe) + (extra | safe)) | safe )) }}</li> -->
-              <!-- TODO:TRANSLATE "(short filename)" -->
-              <li class="list-disc">{{ gettext('page.md5.box.download.option', num=loop.index, link=(("<a href='" + url + "'" + 'rel="noopener noreferrer nofollow" class="js-download-link">' + label + '</a>') | safe), extra=(((
-                ((('<a class="text-xs" href="' | safe) + url + ('?viewer=1">' | safe) + gettext('page.md5.box.download.open_in_viewer') + ('</a> ') | safe) if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) else '') + ('<a class="text-xs" href="' | safe) + url + ('?no_redirect=1">' | safe) + gettext('page.md5.box.download.no_redirect') + ('</a> ' | safe) + ('<a class="text-xs" href="' | safe) + url + ('?short=1">' | safe) + '(short filename)' + ('</a> ') | safe)) + (extra | safe)) | safe ) }}</li>
+              <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" class="js-download-link">{{ label }}</a>
+                <div class="ml-8">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a></div>
+              </li>
               {% else %}
               <li class="list-disc">{{ extra | safe }}</li>
             {% endif %}
@@ -309,7 +310,7 @@
         <ul class="list-inside mb-4 ml-1">
           {% for label, url, extra in aarecord.additional.slow_partner_urls %}
             {% if label %}
-              <li class="list-disc">{{ gettext('page.md5.box.download.option', num=loop.index, link=(("<a href='" + url + "'" + 'rel="noopener noreferrer nofollow" ' + (' target="_blank" ' if (not url.startswith("/")) else '') + ' class="js-download-link">' + label + '</a>') | safe), extra=(extra | safe)) }}</li>
+              <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" {% if (not url.startswith("/")) %}target="_blank"{% endif %} class="js-download-link">{{ label }}</a> {{ extra | safe }}</li>
             {% else %}
               <li class="list-disc">{{ extra | safe }}</li>
             {% endif %}
@@ -322,6 +323,10 @@
     {% endif %}
 
     {% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}
+      {% if (aarecord.file_unified_data.problems | length) == 0 %}
+        <div class="mb-4 text-sm text-gray-500">{{ gettext('page.md5.box.download.no_issues_notice') }}</div>
+      {% endif %}
+
       {% if (aarecord.additional.fast_partner_urls | length) > 0 %}
         <div class="mb-4"><a href="#" class="text-sm js-show-external-button" onClick="event.preventDefault(); window.showExternalDownloads()">{{ gettext('page.md5.box.external_downloads') }}</a></div>
         <h3 class="mt-4 mb-1 text-xl font-bold js-show-external hidden">{{ gettext('page.md5.box.download.header_external') }}</h3>
@@ -344,7 +349,7 @@
     <ul class="list-inside mb-4 ml-1 {% if (aarecord.additional.fast_partner_urls | length) > 0 %}js-show-external hidden{% endif %}">
       {% for label, url, extra in aarecord.additional.download_urls %}
         {% if label %}
-          <li class="list-disc">{{ gettext('page.md5.box.download.option', num=loop.index, link=(("<a href='" + url + "'" + 'rel="noopener noreferrer nofollow" ' + (' target="_blank" ' if (not url.startswith("/")) else '') + ' class="js-download-link">' + label + '</a>') | safe), extra=(extra | safe)) }}</li>
+          <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" {% if (not url.startswith("/")) %}target="_blank"{% endif %} class="js-download-link">{{ label }}</a> {{ extra | safe }}</li>
         {% else %}
           <li class="list-disc">{{ extra | safe }}</li>
         {% endif %}
@@ -354,13 +359,9 @@
     </ul>
 
     {% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}
-      {% if (aarecord.file_unified_data.problems | length) == 0 %}
-        <div class="mb-4 text-sm text-gray-500">{{ gettext('page.md5.box.download.no_issues_notice') }}</div>
-      {% endif %}
-
-      <div class="mb-4 pt-4 border-dashed border-t">
-        <ul class="list-outside mb-4 ml-5">
-          <li class="list-disc mb-2">
+      <div class="mt-4 pl-5 pr-2 pb-2 mb-4 bg-yellow-100 text-xs rounded-lg">
+        <ul class="list-outside">
+          <li class="list-disc pt-2">
             {{ gettext('page.md5.box.download.dl_managers') }}<br>
             {{ gettext(
                 'page.md5.box.download.dl_managers.links',
@@ -369,7 +370,7 @@
                 ], style='standard') | safe),
             ) }}
           </li>
-          <li class="list-disc mb-2">
+          <li class="list-disc pt-2">
             {{ gettext('page.md5.box.download.readers') }}<br>
             {{ gettext(
                 'page.md5.box.download.readers.links',
@@ -380,7 +381,7 @@
                 ], style='standard') | safe),
             ) }}
           </li>
-          <li class="list-disc mb-2">
+          <li class="list-disc pt-2">
             {{ gettext('page.md5.box.download.conversion') }}<br>
             {{ gettext(
                 'page.md5.box.download.conversion.links',
@@ -390,7 +391,7 @@
                 ], style='standard') | safe),
             ) }}
           </li>
-          <li class="list-disc mb-2">
+          <li class="list-disc pt-2">
             {{ gettext('page.md5.box.download.sendtokindle') }}<br>
             {{ gettext(
                 'page.md5.box.download.sendtokindle.links',
@@ -400,7 +401,7 @@
                 ], style='standard') | safe),
             ) }}
           </li>
-          <li class="list-disc mb-2">
+          <li class="list-disc pt-2">
             {{ gettext('page.md5.box.download.support') }}<br>
             ✍️ {{ gettext('page.md5.box.download.support.authors') }}<br>
             📚 {{ gettext('page.md5.box.download.support.libraries') }}
@@ -439,7 +440,7 @@
   </div>
 
   {% if aarecord_id_split[0] == 'md5' %}
-    <div id="md5-panel-discussion" role="tabpanel" tabindex="0" aria-labelledby="md5-tab-discussion" hidden>
+    <div id="md5-panel-discussion" role="tabpanel" class="bg-white px-4 rounded-lg shadow-lg pt-4 pb-2" style="contain: layout" tabindex="0" aria-labelledby="md5-tab-discussion" hidden>
       <a name="quality"></a>
       <h3 class="font-bold">📂 {{ gettext('page.md5.quality.header') }}</h3>
 
@@ -520,7 +521,7 @@
   {% endif %}
 
   {% if aarecord_id_split[0] == 'md5' %}
-    <div id="md5-panel-lists" role="tabpanel" tabindex="0" aria-labelledby="md5-tab-lists" hidden>
+    <div id="md5-panel-lists" role="tabpanel" class="bg-white px-4 rounded-lg shadow-lg pb-4" style="contain: layout" tabindex="0" aria-labelledby="md5-tab-lists" hidden>
       {% if gettext('common.english_only') != 'Text below continues in English.' %}
         <p class="mb-4 font-bold">{{ gettext('common.english_only') }}</p>
       {% endif %}
@@ -540,7 +541,7 @@
       </div>
     </div>
 
-    <div id="md5-panel-stats" role="tabpanel" tabindex="0" aria-labelledby="md5-tab-stats" hidden>
+    <div id="md5-panel-stats" role="tabpanel" class="bg-white px-4 rounded-lg shadow-lg pt-4" style="contain: layout" tabindex="0" aria-labelledby="md5-tab-stats" hidden>
       <div lang="en">
         <p class="mb-4">
           {{ gettext('page.md5.text.stats.total_downloads', total=('<span class="js-md5-stats-total-downloads"><span class="mb-[-3px] text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span></span>' | safe)) }}<br>
@@ -572,22 +573,22 @@
     </div>
   {% endif %}
 
-  <div id="md5-panel-details" role="tabpanel" tabindex="0" aria-labelledby="md5-tab-details" hidden>
+  <div id="md5-panel-details" role="tabpanel" class="bg-white px-4 rounded-lg shadow-lg pb-4" style="contain: layout" tabindex="0" aria-labelledby="md5-tab-details" hidden>
     {% if aarecord_id_split[0] == 'md5' %}
-      <p class="mb-4">
+      <p class="mt-4">
         {{ gettext('page.md5.text.md5_info.text1') }}
       </p>
 
-      <p class="mb-4">
+      <p class="mt-4">
         {{ gettext('page.md5.text.md5_info.text2', a_datasets=(' href="/datasets"' | safe)) }}
       </p>
     {% elif aarecord_id_split[0] == 'ia' %}
-      <p class="mb-4">
+      <p class="mt-4">
         {{ gettext('page.md5.text.ia_info.text1', a_ia=(' href="https://archive.org/details/inlibrary"' | safe), a_datasets=(' href="/datasets"' | safe)) }}
       </p>
     {% endif %}
 
-    <p class="mb-4">
+    <p class="mt-4">
       {{ gettext('page.md5.text.file_info.text1', a_href=((' href="/db/aarecord_elasticsearch/' | safe) + aarecord_id + '.json.html"' | safe)) }}
       <!-- TODO:TRANSLATE -->
       <a href="/db/aarecord_mysql_debug/{{ aarecord_id }}.json.html">Live/debug JSON version.</a>

@@ -8164,6 +8164,7 @@ def render_aarecord(record_id):
             "signed_in": account_id is not None,
         }
 
+        g.gray_background = True
         r = make_response(render_template("page/aarecord.html", **render_fields))
         if g.live_debug:
             r.headers.add('Cache-Control', 'no-cache')

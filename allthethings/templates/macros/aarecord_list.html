@@ -117,7 +117,7 @@
   {% else %}
     {% for aarecord in aarecords %}
       <div class="flex {% if aarecord.file_unified_data.has_meaningful_problems %}opacity-40{% endif %} pt-3 pb-3 border-b last:border-b-0 border-gray-100">
-        <a href="{{ aarecord.additional.path }}" class="custom-a block">
+        <a href="{{ aarecord.additional.path }}" class="custom-a block mr-2 sm:mr-4">
           {{ cover_image(aarecord) }}
         </a>
         <div class="max-w-full overflow-hidden flex flex-col justify-around">

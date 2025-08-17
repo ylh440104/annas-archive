@@ -18,7 +18,7 @@
     {% endif %}
     {% if aarecords_downloaded_later | length > 0 %}
       {% if aarecords_downloaded_last_18h | length > 0 %}
-        <h3 class="text-xl font-bold">{{ gettext('page.downloaded.earlier') }}</h3>
+        <h3 class="text-xl font-bold mt-4">{{ gettext('page.downloaded.earlier') }}</h3>
       {% endif %}
       {{ aarecord_list(aarecords_downloaded_later) }}
     {% endif %}

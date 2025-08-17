@@ -1,0 +1,12 @@
+{% macro cover_image(aarecord) -%}
+  <div id="list_cover_aarecord_id__{{ aarecord.id }}" class="w-20 h-[7.5rem] sm:w-24 sm:h-36 mr-2 sm:mr-4 flex-shrink-0 shadow-md relative rounded overflow-hidden">
+    <img class="w-full h-full object-cover transition-transform relative z-10 rounded" src="{{ aarecord.additional.top_box.cover_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.parentNode.querySelector('.js-aarecord-list-fallback-cover').classList.remove('hidden'); this.parentNode.removeChild(this)"/>
+    <div class="absolute top-0 left-0 w-full h-full p-2 flex flex-col justify-between text-[7pt] leading-[1.1] break-words rounded overflow-hidden select-none hidden js-aarecord-list-fallback-cover" style="background-color: {{ aarecord.additional.top_box.cover_missing_pastel_color }}">
+      <div class="font-bold text-violet-900 line-clamp-[5]" data-content="{{ aarecord.additional.top_box.title }}"></div>
+      <div class="font-bold text-amber-900 line-clamp-[2]" data-content="{{ aarecord.additional.top_box.author }}"></div>
+    </div>
+    {% if aarecord.extra_download_timestamp %}
+      <div class="absolute bottom-0 p-1 text-[10px] z-20 bg-[rgba(200,200,200,0.9)] leading-none"><span title="{{ gettext('page.search.results.download_time') }}">{{ aarecord.extra_download_timestamp }}</span>{% if aarecord.extra_was_fast_download %}<span title="{{ gettext('page.search.results.fast_download') }}"> ⭐️</span>{% endif %}</div>
+    {% endif %}
+  </div>
+{%- endmacro %}

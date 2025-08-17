@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-04 21:25+0000\n"
+"PO-Revision-Date: 2025-08-07 10:25+0000\n"
+"Last-Translator: Natalia Kolesnikova <tasha.kolesnikova@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.12.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неверный запрос. Посетите %(websites)s."
 
@@ -224,9 +239,8 @@ msgstr "-%(percentage)s%%"
 msgid "page.donate.payment.buttons.temporarily_unavailable"
 msgstr "(временно недоступно)"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.amazon_cc"
-msgstr "%(amazon)s подарочная карта"
+msgstr "подарочная карта %(amazon)s"
 
 msgid "page.donate.payment.buttons.bank_card_app"
 msgstr "Банковская карта (с использованием приложения)"
@@ -354,9 +368,8 @@ msgstr "Заметим, что мы вынуждены округлять до �
 msgid "page.donate.payment.desc.amazon_com"
 msgstr "<strong>ВАЖНО:</strong> поддерживается только Amazon.com, а не другие веб-сайты Amazon. Например .de, .co.uk, .ca НЕ поддерживаются."
 
-#, fuzzy
 msgid "page.donate.payment.desc.amazon_cc"
-msgstr "%(amazon)s%(amazon)s<strong>ВНИМАНИЕ:</strong> Этот вариант предназначен для %(amazon)s. Если вы хотите использовать другой сайт Amazon, выберите его выше."
+msgstr "<strong>ВНИМАНИЕ:</strong> Этот вариант предназначен для %(amazon)s. Если вы хотите использовать другой сайт Amazon, выберите его выше."
 
 msgid "page.donate.payment.desc.credit_debit_backup"
 msgstr "Этот метод использует поставщика криптовалюты в качестве промежуточного конвертера. Это может быть немного запутанно, поэтому используйте этот метод только в том случае, если другие способы оплаты не работают. Этот метод также не работает во всех странах."
@@ -383,7 +396,7 @@ msgid "page.donate.payment.desc.bank_card_app.step2.desc1"
 msgstr "Поддерживаются: Visa, MasterCard, JCB, Diners Club и Discover."
 
 msgid "page.donate.payment.desc.bank_card_app.step2.desc2"
-msgstr "Для получения дополнительной информации обратитесь к этому руководству: <a %(a_alipay)s>."
+msgstr "Для получения дополнительной информации, обратитесь к <a %(a_alipay)s>руководству</a> ."
 
 msgid "page.donate.payment.desc.credit_debit_explained"
 msgstr "Мы не можем принимать кредитные/дебетовые карты напрямую, потому что банки не хотят с нами работать. ☹ Однако, есть несколько способов использовать кредитные/дебетовые карты через другие платежные методы:"
@@ -408,7 +421,7 @@ msgid "page.donate.payment.desc.crypto_express_services"
 msgstr "Крипто экспресс-услуги"
 
 msgid "page.donation.ccexp.crypto_express_services.1"
-msgstr "Экспресс-сервисы удобны, но взимают более высокие комиссии."
+msgstr "Экспресс-услуги удобны, но комиссия может быть больше."
 
 #, fuzzy
 msgid "page.donation.ccexp.crypto_express_services.2"
@@ -432,11 +445,9 @@ msgstr "(минимум: %(minimum)s в зависимости от страны
 msgid "page.donation.payment2cc.method.munzen"
 msgstr "(минимум: %(minimum)s, без проверки для первой транзакции)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.mercuryo"
 msgstr "(минимум: %(minimum)s)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.moonpay"
 msgstr "(минимум: %(minimum)s)"
 
@@ -689,7 +700,6 @@ msgstr "Статус обновления"
 msgid "page.donation.footer.issues_contact"
 msgstr "В случае любых проблем просим связаться с нами по адресу %(email)s и предоставить как можно больше информации (например снимки экрана в процессе)."
 
-#, fuzzy
 msgid "page.donation.expired_already_paid"
 msgstr "Если вы уже оплатили:"
 
@@ -748,7 +758,7 @@ msgid "page.donation.revolut.step2"
 msgstr "Переведите Bitcoin на наш адрес"
 
 msgid "page.donation.revolut.step2.transfer"
-msgstr "Нажмите кнопку «Отправить Bitcoin», чтобы сделать «вывод». Переключитесь с евро на BTC, нажав на значок %(icon)s. Введите сумму BTC ниже и нажмите «Отправить». Если возникнут трудности, посмотрите <a %(help_video)s>это видео</a>."
+msgstr "Нажмите кнопку «Отправить bitcoin», чтобы сделать «вывод». Переключитесь с евро на BTC, нажав на значок %(icon)s. Введите сумму BTC ниже и нажмите «Отправить». Если возникнут трудности, посмотрите <a %(help_video)s>это видео</a>."
 
 #, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
@@ -1123,7 +1133,6 @@ msgstr "Пока списков нет"
 msgid "page.profile.lists.new_list"
 msgstr "Создайте новый список, найдя файл и открыв вкладку «Списки»."
 
-#, fuzzy
 msgid "blog.ai-copyright.title"
 msgstr "Реформа авторского права необходима для национальной безопасности"
 
@@ -4072,7 +4081,7 @@ msgid "page.copyright.intro"
 msgstr "Если у вас есть иск DMCA или другой иск о нарушении авторских прав, пожалуйста, заполните эту форму как можно точнее. Если у вас возникнут проблемы, свяжитесь с нами по нашему специальному адресу для DMCA: %(email)s. Обратите внимание, что иски, отправленные на этот адрес по электронной почте, не будут обработаны, он предназначен только для вопросов. Пожалуйста, используйте форму ниже для подачи ваших исков."
 
 msgid "page.copyright.form.aa_urls"
-msgstr "URL-адреса на Архиве Анны (обязательно). Один на строку. Пожалуйста, включайте только URL-адреса, которые описывают точно такое же издание книги. Если вы хотите подать иск на несколько книг или несколько изданий, пожалуйста, заполните эту форму несколько раз."
+msgstr "URL-адреса на Архиве Анны (обязательно). Один на строку. Пожалуйста, включайте только URL-адреса, которые описывают точно такое же издание книги. Если вы хотите подать иск на несколько книг или несколько изданий, пожалуйста, подайте эту форму несколько раз."
 
 msgid "page.copyright.form.aa_urls.note"
 msgstr "Иски, включающие в себя несколько книг или изданий, будут отклонены."
@@ -6966,4 +6975,3 @@ msgstr "Следующая"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "Telegram"
-

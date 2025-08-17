@@ -7359,16 +7359,16 @@ def get_md5_problem_type_mapping():
 def get_md5_content_type_mapping(display_lang):
     with force_locale(display_lang):
         return {
-            "book_unknown":       "📗 " + gettext("common.md5_content_type_mapping.book_unknown"),
-            "book_nonfiction":    "📘 " + gettext("common.md5_content_type_mapping.book_nonfiction"),
-            "book_fiction":       "📕 " + gettext("common.md5_content_type_mapping.book_fiction"),
-            "journal_article":    "📄 " + gettext("common.md5_content_type_mapping.journal_article"),
-            "standards_document": "📝 " + gettext("common.md5_content_type_mapping.standards_document"),
-            "magazine":           "📰 " + gettext("common.md5_content_type_mapping.magazine"),
-            "book_comic":         "💬 " + gettext("common.md5_content_type_mapping.book_comic"),
-            "musical_score":      "🎶 " + gettext("common.md5_content_type_mapping.musical_score"),
-            "audiobook":          "🎧 " + gettext("common.md5_content_type_mapping.audiobook"),
-            "other":              "🤨 " + gettext("common.md5_content_type_mapping.other"),
+            "book_unknown":       "📗\xa0" + gettext("common.md5_content_type_mapping.book_unknown"),
+            "book_nonfiction":    "📘\xa0" + gettext("common.md5_content_type_mapping.book_nonfiction"),
+            "book_fiction":       "📕\xa0" + gettext("common.md5_content_type_mapping.book_fiction"),
+            "journal_article":    "📄\xa0" + gettext("common.md5_content_type_mapping.journal_article"),
+            "standards_document": "📝\xa0" + gettext("common.md5_content_type_mapping.standards_document"),
+            "magazine":           "📰\xa0" + gettext("common.md5_content_type_mapping.magazine"),
+            "book_comic":         "💬\xa0" + gettext("common.md5_content_type_mapping.book_comic"),
+            "musical_score":      "🎶\xa0" + gettext("common.md5_content_type_mapping.musical_score"),
+            "audiobook":          "🎧\xa0" + gettext("common.md5_content_type_mapping.audiobook"),
+            "other":              "🤨\xa0" + gettext("common.md5_content_type_mapping.other"),
         }
 
 def get_access_types_mapping(display_lang):
@@ -7942,6 +7942,7 @@ def get_additional_for_aarecord(aarecord):
                 aarecord['file_unified_data']['original_filename_best'],
             ] if item != ''],
         'cover_missing_hue_deg': int(hashlib.md5(aarecord['id'].encode()).hexdigest(), 16) % 360,
+        'cover_missing_pastel_color': allthethings.utils.pastel_colors[int(hashlib.md5(aarecord['id'].encode()).hexdigest(), 16) % len(allthethings.utils.pastel_colors)],
         'cover_url': cover_url,
         'top_row': ("✅ " if additional['ol_is_primary_linked'] else "") + ", ".join(item for item in [
                 gettext('page.datasets.sources.metadata.header') if allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0]) else "",
@@ -7952,6 +7953,17 @@ def get_additional_for_aarecord(aarecord):
                 additional['table_row']['content_type'],
                 additional['table_row']['id_name'],
                 additional['table_row']['filename'],
+            ] if item != ''),
+        'new_bottom_row': ("✅ " if additional['ol_is_primary_linked'] else "") + " · ".join(item for item in [
+                gettext('page.datasets.sources.metadata.header') if allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0]) else "",
+                *additional['most_likely_language_names'][0:3],
+                additional['table_row']['extension'].upper(),
+                additional['table_row']['filesize'],
+                additional['table_row']['year'],
+                additional['table_row']['content_type'],
+                additional['table_row']['sources'],
+                additional['table_row']['id_name'],
+                # additional['table_row']['filename'],
             ] if item != ''),
         'title': additional['table_row']['title'],
         'publisher_and_edition': additional['table_row']['publisher_and_edition'],

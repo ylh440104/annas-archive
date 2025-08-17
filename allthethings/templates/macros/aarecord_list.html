@@ -36,6 +36,13 @@
         }
       });
     }
+
+    window.addReadMoreButton = function(el) {
+      var elChild = el.children[0];
+      if (elChild.offsetHeight < elChild.scrollHeight || elChild.offsetWidth < elChild.scrollWidth) {
+        el.querySelector('.js-aarecord-list-read-more').classList.remove('hidden');
+      }
+    }
   </script>
 
 
@@ -79,7 +86,7 @@
         </tr>
       {% endfor %}
     </table>
-  {% else %}
+  {% elif display_value == 'list_compact' %}
     {% for aarecord in aarecords %}
       <div class="h-[110px] flex flex-col justify-center">
         <a href="{{ aarecord.additional.path }}" class="js-vim-focus h-[110px] custom-a flex items-center relative left-[-10px] w-[calc(100%+20px)] px-2.5 outline-offset-[-2px] outline-2 rounded-[3px] hover:bg-black/6.7 focus:outline {% if aarecord.file_unified_data.has_meaningful_problems %}opacity-40{% endif %}">
@@ -103,6 +110,38 @@
             <div class="hidden">base score: {{ aarecord.search_only_fields.search_score_base_rank }}, final score: {{ aarecord._score }}</div>
           </div>
         </a>
+      </div>
+    {% endfor %}
+  {% else %}
+    {% for aarecord in aarecords %}
+      <div class="flex {% if aarecord.file_unified_data.has_meaningful_problems %}opacity-40{% endif %} pt-3 pb-3 border-b last:border-b-0 border-gray-100">
+        <div id="list_cover_aarecord_id__{{ aarecord.id }}" class="w-20 h-[7.5rem] sm:w-24 sm:h-36 mr-2 sm:mr-4 flex-shrink-0 shadow-md relative rounded overflow-hidden">
+          <a href="{{ aarecord.additional.path }}" class="custom-a">
+            <img class="w-full h-full object-cover transition-transform relative z-10 rounded" src="{{ aarecord.additional.top_box.cover_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.parentNode.querySelector('.js-aarecord-list-fallback-cover').classList.remove('hidden'); this.parentNode.removeChild(this)"/>
+            <div class="absolute top-0 left-0 w-full h-full p-2 flex flex-col justify-between text-[7pt] leading-[1.1] break-words rounded overflow-hidden select-none hidden js-aarecord-list-fallback-cover" style="background-color: {{ aarecord.additional.top_box.cover_missing_pastel_color }}">
+              <div class="font-bold text-violet-900 line-clamp-[5]" data-content="{{ aarecord.additional.top_box.title }}"></div>
+              <div class="font-bold text-amber-900 line-clamp-[2]" data-content="{{ aarecord.additional.top_box.author }}"></div>
+            </div>
+            {% if aarecord.extra_download_timestamp %}
+              <div class="absolute bottom-0 p-1 text-[10px] z-20 bg-[rgba(200,200,200,0.9)] leading-none"><span title="{{ gettext('page.search.results.download_time') }}">{{ aarecord.extra_download_timestamp }}</span>{% if aarecord.extra_was_fast_download %}<span title="{{ gettext('page.search.results.fast_download') }}"> ⭐️</span>{% endif %}</div>
+            {% endif %}
+          </a>
+        </div>
+        <div class="max-w-full overflow-hidden flex flex-col justify-around">
+          <div>
+            {% if (aarecord.additional.top_box.title | length) > 0 %}<a href="{{ aarecord.additional.path }}" class="line-clamp-[3] overflow-hidden break-words js-vim-focus custom-a text-[#2563eb] inline-block outline-offset-[-2px] outline-2 rounded-[3px] focus:outline font-semibold text-lg leading-[1.2] hover:opacity-80">{{ aarecord.additional.top_box.title }}</a>{% endif %}
+            {% if (aarecord.additional.top_box.author | length) > 0 %}<a href="/search?q={{ aarecord.additional.top_box.author }}" class="line-clamp-[2] overflow-hidden break-words block custom-a text-sm hover:opacity-70 leading-[1.2] mt-1"><span class="icon-[mdi--user-edit] text-base align-sub"></span> {{ aarecord.additional.top_box.author }}</a>{% endif %}
+            {% if (aarecord.additional.top_box.publisher_and_edition | length) > 0 %}<a href="/search?q={{ aarecord.file_unified_data.publisher_best }}" class="line-clamp-[2] overflow-hidden break-words block custom-a text-sm hover:opacity-70 leading-[1.2] mt-1"><span class="icon-[mdi--company] text-base align-sub"></span> {{ aarecord.additional.top_box.publisher_and_edition }}</a>{% endif %}
+          </div>
+          <div>
+            <div class="line-clamp-[5]"></div><!-- Only to make sure Tailwind generates it -->
+            {% if (aarecord.file_unified_data.stripped_description_best | length) > 0 %}<div class="relative"><div class="line-clamp-[2] overflow-hidden break-words text-sm text-gray-600 mt-2 mb-2 leading-[1.3]">{{ aarecord.file_unified_data.stripped_description_best }}</div> <a href="#" class="hidden js-aarecord-list-read-more absolute bottom-[-1px] right-0 text-xs bg-white pl-[6px] pr-1 py-[2px]" onclick="this.parentElement.children[0].classList.remove('line-clamp-[2]'); this.parentElement.children[0].classList.add('line-clamp-[5]'); this.parentNode.removeChild(this); event.preventDefault(); return false;">{{ gettext('page.md5.box.descr_read_more') }}</a> <script>window.addReadMoreButton(document.currentScript.parentElement);</script></div>{% endif %}
+          </div>
+          <div class="text-gray-800 dark:text-slate-400 font-semibold text-sm leading-[1.2] mt-2">{{ aarecord.additional.top_box.new_bottom_row }}</div>
+          <div class="line-clamp-[3] overflow-hidden break-words text-[9px] text-gray-500 font-mono mt-2">{{ aarecord.file_unified_data.original_filename_best }}</div>
+          {% if aarecord.file_unified_data.has_meaningful_problems %}<div class="text-xs lg:text-sm mt-2">{{ gettext('page.search.results.issues') }}</div>{% endif %}
+          <div class="hidden">base score: {{ aarecord.search_only_fields.search_score_base_rank }}, final score: {{ aarecord._score }}</div>
+        </div>
       </div>
     {% endfor %}
   {% endif %}

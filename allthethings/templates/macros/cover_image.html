@@ -1,7 +1,7 @@
 {% macro cover_image(aarecord, large=False) -%}
-  <div id="list_cover_aarecord_id__{{ aarecord.id }}" class="{% if large %}w-[250px] h-[375px] rounded-lg shadow-lg{% else %}w-20 h-[7.5rem] sm:w-24 sm:h-36 rounded shadow{% endif %} relative overflow-hidden text-left">
+  <div id="list_cover_aarecord_id__{{ aarecord.id }}" class="{% if large %}w-[150px] h-[225px] sm:w-[250px] sm:h-[375px] rounded-lg shadow-lg{% else %}w-20 h-[7.5rem] sm:w-24 sm:h-36 rounded shadow{% endif %} relative overflow-hidden text-left">
     <img class="w-full h-full object-cover transition-transform relative z-10 rounded" src="{{ aarecord.additional.top_box.cover_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.parentNode.querySelector('.js-aarecord-list-fallback-cover').classList.remove('hidden'); this.parentNode.removeChild(this)"/>
-    <div class="absolute top-0 left-0 w-full h-full p-2 flex flex-col {% if large %}text-base{% else %}text-[7pt]{% endif %} leading-[1.1] break-words overflow-hidden select-none hidden js-aarecord-list-fallback-cover" style="background-color: {{ aarecord.additional.top_box.cover_missing_pastel_color }}">
+    <div class="absolute top-0 left-0 w-full h-full p-2 flex flex-col {% if large %}text-sm sm:text-base{% else %}text-[7pt]{% endif %} leading-[1.1] break-words overflow-hidden select-none hidden js-aarecord-list-fallback-cover" style="background-color: {{ aarecord.additional.top_box.cover_missing_pastel_color }}">
       <div class="font-bold text-violet-900 line-clamp-[5]" data-content="{{ aarecord.additional.top_box.title }}"></div>
       <div class="font-bold text-amber-900 line-clamp-[2] mt-2" data-content="{{ aarecord.additional.top_box.author }}"></div>
     </div>

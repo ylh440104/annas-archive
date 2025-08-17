@@ -7932,6 +7932,21 @@ def get_additional_for_aarecord(aarecord):
         'year_additional': aarecord['file_unified_data']['year_additional'][0:5],
     }
 
+    filepath_from_codes_parts = []
+    filepath_from_codes = (aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''])[0]
+    filepath_from_codes_split = re.split(r'(/+|\\+)', filepath_from_codes)
+    filepath_from_codes_split_pos = 0
+    filepath_from_codes_split_so_far = ""
+    while filepath_from_codes_split_pos < len(filepath_from_codes_split):
+        if (filepath_from_codes_split_pos+1) < len(filepath_from_codes_split):
+            new_part = f"{filepath_from_codes_split[filepath_from_codes_split_pos]}{filepath_from_codes_split[filepath_from_codes_split_pos+1]}"
+        else:
+            new_part = filepath_from_codes_split[filepath_from_codes_split_pos]
+        filepath_from_codes_split_so_far = f"{filepath_from_codes_split_so_far}{new_part}"
+        code_base64 = base64.b64encode(f"filepath:{filepath_from_codes_split_so_far}".encode()).decode()
+        filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))
+        filepath_from_codes_split_pos += 2
+
     additional['top_box'] = {
         'meta_information': [item for item in [
                 aarecord['file_unified_data']['title_best'],
@@ -7980,6 +7995,7 @@ def get_additional_for_aarecord(aarecord):
             *[(gettext('page.md5.box.alternative_description'), row) for row in (aarecord['file_unified_data']['stripped_description_additional'])],
             (gettext('page.md5.box.date_open_sourced_title'), aarecord['file_unified_data']['added_date_best']),
         ] if item[1] != ''],
+        'filepath_from_codes_parts': filepath_from_codes_parts,
     }
 
     return additional

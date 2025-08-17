@@ -119,10 +119,16 @@
       })();
     </script>
 
-    <div class="text-sm text-gray-500">{{aarecord.additional.top_box.top_row}}</div>
-    <div class="text-3xl font-bold">{{aarecord.additional.top_box.title}}{% if aarecord.additional.top_box.title %}<span class="select-none"> <a class="custom-a text-xs align-[2px] opacity-80 hover:opacity-100" href="/search?q={{ aarecord.additional.top_box.title | urlencode }}">🔍</a></span>{% endif %}</div>
-    <div class="text-md">{{aarecord.additional.top_box.publisher_and_edition}}</div>
-    <div class="italic">{{aarecord.additional.top_box.author}}{% if aarecord.additional.top_box.author %}<span class="select-none"> <a class="custom-a text-xs align-[2px] opacity-80 hover:opacity-100" href="/search?q={{ aarecord.additional.top_box.author | urlencode }}">🔍</a></span>{% endif %}</div>
+    {% if (aarecord.additional.top_box.filepath_from_codes_parts | length) > 0 %}<div class="overflow-hidden break-words text-[10px] text-gray-500 font-mono">{% for filename_part in aarecord.additional.top_box.filepath_from_codes_parts %}<a class="custom-a hover:text-white hover:bg-[#555]" href="{{ filename_part[1] }}">{{ filename_part[0] }}</a>{% endfor %}</div>{% endif %}
+
+    <div class="font-semibold text-2xl leading-[1.2] {% if (aarecord.additional.top_box.filepath_from_codes_parts | length) > 0 %}mt-2{% endif %}">{{aarecord.additional.top_box.title}}{% if aarecord.additional.top_box.title %}<span class="select-none"> <a class="custom-a text-xs align-[2px] opacity-80 hover:opacity-100" href="/search?q={{ aarecord.additional.top_box.title | urlencode }}">🔍</a></span>{% endif %}</div>
+
+    {% if (aarecord.additional.top_box.author | length) > 0 %}<a href="/search?q={{ aarecord.additional.top_box.author }}" class="line-clamp-[2] overflow-hidden break-words block custom-a text-base hover:opacity-70 leading-[1.2] mt-2"><span class="icon-[mdi--user-edit] text-base align-sub"></span> {{ aarecord.additional.top_box.author }}</a>{% endif %}
+
+    {% if (aarecord.additional.top_box.publisher_and_edition | length) > 0 %}<a href="/search?q={{ aarecord.file_unified_data.publisher_best }}" class="line-clamp-[2] overflow-hidden break-words block custom-a text-base hover:opacity-70 leading-[1.2] mt-2"><span class="icon-[mdi--company] text-base align-sub"></span> {{ aarecord.additional.top_box.publisher_and_edition }}</a>{% endif %}
+  
+    <div class="text-gray-800 dark:text-slate-400 font-semibold text-sm leading-[1.2] mt-4">{{ aarecord.additional.top_box.new_bottom_row }}</div>
+    
     <div class="mt-4 line-clamp-[10] js-md5-top-box-description">{% for field in aarecord.additional.top_box.freeform_fields %}<div class="text-xs text-gray-500 uppercase">{{ field[0] }}</div><div class="mb-1">{{ field[1] | escape | replace('\n', '<br>' | safe)}}</div>{% endfor %}</div>
 
     <div class="js-md5-codes-container hidden">

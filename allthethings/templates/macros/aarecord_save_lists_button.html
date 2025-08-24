@@ -1,0 +1,45 @@
+{% macro aarecord_save_lists_button(aarecord_id) -%}
+  {% if aarecord_id.startswith('md5:') %}
+    · <a href="#" class="custom-a text-[#2563eb] inline-block outline-offset-[-2px] outline-2 rounded-[3px] focus:outline font-semibold text-sm leading-none hover:opacity-80 relative"><!--TODO:TRANSLATE-->Save<script>
+      (function() {
+        var scriptParent = document.currentScript.parentElement;
+        scriptParent.addEventListener("click", (event) => {
+          var aarecord_id = {{ aarecord_id | tojson }};
+          var leftPos = 0;
+          var innerStyles = 'width: calc(100% - 16px); margin-left: 8px'
+          if (document.body.clientWidth > 800) {
+            leftPos = (scriptParent.getBoundingClientRect().left + window.scrollX);
+            innerStyles = 'transform: translateX(-100%); max-width: ' + (scriptParent.getBoundingClientRect().left + window.scrollX) + 'px';
+          }
+
+          fetch("/dyn/lists/" + aarecord_id + '?is_popover=true').then((response) => response.ok ? response.text() : 'Error 921857').then((text) => {
+            var reloadNode = document.createElement('div');
+            document.body.appendChild(reloadNode);
+            reloadNode.innerHTML = '<div class="absolute left-0 top-0 right-0 bottom-0" style="background:rgba(0,0,0,0.2); z-index: 9999999"><div class="absolute p-4 cursor-auto bg-white shadow-xl rounded-lg" style="left: ' + leftPos + 'px; top: ' + (scriptParent.getBoundingClientRect().top + window.scrollY) + 'px; ' + innerStyles + '">' + text + '</div></div>'
+            window.executeScriptElements(reloadNode);
+
+            function closePopover() {
+              document.body.removeChild(reloadNode);
+              document.removeEventListener("keydown", escapeHandler, true);
+            }
+
+            var escapeHandler = function(e) {
+              if (e.key === "Escape") {
+                closePopover();
+              }
+            };
+            document.addEventListener("keydown", escapeHandler, true);
+
+            reloadNode.querySelector('.js-list-popover-close').addEventListener('click', function(event) {
+              closePopover();
+              event.preventDefault();
+              return false;
+            });
+          });
+          event.preventDefault();
+          return false;
+        });
+      })();
+    </script></a>
+  {% endif %}
+{%- endmacro %}

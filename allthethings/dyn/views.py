@@ -946,6 +946,8 @@ def lists_update(resource):
 @dyn.get("/dyn/lists/<string:resource>")
 @allthethings.utils.no_cache()
 def lists(resource):
+    is_popover = len(request.args.get("is_popover", "").strip()) > 0
+
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
@@ -976,6 +978,7 @@ def lists(resource):
             my_list_dicts=[{ "list_id": list_record['list_id'], "name": list_record['name'], "selected": list_record['list_entry_id'] is not None } for list_record in my_lists],
             reload_url=f"/dyn/lists/{resource}",
             resource=resource,
+            is_popover=is_popover,
         )
 
 @dyn.get("/dyn/search_counts")

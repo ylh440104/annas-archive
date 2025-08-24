@@ -12,10 +12,12 @@
             innerStyles = 'transform: translateX(-100%); max-width: ' + (scriptParent.getBoundingClientRect().left + window.scrollX) + 'px';
           }
 
+          var reloadNode = document.createElement('div');
+          document.body.appendChild(reloadNode);
+          reloadNode.innerHTML = '<div class="absolute left-0 top-0 right-0 bottom-0" style="background:rgba(0,0,0,0.2); z-index: 9999999"><div class="js-lists-popover-inner absolute p-4 cursor-auto bg-white shadow-xl rounded-lg" style="left: ' + leftPos + 'px; top: ' + (scriptParent.getBoundingClientRect().top + window.scrollY) + 'px; ' + innerStyles + '"><span class="leading-none align-[-3px] text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span></span></div></div>'
+
           fetch("/dyn/lists/" + aarecord_id + '?is_popover=true').then((response) => response.ok ? response.text() : 'Error 921857').then((text) => {
-            var reloadNode = document.createElement('div');
-            document.body.appendChild(reloadNode);
-            reloadNode.innerHTML = '<div class="absolute left-0 top-0 right-0 bottom-0" style="background:rgba(0,0,0,0.2); z-index: 9999999"><div class="absolute p-4 cursor-auto bg-white shadow-xl rounded-lg" style="left: ' + leftPos + 'px; top: ' + (scriptParent.getBoundingClientRect().top + window.scrollY) + 'px; ' + innerStyles + '">' + text + '</div></div>'
+            reloadNode.querySelector('.js-lists-popover-inner').innerHTML = text;
             window.executeScriptElements(reloadNode);
 
             function closePopover() {

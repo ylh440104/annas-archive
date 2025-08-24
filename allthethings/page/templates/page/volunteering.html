@@ -42,7 +42,7 @@
     </tr>
     <tr class="even:bg-[#f2f2f2]">
       <td class="p-4">{{ gettext('page.volunteering.table.spread_the_word.task.alt1') }}</td>
-      <td class="p-4">{{ gettext('page.volunteering.table.spread_the_word.milestone_count', links=30) }} {{ gettext('page.volunteering.table.spread_the_word.milestone.let_them_know') }}</td>
+      <td class="p-4"><!--TODO:TRANSLATE-->Use our new <a href="/account/referrals">referral system (beta)</a> to earn 20% of donations as bounties (after fees). <span class="hidden">{{ gettext('page.volunteering.table.spread_the_word.milestone_count', links=30) }} {{ gettext('page.volunteering.table.spread_the_word.milestone.let_them_know') }}</span></td>
     </tr>
     <tr class="even:bg-[#f2f2f2]">
       <td class="p-4">{{ gettext('page.volunteering.table.open_library.task', a_metadata=(a.metadata|xmlattr)) }} {{ gettext('page.volunteering.table.open_library.random_metadata', a_list=(' href="/activity?filter=metadata&randomize=true" ' | safe)) }} {{ gettext('page.volunteering.table.open_library.leave_comment') }}</td>

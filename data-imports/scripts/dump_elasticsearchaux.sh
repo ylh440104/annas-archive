@@ -2,7 +2,7 @@
 
 set -Eeuxo pipefail
 
-# Run this script by running: docker exec -it aa-data-import--web /scripts/dump_elasticsearch.sh
+# Run this script by running: docker exec -it aa-data-import--web /scripts/dump_elasticsearchaux.sh
 # Feel free to comment out steps in order to retry failed parts of this script, when necessary.
 # Dump scripts are idempotent, and can be rerun without losing too much work.
 

@@ -150,6 +150,7 @@ docker compose logs --tail 20 --follow
 docker exec -it aa-data-import--web /scripts/dump_elasticsearch.sh
 docker exec -it aa-data-import--web /scripts/dump_elasticsearchaux.sh
 docker exec -it aa-data-import--web /scripts/dump_mariadb.sh
+docker exec -it aa-data-import--web /scripts/dump_mariapersist.sh
 docker exec -it aa-data-import--web /scripts/dump_codes_benc.sh
 ```
 

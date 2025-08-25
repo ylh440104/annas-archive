@@ -190,7 +190,7 @@
       {% if aarecord_id_split[0] == 'md5' %}
         <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-discussion" aria-controls="md5-panel-discussion" tabindex="0">{{ gettext('page.md5.tabs.comments', count=('<span class="js-md5-tab-discussion hidden text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
         <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-lists" aria-controls="md5-panel-lists" tabindex="0">{{ gettext('page.md5.tabs.lists', count=('<span class="js-md5-tab-lists hidden text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
-        <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-stats" aria-controls="md5-panel-stats" tabindex="0">{{ gettext('page.md5.tabs.stats', count='') | replace('(','') | replace(')','') }}</button>
+        <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-stats" aria-controls="md5-panel-stats" tabindex="0">{{ gettext('page.md5.tabs.stats', count=('<span class="js-md5-tab-stats text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
       {% endif %}
       <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-details" aria-controls="md5-panel-details" tabindex="0">{{ gettext('common.tech_details') }}</button>
     </div>
@@ -219,6 +219,7 @@
               document.querySelector(".js-md5-tab-lists").innerText = json.lists_count;
               document.querySelector(".js-md5-tab-lists").classList.remove('hidden')
             }
+            document.querySelector(".js-md5-tab-stats").innerText = json.downloads_total;
             document.querySelector(".js-md5-button-new-issue-label .js-count").innerText = json.reports_count;
             document.querySelector(".js-md5-button-great-quality-label .js-count").innerText = json.great_quality_count;
             document.querySelector(".js-md5-button-new-comment .js-count").innerText = json.comments_count;

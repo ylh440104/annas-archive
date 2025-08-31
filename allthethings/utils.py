@@ -591,7 +591,10 @@ def donation_id_to_receipt_id(donation_id):
     return shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").encode(shortuuid.decode(donation_id))
 
 def receipt_id_to_donation_id(receipt_id):
-    return shortuuid.encode(shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").decode(receipt_id))
+    try:
+        return shortuuid.encode(shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").decode(receipt_id))
+    except:
+        return None
 
 @cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), condition=threading.Condition())
 def usd_currency_rates_cached():
@@ -1112,11 +1115,14 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         return "", 404
     donation_id = receipt_id_to_donation_id(to_split[1])
 
-    cursor.execute('SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1', { 'donation_id': donation_id })
-    donation = cursor.fetchone()
+    donation_id = None
+
+    if donation_id is not None:
+        cursor.execute('SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1', { 'donation_id': donation_id })
+        donation = cursor.fetchone()
+
     if donation is None:
         print(f"Warning: gc_notify message '{message['X-Original-To']}' donation_id not found {donation_id}")
-        return "", 404
 
     # Don't bail out yet, because confirm_membership handles this case properly, and if we
     # bail out here we don't handle multiple gift cards sent to the same address.
@@ -1124,13 +1130,13 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     #     # Already confirmed.
     #     return "", 404
 
-    donation_json = orjson.loads(donation['json'])
-    donation_json['gc_notify_debug'] = (donation_json.get('gc_notify_debug') or [])
 
     message_body = "\n\n".join([item.get_payload(decode=True).decode() for item in message.get_payload() if item is not None])
 
     def exec_err(error_txt):
-        if not dont_store_errors:
+        if (not dont_store_errors) and (donation is not None):
+            donation_json = orjson.loads(donation['json'])
+            donation_json['gc_notify_debug'] = (donation_json.get('gc_notify_debug') or [])
             donation_json['gc_notify_debug'].append({ "error": error_txt, "message_body": message_body, "email_data": request_data.decode() })
             cursor.execute('UPDATE mariapersist_donations SET json=%(json)s WHERE donation_id = %(donation_id)s LIMIT 1', { 'donation_id': donation_id, 'json': orjson.dumps(donation_json) })
             cursor.execute('COMMIT')
@@ -1196,6 +1202,10 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with no matches for main_link")
     if domain is None:
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with no matches for domain")
+
+    if donation is None:
+        print(f"Warning: gc_notify bailing because donation is None {donation_id=}")
+        return "", 404
 
     # Allow currencies with equal or higher exchange rate.
     allowed_domains_for_currency = {

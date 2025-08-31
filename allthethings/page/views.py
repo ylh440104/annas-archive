@@ -7743,7 +7743,7 @@ def get_additional_for_aarecord(aarecord):
                 additional['torrent_paths'].append({ "collection": "libgen_li_magazines", "torrent_path": lglimagz_torrent_path, "file_level1": lglimagz_filename, "file_level2": "" }) # Note: no leading zero
 
         lglifiction_rus_id = source_record['fiction_rus_id']
-        if lglifiction_rus_id > 0 and lglifiction_rus_id < 1716000: # 004_lgli_upload_hardlink.sh
+        if lglifiction_rus_id > 0 and lglifiction_rus_id < 1715000: # 004_lgli_upload_hardlink.sh
             lglifiction_rus_thousands_dir = (lglifiction_rus_id // 1000) * 1000
             lglifiction_rus_filename = f"{source_record['md5'].lower()}.{aarecord['file_unified_data']['extension_best']}"
             add_partner_servers(f"gi/lglihard/fiction_rus/repository/{lglifiction_rus_thousands_dir}/{lglifiction_rus_filename}", '', aarecord, additional)

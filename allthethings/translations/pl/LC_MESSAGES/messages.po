@@ -1,19 +1,17 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-02 07:25+0000\n"
-"PO-Revision-Date: 2025-09-02 07:25+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2025-09-07 21:25+0000\n"
+"Last-Translator: Archiver Verborum <weblate@anon.ymous.xyz>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.13\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.2\n"
 
 msgid "layout.index.invalid_request"
 msgstr "Nieprawidłowe żądanie. Odwiedź %(websites)s."
@@ -726,27 +724,21 @@ msgstr "Przekaż %(amount)s do %(account)s"
 msgid "page.donation.cash_app_btc.step1"
 msgstr "Kup Bitcoin (BTC) w aplikacji Cash App"
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step1.text1"
 msgstr "Przejdź do strony „Bitcoin” (BTC) w aplikacji Cash App."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step1.more"
-msgstr "Kup trochę więcej (zalecamy %(more)s więcej) niż kwota, którą przekazujesz (%(amount)s), aby pokryć opłaty transakcyjne. Resztę zachowasz dla siebie."
+msgstr "Kup trochę więcej (zalecamy kupno ilości większej o %(more)s ) niż kwota, którą przekazujesz (%(amount)s), aby pokryć opłaty transakcyjne. Resztę zachowasz dla siebie."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2"
-msgstr "Przelej Bitcoin na nasz adres"
+msgstr "Przelej Bitcoiny na nasz adres"
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.transfer"
 msgstr "Kliknij przycisk „Wyślij bitcoin”, aby dokonać „wypłaty”. Przełącz z dolarów na BTC, naciskając ikonę %(icon)s. Wprowadź poniżej kwotę BTC i kliknij „Wyślij”. Jeśli utkniesz, zobacz <a %(help_video)s>ten film</a>."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.rush_priority"
-msgstr "W przypadku małych darowizn (poniżej $25) może być konieczne użycie Rush lub Priority."
+msgstr "W przypadku małych darowizn (w kwocie poniżej $25) może być konieczne użycie opcji \"Rush\" lub \"Priority\"."
 
-#, fuzzy
 msgid "page.donation.revolut.step1"
 msgstr "Kup Bitcoin (BTC) w Revolut"
 
@@ -762,29 +754,23 @@ msgstr "Przelej kryptowalutę Bitcoin na nasz adres"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Naciśnij przycisk „Wyślij bitcoin”, aby dokonać \"przelewu\". Przełącz z Euro na BTC, naciskając ikonę %(icon)s. Wprowadź poniżej kwotę BTC i kliknij „Wyślij”. Jeśli utkniesz, zapoznaj się z tym <a %(help_video)s> filmem</a>."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
-msgstr "Upewnij się, że używasz poniższej kwoty związanej z BTC, <em>NIE</em> natomiast Euro, tudzież dolarów, w przeciwnym razie nie otrzymamy poprawnej kwoty i nie będziemy mogli automatycznie potwierdzić Twojego członkostwa."
+msgstr "Upewnij się, że używasz kwoty BTC o wartości poniżej, <em>NIE</em> natomiast Euro, tudzież dolarów, poieważ w przeciwnym razie nie otrzymamy poprawnej kwoty i nie będziemy mogli automatycznie potwierdzić Twojego członkostwa."
 
-#, fuzzy
 msgid "page.donation.revolut.step2.rush_priority"
-msgstr "W przypadku małych darowizn (poniżej $25) może być konieczne użycie Rush lub Priority."
+msgstr "W przypadku małych darowizn (poniżej $25) może być konieczne użycie opcji \"Rush\" lub \"Priority\"."
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc"
-msgstr "Użyj dowolnej z poniższych usług „karta kredytowa na Bitcoin”, które zajmują tylko kilka minut:"
+msgstr "Użyj dowolnej z usług pozwalających na wymianę środków z karty kredytowej na BTC, które zajmują tylko kilka minut:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.form"
 msgstr "Wypełnij poniższe dane w formularzu:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.btc_amount"
 msgstr "Kwota BTC / Bitcoin:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.exact_amount"
-msgstr "Proszę użyć <span %(underline)s>dokładnie tej kwoty</span>. Całkowity koszt może być wyższy z powodu opłat za kartę kredytową. W przypadku małych kwot może to niestety przewyższać naszą zniżkę."
+msgstr "Proszę wprowadzić <span %(underline)s>dokładnie tą kwotę</span>. Całkowity koszt może być wyższy z powodu opłat za użycie karty kredytowej. W przypadku małych kwot może to niekiedy przewyższać naszą zniżkę."
 
 msgid "page.donation.payment2cc.cc2btc.btc_address"
 msgstr "Adres Bitcoin/BTC (zewnętrzny portfel):"
@@ -792,9 +778,8 @@ msgstr "Adres Bitcoin/BTC (zewnętrzny portfel):"
 msgid "page.donation.crypto_instructions"
 msgstr "Instrukcje %(coin_name)s"
 
-#, fuzzy
 msgid "page.donation.crypto_standard"
-msgstr "Obsługujemy tylko standardową wersję kryptowalut, bez egzotycznych sieci lub wersji monet. Potwierdzenie transakcji może zająć do godziny, w zależności od monety."
+msgstr "Obsługujemy tylko podstawowe wersje kryptowalut, bez wsparcia dla niestandardowych sieci lub wersji monet. Potwierdzenie transakcji może zająć do godziny, w zależności od monety."
 
 msgid "page.donation.crypto_qr_code_title"
 msgstr "Zeskanuj kod QR, aby zapłacić"
@@ -811,7 +796,6 @@ msgstr "Skorzystaj z <a %(a_form)s>oficjalnego formularza Amazon.com</a>, aby wy
 msgid "page.donation.amazon.only_official"
 msgstr "Nie akceptujemy innych metod wysyłania kart podarunkowych, <strong>tylko wysłane bezpośrednio z oficjalnego formularza na stronie Amazon.com</strong>. Nie będziemy mogli zwrócić karty podarunkowej, jeśli nie skorzystasz z tego formularza."
 
-#, fuzzy
 msgid "page.donate.payment.desc.amazon_message_1"
 msgstr "Wprowadź dokładną kwotę: %(amount)s"
 
@@ -824,7 +808,6 @@ msgstr "Adres e-mail odbiorcy \"Do\" w formularzu:"
 msgid "page.donation.amazon.unique"
 msgstr "Unikatowe dla twojego konta, nie udostępniaj."
 
-#, fuzzy
 msgid "page.donation.amazon.only_use_once"
 msgstr "Użyj tylko raz."
 
@@ -849,45 +832,35 @@ msgstr "Instrukcje dotyczące Alipay"
 msgid "page.donation.payment.alipay.header1"
 msgstr "<span %(span_circle)s> 1 </span> Darowizna poprzez Alipay"
 
-#, fuzzy
 msgid "page.donation.payment.alipay.text1_new"
-msgstr "Przekaż łączną kwotę %(total)s za pomocą <a %(a_account)s>tego konta Alipay</a>"
+msgstr "Przekaż łącznie  %(total)s, za pomocą <a %(a_account)s>tego konta Alipay</a>"
 
-#, fuzzy
 msgid "page.donation.page_blocked"
-msgstr "Jeśli strona darowizn zostanie zablokowana, spróbuj innego połączenia internetowego (np. VPN lub internet w telefonie)."
+msgstr "Jeśli strona darowizn zostanie zablokowana przez dostawcę Internetu, spróbuj innego połączenia internetowego (np. VPN lub internet w telefonie)."
 
-#, fuzzy
 msgid "page.donation.payment.alipay.error"
-msgstr "Niestety, strona Alipay jest często dostępna tylko z <strong>Chin kontynentalnych</strong>. Może być konieczne tymczasowe wyłączenie VPN lub użycie VPN do Chin kontynentalnych (czasami działa również Hongkong)."
+msgstr "Niestety, strona Alipay jest często dostępna tylko i wyłącznie z <strong>Chin</strong>. Może być konieczne tymczasowe wyłączenie VPN lub użycie VPN z Chin (czasami działa również Hongkong)."
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.header"
 msgstr "<span %(style)s>3</span>Dokonaj darowizny (zeskanuj kod QR lub naciśnij przycisk)"
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.1"
 msgstr "Otwórz <a %(a_href)s>stronę darowizny z kodem QR</a>."
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.2"
 msgstr "Zeskanuj kod QR za pomocą aplikacji Alipay lub naciśnij przycisk, aby otworzyć aplikację Alipay."
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.3"
 msgstr "Prosimy o cierpliwość; strona może się ładować dłużej, ponieważ znajduje się w Chinach."
 
-#, fuzzy
 msgid "page.donation.payment.wechat.top_header"
 msgstr "Instrukcje WeChat"
 
-#, fuzzy
 msgid "page.donation.payment.wechat.header1"
 msgstr "<span %(span_circle)s>1</span>Przekaż darowiznę na WeChat"
 
-#, fuzzy
 msgid "page.donation.payment.wechat.text1"
-msgstr "Przekaż łączną kwotę %(total)s za pomocą <a %(a_account)s>tego konta WeChat</a>"
+msgstr "Przekaż łącznie %(total)s za pomocą <a %(a_account)s>tego konta WeChat</a>"
 
 msgid "page.donation.payment.pix.top_header"
 msgstr "Instrukcje dotyczące Pix"

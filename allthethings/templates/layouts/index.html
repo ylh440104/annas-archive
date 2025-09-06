@@ -614,7 +614,7 @@
           </script>
          
           <div class="header-bar" data-testid="header-bar">
-            <div class="header-links relative z-20">
+            <div class="header-links flex relative z-20">
               <a href="/" aria-expanded="false" onclick="topMenuToggle(event, 'js-top-menu-home')" class="sm:hidden header-link-first {{ 'header-link-active' if header_active.startswith('home') or header_active.startswith('account') }}" style="margin-right: 24px;">
                 <span class="header-link-normal">
                   {% if header_active == 'home/scidb' %}🧬&nbsp;{{ gettext('page.home.scidb.header') }}
@@ -672,10 +672,10 @@
                 <input class="js-slash-focus rounded-full" name="q" type="search" placeholder="{{ gettext('common.search.placeholder') }}" value="{{search_input}}" title="Focus: '/' Scroll search results: 'j', 'k'">
               </form>
             {% endif %}
-            <!-- <div class="header-links header-links-right relative z-10 ml-auto items-center">
-              <a href="/account" class="{{ 'header-link-active' if header_active.startswith('account') }}"><span class="header-link-normal">{{ gettext('layout.index.header.nav.account') }}</span><span class="header-link-bold">{{ gettext('layout.index.header.nav.account') }}</span></a>
-            </div> -->
-            <!-- <div class="header-links header-links-right relative z-10 ml-auto items-center">
+            <div class="header-links header-links-right relative z-10 ml-auto items-center hidden sm:flex">
+              <a href="/account"><span class="header-link-normal">{{ gettext('layout.index.header.nav.account') }}</span><span class="header-link-bold">{{ gettext('layout.index.header.nav.account') }}</span></a>
+            </div>
+            <!-- <div class="header-links header-links-right relative z-10 ml-auto items-center flex">
               <a href="#" aria-expanded="false" onclick="topMenuToggle(event, 'js-top-menu-login')" class="header-link-first {{ 'header-link-active' if header_active.startswith('account') }} [html.aa-logged-in_&]:hidden">
                 <span class="header-link-normal">
                   {{ gettext('layout.index.header.nav.login_register') }}

@@ -1115,8 +1115,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         return "", 404
     donation_id = receipt_id_to_donation_id(to_split[1])
 
-    donation_id = None
-
+    donation = None
     if donation_id is not None:
         cursor.execute('SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1', { 'donation_id': donation_id })
         donation = cursor.fetchone()
@@ -1195,7 +1194,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         main_link = main_link.split('%2Fg%2F', 1)[1]
         main_link = main_link.split('%3F', 1)[0]
         main_link = f"https://www.amazon.{domain}/g/{main_link}"
-    cursor.execute('INSERT IGNORE INTO mariapersist_giftcards (donation_id, link, email_data) VALUES (%(donation_id)s, %(link)s, %(email_data)s)', { 'donation_id': donation_id, 'link': main_link, 'email_data': request_data })
+    cursor.execute('INSERT IGNORE INTO mariapersist_giftcards (donation_id, link, email_data) VALUES (%(donation_id)s, %(link)s, %(email_data)s)', { 'donation_id': (donation_id if (donation_id is not None) else 'unknown_none'), 'link': main_link, 'email_data': request_data })
     cursor.execute('COMMIT')
 
     if main_link is None:

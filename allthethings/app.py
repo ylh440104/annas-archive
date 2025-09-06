@@ -13,6 +13,7 @@ import calendar
 import random
 import re
 import urllib.parse
+import traceback
 
 from celery import Celery
 from flask import Flask, request, g, redirect, url_for, make_response
@@ -190,9 +191,17 @@ def extensions(app):
 
                 cursor.execute('SELECT time_last_modified FROM libgenli_files ORDER BY f_id DESC LIMIT 1')
                 libgenli_time = allthethings.utils.fetch_one_field(cursor)
-            latest_time = max([libgenrs_time, libgenli_time])
+
+                cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__zlib3_files ORDER BY aacid DESC LIMIT 1')
+                zlib_aacid = cursor.fetchone()['aacid']
+                zlib_date_raw = zlib_aacid.split('__')[2][0:8]
+                zlib_date = f"{zlib_date_raw[0:4]}-{zlib_date_raw[4:6]}-{zlib_date_raw[6:8]}"
+                zlib_datetime = datetime.datetime.strptime(zlib_date,'%Y-%m-%d')
+
+            latest_time = max([libgenrs_time, libgenli_time, zlib_datetime])
             return latest_time.date()
-        except Exception:
+        except Exception as err:
+            print(f"Warning: exception in last_data_refresh_date ///// {repr(err)} ///// {traceback.format_exc()}")
             return ''
 
     translations_with_english_fallback = set()

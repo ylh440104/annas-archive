@@ -14,6 +14,9 @@ import random
 import re
 import urllib.parse
 import traceback
+import cachetools
+import threading
+import jinja2
 
 from celery import Celery
 from flask import Flask, request, g, redirect, url_for, make_response
@@ -150,6 +153,8 @@ def extensions(app):
     # https://stackoverflow.com/a/57950565
     app.jinja_env.trim_blocks = True
     app.jinja_env.lstrip_blocks = True
+    app.jinja_env.cache_size = -1
+    app.jinja_env.bytecode_cache = jinja2.FileSystemBytecodeCache(directory='/tmpfs')
     app.jinja_env.globals['get_locale'] = get_locale
     app.jinja_env.globals['make_code_for_display'] = allthethings.utils.make_code_for_display
     app.jinja_env.globals['md5'] = jinja_md5
@@ -179,30 +184,6 @@ def extensions(app):
             with open(filepath, 'rb') as static_file:
                 filehash = hashlib.md5(static_file.read()).hexdigest()[:20]
                 values['hash'] = hash_cache[filename] = filehash
-
-    @functools.cache
-    def last_data_refresh_date():
-        try:
-            with engine.connect() as conn:
-                cursor = allthethings.utils.get_cursor_ping_conn(conn)
-
-                cursor.execute('SELECT TimeLastModified FROM libgenrs_updated ORDER BY ID DESC LIMIT 1')
-                libgenrs_time = allthethings.utils.fetch_one_field(cursor)
-
-                cursor.execute('SELECT time_last_modified FROM libgenli_files ORDER BY f_id DESC LIMIT 1')
-                libgenli_time = allthethings.utils.fetch_one_field(cursor)
-
-                cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__zlib3_files ORDER BY aacid DESC LIMIT 1')
-                zlib_aacid = cursor.fetchone()['aacid']
-                zlib_date_raw = zlib_aacid.split('__')[2][0:8]
-                zlib_date = f"{zlib_date_raw[0:4]}-{zlib_date_raw[4:6]}-{zlib_date_raw[6:8]}"
-                zlib_datetime = datetime.datetime.strptime(zlib_date,'%Y-%m-%d')
-
-            latest_time = max([libgenrs_time, libgenli_time, zlib_datetime])
-            return latest_time.date()
-        except Exception as err:
-            print(f"Warning: exception in last_data_refresh_date ///// {repr(err)} ///// {traceback.format_exc()}")
-            return ''
 
     translations_with_english_fallback = set()
     @app.before_request
@@ -260,7 +241,6 @@ def extensions(app):
         g.languages = [(allthethings.utils.get_domain_lang_code(locale), allthethings.utils.get_domain_lang_code_display_name(locale), locale.get_display_name(get_locale())) for locale in allthethings.utils.list_translations().values()]
         g.languages.sort()
 
-        g.last_data_refresh_date = last_data_refresh_date()
         doc_counts = {content_type['key']: content_type['doc_count'] for content_type in all_search_aggs('en', 'aarecords')[0]['search_content_type']}
         doc_counts['total_without_journals'] = sum(doc_counts.values())
         doc_counts_journals = {}

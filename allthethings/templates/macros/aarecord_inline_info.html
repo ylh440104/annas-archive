@@ -1,0 +1,28 @@
+{% macro aarecord_inline_info(aarecord_id) -%}
+  {% if aarecord_id.startswith('md5:') %}
+    <span class="text-xs text-gray-500"><script>
+      (function() {
+        var scriptParent = document.currentScript.parentElement;
+
+        const md5 = {{ (aarecord_id.split(':'))[1] | tojson }};
+
+        fetch("/dyn/md5/inline_info/" + md5).then((response) => response.json()).then((json) => {
+
+          const icons = [
+            // TODO:TRANSLATE
+            ` · <span title="Downloads" class="whitespace-nowrap"><span class='text-[14px] align-text-bottom inline-block icon-[typcn--download] mr-[3px]'></span>${json.downloads_total.toLocaleString()}</span> <span title="Downloads">`,
+            // TODO:TRANSLATE
+            json.great_quality_count && `<span title="Great quality" class="whitespace-nowrap text-yellow-500"><span class='text-[14px] align-text-bottom inline-block icon-[material-symbols--star] mr-[2px]'></span>${json.great_quality_count.toLocaleString()}</span></span>`,
+            // TODO:TRANSLATE
+            json.lists_count && `<span title="Lists" class="whitespace-nowrap"><span class='text-[14px] align-[-3px] inline-block icon-[pepicons-pencil--bookmark-filled] mr-[2px]'></span>${json.lists_count.toLocaleString()}</span></span>`,
+            // TODO:TRANSLATE
+            json.comments_count && `<span title="Comments" class="whitespace-nowrap"><span class='text-[14px] align-[-3px] icon-[mdi--comment] mr-[4px]'></span>${json.comments_count.toLocaleString()}</span></span>`,
+            // TODO:TRANSLATE
+            json.reports_count && `<span title="File issues" class="whitespace-nowrap text-red-500"><span class='text-[14px] align-text-bottom inline-block icon-[material-symbols--warning] mr-[2px]'></span>${json.reports_count.toLocaleString()}</span></span>`,
+          ]
+          scriptParent.innerHTML = '<span class="align-text-bottom">' + icons.filter(Boolean).join(` · `) + '</span>';
+        });
+      })();
+    </script></span>
+  {% endif %}
+{%- endmacro %}

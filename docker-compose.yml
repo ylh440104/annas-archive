@@ -158,6 +158,8 @@ services:
       start_period: "180s"
       retries: 3
     profiles: ["web"]
+    tmpfs:
+      - "/tmpfs"
     deploy:
       resources:
         limits:

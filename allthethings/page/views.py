@@ -1,5 +1,4 @@
 import os
-import json
 import orjson
 import re
 import isbnlib
@@ -49,7 +48,7 @@ ES_TIMEOUT = "100ms"
 
 # Taken from https://github.com/internetarchive/openlibrary/blob/e7e8aa5b8c/openlibrary/plugins/openlibrary/pages/languages.page
 # because https://openlibrary.org/languages.json doesn't seem to give a complete list? (And ?limit=.. doesn't seem to work.)
-ol_languages_json = json.load(open(os.path.dirname(os.path.realpath(__file__)) + '/ol_languages.json'))
+ol_languages_json = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + '/ol_languages.json').read())
 ol_languages = {}
 for language in ol_languages_json:
     ol_languages[language['key']] = language
@@ -7343,6 +7342,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     else:
         return aarecords
 
+@functools.cache
 def get_md5_problem_type_mapping():
     return {
         "lgrsnf_visible":         gettext("common.md5_problem_type_mapping.lgrsnf_visible"),
@@ -7356,6 +7356,7 @@ def get_md5_problem_type_mapping():
         "upload_exiftool_failed": gettext("common.md5_problem_type_mapping.upload_exiftool_failed"),
     }
 
+@functools.cache
 def get_md5_content_type_mapping(display_lang):
     with force_locale(display_lang):
         return {
@@ -7371,6 +7372,7 @@ def get_md5_content_type_mapping(display_lang):
             "other":              "🤨\xa0" + gettext("common.md5_content_type_mapping.other"),
         }
 
+@functools.cache
 def get_access_types_mapping(display_lang):
     with force_locale(display_lang):
         return {
@@ -7383,6 +7385,7 @@ def get_access_types_mapping(display_lang):
             "torrents_available": gettext("common.access_types_mapping.torrents_available"),
         }
 
+@functools.cache
 def get_record_sources_mapping(display_lang):
     with force_locale(display_lang):
         return {
@@ -7411,6 +7414,7 @@ def get_record_sources_mapping(display_lang):
             "hathi": gettext("common.record_sources_mapping.hathi"),
         }
 
+@functools.cache
 def get_specific_search_fields_mapping(display_lang):
     with force_locale(display_lang):
         return {

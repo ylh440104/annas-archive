@@ -403,6 +403,25 @@ def copyright():
         mariapersist_session.commit()
         return "{}"
 
+@dyn.get("/dyn/md5/inline_info/<string:md5_input>")
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60)
+def md5_inline_info(md5_input):
+    md5_input = md5_input[0:50]
+    canonical_md5 = md5_input.strip().lower()[0:32]
+    if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
+        return "Non-canonical md5", 404
+
+    account_id = allthethings.utils.get_account_id(request.cookies)
+
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_noping(mariapersist_session)
+
+        data_md5 = bytes.fromhex(canonical_md5)
+
+        cursor.execute('(SELECT COUNT(*) FROM mariapersist_md5_report WHERE md5 = %(md5_digest)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_comments WHERE resource = %(resource)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_list_entries WHERE resource = %(resource)s LIMIT 1) UNION ALL (SELECT COALESCE(SUM(count), 0) FROM mariapersist_downloads_total_by_md5 WHERE md5 = %(md5_digest)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_reactions WHERE resource = %(resource)s LIMIT 1)', { 'md5_digest': data_md5, 'resource': f"md5:{canonical_md5}" })
+        [reports_count, comments_count, lists_count, downloads_total, great_quality_count] = allthethings.utils.fetch_scalars(cursor)
+
+        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) })
 
 @dyn.get("/dyn/md5/summary/<string:md5_input>")
 @allthethings.utils.no_cache()
@@ -415,7 +434,7 @@ def md5_summary(md5_input):
     account_id = allthethings.utils.get_account_id(request.cookies)
 
     with Session(mariapersist_engine) as mariapersist_session:
-        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        cursor = allthethings.utils.get_cursor_noping(mariapersist_session)
 
         data_md5 = bytes.fromhex(canonical_md5)
 

@@ -94,6 +94,8 @@ services:
       - "../../aa-data-import--allthethings-exports:/exports/"
       - "./mariadb-conf:/etc/mysql/conf.d"
       - "../public:/app/public"
+    tmpfs:
+      - "/tmpfs"
     tty: true
 
 

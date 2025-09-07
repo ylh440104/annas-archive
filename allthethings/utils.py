@@ -336,6 +336,7 @@ def account_id_from_secret_key(secret_key):
         return None
     return account_id
 
+@functools.cache
 def get_domain_lang_code(locale):
     if locale.script == 'Hant':
         return 'tw'
@@ -350,6 +351,7 @@ def get_domain_lang_code(locale):
     else:
         return str(locale)
 
+@functools.cache
 def domain_lang_code_to_full_lang_code(domain_lang_code):
     if domain_lang_code == "tw":
         return 'zh_Hant'
@@ -364,6 +366,7 @@ def domain_lang_code_to_full_lang_code(domain_lang_code):
     else:
         return domain_lang_code
 
+@functools.cache
 def get_domain_lang_code_display_name(locale):
     if str(locale) == 'nb_NO':
         return 'norsk bokmål'
@@ -376,9 +379,11 @@ def get_domain_lang_code_display_name(locale):
     else:
         return locale.get_display_name()
 
+@functools.cache
 def get_full_lang_code(locale):
     return str(locale)
 
+@functools.cache
 def get_base_lang_code(locale):
     return locale.language
 
@@ -1017,6 +1022,8 @@ def membership_costs_data(locale):
                 data[f"{tier},{method},{duration}"] = calculate_membership_costs(inputs)
     return data
 
+def get_cursor_noping(session):
+    return session.connection().connection.cursor(pymysql.cursors.DictCursor)
 
 def get_cursor_ping(session):
     session.connection().connection.ping(reconnect=True)
@@ -2593,6 +2600,8 @@ def torrent_group_data_from_file_path(file_path):
         group = 'other_metadata'
     if 'gbooks_records' in file_path:
         group = 'gbooks'
+    if 'scihub___' in file_path:
+        group = 'scihub'
     if 'rgb_records' in file_path:
         group = 'other_metadata'
     if 'trantor_records' in file_path:

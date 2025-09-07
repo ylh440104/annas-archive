@@ -209,6 +209,7 @@
           <span class="js-spinner hidden opacity-50 mb-[-5px] ml-1 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
 
           {% if g.last_data_refresh_date %}
+            <!-- NOTE: Never set. Keeping in case we ever want to bring it back. -->
             <div class="mt-4 mb-2" style="font-size: 90%; color: #555">{{ gettext('page.search.header.update_info', last_data_refresh_date=(g.last_data_refresh_date | dateformat('long')), link_open_tag=('<a href="/datasets">' | safe)) }}</div>
 
             <div class="mt-4 mb-2 hidden" style="font-size: 90%; color: #555">{{ gettext('page.search.header.codes_explorer', a_href=(' href=\"/member_codes\"' | safe) ) }}</div>

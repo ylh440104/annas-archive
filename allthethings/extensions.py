@@ -6,18 +6,32 @@ from flask_static_digest import FlaskStaticDigest
 from flask_compress import Compress
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base
-from elasticsearch import Elasticsearch
+from elasticsearch import Elasticsearch, SerializationError, JSONSerializer
 from flask_mail import Mail
-from config.settings import ELASTICSEARCH_HOST, ELASTICSEARCHAUX_HOST
+from config.settings import ELASTICSEARCH_HOST, ELASTICSEARCHAUX_HOST, PYTHON_MAX_THREADS
 import atexit
+import orjson
+
+class OrjsonSerializer(JSONSerializer):
+    ORJSON_OPTIONS = orjson.OPT_PASSTHROUGH_DATETIME
+    def dumps(self, data):
+        try:
+            return orjson.dumps(data, self.ORJSON_OPTIONS)
+        except Exception as e:
+            raise SerializationError(data, e)
+    def loads(self, s):
+        try:
+            return orjson.loads(s)
+        except Exception as e:
+            raise SerializationError(s, e)
 
 debug_toolbar = DebugToolbarExtension()
 flask_static_digest = FlaskStaticDigest()
 Base = declarative_base()
 babel = Babel()
 mail = Mail()
-es = Elasticsearch(hosts=[ELASTICSEARCH_HOST])
-es_aux = Elasticsearch(hosts=[ELASTICSEARCHAUX_HOST])
+es = Elasticsearch(serializer=OrjsonSerializer(), hosts=[ELASTICSEARCH_HOST])
+es_aux = Elasticsearch(serializer=OrjsonSerializer(), hosts=[ELASTICSEARCHAUX_HOST])
 compress = Compress()
 
 mariadb_user = "allthethings"
@@ -29,7 +43,7 @@ mariadb_url = f"mysql+pymysql://{mariadb_user}:{mariadb_password}@{mariadb_host}
 mariadb_url_no_timeout = f"mysql+pymysql://root:{mariadb_password}@{mariadb_host}:{mariadb_port}/{mariadb_db}"
 if os.getenv("DATA_IMPORTS_MODE", "") == "1":
     mariadb_url = mariadb_url_no_timeout
-engine = create_engine(mariadb_url, future=True, isolation_level="AUTOCOMMIT", pool_size=20, max_overflow=5, pool_recycle=300, pool_pre_ping=True)
+engine = create_engine(mariadb_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=True)
 
 mariapersist_user = os.getenv("MARIAPERSIST_USER", "allthethings")
 mariapersist_password = os.getenv("MARIAPERSIST_PASSWORD", "password")
@@ -37,7 +51,7 @@ mariapersist_host = os.getenv("MARIAPERSIST_HOST", "mariapersist")
 mariapersist_port = os.getenv("MARIAPERSIST_PORT", "3333")
 mariapersist_db = os.getenv("MARIAPERSIST_DATABASE", mariapersist_user)
 mariapersist_url = f"mysql+pymysql://{mariapersist_user}:{mariapersist_password}@{mariapersist_host}:{mariapersist_port}/{mariapersist_db}?read_timeout=120&write_timeout=120"
-mariapersist_engine = create_engine(mariapersist_url, future=True, isolation_level="AUTOCOMMIT", pool_size=5, max_overflow=2, pool_recycle=300, pool_pre_ping=True)
+mariapersist_engine = create_engine(mariapersist_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=(os.getenv("DATA_IMPORTS_MODE", "") == "1"))
 
 @atexit.register
 def close_engines():

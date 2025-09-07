@@ -26,6 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
             },
         });
     }
+    const urlHash = new URL(window.location).hash;
+    if (['#md5-tab-discussion'].includes(urlHash)) {
+        const tabElement = document.querySelector(urlHash);
+        tabElement.click();
+        tabElement.scrollIntoView();
+    }
 });
 
 // https://stackoverflow.com/a/69190644

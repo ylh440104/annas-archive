@@ -44,7 +44,9 @@ position: relative;
 .header-inner {
 max-width: 1280px;
 margin: 0 auto;
-padding: 12px;
+padding-left: 12px;
+padding-bottom: 12px;
+padding-right: 12px;
 }
 .header-inner-top {
 display: flex;
@@ -60,7 +62,6 @@ color: black;
 }
 .header-inner h1 {
 line-height: 1;
-margin: 10px 0;
 font-weight: 900;
 }
 .header-bar {

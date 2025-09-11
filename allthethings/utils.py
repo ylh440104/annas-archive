@@ -2555,6 +2555,61 @@ def format_filesize(num):
             num /= 1000.0
         return f"{num:.1f}YB"
 
+def format_filesize_short(num):
+    if num < 100000:
+        return "0.1MB"
+    elif num < 1000000:
+        return f"{num/1000000:3.0f}MB"
+    else:
+        for unit in ["", "KB", "MB", "GB", "TB", "PB", "EB", "ZB"]:
+            if abs(num) < 1000.0:
+                return f"{num:3.0f}{unit}"
+            num /= 1000.0
+        return f"{num:.1f}YB"
+
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=24*60*60), condition=threading.Condition())
+def get_torrents_header_summary(mariapersist_engine):
+    try:
+        with mariapersist_engine.connect() as connection:
+            cursor = get_cursor_ping_conn(connection)
+            cursor.execute('SELECT file_path, JSON_EXTRACT(metadata, "$.data_size") AS data_size FROM mariapersist_small_files WHERE file_path LIKE "torrents/%" AND file_path NOT LIKE "%annas_archive_meta%" ORDER BY created, file_path LIMIT 50000')
+            small_files = list(cursor.fetchall())
+
+            summary_group_sizes = collections.defaultdict(int)
+
+            for small_file in small_files:
+                if 'hathi' in small_file['file_path']:
+                    summary_group_sizes['hathi'] += int(small_file['data_size'])
+                elif 'duxiu' in small_file['file_path']:
+                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
+                elif 'cadal' in small_file['file_path']:
+                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
+                elif 'chinese' in small_file['file_path']:
+                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
+                elif 'twlibrary' in small_file['file_path']:
+                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
+                elif 'magzdb' in small_file['file_path']:
+                    summary_group_sizes['magzdb'] += int(small_file['data_size'])
+                elif '-ia-' in small_file['file_path']:
+                    summary_group_sizes['ia'] += int(small_file['data_size'])
+                elif 'ia2' in small_file['file_path']:
+                    summary_group_sizes['ia'] += int(small_file['data_size'])
+                elif 'zlib' in small_file['file_path']:
+                    summary_group_sizes['zlib'] += int(small_file['data_size'])
+                elif 'libgen_li' in small_file['file_path']:
+                    summary_group_sizes['libgen_li'] += int(small_file['data_size'])
+                elif 'libgen_rs' in small_file['file_path']:
+                    summary_group_sizes['libgen_rs'] += int(small_file['data_size'])
+                elif 'scihub' in small_file['file_path']:
+                    summary_group_sizes['scihub'] += int(small_file['data_size'])
+                elif 'upload' in small_file['file_path']:
+                    summary_group_sizes['upload'] += int(small_file['data_size'])
+
+            return summary_group_sizes
+    except Exception as err:
+        print(f"Warning in get_torrents_header_summary ///// {repr(err)} ///// {traceback.format_exc()}")
+        return None
+
 # These are marked as not seeding because an issue with the torrent but are actually seeding.
 # Keep in sync.
 TORRENT_PATHS_PARTIALLY_BROKEN = [

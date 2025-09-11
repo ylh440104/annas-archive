@@ -341,51 +341,51 @@
             <!-- </div> -->
           {% endif %}
           <script>
-            (function() {
-              if (document.querySelector('.js-top-banner')) {
-                var latestTopBannerType = '18';
-                var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
-                var topBannerType = '';
-                if (topBannerMatch) {
-                  topBannerType = topBannerMatch[1];
-                  // Refresh cookie.
-                  document.cookie = 'top_banner_hidden=' + topBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                }
-                if (topBannerType !== latestTopBannerType) {
-                  document.querySelector('.js-top-banner').style.display = 'block';
-                  document.querySelector('.js-top-banner-close').addEventListener('click', function(event) {
-                    document.querySelector('.js-top-banner').style.display = 'none';
-                    document.cookie = 'top_banner_hidden=' + latestTopBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                    event.preventDefault();
-                    return false;
-                  });
-                }
-              }
-              if (document.querySelector('.js-fundraiser-banner')) {
-                var latestFundraiserBannerType = '3';
-                var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
-                var fundraiserBannerType = '';
-                if (fundraiserBannerMatch) {
-                  fundraiserBannerType = fundraiserBannerMatch[1];
-                  // Refresh cookie.
-                  document.cookie = 'fundraiser_banner_hidden=' + fundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                }
-                if (fundraiserBannerType !== latestFundraiserBannerType) {
-                  document.querySelector('.js-fundraiser-banner').style.display = 'block';
-                  document.querySelector('.js-fundraiser-banner-close').addEventListener('click', function(event) {
-                    document.querySelector('.js-fundraiser-banner').style.display = 'none';
-                    document.cookie = 'fundraiser_banner_hidden=' + latestFundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                    event.preventDefault();
-                    return false;
-                  });
-                }
-              }
-            })();
+            // (function() {
+            //   if (document.querySelector('.js-top-banner')) {
+            //     var latestTopBannerType = '18';
+            //     var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
+            //     var topBannerType = '';
+            //     if (topBannerMatch) {
+            //       topBannerType = topBannerMatch[1];
+            //       // Refresh cookie.
+            //       document.cookie = 'top_banner_hidden=' + topBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+            //     }
+            //     if (topBannerType !== latestTopBannerType) {
+            //       document.querySelector('.js-top-banner').style.display = 'block';
+            //       document.querySelector('.js-top-banner-close').addEventListener('click', function(event) {
+            //         document.querySelector('.js-top-banner').style.display = 'none';
+            //         document.cookie = 'top_banner_hidden=' + latestTopBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+            //         event.preventDefault();
+            //         return false;
+            //       });
+            //     }
+            //   }
+            //   if (document.querySelector('.js-fundraiser-banner')) {
+            //     var latestFundraiserBannerType = '3';
+            //     var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
+            //     var fundraiserBannerType = '';
+            //     if (fundraiserBannerMatch) {
+            //       fundraiserBannerType = fundraiserBannerMatch[1];
+            //       // Refresh cookie.
+            //       document.cookie = 'fundraiser_banner_hidden=' + fundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+            //     }
+            //     if (fundraiserBannerType !== latestFundraiserBannerType) {
+            //       document.querySelector('.js-fundraiser-banner').style.display = 'block';
+            //       document.querySelector('.js-fundraiser-banner-close').addEventListener('click', function(event) {
+            //         document.querySelector('.js-fundraiser-banner').style.display = 'none';
+            //         document.cookie = 'fundraiser_banner_hidden=' + latestFundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+            //         event.preventDefault();
+            //         return false;
+            //       });
+            //     }
+            //   }
+            // })();
           </script>
         </div>
         <div class="header-inner">
           <div class="header-inner-top">
-            <a href="/" class="custom-a text-black hover:text-[#444]"><h1 class="text-2xl sm:text-4xl">{{ gettext('layout.index.header.title') }}</h1></a>
+            <a href="/" class="custom-a text-black hover:text-[#444]"><h1 class="text-2xl mt-2 mb-1 sm:mt-3 sm:mb-2 sm:text-4xl">{{ gettext('layout.index.header.title') }}</h1></a>
             
             <div class="flex gap-1 items-center">
               <button
@@ -410,20 +410,52 @@
             </div>
           </div>
 
-          <div class="">
+          <!-- <div class="">
             <div class="max-md:hidden">{{ g.header_tagline | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
             <div class="max-sm:hidden md:hidden">{{ g.header_tagline_mid | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
             <div class="sm:hidden text-sm">{{ g.header_tagline_short | safe }} <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a></div>
+          </div> -->
+          <div class="text-sm">
+            {{ gettext('layout.index.header.tagline_new1') }}
+            {{ g.stats_tagline | safe }}
+            <!-- 📚 The largest truly open library in human history: -->
           </div>
 
-          <!-- <div style="position: relative; height: 16px; margin-top: 16px; margin-bottom: 16px;">
-            <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: white; overflow: hidden; border-radius: 16px; box-shadow: 0px 2px 4px 0px #00000038">
-              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 5%; background: #0095ff"></div>
-              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 5%; background: #0095ff"></div>
-            </div>
-          </div> -->
+          <div class="mt-1 flex lg:flex-nowrap flex-wrap whitespace-nowrap leading-[1.2] md:leading-tight text-[8pt] md:text-xs text-white text-center gap-[2px]">
+            {% for torrent_item in g.torrents_bar_items %}
+              <div class="flex justify-center items-center py-[2px] px-2 md:py-1 md:px-4 rounded-lg shadow" style="flex-basis: {{ torrent_item.width_percent }}%; background: {{ torrent_item.color }}ee">
+                <div>
+                  <!-- TODO:TRANSLATE -->
+                  {% if torrent_item.name == 'ia' %}
+                    <span class="font-bold">IA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                  {% elif torrent_item.name == 'duxiu' %}
+                    <span class="font-bold">DuXiu</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                  {% elif torrent_item.name == 'hathi' %}
+                    <span class="font-bold">Hathi</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                  {% elif torrent_item.name == 'upload' %}
+                    <span class="font-bold">AA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">direct uploads</div>
+                  {% elif torrent_item.name == 'libgen_li' %}
+                    <span class="font-bold">Libgen.li</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
+                  {% elif torrent_item.name == 'zlib' %}
+                    <span class="font-bold">Z-Lib</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
+                  {% elif torrent_item.name == 'libgen_rs' %}
+                    <span class="font-bold">Libgen.rs</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
+                  {% elif torrent_item.name == 'scihub' %}
+                    <span class="font-bold">Sci-Hub</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
+                  {% else %}
+                    {{ torrent_item.size_string }}: {{ torrent_item.name }}
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
 
-          <div class="hidden sm:flex text-xs mb-1 js-recent-downloads-container mt-1.5" aria-hidden="true">
+          <div class="text-sm mt-1">
+            <!-- TODO:TRANSLATE -->
+            ⭐️ Our code and data are 100% open source. <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a>
+          </div>
+
+          <div class="hidden sm:flex text-xs js-recent-downloads-container mt-1.5" aria-hidden="true">
             <!-- TODO:TRANSLATE ("Hide") -->
             <div class="font-bold shrink-0"><a href="#" title="Hide" class="js-recent-downloads-hide">✕</a> {{ gettext('layout.index.header.recent_downloads') }}&nbsp;&nbsp;</div>
             <div class="w-full overflow-hidden flex js-recent-downloads-scroll">

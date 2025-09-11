@@ -255,36 +255,37 @@ def extensions(app):
         doc_counts['book_any'] = (doc_counts.get('book_unknown') or 0) + (doc_counts.get('book_fiction') or 0) + (doc_counts.get('book_nonfiction') or 0)
         g.header_stats = {key: babel_numbers.format_decimal(value, locale=get_locale()) for key, value in doc_counts.items() }
 
-        new_header_tagline_scihub = gettext('layout.index.header.tagline_scihub')
-        new_header_tagline_libgen = gettext('layout.index.header.tagline_libgen')
-        new_header_tagline_zlib = gettext('layout.index.header.tagline_zlib')
-        _new_header_tagline_openlib = gettext('layout.index.header.tagline_openlib')
-        _new_header_tagline_ia = gettext('layout.index.header.tagline_ia')
-        new_header_tagline_duxiu = gettext('layout.index.header.tagline_duxiu')
-        new_header_tagline_separator = gettext('layout.index.header.tagline_separator')
-        new_header_tagline_and = gettext('layout.index.header.tagline_and')
-        new_header_tagline_and_more = gettext('layout.index.header.tagline_and_more')
+        # new_header_tagline_scihub = gettext('layout.index.header.tagline_scihub')
+        # new_header_tagline_libgen = gettext('layout.index.header.tagline_libgen')
+        # new_header_tagline_zlib = gettext('layout.index.header.tagline_zlib')
+        # _new_header_tagline_openlib = gettext('layout.index.header.tagline_openlib')
+        # _new_header_tagline_ia = gettext('layout.index.header.tagline_ia')
+        # new_header_tagline_duxiu = gettext('layout.index.header.tagline_duxiu')
+        # new_header_tagline_separator = gettext('layout.index.header.tagline_separator')
+        # new_header_tagline_and = gettext('layout.index.header.tagline_and')
+        # new_header_tagline_and_more = gettext('layout.index.header.tagline_and_more')
         new_stats = {
             'book_count': babel_numbers.format_decimal((doc_counts.get('book_unknown') or 0) + (doc_counts.get('book_fiction') or 0) + (doc_counts.get('book_nonfiction') or 0) + (doc_counts.get('book_comic') or 0) + (doc_counts.get('musical_score') or 0), locale=get_locale()),
             'paper_count': babel_numbers.format_decimal((doc_counts.get('journal_article') or 0) + (doc_counts.get('standards_document') or 0) + (doc_counts.get('magazine') or 0), locale=get_locale()),
             # 'libraries': new_header_tagline_separator.join([new_header_tagline_scihub, new_header_tagline_libgen]),
-            'libraries': "".join([new_header_tagline_scihub, new_header_tagline_and, new_header_tagline_libgen]),
-            'scraped': new_header_tagline_separator.join([new_header_tagline_zlib, new_header_tagline_duxiu, new_header_tagline_and_more]),
+            # 'libraries': "".join([new_header_tagline_scihub, new_header_tagline_and, new_header_tagline_libgen]),
+            # 'scraped': new_header_tagline_separator.join([new_header_tagline_zlib, new_header_tagline_duxiu, new_header_tagline_and_more]),
         }
-        tagline_newnew2a = gettext('layout.index.header.tagline_newnew2a', **new_stats)
-        tagline_newnew2b = gettext('layout.index.header.tagline_newnew2b', **new_stats)
-        tagline_newnew4 = gettext('layout.index.header.tagline_open_source')
-        new_header_tagline = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats), tagline_newnew4])
-        g.header_tagline = new_header_tagline
-        g.header_tagline_mid = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats)])
-        g.header_tagline_short = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b])
-        if str(get_locale()) != 'en':
-            with force_locale('en'):
-                new_header_tagline_english = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats), tagline_newnew4])
-            if new_header_tagline == new_header_tagline_english:
-                g.header_tagline = gettext('layout.index.header.tagline', **g.header_stats)
-                g.header_tagline_mid = gettext('layout.index.header.tagline', **g.header_stats)
-                g.header_tagline_short = gettext('layout.index.header.tagline_short')
+        # tagline_newnew2a = gettext('layout.index.header.tagline_newnew2a', **new_stats)
+        # tagline_newnew2b = gettext('layout.index.header.tagline_newnew2b', **new_stats)
+        # tagline_newnew4 = gettext('layout.index.header.tagline_open_source')
+        # new_header_tagline = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats), tagline_newnew4])
+        # g.header_tagline = new_header_tagline
+        # g.header_tagline_mid = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats)])
+        # g.header_tagline_short = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b])
+        # if str(get_locale()) != 'en':
+        #     with force_locale('en'):
+        #         new_header_tagline_english = " ".join([gettext('layout.index.header.tagline_new1'), tagline_newnew2a, tagline_newnew2b, gettext('layout.index.header.tagline_new3', **new_stats), tagline_newnew4])
+        #     if new_header_tagline == new_header_tagline_english:
+        #         g.header_tagline = gettext('layout.index.header.tagline', **g.header_stats)
+        #         g.header_tagline_mid = gettext('layout.index.header.tagline', **g.header_stats)
+        #         g.header_tagline_short = gettext('layout.index.header.tagline_short')
+        g.stats_tagline = gettext('layout.index.header.tagline_new3', **new_stats)
 
         g.is_membership_double = allthethings.utils.get_is_membership_double()
 
@@ -296,6 +297,36 @@ def extensions(app):
         g.fraction_of_the_month = today / monthrange
 
         g.darkreader_code = get_static_file_contents(safe_join(app.static_folder, 'js/darkreader.js'))
+
+        torrents_header_summary = allthethings.utils.get_torrents_header_summary(mariapersist_engine) # Still run the code in debug mode
+        if app.debug:
+            torrents_header_summary = {"duxiu":286098510866382,"hathi":8776584880429,"ia":303517400506971,"libgen_li":186036300101109,"libgen_rs":82498573202926,"scihub":89609606520278,"upload":33538060514459,"zlib":74800837237738}
+
+        torrents_bar_names = ['upload', 'ia', 'duxiu', 'hathi', 'libgen_li', 'zlib', 'libgen_rs', 'scihub']
+        g.torrents_bar_items = []
+        if torrents_header_summary is not None:
+            torrents_size_total = sum([size for name, size in torrents_header_summary.items() if name in torrents_bar_names])
+            if torrents_size_total > 0:
+                torrents_size_so_far = 0
+                for name in torrents_bar_names:
+                    size = torrents_header_summary[name]
+                    g.torrents_bar_items.append({ 
+                        "name": name, 
+                        "start_percent": (torrents_size_so_far*100.0/torrents_size_total), 
+                        "width_percent": (size*100.0/torrents_size_total), 
+                        "size_string": allthethings.utils.format_filesize_short(size),
+                        "color": {
+                            "ia": "#0095ff",
+                            "duxiu": "#0095ff",
+                            "hathi": "#0095ff",
+                            "upload": "#0095ff",
+                            "libgen_li": "#44affc",
+                            "zlib": "#44affc",
+                            "libgen_rs": "#b66fff",
+                            "scihub": "#b66fff",
+                        }[name],
+                    })
+                    torrents_size_so_far += size
 
         ref_id = request.args.get('r') or ''
         if allthethings.utils.validate_ref_id(ref_id):

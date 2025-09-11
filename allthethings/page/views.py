@@ -474,6 +474,22 @@ def get_stats_data():
                         },
                     },
                 },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "20s",
+                    "size": 0,
+                    "query": { "term": { "search_only_fields.search_access_types": "aa_download" } },
+                    "aggs": {
+                        "search_record_primary_source": {
+                            "terms": { "field": "search_only_fields.search_record_primary_source" },
+                            "aggs": {
+                                "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } },
+                                "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                            },
+                        },
+                    },
+                },
             ],
         ))
         stats_data_esaux = dict(es_aux.msearch(
@@ -514,6 +530,22 @@ def get_stats_data():
                 { "track_total_hits": True, "timeout": "20s", "size": 0, "aggs": { "total_filesize": { "sum": { "field": "search_only_fields.search_filesize" } } } },
                 { "index": allthethings.utils.all_virtshards_for_index("aarecords_metadata") },
                 { "track_total_hits": True, "timeout": "20s", "size": 0, "query": { "term": { "search_only_fields.search_record_sources": "hathi" } } },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "20s",
+                    "size": 0,
+                    "query": { "term": { "search_only_fields.search_access_types": "aa_download" } },
+                    "aggs": {
+                        "search_record_primary_source": {
+                            "terms": { "field": "search_only_fields.search_record_primary_source" },
+                            "aggs": {
+                                "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } },
+                                "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                            },
+                        },
+                    },
+                },
             ],
         ))
         responses_without_timed_out = [response for response in (stats_data_es['responses'] + stats_data_esaux['responses']) if 'timed_out' not in response]
@@ -569,22 +601,44 @@ def get_stats_data():
         stats_by_group['hathi']['count'] += hathi_additional
         stats_by_group['total']['count'] += hathi_additional
 
-    return {
-        'stats_by_group': stats_by_group,
-        'libgenrs_date': libgenrs_date,
-        'libgenli_date': libgenli_date,
-        'openlib_date': openlib_date,
-        'zlib_date': zlib_date,
-        'ia_date': ia_date,
-        'upload_file_date': upload_file_date,
-        'duxiu_date': duxiu_file_date,
-        'isbn_country_date': '2022-02-11',
-        'oclc_date': '2023-10-01',
-        'magzdb_date': '2024-07-29',
-        'nexusstc_date': nexusstc_date,
-        'hathitrust_file_date': hathitrust_file_date,
-        'gbooks_record_date': gbooks_record_date,
-    }
+        ### TODO: Not actually using this for anything yet.
+        stats_aa_download_by_primary_source = {
+            'duxiu': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'hathi': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'ia': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'lgli': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'lgrs': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'magzdb': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'scihub': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'upload': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'zlib': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+        }
+        for bucket in stats_data_es['responses'][3]['aggregations']['search_record_primary_source']['buckets']:
+            stats_aa_download_by_primary_source[bucket['key']]['count'] += bucket['doc_count']
+            stats_aa_download_by_primary_source[bucket['key']]['filesize'] += bucket['search_filesize']['value']
+            stats_aa_download_by_primary_source[bucket['key']]['torrent_count'] += bucket['search_bulk_torrents']['buckets'][0]['doc_count'] if len(bucket['search_bulk_torrents']['buckets']) > 0 else 0
+        for bucket in stats_data_esaux['responses'][6]['aggregations']['search_record_primary_source']['buckets']:
+            stats_aa_download_by_primary_source[bucket['key']]['count'] += bucket['doc_count']
+            stats_aa_download_by_primary_source[bucket['key']]['filesize'] += bucket['search_filesize']['value']
+            stats_aa_download_by_primary_source[bucket['key']]['torrent_count'] += bucket['search_bulk_torrents']['buckets'][0]['doc_count'] if len(bucket['search_bulk_torrents']['buckets']) > 0 else 0
+
+        return {
+            'stats_by_group': stats_by_group,
+            'stats_aa_download_by_primary_source': stats_aa_download_by_primary_source,
+            'libgenrs_date': libgenrs_date,
+            'libgenli_date': libgenli_date,
+            'openlib_date': openlib_date,
+            'zlib_date': zlib_date,
+            'ia_date': ia_date,
+            'upload_file_date': upload_file_date,
+            'duxiu_date': duxiu_file_date,
+            'isbn_country_date': '2022-02-11',
+            'oclc_date': '2023-10-01',
+            'magzdb_date': '2024-07-29',
+            'nexusstc_date': nexusstc_date,
+            'hathitrust_file_date': hathitrust_file_date,
+            'gbooks_record_date': gbooks_record_date,
+        }
 
 isbn_visualzation_prefix = f"{allthethings.utils.aac_path_prefix()}isbn-visualization"
 isbn_visualization_latest_timestamp = ''
@@ -6062,6 +6116,8 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
         return 'hathi'
     if 'scihub' in sources:
         return 'scihub'
+    if 'magzdb' in sources:
+        return 'magzdb'
 
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
@@ -6082,8 +6138,6 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
             return 'upload'
         if key == 'date_zlib_source':
             return 'zlib'
-        if key == 'date_magzdb_meta_scrape':
-            return 'magzdb'
         raise Exception(f"Unexpected key in get_primary_source: {aarecord_id_split=} {key=} {sources=} {sorted_added_date_unified=}")
     raise Exception(f"No primary source found in get_primary_source: {aarecord_id_split=} {sources=} {sorted_added_date_unified=}")
 

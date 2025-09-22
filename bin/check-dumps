@@ -106,7 +106,7 @@ check-mariadb() {
         --database allthethings \
         --verbose 3 \
         --long-query-guard 999999 \
-        --no-locks \
+        --sync-thread-lock-mode NO_LOCK \
         --order-by-primary \
         --omit-from-file /app/data-imports/scripts/dump_mariadb_omit_tables.txt \
         --outputdir /data-dumps/mariadb

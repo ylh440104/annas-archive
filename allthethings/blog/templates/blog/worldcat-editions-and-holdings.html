@@ -1,0 +1,121 @@
+{% extends "layouts/blog.html" %}
+
+{% block title %}{{ gettext('blog.worldcat-editions-and-holdings.title') }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="Another step towards a TODO list of rare books.">
+<meta name="twitter:card" value="summary">
+<meta property="og:title" content="Worldcat editions and holdings release">
+<meta property="og:image" content="https://annas-archive.li/blog/worldcat_redesign.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://annas-archive.li/blog/worldcat-editions-and-holdings.html">
+<meta property="og:description" content="Another step towards a TODO list of rare books.">
+<style>
+  code { word-break: break-all; font-size: 89%; letter-spacing: -0.3px; }
+
+  .code-block {
+    background: #fffe9250;
+    display: block;
+    padding: 8px;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+  <h1>{{ gettext('blog.worldcat-editions-and-holdings.title') }}</h1>
+  <p style="font-style: italic">
+    annas-archive.li/blog, 2025-09-11
+  </p>
+
+  <p class="tldr">{{ gettext('blog.worldcat-editions-and-holdings.tldr', worldcat=({"href": "/torrents/worldcat"} | xmlattr)) }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-1') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text1') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text2') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text3', blog=({"href": "/blog/worldcat-scrape.html"} | xmlattr), blog_2=({"href": "/blog/all-isbns-winners.html"} | xmlattr)) }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text4') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text5') }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-2') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text6') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text7') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text8') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text9') }}</p>
+  
+  <code class="code-block">
+    {"numberOfRecords": 2, "briefRecords": [{"oclcNumber": "100001", "title": "Transport engines of exceptionally high specific output: a symposium arranged by the Internal Combustion Engines Group [of] the Institution of Mechanical Engineers", "titleInfo": {"text": "Transport engines of exceptionally high specific output: a symposium arranged by the Internal Combustion Engines Group [of] the Institution of Mechanical Engineers"}, "creator": "Institution of Mechanical Engineers (Great Britain). Internal Combustion Engines Group", "contributors": [{"nonPersonName": {"text": "Institution of Mechanical Engineers (Great Britain). Internal Combustion Engines Group"}, "isPrimary": false}, {"nonPersonName": {"text": "University of Nottingham"}, "isPrimary": false}], "date": "1969", "machineReadableDate": "1969", "language": "eng", "generalFormat": "Book", "specificFormat": "PrintBook", "publisher": "Institution of Mechanical Engineers", "publicationPlace": "London", "isbns": ["0852980086", "9780852980088"], "subjectsText": ["Internal combustion engines Congresses", "Moteurs a\u0300 combustion interne Congre\u0300s", "Internal combustion engines", "Conference papers and proceedings"], "series": "Institution of Mechanical Engineers (Great Britain)", "seriesVolumes": ["1968-69, v. 183, pt. 3B"], "peerReviewed": "N"}, ... ]
+  </code>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text10') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text11') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text12') }}</p>
+
+  <code class="code-block">
+    {"totalHoldingCount": 804, "totalEditions": 20}
+  </code>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text13') }}</p>
+  
+  <code class="code-block">
+    {"totalHoldingCount": 1, "holdings": [57663], "numPublicLibraries": 1} 
+  </code>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text14') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text15') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text16') }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-3') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text17') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text18') }}</p>
+  * For a given OCLC number, if it is associated with 1 ISBN, and that ISBN is not associated with any other OCLC numbers, we call this a “tier 1” rare book.
+  * If the OCLC number is associated with multiple ISBNS, or the ISBN is associated with more than 1 OCLC numbers, and we have holding information for all of them, and all holdings are at most <em>X</em>, we call this a “tier 2” rare book.
+  * The OCLC number is recorded as “tier 3” otherwise (and may be a false positive).
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text19') }}</p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text20') }}</p><p>{{ gettext('blog.worldcat-editions-and-holdings.text21') }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-4') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text22') }}</p>
+
+  <p>
+    * 407864 books: National Diet Library (id: 87542)<br>
+    * 291366 books: Biblioteca Nacional de España (id: 85312)<br>
+    * 272538 books: LIBRIS - National Library of Sweden (id: 62465)<br>
+    * 236242 books: Bibliothèque nationale de France (id: 40913)<br>
+    * 135312 books: National Library of Finland (id: 73592)<br>
+    * 110528 books: Koninklijke Bibliotheek (id: 87606)<br>
+    * 109845 books: National Library of the Czech Republic (id: 53646)<br>
+    * 94595 books: Biblioteca Nazionale Centrale di Roma (id: 51294)<br>
+    * 80307 books: Library and Archives Canada / Bibliothèque et Archives Canada (id: 57299)<br>
+    * 68693 books: Askews and Holts Library Services Ltd (id: 21513)<br>
+  </p>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text23', intra_kth_se=({"href": "https://intra.kth.se/en/forskning/doktorand/forskarstudier/avhandling-disputation-och-examen-1.680207", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-5') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text24', worldcat=({"href": "/torrents/worldcat"} | xmlattr)) }}</p>
+
+  <h2>{{ gettext('blog.worldcat-editions-and-holdings.heading-6') }}</h2>
+
+  <p>{{ gettext('blog.worldcat-editions-and-holdings.text25', oclc=({"href": "/datasets/oclc"} | xmlattr)) }}</p>
+
+  <p>{{ gettext('blog.an-update-from-the-team.footer') }}</p>
+{% endblock %}

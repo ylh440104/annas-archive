@@ -1,0 +1,136 @@
+{% extends "layouts/blog.html" %}
+
+{% block title %}{{ gettext('blog.worldcat-editions-and-holdings.title') }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="Another step towards a TODO list of rare books." />
+<meta name="twitter:card" value="summary" />
+<meta property="og:title" content="Worldcat editions and holdings release" />
+<meta property="og:image" content="https://annas-archive.li/blog/worldcat_redesign.png" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://annas-archive.li/blog/worldcat-editions-and-holdings.html" />
+<meta property="og:description" content="Another step towards a TODO list of rare books." />
+<style>
+  code { word-break: break-all; font-size: 89%; letter-spacing: -0.3px; }
+
+  .code-block {
+    background: #fffe9250;
+    display: block;
+    padding: 8px;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+  <h1 t-msgid="blog.worldcat-editions-and-holdings.title">Worldcat editions and holdings release</h1>
+  <p style="font-style: italic">
+    annas-archive.li/blog, 2025-09-11
+  </p>
+
+  <p class="tldr" t-msgid="blog.worldcat-editions-and-holdings.tldr">
+    <em><strong>TL;DR:</strong> we are releasing editions and holdings data for tens of millions of WorldCat metadata records, representing nearly all ISBNs recorded at WorldCat. This release includes data on ~20M books that we believe to be held in a small number of institutions around the world and not yet in Anna’s Archive.<br>&nbsp;<br>
+    We now have our TODO list of rare books to archive and ensure they are preserved for eternity. This release is available as a <a href="/torrents/worldcat">torrent</a>.</em>
+  </p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-1">Background</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text1">Anna’s Archive is on a mission to preserve humanity’s written language. While there are 53M books distributed in our torrents around the globe, we’re just starting to get answers to the key questions:</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text2">1. How many books have ever been published?<br>
+  2. What percentage of published books have been preserved in the archive?<br>
+  3. Which books should we invest time and effort in preserving first?</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text3">In October 2023, we released the <a href="/blog/worldcat-scrape.html">1.3B WorldCat scrape</a>, which includes metadata about nearly all books recorded at WorldCat. This scrape gave us the answer to the first question. We then hosted <a href="/blog/all-isbns-winners.html">data science and visualization contests</a>, which helped us understand the second (we have about 10-20%).</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text4">While the WorldCat dataset has 1.3B metadata records, it lacks information about editions and holdings. Holdings data tells us how many libraries around the world possess a copy of a given book, and most importantly, where the books are located. Edition information is also helpful because it allows us deduplicate records belonging to the same underlying work. Editions and holdings data are the focus of this release.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text5">By combining the previous WorldCat metadata with the new holdings information, we can finally create a TODO list of rare books to archive and preserve!</p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-2">Technical description</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text6">The previously released WorldCat scrape contains detailed metadata records from hundreds of millions of individual books, indexed by their "OCLC number." Since 2023, WorldCat became significantly more protected against bulk access and scraping - they now use CloudFlare on all pages and API endpoints. While this made our tasks more difficult, we were not deterred! We simply needed a way to filter and prioritize the list of OCLC numbers before carefully scraping the editions and holdings records.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text7">First, we limited the scrape to records with a defined ISBN. While this excludes books published before ISBNs were adopted in the 1970s, it reduces the search space from 1.3B to a more realistic 170M records.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text8">The API endpoints for holdings data at WorldCat can be queried for “one edition” or “all editions.” Since we care most about rare works (and less about individual editions of that work), gathering holdings data for “all editions” is sufficient. We can also use data on which OCLC numbers represent editions of the same work, or “edition clusters,” to further reduce the number of queries. We only have to make a query for holdings data from one member of an edition cluster, with the "all editions" parameter set.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text9">We began by scraping the <code>search_editions</code> endpoint to discover these edition clusters. This corresponds to the information at https://search.worldcat.org/formats-editions/{oclc_number}. We collected editions data from 71M OCLC numbers before the endpoint became too protected to scrape efficiently. The <code>search_editions</code> endpoint returned information in the <code>briefRecords</code> format that we’ve seen before, with one entry for each member of the edition cluster. These records are in the release with lines containing <code>"type":"briefrecords_json","from_filenames":["search_editions_response/XXX"</code></p>
+  
+  <code class="code-block">
+    {"numberOfRecords": 2, "briefRecords": [{"oclcNumber": "100001", "title": "Transport engines of exceptionally high specific output: a symposium arranged by the Internal Combustion Engines Group [of] the Institution of Mechanical Engineers", "titleInfo": {"text": "Transport engines of exceptionally high specific output: a symposium arranged by the Internal Combustion Engines Group [of] the Institution of Mechanical Engineers"}, "creator": "Institution of Mechanical Engineers (Great Britain). Internal Combustion Engines Group", "contributors": [{"nonPersonName": {"text": "Institution of Mechanical Engineers (Great Britain). Internal Combustion Engines Group"}, "isPrimary": false}, {"nonPersonName": {"text": "University of Nottingham"}, "isPrimary": false}], "date": "1969", "machineReadableDate": "1969", "language": "eng", "generalFormat": "Book", "specificFormat": "PrintBook", "publisher": "Institution of Mechanical Engineers", "publicationPlace": "London", "isbns": ["0852980086", "9780852980088"], "subjectsText": ["Internal combustion engines Congresses", "Moteurs a\u0300 combustion interne Congre\u0300s", "Internal combustion engines", "Conference papers and proceedings"], "series": "Institution of Mechanical Engineers (Great Britain)", "seriesVolumes": ["1968-69, v. 183, pt. 3B"], "peerReviewed": "N"}, ... ]
+  </code>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text10">The edition clusters we discovered allowed us to significantly decrease the number of holdings queries, but it was incomplete. We needed a new way to deduplicate OCLC numbers that represented the same work.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text11">After exploring the initial WorldCat scrape more, we devised a method based on ISBNs. It’s important to note that a single WorldCat record can list multiple ISBNs, and a single ISBN can be linked to multiple Worldcat records with different OCLC numbers. Sometimes, WorldCat records with the same ISBN represent obviously different books (by title, author, etc). To make sense of this duplicated and overlapping information, we created a map from ISBN to OCLC numbers, then collapsed all records with the same ISBN and similar titles, determined by Levenshtein similarity of >80%. This allowed us to pick one OCLC number to scrape for each ISBN-title pair. We further reduced the list of holdings information to scrape based on the previously discovered editions clusters (OCLC numbers within the same edition cluster were collapsed) and based on "other formats" field that was present in some records from the initial WorldCat scrape. We began the holdings scrape with a list of 70M records, down from 170M initially.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text12">The first endpoint we scraped was the "search_holdings_summary" endpoint. We performed these queries with the "all editions" parameter set. This returned information about the number of holdings and editions for a OCLC number. These records are in the release with type <code>search_holdings_summary_all_editions</code>.</p>
+
+  <code class="code-block">
+    {"totalHoldingCount": 804, "totalEditions": 20}
+  </code>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text13">The summary endpoint gave us the total number of libraries that hold a copy of the book, which allowed us to prioritize the queries of the actual holdings endpoint for rare books. We then queried the <code>search_holdings</code> endpoint, which returns information on the libraries that hold each book. These records are in the release with type <code>search_holdings_all_editions_response</code>. The list of holdings corresponds to library ids, which are specified in <code>"other_meta_type":"library"</code> records.</p>
+  
+  <code class="code-block">
+    {"totalHoldingCount": 1, "holdings": [57663], "numPublicLibraries": 1} 
+  </code>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text14">We focused on querying the <code>search_holdings</code> endpoint for books held at ten or fewer libraries first. Due to restrictions on the holdings endpoint, most responses were limited to the first ten results, but that matters less for our goal of identifying rare books. More results can be obtained by changing the location parameters in the query, if needed. Occasionally, the two holdings endpoints gave wildly different information for the “totalHoldingCount” number. We re-scraped one or both of the endpoints when this happened and were able to improve most of the records with significantly divergent counts.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text15">Records with type <code>search_holdings_all_editions_response_type</code> correspond to the quality of the <code>search_holdings</code> endpoint response. <code>general</code> records are the most complete, while <code>syndicated</code> records are limited to a set of "featured" libraries. <code>null</code> corresponds to records collected before the endpoint was restricted, and can be assumed to be <code>general</code>.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text16">In total, this release contains holding count information for 71M OCLC numbers, and holding information for 50M OCLC numbers, representing the majority of books held at ten or fewer libraries.</p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-3">Identifying rare books</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text17">While we have holding counts and locations for tens of millions of OCLC numbers/ISBNs, identifying truly rare books isn’t as simple as sorting for the least held items. The OCLC database contains a large number of incomplete,  inaccurate, and duplicated records that make this task difficult. To identify high quality rare books, we used the following heuristics. We used ISBN as the primary key in this analysis to enable easy comparisons between the other Anna’s Archive metadata collections.</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text18">* Take all OCLC numbers where both holdings endpoints gave a “totalHoldingCount” of <em>X</em>, where <em>X</em> is at most ten. This filters for higher quality records with concordant holding information that are likely to actually exist at a library.</p>
+  * For a given OCLC number, if it is associated with 1 ISBN, and that ISBN is not associated with any other OCLC numbers, we call this a “tier 1” rare book.
+  * If the OCLC number is associated with multiple ISBNS, or the ISBN is associated with more than 1 OCLC numbers, and we have holding information for all of them, and all holdings are at most <em>X</em>, we call this a “tier 2” rare book.
+  * The OCLC number is recorded as “tier 3” otherwise (and may be a false positive).
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text19">Of the 8M OCLC numbers where both endpoints returned a “totalHoldingCount” of 1:</p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text20">
+  * 59% are tier 1<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;* <strong>Only 1.8% of tier 1 records are contained in Anna’s Archive!</strong><br>
+  * 6% are tier 2<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;* <strong>Only 2.3% of tier 2 records are contained in Anna’s Archive!</strong><br>
+  * 35% are tier 3 — may be false positive rare books<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;* <strong>4.8% of tier 3 records are in Anna’s Archive, higher than the other categories.</strong><br>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text21">We can repeat this for each range of holding counts to get a sorted list of rare books.</p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-4">Where are rare books held?</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text22">We can look at the list of rare books to identify where they are held, as well as any commonalities between them. For tier 1 books that are only held at a single library, the most common libraries are:</p>
+
+  <p>
+    * 407864 books: National Diet Library (id: 87542)<br>
+    * 291366 books: Biblioteca Nacional de España (id: 85312)<br>
+    * 272538 books: LIBRIS - National Library of Sweden (id: 62465)<br>
+    * 236242 books: Bibliothèque nationale de France (id: 40913)<br>
+    * 135312 books: National Library of Finland (id: 73592)<br>
+    * 110528 books: Koninklijke Bibliotheek (id: 87606)<br>
+    * 109845 books: National Library of the Czech Republic (id: 53646)<br>
+    * 94595 books: Biblioteca Nazionale Centrale di Roma (id: 51294)<br>
+    * 80307 books: Library and Archives Canada / Bibliothèque et Archives Canada (id: 57299)<br>
+    * 68693 books: Askews and Holts Library Services Ltd (id: 21513)<br>
+  </p>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text23">You’ll notice many national and academic libraries on this list. Many of the "rare books" are doctoral theses, which are required to have an ISBN in some countries, such as <a href="https://intra.kth.se/en/forskning/doktorand/forskarstudier/avhandling-disputation-och-examen-1.680207">Sweden</a>. While imporant to preserve, national libraries typically do a good job at making doctoral theses freely available. We’ll need further filtering to find the best books to prioritize adding to the Anna’s Archive.</p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-5">Future directions</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text24">We’ve completed the hard work to gather and organize this dataset, but the analysis has just begun. We need more work to find truly rare books. So grab the <a href="/torrents/worldcat">torrent</a>, dump it to a database, and help us out! We’ll give out lifetime membership for the best projects. Longer term, we’re imagining an effort to scan rare books to get them preserved forever (and we’ll probably have monetary bounties around that). Stay tuned.</p>
+
+  <h2 t-msgid="blog.worldcat-editions-and-holdings.heading-6">Thank you</h2>
+
+  <p t-msgid="blog.worldcat-editions-and-holdings.text25">Once again, to the OCLC team. You have created one of the largest most valuable metadata collections. With our combined efforts, we can ensure that these books are preserved forever. If anyone with deeper knowledge of WorldCat has comments on our methods or interpretation of this or other <a href="/datasets/oclc">datasets</a>, please get in touch.</p>
+
+  <p t-msgid="blog.an-update-from-the-team.footer">
+    - Volunteer “M” of Anna’s Archive team
+  </p>
+{% endblock %}

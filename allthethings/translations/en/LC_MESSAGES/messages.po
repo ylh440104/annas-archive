@@ -1,53 +1,8 @@
 msgid "layout.index.invalid_request"
 msgstr "Invalid request. Visit %(websites)s."
 
-msgid "layout.index.header.tagline_scihub"
-msgstr "Sci-Hub"
-
-msgid "layout.index.header.tagline_libgen"
-msgstr "LibGen"
-
-msgid "layout.index.header.tagline_zlib"
-msgstr "Z-Lib"
-
-msgid "layout.index.header.tagline_openlib"
-msgstr "OpenLib"
-
-msgid "layout.index.header.tagline_ia"
-msgstr "Internet Archive Lending Library"
-
-msgid "layout.index.header.tagline_duxiu"
-msgstr "DuXiu"
-
-msgid "layout.index.header.tagline_separator"
-msgstr ", "
-
-msgid "layout.index.header.tagline_and"
-msgstr " and "
-
-msgid "layout.index.header.tagline_and_more"
-msgstr "and more"
-
-msgid "layout.index.header.tagline_newnew2a"
-msgstr "⭐️&nbsp;We mirror %(libraries)s."
-
-msgid "layout.index.header.tagline_newnew2b"
-msgstr "We scrape and open-source %(scraped)s."
-
-msgid "layout.index.header.tagline_open_source"
-msgstr "All our code and data are completely open source."
-
-msgid "layout.index.header.tagline_new1"
-msgstr "📚&nbsp;The largest truly open library in human history."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;%(book_count)s&nbsp;books, %(paper_count)s&nbsp;papers — preserved forever."
-
-msgid "layout.index.header.tagline"
-msgstr "📚&nbsp;The world’s largest open-source open-data library. ⭐️&nbsp;Mirrors Sci-Hub, Library Genesis, Z-Library, and more. 📈&nbsp;%(book_any)s books, %(journal_article)s papers, %(book_comic)s comics, %(magazine)s magazines — preserved forever."
-
-msgid "layout.index.header.tagline_short"
-msgstr "📚 The world’s largest open-source open-data library.<br>⭐️ Mirrors Scihub, Libgen, Zlib, and more."
 
 msgid "common.md5_report_type_mapping.metadata"
 msgstr "Incorrect metadata (e.g. title, description, cover image)"
@@ -1488,7 +1443,7 @@ msgid "blog.an-update-from-the-team.text10"
 msgstr "Keep fighting."
 
 msgid "blog.an-update-from-the-team.footer"
-msgstr "- Anna and the team (<a %(reddit)s>Reddit</a>)"
+msgstr "- Volunteer “M” of Anna’s Archive team"
 
 msgid "blog.annas-archive-containers.title"
 msgstr "Anna’s Archive Containers (AAC): standardizing releases from the world’s largest shadow library"
@@ -2630,6 +2585,9 @@ msgstr "Note that this website is just a blog. We only host our own words here. 
 msgid "blog.index.heading"
 msgstr "Blog posts"
 
+msgid "blog.worldcat-editions-and-holdings.title"
+msgstr "Worldcat editions and holdings release"
+
 msgid "blog.worldcat-scrape.title"
 msgstr "1.3B WorldCat scrape"
 
@@ -2638,6 +2596,113 @@ msgstr "Putting 5,998,794 books on IPFS"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Warning: this blog post has been deprecated. We’ve decided that IPFS is not yet ready for prime time. We’ll still link to files on IPFS from Anna’s Archive when possible, but we won’t host it ourselves anymore, nor do we recommend others to mirror using IPFS. Please see our Torrents page if you want to help preserve our collection."
+
+msgid "blog.worldcat-editions-and-holdings.tldr"
+msgstr ""
+"<em><strong>TL;DR:</strong> we are releasing editions and holdings data for tens of millions of WorldCat metadata records, representing nearly all ISBNs recorded at WorldCat. This release includes data on ~20M books that we believe to be held in a small number of institutions around the world and not yet in Anna’s Archive.<br> <br>\n"
+"    We now have our TODO list of rare books to archive and ensure they are preserved for eternity. This release is available as a <a %(worldcat)s>torrent</a>.</em>"
+
+msgid "blog.worldcat-editions-and-holdings.heading-1"
+msgstr "Background"
+
+msgid "blog.worldcat-editions-and-holdings.text1"
+msgstr "Anna’s Archive is on a mission to preserve humanity’s written language. While there are 53M books distributed in our torrents around the globe, we’re just starting to get answers to the key questions:"
+
+msgid "blog.worldcat-editions-and-holdings.text2"
+msgstr ""
+"1. How many books have ever been published?<br>\n"
+"  2. What percentage of published books have been preserved in the archive?<br>\n"
+"  3. Which books should we invest time and effort in preserving first?"
+
+msgid "blog.worldcat-editions-and-holdings.text3"
+msgstr "In October 2023, we released the <a %(blog)s>1.3B WorldCat scrape</a>, which includes metadata about nearly all books recorded at WorldCat. This scrape gave us the answer to the first question. We then hosted <a %(blog_2)s>data science and visualization contests</a>, which helped us understand the second (we have about 10-20%%)."
+
+msgid "blog.worldcat-editions-and-holdings.text4"
+msgstr "While the WorldCat dataset has 1.3B metadata records, it lacks information about editions and holdings. Holdings data tells us how many libraries around the world possess a copy of a given book, and most importantly, where the books are located. Edition information is also helpful because it allows us deduplicate records belonging to the same underlying work. Editions and holdings data are the focus of this release."
+
+msgid "blog.worldcat-editions-and-holdings.text5"
+msgstr "By combining the previous WorldCat metadata with the new holdings information, we can finally create a TODO list of rare books to archive and preserve!"
+
+msgid "blog.worldcat-editions-and-holdings.heading-2"
+msgstr "Technical description"
+
+msgid "blog.worldcat-editions-and-holdings.text6"
+msgstr "The previously released WorldCat scrape contains detailed metadata records from hundreds of millions of individual books, indexed by their \"OCLC number.\" Since 2023, WorldCat became significantly more protected against bulk access and scraping - they now use CloudFlare on all pages and API endpoints. While this made our tasks more difficult, we were not deterred! We simply needed a way to filter and prioritize the list of OCLC numbers before carefully scraping the editions and holdings records."
+
+msgid "blog.worldcat-editions-and-holdings.text7"
+msgstr "First, we limited the scrape to records with a defined ISBN. While this excludes books published before ISBNs were adopted in the 1970s, it reduces the search space from 1.3B to a more realistic 170M records."
+
+msgid "blog.worldcat-editions-and-holdings.text8"
+msgstr "The API endpoints for holdings data at WorldCat can be queried for “one edition” or “all editions.” Since we care most about rare works (and less about individual editions of that work), gathering holdings data for “all editions” is sufficient. We can also use data on which OCLC numbers represent editions of the same work, or “edition clusters,” to further reduce the number of queries. We only have to make a query for holdings data from one member of an edition cluster, with the \"all editions\" parameter set."
+
+msgid "blog.worldcat-editions-and-holdings.text9"
+msgstr "We began by scraping the <code>search_editions</code> endpoint to discover these edition clusters. This corresponds to the information at https://search.worldcat.org/formats-editions/{oclc_number}. We collected editions data from 71M OCLC numbers before the endpoint became too protected to scrape efficiently. The <code>search_editions</code> endpoint returned information in the <code>briefRecords</code> format that we’ve seen before, with one entry for each member of the edition cluster. These records are in the release with lines containing <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+
+msgid "blog.worldcat-editions-and-holdings.text10"
+msgstr "The edition clusters we discovered allowed us to significantly decrease the number of holdings queries, but it was incomplete. We needed a new way to deduplicate OCLC numbers that represented the same work."
+
+msgid "blog.worldcat-editions-and-holdings.text11"
+msgstr "After exploring the initial WorldCat scrape more, we devised a method based on ISBNs. It’s important to note that a single WorldCat record can list multiple ISBNs, and a single ISBN can be linked to multiple Worldcat records with different OCLC numbers. Sometimes, WorldCat records with the same ISBN represent obviously different books (by title, author, etc). To make sense of this duplicated and overlapping information, we created a map from ISBN to OCLC numbers, then collapsed all records with the same ISBN and similar titles, determined by Levenshtein similarity of >80%%. This allowed us to pick one OCLC number to scrape for each ISBN-title pair. We further reduced the list of holdings information to scrape based on the previously discovered editions clusters (OCLC numbers within the same edition cluster were collapsed) and based on \"other formats\" field that was present in some records from the initial WorldCat scrape. We began the holdings scrape with a list of 70M records, down from 170M initially."
+
+msgid "blog.worldcat-editions-and-holdings.text12"
+msgstr "The first endpoint we scraped was the \"search_holdings_summary\" endpoint. We performed these queries with the \"all editions\" parameter set. This returned information about the number of holdings and editions for a OCLC number. These records are in the release with type <code>search_holdings_summary_all_editions</code>."
+
+msgid "blog.worldcat-editions-and-holdings.text13"
+msgstr "The summary endpoint gave us the total number of libraries that hold a copy of the book, which allowed us to prioritize the queries of the actual holdings endpoint for rare books. We then queried the <code>search_holdings</code> endpoint, which returns information on the libraries that hold each book. These records are in the release with type <code>search_holdings_all_editions_response</code>. The list of holdings corresponds to library ids, which are specified in <code>\"other_meta_type\":\"library\"</code> records."
+
+msgid "blog.worldcat-editions-and-holdings.text14"
+msgstr "We focused on querying the <code>search_holdings</code> endpoint for books held at ten or fewer libraries first. Due to restrictions on the holdings endpoint, most responses were limited to the first ten results, but that matters less for our goal of identifying rare books. More results can be obtained by changing the location parameters in the query, if needed. Occasionally, the two holdings endpoints gave wildly different information for the “totalHoldingCount” number. We re-scraped one or both of the endpoints when this happened and were able to improve most of the records with significantly divergent counts."
+
+msgid "blog.worldcat-editions-and-holdings.text15"
+msgstr "Records with type <code>search_holdings_all_editions_response_type</code> correspond to the quality of the <code>search_holdings</code> endpoint response. <code>general</code> records are the most complete, while <code>syndicated</code> records are limited to a set of \"featured\" libraries. <code>null</code> corresponds to records collected before the endpoint was restricted, and can be assumed to be <code>general</code>."
+
+msgid "blog.worldcat-editions-and-holdings.text16"
+msgstr "In total, this release contains holding count information for 71M OCLC numbers, and holding information for 50M OCLC numbers, representing the majority of books held at ten or fewer libraries."
+
+msgid "blog.worldcat-editions-and-holdings.heading-3"
+msgstr "Identifying rare books"
+
+msgid "blog.worldcat-editions-and-holdings.text17"
+msgstr "While we have holding counts and locations for tens of millions of OCLC numbers/ISBNs, identifying truly rare books isn’t as simple as sorting for the least held items. The OCLC database contains a large number of incomplete,  inaccurate, and duplicated records that make this task difficult. To identify high quality rare books, we used the following heuristics. We used ISBN as the primary key in this analysis to enable easy comparisons between the other Anna’s Archive metadata collections."
+
+msgid "blog.worldcat-editions-and-holdings.text18"
+msgstr "* Take all OCLC numbers where both holdings endpoints gave a “totalHoldingCount” of <em>X</em>, where <em>X</em> is at most ten. This filters for higher quality records with concordant holding information that are likely to actually exist at a library."
+
+msgid "blog.worldcat-editions-and-holdings.text19"
+msgstr "Of the 8M OCLC numbers where both endpoints returned a “totalHoldingCount” of 1:"
+
+msgid "blog.worldcat-editions-and-holdings.text20"
+msgstr ""
+"* 59%% are tier 1<br>\n"
+"      * <strong>Only 1.8%% of tier 1 records are contained in Anna’s Archive!</strong><br>\n"
+"  * 6%% are tier 2<br>\n"
+"      * <strong>Only 2.3%% of tier 2 records are contained in Anna’s Archive!</strong><br>\n"
+"  * 35%% are tier 3 — may be false positive rare books<br>\n"
+"      * <strong>4.8%% of tier 3 records are in Anna’s Archive, higher than the other categories.</strong><br>"
+
+msgid "blog.worldcat-editions-and-holdings.text21"
+msgstr "We can repeat this for each range of holding counts to get a sorted list of rare books."
+
+msgid "blog.worldcat-editions-and-holdings.heading-4"
+msgstr "Where are rare books held?"
+
+msgid "blog.worldcat-editions-and-holdings.text22"
+msgstr "We can look at the list of rare books to identify where they are held, as well as any commonalities between them. For tier 1 books that are only held at a single library, the most common libraries are:"
+
+msgid "blog.worldcat-editions-and-holdings.text23"
+msgstr "You’ll notice many national and academic libraries on this list. Many of the \"rare books\" are doctoral theses, which are required to have an ISBN in some countries, such as <a %(intra_kth_se)s>Sweden</a>. While imporant to preserve, national libraries typically do a good job at making doctoral theses freely available. We’ll need further filtering to find the best books to prioritize adding to the Anna’s Archive."
+
+msgid "blog.worldcat-editions-and-holdings.heading-5"
+msgstr "Future directions"
+
+msgid "blog.worldcat-editions-and-holdings.text24"
+msgstr "We’ve completed the hard work to gather and organize this dataset, but the analysis has just begun. We need more work to find truly rare books. So grab the <a %(worldcat)s>torrent</a>, dump it to a database, and help us out! We’ll give out lifetime membership for the best projects. Longer term, we’re imagining an effort to scan rare books to get them preserved forever (and we’ll probably have monetary bounties around that). Stay tuned."
+
+msgid "blog.worldcat-editions-and-holdings.heading-6"
+msgstr "Thank you"
+
+msgid "blog.worldcat-editions-and-holdings.text25"
+msgstr "Once again, to the OCLC team. You have created one of the largest most valuable metadata collections. With our combined efforts, we can ensure that these books are preserved forever. If anyone with deeper knowledge of WorldCat has comments on our methods or interpretation of this or other <a %(oclc)s>datasets</a>, please get in touch."
 
 msgid "blog.worldcat-scrape.tldr"
 msgstr "<em><strong>TL;DR:</strong> Anna’s Archive scraped all of WorldCat (the world’s largest library metadata collection) to make a TODO list of books that need to be preserved.</em>"
@@ -5410,6 +5475,9 @@ msgstr "We have a new donation method available: %(method_name)s. Please conside
 msgid "layout.index.banners.comics_fundraiser.text"
 msgstr "We’re running a fundraiser for <a href=\"https://annas-blog.org/backed-up-the-worlds-largest-comics-shadow-lib.html\">backing up</a> the largest comics shadow library in the world. Thanks for your support! <a href=\"/donate\">Donate.</a> If you can’t donate, consider supporting us by telling your friends, and following us on <a href=\"https://www.reddit.com/r/Annas_Archive\">Reddit</a>, or <a href=\"https://t.me/annasarchiveorg\">Telegram</a>."
 
+msgid "layout.index.header.tagline_new1"
+msgstr "📚&nbsp;The largest truly open library in human history."
+
 msgid "layout.index.header.recent_downloads"
 msgstr "Recent downloads:"
 
@@ -5556,4 +5624,46 @@ msgstr "Next"
 
 #~ msgid "layout.index.header.nav.advanced"
 #~ msgstr "Advanced"
+
+#~ msgid "layout.index.header.tagline_scihub"
+#~ msgstr "Sci-Hub"
+
+#~ msgid "layout.index.header.tagline_libgen"
+#~ msgstr "LibGen"
+
+#~ msgid "layout.index.header.tagline_zlib"
+#~ msgstr "Z-Lib"
+
+#~ msgid "layout.index.header.tagline_openlib"
+#~ msgstr "OpenLib"
+
+#~ msgid "layout.index.header.tagline_ia"
+#~ msgstr "Internet Archive Lending Library"
+
+#~ msgid "layout.index.header.tagline_duxiu"
+#~ msgstr "DuXiu"
+
+#~ msgid "layout.index.header.tagline_separator"
+#~ msgstr ", "
+
+#~ msgid "layout.index.header.tagline_and"
+#~ msgstr " and "
+
+#~ msgid "layout.index.header.tagline_and_more"
+#~ msgstr "and more"
+
+#~ msgid "layout.index.header.tagline_newnew2a"
+#~ msgstr "⭐️&nbsp;We mirror %(libraries)s."
+
+#~ msgid "layout.index.header.tagline_newnew2b"
+#~ msgstr "We scrape and open-source %(scraped)s."
+
+#~ msgid "layout.index.header.tagline_open_source"
+#~ msgstr "All our code and data are completely open source."
+
+#~ msgid "layout.index.header.tagline"
+#~ msgstr "📚&nbsp;The world’s largest open-source open-data library. ⭐️&nbsp;Mirrors Sci-Hub, Library Genesis, Z-Library, and more. 📈&nbsp;%(book_any)s books, %(journal_article)s papers, %(book_comic)s comics, %(magazine)s magazines — preserved forever."
+
+#~ msgid "layout.index.header.tagline_short"
+#~ msgstr "📚 The world’s largest open-source open-data library.<br>⭐️ Mirrors Scihub, Libgen, Zlib, and more."
 

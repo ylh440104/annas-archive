@@ -111,6 +111,205 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:ffdbec06986b84f24fc786d89ce46528",
     "md5:ca10d6b2ee5c758955ff468591ad67d9",
     "md5:203ff713230e1dc19e2d09c1c04d2749",
+
+    # More likely CSAM
+    "md5:1655fb8bf8eae6256f1b2187e3c4a8aa",
+    "md5:edcb56001c8c846b66cbea5fa4bf17f2",
+    "md5:cc8cb1a8a476494541ea77a986664c93",
+    "md5:82b3adc33a32ae146cff9af2b42162f3",
+    "md5:787c10515f56dc694f19c8af5b3da64e",
+    "md5:dc1a7a71b1aa569defbe0142a2e8eafd",
+    "md5:046fc85720a2d58dccf1d6d1a284f697",
+    "md5:02bba26504ffc85ad1e02a37345abfac",
+    "md5:516f446a31806ee25ad9a60c75dc9e5f",
+    "md5:d066ba6bec0ac0c8e04a0f89030c2b8c",
+    "md5:79ab4bfc7a6c306f64780f4c924def88",
+    "md5:627f9a576b2e34f5df9ad27860d19753",
+    "md5:a773dd4b1976cee76a363429fd47ebe6",
+    "md5:eb706041eeda5f4c00b12fe4add8382c",
+    "md5:210c1a67792e6b8c336ca425b0ee10fd",
+    "md5:777cd618692bd38a89343ba31d9dc42c",
+    "md5:a7d24d08006822468945a3c9d4b914da",
+    "md5:84dc128f48305d822d82791fdd6cebe2",
+    "md5:e3d615aa116c3bd940c077c525e5aa88",
+    "md5:111433fa13c441fa7821429475892781",
+    "md5:f2d8568fd0ce44b863d1b538c9fbfba8",
+    "md5:780d0fe9aa255881b269928a73c01350",
+    "md5:e61a9389c5988a4ed3f6b0fa6b9a28ed",
+    "md5:02ad00b2cbcc800c6b4650385c28d0c6",
+    "md5:a51aea01f4b0224ea571138ae2f056e0",
+    "md5:e89ccca238045deded85f128a93908af",
+    "md5:b5cc0113285ee5ade50d14c723f63739",
+    "md5:56c6110cdcde5958c3c2c1a0e6006871",
+    "md5:1be8fccf76f0b5960a880c2a23ddb1ab",
+    "md5:126636c0d8aa55c05ac243ba3f3a62c4",
+    "md5:4c6a9f4c083f54cc83af24e20f041ebd",
+    "md5:945885163f4580d25a6dcadf6193a85f",
+    "md5:647fb6f98f8064c7ff7a891b75353628",
+    "md5:b7e19747c9458784472db693ca46e6fb",
+    "md5:d089ee15d7cc5b250013e02db4bf7dbf",
+    "md5:31ce1d3d63232f3f79e959056279393c",
+    "md5:26205ef49103a9eb5db04cbb283a1d8d",
+    "md5:198e7da2eb245acaaabe5bab63ed8c35",
+    "md5:15b04721bd8f5024109067187aaacb44",
+    "md5:8caa08208a055ebcca713fd8baf75147",
+    "md5:473202c9bcae46aaca6b0c39adc4510f",
+    "md5:d565431e3888ee8887f2ccc002af8997",
+    "md5:6e9594c84bce6ba990e863a406ed4175",
+    "md5:3efbd5275150d2a27b864df6ba50612b",
+    "md5:156931254fa4aae889154178798a592b",
+    "md5:11ff8283f8801dc0f31031f4817503f2",
+    "md5:25c64308b5cdb243ec49afe5c8837178",
+    "md5:1108929eef9889eb743c2ac04e3560a0",
+    "md5:bce3c43ea82530655abc4a66b36601ec",
+    "md5:d4c302ccbfef24743814505593f7f70a",
+    "md5:371ebd0a50e76186ae75a62d48a34df2",
+    "md5:895a83d2141326655e4671ee154250bb",
+    "md5:f794bf650c65dad5388a873ac72a8a26",
+    "md5:0654215a0c1f2c19c32484c8771a07ef",
+    "md5:986b92c7e36f934cbe223809dc10a7f8",
+    "md5:d4bd8a2b43351cc2c04a49f3c7b38036",
+    "md5:ffb0b144e495c55eb4408c0738b9baeb",
+    "md5:aa0f3501df942d7ec314a01c93993d53",
+    "md5:114e144916f80ef4394502248e42b6b4",
+    "md5:f4a4d5032134a26e4c895c7f2a9ab050",
+    "md5:1719458c028ce8ce08515954d4e396be",
+    "md5:3e1060eb37e15ec3a41e898bfc9dc035",
+    "md5:85dcb8a0631082e1544f83f7e9626a52",
+    "md5:9661d46e257da1acaf711b095dc8c7a4",
+    "md5:91ddf087050488b868835e178c88c724",
+    "md5:f6d9de8b87ccee51e84d9d593449b803",
+    "md5:c1e7f88e4569c7d7ff0fbf33b6eb4859",
+    "md5:a9fa5e4b677265ad15fe71b329c2fdf7",
+    "md5:5105ce10823273d6b802696141453be2",
+    "md5:3f16441a61dc2bfdd06d580d3f517d90",
+    "md5:fec24bee0852e542f282cc15f679053b",
+    "md5:0cb5c608865efb39c6b41240172e6092",
+    "md5:ddeff40708b6d74b629fa2990c655dea",
+    "md5:8b29094ea3386e11edbdb1df4d77e303",
+    "md5:7a8c982e1f21ee1b746930bc963402dc",
+    "md5:ea927db283decad5082c39347548d6c9",
+    "md5:ac7ecfa2f87833e1f993382a39171d32",
+    "md5:8b88355866675e0bbd37d6f3b5f4899d",
+    "md5:35f1c101f014be2607fd7efd906c2bf3",
+    "md5:70838c0eb8717ed3c95ba0437d208b77",
+    "md5:9ea29c8260f21deeb5d5713164ca8f52",
+    "md5:75396624c5089494bc3a4b0d3c1604a9",
+    "md5:42736be1d0b97bf081887fdf5d27bc8c",
+    "md5:c9bdcef6880fe080ba3bfa16bbb09c52",
+    "md5:bb83c801109919c64203cd1e9e0cebfe",
+    "md5:913b5cb0182fe66234edcca132e0f24b",
+    "md5:ed2dd25ae12c3226698b0f9ca49e6f23",
+    "md5:2c02a39191322c147f0a3ea2a1d7e254",
+    "md5:4e65e1f07d5762b413711a1e8a9e587f",
+    "md5:f463857c20aa1c31f610e9b98ef5e12e",
+    "md5:2b7aae03f137815c4e895e562a061aa1",
+    "md5:eba2c9b66c28b366c26af82675fca906",
+    "md5:79e315381bece2352fce45f712fe9c29",
+    "md5:b60f7cdd9d8b5e0c151c27f5488dd245",
+    "md5:234460c87d877fafffcca9655b8684f9",
+    "md5:75c909647fe631702b637bd0b991c4eb",
+    "md5:385d72672fa6ac5fd717139d06b59da4",
+    "md5:7d54fecaa240a154176b2d1f9ff5a57c",
+    "md5:a3b220befcaa9f5d9f1e19d8532f68c8",
+    "md5:c6458741dd74e5c082cf3e137f09c6ab",
+    "md5:a9e91edab0fd25a82626a1c8644e29e4",
+    "md5:774fc6c08461b15434ab70494a1dca08",
+    "md5:3723fbd14ca52fd5102e651e7a3e3ae3",
+    "md5:8dd882667f8ed60de2d7ab0073747112",
+    "md5:6461141a6a668fbe907a8b50649f4ad2",
+    "md5:134b398b43b65aafbec1c812154a9dc7",
+    "md5:4e1dbbc13deb71641e3aaac20b691dae",
+    "md5:8cafe893a122965516775eeb039ec1a7",
+    "md5:27a4b46a6f243aedbcab0a66b75c72de",
+    "md5:ed0599ce63ec64d0e6c2d6bc7ac544f5",
+    "md5:ea4e24770fbd20ac78efc30fed39a290",
+    "md5:4f6e07687a5c43de1819e96105a76b60",
+    "md5:43fefa14c31eaa5c692edcf2488d8984",
+    "md5:abac09077d4d7fc4b970080e54790db1",
+    "md5:5988dadf29a4d5d8dd87bb74f947025b",
+    "md5:b90a2ac7fafe8e1508cc9b401a0074ba",
+    "md5:542f82c33186229c5bee9ffdf2e3ccba",
+    "md5:66c5569b3527aa1a094a58dd1a211112",
+    "md5:6c07d1f021c2eb52d0a089321c7d4b3b",
+    "md5:e800f9391be212680ab809b09be1744e",
+    "md5:6477d57a4c566e2a0a0c5b6c8a7ec321",
+    "md5:e45f25a02315a91865cde24b61c5d3e7",
+    "md5:04cd6e31f696499c2b649b45c68973f7",
+    "md5:6d200801eadba79ca60e24e770ad8c5c",
+    "md5:07755c5a901ed2a72059131c0ce3a2af",
+    "md5:2cffd2ebd0ba3cb927c6b9c32e70a9d3",
+    "md5:815e413a6e06227a44e411a693d62542",
+    "md5:20095fce470afad37ee264cf68b46749",
+    "md5:f10293e13e5cb021e61931878d55aeb4",
+    "md5:77dc0c4cabeef7ae4491be8ba0defc1f",
+    "md5:2885329b946449f1f0827a1f89d880f0",
+    "md5:85a1142d08aa1360d88ef850438b27fd",
+    "md5:a71eee8f6186dbeca62bac77fe18e732",
+    "md5:2faf0047dbd558ce39b40a86973a3eb4",
+    "md5:b742cf81c3f0b5d4f96c3ed05ea95ad1",
+    "md5:2c2a463dd7e619f6ffe1ea047f420c31",
+    "md5:afb3441736eea27e4c58b11e69aa3656",
+    "md5:6988b84d126511ad8d85d74c0b883bb2",
+    "md5:0a6e8207e111fab35176c5ad455fe220",
+    "md5:425ec01454002ed9f2c9471daaa741a1",
+    "md5:b531b4417918ccaeccce14c338231195",
+    "md5:85a616125727da9272e4cb46d679c9b9",
+    "md5:e22c5566e1f08c2af72746dc9af901c8",
+    "md5:d4f6f4ef824d1454b4d2c160ca2c9584",
+    "md5:24effdfd547d246da2cf50ca68c74d2f",
+    "md5:6dcbc729557167915f3739cdc91484a3",
+    "md5:dceb5c1785758d7cd58259899f5a995e",
+    "md5:c9ebb3356835d37e1ffbf50c7235a62b",
+    "md5:d8540734fd41c93c42079a6e8066beb1",
+    "md5:04fc3b0c778ff0ab25ebbf7b4a70bc50",
+    "md5:b182e80eea04a44969607692f1a6304e",
+    "md5:f6cbb446c66546d2a69164373aac5a23",
+    "md5:39c1e8987bf118cbcdf23288ac87d2b5",
+    "md5:45871dd443cfce7c7c907525aff9039f",
+    "md5:707b689ba23e704704881072d09e140d",
+    "md5:80055dfc41f45676d6b35a82ec4c42ab",
+    "md5:a6a76f58a8fb9d30a8e567da801318b8",
+    "md5:f2cbfe58628aef6d4d6ef6e1dc718c12",
+    "md5:1094e443c7b73f3c33df92c9d1c2b48b",
+    "md5:d230345c48fe5463cbb6419bb81b6236",
+    "md5:8b5913661fba187fefdca95ce93270ec",
+    "md5:5ca7bfec4f3e001b2aca78cf4b800e29",
+    "md5:9ab47052bdea88968f16500bb1e1f9da",
+    "md5:a3995c21e8263a9da96c9ed8c6d1da0d",
+    "md5:da8e0ee4b85e9ce3b7a3e25cffb2cae9",
+    "md5:e39e22f3cd26400df2f4d999cc41a271",
+    "md5:904aaa57ab4a2f169e80af004e29006a",
+    "md5:799fef63e59c9b9ca9def2dbdc450ac2",
+    "md5:1701f129d40e07679c386fbc1aa69ea6",
+    "md5:e4525a080bf8c75584c9339d07f7ea37",
+    "md5:f3189955129a3cf234b01a347a1b67c3",
+    "md5:b60a71e7f3b6168b33461f99c4aa8deb",
+    "md5:8c170a75d0ba132e4fca6cc6cca0090c",
+    "md5:2bce6d857d02d93b1f7854f74060d111",
+    "md5:fefccc039818cda16054f9c6080712d8",
+    "md5:07e7bcbaa19adf9b5af290ccef083036",
+    "md5:9f3c5acd03df13e0e802b0ec8abdba87",
+    "md5:487f6b2612d5e1970e7c99863c2d34b3",
+    "md5:1346ed4766c6ce4ba567bd503ab1d5f2",
+    "md5:7e92bccf47644613f93a86f8a5ac3fe3",
+    "md5:88bd8a8921436b7a5f27db1b003b7950",
+    "md5:540f82948a4553e6711a3958c49af4d4",
+    "md5:f6ef5a3fee63490f1eef9459f8fc7074",
+    "md5:df8cff9983ca5768b76077ccf5033bd9",
+    "md5:61b79e409935a09d7261575f48d44cf2",
+
+    # Unconfirmed CSAM but suspicious enough to remove (were removed from zlib)
+    "md5:455e2478e64413b3634f07478a78e466",
+    "md5:73578bd2f3f076097d9b3be9caea5b20",
+    "md5:392977b460472deb4de4ddedc47c2d89",
+    "md5:583dfd7ee6cb5e7748790f179400ad1f",
+    "md5:b05c7f7cf7873d1778b9b34c6bf835fb",
+    "md5:0291262adb8678cfd1770b1e80d67269",
+    "md5:6bad0af1d0711cff8674b0ed68df87c2",
+    "md5:958c55fb84f2d07aaf0168c5652d9886",
+    "md5:9be591a696de93285415464447da9f68",
+    "md5:61db106e3a7008f0ff01c6e98df62c06",
 ]
 
 DB_EXAMPLE_PAGES = [
@@ -484,18 +683,19 @@ def public_cache(cloudflare_minutes=0, minutes=0):
         def wrapped_f(*args, **kwargs):
             r = flask.make_response(f(*args, **kwargs))
             if r.headers.get('Cache-Control') is not None:
+                r.headers.add('X-AA-Debug-Cache-Control', r.headers.get('Cache-Control'))
                 r.headers.add('Cloudflare-CDN-Cache-Control', r.headers.get('Cache-Control'))
                 r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', r.headers.get('Cache-Control'))
             elif r.status_code <= 299:
-                r.headers.add('Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * minutes)}")
-                r.headers.add('X-AA-Debug-Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * minutes)}")
+                r.headers.add('Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * cloudflare_minutes)}")
+                r.headers.add('X-AA-Debug-Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * cloudflare_minutes)}")
                 r.headers.add('Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
                 r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
             else:
-                r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
-                r.headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
-                r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
-                r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
+                r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+                r.headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+                r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+                r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
             return r
         return wrapped_f
     return fwrap
@@ -505,8 +705,10 @@ def no_cache():
         @functools.wraps(f)
         def wrapped_f(*args, **kwargs):
             r = flask.make_response(f(*args, **kwargs))
-            r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
-            r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,stale-if-error=0')
+            r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+            r.headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+            r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+            r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
             return r
         return wrapped_f
     return fwrap
@@ -2656,7 +2858,7 @@ def torrent_group_data_from_file_path(file_path):
     if 'gbooks_records' in file_path:
         group = 'gbooks'
     if 'scihub___' in file_path:
-        group = 'scihub'
+        group = 'other_metadata'
     if 'rgb_records' in file_path:
         group = 'other_metadata'
     if 'trantor_records' in file_path:

@@ -17,6 +17,7 @@ import traceback
 import cachetools
 import threading
 import jinja2
+import werkzeug.exceptions
 
 from celery import Celery
 from flask import Flask, request, g, redirect, url_for, make_response
@@ -363,6 +364,17 @@ def extensions(app):
             response.headers.add('Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
             response.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
         return response
+
+    @app.errorhandler(werkzeug.exceptions.NotFound)
+    @app.errorhandler(werkzeug.exceptions.MethodNotAllowed)
+    @app.errorhandler(werkzeug.exceptions.BadRequest)
+    def handle_not_found_exception(err):
+        return '404 Not found', 404
+
+    @app.errorhandler(Exception)
+    def handle_generic_exception(err):
+        print(f"Fatal error ///// {repr(err)} ///// {traceback.format_exc()}")
+        return '500 Fatal error', 500
 
     return None
 

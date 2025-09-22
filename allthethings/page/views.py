@@ -419,12 +419,14 @@ def get_stats_data():
         duxiu_file_date_raw = duxiu_file_aacid.split('__')[2][0:8]
         duxiu_file_date = f"{duxiu_file_date_raw[0:4]}-{duxiu_file_date_raw[4:6]}-{duxiu_file_date_raw[6:8]}"
 
-        # Deal with the sub-collections in the aacids.
-        cursor.execute('SELECT DISTINCT SUBSTRING_INDEX(aacid, "T", 1) FROM annas_archive_meta__aacid__upload_files LIMIT 10000')
-        upload_file_partial_aacids = allthethings.utils.fetch_scalars(cursor)
-        upload_file_dates_raw = [partial_aacid.split('__')[2][0:8] for partial_aacid in upload_file_partial_aacids]
-        upload_file_date_raw = max(upload_file_dates_raw)
-        upload_file_date = f"{upload_file_date_raw[0:4]}-{upload_file_date_raw[4:6]}-{upload_file_date_raw[6:8]}"
+        # Too expensive, disable for now.
+        # # Deal with the sub-collections in the aacids.
+        # cursor.execute('SELECT DISTINCT SUBSTRING_INDEX(aacid, "T", 1) FROM annas_archive_meta__aacid__upload_files LIMIT 10000')
+        # upload_file_partial_aacids = allthethings.utils.fetch_scalars(cursor)
+        # upload_file_dates_raw = [partial_aacid.split('__')[2][0:8] for partial_aacid in upload_file_partial_aacids]
+        # upload_file_date_raw = max(upload_file_dates_raw)
+        # upload_file_date = f"{upload_file_date_raw[0:4]}-{upload_file_date_raw[4:6]}-{upload_file_date_raw[6:8]}"
+        upload_file_date = '?'
 
         cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__nexusstc_records ORDER BY aacid DESC LIMIT 1')
         nexusstc_aacid = cursor.fetchone()['aacid']
@@ -1031,7 +1033,7 @@ def member_codes_page():
 
     account_id = allthethings.utils.get_account_id(request.cookies)
     if account_id is None:
-        return render_template("page/login_to_view.html", header_active="account/login_to_view")
+        return redirect(url_for('page.codes_page', **request.args), code=302)
 
     with Session(mariapersist_engine) as mariapersist_session:
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)

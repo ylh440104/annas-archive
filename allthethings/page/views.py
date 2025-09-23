@@ -8028,7 +8028,7 @@ def get_additional_for_aarecord(aarecord):
     }
 
     filepath_from_codes_parts = []
-    filepath_from_codes = (aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''])[0]
+    filepath_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''])[0]
     if len(filepath_from_codes) > 0:
         filepath_from_codes_split = re.split(r'(/+|\\+)', filepath_from_codes)
         filepath_from_codes_split_pos = 0

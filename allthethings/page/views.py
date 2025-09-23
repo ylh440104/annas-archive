@@ -1745,6 +1745,7 @@ def get_ia_record_dicts(session, key, values):
         ia_record_dict['file_unified_data']['edition_varia_best'] = ', '.join([
             *extract_list_from_ia_json_field(ia_record_dict, 'series'),
             *extract_list_from_ia_json_field(ia_record_dict, 'series_name'),
+            *[f"ISSN {issn}" for issn in extract_list_from_ia_json_field(ia_record_dict, 'issn')],
             *[f"Volume {volume}" for volume in extract_list_from_ia_json_field(ia_record_dict, 'volume')],
             *[f"Issue {issue}" for issue in extract_list_from_ia_json_field(ia_record_dict, 'issue')],
             *extract_list_from_ia_json_field(ia_record_dict, 'edition'),
@@ -1773,6 +1774,8 @@ def get_ia_record_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'lccn', item)
         for item in ia_collections:
             allthethings.utils.add_classification_unified(ia_record_dict['file_unified_data'], 'ia_collection', item)
+        for item in extract_list_from_ia_json_field(ia_record_dict, 'issn'):
+            allthethings.utils.add_issn_unified(ia_record_dict['file_unified_data'], item)
 
         for urn in extract_list_from_ia_json_field(ia_record_dict, 'external-identifier'):
             if urn.startswith('urn:oclc:record:'):
@@ -2251,6 +2254,8 @@ def get_lgrsnf_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha1', sha1)
         if (sha256 := (lgrs_book_dict['sha256'] or '').strip().lower()) != '':
             allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha256', sha256)
+        if (crc32 := (lgrs_book_dict['crc32'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'crc32', crc32)
         allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], lgrsnf_book['Identifier'].split(",") + lgrsnf_book['IdentifierWODash'].split(","))
         allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([lgrs_book_dict.get('descr') or '', lgrs_book_dict.get('locator') or '', lgrs_book_dict.get('toc') or ''])))
         # Lowercase it, because it's not consistent in casing.
@@ -2356,6 +2361,8 @@ def get_lgrsfic_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha1', sha1)
         if (sha256 := (lgrs_book_dict['sha256'] or '').strip().lower()) != '':
             allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha256', sha256)
+        if (crc32 := (lgrs_book_dict['crc32'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'crc32', crc32)
         allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], lgrsfic_book['Identifier'].split(","))
         allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([lgrs_book_dict.get('descr') or '', lgrs_book_dict.get('locator') or ''])))
         for name, unified_name in allthethings.utils.LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING.items():
@@ -3781,10 +3788,10 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     related_file = {
                         "filepath": duxiu_get_filename_decoded(aac_record),
                         "md5": aac_record['metadata']['record']['md5'],
-                        "header_md5": aac_record['metadata']['record']['header_md5'],
-                        "sha1": aac_record['metadata']['record']['sha1'],
-                        "sha256": aac_record['metadata']['record']['sha256'],
-                        "crc32": aac_record['metadata']['record']['crc32'],
+                        "header_md5": aac_record['metadata']['record']['header_md5'].lower(),
+                        "sha1": aac_record['metadata']['record']['sha1'].lower(),
+                        "sha256": aac_record['metadata']['record']['sha256'].lower(),
+                        "crc32": hex(aac_record['metadata']['record']['crc32']).replace('0x',''),
                         "filesize": int(aac_record['metadata']['record']['filesize']),
                         "from": "aa_catalog_files",
                         "aacid": aac_record['aacid'],

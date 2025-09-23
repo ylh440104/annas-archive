@@ -1800,6 +1800,7 @@ UNIFIED_IDENTIFIERS = {
     "header_md5": { "shortenvalue": True, "label": "Header MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": "The MD5 of the first 256KiB. Used by some Chinese file storage systems such as Baidu Netdisk. Also known as 'Slice MD5'." },
     "sha1": { "shortenvalue": True, "label": "SHA-1", "website": "https://en.wikipedia.org/wiki/SHA-1", "description": "" },
     "sha256": { "shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/SHA-2", "description": "" },
+    "crc32": { "shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/CRC32", "description": "" },
     "aarecord_id": { "shortenvalue": True, "label": "AA Record ID", "website": "", "description": "Anna’s Archive record ID." },
     "openlib_source_record": { "shortenvalue": True, "label": "Open Library Source Record", "url": "https://openlibrary.org/show-records/%s", "description": "The code for a source record that Open Library imported from.", "website": "/datasets/ol" },
     "link": { "label": "Link", "url": "%s", "description": "Arbitrary external link, optionally suffixed with a description (after ###)." },

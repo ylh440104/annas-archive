@@ -4,5 +4,6 @@
 /*!40103 SET TIME_ZONE='+00:00' */;
 INSERT INTO `annas_archive_meta__aacid__ia2_acsmpdf_files` VALUES("aacid__ia2_acsmpdf_files__20231008T203648Z__22ALUqpZVKsrofSnWVD6rW","foundationsofmar0000fahy","b6b75de1b3a330095eb7388068c1b948",0,285)
 ,("aacid__ia2_acsmpdf_files__20240701T023706Z__WTmNK44PWWfrf5rvF8SFaU","isbn_9787513717076","529566fb502ee2ea3f949d8b2b3158a1",575,279)
+,("aacid__ia2_acsmpdf_files__20240702T194409Z__L8sdJ397BMkXMWosPKkPy6","sim_journal-of-performance-of-constructed-facilities_1994-05_8_2","277274f6771fb4c3ceca534028a42580",854,325)
 ,("aacid__ia2_acsmpdf_files__20240823T234615Z__Kxw3rjhx89g75T5rYtMPE6","humanvaluessocia0000unse_g5g1","86cc11d4e61ced2a36995b8d009ef962",285,290)
 ;

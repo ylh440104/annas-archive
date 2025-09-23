@@ -19,6 +19,13 @@ curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/isbngrp_recor
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/libby_records.torrent
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/rgb_records.torrent
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/trantor_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/airitibooks_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/bloomsbury_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/chinese_architecture_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/hentai_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/kulturpass_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/newsarch_magz_records.torrent
+
 
 if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_USERNAME:-}" ] || [ -z "${AAC_SFTP_PASSWORD:-}" ] || [ -z "${AAC_SFTP_REMOTE_PATH:-}" ]; then
     echo "Environment variables not set, proceeding to download via torrent."
@@ -32,10 +39,30 @@ if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_
     webtorrent --verbose download libby_records.torrent || webtorrent --verbose download libby_records.torrent || webtorrent --verbose download libby_records.torrent
     webtorrent --verbose download rgb_records.torrent || webtorrent --verbose download rgb_records.torrent || webtorrent --verbose download rgb_records.torrent
     webtorrent --verbose download trantor_records.torrent || webtorrent --verbose download trantor_records.torrent || webtorrent --verbose download trantor_records.torrent
+    webtorrent --verbose download airitibooks_records.torrent || webtorrent --verbose download airitibooks_records.torrent || webtorrent --verbose download airitibooks_records.torrent
+    webtorrent --verbose download bloomsbury_records.torrent || webtorrent --verbose download bloomsbury_records.torrent || webtorrent --verbose download bloomsbury_records.torrent
+    webtorrent --verbose download chinese_architecture_records.torrent || webtorrent --verbose download chinese_architecture_records.torrent || webtorrent --verbose download chinese_architecture_records.torrent
+    webtorrent --verbose download hentai_records.torrent || webtorrent --verbose download hentai_records.torrent || webtorrent --verbose download hentai_records.torrent
+    webtorrent --verbose download kulturpass_records.torrent || webtorrent --verbose download kulturpass_records.torrent || webtorrent --verbose download kulturpass_records.torrent
+    webtorrent --verbose download newsarch_magz_records.torrent || webtorrent --verbose download newsarch_magz_records.torrent || webtorrent --verbose download newsarch_magz_records.torrent
 else
     echo "Environment variables are set, attempting to copy files via rclone."
-    # Parse the list of files from the torrent file
-    webtorrent info other_metadata.torrent | jq -r '.files[].path' > files_to_include.txt
+    # Parse the list of files from the torrent files
+    webtorrent info ebscohost_records.torrent | jq -r '.files[].path' > files_to_include.txt
+    webtorrent info cerlalc_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info czech_oo42hcks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info gbooks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info goodreads_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info isbngrp_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info libby_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info rgb_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info trantor_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info airitibooks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info bloomsbury_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info chinese_architecture_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info hentai_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info kulturpass_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info newsarch_magz_records.torrent | jq -r '.files[].path' >> files_to_include.txt
 
     # Obscure the SFTP password
     SFTP_PASS_OBSCURED=$(rclone obscure "${AAC_SFTP_PASSWORD}")

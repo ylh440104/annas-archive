@@ -17,6 +17,12 @@ rm -f /file-data/annas_archive_meta__aacid__isbngrp_records*
 rm -f /file-data/annas_archive_meta__aacid__libby_records*
 rm -f /file-data/annas_archive_meta__aacid__rgb_records*
 rm -f /file-data/annas_archive_meta__aacid__trantor_records*
+rm -f /file-data/annas_archive_meta__aacid__airitibooks_records*
+rm -f /file-data/annas_archive_meta__aacid__bloomsbury_records*
+rm -f /file-data/annas_archive_meta__aacid__chinese_architecture_records*
+rm -f /file-data/annas_archive_meta__aacid__hentai_records*
+rm -f /file-data/annas_archive_meta__aacid__kulturpass_records*
+rm -f /file-data/annas_archive_meta__aacid__newsarch_magz_records*
 
 mv annas_archive_meta__aacid__ebscohost_records*.jsonl.seekable.zst /file-data/
 mv annas_archive_meta__aacid__cerlalc_records*.jsonl.seekable.zst /file-data/
@@ -27,3 +33,9 @@ mv annas_archive_meta__aacid__isbngrp_records*.jsonl.seekable.zst /file-data/
 mv annas_archive_meta__aacid__libby_records*.jsonl.seekable.zst /file-data/
 mv annas_archive_meta__aacid__rgb_records*.jsonl.seekable.zst /file-data/
 mv annas_archive_meta__aacid__trantor_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__airitibooks_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__bloomsbury_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__chinese_architecture_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__hentai_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__kulturpass_records*.jsonl.seekable.zst /file-data/
+mv annas_archive_meta__aacid__newsarch_magz_records*.jsonl.seekable.zst /file-data/

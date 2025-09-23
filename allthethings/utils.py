@@ -2278,10 +2278,22 @@ def attempt_fix_chinese_uninterrupted_text(text):
 def attempt_fix_chinese_filepath(filepath):
     return '/'.join([attempt_fix_chinese_uninterrupted_text(part) for part in filepath.split('/')])
 
-FILEPATH_PREFIXES = ['duxiu', 'ia', 'lgli', 'lgrsfic', 'lgrsnf', 'scihub', 'scimag', 'upload', 'magzdb', 'nexusstc', 'trantor', 'hathi']
+FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
+    'ia': 0,
+    'hathi': 0,
+    'scihub': 1,
+    'duxiu': 2,
+    'lgli': 2,
+    'lgrsfic': 2,
+    'lgrsnf': 2,
+    'nexusstc': 2,
+    'trantor': 3,
+    'upload': 4,
+    'magzdb': 5,
+}
 def prefix_filepath(prefix, filepath):
-    if prefix not in FILEPATH_PREFIXES:
-        raise Exception(f"prefix_filepath: {prefix=} not in {FILEPATH_PREFIXES=}")
+    if prefix not in FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES:
+        raise Exception(f"prefix_filepath: {prefix=} not in {FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES=}")
     filepath = filepath.strip()
     if filepath == '':
         return ""

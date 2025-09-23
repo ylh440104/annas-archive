@@ -2438,7 +2438,6 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__czech_oo42hck
 ,("edsebk_subject:unclass/Social change","md5:86cc11d4e61ced2a36995b8d009ef962")
 ,("edsebk_subject:unclass/Social values","md5:86cc11d4e61ced2a36995b8d009ef962")
 ,("edsebk_subject:unclass/World politics--1989-","md5:86cc11d4e61ced2a36995b8d009ef962")
-,("file_problem:duxiu_pdg_broken_files","md5:15a27cb93137752abfca23c60ca41a52")
 ,("file_problem:lgli_visible","md5:2fb98791a404f86eed5b2326a1b597a7")
 ,("file_problem:lgli_visible","md5:470c55420533d47e4e8975a817e18c0a")
 ,("file_problem:lgli_visible","md5:ed3cb6a0fa48e2f366832656431d9d5f")

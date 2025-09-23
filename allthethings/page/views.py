@@ -3551,6 +3551,10 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['aa_duxiu_derived']['ean13_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['dxid_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['md5_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['header_md5_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['sha1_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['sha256_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['crc32_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['aacid_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['filesize_additional'] = []
         duxiu_dict['aa_duxiu_derived']['original_filename_additional'] = []
@@ -3631,12 +3635,18 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 related_file = {
                     "filepath": None,
                     "md5": None,
+                    "header_md5": None,
+                    "sha1": None,
+                    "sha256": None,
+                    "crc32": None,
                     "filesize": None,
                     "from": "dx_20240122__remote_files",
                     "aacid": aac_record['aacid'],
                 }
                 if len(aac_record['metadata']['record'].get('md5') or '') > 0:
                     related_file['md5'] = aac_record['metadata']['record']['md5']
+                if len(aac_record['metadata']['record'].get('header_md5') or '') > 0:
+                    related_file['header_md5'] = aac_record['metadata']['record']['header_md5']
                 if (aac_record['metadata']['record'].get('size') or 0) > 0:
                     related_file['filesize'] = aac_record['metadata']['record']['size']
                 filepath_components = []
@@ -3755,13 +3765,14 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     # for the primary (non-transitive) md5 record.
                     duxiu_dict['aa_duxiu_derived']['md5_multiple'] = [aac_record['generated_file_metadata']['md5'], aac_record['generated_file_metadata']['original_md5']] + duxiu_dict['aa_duxiu_derived']['md5_multiple']
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'] = [int(aac_record['generated_file_metadata']['filesize'])] + duxiu_dict['aa_duxiu_derived']['filesize_additional']
-                    duxiu_dict['aa_duxiu_derived']['original_filename_additional'] = [allthethings.utils.prefix_filepath('duxiu', duxiu_get_filename_decoded(aac_record))] + duxiu_dict['aa_duxiu_derived']['original_filename_additional']
+                    duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
+                    duxiu_dict['aa_duxiu_derived']['original_filename_additional'] = [allthethings.utils.prefix_filepath('duxiu', duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_additional']
 
                     duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] = datetime.datetime.strptime(aac_record['generated_file_aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
                     # Only check for problems when we have generated_file_aacid, since that indicates this is the main file record.
                     # TODO: actually index the final pdfs, and check if pdg_broken_files are indeed missing from the pdf (e.g. https://annas-archive.org/md5/9ee19234549c1ce47bf3cd9baeca506a is a false positive).
-                    if len(aac_record['metadata']['record']['pdg_broken_files']) > 3:
+                    if (len(aac_record['metadata']['record']['pdg_broken_files']) > 3) and ('dbook-data-fix_bad_decryption' not in duxiu_filename_decoded):
                         duxiu_dict['aa_duxiu_derived']['problems_infos'].append({
                             'duxiu_problem_type': 'pdg_broken_files',
                             'pdg_broken_files_len': len(aac_record['metadata']['record']['pdg_broken_files']),
@@ -3770,6 +3781,10 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     related_file = {
                         "filepath": duxiu_get_filename_decoded(aac_record),
                         "md5": aac_record['metadata']['record']['md5'],
+                        "header_md5": aac_record['metadata']['record']['header_md5'],
+                        "sha1": aac_record['metadata']['record']['sha1'],
+                        "sha256": aac_record['metadata']['record']['sha256'],
+                        "crc32": aac_record['metadata']['record']['crc32'],
                         "filesize": int(aac_record['metadata']['record']['filesize']),
                         "from": "aa_catalog_files",
                         "aacid": aac_record['aacid'],
@@ -3852,6 +3867,14 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             for related_file in duxiu_dict['aa_duxiu_derived']['related_files']:
                 if related_file['md5'] is not None:
                     duxiu_dict['aa_duxiu_derived']['md5_multiple'].append(related_file['md5'])
+                if related_file['header_md5'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['header_md5_multiple'].append(related_file['header_md5'])
+                if related_file['sha1'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['sha1_multiple'].append(related_file['sha1'])
+                if related_file['sha256'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['sha256_multiple'].append(related_file['sha256'])
+                if related_file['crc32'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['crc32_multiple'].append(related_file['crc32'])
                 if related_file['filesize'] is not None:
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'].append(related_file['filesize'])
                 if related_file['filepath'] is not None:
@@ -4390,6 +4413,9 @@ def get_aac_magzdb_book_dicts(session, key, values):
             aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(f"Supplementary edition: magzdb_pub:{supplementary_edition}")
 
         for upload in aac_record['metadata']['record']['uploads']:
+            if upload['sizeB'] < 1000:
+                continue
+
             extension = (upload['format'] or '').rsplit('/', 1)[-1]
 
             if key == 'md5':
@@ -4408,10 +4434,11 @@ def get_aac_magzdb_book_dicts(session, key, values):
                     aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(note_stripped)
 
             extension_with_dot = f".{extension}" if extension else ''
-            aac_magzdb_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}/{upload['md5'].lower()}{extension_with_dot}"))
-
             if (upload['md5'] or '') != '':
                 allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'md5', upload['md5'].lower())
+                aac_magzdb_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}/{upload['md5'].lower()}{extension_with_dot}"))
+            else:
+                aac_magzdb_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}{extension_with_dot}"))
 
         aac_magzdb_book_dict['file_unified_data']['original_filename_best'] = next(iter(aac_magzdb_book_dict['file_unified_data']['original_filename_additional']), '')
         aac_magzdb_book_dict['file_unified_data']['content_type_best'] = 'magazine'
@@ -7399,18 +7426,19 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         return aarecords
 
 @functools.cache
-def get_md5_problem_type_mapping():
-    return {
-        "lgrsnf_visible":         gettext("common.md5_problem_type_mapping.lgrsnf_visible"),
-        "lgrsfic_visible":        gettext("common.md5_problem_type_mapping.lgrsfic_visible"),
-        "lgli_visible":           gettext("common.md5_problem_type_mapping.lgli_visible"),
-        "lgli_broken":            gettext("common.md5_problem_type_mapping.lgli_broken"),
-        "zlib_missing":           gettext("common.md5_problem_type_mapping.zlib_missing"),
-        "zlib_spam":              gettext("common.md5_problem_type_mapping.zlib_spam"),
-        "zlib_bad_file":          gettext("common.md5_problem_type_mapping.zlib_bad_file"),
-        "duxiu_pdg_broken_files": gettext("common.md5_problem_type_mapping.duxiu_pdg_broken_files"),
-        "upload_exiftool_failed": gettext("common.md5_problem_type_mapping.upload_exiftool_failed"),
-    }
+def get_md5_problem_type_mapping(display_lang):
+    with force_locale(display_lang):
+        return {
+            "lgrsnf_visible":         gettext("common.md5_problem_type_mapping.lgrsnf_visible"),
+            "lgrsfic_visible":        gettext("common.md5_problem_type_mapping.lgrsfic_visible"),
+            "lgli_visible":           gettext("common.md5_problem_type_mapping.lgli_visible"),
+            "lgli_broken":            gettext("common.md5_problem_type_mapping.lgli_broken"),
+            "zlib_missing":           gettext("common.md5_problem_type_mapping.zlib_missing"),
+            "zlib_spam":              gettext("common.md5_problem_type_mapping.zlib_spam"),
+            "zlib_bad_file":          gettext("common.md5_problem_type_mapping.zlib_bad_file"),
+            "duxiu_pdg_broken_files": gettext("common.md5_problem_type_mapping.duxiu_pdg_broken_files"),
+            "upload_exiftool_failed": gettext("common.md5_problem_type_mapping.upload_exiftool_failed"),
+        }
 
 @functools.cache
 def get_md5_content_type_mapping(display_lang):
@@ -8249,8 +8277,8 @@ def render_aarecord(record_id):
             "aarecord_id": aarecord['id'],
             "aarecord_id_split": aarecord['id'].split(':', 1),
             "aarecord": aarecord,
-            "md5_problem_type_mapping": get_md5_problem_type_mapping(),
-            "md5_report_type_mapping": allthethings.utils.get_md5_report_type_mapping(),
+            "md5_problem_type_mapping": get_md5_problem_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
+            "md5_report_type_mapping": allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
             "viewer_supported_extensions": VIEWER_SUPPORTED_EXTENSIONS,
             "signed_in": account_id is not None,
         }

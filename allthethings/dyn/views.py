@@ -711,7 +711,7 @@ def md5_reports(md5_input):
             comment_dicts=comment_dicts,
             current_account_id=allthethings.utils.get_account_id(request.cookies),
             reload_url=f"/dyn/md5_reports/{canonical_md5}",
-            md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(),
+            md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
         )
 
 
@@ -758,7 +758,7 @@ def put_comment_reaction(reaction_type, resource):
 def activity():
     randomize = request.args.get("randomize", "").strip()
     filter_type = request.args.get("filter", "").strip()
-    md5_report_type_mapping = allthethings.utils.get_md5_report_type_mapping()
+    md5_report_type_mapping = allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale()))
     if filter_type not in md5_report_type_mapping:
         filter_type = None
 
@@ -901,7 +901,7 @@ def activity():
             header_active="home/activity",
             current_account_id=allthethings.utils.get_account_id(request.cookies),
             activity_items=activity_items,
-            md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(),
+            md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
         ))
         if randomize == "true":
            r.headers.add("Cache-Control", "no-cache")

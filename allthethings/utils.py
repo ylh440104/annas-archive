@@ -713,16 +713,18 @@ def no_cache():
         return wrapped_f
     return fwrap
 
-def get_md5_report_type_mapping():
-    return {
-        'metadata': gettext('common.md5_report_type_mapping.metadata'),
-        'download': gettext('common.md5_report_type_mapping.download'),
-        'broken': gettext('common.md5_report_type_mapping.broken'),
-        'pages': gettext('common.md5_report_type_mapping.pages'),
-        'spam': gettext('common.md5_report_type_mapping.spam'),
-        'copyright': gettext('common.md5_report_type_mapping.copyright'),
-        'other': gettext('common.md5_report_type_mapping.other'),
-    }
+@functools.cache
+def get_md5_report_type_mapping(display_lang):
+    with force_locale(display_lang):
+        return {
+            'metadata': gettext('common.md5_report_type_mapping.metadata'),
+            'download': gettext('common.md5_report_type_mapping.download'),
+            'broken': gettext('common.md5_report_type_mapping.broken'),
+            'pages': gettext('common.md5_report_type_mapping.pages'),
+            'spam': gettext('common.md5_report_type_mapping.spam'),
+            'copyright': gettext('common.md5_report_type_mapping.copyright'),
+            'other': gettext('common.md5_report_type_mapping.other'),
+        }
 
 def nice_json(some_dict):
     json_str = orjson.dumps(some_dict, option=orjson.OPT_INDENT_2 | orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8')
@@ -822,8 +824,8 @@ def check_is_member(cookies, mariapersist_engine):
     return False
 
 @functools.cache
-def membership_tier_names(locale):
-    with force_locale(locale):
+def membership_tier_names(display_lang):
+    with force_locale(display_lang):
         return {
             "1": gettext('common.membership.tier_name.bonus'),
             "2": gettext('common.membership.tier_name.2'),
@@ -1795,6 +1797,7 @@ HATHITRUST_TO_UNIFIED_CLASSIFICATIONS_MAPPING = {
 
 UNIFIED_IDENTIFIERS = {
     "md5": { "shortenvalue": True, "label": "MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": "" },
+    "header_md5": { "shortenvalue": True, "label": "Header MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": "The MD5 of the first 256KiB. Used by some Chinese file storage systems such as Baidu Netdisk. Also known as 'Slice MD5'." },
     "sha1": { "shortenvalue": True, "label": "SHA-1", "website": "https://en.wikipedia.org/wiki/SHA-1", "description": "" },
     "sha256": { "shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/SHA-2", "description": "" },
     "aarecord_id": { "shortenvalue": True, "label": "AA Record ID", "website": "", "description": "Anna’s Archive record ID." },

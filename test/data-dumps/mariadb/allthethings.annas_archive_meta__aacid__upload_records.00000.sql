@@ -16,6 +16,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_records` VALUES("aacid__upload_re
 ,("aacid__upload_records_alexandrina__20240627T211354Z__5598103__j286K6FBazrZAUpzjrhCex"," 5598103","cb08a573965e0da603523c2c6d27ac52",162740,2742,"0bbba320f913a912f29234ccca4c80e8",0)
 ,("aacid__upload_records_bpb9v_cadal__20240627T211853Z__5862675__5GTNRhihV9Qfk4B5yroXRA","5862675","c51f311207e272810aac4b3a5105acd4",75266,42249,"2250f12eeb0c8113505304f007edcf7e",0)
 ,("aacid__upload_records_bpb9v_cadal__20240627T211853Z__5862676__aSd46Zg4RGcZ7MqmePAcVC","5862676","259cc06fb75e2dc7958d6324df831a20",117515,22756,"280457dd5ec748fbeea8fd617566e9b9",0)
+,("aacid__upload_records_chinese_architecture__20241216T123428Z__258093__ZMmuRNapAgASeC95BxjJSZ","258093","ac0954b73be0da9efc9359d8a986b5c6",295896,20212,"02066c0df6e58635aaaa47d7eb2cc8ea",0)
 ,("aacid__upload_records_degruyter__20240627T225155Z__8535937__3YcmEPnYM9aPe8V7arPcnW"," 8535937","cdd29fa09a6e30a1e26f937e2449fc20",165482,1706,"a04032509f1d674c02eddf10257f6d3b",0)
 ,("aacid__upload_records_degruyter__20240627T225155Z__8535938__DaFBU3Mvq85RW7CVxPGdLk"," 8535938","13c64e549db6d23a0b37d1847ba874dc",167188,1706,"956155cf525f8576c234b2e05168b8c4",0)
 ,("aacid__upload_records_docer__20240627T205927Z__432975__9SmmtDCRLixtjHEodyvkdQ","432975","43bd76d2a5970d4a0490bae56097379b",71688,1908,"9c90cbab98e9e51b6f467953aa262221",0)

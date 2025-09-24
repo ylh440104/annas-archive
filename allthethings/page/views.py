@@ -4234,6 +4234,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 potential_languages.append('Japanese')
             elif 'polish' in subcollection:
                 potential_languages.append('Polish')
+            # elif subcollection in ['chinese_architecture']:
+            #     pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
             elif subcollection in ['airitibooks']:
                 pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
             if len(potential_languages) > 0:
@@ -4329,6 +4331,8 @@ def get_aac_upload_book_dicts(session, key, values):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
         elif any('misc/oo42hcksBxZYAOjqwGWu' in filename for filename in aac_upload_book_dict['file_unified_data']['original_filename_additional']):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+        elif 'chinese_architecture' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
 
         aac_upload_dict_comments = {
             **allthethings.utils.COMMON_DICT_COMMENTS,

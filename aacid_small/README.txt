@@ -69,3 +69,6 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # Airitibooks
 - aacid__upload_records_airitibooks__20241223T193941Z__280896__VVBPhQj9E7vnnG6kHykdhK / aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ => aacid__airitibooks_records__20241228T170208Z__P20090218001__5cHHb6aWcxAwq6yqY9em43 => aacid__worldcat__20241230T203056Z__AcG2wPLSCH2voqVzNUNbBB (to test the double-transitivity through ISBN to the Worldcat record)
+
+# chinese_architecture
+- aacid__upload_records_chinese_architecture__20241216T123428Z__258093__ZMmuRNapAgASeC95BxjJSZ / aacid__upload_files_chinese_architecture__20241216T020346Z__fbKgk5eQnsQa2GhFVaQWzF => aacid__chinese_architecture_records__20241229T135101Z__PuJz32oZApBaacEz6bioMN => aacid__worldcat__20241230T203056Z__EjSLxaxeEGBi92NVadqePh (to test the double-transitivity through ISBN to the Worldcat record)

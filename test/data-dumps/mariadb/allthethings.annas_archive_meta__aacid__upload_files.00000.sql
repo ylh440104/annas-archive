@@ -15,6 +15,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ","3f9561459a12039fba4797a163dd4b53",NULL,11946,414)
 ,("aacid__upload_files_bpb9v_cadal__20240510T045355Z__7UDm6LvkNxcf8XFamBNCWs","c51f311207e272810aac4b3a5105acd4",NULL,3327,332)
 ,("aacid__upload_files_bpb9v_cadal__20240510T045355Z__m6DTAxYZ3ZEzmT4FGegz9N","259cc06fb75e2dc7958d6324df831a20",NULL,3659,333)
+,("aacid__upload_files_chinese_architecture__20241216T020346Z__fbKgk5eQnsQa2GhFVaQWzF","ac0954b73be0da9efc9359d8a986b5c6",NULL,12360,531)
 ,("aacid__upload_files_docer__20240510T033736Z__bp4vZMHXSwDijyxdaiMiLN","43bd76d2a5970d4a0490bae56097379b",NULL,4268,275)
 ,("aacid__upload_files_docer__20240510T033736Z__GcHbvsoso7GDcL4ifRzZrE","a5d023d1b4ea493d62cb96dacd49d8eb",NULL,3992,276)
 ,("aacid__upload_files_duxiu_epub__20240510T044938Z__FjHXnCrWD3eMv4Akcivs92","6216894c6c0396a5d260b9e9bf473647",NULL,4543,310)

@@ -68,4 +68,4 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - aacid__gbooks_records__20240920T051416Z__2XsfjxupUHySFGV4uAj6Hi => just because it has `industryIdentifiers` with "OTHER".
 
 # Airitibooks
-- aacid__airitibooks_records__20241228T170208Z__P20090218001__5cHHb6aWcxAwq6yqY9em43 => aacid__upload_records_airitibooks__20241223T193941Z__280896__VVBPhQj9E7vnnG6kHykdhK / aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ
+- aacid__upload_records_airitibooks__20241223T193941Z__280896__VVBPhQj9E7vnnG6kHykdhK / aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ => aacid__airitibooks_records__20241228T170208Z__P20090218001__5cHHb6aWcxAwq6yqY9em43 => aacid__worldcat__20241230T203056Z__AcG2wPLSCH2voqVzNUNbBB (to test the double-transitivity through ISBN to the Worldcat record)

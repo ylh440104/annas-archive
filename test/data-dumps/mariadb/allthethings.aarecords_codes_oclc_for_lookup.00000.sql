@@ -43,4 +43,5 @@ INSERT INTO `aarecords_codes_oclc_for_lookup` VALUES("isbn13:9780080117324","ocl
 ,("isbn13:9787513717076","oclc:1250624836")
 ,("isbn13:9787539190235","oclc:909713202")
 ,("isbn13:9788460059363","oclc:5")
+,("isbn13:9789867293138","oclc:169646060")
 ;

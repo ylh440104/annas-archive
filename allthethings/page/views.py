@@ -177,7 +177,7 @@ country_lang_mapping = { "Albania": "Albanian", "Algeria": "Arabic", "Andorra": 
 "North Macedonia": "Macedonian", "Norway": "Norwegian", "Oman": "Arabic", "Pakistan": "Urdu", "Palestine": "Arabic",
 "Panama": "Spanish", "Paraguay": "Spanish", "Peru": "Spanish", "Philippines": "Filipino", "Poland": "Polish", "Portugal": "Portuguese",
 "Qatar": "Arabic", "Romania": "Romanian", "Saudi Arabia": "Arabic", "Slovenia": "Slovenian", "South Pacific": "English", "Spain": "Spanish",
-"Srpska": "Serbian", "Sweden": "Swedish", "Thailand": "Thai", "Turkey": "Turkish", "Ukraine": "Ukrainian",
+"Srpska": "Serbian", "Sweden": "Swedish", "Taiwan": "Mandarin", "Thailand": "Thai", "Turkey": "Turkish", "Ukraine": "Ukrainian",
 "United Arab Emirates": "Arabic", "United States": "English", "Uruguay": "Spanish", "Venezuela": "Spanish", "Vietnam": "Vietnamese" }
 
 # @functools.cache
@@ -198,7 +198,7 @@ def get_bcp47_lang_codes_parse_substr(substr):
     WRITING_POPULATION_MIN = 500000
     lang = ''
     debug_from = []
-    if substr.lower() in ['china', 'chinese', 'han', 'hant', 'hans', 'mandarin']:
+    if substr.lower() in ['china', 'chinese', 'han', 'hant', 'hans', 'mandarin', 'taiwan']:
         debug_from.append('ZH special case')
         return 'zh'
     if substr.lower() in ['esl']:

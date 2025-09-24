@@ -10,5 +10,6 @@ INSERT INTO `aarecords_codes_airitibooks_without_id` VALUES("aacid:aacid__airiti
 ,("date_airitibooks_meta_scrape:2024-12-28","airitibooks:P20090218001")
 ,("isbn10:9867293134","airitibooks:P20090218001")
 ,("isbn13:9789867293138","airitibooks:P20090218001")
+,("lang:zh","airitibooks:P20090218001")
 ,("year:2005","airitibooks:P20090218001")
 ;

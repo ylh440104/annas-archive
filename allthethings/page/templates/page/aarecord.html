@@ -24,8 +24,12 @@
       {{ gettext('page.md5.header.ia_desc', a_request=(' href="/faq#request" ' | safe)) }}
       {{ gettext('page.md5.header.consider_upload', a_request=(' href="/faq#upload" ' | safe)) }}
     </p>
-  {% elif aarecord_id_split[0] in ['isbn', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk'] %}
+  {% elif aarecord.additional.is_metadata %}
     <div class="text-xl mb-1 font-bold">
+      <!-- TODO:TRANSLATE -->
+      Metadata record
+    </div>
+    <!-- <div class="text-xl mb-1 font-bold">
       {% if aarecord_id_split[0] == 'isbn' %}
         {{ gettext('page.md5.header.meta_isbn', id=aarecord_id_split[1]) }}
       {% elif aarecord_id_split[0] == 'ol' %}
@@ -41,9 +45,9 @@
       {% elif aarecord_id_split[0] == 'nexusstc' %}
         {{ gettext('page.md5.header.meta_nexus_stc_id', id=aarecord_id_split[1]) }}
       {% elif aarecord_id_split[0] == 'edsebk' %}
-        EBSCOhost eBook Index (edsebk) {{ aarecord_id_split[1] }} metadata record
+        EBSCOhost eBook Index [edsebk] {{ aarecord_id_split[1] }} metadata record
       {% endif %}
-    </div>
+    </div> -->
     <p class="mb-4">
       {{ gettext('page.md5.header.meta_desc', a_request=(' href="/faq#request" ' | safe)) }}
       {{ gettext('page.md5.header.consider_upload', a_request=(' href="/faq#upload" ' | safe)) }}
@@ -187,7 +191,7 @@
 
   <div class="overflow-x-auto max-w-full">
     <div class="flex whitespace-nowrap text-black/64" role="tablist" aria-label="file tabs">
-      <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-md5-tab-downloads" aria-selected="true" id="md5-tab-downloads" aria-controls="md5-panel-downloads" tabindex="0">{% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}{{ gettext('page.md5.tabs.downloads', count='') | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] == 'ia' %}{{ gettext('page.md5.tabs.borrow', count='') | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] in ['isbn', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk'] %}{{ gettext('page.md5.tabs.explore_metadata', count='') | replace('(','') | replace(')','') }}{% endif %}</button>
+      <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-md5-tab-downloads" aria-selected="true" id="md5-tab-downloads" aria-controls="md5-panel-downloads" tabindex="0">{% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}{{ gettext('page.md5.tabs.downloads', count='') | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] == 'ia' %}{{ gettext('page.md5.tabs.borrow', count='') | replace('(','') | replace(')','') }}{% elif aarecord.additional.is_metadata %}{{ gettext('page.md5.tabs.explore_metadata', count='') | replace('(','') | replace(')','') }}{% endif %}</button>
       {% if aarecord_id_split[0] == 'md5' %}
         <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-discussion" aria-controls="md5-panel-discussion" tabindex="0">{{ gettext('page.md5.tabs.comments', count=('<span class="js-md5-tab-discussion hidden text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
         <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold" aria-selected="false" id="md5-tab-lists" aria-controls="md5-panel-lists" tabindex="0">{{ gettext('page.md5.tabs.lists', count=('<span class="js-md5-tab-lists hidden text-[7pt] sm:text-xs text-center align-[2px] leading-[1.6] bg-[#999] rounded-full text-white font-normal min-w-[1.7em] px-1 inline-block">–</span>' | safe)) | replace('(','') | replace(')','') }}</button>
@@ -359,6 +363,8 @@
           };
         }
       </script>
+    {% else %}
+      <div class="mb-4"></div>
     {% endif %}
 
     <ul class="list-inside mb-4 ml-1 {% if (aarecord.additional.fast_partner_urls | length) > 0 %}js-show-external hidden{% endif %}">

@@ -8520,6 +8520,8 @@ def get_additional_for_aarecord(aarecord):
             filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))
             filepath_from_codes_split_pos += 2
 
+    additional['is_metadata'] = allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0])
+
     additional['top_box'] = {
         'meta_information': [item for item in [
                 aarecord['file_unified_data']['title_best'],

@@ -7041,7 +7041,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             new_source_record = {'source_type': 'scihub_doi', 'source_record': scihub_doi_dict, 'source_why': f"get_scihub_doi_dicts('doi') -- transitive_codes[{('doi', scihub_doi_dict['doi'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('doi', scihub_doi_dict['doi']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(new_source_record)
-            # We consider Sci-Hub transitive connections to also be first-pass
+            # We consider Sci-Hub transitive connections to also be first-pass, for things like search_record_sources and filenames.
             source_records_first_pass_by_aarecord_id[aarecord_id].append(new_source_record)
     for duxiu_dict in get_duxiu_dicts(session, 'duxiu_ssid', [code[1] for code in transitive_codes.keys() if code[0] == 'duxiu_ssid'], include_deep_transitive_md5s_size_path=False):
         for aarecord_id in transitive_codes[('duxiu_ssid', duxiu_dict['duxiu_ssid'])]:

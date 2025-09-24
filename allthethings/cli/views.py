@@ -676,6 +676,7 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     'cerlalc': { 'table_name': 'aarecords_codes_cerlalc_for_lookup', 'code_names': ['isbn13'] },
     'rgb': { 'table_name': 'aarecords_codes_rgb_for_lookup', 'code_names': ['isbn13'] },
     'isbngrp': { 'table_name': 'aarecords_codes_isbngrp_for_lookup', 'code_names': ['isbn13', 'isbn13_prefix'] },
+    'chinese_architecture': { 'table_name': 'aarecords_codes_chinese_architecture_for_lookup', 'code_names': ['filepath'] },
 }
 
 def elastic_build_aarecords_job(aarecord_ids):
@@ -1156,7 +1157,7 @@ def elastic_build_aarecords_trantor_internal():
 def elastic_build_aarecords_airitibooks():
     elastic_build_aarecords_airitibooks_internal()
 def elastic_build_aarecords_airitibooks_internal():
-    new_tables_internal('aarecords_codes_airitibooks', 'aarecords_codes_airitibooks_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_airitibooks') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__airitibooks_records', lambda batch: [f"airitibooks:{row['primary_id']}" for row in batch])
 
 
@@ -1166,7 +1167,7 @@ def elastic_build_aarecords_airitibooks_internal():
 def elastic_build_aarecords_bloomsbury():
     elastic_build_aarecords_bloomsbury_internal()
 def elastic_build_aarecords_bloomsbury_internal():
-    new_tables_internal('aarecords_codes_bloomsbury', 'aarecords_codes_bloomsbury_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_bloomsbury') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__bloomsbury_records', lambda batch: [f"bloomsbury:{row['primary_id']}" for row in batch])
 
 
@@ -1186,7 +1187,7 @@ def elastic_build_aarecords_chinese_architecture_internal():
 def elastic_build_aarecords_hentai():
     elastic_build_aarecords_hentai_internal()
 def elastic_build_aarecords_hentai_internal():
-    new_tables_internal('aarecords_codes_hentai', 'aarecords_codes_hentai_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_hentai') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__hentai_records', lambda batch: [f"hentai:{row['primary_id']}" for row in batch])
 
 
@@ -1196,7 +1197,7 @@ def elastic_build_aarecords_hentai_internal():
 def elastic_build_aarecords_kulturpass():
     elastic_build_aarecords_kulturpass_internal()
 def elastic_build_aarecords_kulturpass_internal():
-    new_tables_internal('aarecords_codes_kulturpass', 'aarecords_codes_kulturpass_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_kulturpass') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__kulturpass_records', lambda batch: [f"kulturpass:{row['primary_id']}" for row in batch])
 
 
@@ -1206,7 +1207,7 @@ def elastic_build_aarecords_kulturpass_internal():
 def elastic_build_aarecords_newsarch_magz():
     elastic_build_aarecords_newsarch_magz_internal()
 def elastic_build_aarecords_newsarch_magz_internal():
-    new_tables_internal('aarecords_codes_newsarch_magz', 'aarecords_codes_newsarch_magz_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_newsarch_magz') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__newsarch_magz_records', lambda batch: [f"newsarch_magz:{row['primary_id']}" for row in batch])
 
 

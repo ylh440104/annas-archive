@@ -7300,6 +7300,8 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 aarecord['file_unified_data']['identifiers_unified'],
                 *[source_record['source_record']['file_unified_data']['identifiers_unified'] for source_record in source_records_presented_metadata],
             ])
+            if len(identifiers_unified.get('csbn') or []) > 0:
+                aarecord['file_unified_data']['most_likely_language_codes'] = aarecord['file_unified_data']['language_codes'] = ['zh']
             for canonical_isbn13 in (identifiers_unified.get('isbn13') or []):
                 potential_code = get_bcp47_lang_codes_parse_substr(isbnlib.info(canonical_isbn13))
                 if potential_code != '':

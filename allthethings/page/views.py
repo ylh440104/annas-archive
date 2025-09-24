@@ -5820,8 +5820,6 @@ def get_aac_airitibooks_book_dicts(session, key, values):
 
         if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
             aac_airitibooks_book_dict['file_unified_data']['title_best'] = title_stripped
-        if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
-            allthethings.utils.add_isbns_unified(aac_airitibooks_book_dict['file_unified_data'], [isbn_stripped])
         if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
             aac_airitibooks_book_dict['file_unified_data']['year_best'] = year_stripped
 
@@ -5842,6 +5840,9 @@ def get_aac_airitibooks_book_dicts(session, key, values):
                     recurse_bookmark_data(bookmark_item['BookMarkData'])
         recurse_bookmark_data(aac_record['metadata']['bookmark_json']['BookMarkData'])
         aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(bookmark_data))
+        
+        if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_airitibooks_book_dict['file_unified_data'], [isbn_stripped])
 
         aac_airitibooks_book_dicts.append(aac_airitibooks_book_dict)
     return aac_airitibooks_book_dicts
@@ -5940,6 +5941,24 @@ def get_aac_chinese_architecture_book_dicts(session, key, values):
 
         allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'chinese_architecture', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('Book Name') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('Author') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('Publisher') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (publication_date_stripped := (aac_record['metadata'].get('Publication date') or '').strip()) != '':
+            publication_date_split = publication_date_stripped.split('/')
+            aac_chinese_architecture_book_dict['file_unified_data']['edition_varia_best'] = f"{publication_date_split[0]}-{publication_date_split[1]}"
+            aac_chinese_architecture_book_dict['file_unified_data']['year_best'] = publication_date_split[0]
+
+        if (isbn_stripped := (aac_record['metadata'].get('ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_chinese_architecture_book_dict['file_unified_data'], [isbn_stripped])
+        if (relative_path_stripped := (aac_record['metadata'].get('Relative Path') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('chinese_architecture', relative_path_stripped)
+
+        # 一级分类 and 二级分类 are already present in the path, not bothering adding them separately.
 
         aac_chinese_architecture_book_dicts.append(aac_chinese_architecture_book_dict)
     return aac_chinese_architecture_book_dicts

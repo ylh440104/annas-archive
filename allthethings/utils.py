@@ -2306,6 +2306,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'lgrsnf': 2,
     'nexusstc': 2,
     'trantor': 3,
+    'chinese_architecture': 3,
     'upload': 4,
     'magzdb': 5,
 }

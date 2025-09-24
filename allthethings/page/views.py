@@ -5814,6 +5814,31 @@ def get_aac_airitibooks_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_airitibooks_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_airitibooks_book_dict['file_unified_data'], 'airitibooks', primary_id)
 
+        if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+            aac_airitibooks_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_airitibooks_book_dict['file_unified_data'], [isbn_stripped])
+        if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
+            aac_airitibooks_book_dict['file_unified_data']['year_best'] = year_stripped
+
+        main_authors = []
+        other_authors = []
+        for author in aac_record['metadata']['authors']:
+            if author['type'] == '著':
+                main_authors.append(author['name'].strip())
+            else:
+                other_authors.append(f"{author['name'].strip()} ({author['type'].strip()})")
+        aac_airitibooks_book_dict['file_unified_data']['author_best'] = '; '.join(main_authors + other_authors)
+
+        bookmark_data = []
+        def recurse_bookmark_data(bookmark_list):
+            for bookmark_item in bookmark_list:
+                bookmark_data.append(f"{bookmark_item['page']}. {bookmark_item['Title']}")
+                if bookmark_item['BookMarkData'] is not None:
+                    recurse_bookmark_data(bookmark_item['BookMarkData'])
+        recurse_bookmark_data(aac_record['metadata']['bookmark_json']['BookMarkData'])
+        aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(bookmark_data))
+
         aac_airitibooks_book_dicts.append(aac_airitibooks_book_dict)
     return aac_airitibooks_book_dicts
 
@@ -8439,6 +8464,10 @@ def get_additional_for_aarecord(aarecord):
     if aarecord_id_split[0] == 'edsebk':
         for source_record in source_records_by_type['aac_edsebk']:
             additional['download_urls'].append((gettext('page.md5.box.download.edsebk'), f"https://library.macewan.ca/full-record/edsebk/{source_record['edsebk_id']}", ""))
+    if aarecord_id_split[0] == 'airitibooks':
+        for source_record in source_records_by_type['aac_airitibooks']:
+            # TODO:TRANSLATE
+            additional['download_urls'].append(('Airitibooks', f"https://airiti.airitibooks.com/Publication/Details?publicationID={source_record['airitibooks_id']}", ""))
 
     additional['has_scidb'] = 0
     additional['scidb_info'] = allthethings.utils.scidb_info(aarecord, additional)

@@ -12,6 +12,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_aaaaarg__20240510T042523Z__SwrpgL5nCEkKb3vE286xxz","9634cd44ceb8e5598553b19eeae6d93e",NULL,2416,344)
 ,("aacid__upload_files_acm__20240525T222031Z__XX9e5tKC2kKXARNXPLtw53","adbba0721183ffb3ea62a4a6bdc264be",NULL,2760,287)
 ,("aacid__upload_files_acm__20240525T232722Z__EjYzFqWDsMfofNx6uwaZFe","a6f0e784f67114741fc8acb87cbc177e",NULL,3047,280)
+,("aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ","3f9561459a12039fba4797a163dd4b53",NULL,11946,414)
 ,("aacid__upload_files_bpb9v_cadal__20240510T045355Z__7UDm6LvkNxcf8XFamBNCWs","c51f311207e272810aac4b3a5105acd4",NULL,3327,332)
 ,("aacid__upload_files_bpb9v_cadal__20240510T045355Z__m6DTAxYZ3ZEzmT4FGegz9N","259cc06fb75e2dc7958d6324df831a20",NULL,3659,333)
 ,("aacid__upload_files_docer__20240510T033736Z__bp4vZMHXSwDijyxdaiMiLN","43bd76d2a5970d4a0490bae56097379b",NULL,4268,275)

@@ -229,9 +229,18 @@ def mysql_build_aac_tables_internal():
                     if line.endswith(b',"record":""}}\n'):
                         # Bad record
                         return None
+                elif collection == 'chinese_architecture_records':
+                    chinese_architecture_record = orjson.loads(line)
+                    chinese_architecture_records_matches = re.search(r'http://dlib.cabplink.com/book/(\d+).shtml', chinese_architecture_record['metadata']['Link'])
+                    if chinese_architecture_records_matches is None:
+                        raise Exception(f"Incorrect chinese_architecture line: '{line}'")
+                    primary_id = chinese_architecture_records_matches[1].encode()
 
                 md5 = matches[6]
-                if ('duxiu_files' in collection and b'"original_md5"' in line):
+                if collection in ['hentai_records', 'newsarch_magz_records']:
+                    primary_id = md5
+                    md5 = None
+                elif ('duxiu_files' in collection and b'"original_md5"' in line):
                     # For duxiu_files, md5 is the primary id, so we stick original_md5 in the md5 column so we can query that as well.
                     original_md5_matches = re.search(rb'"original_md5":"([^"]*)"', line)
                     if original_md5_matches is None:
@@ -644,6 +653,12 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'libby': 'aarecords_codes_libby',
     'rgb': 'aarecords_codes_rgb',
     'trantor': 'aarecords_codes_trantor',
+    'airitibooks': 'aarecords_codes_airitibooks',
+    'bloomsbury': 'aarecords_codes_bloomsbury',
+    'chinese_architecture': 'aarecords_codes_chinese_architecture',
+    'hentai': 'aarecords_codes_hentai',
+    'kulturpass': 'aarecords_codes_kulturpass',
+    'newsarch_magz': 'aarecords_codes_newsarch_magz',
 
     'hathi': 'aarecords_codes_hathi',
 }
@@ -862,6 +877,12 @@ def elastic_build_aarecords_all_internal():
     elastic_build_aarecords_libby_internal()
     elastic_build_aarecords_rgb_internal()
     elastic_build_aarecords_trantor_internal()
+    elastic_build_aarecords_airitibooks_internal()
+    elastic_build_aarecords_bloomsbury_internal()
+    elastic_build_aarecords_chinese_architecture_internal()
+    elastic_build_aarecords_hentai_internal()
+    elastic_build_aarecords_kulturpass_internal()
+    elastic_build_aarecords_newsarch_magz_internal()
     elastic_build_aarecords_hathitrust_internal()
     elastic_build_aarecords_magzdb_internal()
     elastic_build_aarecords_nexusstc_internal()
@@ -1128,6 +1149,65 @@ def elastic_build_aarecords_trantor():
 def elastic_build_aarecords_trantor_internal():
     new_tables_internal('aarecords_codes_trantor', 'aarecords_codes_trantor_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__trantor_records', lambda batch: [f"trantor:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_airitibooks
+@cli.cli.command('elastic_build_aarecords_airitibooks')
+def elastic_build_aarecords_airitibooks():
+    elastic_build_aarecords_airitibooks_internal()
+def elastic_build_aarecords_airitibooks_internal():
+    new_tables_internal('aarecords_codes_airitibooks', 'aarecords_codes_airitibooks_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__airitibooks_records', lambda batch: [f"airitibooks:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_bloomsbury
+@cli.cli.command('elastic_build_aarecords_bloomsbury')
+def elastic_build_aarecords_bloomsbury():
+    elastic_build_aarecords_bloomsbury_internal()
+def elastic_build_aarecords_bloomsbury_internal():
+    new_tables_internal('aarecords_codes_bloomsbury', 'aarecords_codes_bloomsbury_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__bloomsbury_records', lambda batch: [f"bloomsbury:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_chinese_architecture
+@cli.cli.command('elastic_build_aarecords_chinese_architecture')
+def elastic_build_aarecords_chinese_architecture():
+    elastic_build_aarecords_chinese_architecture_internal()
+def elastic_build_aarecords_chinese_architecture_internal():
+    new_tables_internal('aarecords_codes_chinese_architecture', 'aarecords_codes_chinese_architecture_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__chinese_architecture_records', lambda batch: [f"chinese_architecture:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_hentai
+@cli.cli.command('elastic_build_aarecords_hentai')
+def elastic_build_aarecords_hentai():
+    elastic_build_aarecords_hentai_internal()
+def elastic_build_aarecords_hentai_internal():
+    new_tables_internal('aarecords_codes_hentai', 'aarecords_codes_hentai_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__hentai_records', lambda batch: [f"hentai:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_kulturpass
+@cli.cli.command('elastic_build_aarecords_kulturpass')
+def elastic_build_aarecords_kulturpass():
+    elastic_build_aarecords_kulturpass_internal()
+def elastic_build_aarecords_kulturpass_internal():
+    new_tables_internal('aarecords_codes_kulturpass', 'aarecords_codes_kulturpass_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__kulturpass_records', lambda batch: [f"kulturpass:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_newsarch_magz
+@cli.cli.command('elastic_build_aarecords_newsarch_magz')
+def elastic_build_aarecords_newsarch_magz():
+    elastic_build_aarecords_newsarch_magz_internal()
+def elastic_build_aarecords_newsarch_magz_internal():
+    new_tables_internal('aarecords_codes_newsarch_magz', 'aarecords_codes_newsarch_magz_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__newsarch_magz_records', lambda batch: [f"newsarch_magz:{row['primary_id']}" for row in batch])
 
 
 #################################################################################################

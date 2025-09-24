@@ -2,7 +2,10 @@
 /*!40014 SET FOREIGN_KEY_CHECKS=0*/;
 /*!40101 SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION'*/;
 /*!40103 SET TIME_ZONE='+00:00' */;
-INSERT INTO `annas_archive_meta_aac_filenames` VALUES("cerlalc_records","annas_archive_meta__aacid__cerlalc_records__20240918T044206Z--20240918T044206Z.jsonl.seekable.zst")
+INSERT INTO `annas_archive_meta_aac_filenames` VALUES("airitibooks_records","annas_archive_meta__aacid__airitibooks_records__20241228T170208Z--20241228T170208Z.jsonl.seekable.zst")
+,("bloomsbury_records","annas_archive_meta__aacid__bloomsbury_records__20241229T215714Z--20241229T215714Z.jsonl.seekable.zst")
+,("cerlalc_records","annas_archive_meta__aacid__cerlalc_records__20240918T044206Z--20240918T044206Z.jsonl.seekable.zst")
+,("chinese_architecture_records","annas_archive_meta__aacid__chinese_architecture_records__20241229T135101Z--20241229T135101Z.jsonl.seekable.zst")
 ,("czech_oo42hcks_records","annas_archive_meta__aacid__czech_oo42hcks_records__20240917T175820Z--20240917T175820Z.jsonl.seekable.zst")
 ,("duxiu_files","annas_archive_meta__aacid__duxiu_files__20240312T053315Z--20240312T133715Z.jsonl.seekable.zst")
 ,("duxiu_records","annas_archive_meta__aacid__duxiu_records__20240130T000000Z--20240305T000000Z.jsonl.seekable.zst")
@@ -11,11 +14,14 @@ INSERT INTO `annas_archive_meta_aac_filenames` VALUES("cerlalc_records","annas_a
 ,("goodreads_records","annas_archive_meta__aacid__goodreads_records__20240913T115838Z--20240913T115838Z.jsonl.seekable.zst")
 ,("hathitrust_files","annas_archive_meta__aacid__hathitrust_files__20250227T120812Z--20250308T100711Z.jsonl.seekable.zst")
 ,("hathitrust_records","annas_archive_meta__aacid__hathitrust_records__20060710T152310Z--20250301T052542Z.jsonl.seekable.zst")
+,("hentai_records","annas_archive_meta__aacid__hentai_records__20241229T110308Z--20241229T110308Z.jsonl.seekable.zst")
 ,("ia2_acsmpdf_files","annas_archive_meta__aacid__ia2_acsmpdf_files__20231008T203648Z--20240126T083250Z.jsonl.seekable.zst")
 ,("ia2_records","annas_archive_meta__aacid__ia2_records__20240126T065114Z--20240126T070601Z.jsonl.seekable.zst")
 ,("isbngrp_records","annas_archive_meta__aacid__isbngrp_records__20240920T194930Z--20240920T194930Z.jsonl.seekable.zst")
+,("kulturpass_records","annas_archive_meta__aacid__kulturpass_records__20241229T210957Z--20241229T210957Z.jsonl.seekable.zst")
 ,("libby_records","annas_archive_meta__aacid__libby_records__20240911T184811Z--20240911T184811Z.jsonl.seekable.zst")
 ,("magzdb_records","annas_archive_meta__aacid__magzdb_records__20240906T130340Z--20240906T130340Z.jsonl.seekable.zst")
+,("newsarch_magz_records","annas_archive_meta__aacid__newsarch_magz_records__20241229T121250Z--20241229T121250Z.jsonl.seekable.zst")
 ,("nexusstc_records","annas_archive_meta__aacid__nexusstc_records__20240130T000000Z--20240305T000000Z.jsonl.seekable.zst")
 ,("rgb_records","annas_archive_meta__aacid__rgb_records__20240919T161201Z--20240919T161201Z.jsonl.seekable.zst")
 ,("trantor_records","annas_archive_meta__aacid__trantor_records__20240911T134314Z--20240911T134314Z.jsonl.seekable.zst")

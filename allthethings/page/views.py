@@ -4234,6 +4234,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 potential_languages.append('Japanese')
             elif 'polish' in subcollection:
                 potential_languages.append('Polish')
+            elif subcollection in ['airitibooks']:
+                pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
             if len(potential_languages) > 0:
                 aac_upload_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language) for language in potential_languages])
 
@@ -4259,6 +4261,8 @@ def get_aac_upload_book_dicts(session, key, values):
             if subcollection == 'misc' and (filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/SolenPapers/') or filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/CCCC/')):
                 normalized_filename = filepath_raw_str[len('oo42hcksBxZYAOjqwGWu/'):].replace(' (1)', '').replace(' (2)', '').replace(' (3)', '')
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'czech_oo42hcks_filename', normalized_filename)
+            if subcollection in ['airitibooks']:
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'airitibooks', filepath_raw_str.split('_', 1)[0])
 
             upload_record_date = datetime.datetime.strptime(record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
             aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_record'] = min(upload_record_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_record') or upload_record_date)
@@ -6951,7 +6955,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
                 if len(code_values) >= 10:
                     continue
-                if code_name in ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename']:
+                if code_name in ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks']:
                     for code_value in code_values:
                         transitive_codes[(code_name, code_value)].append(aarecord_id)
 
@@ -7076,6 +7080,11 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 if any([source_record['source_record']['rgb_id'] == rgb_book_dict['rgb_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_rgb']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_rgb', 'source_record': rgb_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_rgb_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}"})
+    for airitibooks_book_dict in get_aac_airitibooks_book_dicts(session, 'airitibooks_id', [code[1] for code in transitive_codes.keys() if code[0] == 'airitibooks']):
+        for aarecord_id in transitive_codes[('airitibooks', airitibooks_book_dict['airitibooks_id'])]:
+            if any([source_record['source_record']['airitibooks_id'] == airitibooks_book_dict['airitibooks_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_airitibooks']):
+                continue
+            source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': f"get_aac_airitibooks_book_dicts('airitibooks_id') -- transitive_codes[{('airitibooks', airitibooks_book_dict['airitibooks_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('airitibooks', airitibooks_book_dict['airitibooks_id']))])}"})
 
     # Second pass
     for aarecord in aarecords:

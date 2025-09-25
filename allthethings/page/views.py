@@ -1740,7 +1740,8 @@ def get_ia_record_dicts(session, key, values):
         ia_record_dict['aa_ia_derived']['printdisabled_only'] = 'inlibrary' not in ia_collections
         ia_record_dict['file_unified_data']['extension_best'] = (ia_record_dict['aa_ia_file']['extension'] or '').lower() if ia_record_dict['aa_ia_file'] is not None else ''
         ia_record_dict['file_unified_data']['filesize_best'] = (ia_record_dict['aa_ia_file']['filesize'] or 0) if ia_record_dict['aa_ia_file'] is not None else 0
-        ia_record_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('ia', ia_record_dict['ia_id'] + '.pdf') if ia_record_dict['aa_ia_file'] is not None else ''
+        if ia_record_dict['aa_ia_file'] is not None:
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ia', ia_record_dict['ia_id'] + '.pdf'))
         ia_record_dict['file_unified_data']['cover_url_best'] = f"https://archive.org/download/{ia_record_dict['ia_id']}/__ia_thumb.jpg"
         ia_record_dict['file_unified_data']['title_best'] = (' '.join(extract_list_from_ia_json_field(ia_record_dict, 'title'))).replace(' : ', ': ')
         ia_record_dict['file_unified_data']['author_best'] = ('; '.join(extract_list_from_ia_json_field(ia_record_dict, 'creator') + extract_list_from_ia_json_field(ia_record_dict, 'associated-names'))).replace(' : ', ': ')
@@ -2234,7 +2235,7 @@ def get_lgrsnf_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        lgrs_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('lgrsnf', (lgrs_book_dict['locator'] or '').strip())
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', (lgrs_book_dict['locator'] or '').strip()))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
@@ -2347,7 +2348,7 @@ def get_lgrsfic_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        lgrs_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('lgrsfic', (lgrs_book_dict['locator'] or '').strip())
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', (lgrs_book_dict['locator'] or '').strip()))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
@@ -2673,6 +2674,12 @@ def get_lgli_file_dicts(session, key, values):
         if lgli_file_dict['magz_id'] > 0:
             allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_magz_id', lgli_file_dict['magz_id'])
 
+        for filepath in list(filter(len, [
+                    *[allthethings.utils.prefix_filepath('lgli', (lgli_file_dict['locator'] or '').strip())],
+                    *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
+                ])):
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath)
+
         lgli_file_dict['editions_all'] = []
         for edition in lgli_file['editions']:
             edition_dict = {
@@ -2814,17 +2821,7 @@ def get_lgli_file_dicts(session, key, values):
         lgli_file_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
         lgli_file_dict['file_unified_data']['extension_best'] = (lgli_file_dict.get('extension') or '').strip().lower()
         lgli_file_dict['file_unified_data']['filesize_best'] = lgli_file_dict.get('filesize') or 0
-
-        lgli_file_dict['file_unified_data']['original_filename_additional'] = list(filter(len, [
-            *[allthethings.utils.prefix_filepath('lgli', (lgli_file_dict['locator'] or '').strip())],
-            *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
-        ]))
-        lgli_file_dict['file_unified_data']['original_filename_best'] = next(iter(lgli_file_dict['file_unified_data']['original_filename_additional']), '')
-        lgli_file_dict['file_unified_data']['original_filename_additional'] = list(filter(len, [
-            *lgli_file_dict['file_unified_data']['original_filename_additional'],
-            allthethings.utils.prefix_filepath('lgli', (lgli_file_dict['scimag_archive_path_decoded'] or '').strip()),
-        ]))
-
+        
         lgli_file_dict['file_unified_data']['title_best'] = (lgli_file_dict['editions'][0]['title'] or '').strip() if len(lgli_file_dict['editions']) == 1 else ''
         lgli_file_dict['file_unified_data']['title_additional'] = [(edition['title'] or '').strip() for edition in lgli_file_dict['editions']]
         lgli_file_dict['file_unified_data']['title_additional'] = [title.strip() for edition in lgli_file_dict['editions'] for title in (edition['descriptions_mapped'].get('maintitleonoriginallanguage') or [])]
@@ -3083,7 +3080,7 @@ def get_scihub_doi_dicts(session, key, values):
             "doi": scihub_doi["doi"].lower(),
             "file_unified_data": allthethings.utils.make_file_unified_data(),
         }
-        scihub_doi_dict["file_unified_data"]["original_filename_best"] = allthethings.utils.prefix_filepath('scihub', f"{scihub_doi['doi'].lower().strip()}.pdf")
+        allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('scihub', f"{scihub_doi['doi'].lower().strip()}.pdf"))
         scihub_doi_dict["file_unified_data"]["content_type_best"] = 'journal_article'
         allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], "doi", scihub_doi_dict["doi"].lower())
         scihub_doi_dict_comments = {
@@ -3594,7 +3591,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['aa_duxiu_derived']['crc32_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['aacid_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['filesize_additional'] = []
-        duxiu_dict['aa_duxiu_derived']['original_filename_additional'] = []
+        duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['ini_values_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['description_cumulative'] = []
         duxiu_dict['aa_duxiu_derived']['comments_cumulative'] = []
@@ -3803,7 +3800,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['md5_multiple'] = [aac_record['generated_file_metadata']['md5'], aac_record['generated_file_metadata']['original_md5']] + duxiu_dict['aa_duxiu_derived']['md5_multiple']
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'] = [int(aac_record['generated_file_metadata']['filesize'])] + duxiu_dict['aa_duxiu_derived']['filesize_additional']
                     duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
-                    duxiu_dict['aa_duxiu_derived']['original_filename_additional'] = [allthethings.utils.prefix_filepath('duxiu', duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_additional']
+                    duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = [allthethings.utils.prefix_filepath('duxiu', duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_multiple']
 
                     duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] = datetime.datetime.strptime(aac_record['generated_file_aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
@@ -3880,25 +3877,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['file_unified_data']['publisher_additional'] = duxiu_dict['aa_duxiu_derived']['publisher_additional']
         duxiu_dict['file_unified_data']['year_additional'] = duxiu_dict['aa_duxiu_derived']['year_multiple']
         duxiu_dict['file_unified_data']['filesize_additional'] = duxiu_dict['aa_duxiu_derived']['filesize_additional']
-        duxiu_dict['file_unified_data']['original_filename_additional'] = duxiu_dict['aa_duxiu_derived']['original_filename_additional']
         duxiu_dict['file_unified_data']['added_date_unified'] = duxiu_dict['aa_duxiu_derived']['added_date_unified']
-
-        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], duxiu_dict['aa_duxiu_derived']['isbn_multiple'])
-        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join(duxiu_dict['aa_duxiu_derived']['original_filename_additional'] + duxiu_dict['aa_duxiu_derived']['description_cumulative'] + duxiu_dict['aa_duxiu_derived']['comments_cumulative'])))
-        for duxiu_ssid in duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid)
-        for cadal_ssno in duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'cadal_ssno', cadal_ssno)
-        for issn in duxiu_dict['aa_duxiu_derived']['issn_multiple']:
-            allthethings.utils.add_issn_unified(duxiu_dict['file_unified_data'], issn)
-        for ean13 in duxiu_dict['aa_duxiu_derived']['ean13_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'ean13', ean13)
-        for dxid in duxiu_dict['aa_duxiu_derived']['dxid_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_dxid', dxid)
-        for md5 in duxiu_dict['aa_duxiu_derived']['md5_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'md5', md5)
-        for aacid in duxiu_dict['aa_duxiu_derived']['aacid_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'aacid', aacid)
 
         if include_deep_transitive_md5s_size_path:
             for related_file in duxiu_dict['aa_duxiu_derived']['related_files']:
@@ -3915,9 +3894,28 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 if related_file['filesize'] is not None:
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'].append(related_file['filesize'])
                 if related_file['filepath'] is not None:
-                    duxiu_dict['aa_duxiu_derived']['original_filename_additional'].append(allthethings.utils.prefix_filepath('duxiu', related_file['filepath']))
+                    duxiu_dict['aa_duxiu_derived']['original_filename_multiple'].append(allthethings.utils.prefix_filepath('duxiu', related_file['filepath']))
                 if related_file['aacid'] is not None:
                     duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(related_file['aacid'])
+
+        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], duxiu_dict['aa_duxiu_derived']['isbn_multiple'])
+        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join(duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] + duxiu_dict['aa_duxiu_derived']['description_cumulative'] + duxiu_dict['aa_duxiu_derived']['comments_cumulative'])))
+        for duxiu_ssid in duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid)
+        for cadal_ssno in duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'cadal_ssno', cadal_ssno)
+        for issn in duxiu_dict['aa_duxiu_derived']['issn_multiple']:
+            allthethings.utils.add_issn_unified(duxiu_dict['file_unified_data'], issn)
+        for ean13 in duxiu_dict['aa_duxiu_derived']['ean13_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'ean13', ean13)
+        for dxid in duxiu_dict['aa_duxiu_derived']['dxid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_dxid', dxid)
+        for md5 in duxiu_dict['aa_duxiu_derived']['md5_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'md5', md5)
+        for aacid in duxiu_dict['aa_duxiu_derived']['aacid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'aacid', aacid)
+        for filepath in duxiu_dict['aa_duxiu_derived']['original_filename_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'filepath', filepath)
 
         # We know this collection is mostly Chinese language, so mark as Chinese if any of these (lightweight) tests pass.
         if 'isbn13' in duxiu_dict['file_unified_data']['identifiers_unified']:
@@ -3942,7 +3940,6 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['file_unified_data']['year_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), '')
         duxiu_dict['file_unified_data']['series_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), '')
         duxiu_dict['file_unified_data']['filesize_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['filesize_additional']), 0)
-        duxiu_dict['file_unified_data']['original_filename_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['original_filename_additional']), '')
         duxiu_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['description_cumulative']))))
         _sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(duxiu_dict['aa_duxiu_derived']['source_multiple']))
         related_files_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode([" — ".join([f"{key}:{related_file[key]}" for key in ["filepath", "md5", "filesize"] if related_file[key] is not None]) for related_file in duxiu_dict['aa_duxiu_derived']['related_files']]))
@@ -3973,7 +3970,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             "md5_multiple": ("before", ["Includes both our generated MD5, and the original file MD5."]),
             "filesize_additional": ("before", ["Includes both our generated file’s size, and the original filesize.",
                                 "Our generated filesize should be the first listed."]),
-            "original_filename_additional": ("before", ["Original filenames."]),
+            "original_filename_multiple": ("before", ["Original filenames."]),
             "ini_values_multiple": ("before", ["Extracted .ini-style entries from serialized_files."]),
             "language_codes": ("before", ["Our inferred language codes (BCP 47).",
                                 "Gets set to 'zh' if the ISBN is Chinese, or if the language detection finds a CJK lang."]),
@@ -4127,6 +4124,7 @@ def get_aac_upload_book_dicts(session, key, values):
         aac_upload_book_dict['aa_upload_derived']['producer_multiple'] = []
         aac_upload_book_dict['aa_upload_derived']['description_cumulative'] = []
         aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] = []
+        aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] = []
 
         allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'md5', aac_upload_book_dict_raw['md5'])
 
@@ -4175,7 +4173,7 @@ def get_aac_upload_book_dicts(session, key, values):
 
             filepath_raw_bytes = allthethings.utils.get_filepath_raw_from_upload_aac_metadata(record['metadata'])
             filepath_raw_str = filepath_raw_bytes.decode(errors='backslashreplace')
-            aac_upload_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('upload', f"{subcollection}/{filepath_raw_str}"))
+            aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'].append(allthethings.utils.prefix_filepath('upload', f"{subcollection}/{filepath_raw_str}"))
             aac_upload_book_dict['file_unified_data']['filesize_additional'].append(int(record['metadata']['filesize']))
 
             if (sha1 := (record['metadata']['sha1'] or '').strip().lower()) != '':
@@ -4283,7 +4281,7 @@ def get_aac_upload_book_dicts(session, key, values):
                 aac_upload_book_dict['file_unified_data']['added_date_unified']['date_file_created'] = min(file_created_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_file_created') or file_created_date)
 
         if any([('duxiu' in subcollection) or ('chinese' in subcollection) for subcollection in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']]):
-            aac_upload_book_dict['file_unified_data']['original_filename_additional'] = [allthethings.utils.attempt_fix_chinese_filepath(text) for text in aac_upload_book_dict['file_unified_data']['original_filename_additional']]
+            aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] = [allthethings.utils.attempt_fix_chinese_filepath(text) for text in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']]
             aac_upload_book_dict['file_unified_data']['title_additional'] = [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['title_additional']]
             aac_upload_book_dict['file_unified_data']['author_additional'] = [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['author_additional']]
             aac_upload_book_dict['file_unified_data']['publisher_additional'] = [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['publisher_additional']]
@@ -4295,7 +4293,6 @@ def get_aac_upload_book_dicts(session, key, values):
         if any(['degruyter' in subcollection for subcollection in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']]):
             aac_upload_book_dict['file_unified_data']['title_additional'] = [title for title in aac_upload_book_dict['file_unified_data']['title_additional'] if title != 'Page not found']
 
-        aac_upload_book_dict['file_unified_data']['original_filename_best'] = next(iter(aac_upload_book_dict['file_unified_data']['original_filename_additional']), '')
         aac_upload_book_dict['file_unified_data']['filesize_best'] = next(iter(aac_upload_book_dict['file_unified_data']['filesize_additional']), 0)
         aac_upload_book_dict['file_unified_data']['extension_best'] = next(iter(aac_upload_book_dict['file_unified_data']['extension_additional']), '')
         aac_upload_book_dict['file_unified_data']['title_best'] = next(iter(aac_upload_book_dict['file_unified_data']['title_additional']), '')
@@ -4317,7 +4314,7 @@ def get_aac_upload_book_dicts(session, key, values):
         if 'acm' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
         elif 'degruyter' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
-            if 'DeGruyter Journals' in aac_upload_book_dict['file_unified_data']['original_filename_best']:
+            if any('DeGruyter Journals' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
                 aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
             else:
                 aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
@@ -4327,12 +4324,15 @@ def get_aac_upload_book_dicts(session, key, values):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'magazine'
         elif 'longquan_archives' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
-        elif any('misc/music_books' in filename for filename in aac_upload_book_dict['file_unified_data']['original_filename_additional']):
+        elif any('misc/music_books' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
-        elif any('misc/oo42hcksBxZYAOjqwGWu' in filename for filename in aac_upload_book_dict['file_unified_data']['original_filename_additional']):
+        elif any('misc/oo42hcksBxZYAOjqwGWu' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
         elif 'chinese_architecture' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+
+        for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']:
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'filepath', filename)
 
         aac_upload_dict_comments = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
@@ -4481,11 +4481,10 @@ def get_aac_magzdb_book_dicts(session, key, values):
             extension_with_dot = f".{extension}" if extension else ''
             if (upload['md5'] or '') != '':
                 allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'md5', upload['md5'].lower())
-                aac_magzdb_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}/{upload['md5'].lower()}{extension_with_dot}"))
+                allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}/{upload['md5'].lower()}{extension_with_dot}"))
             else:
-                aac_magzdb_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}{extension_with_dot}"))
+                allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}{extension_with_dot}"))
 
-        aac_magzdb_book_dict['file_unified_data']['original_filename_best'] = next(iter(aac_magzdb_book_dict['file_unified_data']['original_filename_additional']), '')
         aac_magzdb_book_dict['file_unified_data']['content_type_best'] = 'magazine'
         aac_magzdb_book_dicts.append(aac_magzdb_book_dict)
     return aac_magzdb_book_dicts
@@ -4803,7 +4802,7 @@ def get_aac_nexusstc_book_dicts(session, key, values):
             if (link.get('md5') or '') != '':
                 allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'md5', link['md5'].lower())
                 extension_with_dot = f".{link['extension'].lower()}" if (link.get('extension') or '') != '' else ''
-                aac_nexusstc_book_dict['file_unified_data']['original_filename_additional'].append(allthethings.utils.prefix_filepath('nexusstc', f"{title_stripped + '/' if title_stripped != '' else ''}{link['md5'].lower()}{extension_with_dot}"))
+                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('nexusstc', f"{title_stripped + '/' if title_stripped != '' else ''}{link['md5'].lower()}{extension_with_dot}"))
             if (link.get('cid') or '') != '':
                 allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'ipfs_cid', link['cid'])
 
@@ -4816,7 +4815,6 @@ def get_aac_nexusstc_book_dicts(session, key, values):
             references = ' '.join([f"doi:{ref['doi'].lower()}" for ref in aac_record['metadata']['record']['references']])
             aac_nexusstc_book_dict['file_unified_data']['comments_multiple'].append(f"Referenced by: {references}")
 
-        aac_nexusstc_book_dict['file_unified_data']['original_filename_best'] = next(iter(aac_nexusstc_book_dict['file_unified_data']['original_filename_additional']), '')
         aac_nexusstc_book_dicts.append(aac_nexusstc_book_dict)
     return aac_nexusstc_book_dicts
 
@@ -5767,7 +5765,7 @@ def get_aac_trantor_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'sha256', base64.b64decode(sha256_stripped.encode()).hex())
 
         if (local_file_path_stripped := (aac_record['metadata'].get('LocalFilePath') or '').strip()) != '':
-            aac_trantor_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('trantor', local_file_path_stripped.replace('\\', '/'))
+            allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('trantor', local_file_path_stripped.replace('\\', '/')))
             aac_trantor_book_dict['file_unified_data']['extension_best'] = local_file_path_stripped.rsplit('.', 1)[-1].lower() if ('.' in local_file_path_stripped) else ''
 
         if (size_stripped := ((aac_record['metadata'].get('Size') or {}).get('$numberLong') or '').strip()) != '':
@@ -5960,7 +5958,7 @@ def get_aac_chinese_architecture_book_dicts(session, key, values):
         if (isbn_stripped := (aac_record['metadata'].get('ISBN') or '').strip()) != '':
             allthethings.utils.add_isbns_unified(aac_chinese_architecture_book_dict['file_unified_data'], [isbn_stripped])
         if (relative_path_stripped := (aac_record['metadata'].get('Relative Path') or '').strip()) != '':
-            aac_chinese_architecture_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('chinese_architecture', relative_path_stripped)
+            allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('chinese_architecture', relative_path_stripped))
 
         # 一级分类 and 二级分类 are already present in the path, not bothering adding them separately.
 
@@ -6181,7 +6179,7 @@ def get_aac_hathi_book_dicts(session, key, values):
         aac_hathi_book_dict['file_unified_data']['cover_url_best'] = f"https://babel.hathitrust.org/cgi/imgsrv/cover?id={aac_record['metadata']['htid']};width=250"
 
         if key == 'md5':
-            aac_hathi_book_dict['file_unified_data']['original_filename_best'] = allthethings.utils.prefix_filepath('hathi', aac_file['metadata']['filepath'])
+            allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('hathi', aac_file['metadata']['filepath']))
             aac_hathi_book_dict['file_unified_data']['extension_best'] = 'zip'
             aac_hathi_book_dict['file_unified_data']['filesize_best'] = aac_file['metadata']['filesize']
 
@@ -7156,21 +7154,6 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for ipfs_info in aarecord['file_unified_data']['ipfs_infos']:
             allthethings.utils.add_identifier_unified(aarecord['file_unified_data'], 'ipfs_cid', ipfs_info['ipfs_cid'])
 
-        # Prioritize aac_upload, since we usually have meaningful directory structure there.
-        aarecord['file_unified_data']['original_filename_best'], _filename_additional, debug_by_id[aarecord_id]['original_filename_provenance'] = merge_file_unified_data_strings(source_records_presented_metadata_and_first_pass_by_type, [
-            [('ol_book_dicts_primary_linked', 'original_filename_best')], 
-            [('aac_upload', 'original_filename_best')], 
-            [(['lgrsnf_book','lgrsfic_book','lgli_file','aac_zlib3_book','ia_record','duxiu','aac_magzdb','aac_nexusstc','aac_hathi'], 'original_filename_best')],
-            [(UNIFIED_DATA_MERGE_ALL, 'original_filename_best')], 
-            [(UNIFIED_DATA_MERGE_ALL, 'original_filename_additional')],
-        ])
-        # Keep all original filenames.
-        aarecord['file_unified_data']['original_filename_additional'] = list(dict.fromkeys([filename for filename in [
-                    filename for source_record in source_records_presented_metadata_and_first_pass for filename in ([source_record['source_record']['file_unified_data']['original_filename_best']] + source_record['source_record']['file_unified_data']['original_filename_additional'])
-                ] if (filename != '') and (filename != aarecord['file_unified_data']['original_filename_best'])]))
-        for filepath in ([aarecord['file_unified_data']['original_filename_best']] + aarecord['file_unified_data']['original_filename_additional']):
-            allthethings.utils.add_identifier_unified(aarecord['file_unified_data'], 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-5].decode(errors='replace'))
-
         # Select the cover_url_normalized in order of what is likely to be the best one.
         # For now, keep out cover urls from zlib entirely, and only add them ad-hoc from aac_zlib3_book.cover_path.
         aarecord['file_unified_data']['cover_url_best'], aarecord['file_unified_data']['cover_url_additional'], debug_by_id[aarecord_id]['cover_url_provenance'] = merge_file_unified_data_strings(source_records_presented_metadata_by_type, [
@@ -7863,6 +7846,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         # we'd like to cache some fields for in the search results.
         with force_locale('en'):
             additional = get_additional_for_aarecord(aarecord)
+            aarecord['file_unified_data']['original_filename_best'] = additional['original_filename_best']
             aarecord['file_unified_data']['has_aa_downloads'] = additional['has_aa_downloads']
             aarecord['file_unified_data']['has_aa_exclusive_downloads'] = additional['has_aa_exclusive_downloads']
             aarecord['file_unified_data']['has_torrent_paths'] = (1 if (len(additional['torrent_paths']) > 0) else 0)
@@ -7903,13 +7887,10 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             *[item[:2000] for item in aarecord['file_unified_data']['edition_varia_additional']],
             aarecord['file_unified_data']['publisher_best'][:2000],
             *[item[:2000] for item in aarecord['file_unified_data']['publisher_additional']],
-            # Don't truncate filenames, the best is at the end and they're usually not so long.
-            aarecord['file_unified_data']['original_filename_best'],
-            *[item for item in aarecord['file_unified_data']['original_filename_additional']],
             aarecord_id,
             aarecord['file_unified_data']['extension_best'],
             *(aarecord['file_unified_data']['extension_additional']),
-            # If we find REPLACE_PUNCTUATION in item, we need a separate standalone one in which punctionation is not replaced.
+            # If we find REPLACE_PUNCTUATION in `item`, we need a separate standalone one in which punctionation is not replaced.
             # Otherwise we can rely on REPLACE_PUNCTUATION replacing the : and generating the standalone one.
             *[(f"{key}:{item} {key} {item}" if bool(re.search(REPLACE_PUNCTUATION, f"{key} {item}")) else f"{key}:{item}") for key, items in sorted(aarecord['file_unified_data']['identifiers_unified'].items()) for item in sorted(items)],
             *[(f"{key}:{item} {key} {item}" if bool(re.search(REPLACE_PUNCTUATION, f"{key} {item}")) else f"{key}:{item}") for key, items in sorted(aarecord['file_unified_data']['classifications_unified'].items()) for item in sorted(items)],
@@ -8138,7 +8119,28 @@ def get_additional_for_aarecord(aarecord):
         else:
             cover_url = ""
 
-    additional['original_filename_best_name_only'] = re.split(r'[\\/]', aarecord['file_unified_data']['original_filename_best'])[-1] if '/10.' not in aarecord['file_unified_data']['original_filename_best'] else aarecord['file_unified_data']['original_filename_best'][(aarecord['file_unified_data']['original_filename_best'].index('/10.') + 1):]
+    filepaths_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''], key=lambda filepath: ((-allthethings.utils.FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES[filepath.split('/', 1)[0]]) if filepath != '' else 0, -(filepath.count('/')+filepath.count('\\')), filepath))
+    additional['original_filename_best'] = filepaths_from_codes[0]
+    additional['original_filename_additional'] = filepaths_from_codes[1:]
+
+    filepath_from_codes_parts = []
+    if additional['original_filename_best'] != '':
+        filepath_from_codes_split = re.split(r'(/+|\\+)', additional['original_filename_best'])
+        filepath_from_codes_split_pos = 0
+        filepath_from_codes_split_so_far = ""
+        while filepath_from_codes_split_pos < len(filepath_from_codes_split):
+            if (filepath_from_codes_split_pos+1) < len(filepath_from_codes_split):
+                new_part = f"{filepath_from_codes_split[filepath_from_codes_split_pos]}{filepath_from_codes_split[filepath_from_codes_split_pos+1]}"
+            else:
+                new_part = filepath_from_codes_split[filepath_from_codes_split_pos]
+            if len(new_part) == 0:
+                raise Exception(f"Unexpected empty new_part for {aarecord_id_split=} {additional['original_filename_best']=} {filepath_from_codes_split=} {filepath_from_codes_split_so_far=} {filepath_from_codes_split_pos=}")
+            filepath_from_codes_split_so_far = f"{filepath_from_codes_split_so_far}{new_part}"
+            code_base64 = base64.b64encode(f"filepath:{filepath_from_codes_split_so_far}".encode()).decode()
+            filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))
+            filepath_from_codes_split_pos += 2
+
+    additional['original_filename_best_name_only'] = re.split(r'[\\/]', additional['original_filename_best'])[-1] if '/10.' not in additional['original_filename_best'] else additional['original_filename_best'][(additional['original_filename_best'].index('/10.') + 1):]
 
     filename_info = [item for item in [
             max_length_with_word_boundary(aarecord['file_unified_data']['title_best'] or additional['original_filename_best_name_only'], 60),
@@ -8577,8 +8579,8 @@ def get_additional_for_aarecord(aarecord):
             "kulturpass" if aarecord_id_split[0] == 'kulturpass' else '', # TODO:TRANSLATE
             "newsarch_magz" if aarecord_id_split[0] == 'newsarch_magz' else '', # TODO:TRANSLATE
         ]),
-        'filename': aarecord['file_unified_data']['original_filename_best'],
-        'original_filename_additional': aarecord['file_unified_data']['original_filename_additional'][0:5],
+        'filename': additional['original_filename_best'],
+        'original_filename_additional': additional['original_filename_additional'][0:5],
         'title_additional': aarecord['file_unified_data']['title_additional'][0:5],
         'author_additional': aarecord['file_unified_data']['author_additional'][0:5],
         'publisher_additional': aarecord['file_unified_data']['publisher_additional'][0:5],
@@ -8586,24 +8588,6 @@ def get_additional_for_aarecord(aarecord):
         'extension_additional': aarecord['file_unified_data']['extension_additional'][0:5],
         'year_additional': aarecord['file_unified_data']['year_additional'][0:5],
     }
-
-    filepath_from_codes_parts = []
-    filepath_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''], key=lambda filepath: ((-allthethings.utils.FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES[filepath.split('/', 1)[0]]) if filepath != '' else 0, filepath))[0]
-    if len(filepath_from_codes) > 0:
-        filepath_from_codes_split = re.split(r'(/+|\\+)', filepath_from_codes)
-        filepath_from_codes_split_pos = 0
-        filepath_from_codes_split_so_far = ""
-        while filepath_from_codes_split_pos < len(filepath_from_codes_split):
-            if (filepath_from_codes_split_pos+1) < len(filepath_from_codes_split):
-                new_part = f"{filepath_from_codes_split[filepath_from_codes_split_pos]}{filepath_from_codes_split[filepath_from_codes_split_pos+1]}"
-            else:
-                new_part = filepath_from_codes_split[filepath_from_codes_split_pos]
-            if len(new_part) == 0:
-                raise Exception(f"Unexpected empty new_part for {aarecord_id_split=} {filepath_from_codes=} {filepath_from_codes_split=} {filepath_from_codes_split_so_far=} {filepath_from_codes_split_pos=}")
-            filepath_from_codes_split_so_far = f"{filepath_from_codes_split_so_far}{new_part}"
-            code_base64 = base64.b64encode(f"filepath:{filepath_from_codes_split_so_far}".encode()).decode()
-            filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))
-            filepath_from_codes_split_pos += 2
 
     additional['is_metadata'] = allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0])
 
@@ -8614,7 +8598,7 @@ def get_additional_for_aarecord(aarecord):
                 (aarecord['file_unified_data']['stripped_description_best'])[0:100],
                 aarecord['file_unified_data']['publisher_best'],
                 aarecord['file_unified_data']['edition_varia_best'],
-                aarecord['file_unified_data']['original_filename_best'],
+                additional['original_filename_best'],
             ] if item != ''],
         'cover_missing_hue_deg': int(hashlib.md5(aarecord['id'].encode()).hexdigest(), 16) % 360,
         'cover_missing_pastel_color': allthethings.utils.pastel_colors[int(hashlib.md5(aarecord['id'].encode()).hexdigest(), 16) % len(allthethings.utils.pastel_colors)],
@@ -8645,7 +8629,7 @@ def get_additional_for_aarecord(aarecord):
         'author': additional['table_row']['author'],
         'freeform_fields': [item for item in [
             (gettext('page.md5.box.descr_title'), strip_description(aarecord['file_unified_data']['stripped_description_best'])),
-            *[(gettext('page.md5.box.alternative_filename'), row) for row in (aarecord['file_unified_data']['original_filename_additional'])],
+            *[(gettext('page.md5.box.alternative_filename'), row) for row in (additional['original_filename_additional'])],
             *[(gettext('page.md5.box.alternative_title'), row) for row in (aarecord['file_unified_data']['title_additional'])],
             *[(gettext('page.md5.box.alternative_author'), row) for row in (aarecord['file_unified_data']['author_additional'])],
             *[(gettext('page.md5.box.alternative_publisher'), row) for row in (aarecord['file_unified_data']['publisher_additional'])],

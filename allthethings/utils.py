@@ -431,8 +431,6 @@ def doi_is_isbn(doi):
 
 def make_file_unified_data():
     output = {
-        "original_filename_best": '',
-        "original_filename_additional": [],
         "cover_url_best": '',
         "cover_url_additional": [],
         "extension_best": '',

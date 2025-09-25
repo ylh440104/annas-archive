@@ -2303,6 +2303,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'lgrsfic': 2,
     'lgrsnf': 2,
     'nexusstc': 2,
+    'hentai': 2,
     'trantor': 3,
     'chinese_architecture': 3,
     'upload': 4,

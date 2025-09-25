@@ -6011,6 +6011,37 @@ def get_aac_hentai_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'hentai', primary_id)
 
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_jp_stripped := (aac_record['metadata'].get('title_jp') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_additional'].append(title_jp_stripped)
+        if (title_en_stripped := (aac_record['metadata'].get('title_en') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_additional'].append(title_en_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (translator_stripped := (aac_record['metadata'].get('translator') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['author_best'].append(f"{translator_stripped} (translator)")
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['year_best'] = year_stripped
+        if (description_stripped := (aac_record['metadata'].get('description') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+        if (sourceurl_stripped := (aac_record['metadata'].get('sourceurl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'link', sourceurl_stripped)
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('hentai', filename_stripped))
+
+        if len(keywords := (aac_record['metadata'].get('keywords') or [])) > 0:
+          aac_hentai_book_dict['file_unified_data']['comments_multiple'].append("Keywords: " + ' ; '.join(keywords))
+
+        if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['edition_varia_best'] = series_stripped
+
+        aac_hentai_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(aac_record['metadata'].get('language') or '')
+
+        # TODO: edition/series_sequence are never present in the data, but might be in the new dataset
+
         aac_hentai_book_dicts.append(aac_hentai_book_dict)
     return aac_hentai_book_dicts
 

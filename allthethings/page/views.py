@@ -6656,42 +6656,12 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             for return_dict in get_aac_rgb_book_dicts(session, 'rgb_id', split_ids['rgb']):
                 for code in codes_by_aarecord_ids[f"rgb:{return_dict['rgb_id']}"]:
                     retval[code].append(return_dict)
-        elif lookup_table_name == 'aarecords_codes_airitibooks_for_lookup':
-            if len(split_ids['airitibooks']) != len(codes_by_aarecord_ids):
-                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_airitibooks_book_dicts(session, 'airitibooks_id', split_ids['airitibooks']):
-                for code in codes_by_aarecord_ids[f"airitibooks:{return_dict['airitibooks_id']}"]:
-                    retval[code].append(return_dict)        
-        elif lookup_table_name == 'aarecords_codes_bloomsbury_for_lookup':
-            if len(split_ids['bloomsbury']) != len(codes_by_aarecord_ids):
-                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_bloomsbury_book_dicts(session, 'bloomsbury_id', split_ids['bloomsbury']):
-                for code in codes_by_aarecord_ids[f"bloomsbury:{return_dict['bloomsbury_id']}"]:
-                    retval[code].append(return_dict)        
         elif lookup_table_name == 'aarecords_codes_chinese_architecture_for_lookup':
             if len(split_ids['chinese_architecture']) != len(codes_by_aarecord_ids):
                 raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
             for return_dict in get_aac_chinese_architecture_book_dicts(session, 'chinese_architecture_id', split_ids['chinese_architecture']):
                 for code in codes_by_aarecord_ids[f"chinese_architecture:{return_dict['chinese_architecture_id']}"]:
                     retval[code].append(return_dict)        
-        elif lookup_table_name == 'aarecords_codes_hentai_for_lookup':
-            if len(split_ids['hentai']) != len(codes_by_aarecord_ids):
-                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_hentai_book_dicts(session, 'hentai_id', split_ids['hentai']):
-                for code in codes_by_aarecord_ids[f"hentai:{return_dict['hentai_id']}"]:
-                    retval[code].append(return_dict)        
-        elif lookup_table_name == 'aarecords_codes_kulturpass_for_lookup':
-            if len(split_ids['kulturpass']) != len(codes_by_aarecord_ids):
-                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass']):
-                for code in codes_by_aarecord_ids[f"kulturpass:{return_dict['kulturpass_id']}"]:
-                    retval[code].append(return_dict)        
-        elif lookup_table_name == 'aarecords_codes_newsarch_magz_for_lookup':
-            if len(split_ids['newsarch_magz']) != len(codes_by_aarecord_ids):
-                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_newsarch_magz_book_dicts(session, 'newsarch_magz_id', split_ids['newsarch_magz']):
-                for code in codes_by_aarecord_ids[f"newsarch_magz:{return_dict['newsarch_magz_id']}"]:
-                    retval[code].append(return_dict)
         else:
             raise Exception(f"Unknown {lookup_table_name=} in get_transitive_lookup_dicts")
         # Sort by total data size, as a rough approximation for the usefulness of the record.
@@ -6864,7 +6834,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_hathi_book_dicts = {('hathi:' + item['hathi_id']): item for item in get_aac_hathi_book_dicts(session, 'hathi_id', split_ids['hathi'])}
     aac_hathi_book_dicts2 = {('md5:' + item['requested_value']): item for item in get_aac_hathi_book_dicts(session, 'md5', split_ids['md5'])}
 
-    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks']
+    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath']
     transitive_codes = collections.defaultdict(list)
     def add_to_transitive_codes(identifiers_unified):
         for code_name, code_values in identifiers_unified.items():
@@ -6996,8 +6966,19 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[('airitibooks', airitibooks_book_dict['airitibooks_id'])]:
             if any([source_record['source_record']['airitibooks_id'] == airitibooks_book_dict['airitibooks_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_airitibooks']):
                 continue
-            source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': f"get_aac_airitibooks_book_dicts('airitibooks_id') -- transitive_codes[{('airitibooks', airitibooks_book_dict['airitibooks_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('airitibooks', airitibooks_book_dict['airitibooks_id']))])}"})
-            _1_5_pass_source_records.append({'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': 'aac_airitibooks_book_dicts'})
+            source_record = {'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': f"get_aac_airitibooks_book_dicts('airitibooks_id') -- transitive_codes[{('airitibooks', airitibooks_book_dict['airitibooks_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('airitibooks', airitibooks_book_dict['airitibooks_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records.append(source_record)
+
+    for partial_code_full, chinese_architecture_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_chinese_architecture_for_lookup", [(code[0], code[1][len('upload/'):]) for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_architecture/')]).items():
+        code_full = (partial_code_full[0], f"upload/{partial_code_full[1]}")
+        for aarecord_id in transitive_codes[code_full]:
+            for chinese_architecture_book_dict in chinese_architecture_book_dicts:
+                if any([source_record['source_record']['chinese_architecture_id'] == chinese_architecture_book_dict['chinese_architecture_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_chinese_architecture']):
+                    continue
+                source_record = {'source_type': 'aac_chinese_architecture', 'source_record': chinese_architecture_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_chinese_architecture_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
+                source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+                _1_5_pass_source_records.append(source_record)
 
     # Add codes from second-order transitive records to `transitive_codes` and combine `first_and_1_5_pass_debugs_url_by_identifiers_codes` for debug purposes.
     _1_5_pass_identifiers_unified, _1_5_pass_debug_urls_by_identifiers_code_tuple = allthethings.utils.merge_unified_fields_with_provenance([(source_record['source_record']['debug_url'], source_record['source_record']['file_unified_data']['identifiers_unified']) for source_record in _1_5_pass_source_records])

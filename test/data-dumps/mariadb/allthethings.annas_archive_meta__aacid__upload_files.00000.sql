@@ -25,6 +25,8 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_duxiu_main__20240526T014752Z__SQLfA6TZRBviLS8SXeTDCN","3b773f5cfb586c9edbcebdf05568d078",NULL,5175,322)
 ,("aacid__upload_files_duxiu_main__20240526T052421Z__5fgBwqgP5SmEtL8qvKpvMc","bed1734fbf901360e98aba2c5234294d",NULL,5891,294)
 ,("aacid__upload_files_duxiu_main__20240526T052421Z__QcQnPGKsvGxhC3e3FQhUWZ","cf33c8cf5cf88a2bb0eb793db9434848",NULL,6185,293)
+,("aacid__upload_files_hentai__20241215T150316Z__33ztpUaQnG22ryJ8njPAt5","d75006978793a7766d23f9f648095a6b",NULL,13582,689)
+,("aacid__upload_files_hentai__20241215T150316Z__mZUciN2d3r6e2L7nfN6Rmn","af0e58993799080df41e3260e2fac509",NULL,12891,691)
 ,("aacid__upload_files_japanese_manga__20240510T013257Z__eV38Nf22FcZgcxfhbcPfNV","a493d10913ad5943c5066ed4e32f5be2",NULL,6813,351)
 ,("aacid__upload_files_japanese_manga__20240510T013257Z__PWd4n79pHJpfSC4atcKfHS","8ee094eccff05c67db85962bdd6a1046",NULL,6478,335)
 ,("aacid__upload_files_magzdb__20240510T020105Z__bywNkYiVhAdvMXN99aETRX","fe1eb0e1ffae824cb844c85710b143ed",NULL,7164,319)

@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang=en>
+<title>Redirecting...</title>
+<h1>Redirecting...</h1>
+<p>You should be redirected automatically to the target URL: <a href="{{ redirect_url }}">{{ redirect_url }}</a>. If not, click the link.
+<script>window.location = {{ redirect_url | tojson }}</script>

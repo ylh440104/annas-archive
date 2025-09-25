@@ -48,7 +48,7 @@ def index():
 
     account_id = allthethings.utils.get_account_id(request.cookies)
     aa_logged_in = 0 if account_id is None else 1
-    return orjson.dumps({ "aa_logged_in": aa_logged_in })
+    return orjson.dumps({ "aa_logged_in": aa_logged_in }), {'Content-Type': 'text/json; charset=utf-8'}
 
 number_of_db_exceptions = 0
 @dyn.get("/dyn/up/databases/")
@@ -313,7 +313,7 @@ def check_downloaded():
         # Format date beforehand, or orjson will format as iso 8601 with literals (T/Z)
         downloads = list({download["md5"]: {"md5": download["md5"].hex().lower(), "timestamp": download["timestamp"].strftime("%Y-%m-%d %H:%M:%S") } for download in cursor.fetchall()}.values())
 
-    response = make_response(orjson.dumps(downloads))
+    response = make_response(orjson.dumps(downloads), {'Content-Type': 'text/json; charset=utf-8'})
     return response
 
 @dyn.get("/dyn/downloads/stats/")
@@ -333,7 +333,7 @@ def downloads_stats_total():
             timeseries_by_hour[t['hour_since_epoch']] = t['count']
         timeseries_x = list(range(hour_week_ago, hour_now))
         timeseries_y = [timeseries_by_hour.get(x, 0) for x in timeseries_x]
-        return orjson.dumps({ "timeseries_x": timeseries_x, "timeseries_y": timeseries_y })
+        return orjson.dumps({ "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.get("/dyn/downloads/stats/<string:md5_input>")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
@@ -358,7 +358,7 @@ def downloads_stats_md5(md5_input):
             timeseries_by_hour[t['hour_since_epoch']] = t['count']
         timeseries_x = list(range(hour_week_ago, hour_now))
         timeseries_y = [timeseries_by_hour.get(x, 0) for x in timeseries_x]
-        return orjson.dumps({ "total": int(total), "timeseries_x": timeseries_x, "timeseries_y": timeseries_y })
+        return orjson.dumps({ "total": int(total), "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/json; charset=utf-8'}
 
 
 # @dyn.put("/dyn/account/access/")
@@ -383,7 +383,7 @@ def downloads_stats_md5(md5_input):
 @allthethings.utils.no_cache()
 def account_logout():
     request.cookies[allthethings.utils.ACCOUNT_COOKIE_NAME] # Error if cookie is not set.
-    resp = make_response(orjson.dumps({ "aa_logged_in": 0 }))
+    resp = make_response(orjson.dumps({ "aa_logged_in": 0 }), {'Content-Type': 'text/json; charset=utf-8'})
     resp.set_cookie(
         key=allthethings.utils.ACCOUNT_COOKIE_NAME,
         httponly=True,
@@ -401,7 +401,7 @@ def copyright():
         data_json = orjson.dumps(request.form)
         mariapersist_session.connection().execute(text('INSERT INTO mariapersist_copyright_claims (ip, json) VALUES (:ip, :json)').bindparams(ip=data_ip, json=data_json))
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.get("/dyn/md5/inline_info/<string:md5_input>")
 @allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60)
@@ -421,7 +421,8 @@ def md5_inline_info(md5_input):
         cursor.execute('(SELECT COUNT(*) FROM mariapersist_md5_report WHERE md5 = %(md5_digest)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_comments WHERE resource = %(resource)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_list_entries WHERE resource = %(resource)s LIMIT 1) UNION ALL (SELECT COALESCE(SUM(count), 0) FROM mariapersist_downloads_total_by_md5 WHERE md5 = %(md5_digest)s LIMIT 1) UNION ALL (SELECT COUNT(*) FROM mariapersist_reactions WHERE resource = %(resource)s LIMIT 1)', { 'md5_digest': data_md5, 'resource': f"md5:{canonical_md5}" })
         [reports_count, comments_count, lists_count, downloads_total, great_quality_count] = allthethings.utils.fetch_scalars(cursor)
 
-        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) })
+        # "text/css" for DDOS-GUARD caching.
+        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.get("/dyn/md5/summary/<string:md5_input>")
 @allthethings.utils.no_cache()
@@ -455,7 +456,7 @@ def md5_summary(md5_input):
                 downloads_left = account_fast_download_info['downloads_left']
                 if canonical_md5 in account_fast_download_info['recently_downloaded_md5s']:
                     download_still_active = 1
-        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active })
+        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active }), {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.put("/dyn/md5_report/<string:md5_input>")
 @allthethings.utils.no_cache()
@@ -496,7 +497,7 @@ def md5_report(md5_input):
             text('INSERT INTO mariapersist_comments (account_id, resource, content) VALUES (:account_id, :resource, :content)')
                 .bindparams(account_id=account_id, resource=f"md5_report:{md5_report_id}", content=content))
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 @dyn.put("/dyn/account/display_name/")
@@ -516,7 +517,7 @@ def put_display_name():
     with Session(mariapersist_engine) as mariapersist_session:
         mariapersist_session.connection().execute(text('UPDATE mariapersist_accounts SET display_name = :display_name WHERE account_id = :account_id LIMIT 1').bindparams(display_name=display_name, account_id=account_id))
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 @dyn.put("/dyn/list/name/<string:list_id>")
@@ -534,7 +535,7 @@ def put_list_name(list_id):
         # Note, this also does validation by checking for account_id.
         mariapersist_session.connection().execute(text('UPDATE mariapersist_lists SET name = :name WHERE account_id = :account_id AND list_id = :list_id LIMIT 1').bindparams(name=name, account_id=account_id, list_id=list_id))
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 def get_resource_type(resource):
@@ -574,7 +575,7 @@ def put_comment(resource):
         cursor.execute('INSERT INTO mariapersist_comments (account_id, resource, content) VALUES (%(account_id)s, %(resource)s, %(content)s)',
                        { 'account_id': account_id, 'resource': resource, 'content': content })
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 def get_comment_dicts(cursor, resources):
@@ -751,7 +752,7 @@ def put_comment_reaction(reaction_type, resource):
                            'ON DUPLICATE KEY UPDATE type = %(type)s',
                            { 'account_id': account_id, 'resource': resource, 'type': reaction_type })
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.get("/activity")
 @allthethings.utils.public_cache(minutes=1, cloudflare_minutes=1)
@@ -1232,7 +1233,7 @@ def account_buy_membership():
         mariapersist_session.execute('INSERT INTO mariapersist_donations (donation_id, account_id, cost_cents_usd, cost_cents_native_currency, native_currency_code, processing_status, donation_type, ip, json) VALUES (:donation_id, :account_id, :cost_cents_usd, :cost_cents_native_currency, :native_currency_code, :processing_status, :donation_type, :ip, :json)', [data])
         mariapersist_session.commit()
 
-        return orjson.dumps({ 'redirect_url': '/account/donations/' + data['donation_id'] })
+        return orjson.dumps({ 'redirect_url': '/account/donations/' + data['donation_id'] }), {'Content-Type': 'text/json; charset=utf-8'}
 
 
 @dyn.put("/dyn/account/mark_manual_donation_sent/<string:donation_id>")
@@ -1252,7 +1253,7 @@ def account_mark_manual_donation_sent(donation_id):
 
         cursor.execute('UPDATE mariapersist_donations SET processing_status = 4 WHERE donation_id = %(donation_id)s AND processing_status = 0 AND account_id = %(account_id)s LIMIT 1', { 'donation_id': donation_id, 'account_id': account_id })
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 @dyn.put("/dyn/account/cancel_donation/<string:donation_id>")
@@ -1272,7 +1273,7 @@ def account_cancel_donation(donation_id):
 
         cursor.execute('UPDATE mariapersist_donations SET processing_status = 2 WHERE donation_id = %(donation_id)s AND (processing_status = 0 OR processing_status = 4) AND account_id = %(account_id)s LIMIT 1', { 'donation_id': donation_id, 'account_id': account_id })
         mariapersist_session.commit()
-        return "{}"
+        return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 
 @dyn.get("/dyn/recent_downloads/")
@@ -1298,7 +1299,7 @@ def recent_downloads():
                     output.append({ 'path': aarecord['additional']['path'], 'title': title })
                 seen_ids.add(aarecord['id'])
                 seen_titles.add(title)
-            return orjson.dumps(output)
+            return orjson.dumps(output), {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.post("/dyn/log_search")
 @allthethings.utils.no_cache()

@@ -20,7 +20,7 @@ import jinja2
 import werkzeug.exceptions
 
 from celery import Celery
-from flask import Flask, request, g, redirect, url_for, make_response
+from flask import Flask, request, g, redirect, url_for, make_response, render_template
 from werkzeug.security import safe_join
 from werkzeug.debug import DebuggedApplication
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -237,7 +237,10 @@ def extensions(app):
         if (not host_is_ip) and (request.headers['Host'] != full_hostname):
             redir_path = f"{g.full_domain}{request.full_path}"
             print(f"Warning: redirecting {request.headers['Host']=} {request.full_path=} to {redir_path=} because {full_hostname=} {g.base_domain=}")
-            return redirect(redir_path, code=301)
+            if request.headers['Host'] == f"www.{g.base_domain}":
+                return redirect(redir_path, code=301)
+            else:
+                return render_template("page/redirect.html", redirect_url=redir_path), 404
 
         g.languages = [(allthethings.utils.get_domain_lang_code(locale), allthethings.utils.get_domain_lang_code_display_name(locale), locale.get_display_name(get_locale())) for locale in allthethings.utils.list_translations().values()]
         g.languages.sort()
@@ -359,10 +362,10 @@ def extensions(app):
             minutes = 60 * 3
             cloudflare_minutes = minutes
             response.headers.remove('Cache-Control')
-            response.headers.add('Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * minutes)}")
-            response.headers.add('X-AA-Debug-Cache-Control', f"public,max-age={int(60 * minutes)},s-maxage={int(60 * minutes)}")
-            response.headers.add('Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
-            response.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"max-age={int(60 * cloudflare_minutes)}")
+            response.headers.add('Cache-Control', f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+            response.headers.add('X-AA-Debug-Cache-Control', f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+            response.headers.add('Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
+            response.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
         return response
 
     @app.errorhandler(werkzeug.exceptions.NotFound)

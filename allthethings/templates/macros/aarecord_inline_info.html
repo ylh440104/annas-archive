@@ -6,8 +6,8 @@
 
         const md5 = {{ (aarecord_id.split(':'))[1] | tojson }};
 
-        fetch("/dyn/md5/inline_info/" + md5).then((response) => response.json()).then((json) => {
-
+        // # "text/css" for DDOS-GUARD caching.
+        fetch("/dyn/md5/inline_info/" + md5, { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((json) => {
           const icons = [
             // TODO:TRANSLATE
             ` · <span title="Downloads" class="whitespace-nowrap"><span class='text-[14px] align-text-bottom inline-block icon-[typcn--download] mr-[3px]'></span>${json.downloads_total.toLocaleString()}</span> <span title="Downloads">`,

@@ -7140,6 +7140,13 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 if any([source_record['source_record']['rgb_id'] == rgb_book_dict['rgb_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_rgb']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_rgb', 'source_record': rgb_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_rgb_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
+    md5s_with_hentai_filepath = [aarecord_id[len('md5:'):] for code, aarecord_ids in transitive_codes.items() if (code[0] == 'filepath' and code[1].startswith('upload/hentai/')) for aarecord_id in aarecord_ids if aarecord_id.startswith('md5')]
+    for hentai_book_dict in get_aac_hentai_book_dicts(session, 'hentai_id', md5s_with_hentai_filepath):
+        md5 = hentai_book_dict['hentai_id']
+        aarecord_id = f"md5:{md5}"
+        if any([source_record['source_record']['hentai_id'] == ia_record_dict['hentai_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_hentai']):
+                continue
+        source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_hentai', 'source_record': hentai_book_dict, 'source_why': f"get_aac_hentai_book_dicts('md5') -- {md5}"})
     
     # Second pass
     for aarecord in aarecords:

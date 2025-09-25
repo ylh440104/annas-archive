@@ -2303,10 +2303,10 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'lgrsfic': 2,
     'lgrsnf': 2,
     'nexusstc': 2,
-    'hentai': 2,
     'trantor': 3,
     'chinese_architecture': 3,
     'upload': 4,
+    'hentai': 5, # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
     'magzdb': 5,
 }
 def prefix_filepath(prefix, filepath):

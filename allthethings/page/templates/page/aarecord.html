@@ -215,7 +215,8 @@
         }
 
         window.md5ReloadSummary = function() {
-          fetch("/dyn/md5/summary/" + md5).then((response) => response.json()).then((json) => {
+          // "text/css" for DDOS-GUARD caching.
+          fetch("/dyn/md5/summary/" + md5, { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((json) => {
             if ((json.comments_count + json.reports_count + json.great_quality_count) > 0) {
               document.querySelector(".js-md5-tab-discussion").innerText = (json.comments_count + json.reports_count + json.great_quality_count);
               document.querySelector(".js-md5-tab-discussion").classList.remove('hidden')
@@ -571,7 +572,8 @@
         <script>
           document.getElementById('md5-panel-stats').addEventListener("panelOpen", () => {
             const md5 = {{ aarecord_id_split[1] | tojson }};
-            fetch("/dyn/downloads/stats/" + md5).then((response) => response.json()).then((json) => {
+            // "text/css" for DDOS-GUARD caching.
+            fetch("/dyn/downloads/stats/" + md5, { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((json) => {
               document.querySelector(".js-md5-stats-total-downloads").innerText = json.total;
               Plotly.newPlot(document.querySelector(".js-md5-stats-downloads-chart"), [{
                 type: "bar",

@@ -333,7 +333,8 @@ def downloads_stats_total():
             timeseries_by_hour[t['hour_since_epoch']] = t['count']
         timeseries_x = list(range(hour_week_ago, hour_now))
         timeseries_y = [timeseries_by_hour.get(x, 0) for x in timeseries_x]
-        return orjson.dumps({ "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/json; charset=utf-8'}
+        # "text/css" for DDOS-GUARD caching.
+        return orjson.dumps({ "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.get("/dyn/downloads/stats/<string:md5_input>")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
@@ -358,7 +359,8 @@ def downloads_stats_md5(md5_input):
             timeseries_by_hour[t['hour_since_epoch']] = t['count']
         timeseries_x = list(range(hour_week_ago, hour_now))
         timeseries_y = [timeseries_by_hour.get(x, 0) for x in timeseries_x]
-        return orjson.dumps({ "total": int(total), "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/json; charset=utf-8'}
+        # "text/css" for DDOS-GUARD caching.
+        return orjson.dumps({ "total": int(total), "timeseries_x": timeseries_x, "timeseries_y": timeseries_y }), {'Content-Type': 'text/css; charset=utf-8'}
 
 
 # @dyn.put("/dyn/account/access/")
@@ -425,7 +427,7 @@ def md5_inline_info(md5_input):
         return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.get("/dyn/md5/summary/<string:md5_input>")
-@allthethings.utils.no_cache()
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60)
 def md5_summary(md5_input):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
@@ -456,7 +458,8 @@ def md5_summary(md5_input):
                 downloads_left = account_fast_download_info['downloads_left']
                 if canonical_md5 in account_fast_download_info['recently_downloaded_md5s']:
                     download_still_active = 1
-        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active }), {'Content-Type': 'text/json; charset=utf-8'}
+        # "text/css" for DDOS-GUARD caching.
+        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.put("/dyn/md5_report/<string:md5_input>")
 @allthethings.utils.no_cache()
@@ -1050,7 +1053,8 @@ def search_counts_page():
     except Exception:
         pass
 
-    r = make_response(orjson.dumps(total_by_index_long))
+    # "text/css" for DDOS-GUARD caching.
+    r = make_response(orjson.dumps(total_by_index_long), {'Content-Type': 'text/css; charset=utf-8'})
     if any_timeout:
         r.headers.add('Cache-Control', 'no-cache')
     return r
@@ -1299,7 +1303,8 @@ def recent_downloads():
                     output.append({ 'path': aarecord['additional']['path'], 'title': title })
                 seen_ids.add(aarecord['id'])
                 seen_titles.add(title)
-            return orjson.dumps(output), {'Content-Type': 'text/json; charset=utf-8'}
+            # "text/css" for DDOS-GUARD caching.
+            return orjson.dumps(output), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.post("/dyn/log_search")
 @allthethings.utils.no_cache()

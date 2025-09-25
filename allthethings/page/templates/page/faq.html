@@ -54,7 +54,8 @@
     <div class="text-center" style="font-size: 90%; color: #555">{{ gettext('page.home.access.label', hourly=('<span class="js-home-stats-downloads-hourly">…</span>' | safe), daily=('<span class="js-home-stats-downloads-daily">…</span>' | safe)) }}</div>
 
     <script>
-      const fetchPromise = fetch("/dyn/downloads/stats/").then((response) => response.json());
+      // "text/css" for DDOS-GUARD caching.
+      const fetchPromise = fetch("/dyn/downloads/stats/", { headers: { 'Accept': 'text/css' } }).then((response) => response.json());
       const loadedPromise = new Promise((resolve, reject) => document.addEventListener("DOMContentLoaded", () => { resolve () }));
       Promise.all([fetchPromise, loadedPromise]).then(([json]) => {
         const hourlyAverage = json.timeseries_y.reduce((a,c) => a + c, 0) / json.timeseries_y.length;

@@ -490,7 +490,8 @@
 
                 function fetchNewRecentDownloads(cb) {
                   setTimeout(() => {
-                    fetch("/dyn/recent_downloads/").then((response) => response.json()).then((items) => {
+                    // "text/css" for DDOS-GUARD caching.
+                    fetch("/dyn/recent_downloads/", { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((items) => {
                       if (localStorage) {
                         localStorage.recentDownloadsData = JSON.stringify({ items, time: Date.now() });
                       }

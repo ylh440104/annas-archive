@@ -72,3 +72,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # chinese_architecture
 - aacid__upload_records_chinese_architecture__20241216T123428Z__258093__ZMmuRNapAgASeC95BxjJSZ / aacid__upload_files_chinese_architecture__20241216T020346Z__fbKgk5eQnsQa2GhFVaQWzF => aacid__chinese_architecture_records__20241229T135101Z__PuJz32oZApBaacEz6bioMN => aacid__worldcat__20241230T203056Z__EjSLxaxeEGBi92NVadqePh (to test the double-transitivity through ISBN to the Worldcat record)
+
+# Hentai
+- aacid__hentai_records__20241229T110308Z__Zudq8fTN7KwYftG64jgqfQ
+- aacid__hentai_records__20241229T110308Z__AjWDgvvER3XDwkjhDoVX4e (very different format)

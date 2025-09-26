@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Pedido inválido. Visita %(websites)s."
 
@@ -3194,8 +3210,9 @@ msgstr "Note que este site é apenas um blog. Apenas hospedamos nossas próprias
 msgid "blog.index.heading"
 msgstr "Posts do blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Lançamento de edições e acervos do Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3209,101 +3226,144 @@ msgstr "Colocando 5.998.794 livros no IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Aviso: este post no blog foi descontinuado. Decidimos que o IPFS ainda não está pronto para o horário nobre. Ainda vamos linkar para arquivos no IPFS a partir do Arquivo da Anna quando possível, mas não vamos mais hospedá-lo nós mesmos, nem recomendamos que outros façam mirror usando IPFS. Por favor, veja nossa página de Torrents se quiser ajudar a preservar nossa coleção."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> estamos a lançar dados de edições e acervos para dezenas de milhões de registos de metadata do WorldCat, representando quase todos os ISBNs registados no WorldCat. Este lançamento inclui dados sobre cerca de 20 milhões de livros que acreditamos estar em posse de um pequeno número de instituições em todo o mundo e que ainda não estão no Arquivo da Anna.<br><br>\n"
+"    Agora temos a nossa lista de tarefas de livros raros a arquivar e assegurar que sejam preservados para sempre. Este lançamento está disponível como um <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Contexto"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "O Arquivo da Anna tem como missão preservar a linguagem escrita da humanidade. Embora existam 53 milhões de livros distribuídos nos nossos torrents ao redor do globo, estamos apenas a começar a obter respostas para as perguntas principais:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Quantos livros já foram publicados?<br>\n"
+"  2. Que percentagem de livros publicados foram preservados no arquivo?<br>\n"
+"  3. Em quais livros devemos investir tempo e esforço para preservar primeiro?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Em outubro de 2023, lançámos a coleta de <a %(blog)s>1,3B do WorldCat</a>, que inclui metadata sobre quase todos os livros registados no WorldCat. Esta coleta deu-nos a resposta para a primeira pergunta. Depois hospedámos <a %(blog_2)s>concursos de ciência de dados e visualização</a>, que nos ajudaram a entender a segunda (temos cerca de 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Embora o conjunto de dados do WorldCat tenha 1,3 mil milhões de registos de metadata, falta-lhe informações sobre edições e acervos. Os dados de acervos dizem-nos quantas bibliotecas ao redor do mundo possuem uma cópia de um determinado livro e, mais importante, onde os livros estão localizados. A informação sobre edições também é útil porque nos permite eliminar registos duplicados pertencentes à mesma obra subjacente. Os dados de edições e acervos são o foco deste lançamento."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Ao combinar a metadata anterior do WorldCat com as novas informações de acervos, podemos finalmente criar uma lista de tarefas de livros raros a arquivar e preservar!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Descrição técnica"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "A coleta do WorldCat lançada anteriormente contém registos de metadata detalhados de centenas de milhões de livros individuais, indexados pelo seu \"número OCLC\". Desde 2023, o WorldCat tornou-se significativamente mais protegido contra acesso em massa e captura de dados - agora usam CloudFlare em todas as páginas e pontos de extremidade API. Embora isso tenha tornado as nossas tarefas mais difíceis, não nos deixámos abater! Apenas precisávamos de uma forma de filtrar e priorizar a lista de números OCLC antes de capturar cuidadosamente os registos de edições e acervos."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Primeiro, limitámos a captura de dados a registos com um ISBN definido. Embora isso exclua livros publicados antes de os ISBNs serem adotados na década de 1970, reduz o espaço de busca de 1,3 mil milhões para um mais realista de 170 milhões de registos."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Os pontos de extremidade da API para dados de acervos no WorldCat podem ser consultados para “uma edição” ou “todas as edições”. Como nos importamos mais com obras raras (e menos com edições individuais dessa obra), reunir dados de acervos para “todas as edições” é suficiente. Podemos também usar dados sobre quais números OCLC representam edições da mesma obra, ou “clusters de edições”, para reduzir ainda mais o número de consultas. Só temos de fazer uma consulta para dados de acervos de um membro de um cluster de edições, com o parâmetro \"todas as edições\" definido."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Começámos por capturar o ponto de extremidade <code>search_editions</code> para descobrir estes clusters de edições. Isso corresponde à informação em https://search.worldcat.org/formats-editions/{oclc_number}. Coletámos dados de edições de 71 milhões de números OCLC antes que o ponto de extremidade se tornasse demasiado protegido para capturar de forma eficiente. O ponto de extremidade <code>search_editions</code> retornou informações no formato <code>briefRecords</code> que já vimos antes, com uma entrada para cada membro do cluster de edições. Estes registos estão no lançamento com linhas contendo <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Os clusters de edições que descobrimos permitiram-nos diminuir significativamente o número de consultas de acervos, mas estava incompleto. Precisávamos de uma nova forma para eliminar a duplicação de números OCLC que representavam a mesma obra."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Após explorar mais a coleta inicial do WorldCat, concebemos um método baseado em ISBNs. É importante notar que um único registo do WorldCat pode listar múltiplos ISBNs, e um único ISBN pode estar ligado a múltiplos registos do WorldCat com diferentes números OCLC. Por vezes, os registos do WorldCat com o mesmo ISBN representam obviamente livros diferentes (por título, autor, etc.). Para dar sentido a esta informação duplicada e sobreposta, criámos um mapa de ISBN para números OCLC, depois colapsámos todos os registos com o mesmo ISBN e títulos semelhantes, determinados por similaridade de Levenshtein superior a 80%%. Isso permitiu-nos escolher um número OCLC para capturar para cada par ISBN-título. Reduzimos ainda mais a lista de informações de acervos a capturar com base nos clusters de edições descobertos anteriormente (números OCLC dentro do mesmo cluster de edições foram colapsados) e com base no campo \"outros formatos\" que estava presente em alguns registos da captura inicial do WorldCat. Começámos a captura de acervos com uma lista de 70 milhões de registos, reduzida de 170 milhões inicialmente."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "O primeiro ponto de extremidade que capturámos foi o \"search_holdings_summary.\" Realizámos estas consultas com o parâmetro \"todas as edições\" definido. Isso retornou informações sobre o número de acervos e edições para um número OCLC. Estes registos estão no lançamento com o tipo <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "O ponto de extremidade de resumo deu-nos o número total de bibliotecas que possuem uma cópia do livro, o que nos permitiu priorizar as consultas do ponto de extremidade dos acervos reais para livros raros. Em seguida, consultámos o ponto de extremidade <code>search_holdings</code>, que retorna informações sobre as bibliotecas que possuem cada livro. Estes registos estão no lançamento com o tipo <code>search_holdings_all_editions_response</code>. A lista de acervos corresponde a ids de bibliotecas, que são especificados em registos <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Concentrámo-nos em consultar o ponto de extremidade <code>search_holdings</code> para livros mantidos em dez ou menos bibliotecas primeiro. Devido a restrições no ponto de extremidade de acervos, a maioria das respostas foi limitada aos primeiros dez resultados, mas isso tem menos importância para nosso objetivo de identificar livros raros. Mais resultados podem ser obtidos alterando os parâmetros de localização na consulta, se necessário. Ocasionalmente, os dois pontos de extremidade de acervos deram informações radicalmente diferentes para o número “totalHoldingCount”. Voltámos a capturar um ou ambos os pontos de extremidade quando isso ocorreu e conseguimos melhorar a maioria dos registos com contagens significativamente divergentes."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Registos com o tipo <code>search_holdings_all_editions_response_type</code> correspondem à qualidade da resposta do ponto de extremidade <code>search_holdings</code>. Registos do tipo <code>general</code> são os mais completos, enquanto que registos do tipo <code>syndicated</code> estão limitados a um conjunto de bibliotecas \"em destaque.\" <code>null</code> corresponde a registos coletados antes do ponto de extremidade ter sido restringido, e pode-se presumir que são <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "No total, este lançamento contém informações de contagem de acervos para 71 milhões de números OCLC, e informações de acervos para 50 milhões de números OCLC, representando a maioria dos livros mantidos em dez ou menos bibliotecas."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identificando livros raros"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Embora tenhamos contagens e locais de armazenamento para dezenas de milhões de números OCLC/ISBNs, identificar livros verdadeiramente raros não é tão simples quanto ordenar os itens menos armazenados. A base de dados OCLC contém um grande número de registos incompletos, imprecisos e duplicados que tornam esta tarefa difícil. Para identificar livros raros de alta qualidade, utilizámos as seguintes heurísticas. Usámos o ISBN como chave primária nesta análise para permitir comparações fáceis entre as outras coleções de metadata do Arquivo da Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Considere todos os números OCLC onde ambos os pontos de armazenamento deram um \"totalHoldingCount\" de <em>X</em>, onde <em>X</em> é no máximo dez. Isto filtra para registos de maior qualidade com informações de armazenamento concordantes que provavelmente realmente existem numa biblioteca."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Dos 8M de números OCLC onde ambos os pontos de extremidade retornaram um \"totalHoldingCount\" de 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% são nível 1<br>\n"
+"      * <strong>Apenas 1.8%% dos registos de nível 1 estão contidos no Arquivo da Anna!</strong><br>\n"
+"  * 6%% são nível 2<br>\n"
+"      * <strong>Apenas 2.3%% dos registos de nível 2 estão contidos no Arquivo da Anna!</strong><br>\n"
+"  * 35%% são nível 3 — podem ser falsos positivos de livros raros<br>\n"
+"      * <strong>4.8%% dos registos de nível 3 estão no Arquivo da Anna, mais alto do que as outras categorias.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Podemos repetir isto para cada intervalo de contagens de armazenamento para obter uma lista ordenada de livros raros."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Onde estão armazenados os livros raros?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Podemos olhar para a lista de livros raros para identificar onde eles estão armazenados, assim como quaisquer semelhanças entre eles. Para os livros de nível 1 que estão apenas guardados numa única biblioteca, as bibliotecas mais comuns são:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Notará muitas bibliotecas nacionais e académicas nesta lista. Muitos dos \"livros raros\" são teses de doutoramento, que são obrigadas a ter um ISBN em alguns países, como na <a %(intra_kth_se)s>Suécia</a>. Embora seja importante preservar, as bibliotecas nacionais geralmente fazem um bom trabalho ao tornar as teses de doutoramento disponíveis gratuitamente. Precisaremos de mais filtragem para encontrar os melhores livros para priorizar a adição ao Arquivo da Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Direções futuras"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Concluímos o trabalho árduo de reunir e organizar este conjunto de dados, mas a análise está apenas a começar. Precisamos de mais trabalho para encontrar livros verdadeiramente raros. Então, descarregue o <a %(worldcat)s>torrent</a>, importe-o para uma base de dados e ajude-nos! Ofereceremos adesão vitalícia para os melhores projetos. A longo prazo, estamos a imaginar um esforço para digitalizar livros raros para que fiquem preservados para sempre (e provavelmente teremos recompensas monetárias para isso). Fique atento."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Obrigado"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Mais uma vez, à equipa do OCLC. Criaram uma das maiores e mais valiosas coleções de metadata. Com os nossos esforços combinados, podemos garantir que estes livros sejam preservados para sempre. Se alguém com um conhecimento mais profundo do WorldCat tiver comentários sobre os nossos métodos ou interpretação deste ou de outros <a %(oclc)s>datasets</a>, por favor, entre em contacto."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7068,4 +7128,3 @@ msgstr "Seguinte"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 A maior biblioteca livre do mundo.<br>⭐️ Conteúdo do Scihub, Libgen, Zlib, e mais."
-

@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Neplatný požadavek. Navštivte %(websites)s."
 
@@ -3148,8 +3164,9 @@ msgstr "Vezměte na vědomí, že tato webová stránka je pouze blog. Hostujeme
 msgid "blog.index.heading"
 msgstr "Blogové příspěvky"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Vydání a držby WorldCat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3163,101 +3180,144 @@ msgstr "Umístění 5 998 794 knih na IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Upozornění: tento blogový příspěvek byl zastaralý. Rozhodli jsme se, že IPFS ještě není připraveno na hlavní čas. Stále budeme odkazovat na soubory na IPFS z Annina archivu, pokud to bude možné, ale nebudeme je již sami hostovat, ani nedoporučujeme ostatním zrcadlit pomocí IPFS. Pokud chcete pomoci uchovat naši sbírku, podívejte se na naši stránku Torrenty."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Stručně řečeno:</strong> zveřejňujeme data o vydáních a držbách pro desítky milionů metadatových záznamů WorldCat, které představují téměř všechny ISBN zapsané v WorldCat. Toto vydání obsahuje data o ~20M knih, které podle nás jsou drženy v malém počtu institucí po celém světě a dosud nejsou v Annině archivu.<br><br>\n"
+"Nyní máme náš seznam úkolů vzácných knih k archivaci a zajištění jejich uchování navždy. Toto vydání je k dispozici jako <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Pozadí"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Annin archiv má za úkol uchovat psaný jazyk lidstva. I když je v našich torrentech po celém světě rozšířeno 53M knih, teprve začínáme získávat odpovědi na klíčové otázky:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Kolik knih bylo kdy vydáno?<br>\n"
+"  2. Jaké procento vydaných knih bylo zachováno v archivu?<br>\n"
+"  3. Které knihy bychom měli nejprve investovat čas a úsilí k jejich uchování?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "V říjnu 2023 jsme zveřejnili <a %(blog)s>1.3B WorldCat scrape</a>, který obsahuje metadata o téměř všech knihách zaznamenaných v WorldCat. Tento scrape nám dal odpověď na první otázku. Poté jsme hostili <a %(blog_2)s>soutěže v oblasti datové vědy a vizualizace</a>, které nám pomohly pochopit druhou (máme asi 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Přestože dataset WorldCat má 1.3B metadatových záznamů, chybí mu informace o vydáních a držbách. Data o držbách nám říkají, kolik knihoven po světě vlastní kopii dané knihy, a především, kde se knihy nacházejí. Informace o vydáních jsou také užitečné, protože nám umožňují deduplikovat záznamy patřící ke stejnému dílu. Data o vydáních a držbách jsou předmětem tohoto vydání."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Kombinací předchozích metadat WorldCat s novými informacemi o držbách můžeme konečně vytvořit seznam úkolů vzácných knih k archivaci a uchování!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Technický popis"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Předchozí WorldCat scrape obsahuje podrobné metadatové záznamy stovek milionů jednotlivých knih, indexované podle jejich \"OCLC čísla\". Od roku 2023 se WorldCat výrazně lépe chrání proti hromadnému přístupu a scrape - nyní používají CloudFlare na všech stránkách a koncových bodech API. I když nám to ztížilo úkoly, nevzdali jsme se! Jednoduše jsme potřebovali způsob, jak filtrovat a určovat priority seznamu OCLC čísel před opatrným scrape záznamů o vydáních a držbách."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Nejprve jsme scrape omezili na záznamy s definovaným ISBN. I když to vyloučilo knihy vydané před přijetím ISBN v 70. letech, snížilo to vyhledávací prostor z 1.3B na realističtějších 170M záznamů."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Konkrétní body API pro data o držbě ve WorldCat lze dotázat na „jedno vydání“ nebo „všechna vydání“. Protože nás nejvíce zajímají vzácná díla (a méně jednotlivé vydání daného díla), stačí získat data o držbě pro „všechna vydání“. Můžeme také použít data o tom, která OCLC čísla představují vydání stejného díla, nebo „clustery vydání“, abychom dále snížili počet dotazů. Musíme provést dotaz na data o držbě pouze od jednoho člena clusteru vydání, s nastaveným parametrem \"všechna vydání\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Začali jsme scrape na endpointu <code>search_editions</code> pro objevování těchto clusterů vydání. Odpovídá to informacím na https://search.worldcat.org/formats-editions/{oclc_number}. Sehnali jsme data o vydáních z 71M OCLC čísel, než se endpoint stal příliš chráněným pro efektivní scrape. Endpoint <code>search_editions</code> vracel informace ve formátu <code>briefRecords</code>, který jsme již viděli, s jedním záznamem pro každého člena clusteru vydání. Tyto záznamy jsou ve vydání s řádky obsahujícími <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Clustery vydání, které jsme objevili, nám umožnily významně snížit počet dotazů na držbu, ale nebyly úplné. Potřebovali jsme nový způsob, jak deduplikovat OCLC čísla zastupující stejné dílo."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Po dalším průzkumu počátečního WorldCat scrape jsme vymysleli metodu založenou na ISBN. Je důležité si uvědomit, že jediný záznam WorldCat může obsahovat více ISBN a jedno ISBN může být spojeno s více WorldCat záznamy s různými OCLC čísly. Někdy záznamy WorldCat se stejným ISBN představují zjevně různé knihy (podle názvu, autora atd.). Abychom porozuměli těmto duplikovaným a překrývajícím se informacím, vytvořili jsme mapu od ISBN k OCLC číslům a pak všechny záznamy se stejným ISBN a podobnými názvy, určenými Levenshteinovou podobností >80%%, sloučili. To nám umožnilo vybrat jedno OCLC číslo ke scrape pro každý pár ISBN-název. Dále jsme zúžili seznam informací o držbě, které jsme měli scrapovat na základě dříve objevených clusterů vydání (OCLC čísla ve stejném clusteru vydání byla sloučena) a na základě pole \"other formats\", které bylo přítomno v některých záznamech z počátečního WorldCat scrape. Začali jsme scrape držby se seznamem 70M záznamů, což je méně než původních 170M."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Prvním endpointem, který jsme scrape, byl endpoint \"search_holdings_summary\". Tyto dotazy jsme provedli s nastaveným parametrem \"všechna vydání\". To vrátilo informace o počtu držitelů a vydání pro OCLC číslo. Tyto záznamy jsou ve vydání s typem <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Shrnutí endpoint nám dalo celkový počet knihoven, které držely kopii knihy, což nám umožnilo upřednostnit dotazy na skutečný endpoint držení pro vzácné knihy. Poté jsme dotázali endpoint <code>search_holdings</code>, který vrací informace o knihovnách, které drží každou knihu. Tyto záznamy jsou ve vydání s typem <code>search_holdings_all_editions_response</code>. Seznam držení odpovídá ID knihoven, které jsou specifikované v záznamech <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Zaměřili jsme se na dotazy na endpoint <code>search_holdings</code> pro knihy, které se nacházejí v deseti nebo méně knihovnách jako první. Vzhledem k omezením na endpointu držeb byla většina odpovědí omezena na prvních deset výsledků, ale na našem cíli identifikovat vzácné knihy to záleželo méně. Více výsledků lze získat změnou parametrů umístění v dotazu, pokud je potřeba. Občas dva endpointy držení poskytovaly divoce odlišné informace pro číslo “totalHoldingCount”. Když k tomu došlo, jeden nebo oba endpointy jsme znovu scrapeovali a podařilo se nám většinu záznamů s výrazně odlišnými počty vylepšit."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Záznamy s typem <code>search_holdings_all_editions_response_type</code> odpovídají kvalitě odpovědi endpointu <code>search_holdings</code>. <code>obecné</code> záznamy jsou nejúplnější, zatímco <code>syndikované</code> záznamy jsou omezeny na sadu \"vyznačených\" knihoven. <code>null</code> odpovídá záznamům sesbíraným před omezením endpointu a lze o nich předpokládat, že jsou <code>obecné</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Celkově toto vydání obsahuje informace o počtu držení pro 71M OCLC čísel a informace o držení pro 50M OCLC čísel, což představuje většinu knih držených v deseti nebo méně knihovnách."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikace vzácných knih"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Ačkoliv máme záznamy o počtech držení a umístění pro desítky milionů čísel OCLC/ISBN, identifikace skutečně vzácných knih není tak jednoduchá, jako seřazení podle nejméně uchovávaných položek. Databáze OCLC obsahuje velké množství neúplných, nepřesných a duplicitních záznamů, což tento úkol ztěžuje. Abychom identifikovali vysoce kvalitní vzácné knihy, použili jsme následující heuristiky. ISBN jsme použili jako primární klíč při této analýze, aby bylo možné snadno porovnávat mezi ostatními kolekcemi metadat Annina archivu."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Vezměte všechna čísla OCLC, kde oba koncové body daly „totalHoldingCount“ <em>X</em>, kde <em>X</em> je nejvýše deset. To filtruje záznamy vyšší kvality s konzistentními informacemi o držení, které pravděpodobně skutečně existují v knihovně."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Z 8 milionů čísel OCLC, kde oba koncové body vrátily „totalHoldingCount“ jako 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% je úrovně 1<br>\n"
+"      * <strong>Pouze 1.8%% záznamů úrovně 1 je obsaženo v Annině archivu!</strong><br>\n"
+"  * 6%% je úrovně 2<br>\n"
+"      * <strong>Pouze 2.3%% záznamů úrovně 2 je obsaženo v Annině archivu!</strong><br>\n"
+"  * 35%% je úrovně 3 — mohou být falešně pozitivní vzácné knihy<br>\n"
+"      * <strong>4.8%% záznamů úrovně 3 je v Annině archivu, vyšší než v ostatních kategoriích.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Tento postup můžeme opakovat pro každý rozsah počtů držení, abychom získali seřazený seznam vzácných knih."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kde jsou vzácné knihy uchovávány?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Můžeme se podívat na seznam vzácných knih, abychom zjistili, kde jsou uchovávány, a také zda mezi nimi existují nějaké společné znaky. Pro knihy úrovně 1, které jsou uloženy pouze v jedné knihovně, jsou nejčastějšími knihovnami:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Na tomto seznamu uvidíte mnoho národních a akademických knihoven. Mnohé z „vzácných knih“ jsou doktorské disertace, které v některých zemích, jako je <a %(intra_kth_se)s>Švédsko</a>, musí mít ISBN. I když je důležité je zachovat, národní knihovny obvykle dělají dobrou práci při zpřístupňování doktorských disertací zdarma. Budeme potřebovat další filtrování, abychom našli nejlepší knihy, které bychom měli prioritně přidat do Annina archivu."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Budoucí směry"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Dokončili jsme tvrdou práci při shromažďování a organizaci tohoto datasetu, ale analýza právě začíná. Potřebujeme více práce na nalezení skutečně vzácných knih. Tak si stáhněte <a %(worldcat)s>torrent</a>, vyložte ho do databáze a pomozte nám! Nejlepším projektům nabízíme doživotní členství. Dlouhodobě si představujeme úsilí zaměřené na skenování vzácných knih, aby byly navždy zachovány (a pravděpodobně budeme mít na to finanční odměny). Zůstaňte naladěni."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Děkujeme"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Ještě jednou, týmu OCLC. Vytvořili jste jednu z největších a nejcennějších sbírek metadat. Spojením našich úsilí můžeme zajistit, že tyto knihy budou zachovány navždy. Pokud někdo s hlubšími znalostmi WorldCat má komentáře k našim metodám nebo interpretaci tohoto či jiných <a %(oclc)s>datasetů</a>, prosím kontaktujte nás."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7172,4 +7232,3 @@ msgstr "Další"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚Největší open-source open-data knihovna na světě. <br>⭐Zrcadlí Scihub, Libgen, Zlib a další."
-

@@ -1,68 +1,8 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-18 21:25+0000\n"
-"PO-Revision-Date: 2025-09-26 00:03+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: fil\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
-"X-Generator: Weblate 5.13.3\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Di wastong kahilingan. Bisitahin ang %(websites)s."
 
-msgid "layout.index.header.tagline_scihub"
-msgstr "Sci-Hub"
-
-msgid "layout.index.header.tagline_libgen"
-msgstr "Libgen"
-
-msgid "layout.index.header.tagline_zlib"
-msgstr "Z-Lib"
-
-msgid "layout.index.header.tagline_openlib"
-msgstr "OpenLib"
-
-msgid "layout.index.header.tagline_ia"
-msgstr "Internet Archive Lending Library"
-
-msgid "layout.index.header.tagline_duxiu"
-msgstr "DuXiu"
-
-msgid "layout.index.header.tagline_separator"
-msgstr ", "
-
-msgid "layout.index.header.tagline_and"
-msgstr " at "
-
-msgid "layout.index.header.tagline_and_more"
-msgstr "at iba pa"
-
-msgid "layout.index.header.tagline_newnew2a"
-msgstr "⭐️&nbsp;Kinokopya namin ang %(libraries)s."
-
-msgid "layout.index.header.tagline_newnew2b"
-msgstr "Kinukuha at binubuksan namin ang %(scraped)s."
-
-msgid "layout.index.header.tagline_open_source"
-msgstr "Ang lahat ng aming code at data ay ganap na open source."
-
-msgid "layout.index.header.tagline_new1"
-msgstr "📚&nbsp;Ang pinakamalaking tunay na bukas na aklatan sa kasaysayan ng tao."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;%(book_count)s&nbsp;mga libro, %(paper_count)s&nbsp;mga papel — pinanatili magpakailanman."
-
-msgid "layout.index.header.tagline"
-msgstr "📚&nbsp;Ang pinakamalaking open-source open-data library sa mundo. ⭐️&nbsp;Kinokopya ang Sci-Hub, Library Genesis, Z-Library, at iba pa. 📈&nbsp;%(book_any)s mga libro, %(journal_article)s mga papel, %(book_comic)s mga komiks, %(magazine)s mga magasin — pinanatili magpakailanman."
-
-msgid "layout.index.header.tagline_short"
-msgstr "📚 Ang pinakamalaking open-source open-data library sa mundo.<br>⭐️ Kinokopya ang Scihub, Libgen, Zlib, at iba pa."
 
 msgid "common.md5_report_type_mapping.metadata"
 msgstr "Di wastong metadata (hal. pamagat, paglalarawan, larawan sa pabalat)"
@@ -3324,6 +3264,10 @@ msgid "blog.index.heading"
 msgstr "Mga post sa blog"
 
 #, fuzzy
+msgid "blog.worldcat-editions-and-holdings.title"
+msgstr "Paglabas ng mga edisyon at hawak ng Worldcat"
+
+#, fuzzy
 msgid "blog.worldcat-scrape.title"
 msgstr "1.3B WorldCat scrape"
 
@@ -3334,6 +3278,140 @@ msgstr "Paglalagay ng 5,998,794 na libro sa IPFS"
 #, fuzzy
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Babala: ang post sa blog na ito ay hindi na ginagamit. Napagpasyahan naming hindi pa handa ang IPFS para sa pangunahing oras. Magli-link pa rin kami sa mga file sa IPFS mula sa Arkibo ni Anna kung maaari, ngunit hindi na namin ito iho-host mismo, at hindi rin namin inirerekomenda ang iba na mag-mirror gamit ang IPFS. Pakitingnan ang aming pahina ng Torrents kung nais mong makatulong na mapanatili ang aming koleksyon."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.tldr"
+msgstr "<em><strong>TL;DR:</strong> naglalabas kami ng data ng mga edisyon at hawak para sa sampung milyon ng rekord ng metadata ng WorldCat, na kumakatawan sa halos lahat ng ISBN na naitala sa WorldCat. Kasama sa labas na ito ang data sa ~20M libro na pinaniniwalaan naming nasa maliit na bilang ng mga institusyon sa buong mundo at wala pa sa Archive ni Anna.<br><br> Ngayon ay mayroon na kaming TODO listahan ng mga bihirang libro na ia-archive at tiyakin na mapapanatili sila para sa kawalang-hanggan. Ang labas na ito ay makukuha bilang isang <a %(worldcat)s>torrent</a>.</em>"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-1"
+msgstr "Pinagmulan"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text1"
+msgstr "Ang Archive ni Anna ay nasa misyon na panatilihin ang nakasulat na wika ng sangkatauhan. Habang may 53M libro na ipinamamahagi sa aming mga torrent sa buong mundo, ngayon pa lamang kami nagkakaroon ng sagot sa mga pangunahing katanungan:"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text2"
+msgstr "1. Ilang mga libro ang na-publish kailanman?<br> 2. Anong porsyento ng mga na-publish na libro ang napanatili sa archive?<br> 3. Aling mga libro ang dapat naming pag-ukulan ng oras at pagsisikap na panatilihin muna?"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text3"
+msgstr "Noong Oktubre 2023, inilabas namin ang <a %(blog)s>1.3B WorldCat na scrape</a>, na kinabibilangan ng metadata tungkol sa halos lahat ng aklat na naitala sa WorldCat. Ang scrape na ito ang nagbigay sa amin ng sagot sa unang tanong. Kami pagkatapos ay nag-host ng <a %(blog_2)s>data science at visualization contests</a>, na tumulong sa amin na maunawaan ang ikalawa (mayroon kami mga 10-20%%)."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text4"
+msgstr "Habang ang dataset ng WorldCat ay may 1.3B metadata records, kulang ito ng impormasyon tungkol sa mga edisyon at hawak. Ang data ng hawak ay nagsasabi sa atin kung gaano karaming mga aklatan sa buong mundo ang nagmamay-ari ng kopya ng isang ibinigay na aklat, at pinakamahalaga, kung saan matatagpuan ang mga libro. Ang impormasyon ng edisyon ay kapaki-pakinabang din dahil pinapayagan nito kami na i-deduplicate ang mga rekord na nabibilang sa parehong ilalim na gawa. Ang mga edisyon at data ng hawak ang pokus ng labas na ito."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text5"
+msgstr "Sa pamamagitan ng pagsasama ng dating metadata ng WorldCat sa bagong impormasyon ng mga hawak, sa wakas ay makakalikha na kami ng TODO listahan ng mga bihirang libro na ia-archive at mapapanatili!"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-2"
+msgstr "Teknikal na paglalarawan"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text6"
+msgstr "Ang dating inilabas na WorldCat scrape ay naglalaman ng mga detalyadong metadata records mula sa daan-daang milyong indibidwal na aklat, na nai-index sa kanilang \"OCLC number.\" Mula noong 2023, ang WorldCat ay naging mas protektado laban sa maramihang pag-access at scraping - ginagamit na nila ngayon ang CloudFlare sa lahat ng mga pahina at API endpoints. Habang ginawa nitong mas mahirap ang aming mga gawain, hindi kami natakot! Kailangan lang namin ng paraan upang salain at unahin ang listahan ng mga OCLC number bago maingat na i-scrape ang mga rekord ng mga edisyon at hawak."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text7"
+msgstr "Una, nilimitahan namin ang scrape sa mga rekord na may tinukoy na ISBN. Habang hindi kasama ang mga librong inilathala bago nagpatibay ng ISBN noong dekada 1970, binabawasan nito ang espasyo sa paghahanap mula 1.3B hanggang sa mas makatotohanang 170M rekord."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text8"
+msgstr "Maaaring i-query ang mga API endpoints para sa data ng mga hawak sa WorldCat para sa “isang edisyon” o “lahat ng edisyon.” Dahil ang pinakamahalaga ay ang mga bihirang gawa (at hindi gaanong mahalaga ang mga indibidwal na edisyon ng gawaing iyon), sapat na ang pagkolekta ng data ng mga hawak para sa “lahat ng edisyon.” Maaari rin naming gamitin ang data kung aling mga OCLC number ang kumakatawan sa mga edisyon ng parehong gawa, o “mga cluster ng edisyon,” upang higit pang mabawasan ang bilang ng mga query. Kailangan lamang naming gumawa ng query para sa data ng hawak mula sa isa sa mga miyembro ng isang cluster ng edisyon, na may nakatakdang parameter na \"lahat ng edisyon.\""
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text9"
+msgstr "Nagsimula kami sa pamamagitan ng pagscrape sa <code>search_editions</code> endpoint para matuklasan ang mga cluster ng edisyon. Tumutukoy ito sa impormasyon sa https://search.worldcat.org/formats-editions/{oclc_number}. Nakolekta namin ang data ng mga edisyon mula sa 71M OCLC number bago ang endpoint ay naging masyadong protektado upang i-scrape ng mahusay. Ang <code>search_editions</code> endpoint ay nagbalik ng impormasyon sa <code>briefRecords</code> na format na nakita na natin dati, na may isang entry para sa bawat kasapi ng cluster ng edisyon. Ang mga rekord na ito ay kasama sa labas na may mga linya na naglalaman ng <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text10"
+msgstr "Pinayagan kami ng mga cluster ng edisyon na nadiskubre naming lubos na bawasan ang bilang ng mga query sa hawak, ngunit hindi ito kumpleto. Kailangan namin ng bagong paraan upang i-deduplicate ang mga OCLC number na kumakatawan sa parehong gawa."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text11"
+msgstr "Matapos galugarin ang paunang scrape ng WorldCat nang higit pa, nagdisenyo kami ng isang paraan batay sa mga ISBNs. Mahalaga na tandaan na ang isang solong tala ng WorldCat ay maaaring nakalista ng maraming ISBN, at ang isang solong ISBN ay maaaring i-link sa maraming tala ng Worldcat na may iba't ibang mga OCLC number. Minsan, ang mga tala ng WorldCat na may parehong ISBN ay kumakatawan sa malinaw na iba't ibang mga libro (ayon sa pamagat, may-akda, atbp.). Upang maunawaan ang impormasyong nadoble at nag-overlap na ito, lumikha kami ng mapa mula sa ISBN patungo sa mga OCLC number, pagkatapos ay isinama ang lahat ng tala na may parehas na ISBN at magkatulad na pamagat, na tinutukoy sa pamamagitan ng Levenshtein similarity ng >80%%. Pinayagan kami nitong pumili ng isang OCLC number para i-scrape para sa bawat pares ng ISBN-pamagat. Dagdag pa naming binawas ang listahan ng impormasyon ng hawak na i-scrape batay sa dating natuklasang mga cluster ng edisyon (ang mga OCLC number sa loob ng parehong cluster ng edisyon ay isinama) at batay sa \"iba pang mga format\" na field na naroroon sa ilang mga tala mula sa paunang WorldCat scrape. Sinimulan namin ang scrape ng hawak na may listahan ng 70M na rekord, mula sa 170M na paunang simula."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text12"
+msgstr "Ang unang endpoint na sine-scrape namin ay ang \"search_holdings_summary\" endpoint. Ginawa namin ang mga query na ito na may nakatakdang parameter na \"lahat ng edisyon.\" Nagbalik ito ng impormasyon tungkol sa bilang ng mga hawak at edisyon para sa isang OCLC number. Ang mga rekord na ito ay kasama sa labas na may uri <code>search_holdings_summary_all_editions</code>."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text13"
+msgstr "Ibinigay sa amin ng summary endpoint ang kabuuang bilang ng mga aklatan na nagmamay-ari ng kopya ng aklat, na nagbigay-daan sa amin upang unahin ang mga query ng aktwal na mga endpoint ng hawak para sa mga bihirang aklat. Pagkatapos ay i-query namin ang <code>search_holdings</code> na endpoint, na nagbabalik ng impormasyon sa mga aklatan na nagmamay-ari ng bawat aklat. Ang mga rekord na ito ay kasama sa labas na may uri <code>search_holdings_all_editions_response</code>. Ang listahan ng mga hawak ay tumutugma sa mga id ng library, na tinukoy sa <code>\"other_meta_type\":\"library\"</code> records."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text14"
+msgstr "Nakatuon kami sa pag-query sa <code>search_holdings</code> endpoint para sa mga aklat na hawak ng sampu o mas kaunting aklatan muna. Dahil sa mga limitasyon sa endpoint ng hawak, karamihan sa mga tugon ay limitado sa unang sampung resulta, ngunit hindi ito gaanong mahalaga para sa aming layunin ng pagtukoy ng mga bihirang aklat. Ang mas maraming resulta ay maaaring makuha sa pamamagitan ng pagbabago ng mga parameter ng lokasyon sa query, kung kinakailangan. Paminsan-minsan, ang dalawang endpoint ng hawak ay nagbigay ng lubos na magkaibang impormasyon para sa numero ng “totalHoldingCount.” Muli naming na-scrape ang isa o pareho ng mga endpoint kapag nangyari ito at nakapagpabuti ng karamihan sa mga tala na may maliit na pagkakaiba sa bilang."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text15"
+msgstr "Ang mga rekord na may uri <code>search_holdings_all_editions_response_type</code> ay tumutugma sa kalidad ng <code>search_holdings</code> endpoint na tugon. Ang mga rekord na <code>general</code> ay ang pinaka-kumpleto, habang ang mga <code>syndicated</code> na mga rekord ay limitado sa isang set ng \"itinatampok\" na mga aklatan. Ang <code>null</code> ay tumutugma sa mga rekord na nakolekta bago nilimitahan ang endpoint, at maaaring ipalagay na sila ay <code>general</code>."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text16"
+msgstr "Sa kabuuan, ang labas na ito ay naglalaman ng impormasyon sa bilang ng hawak para sa 71M na mga OCLC number, at impormasyon ng hawak para sa 50M na mga OCLC number, na kumakatawan sa karamihan ng mga libro na hawak sa sampu o mas kaunting mga aklatan."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-3"
+msgstr "Pagkilala sa mga bihirang aklat"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text17"
+msgstr "Habang mayroon kaming bilang ng mga koleksyon at lokasyon para sa sampu-sampung milyong OCLC na numero/ISBNs, ang pagkilala sa tunay na bihirang mga aklat ay hindi kasing dali ng pag-aayos para sa pinakakaunting hawak na mga item. Ang database ng OCLC ay naglalaman ng malaking bilang ng mga hindi kumpleto, hindi tama, at paulit-ulit na mga rekord na nagpapahirap sa gawaing ito. Upang makilala ang mga de-kalidad na bihirang aklat, ginamit namin ang sumusunod na mga patakaran. Ginamit namin ang ISBN bilang pangunahing susi sa pagsusuri na ito upang mapadali ang madaling paghahambing sa iba pang metadata collections ng Arkibo ni Anna."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text18"
+msgstr "* Kunin ang lahat ng mga numero ng OCLC kung saan parehong nagbigay ang mga endpoint ng “totalHoldingCount” na <em>X</em>, kung saan ang <em>X</em> ay hindi hihigit sa sampu. Pinipilter ito para sa mas mataas na kalidad na mga rekord na may kaakibat na impormasyon ng paghawak na malamang na talagang umiiral sa isang aklatan."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text19"
+msgstr "Sa 8M na mga numero ng OCLC kung saan parehong nagbalik ang mga endpoint ng “totalHoldingCount” na 1:"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text20"
+msgstr ""
+"* 59%% ay tier 1<br>\n"
+"      * <strong>Sa Anna’s Archive, tanging 1.8%% ng mga rekord ng tier 1 ang natagpuan!</strong><br>\n"
+"  * 6%% ay tier 2<br>\n"
+"      * <strong>Sa Anna’s Archive, tanging 2.3%% ng mga rekord ng tier 2 ang natagpuan!</strong><br>\n"
+"  * 35%% ay nasa tier 3 — maaaring false positive na bihirang aklat<br>\n"
+"      * <strong>4.8%% ng mga rekord ng tier 3 ay nasa Anna’s Archive, mas mataas kaysa sa ibang mga kategorya.</strong><br>"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text21"
+msgstr "Maaari naming ulitin ito para sa bawat saklaw ng mga bilang ng paghawak upang makakuha ng isang nakaayos na listahan ng mga bihirang aklat."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-4"
+msgstr "Saan matatagpuan ang mga bihirang aklat?"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text22"
+msgstr "Maaari nating tingnan ang listahan ng mga bihirang aklat upang matukoy kung saan sila matatagpuan, pati na rin ang anumang pagkakatulad sa pagitan nila. Para sa mga aklat ng tier 1 na tanging nasa isang aklatan lamang, ang mga pinakakaraniwang aklatan ay:"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text23"
+msgstr "Mapapansin ninyo ang maraming pambansa at akademikong aklatan sa listahang ito. Marami sa mga \"bihirang aklat\" ay mga tesis na doktoral, na kinakailangan magkaroon ng ISBN sa ilang mga bansa, kagaya ng <a %(intra_kth_se)s>Sweden</a>. Habang mahalagang mapanatili, karaniwang mahusay ang pambansang aklatan sa ginagawang maaring makuha ang mga tesis na doktoral nang libre. Kailangan pa ng karagdagang pag-filter upang mahanap ang pinaka-mahusay na mga aklat upang pagbibigay pansin sa pagi-archive sa Arkibo ni Anna."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-5"
+msgstr "Mga direksyon sa hinaharap"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text24"
+msgstr "Nagawa na namin ang mabigat na gawain upang makalap at maayos ang dataset na ito, ngunit nagsisimula pa lamang ang pagsusuri. Kailangan pa namin ng karagdagang trabaho upang makahanap ng tunay na bihirang mga aklat. Kaya kunin na ang <a %(worldcat)s>torrent</a>, i-dump ito sa isang database, at tulungan kami! Magbibigay kami ng panghabang-buhay na kasapi para sa pinakamahuhusay na proyekto. Sa mas mahabang panahon, nag-iisip kami ng pagsisikap na i-scan ang bihirang mga aklat upang sila'y mapanatili magpakailanman (at marahil kami ay magkakaroon ng mga monetary bounties para doon). Abangan."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.heading-6"
+msgstr "Salamat"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.text25"
+msgstr "Muli, sa koponan ng OCLC. Lumikha kayo ng isa sa mga pinakamalaking pinakahalagang koleksyon ng metadata. Sa ating pinagsanib na pagsisikap, masisiguro natin na ang mga aklat na ito ay mapapangalagaan magpakailanman. Kung sinuman ang may mas malalim na kaalaman sa WorldCat ay may mga komento tungkol sa aming mga pamamaraan o interpretasyon ng ito o ibang <a %(oclc)s>datasets</a>, mangyaring makipag-ugnay sa amin."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6761,6 +6839,9 @@ msgstr "Mayroon kaming bagong paraan ng donasyon na magagamit: %(method_name)s. 
 msgid "layout.index.banners.comics_fundraiser.text"
 msgstr "Nagsasagawa kami ng fundraiser para sa <a href=\"https://annas-blog.org/backed-up-the-worlds-largest-comics-shadow-lib.html\">pag-backup</a> ng pinakamalaking shadow library ng komiks sa mundo. Salamat sa iyong suporta! <a href=\"/donate\">Mag-donate.</a> Kung hindi ka makakapag-donate, isaalang-alang ang pagsuporta sa amin sa pamamagitan ng pagsasabi sa iyong mga kaibigan, at pagsunod sa amin sa <a href=\"https://www.reddit.com/r/Annas_Archive\">Reddit</a>, o <a href=\"https://t.me/annasarchiveorg\">Telegram</a>."
 
+msgid "layout.index.header.tagline_new1"
+msgstr "📚&nbsp;Ang pinakamalaking tunay na bukas na aklatan sa kasaysayan ng tao."
+
 msgid "layout.index.header.recent_downloads"
 msgstr "Mga recent download:"
 
@@ -7019,140 +7100,45 @@ msgstr "Susunod"
 #~ msgid "layout.index.header.nav.advanced"
 #~ msgstr "Advanced"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.title"
-msgstr "Paglabas ng mga edisyon at hawak ng Worldcat"
+#~ msgid "layout.index.header.tagline_scihub"
+#~ msgstr "Sci-Hub"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr "<em><strong>TL;DR:</strong> naglalabas kami ng data ng mga edisyon at hawak para sa sampung milyon ng rekord ng metadata ng WorldCat, na kumakatawan sa halos lahat ng ISBN na naitala sa WorldCat. Kasama sa labas na ito ang data sa ~20M libro na pinaniniwalaan naming nasa maliit na bilang ng mga institusyon sa buong mundo at wala pa sa Archive ni Anna.<br><br> Ngayon ay mayroon na kaming TODO listahan ng mga bihirang libro na ia-archive at tiyakin na mapapanatili sila para sa kawalang-hanggan. Ang labas na ito ay makukuha bilang isang <a %(worldcat)s>torrent</a>.</em>"
+#~ msgid "layout.index.header.tagline_libgen"
+#~ msgstr "Libgen"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr "Pinagmulan"
+#~ msgid "layout.index.header.tagline_zlib"
+#~ msgstr "Z-Lib"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr "Ang Archive ni Anna ay nasa misyon na panatilihin ang nakasulat na wika ng sangkatauhan. Habang may 53M libro na ipinamamahagi sa aming mga torrent sa buong mundo, ngayon pa lamang kami nagkakaroon ng sagot sa mga pangunahing katanungan:"
+#~ msgid "layout.index.header.tagline_openlib"
+#~ msgstr "OpenLib"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr "1. Ilang mga libro ang na-publish kailanman?<br> 2. Anong porsyento ng mga na-publish na libro ang napanatili sa archive?<br> 3. Aling mga libro ang dapat naming pag-ukulan ng oras at pagsisikap na panatilihin muna?"
+#~ msgid "layout.index.header.tagline_ia"
+#~ msgstr "Internet Archive Lending Library"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr "Noong Oktubre 2023, inilabas namin ang <a %(blog)s>1.3B WorldCat na scrape</a>, na kinabibilangan ng metadata tungkol sa halos lahat ng aklat na naitala sa WorldCat. Ang scrape na ito ang nagbigay sa amin ng sagot sa unang tanong. Kami pagkatapos ay nag-host ng <a %(blog_2)s>data science at visualization contests</a>, na tumulong sa amin na maunawaan ang ikalawa (mayroon kami mga 10-20%%)."
+#~ msgid "layout.index.header.tagline_duxiu"
+#~ msgstr "DuXiu"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr "Habang ang dataset ng WorldCat ay may 1.3B metadata records, kulang ito ng impormasyon tungkol sa mga edisyon at hawak. Ang data ng hawak ay nagsasabi sa atin kung gaano karaming mga aklatan sa buong mundo ang nagmamay-ari ng kopya ng isang ibinigay na aklat, at pinakamahalaga, kung saan matatagpuan ang mga libro. Ang impormasyon ng edisyon ay kapaki-pakinabang din dahil pinapayagan nito kami na i-deduplicate ang mga rekord na nabibilang sa parehong ilalim na gawa. Ang mga edisyon at data ng hawak ang pokus ng labas na ito."
+#~ msgid "layout.index.header.tagline_separator"
+#~ msgstr ", "
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr "Sa pamamagitan ng pagsasama ng dating metadata ng WorldCat sa bagong impormasyon ng mga hawak, sa wakas ay makakalikha na kami ng TODO listahan ng mga bihirang libro na ia-archive at mapapanatili!"
+#~ msgid "layout.index.header.tagline_and"
+#~ msgstr " at "
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr "Teknikal na paglalarawan"
+#~ msgid "layout.index.header.tagline_and_more"
+#~ msgstr "at iba pa"
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr "Ang dating inilabas na WorldCat scrape ay naglalaman ng mga detalyadong metadata records mula sa daan-daang milyong indibidwal na aklat, na nai-index sa kanilang \"OCLC number.\" Mula noong 2023, ang WorldCat ay naging mas protektado laban sa maramihang pag-access at scraping - ginagamit na nila ngayon ang CloudFlare sa lahat ng mga pahina at API endpoints. Habang ginawa nitong mas mahirap ang aming mga gawain, hindi kami natakot! Kailangan lang namin ng paraan upang salain at unahin ang listahan ng mga OCLC number bago maingat na i-scrape ang mga rekord ng mga edisyon at hawak."
+#~ msgid "layout.index.header.tagline_newnew2a"
+#~ msgstr "⭐️&nbsp;Kinokopya namin ang %(libraries)s."
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr "Una, nilimitahan namin ang scrape sa mga rekord na may tinukoy na ISBN. Habang hindi kasama ang mga librong inilathala bago nagpatibay ng ISBN noong dekada 1970, binabawasan nito ang espasyo sa paghahanap mula 1.3B hanggang sa mas makatotohanang 170M rekord."
+#~ msgid "layout.index.header.tagline_newnew2b"
+#~ msgstr "Kinukuha at binubuksan namin ang %(scraped)s."
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr "Maaaring i-query ang mga API endpoints para sa data ng mga hawak sa WorldCat para sa “isang edisyon” o “lahat ng edisyon.” Dahil ang pinakamahalaga ay ang mga bihirang gawa (at hindi gaanong mahalaga ang mga indibidwal na edisyon ng gawaing iyon), sapat na ang pagkolekta ng data ng mga hawak para sa “lahat ng edisyon.” Maaari rin naming gamitin ang data kung aling mga OCLC number ang kumakatawan sa mga edisyon ng parehong gawa, o “mga cluster ng edisyon,” upang higit pang mabawasan ang bilang ng mga query. Kailangan lamang naming gumawa ng query para sa data ng hawak mula sa isa sa mga miyembro ng isang cluster ng edisyon, na may nakatakdang parameter na \"lahat ng edisyon.\""
+#~ msgid "layout.index.header.tagline_open_source"
+#~ msgstr "Ang lahat ng aming code at data ay ganap na open source."
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Nagsimula kami sa pamamagitan ng pagscrape sa <code>search_editions</code> endpoint para matuklasan ang mga cluster ng edisyon. Tumutukoy ito sa impormasyon sa https://search.worldcat.org/formats-editions/{oclc_number}. Nakolekta namin ang data ng mga edisyon mula sa 71M OCLC number bago ang endpoint ay naging masyadong protektado upang i-scrape ng mahusay. Ang <code>search_editions</code> endpoint ay nagbalik ng impormasyon sa <code>briefRecords</code> na format na nakita na natin dati, na may isang entry para sa bawat kasapi ng cluster ng edisyon. Ang mga rekord na ito ay kasama sa labas na may mga linya na naglalaman ng <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+#~ msgid "layout.index.header.tagline"
+#~ msgstr "📚&nbsp;Ang pinakamalaking open-source open-data library sa mundo. ⭐️&nbsp;Kinokopya ang Sci-Hub, Library Genesis, Z-Library, at iba pa. 📈&nbsp;%(book_any)s mga libro, %(journal_article)s mga papel, %(book_comic)s mga komiks, %(magazine)s mga magasin — pinanatili magpakailanman."
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr "Pinayagan kami ng mga cluster ng edisyon na nadiskubre naming lubos na bawasan ang bilang ng mga query sa hawak, ngunit hindi ito kumpleto. Kailangan namin ng bagong paraan upang i-deduplicate ang mga OCLC number na kumakatawan sa parehong gawa."
+#~ msgid "layout.index.header.tagline_short"
+#~ msgstr "📚 Ang pinakamalaking open-source open-data library sa mundo.<br>⭐️ Kinokopya ang Scihub, Libgen, Zlib, at iba pa."
 
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Matapos galugarin ang paunang scrape ng WorldCat nang higit pa, nagdisenyo kami ng isang paraan batay sa mga ISBNs. Mahalaga na tandaan na ang isang solong tala ng WorldCat ay maaaring nakalista ng maraming ISBN, at ang isang solong ISBN ay maaaring i-link sa maraming tala ng Worldcat na may iba't ibang mga OCLC number. Minsan, ang mga tala ng WorldCat na may parehong ISBN ay kumakatawan sa malinaw na iba't ibang mga libro (ayon sa pamagat, may-akda, atbp.). Upang maunawaan ang impormasyong nadoble at nag-overlap na ito, lumikha kami ng mapa mula sa ISBN patungo sa mga OCLC number, pagkatapos ay isinama ang lahat ng tala na may parehas na ISBN at magkatulad na pamagat, na tinutukoy sa pamamagitan ng Levenshtein similarity ng >80%%. Pinayagan kami nitong pumili ng isang OCLC number para i-scrape para sa bawat pares ng ISBN-pamagat. Dagdag pa naming binawas ang listahan ng impormasyon ng hawak na i-scrape batay sa dating natuklasang mga cluster ng edisyon (ang mga OCLC number sa loob ng parehong cluster ng edisyon ay isinama) at batay sa \"iba pang mga format\" na field na naroroon sa ilang mga tala mula sa paunang WorldCat scrape. Sinimulan namin ang scrape ng hawak na may listahan ng 70M na rekord, mula sa 170M na paunang simula."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr "Ang unang endpoint na sine-scrape namin ay ang \"search_holdings_summary\" endpoint. Ginawa namin ang mga query na ito na may nakatakdang parameter na \"lahat ng edisyon.\" Nagbalik ito ng impormasyon tungkol sa bilang ng mga hawak at edisyon para sa isang OCLC number. Ang mga rekord na ito ay kasama sa labas na may uri <code>search_holdings_summary_all_editions</code>."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr "Ibinigay sa amin ng summary endpoint ang kabuuang bilang ng mga aklatan na nagmamay-ari ng kopya ng aklat, na nagbigay-daan sa amin upang unahin ang mga query ng aktwal na mga endpoint ng hawak para sa mga bihirang aklat. Pagkatapos ay i-query namin ang <code>search_holdings</code> na endpoint, na nagbabalik ng impormasyon sa mga aklatan na nagmamay-ari ng bawat aklat. Ang mga rekord na ito ay kasama sa labas na may uri <code>search_holdings_all_editions_response</code>. Ang listahan ng mga hawak ay tumutugma sa mga id ng library, na tinukoy sa <code>\"other_meta_type\":\"library\"</code> records."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr "Nakatuon kami sa pag-query sa <code>search_holdings</code> endpoint para sa mga aklat na hawak ng sampu o mas kaunting aklatan muna. Dahil sa mga limitasyon sa endpoint ng hawak, karamihan sa mga tugon ay limitado sa unang sampung resulta, ngunit hindi ito gaanong mahalaga para sa aming layunin ng pagtukoy ng mga bihirang aklat. Ang mas maraming resulta ay maaaring makuha sa pamamagitan ng pagbabago ng mga parameter ng lokasyon sa query, kung kinakailangan. Paminsan-minsan, ang dalawang endpoint ng hawak ay nagbigay ng lubos na magkaibang impormasyon para sa numero ng “totalHoldingCount.” Muli naming na-scrape ang isa o pareho ng mga endpoint kapag nangyari ito at nakapagpabuti ng karamihan sa mga tala na may maliit na pagkakaiba sa bilang."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr "Ang mga rekord na may uri <code>search_holdings_all_editions_response_type</code> ay tumutugma sa kalidad ng <code>search_holdings</code> endpoint na tugon. Ang mga rekord na <code>general</code> ay ang pinaka-kumpleto, habang ang mga <code>syndicated</code> na mga rekord ay limitado sa isang set ng \"itinatampok\" na mga aklatan. Ang <code>null</code> ay tumutugma sa mga rekord na nakolekta bago nilimitahan ang endpoint, at maaaring ipalagay na sila ay <code>general</code>."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr "Sa kabuuan, ang labas na ito ay naglalaman ng impormasyon sa bilang ng hawak para sa 71M na mga OCLC number, at impormasyon ng hawak para sa 50M na mga OCLC number, na kumakatawan sa karamihan ng mga libro na hawak sa sampu o mas kaunting mga aklatan."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr "Pagkilala sa mga bihirang aklat"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr "Habang mayroon kaming bilang ng mga koleksyon at lokasyon para sa sampu-sampung milyong OCLC na numero/ISBNs, ang pagkilala sa tunay na bihirang mga aklat ay hindi kasing dali ng pag-aayos para sa pinakakaunting hawak na mga item. Ang database ng OCLC ay naglalaman ng malaking bilang ng mga hindi kumpleto, hindi tama, at paulit-ulit na mga rekord na nagpapahirap sa gawaing ito. Upang makilala ang mga de-kalidad na bihirang aklat, ginamit namin ang sumusunod na mga patakaran. Ginamit namin ang ISBN bilang pangunahing susi sa pagsusuri na ito upang mapadali ang madaling paghahambing sa iba pang metadata collections ng Arkibo ni Anna."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr "* Kunin ang lahat ng mga numero ng OCLC kung saan parehong nagbigay ang mga endpoint ng “totalHoldingCount” na <em>X</em>, kung saan ang <em>X</em> ay hindi hihigit sa sampu. Pinipilter ito para sa mas mataas na kalidad na mga rekord na may kaakibat na impormasyon ng paghawak na malamang na talagang umiiral sa isang aklatan."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr "Sa 8M na mga numero ng OCLC kung saan parehong nagbalik ang mga endpoint ng “totalHoldingCount” na 1:"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text20"
-msgstr ""
-"* 59%% ay tier 1<br>\n"
-"      * <strong>Sa Anna’s Archive, tanging 1.8%% ng mga rekord ng tier 1 ang natagpuan!</strong><br>\n"
-"  * 6%% ay tier 2<br>\n"
-"      * <strong>Sa Anna’s Archive, tanging 2.3%% ng mga rekord ng tier 2 ang natagpuan!</strong><br>\n"
-"  * 35%% ay nasa tier 3 — maaaring false positive na bihirang aklat<br>\n"
-"      * <strong>4.8%% ng mga rekord ng tier 3 ay nasa Anna’s Archive, mas mataas kaysa sa ibang mga kategorya.</strong><br>"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr "Maaari naming ulitin ito para sa bawat saklaw ng mga bilang ng paghawak upang makakuha ng isang nakaayos na listahan ng mga bihirang aklat."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr "Saan matatagpuan ang mga bihirang aklat?"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr "Maaari nating tingnan ang listahan ng mga bihirang aklat upang matukoy kung saan sila matatagpuan, pati na rin ang anumang pagkakatulad sa pagitan nila. Para sa mga aklat ng tier 1 na tanging nasa isang aklatan lamang, ang mga pinakakaraniwang aklatan ay:"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr "Mapapansin ninyo ang maraming pambansa at akademikong aklatan sa listahang ito. Marami sa mga \"bihirang aklat\" ay mga tesis na doktoral, na kinakailangan magkaroon ng ISBN sa ilang mga bansa, kagaya ng <a %(intra_kth_se)s>Sweden</a>. Habang mahalagang mapanatili, karaniwang mahusay ang pambansang aklatan sa ginagawang maaring makuha ang mga tesis na doktoral nang libre. Kailangan pa ng karagdagang pag-filter upang mahanap ang pinaka-mahusay na mga aklat upang pagbibigay pansin sa pagi-archive sa Arkibo ni Anna."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr "Mga direksyon sa hinaharap"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr "Nagawa na namin ang mabigat na gawain upang makalap at maayos ang dataset na ito, ngunit nagsisimula pa lamang ang pagsusuri. Kailangan pa namin ng karagdagang trabaho upang makahanap ng tunay na bihirang mga aklat. Kaya kunin na ang <a %(worldcat)s>torrent</a>, i-dump ito sa isang database, at tulungan kami! Magbibigay kami ng panghabang-buhay na kasapi para sa pinakamahuhusay na proyekto. Sa mas mahabang panahon, nag-iisip kami ng pagsisikap na i-scan ang bihirang mga aklat upang sila'y mapanatili magpakailanman (at marahil kami ay magkakaroon ng mga monetary bounties para doon). Abangan."
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr "Salamat"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr "Muli, sa koponan ng OCLC. Lumikha kayo ng isa sa mga pinakamalaking pinakahalagang koleksyon ng metadata. Sa ating pinagsanib na pagsisikap, masisiguro natin na ang mga aklat na ito ay mapapangalagaan magpakailanman. Kung sinuman ang may mas malalim na kaalaman sa WorldCat ay may mga komento tungkol sa aming mga pamamaraan o interpretasyon ng ito o ibang <a %(oclc)s>datasets</a>, mangyaring makipag-ugnay sa amin."

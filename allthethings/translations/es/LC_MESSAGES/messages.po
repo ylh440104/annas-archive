@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Solicitud no válida. Visita %(websites)s."
 
@@ -2944,8 +2960,9 @@ msgstr "Ten en cuenta que este sitio web es solo un blog. Solo alojamos nuestras
 msgid "blog.index.heading"
 msgstr "Publicaciones del blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Lanzamiento de ediciones y posesiones de Worldcat"
 
 msgid "blog.worldcat-scrape.title"
 msgstr "Extracción de 1.3B de WorldCat"
@@ -2957,101 +2974,141 @@ msgstr "Poniendo 5,998,794 libros en IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Advertencia: esta publicación de blog ha sido descontinuada. Hemos decidido que IPFS aún no está listo para el horario estelar. Aún enlazaremos a archivos en IPFS desde el Archivo de Anna cuando sea posible, pero ya no lo alojaremos nosotros mismos, ni recomendamos a otros que lo espejen usando IPFS. Por favor, consulta nuestra página de Torrents si deseas ayudar a preservar nuestra colección."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>En resumen:</strong> estamos lanzando datos de ediciones y posesiones para decenas de millones de registros de metadata de WorldCat, que representan casi todos los ISBN registrados en WorldCat. Este lanzamiento incluye datos sobre ~20M de libros que creemos están en manos de un pequeño número de instituciones alrededor del mundo y aún no están en el Archivo de Anna.<br> <br>\n"
+"Ahora tenemos nuestra lista de tareas pendientes para archivar libros raros y asegurarnos de que sean preservados para la eternidad. Este lanzamiento está disponible como un <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Antecedentes"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "El Archivo de Anna está en misión de preservar el lenguaje escrito de la humanidad. Aunque hay 53 millones de libros distribuidos en nuestros torrents alrededor del mundo, recién estamos comenzando a obtener respuestas a las preguntas clave:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. ¿Cuántos libros se han publicado alguna vez?<br> 2. ¿Qué porcentaje de los libros publicados han sido preservados en el archivo?<br> 3. ¿En cuáles libros deberíamos invertir tiempo y esfuerzo para preservar primero?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "En octubre de 2023, lanzamos el <a %(blog)s>raspado de WorldCat de 1.3 mil millones</a>, que incluye metadata sobre casi todos los libros registrados en WorldCat. Este raspado nos dio la respuesta a la primera pregunta. Luego organizamos <a %(blog_2)s>concursos de ciencia de datos y visualización</a>, que nos ayudaron a comprender la segunda (tenemos aproximadamente 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Aunque el conjunto de datos de WorldCat tiene 1.3 mil millones de registros de metadata, carece de información sobre ediciones y posesiones. Los datos de posesiones nos dicen cuántas bibliotecas alrededor del mundo poseen una copia de un libro determinado y, lo más importante, dónde se encuentran ubicados los libros. La información sobre ediciones también es útil porque nos permite deduplicar registros que pertenecen a la misma obra subyacente. Los datos de ediciones y posesiones son el enfoque de este lanzamiento."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "¡Al combinar la metadata previa de WorldCat con la nueva información de posesiones, finalmente podemos crear una lista de tareas pendientes de libros raros para archivar y preservar!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Descripción técnica"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "El raspado de WorldCat lanzado anteriormente contiene registros detallados de metadata de cientos de millones de libros individuales, indexados por su \"número OCLC\". Desde 2023, WorldCat se volvió significativamente más protegido contra el acceso masivo y el raspado: ahora usan CloudFlare en todas las páginas y puntos finales de API. Aunque esto hizo nuestras tareas más difíciles, ¡no nos desanimamos! Simplemente necesitábamos una manera de filtrar y priorizar la lista de números OCLC antes de raspar cuidadosamente los registros de ediciones y posesiones."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Primero, limitamos el raspado a los registros con un ISBN definido. Aunque esto excluye los libros publicados antes de que se adoptaran los ISBN en la década de 1970, reduce el espacio de búsqueda de 1.3 mil millones a un más realista 170 millones de registros."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Los puntos finales de API para datos de posesiones en WorldCat pueden consultarse para “una edición” o “todas las ediciones”. Dado que nos importan más las obras raras (y menos las ediciones individuales de esa obra), recopilar datos de posesiones para “todas las ediciones” es suficiente. También podemos usar datos sobre qué números OCLC representan ediciones de la misma obra, o “grupos de ediciones”, para reducir aún más la cantidad de consultas. Solo tenemos que hacer una consulta para obtener datos de posesiones de un miembro de un grupo de ediciones, con el parámetro \"todas las ediciones\" establecido."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Comenzamos raspando el endpoint <code>search_editions</code> para descubrir estos grupos de ediciones. Esto corresponde a la información en https://search.worldcat.org/formats-editions/{oclc_number}. Recopilamos datos de ediciones de 71 millones de números OCLC antes de que el endpoint se volviera demasiado protegido para raspar de manera eficiente. El endpoint <code>search_editions</code> devolvió información en el formato <code>briefRecords</code> que hemos visto antes, con una entrada para cada miembro del grupo de ediciones. Estos registros están en el lanzamiento con líneas que contienen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Los grupos de ediciones que descubrimos nos permitieron disminuir significativamente la cantidad de consultas de posesiones, pero no fue completo. Necesitábamos una nueva forma de deduplicar números OCLC que representaran la misma obra."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Después de explorar más el raspado inicial de WorldCat, ideamos un método basado en ISBNs. Es importante notar que un único registro de WorldCat puede listar múltiples ISBN, y un solo ISBN puede estar vinculado a múltiples registros de WorldCat con diferentes números OCLC. A veces, registros de WorldCat con el mismo ISBN representan obviamente libros diferentes (por título, autor, etc.). Para dar sentido a esta información duplicada y superpuesta, creamos un mapa de ISBN a números OCLC, luego colapsamos todos los registros con el mismo ISBN y títulos similares, determinados por una similitud de Levenshtein de >80%%. Esto nos permitió elegir un número OCLC para raspar por cada par ISBN-título. Redujimos aún más la lista de información de posesiones para raspar sobre la base de los grupos de ediciones previamente descubiertos (números OCLC dentro del mismo grupo de ediciones fueron colapsados) y sobre la base del campo \"otros formatos\" que estaba presente en algunos registros del raspado inicial de WorldCat. Comenzamos el raspado de posesiones con una lista de 70 millones de registros, de los 170 millones inicialmente."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "El primer endpoint que raspamos fue el \"resumen_search_holdings\". Realizamos estas consultas con el parámetro \"todas las ediciones\" establecido. Esto devolvió información sobre el número de posesiones y ediciones para un número OCLC. Estos registros están en el lanzamiento con el tipo <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "El endpoint de resumen nos dio el número total de bibliotecas que tienen una copia del libro, lo que nos permitió priorizar las consultas del endpoint real de posesiones para libros raros. Luego consultamos el endpoint <code>search_holdings</code>, que devuelve información sobre las bibliotecas que tienen cada libro. Estos registros están en el lanzamiento con el tipo <code>search_holdings_all_editions_response</code>. La lista de posesiones corresponde a ids de bibliotecas, que están especificadas en registros <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Nos enfocamos en consultar el endpoint <code>search_holdings</code> para libros conservados en diez o menos bibliotecas primero. Debido a restricciones en el endpoint de posesiones, la mayoría de las respuestas estaban limitadas a los primeros diez resultados, pero eso importa menos para nuestro objetivo de identificar libros raros. Se pueden obtener más resultados cambiando los parámetros de ubicación en la consulta, si es necesario. Ocasionalmente, los dos endpoints de posesiones daban información totalmente diferente para el número “totalHoldingCount”. Volvimos a raspar uno o ambos endpoints cuando esto sucedía y pudimos mejorar la mayoría de los registros con conteos significativamente divergentes."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Registros con tipo <code>search_holdings_all_editions_response_type</code> corresponden a la calidad de la respuesta del endpoint <code>search_holdings</code>. Registros <code>general</code> son los más completos, mientras que registros <code>syndicated</code> están limitados a un conjunto de bibliotecas \"destacadas\". <code>null</code> corresponde a registros recopilados antes de que el endpoint fuera restringido, y se puede asumir que son <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "En total, este lanzamiento contiene información de conteo de posesiones para 71 millones de números OCLC, y información de posesiones para 50 millones de números OCLC, representando la mayoría de libros conservados en diez o menos bibliotecas."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identificando libros raros"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Aunque tenemos conteos y ubicaciones para decenas de millones de números OCLC/ISBNs, identificar libros verdaderamente raros no es tan simple como clasificar los artículos menos comunes. La base de datos OCLC contiene un gran número de registros incompletos, inexactos y duplicados que dificultan esta tarea. Para identificar libros raros de alta calidad, utilizamos las siguientes heurísticas. Usamos ISBN como la clave principal en este análisis para permitir comparaciones fáciles entre las otras colecciones de metadata de Anna’s Archive."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Toma todos los números OCLC donde ambos puntos de acceso dieron un “totalHoldingCount” de <em>X</em>, donde <em>X</em> es como máximo diez. Esto filtra registros de mayor calidad con información de tenencia concordante que probablemente existan realmente en una biblioteca."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "De los 8M números OCLC donde ambos puntos de acceso devolvieron un “totalHoldingCount” de 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% son de nivel 1<br>\n"
+"      * <strong>¡Solo el 1.8%% de los registros de nivel 1 están contenidos en Anna’s Archive!</strong><br>\n"
+"  * 6%% son de nivel 2<br>\n"
+"      * <strong>¡Solo el 2.3%% de los registros de nivel 2 están contenidos en Anna’s Archive!</strong><br>\n"
+"  * 35%% son de nivel 3 — pueden ser falsos positivos de libros raros<br>\n"
+"      * <strong>El 4.8%% de los registros de nivel 3 están en Anna’s Archive, más alto que en las otras categorías.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Podemos repetir esto para cada rango de conteos de tenencia para obtener una lista ordenada de libros raros."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "¿Dónde se encuentran los libros raros?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Podemos mirar la lista de libros raros para identificar dónde se encuentran, así como cualquier similitud entre ellos. Para los libros de nivel 1 que solo están en una sola biblioteca, las bibliotecas más comunes son:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Notarás muchas bibliotecas nacionales y académicas en esta lista. Muchos de los \"libros raros\" son tesis doctorales, las cuales están obligadas a tener un ISBN en algunos países, como <a %(intra_kth_se)s>Suecia</a>. Aunque es importante preservarlos, las bibliotecas nacionales generalmente hacen un buen trabajo al hacer las tesis doctorales disponibles de manera gratuita. Necesitaremos un filtro adicional para encontrar los mejores libros que priorizar para añadir a Anna’s Archive."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Direcciones futuras"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Hemos completado el arduo trabajo de recopilar y organizar este conjunto de datos, pero el análisis apenas ha comenzado. Necesitamos más trabajo para encontrar libros verdaderamente raros. Así que descarga <a %(worldcat)s>el torrent</a>, guárdalo en una base de datos y ¡ayúdanos! Daremos membresía de por vida para los mejores proyectos. A largo plazo, estamos imaginando un esfuerzo para escanear libros raros y preservarlos para siempre (y probablemente tendremos recompensas monetarias alrededor de eso). Mantente atento."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Gracias"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Una vez más, al equipo de OCLC. Has creado una de las colecciones de metadata más grandes y valiosas. Con nuestros esfuerzos combinados, podemos asegurar que estos libros se preserven para siempre. Si alguien con un conocimiento más profundo de WorldCat tiene comentarios sobre nuestros métodos o interpretación de este u otros <a %(oclc)s>datasets</a>, por favor, póngase en contacto."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6850,4 +6907,3 @@ msgstr "Próximo"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 La biblioteca de datos y código abierto más grande del mundo.<br>⭐️ Refleja Scihub, Libgen, Zlib y más."
-

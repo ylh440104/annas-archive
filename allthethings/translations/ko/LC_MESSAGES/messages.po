@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "잘못된 요청입니다. %(websites)s를 방문하십시오."
 
@@ -3055,8 +3071,9 @@ msgstr "이 웹사이트는 단지 블로그일 뿐입니다. 우리는 여기�
 msgid "blog.index.heading"
 msgstr "블로그 게시물"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat 판본 및 소장품 데이터 공개"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3070,101 +3087,144 @@ msgstr "5,998,794권의 책을 IPFS에 올리기"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "경고: 이 블로그 게시물은 더 이상 사용되지 않습니다. 우리는 IPFS가 아직 주류로 사용되기에는 준비가 되지 않았다고 결정했습니다. 우리는 여전히 안나의 아카이브에서 가능한 경우 IPFS의 파일에 링크할 것이지만, 더 이상 자체적으로 호스팅하지 않으며, 다른 사람들이 IPFS를 사용하여 미러링하는 것을 권장하지 않습니다. 컬렉션 보존을 돕고 싶다면 토렌트 페이지를 참조하세요."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>요약:</strong> 전 세계 거의 모든 ISBN을 포함하는 수천만 개의 WorldCat metadata 기록에 대한 판본 및 소장품 데이터를 공개합니다. 이 공개 자료는 소수의 기관에만 소장된 약 2천만 권의 책에 대한 데이터를 포함하며, 이는 아직 '안나의 아카이브'에 포함되지 않은 자료입니다.<br> <br>\n"
+"    이제 우리는 희귀 도서를 기록하고 영원히 보존하기 위한 할 일 목록을 가지고 있습니다. 이 자료는 <a %(worldcat)s>토렌트</a>로 제공됩니다.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "배경"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "'안나의 아카이브'는 인류의 글을 보존하려는 사명을 가지고 있습니다. 전 세계적으로 유통되어 있는 토렌트에 5천3백만 권의 책이 있지만, 우리는 이제 중요한 질문들에 대한 답을 얻기 시작했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. 지금까지 출판된 책의 수는 얼마인가요?<br>\n"
+"  2. 아카이브에 보존된 출판된 책의 비율은 얼마인가요?<br>\n"
+"  3. 우선적으로 보존해야 할 책은 무엇인가요?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023년 10월, 우리는 거의 모든 WorldCat에 기록된 책에 대한 metadata를 포함하는 <a %(blog)s>13억 WorldCat 스크레이프</a>를 공개했습니다. 이 스크레이프는 첫 번째 질문에 대한 답을 제공했습니다. 이후 우리는 <a %(blog_2)s>데이터 과학 및 시각화 대회</a>를 개최하여 두 번째 질문에 대한 이해를 도왔습니다(우리는 약 10-20%%의 보존율을 보유하고 있습니다)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCat 데이터셋에는 13억 개의 metadata 기록이 있지만, 판본과 소장품에 대한 정보는 없습니다. 소장품 데이터는 전 세계 어느 도서관이 특정 책의 사본을 소장하고 있는지, 가장 중요한 위치가 어디에 있는지를 알려줍니다. 판본 정보는 동일한 작품의 중복 기록을 제거할 수 있게 하여 유용합니다. 이번 자료 공개는 판본 및 소장품 데이터에 중점을 두고 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "기존 WorldCat metadata와 새로운 소장품 정보를 결합함으로써, 우리는 드디어 희귀 도서를 기록하고 보존할 할 일 목록을 만들 수 있습니다!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "기술 설명"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "이전에 공개된 WorldCat 스크레이프에는 수억 권의 개별 책에 대한 자세한 metadata 기록이 \"OCLC 번호\"에 의해 색인되어 있습니다. 2023년 이후, WorldCat은 대량 접근 및 스크레이핑에 대해 상당히 더 보호되었으며 - 이제 모든 페이지와 API 엔드포인트에서 CloudFlare를 사용합니다. 이는 우리의 작업을 더 어렵게 만들었지만, 우리는 낙담하지 않았습니다! OCLC 번호의 목록을 필터하고 우선순위를 정하다가, 우리는 판본 및 소장품 기록을 신중히 스크레이핑할 방법이 필요했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "우선, 우리는 ISBN이 정의된 기록으로 스크레이프를 제한했습니다. 이는 1970년대에 ISBN이 채택되기 전에 출판된 책을 제외하지만, 검색 영역을 13억 개에서 보다 현실적인 1억7천만 개로 줄입니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat의 소장품 데이터 API 엔드포인트는 \"한 판본\" 또는 \"모든 판본\"에 대해 쿼리할 수 있습니다. 우리는 희귀 작품에 가장 중점을 두기 때문에, \"모든 판본\"에 대한 소장품 데이터를 수집하는 것으로 충분합니다. 또한 동일한 작품의 판본을 대표하는 OCLC 번호에 대한 데이터를 사용하거나, \"판본 클러스터\"로 쿼리 수를 줄일 수 있습니다. 우리는 판본 클러스터의 일원으로부터 하나의 소장품 데이터를 쿼리하면 되며, \"모든 판본\" 파라미터를 설정합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "처음에는 <code>search_editions</code> 엔드포인트를 스크레이핑하여 이러한 판본 클러스터를 발견하기 시작했습니다. 이는 https://search.worldcat.org/formats-editions/{oclc_number}의 정보에 해당합니다. 우리는 이 엔드포인트가 효율적으로 스크레이핑할 수 없게 되기 전에 7천1백만 개의 OCLC 번호에서 판본 데이터를 수집했습니다. <code>search_editions</code> 엔드포인트는 우리가 이전에 보았던 <code>briefRecords</code> 형식으로 정보를 반환하였으며, 판본 클러스터의 각 구성원에 대해 하나씩 항목을 포함하고 있습니다. 이러한 기록은 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>라는 행을 포함하는 릴리스에 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "우리가 발견한 판본 클러스터는 소장품 쿼리 수를 크게 줄여주었지만, 완전하지는 않았습니다. 우리는 동일한 작품을 나타내는 OCLC 번호를 중복 제거할 새로운 방법이 필요했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "초기 WorldCat 스크레이프를 더 탐색한 후, 우리는 ISBN을 기반으로 한 방법을 고안했습니다. 한 개의 WorldCat 기록이 여러 ISBN을 나열할 수 있고, 한 개의 ISBN이 서로 다른 OCLC 번호를 가진 여러 WorldCat 기록에 연결될 수 있음을 유의해야 합니다. 때로는 같은 ISBN을 가진 WorldCat 기록이 분명히 서로 다른 책을 나타내기도 합니다(제목, 저자 등으로). 이 중복되고 겹치는 정보를 이해하기 위해, 우리는 ISBN에서 OCLC 번호로의 맵을 만들었고, 그 후 Levenshtein 유사성이 80%를 넘는 동일한 ISBN과 유사한 제목을 가진 모든 기록을 병합했습니다. 이는 각각의 ISBN-제목 쌍에 대해 하나의 OCLC 번호를 스크레이핑할 수 있게 했습니다. 우리는 이전에 발견된 판본 클러스터를 기반으로 스크레이프할 소장 정보의 목록을 더 줄였고(동일한 판본 클러스터 내의 OCLC 번호는 병합됨), 초기 WorldCat 스크레이프에서 일부 기록에 존재하는 \"다른 포맷\" 필드를 기반으로 하여 1억7천만 권의 초기 기록에서 7천만 권의 기록으로 소장품 스크레이프를 시작했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "첫 번째로 스크레이프한 엔드포인트는 \"search_holdings_summary\" 엔드포인트였습니다. 우리는 이러한 쿼리를 \"모든 판본\" 파라미터를 설정하여 수행했습니다. 이 쿼리는 OCLC 번호에 대한 소장 수와 판본에 대한 정보를 반환하였습니다. 이러한 기록은 <code>search_holdings_summary_all_editions</code> 유형으로 릴리스에 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "요약 엔드포인트는 책의 사본을 소장한 도서관의 총 수를 제공했으며, 이는 희귀 도서에 대한 실제 소장품 엔드포인트의 쿼리의 우선순위를 정할 수 있도록 했습니다. 이후 우리는 각 도서를 소장한 도서관에 대한 정보를 반환하는 <code>search_holdings</code> 엔드포인트를 쿼리했습니다. 이러한 기록은 <code>search_holdings_all_editions_response</code> 유형으로 릴리스에 있습니다. 소장 목록은 도서관 ID에 해당하며, 이는 <code>\"other_meta_type\":\"library\"</code> 기록에 명시되어 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "우리는 먼저 열 개 이하의 도서관에 소장된 도서에 대해 <code>search_holdings</code> 엔드포인트를 쿼리하는 데 집중했습니다. 소장품 엔드포인트의 제약으로 인해 대부분의 응답은 처음 열 개의 결과로 제한되었지만, 희귀 도서를 식별하는 우리의 목표에는 큰 문제가 되지 않았습니다. 필요 시에는 쿼리의 위치 파라미터를 변경하여 더 많은 결과를 얻을 수 있습니다. 가끔 두 소장품 엔드포인트는 'totalHoldingCount' 숫자에 대해 크게 다른 정보를 제공하기도 했습니다. 이러한 경우, 우리는 한 쪽 혹은 양쪽 엔드포인트를 다시 스크레이핑하여 상당히 달랐던 기록을 개선할 수 있었습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code> 유형의 기록은 <code>search_holdings</code> 엔드포인트 응답의 품질에 해당합니다. <code>general</code> 기록은 가장 완전하며, <code>syndicated</code> 기록은 \"추천\" 도서관 세트로 제한되어 있습니다. <code>null</code>은 엔드포인트가 제한되기 전 수집된 기록에 해당하며, <code>general</code>으로 간주될 수 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "전체적으로, 이 릴리스에는 7천1백만 개의 OCLC 번호에 대한 소장 수 정보와, 열 개 이하의 도서관에 소장된 책의 대부분을 대표하는 5천만 개의 OCLC 번호에 대한 소장 정보가 포함되어 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "희귀 서적 식별하기"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "수천만 개의 OCLC 번호/ISBN에 대한 보유 수 및 위치를 보유하고 있지만, 진정으로 희귀한 책을 식별하는 것은 단지 가장 적게 보유된 항목을 정렬하는 것만큼 간단하지 않습니다. OCLC 데이터베이스에는 불완전하고 부정확하며 중복된 기록이 많아 이 작업이 어렵습니다. 고품질의 희귀서를 식별하기 위해 우리는 다음의 휴리스틱을 사용했습니다. 다른 Anna’s Archive 메타데이터 컬렉션 간의 간편한 비교를 가능하게 하기 위해 이 분석에서 ISBN을 주요 키로 사용했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* <em>X</em>이라는 “totalHoldingCount”를 두 보유 종단점 모두에서 제공한 모든 OCLC 번호를 취하며, 여기서 <em>X</em>은 최대 10입니다. 이는 도서관에 실제로 존재할 가능성이 높은 더 높은 품질의 기록을 위한 필터를 제공합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "양쪽 종단점에서 “totalHoldingCount” 1을 반환한 800만 OCLC 번호 중:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* %%가 1단계<br>\n"
+"      * <strong>1단계 기록의 단 1.8%%%만이 Anna’s Archive에 포함되어 있습니다!</strong><br>\n"
+"  * %%가 2단계<br>\n"
+"      * <strong>2단계 기록의 단 2.3%%%만이 Anna’s Archive에 포함되어 있습니다!</strong><br>\n"
+"  * %%가 3단계 – 잘못된 긍정 희귀서일 수 있음<br>\n"
+"      * <strong>3단계 기록의 4.8%%%가 Anna’s Archive에 포함되어 다른 카테고리보다 더 높습니다.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "모든 보유 수 범위에 대해 이를 반복하여 희귀 서적의 정렬 목록을 얻을 수 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "희귀 서적은 어디에 보관되어 있을까요?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "희귀 서적이 어디에 보관되어 있는지, 그들 간의 공통점을 확인하기 위해 목록을 볼 수 있습니다. 단일 도서관에서만 보관되는 1단계 책의 경우 가장 일반적인 도서관은 다음과 같습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "이 목록에서 많은 국립 및 학문적 도서관을 발견할 수 있습니다. 많은 \"희귀서적\"은 박사 학위 논문으로, 스웨덴과 같은 일부 국가에서는 ISBN을 필수적으로 갖추어야 합니다. 보존이 중요하지만, 국립 도서관은 보통 박사 학위 논문을 무료로 제공하는 데 있어 좋은 역할을 합니다. Anna’s Archive에 추가할 최고의 책을 우선시하기 위해 추가 필터링이 필요합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "미래 방향"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "우리는 데이터를 수집하고 정리하는 어려운 작업을 완료했지만, 분석은 이제 막 시작되었습니다. 진정으로 희귀한 도서를 찾기 위해 더 많은 작업이 필요합니다. <a %(worldcat)s>토렌트</a>를 받아서 데이터베이스에 덤프하고 우리를 도와주세요! 최고의 프로젝트에는 평생 멤버십을 제공합니다. 더 나아가, 희귀서를 스캔하여 영원히 보존하는 노력을 상상하고 있으며, 이에 대한 금전적 보상을 제공할 수도 있습니다. 많은 관심 부탁드립니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "감사합니다"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "다시 한번, OCLC 팀에게 감사드립니다. 귀하는 가장 크고 가치 있는 메타데이터 수집 중 하나를 생성하셨습니다. 우리의 노력과 결합하여 이 책들이 영원히 보존될 수 있도록 확실히 할 수 있습니다. WorldCat에 대한 심도 있는 지식을 가진 사람이 우리의 방법이나 이 또는 다른 <a %(oclc)s>데이터세트</a>에 대한 해석에 대해 의견이 있으면 연락해 주세요."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6556,4 +6616,3 @@ msgstr "다음"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 세계 최대의 오픈 소스 오픈 데이터 라이브러리. Mirrors Scihub, Libgen, Zlib 등."
-

@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-26 00:23+0000\n"
+"PO-Revision-Date: 2025-09-26 00:23+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "طلب خاطئ. زُرْ %(websites)s."
 
@@ -3200,8 +3217,9 @@ msgstr "يرجى ملاحظة أن هذا الموقع هو مجرد مدونة.
 msgid "blog.index.heading"
 msgstr "منشورات المدونة"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "إصدار طبعات ومحتويات Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3215,101 +3233,144 @@ msgstr "وضع 5,998,794 كتابًا على IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "تحذير: تم إهمال هذه التدوينة. لقد قررنا أن IPFS ليست جاهزة بعد للوقت الرئيسي. سنظل نربط الملفات على IPFS من رَبيدةُ آنّا عندما يكون ذلك ممكنًا، لكننا لن نستضيفها بأنفسنا بعد الآن، ولا نوصي الآخرين بعكسها باستخدام IPFS. يرجى الاطلاع على صفحة التورنت الخاصة بنا إذا كنت تريد المساعدة في الحفاظ على مجموعتنا."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>باختصار:</strong> نحن بصدد إصدار بيانات الطبعات والمحتويات لعشرات الملايين من سجلات metadata في WorldCat، تمثل تقريباً جميع أرقام ISBN المسجلة في WorldCat. يتضمن هذا الإصدار بيانات عن حوالي 20 مليون كتاب نعتقد أنها موجودة في عدد قليل من المؤسسات حول العالم ولم تُسجل بعد في رَبيدةُ آنّا.<br> <br>\n"
+"الآن لدينا قائمة المهام الخاصة بنا للكتب النادرة التي يجب أرشفتها وضمان الحفاظ عليها للأبد. يتوفر هذا الإصدار كتورنت <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "خلفية"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "تسعى رَبيدةُ آنّا إلى الحفاظ على اللغة المكتوبة للبشرية. في حين أن هناك حوالي 53 مليون كتاب موزعة في تورنتاتنا حول العالم، نحن فقط نبدأ في الحصول على إجابات للأسئلة الرئيسية:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. كم عدد الكتب التي تم نشرها على الإطلاق؟<br>\n"
+"2. ما هي نسبة الكتب المنشورة التي تم الحفاظ عليها في الأرشيف؟<br>\n"
+"3. ما هي الكتب التي ينبغي علينا استثمار الوقت والجهد في الحفاظ عليها أولاً؟"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "في أكتوبر 2023، أصدرنا <a %(blog)s>ملخص 1.3B WorldCat</a>، الذي يشمل metadata حول معظم الكتب المسجلة في WorldCat. هذا الملخص قدم لنا الإجابة على السؤال الأول. ثم أجرينا <a %(blog_2)s>مسابقات علوم البيانات والتصور</a>، والتي ساعدتنا في فهم السؤال الثاني (لدينا حوالي 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "بينما تحتوي مجموعة بيانات WorldCat على 1.3B سجل metadata، إلا أنها تفتقر إلى معلومات حول الطبعات والمحتويات. بيانات المحتويات تخبرنا بعدد المكتبات حول العالم التي تمتلك نسخة من كتاب معين، والأهم من ذلك، أين توجد هذه الكتب. معلومات الطبعات مفيدة أيضًا لأنها تسمح لنا بإزالة السجلات المكررة التي تعود لنفس العمل الأساسي. تركز بيانات الطبعات والمحتويات هذه وعليها يتمحور هذا الإصدار."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "من خلال جمع ال metadata السابقة في WorldCat مع المعلومات الجديدة حول المحتويات، يمكننا أخيراً إنشاء قائمة المهام الخاصة بالكتب النادرة لأرشفتها والحفاظ عليها!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "الوصف التقني"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "تحتوي scrapers السابقة لـ WorldCat على سجلات metadata مفصلة لمئات الملايين من الكتب الفردية، مفهرسة بأرقام \"OCLC\". نظرًا لأن WorldCat أصبح أكثر حماية بشكل كبير ضد الوصول بالجملة والسحب - فهم الآن يستخدمون CloudFlare على جميع الصفحات ونقاط الوصول الخاصة بـ API. بالرغم من أن هذا جعل مهامنا أكثر صعوبة، لم نستسلم! كنا بحاجة فقط إلى طريقة لتصفية وترتيب قائمة أرقام OCLC بعناية قبل السحب بعناية لسجلات الطبعات والمحتويات."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "أولاً، حصرنا السحب على السجلات ذات رقم ISBN محدد. وبينما يستثني ذلك الكتب المنشورة قبل اعتماد ISBN في السبعينيات، فإن ذلك يقلل من مجال البحث من 1.3B إلى 170M سجلاً أكثر واقعية."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "يمكن الإستعلام عن نقاط وصول API لبيانات المحتويات في WorldCat لـ “إصدار واحد” أو “جميع الإصدارات”. منذ أن كنا نهتم في الغالب بالأعمال النادرة (وأقل بالإصدارات الفردية لتلك الأعمال)، فإن الحصول على بيانات المحتويات لـ “جميع الإصدارات” كافٍ. يمكننا أيضًا استخدام بيانات حول أي أرقام OCLC تمثل إصدارات لذات العمل، أو “مجموعات الإصدارات”، للحد من عدد الاستعلامات بشكل أكبر. نحن بحاجة فقط للجعل الاستعلام عن بيانات المحتويات من عضو واحد في مجموعة الإصدارات، مع تعيين المعلمة \"جميع الإصدارات\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "بدأنا بسحب نقطة النهاية <code>search_editions</code> لاكتشاف مجموعات هذه الإصدارات. يتوافق هذا مع المعلومات على https://search.worldcat.org/formats-editions/{oclc_number}. جمعنا بيانات الإصدارات من 71M رقم OCLC قبل أن تصبح النقطة محميّة بشكل كبير لدرجة تمنع السحب بكفاءة. أعادت نقطة النهاية <code>search_editions</code> معلوماتًا بصيغة <code>briefRecords</code> التي رأيناها من قبل، مع مدخل لكل عضو في مجموعة الإصدارات. توجد هذه السجلات في الإصدار مع أسطر تحتوي على <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "سمحت لنا مجموعات الإصدارات التي اكتشفناها بتقليل عدد استعلامات المحتويات بشكل كبير، لكنها كانت غير مكتملة. كنا بحاجة إلى طريقة جديدة لإزالة ازدواجية أرقام OCLC التي تمثل نفس العمل."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "بعد استكشاف الـ scrape الأولى لـ WorldCat أكثر، وضعنا طريقة تعتمد على الأرقام الدولية الموحدة للكتاب (ISBN). من المهم ملاحظة أن السجل الواحد في WorldCat يمكنه أن يُدرج عدة أرقام ISBN، ويمكن أن يكون الرقم العالمي الموحد (ISBN) الواحد مرتبطًا بعدة سجلات في WorldCat بأرقام OCLC مختلفة. أحيانًا، تمثل سجلات WorldCat برقم ISBN واحد كتبًا مختلفة بوضوح (حسب العنوان، المؤلف، إلخ). لفهم هذه المعلومات المتداخلة والمكررة، أنشأنا خريطة من الرقم العالمي الموحد (ISBN) إلى أرقام OCLC، ثم جمعنا جميع السجلات التي تحمل نفس ISBN والعناوين المتشابهة، والتي تم تحديدها بتشابه Levenshtein بمقدار >80%%. أتاح لنا هذا اختيار رقم OCLC واحد للسحب لكل زوج عنوان ISBN. واصلنا تقليص قائمة معلومات المحتويات التي يمكن سحبها بناءً على مجموعات الإصدارات المكتشفة سابقًا (تم دمج أرقام OCLC ضمن نفس مجموعة الإصدارات) وبناءً على حقل \"صيغات أخرى\" الذي ظهر في بعض السجلات أثناء السحب الأول لـ WorldCat. بدأنا بسحب معلومات المحتويات بقائمة من 70 مليون سجل، نزولًا من 170 مليون في البداية."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "كانت نقطة النهاية الأولى التي سحبناها هي \"search_holdings_summary\". أجرينا هذه الاستعلامات مع تعيين معلمة \"جميع الإصدارات\". أعادت هذه العملية معلومات حول عدد المحتويات والإصدارات الخاصة برقم OCLC. هذه السجلات موجودة في الإصدار بنوع <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "وفرت لنا نقطة النهاية لإنشاء ملخص العدد الإجمالي للمكتبات التي تمتلك نسخة من الكتاب، مما أتاح لنا ترتيب استعلامات نقطة النهاية الفعلية للمحتويات للكتب النادرة. قمنا بعد ذلك باستعلام نقطة النهاية <code>search_holdings</code>، والتي تعيد معلومات حول المكتبات التي تحتفظ بكل كتاب. توجد هذه السجلات في الإصدار بنوع <code>search_holdings_all_editions_response</code>. تتوافق قائمة المحتويات مع معرفات المكتبات المحددة في السجلات <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "ركزنا على استعلام نقطة النهاية <code>search_holdings</code> للكتب المحتفظ بها في عشر مكتبات أو أقل أولاً. بسبب القيود على نقطة نهاية المحتويات، كانت معظم الاستجابات محدودة بالنتائج العشر الأولى، لكن هذا لا يهم كثيرًا لهدفنا في تحديد الكتب النادرة. يمكن الحصول على المزيد من النتائج عن طريق تغيير معلمات الموقع في الاستعلام، إذا لزم الأمر. أحيانًا، كانت نقطتا نهاية المحتويات تقدمان معلومات مختلفة بشكل كبير لرقم “totalHoldingCount”. قمنا بإعادة سحب إحدى نقطتي النهاية أو كليهما عند حدوث ذلك وتمكنا من تحسين معظم السجلات ذات الأعداد المتباينة اختلافاً كبيرًا."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "السجلات من النوع <code>search_holdings_all_editions_response_type</code> تتوافق مع جودة استجابة نقطة النهاية <code>search_holdings</code>. السجلات <code>general</code> هي الأكثر اكتمالًا، بينما السجلات <code>syndicated</code> محدودة بمجموعة من المكتبات \"المختارة\". <code>null</code> تتوافق مع السجلات التي جمعت قبل أن تكون نقطة النهاية محدودة، ويمكن اعتبارها <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "إجمالاً، يحتوي هذا الإصدار على معلومات عن عدد المحتويات لـ 71 مليون أرقام OCLC، ومعلومات المحتويات لـ 50 مليون رقم OCLC، تمثل الغالبية العظمى من الكتب المحفوظة في عشر مكتبات أو أقل."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "التعرف على الكتب النادرة"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "بينما لدينا أعداد ومواقع للعديد من ملايين أرقام OCLC / ISBN، فإن التعرف على الكتب النادرة الحقيقية ليس بالبساطة كفرز العناصر الأقل تواجدًا. يحتوي قاعدة بيانات OCLC على عدد كبير من السجلات غير المكتملة وغير الدقيقة والمكررة التي تجعل هذه المهمة صعبة. للتعرف على الكتب النادرة عالية الجودة، استخدمنا الأساليب التالية. استخدمنا ISBN كمفتاح أساسي في هذا التحليل لتمكين المقارنات السهلة بين مجموعة metadata الأخرى لـرَبيدةُ آنّا."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* أخذ جميع أرقام OCLC حيث أعطت كلتا نقطتي الاحتفاظ \"totalHoldingCount\" من <em>X</em>، حيث أن <em>X</em> لا تتجاوز العشرة. هذا يعمل على تصفية السجلات عالية الجودة مع معلومات الاحتفاظ المتوافقة التي من المحتمل أن توجد فعليًا في مكتبة."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "من بين 8 ملايين رقم OCLC حيث أرجعت كلتا النقطتين \"totalHoldingCount\" منها 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% في المستوى 1<br>\n"
+"      * <strong>فقط 1.8%% من سجلات المستوى 1 موجودة في رَبيدةُ آنّا!</strong><br>\n"
+"  * 6%% في المستوى 2<br>\n"
+"      * <strong>فقط 2.3%% من سجلات المستوى 2 موجودة في رَبيدةُ آنّا!</strong><br>\n"
+"  * 35%% في المستوى 3 — قد تكون نتائج إيجابية كاذبة لكتب نادرة<br>\n"
+"      * <strong>4.8%% من سجلات المستوى 3 موجودة في رَبيدةُ آنّا، أعلى من الفئات الأخرى.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "يمكننا تكرار هذا لكل نطاق من أعداد الإمساك للحصول على قائمة مرتبة من الكتب النادرة."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "أين توجد الكتب النادرة؟"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "يمكننا النظر إلى قائمة الكتب النادرة لتحديد أين تقع، وأي أوجه تشابه بينها. بالنسبة للكتب من المستوى 1 التي توجد في مكتبة واحدة فقط، فإن المكتبات الأكثر شيوعًا هي:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "ستلاحظ وجود العديد من المكتبات الوطنية والأكاديمية في هذه القائمة. العديد من \"الكتب النادرة\" هي أطروحات الدكتوراه، والتي تتطلب الحصول على ISBN في بعض البلدان، مثل <a %(intra_kth_se)s>السويد</a>. بينما يعد الحفاظ عليها مهمًا، فإن المكتبات الوطنية عادةً ما تقوم بجهد جيد لجعل أطروحات الدكتوراه متاحة بشكل مجاني. سنحتاج إلى المزيد من التصفية لإيجاد الكتب الأفضل لإضافتها إلى رَبيدةُ آنّا."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "اتجاهات المستقبل"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "لقد أكملنا العمل الشاق لجمع وتنظيم هذه المجموعة، لكن التحليل قد بدأ للتو. نحن بحاجة إلى المزيد من العمل للعثور على الكتب النادرة الحقيقية. لذا احصل على <a %(worldcat)s>السيل</a>، اسقطه في قاعدة بيانات، وساعدنا! سنمنح عضويات مدى الحياة لأفضل المشاريع. على المدى الأطول، نتخيل جهدًا لمسح الكتب النادرة للحفاظ عليها إلى الأبد (ومن المحتمل أن نقدم مكافآت مالية حول ذلك). انتظرونا."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "شكرًا لكم"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "مرة أخرى، إلى فريق OCLC. لقد أنشأت واحدة من أكبر مجموعات metadata الأكثر قيمة. مع جهودنا المشتركة، يمكننا ضمان الحفاظ على هذه الكتب إلى الأبد. إذا كان لدى أي شخص معرفة عميقة بـ WorldCat تعليقات على طرقنا أو تفسيرنا لهذا أو غيره من <a %(oclc)s>datasets</a>، يرجى الاتصال بنا."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7485,4 +7546,3 @@ msgstr "التالي"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚&nbsp;أعظم مكتبة ذات بيانات مفتوحة في عالم.<br>⭐️ نُظهر ما في مجمع العلوم ومكتبة التَّكوين، وغيرهما الكثير."
-

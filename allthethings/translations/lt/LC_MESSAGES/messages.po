@@ -1,3 +1,21 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
+"1 : 2);\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Negaliojanti užklausa. Apsilankykite %(websites)s."
 
@@ -3092,8 +3110,9 @@ msgstr "Atkreipkite dėmesį, kad ši svetainė yra tik tinklaraštis. Čia talp
 msgid "blog.index.heading"
 msgstr "Tinklaraščio įrašai"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat leidimų ir laikymo vietų leidimas"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3107,101 +3126,144 @@ msgstr "5,998,794 knygų talpinimas IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Įspėjimas: šis tinklaraščio įrašas yra pasenęs. Nusprendėme, kad IPFS dar nėra pasirengęs plačiam naudojimui. Vis dar nuorodų į failus IPFS iš Annos Archyvo, kai įmanoma, bet nebepriglobosime jų patys ir nerekomenduojame kitiems atkartoti naudojant IPFS. Prašome peržiūrėti mūsų Torrents puslapį, jei norite padėti išsaugoti mūsų kolekciją."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Santrauka:</strong> mes išleidžiame leidimų ir laikymo vietų duomenis, susijusius su dešimtimis milijonų WorldCat metadata įrašų, atstovaujančių beveik visus ISBN, įrašytus WorldCat. Šis leidimas apima duomenis apie ~20M knygų, kurias, tikime, turi nedidelis institucijų skaičius visame pasaulyje ir dar nėra „Anos archyve“.<br> <br>\n"
+"    Dabar turime savo užduočių sąrašą retų knygų, kurias reikia archyvuoti ir užtikrinti jų išsaugojimą amžinybei. Šis leidimas pasiekiamas kaip <a %(worldcat)s>torrentas</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Pagrindinė informacija"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "„Anos archyvas“ siekia išsaugoti žmonijos rašytinę kalbą. Nors mūsų torrentuose visame pasaulyje yra išplatinta 53M knygų, mes tik pradedame gauti atsakymus į pagrindinius klausimus:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Kiek knygų yra kada nors išleista?<br>\n"
+"  2. Kokia procentinė dalis išleistų knygų yra išsaugota archyve?<br>\n"
+"  3. Kurias knygas turėtume skirti laiką ir pastangas išsaugoti pirmiausia?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023 m. spalį išleidome <a %(blog)s>1,3B WorldCat duomenų rinkimą</a>, kuriame yra metaduomenys apie beveik visas WorldCat įrašytas knygas. Šis duomenų rinkinys davė atsakymą į pirmą klausimą. Tuomet rengėme <a %(blog_2)s>duomenų mokslo ir vizualizacijos konkursus</a>, kurie padėjo suprasti antrąjį klausimą (mes turime apie 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Nors WorldCat duomenų rinkinyje yra 1,3B metadata įrašų, jame trūksta informacijos apie leidimus ir laikymo vietas. Laikymo vietų duomenys leidžia sužinoti, kiek bibliotekų visame pasaulyje turi tam tikros knygos kopiją, ir svarbiausia, kur tos knygos yra. Leidimo informacija taip pat yra naudinga, nes ji leidžia sumenkinti įrašus, priklausančius tai pačiai pagrindinei veikalui. Leidimų ir laikymo vietų duomenys yra šio leidimo dėmesio centras."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Sujungus ankstesnius WorldCat metaduomenis su naujais laikymo vietų duomenimis, galiausiai galime sukurti užduočių sąrašą retų knygų, kurias reikia archyvuoti ir išsaugoti!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Techninis aprašymas"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Anksčiau išleistas WorldCat duomenų rinkinys turi išsamius metadata įrašus iš šimtų milijonų individualių knygų, registruotų pagal jų „OCLC numerį“. Nuo 2023 m. WorldCat tapo žymiai labiau apsaugotas nuo masinio prieigos ir rinkimo - jie dabar naudoja „CloudFlare“ visose puslapiuose ir API taškuose. Nors tai apsunkino mūsų užduotis, tai mūsų neatbaidė! Tiesiog reikėjo rasti būdą, kaip filtruoti ir prioritetizuoti OCLC numerių sąrašą prieš kruopščiai rinkdami leidimų ir laikymo vietų įrašus."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Pirmiausia ribojome rinkimą prie įrašų su apibrėžtu ISBN. Nors tai neapima knygų, išleistų iki 1970-ųjų, kai buvo priimti ISBN, tai sumažina paieškos erdvę nuo 1,3B iki labiau reališko 170M įrašų."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat laikymo vietų duomenų API taškuose galima užduoti klausimus apie „vieną leidimą“ arba „visus leidimus“. Kadangi mus labiausiai domina reti darbai (ir mažiau apie individualius to darbo leidimus), laikymo vietų duomenų kaupimas „visi leidimai“ yra pakankamas. Mes taip pat galime naudoti duomenis apie tai, kurie OCLC numeriai atstovauja to paties darbo leidimams, arba „leidimų klasterius“, siekiant dar labiau sumažinti užklausų skaičių. Turime tik atlikti laikymo vietų duomenų užklausą iš vieno leidimo klasterio nario, su nustatytu „visi leidimai“ parametru."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Pradėjome rinkti <code>search_editions</code> tašką, kad surastume šiuos leidimų klasterius. Tai atitinka informaciją adresu https://search.worldcat.org/formats-editions/{oclc_number}. Surinkome 71M OCLC numerių leidimų duomenis prieš tai, kai taškas tapo per daug apsaugotas efektyviai rinkti. <code>search_editions</code> taškas pateikė informaciją <code>briefRecords</code> formatu, kurį matėme anksčiau, su viena įrašu kiekvienam leidimo klasterio nariui. Šie įrašai pateikiami leidime su eilutėmis, kurių <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Aptikti leidimų klasteriai leido žymiai sumažinti laikymo vietų užklausų skaičių, tačiau tai buvo neišsamus. Reikėjo naujo būdo sumažinti OCLC numerius, atstovaujančius tą patį darbą."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Po pradinio WorldCat rinkimo daugiau analizavimo, sukūrėme metodą, pagrįstą ISBN. Svarbu pažymėti, kad vienas WorldCat įrašas gali sąrašuoti kelis ISBN ir vienas ISBN gali būti susietas su keliais WorldCat įrašais su skirtingais OCLC numeriais. Kartais WorldCat įrašai su tokiu pačiu ISBN atstovauja akivaizdžiai skirtingas knygas (pagal pavadinimą, autorių ir kt.). Siekdami susigaudyti šiose dubliuotose ir persidengiančiose informacijoje, sukūrėme žemėlapį nuo ISBN iki OCLC numerių, tada sutraukėme visus įrašus su tuo pačiu ISBN ir panašiais pavadinimais, nustatytais pagal Levenshtein 'panašumą >80%%'. Tai leido pasirinkti vieną OCLC numerį kiekvienai ISBN-pavadinimo porai. Toliau sumažinome laikymo vietos informacijos, kurią reikia surinkti, sąrašą, remiantis anksčiau aptiktais leidimų klasteriais (OCLC numeriai to paties leidimo klasteryje buvo sujungti), ir pagal „kitų formatų“ lauką, kuris buvo pateiktas kai kuriuose įrašuose iš pradinio WorldCat rinkimo. Pradėjome laikymo vietų rinkimą sąrašu, kurį sudarė 70M įrašai, mažinant nuo pradinių 170M."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Pirmasis taškas, kurį rinkome, buvo \"search_holdings_summary\" taškas. Šiuos užklausimus atlikome su nustatytu „visi leidimai“ parametru. Tai grąžino informaciją apie leidinių ir laikymo vietų skaičių OCLC numeriui. Šie įrašai pateikti leidime su tipu <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Santraukos taškas pateikė bendrą skaičių bibliotekų, kurios turi knygos kopiją, tai leido mums prioritizuoti faktinės laikymo vietų taško, skirto retoms knygoms, užklausas. Tada užklausėme <code>search_holdings</code> tašką, kuris pateikia informaciją apie bibliotekas, kurios turi kiekvieną knygą. Šie įrašai pateikti leidime su tipu <code>search_holdings_all_editions_response</code>. Laikymo vietų sąrašas atitinka bibliotekos id, kurie yra nurodyti <code>\"other_meta_type\":\"library\"</code> įrašuose."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Pirma, skyrėme dėmesį <code>search_holdings</code> taško užklausoms knygoms, kurios yra laikomos dešimtyje arba mažiau bibliotekų. Dėl ribojimų laikymo vietų taške, dauguma atsakymų buvo apriboti iki dešimties rezultatų, bet tai mažiau svarbu mūsų tikslui identifikuoti retas knygas. Norint gauti daugiau rezultatų, galima pakeisti vietovės parametrus užklausoje, jei reikia. Kartais du laikymo vietų taškai pateikė visiškai skirtingą informaciją apie „totalHoldingCount“ skaičių. Perkombinome vieną arba abu taškus, kai tai įvyko, ir sugebėjome pagerinti daugumą įrašų, kurių skaičius žymiai nesutapo."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Įrašai su tipu <code>search_holdings_all_editions_response_type</code> atitinka <code>search_holdings</code> taško atsakymo kokybę. <code>general</code> įrašai yra pilniausi, o <code>syndicated</code> įrašai apsiriboja „svarbiausių“ bibliotekų rinkiniais. <code>null</code> atitinka įrašus, surinktus prieš taško apribojimą, ir galima manyti, kad yra <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Iš viso šis leidimas apima laikymo vietų skaičiaus informaciją apie 71M OCLC numerius ir laikymo informacija apie 50M OCLC numerių, atstovaujančių daugumą knygų, laikomų dešimtyje arba mažiau bibliotekų."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Nustatyti retas knygas"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Nors turime dešimčių milijonų OCLC numerių/ISBN vietas ir kiekį, tikrai retas knygas atpažinti nėra taip paprasta kaip surūšiuoti pagal mažiausiai laikomus objektus. OCLC duomenų bazėje yra daugybė nebaigtų, netikslių ir dublikatinių įrašų, kurie apsunkina šią užduotį. Norėdami nustatyti aukštos kokybės retas knygas, naudojome šią metodiką. Savo analizėje naudojome ISBN kaip pagrindinį raktą, kuriuo galima lengviau palyginti kitas Anos archyvo metadata kolekcijas."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Paimkite visus OCLC numerius, kurių abu saugojimo galai davė „totalHoldingCount“ <em>X</em>, kur <em>X</em> yra daugiausia dešimt. Tai filtruoja aukštesnės kokybės įrašus su suderinta saugojimo informacija, kuri tikriausiai iš tikrųjų egzistuoja bibliotekoje."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Iš 8M OCLC numerių, kur abu galai grąžino „totalHoldingCount“ lygi 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% yra 1 lygio<br>\n"
+"      * <strong>Tik 1.8%% iš 1 lygio įrašų yra Anos archyve!</strong><br>\n"
+"  * 6%% yra 2 lygio<br>\n"
+"      * <strong>Tik 2.3%% iš 2 lygio įrašų yra Anos archyve!</strong><br>\n"
+"  * 35%% yra 3 lygio — gali būti netikros teigiamos retos knygos<br>\n"
+"      * <strong>4.8%% 3 lygio įrašų yra Anos archyve, daugiau nei kitų kategorijų.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Mes galime tai pakartoti kiekvienam saugojimo kiekio intervalui, kad gautume surūšiuotą retų knygų sąrašą."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kur laikomos retos knygos?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Galime peržiūrėti retų knygų sąrašą, kad nustatytume, kuriose vietose jos laikomos ir kokie yra tarp jų bendrumai. 1 lygio knygos, kurios laikomas tik vienoje bibliotekoje, dažniausiai yra šios bibliotekos:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Šiame sąraše pastebėsite daugybę nacionalinių ir akademinių bibliotekų. Daugelis „retų knygų“ yra doktorantūros disertacijos, kurioms kai kuriose šalyse, kaip <a %(intra_kth_se)s>Švedijoje</a>, būtinas ISBN. Nors svarbu jas išsaugoti, nacionalinės bibliotekos paprastai stengiasi, kad disertacijos būtų prieinamos nemokamai. Reikės tolesnio filtravimo, kad nustatytume geriausias knygas, kurias reikėtų pridėti į Anos archyvą."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Ateities veiklos kryptys"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Pavyko surinkti ir organizuoti šį duomenų rinkinį, tačiau analizė tik prasidėjo. Reikia daugiau padirbėti, kad rastume tikrai retas knygas. Tad parsisiųskite <a %(worldcat)s>torentą</a>, išsukite jį į duomenų bazę ir padėkite mums! Už geriausius projektus suteiksime narystę visam gyvenimui. Ilgesnėje perspektyvoje planuojame pastangas nuskenuoti retas knygas, kad jos būtų išsaugotos amžiams (galbūt skirsime pinigines premijas už tai). Sekite naujienas."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Dėkojame"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Dar kartą, OCLC komandai. Jūs sukūrėte vieną didžiausių ir vertingiausių metadata kolekcijų. Mūsų bendros pastangos gali užtikrinti, kad šios knygos būtų išsaugotos amžiams. Jei kas nors, geriau pažįstantis WorldCat, turi komentarų apie mūsų metodus ar šio ar kitų <a %(oclc)s>duomenų rinkinių</a> interpretaciją, prašome susisiekti."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7203,4 +7265,3 @@ msgstr "Kitas"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Didžiausia pasaulyje atvirųjų duomenų biblioteka.<br>⭐️ Atspindi Scihub, Libgen, Zlib ir ne tik."
-

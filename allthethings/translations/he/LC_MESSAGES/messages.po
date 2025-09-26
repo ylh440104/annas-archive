@@ -1,4 +1,21 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-26 00:26+0000\n"
+"PO-Revision-Date: 2025-09-26 00:26+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
+"n % 10 == 0) ? 2 : 3));\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "בקשה לא חוקית. בקר ב-%(websites)s."
 
@@ -3243,8 +3260,9 @@ msgstr "שימו לב שהאתר הזה הוא רק בלוג. אנחנו מאר�
 msgid "blog.index.heading"
 msgstr "פוסטים בבלוג"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "שחרור מהדורות והחזקות של Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3258,101 +3276,141 @@ msgstr "העלאת 5,998,794 ספרים ל-IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "אזהרה: פוסט הבלוג הזה הוצא משימוש. החלטנו ש-IPFS עדיין לא מוכן לשימוש רחב. עדיין נקשר לקבצים ב-IPFS מהארכיון של אנה כשאפשר, אבל לא נאחסן אותו בעצמנו יותר, וגם לא נמליץ לאחרים לשקף באמצעות IPFS. אנא ראו את דף הטורנטים שלנו אם אתם רוצים לעזור לשמר את האוסף שלנו."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>בקצרה:</strong> אנו משחררים נתוני מהדורות והחזקות עבור עשרות מיליונים של רשומות metadata של WorldCat, המייצגות כמעט את כל ה-ISBNים המתועדים ב-WorldCat. שחרור זה כולל נתונים על ~20 מיליון ספרים שאנו מאמינים שמוחזקים במוסדות מעטים ברחבי העולם ועדיין לא נמצאים בארכיון של אנה.<br> <br>\n"
+"כעת יש לנו רשימת TODO של ספרים נדירים לארכב ולוודא שהם יישמרו לנצח. שחרור זה זמין כ<a %(worldcat)s>טורנט</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "רקע"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "ארכיון של אנה נמצא במשימה לשמר את השפה הכתובה של האנושות. בעוד שיש 53 מיליון ספרים מופצים בטורנטים שלנו ברחבי העולם, אנחנו רק מתחילים לקבל תשובות לשאלות המרכזיות:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. כמה ספרים פורסמו אי פעם?<br> 2. איזה אחוז מהספרים שפורסמו נשמרו בארכיון?<br> 3. באילו ספרים עלינו להשקיע זמן ומאמץ בשימורם קודם?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "באוקטובר 2023, שחררנו את הגרידת <a %(blog)s>1.3 מיליארד WorldCat</a>, הכוללת metadata על כמעט כל הספרים המתועדים ב-WorldCat. גרידת זו נתנה לנו את התשובה לשאלה הראשונה. לאחר מכן אירחנו <a %(blog_2)s>תחרויות מדעי נתונים והדמייה</a>, שעזרו לנו להבין את השנייה (יש לנו כ-10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "למרות שלמאגר הנתונים של WorldCat יש 1.3 מיליארד רשומות metadata, הוא חסר מידע על מהדורות והחזקות. נתוני ההחזקות מספרים לנו כמה ספריות ברחבי העולם מחזיקות עותק של ספר נתון, והכי חשוב, היכן ממוקמות הספרים. מידע על מהדורות מועיל גם כן כי הוא מאפשר לנו להסיר כפילויות ברשומות השייכות לאותו עבודת בסיס. המידע על מהדורות והחזקות הוא המוקד של שחרור זה."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "על ידי שילוב ה- metadata הקודם של WorldCat עם המידע החדש על ההחזקות, נוכל סוף סוף ליצור רשימת TODO של ספרים נדירים לארכב ולשמר!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "תיאור טכני"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "גרידת WorldCat שפורסמה בעבר מכילה רשומות metadata מפורטות ממאות מיליוני ספרים בודדים, המסומנים לפי מספר \"OCLC\" שלהם. מאז 2023, WorldCat הפכה מוגנת באופן משמעותי יותר מפני גישה בכמויות גדולות וגרידת נתונים - הם משתמשים כעת ב-CloudFlare בעמודים ונקדם API שלהם. למרות שזה עשה את משימותינו לקשות יותר, לא נרתענו! פשוט היינו צריכים דרך לסנן ולהעדיף את רשימת מספרי OCLC לפני גרידת הנתונים של מהדורות והחזקות בזהירות."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "ראשית, הגבנו את הגרידה לרשומות עם ISBN מוגדר. בעוד שזה שולל ספרים שפורסמו לפני שאומצו ה-ISBNים בשנות ה-70, זה מצמצם את מרחב החיפוש מ-1.3 מיליארד ל-170 מיליון רשומות במציאות."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "ניתן לבצע שאילתות לנקדם ה-API לנתוני החזקות ב-WorldCat עבור \"מהדורה אחת\" או \"כל המהדורות\". כיוון שאנו מתעניינים בעיקר בעבודות נדירות (ופחות במהדורות בודדות של העבודה), איסוף נתוני ההחזקות עבור \"כל המהדורות\" מספיק. אנו יכולים גם להשתמש בנתונים על אילו מספרי OCLC מייצגים מהדורות של אותה עבודה, או \"אשכולות מהדורה\", כדי לצמצם את מספר השאילתות. עלינו לבצע שאילתה לנתוני ההחזקות מחבר אחד של אשכול מהדורה, עם הפרמטר \"כל המהדורות\" מוגדר."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "התחלנו על ידי גרידת נקדם <code>search_editions</code> כדי לגלות את אשכולות המהדורה האלה. זה תואם למידע בכתובת https://search.worldcat.org/formats-editions/{oclc_number}. אספנו נתוני מהדורות מ-71 מיליון מספרי OCLC לפני שהנקדם הפך מוגן מדי להגריד בצורה אפקטיבית. נקדם <code>search_editions</code> החזיר מידע בפורמט <code>briefRecords</code> שראינו בעבר, עם ערך אחד לכל חבר של אשכול המהדורה. רשומות אלה מופיעות בשחרור עם שורות המכילות <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "אשכולות המהדורות שגילינו אפשרו לנו להקטין משמעותית את מספר השאילתות על ההחזקות, אך הם לא היו שלמים. היינו צריכים דרך חדשה להסרת כפילויות ממספרי OCLC שייצגו את אותה עבודה."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "לאחר חקירת הגרידה הראשונית של WorldCat עוד יותר, פיתחנו שיטה המבוססת על ISBNים. חשוב לציין שרשומת WorldCat אחת יכולה לרשום מספר ISBNים, ו-ISBN אחד יכול להיות מקושר למספר רשומות WorldCat עם מספרי OCLC שונים. לפעמים, רשומות WorldCat עם אותו ISBN מייצגות ספרים שונים במובהק (על פי כותרת, מחבר וכו'). כדי להבין את המידע הכפול והמבלבל הזה, יצרנו מיפוי מ-ISBN למספרי OCLC, ואז קרסנו את כל הרשומות עם אותו ISBN וכותרת דומה, לפי מדד ל'ונשטיין מעל 80%%. זה אפשר לנו לבחור מספר OCLC אחד להגריד עבור כל זוג ISBN-כותרת. צמצמנו עוד את רשימת נתוני ההחזקות להגריד בהתבסס על אשכולות המהדורות שגילינו בעבר (מספרי OCLC בתוך אותו אשכול מהדורה קרסו) ובהתבסס על שדה \"פורמטים אחרים\" שנמצא בחלק מהרשומות מהגרידה הראשונית של WorldCat. התחלנו בהגרידת ההחזקות עם רשימת 70 מיליון רשומות, בהשוואה ל-170 מיליון בהתחלה."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "הנקדם הראשון שהגרדנו היה הנקדם \"search_holdings_summary\". ביצענו שאילתות אלה עם הפרמטר \"כל המהדורות\" מוגדר. זה החזיר מידע על מספר ההחזקות והמהדורות עבור מספר OCLC. רשומות אלו מופיעות בשחרור עם type <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "נקדם הסיכום נתן לנו את המספר הכולל של ספריות שמחזיקות עותק של הספר, מה שאפשר לנו להעדיף את השאילתות של נקדם ההחזקות האמיתי לספרים נדירים. לאחר מכן ביצענו שאילתות לנקדם <code>search_holdings</code>, שמחזיר מידע על הספריות שמחזיקות בכל ספר. רשומות אלו מופיעות בשחרור עם type <code>search_holdings_all_editions_response</code>. רשימת ההחזקות מתאימה למזהה ספריות, שצוינו ב<code>\"other_meta_type\":\"library\"</code> records."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "התמקדנו ביצירת שאילתות לנקדם <code>search_holdings</code> עבור ספרים שמוחזקים בעשר ספריות או פחות קודם. בגלל מגבלות על נקדם ההחזקות, רוב התגובות היו מוגבלות לעשרה התוצאות הראשונות, אך זה פחות משנה למטרתנו בזיהוי ספרים נדירים. ניתן להשיג תוצאות נוספות על ידי שינוי פרמטרי המיקום בשאילתה, אם צריך. במקרים מסוימים, שני נקדי ההחזקות נתנו מידע שונה לגמרי עבור מספר “totalHoldingCount”. ביצענו גרידה מחדש של אחד או שני הנקדי כאשר זה קרה והצלחנו לשפר את רוב הרשומות עם מספרים סותרים משמעותית."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "רשומות עם type <code>search_holdings_all_editions_response_type</code> מתאימות לאיכות תגובת הנקדם <code>search_holdings</code>. <code>general</code> records הם המלאים ביותר, בעוד <code>syndicated</code> records מוגבלים לקבוצה של ספריות \"מופיעות\". <code>null</code> מתאים לרשומות שנאספו לפני שהנקדם הוגבל, ויכולים להיחשב כ<code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "בסך הכל, שחרור זה מכיל מידע על מספר ההחזקות עבור 71 מיליון מספרי OCLC, ומידע על ההחזקות עבור 50 מיליון מספרי OCLC, המייצגים את רוב הספרים המוחזקים בעשר ספריות או פחות."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "זיהוי ספרים נדירים"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "למרות שיש לנו מאות מיליוני מספרים וכתובות עבור מספרי OCLC/ISBN, זיהוי ספרים נדירים באמת איננו פשוט כמו מיון למספר הפריטים המוחזקים הנמוכים ביותר. מאגר OCLC מכיל כמות גדולה של רשומות לא שלמות, לא מדויקות וכפולות, מה שמקשה על המשימה. כדי לזהות ספרים נדירים באיכות גבוהה, השתמשנו בהיוריסטיקות הבאות. השתמשנו ב-ISBN כמפתח ראשי בניתוח זה כדי לאפשר השוואה קלה בין אוספי המידע האחרים של ארכיון של אנה."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* קחו את כל מספרי ה-OCLC שבהם שני נקודות הקצה סיפקו \"totalHoldingCount\" של <em>X</em>, כאשר <em>X</em> הוא לכל היותר עשר. מסנן זה מסנן רשומות באיכות גבוהה יותר עם מידע מקביל להחזקות, שסביר להניח שקיימות בפועל בספרייה."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "מתוך 8 מיליון מספרי OCLC שבהם שני נקודות הקצה החזירו \"totalHoldingCount\" של 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% הם בדרגה 1<br>\n"
+"    * <strong>רק 1.8%% מהרשומות בדרגה 1 נמצאות בארכיון של אנה!</strong><br>\n"
+"\t* 6%% הם בדרגה 2<br>\n"
+"    * <strong>רק 2.3%% מהרשומות בדרגה 2 נמצאות בארכיון של אנה!</strong><br>\n"
+"\t* 35%% הם בדרגה 3 — ייתכן שהם ספרים נדירים חיוביים כוזבים<br>\n"
+"    * <strong>4.8%% מהרשומות בדרגה 3 נמצאות בארכיון של אנה, יותר מהמקטגוריות האחרות.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "ניתן לחזור על זה עבור כל טווח של מספרי החזקות כדי לקבל רשימה מסודרת של ספרים נדירים."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "היכן מחזיקים בספרים נדירים?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "ניתן להסתכל על רשימת הספרים הנדירים כדי לזהות היכן הם מוחזקים, וכן כל תכונות משותפות ביניהם. לספרים בדרגה 1 שמוחזקים רק בספרייה אחת, הספריות הנפוצות ביותר הן:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "תבחינו בהרבה ספריות לאומיות ואקדמיות ברשימה זו. רבים מה\"ספרים הנדירים\" הם עבודות דוקטורט, שבחלק מהמדינות, כמו <a %(intra_kth_se)s>שבדיה</a>, נדרש שיהיה להם ISBN. אף על פי שחשוב לשמור אותם, ספריות לאומיות בדרך כלל עושות עבודה טובה בהפיכת עבודות דוקטורט לזמינות חינם. נצטרך סינון נוסף כדי למצוא את הספרים הטובים ביותר להוספה לארכיון של אנה כעדיפות."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "כיווני עתיד"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "עשינו את העבודה הקשה לאסוף ולארגן את מערך הנתונים הזה, אך הניתוח רק התחיל. אנו צריכים עוד עבודה כדי למצוא באמת ספרים נדירים. אז השיגו את ה-<a %(worldcat)s>torrent</a>, הכניסו אותו למאגר נתונים, ותעזרו לנו! אנו נעביר חברות לכל החיים לפרויקטים הטובים ביותר. בטווח הארוך, אנו מדמיינים מאמץ לסרוק ספרים נדירים כדי לשמרם לנצח (וכנראה שיהיו בונוסים כספיים סביב זה). הישארו מעודכנים."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "תודה"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "עוד פעם, לצוות OCLC. יצרתם אחת מאוספי המידע והגיבובים החשובים ביותר. עם המאמצים המשולבים שלנו, אנו יכולים להבטיח שהספרים האלה ישמרו לנצח. אם יש לכם ידע מעמיק על WorldCat ויש לכם הערות על השיטות או הפרשנויות שלנו למערכים אלו או אחרים של <a %(oclc)s>Datasets</a>, אנא צרו קשר."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7521,4 +7579,3 @@ msgstr "הבא"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 הספרייה הגדולה בעולם בקוד פתוח ובנתונים פתוחים.<br>⭐️ משקפת את Scihub, Libgen, Zlib ועוד."
-

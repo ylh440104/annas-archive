@@ -101,16 +101,6 @@
 
     <table>
       <tbody>
-      <tr>
-        <td>
-          {% if dir_path != None and dir_path|length > 1 %}
-            <a class="!no-underline" href="{{ dir_path[-2].link }}">../</a>
-          {% endif %}
-        </td>
-        <td></td>
-        <td class="text-sm text-gray-500 px-4" t-msgid="page.codes.records_prefix">records</td>
-        <td class="text-sm text-gray-500 px-4" t-msgid="page.codes.records_codes">codes</td>
-      </tr>
       {% macro prefix_row_render(prefix_row) %}
         <tr>
           <td class="break-all"><a href="{{ prefix_row.link }}">
@@ -129,20 +119,40 @@
       {% endmacro %}
 
       {% if prefix_label == '' %}
+        <tr><td class="pt-4 text-sm font-bold">Most interesting codes<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
+        {% for prefix_row_label in INTERESTING_LABELS %}
+          {% for prefix_row in prefix_rows %}
+            {% if prefix_row.label == prefix_row_label %}
+              {{ prefix_row_render(prefix_row) }}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+
         {% set magic_number = 10000 %}
+        <tr><td class="pt-4 text-sm font-bold">More than {{ magic_number | numberformat }} records<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
         {% for prefix_row in prefix_rows %}
-          {% if prefix_row.records >= magic_number %}
+          {% if (prefix_row.records >= magic_number) and (prefix_row.label not in INTERESTING_LABELS) %}
             {{ prefix_row_render(prefix_row) }}
           {% endif %}
         {% endfor %}
 
-        <tr><td colspan="100" class="pt-4 text-sm text-gray-500" t-msgid="page.codes.fewer_than">Fewer than <t-expr t-key="count">{{ magic_number | numberformat }}</t-expr> records</td></tr>
+        <tr><td class="pt-4 text-sm font-bold" t-msgid="page.codes.fewer_than">Fewer than <t-expr t-key="count">{{ magic_number | numberformat }}</t-expr> records</td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
         {% for prefix_row in prefix_rows %}
-          {% if prefix_row.records < magic_number %}
+          {% if (prefix_row.records < magic_number) and (prefix_row.label not in INTERESTING_LABELS) %}
             {{ prefix_row_render(prefix_row) }}
           {% endif %}
         {% endfor %}
       {% else %}
+        <tr>
+          <td>
+            {% if dir_path != None and dir_path|length > 1 %}
+              <a class="!no-underline" href="{{ dir_path[-2].link }}">../</a>
+            {% endif %}
+          </td>
+          <td></td>
+          <td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td>
+          <td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td>
+        </tr>
         {% for prefix_row in prefix_rows %}
           {{ prefix_row_render(prefix_row) }}
         {% endfor %}

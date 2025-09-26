@@ -33,7 +33,7 @@ from allthethings.page.views import page, all_search_aggs
 from allthethings.dyn.views import dyn
 from allthethings.cli.views import cli
 from allthethings.extensions import engine, mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, X_AA_SECRET_CF, VALID_OTHER_DOMAINS
 
 import allthethings.utils
 
@@ -189,6 +189,8 @@ def extensions(app):
     translations_with_english_fallback = set()
     @app.before_request
     def before_req():
+        if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
+            return gettext('layout.index.invalid_request', websites='annas-archive.org, .se, .li')
         if X_AA_SECRET is not None and request.headers.get('x-aa-secret') != X_AA_SECRET and (not request.full_path.startswith('/dyn/up')):
             return gettext('layout.index.invalid_request', websites='annas-archive.org, .se, .li')
 
@@ -240,7 +242,7 @@ def extensions(app):
             if request.headers['Host'] == f"www.{g.base_domain}":
                 return redirect(redir_path, code=301)
             else:
-                return render_template("page/redirect.html", redirect_url=redir_path), 404
+                return render_template("page/redirect.html", redirect_url=redir_path), 500
 
         g.languages = [(allthethings.utils.get_domain_lang_code(locale), allthethings.utils.get_domain_lang_code_display_name(locale), locale.get_display_name(get_locale())) for locale in allthethings.utils.list_translations().values()]
         g.languages.sort()
@@ -394,8 +396,7 @@ def middleware(app):
         app.wsgi_app = DebuggedApplication(app.wsgi_app, evalex=True)
 
     # Set the real IP address into request.remote_addr when behind a proxy.
-    # x_for=2 because of Varnish, then Cloudflare.
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=2, x_proto=1)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
     return None
 

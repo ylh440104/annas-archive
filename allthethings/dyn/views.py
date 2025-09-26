@@ -406,7 +406,7 @@ def copyright():
         return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.get("/dyn/md5/inline_info/<string:md5_input>")
-@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60)
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*5)
 def md5_inline_info(md5_input):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
@@ -427,7 +427,7 @@ def md5_inline_info(md5_input):
         return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.get("/dyn/md5/summary/<string:md5_input>")
-@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60)
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*5)
 def md5_summary(md5_input):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]

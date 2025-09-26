@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Geçersiz istek. %(websites)s adresini ziyaret edin."
 
@@ -3092,8 +3108,9 @@ msgstr "Bu web sitesinin sadece bir blog olduğunu unutmayın. Burada sadece ken
 msgid "blog.index.heading"
 msgstr "Blog yazıları"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat baskıları ve sahiplik bilgileri yayınlandı"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3107,101 +3124,144 @@ msgstr "5.998.794 kitabı IPFS'ye koymak"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Uyarı: bu blog yazısı artık geçerli değildir. IPFS'nin henüz ana akım için hazır olmadığına karar verdik. Mümkün olduğunda Anna’nın Arşivi'nden IPFS üzerindeki dosyalara bağlantı vermeye devam edeceğiz, ancak artık kendimiz barındırmayacağız ve başkalarına IPFS kullanarak yansıtmayı önermiyoruz. Koleksiyonumuzu korumaya yardımcı olmak istiyorsanız, Lütfen Torrents sayfamıza bakın."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Kısaca:</strong> Neredeyse kayıtlı tüm ISBN’leri kapsayan on milyonlarca WorldCat metadata kaydına ait baskı ve sahiplik verilerini yayımlıyoruz. Bu yayın, dünya genelinde az sayıda kurumda bulunduğunu düşündüğümüz ve şu anda Anna’nın Arşivi’nde yer almayan ~20M kitap hakkında verileri içeriyor.<br> <br>\n"
+"    Artık nadir kitapları arşivlemek ve sonsuza kadar korunmalarını sağlamak için bir YAPILACAKLAR listemiz var. Bu yayın bir <a %(worldcat)s>torrent</a> olarak mevcut.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Arka Plan"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna’nın Arşivi, insanlığın yazılı dilini koruma misyonunda. Torrentlerimizde dünya çapında dağıtılmış 53M kitap varken, sadece ana sorulara yanıt almaya başlıyoruz:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Bugüne kadar kaç kitap yayımlandı?<br>\n"
+"  2. Yayımlanan kitapların yüzde kaçı arşivde korundu?<br>\n"
+"  3. Hangi kitaplara koruma için öncelik vermeliyiz?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Ekim 2023’te neredeyse tüm WorldCat’te kaydedilen kitapları içeren <a %(blog)s>1.3B WorldCat kazısını</a> yayımladık. Bu kazı, birinci sorunun cevabını verdi. Ardından <a %(blog_2)s>veri bilimi ve görselleştirme yarışmaları</a> düzenledik, bu da ikinci soruyu anlamamıza yardımcı oldu (yaklaşık %10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCat veri seti 1.3B metadata kaydı içerse de, baskılar ve sahiplik bilgileri hakkında bilgi içermez. Sahiplik verileri, dünyanın dört bir yanındaki kaç kütüphanenin belirli bir kitabın kopyasına sahip olduğunu ve en önemlisi, kitapların nerede bulunduğunu gösterir. Baskı bilgisi de önemlidir çünkü aynı temel esere ait kayıtları tekilleştirmemizi sağlar. Bu yayın, baskı ve sahiplik verilerine odaklanıyor."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Önceki WorldCat metadata verilerini yeni sahiplik bilgileriyle birleştirerek nihayet nadir kitapları arşivlemek ve korumak için bir YAPILACAKLAR listesi oluşturabiliriz!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Teknik açıklama"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Önceden yayımlanan WorldCat kazısı, \"OCLC numarası\" ile indekslenen yüz milyonlarca bireysel kitabın ayrıntılı metadata kayıtlarını içerir. 2023'ten beri, WorldCat toplu erişim ve kazımaya karşı önemli ölçüde daha korunmuş hale geldi - artık tüm sayfalarda ve API uç noktalarında CloudFlare kullanıyorlar. Bu, görevlerimizi zorlaştırsa da, caydırılmadık! Sadece OCLC numaralarının listesini filtreleyip önceliklendirmek gerekiyordu, ardından baskı ve sahiplik kayıtlarını dikkatlice kazımamız gerekiyordu."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Önce, belirli bir ISBN ile tanımlanmış kayıtlara kazıyı sınırladık. Bu, 1970'lerde ISBN’lerin benimsenmesinden önce yayımlanmış kitapları hariç tutsa da, arama alanını 1.3B’den daha gerçekçi bir 170M kayda indirgemektedir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat’teki sahiplik verileri API uç noktaları “bir baskı” veya “tüm baskılar” için sorgulanabilir. Nadir eserlerle ilgilendiğimiz için (ve bu eserin bireysel baskılarıyla daha az ilgilendiğimiz için), “tüm baskılar” için sahiplik verilerinin toplanması yeterlidir. Aynı eserin baskılarını veya \"baskı kümeleri\"ni temsil eden OCLC numaralarının bilgilerini kullanarak sorgu sayısını daha da azaltabiliriz. Bir baskı kümesinden bir üyenin sahiplik verilerini sorgulamak ve \"tüm baskılar\" parametresini ayarlamak yeterlidir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "<code>search_editions</code> uç noktasını kazıyarak bu baskı kümelerini keşfetmeye başladık. Bu, https://search.worldcat.org/formats-editions/{oclc_number} adresindeki bilgileri karşılamaktadır. Uç nokta verimli bir şekilde kazılamayacak kadar korumalı hale gelmeden önce 71M OCLC numarasından baskı verilerini topladık. <code>search_editions</code> uç noktası daha önce gördüğümüz <code>briefRecords</code> formatında bilgi döndürdü, baskı kümesinin her üyesi için bir girişle. Bu kayıtlar, <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> boşluğu içeren satıralarla yayında."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Keşfettiğimiz baskı kümeleri, sahiplik sorguları sayısını önemli ölçüde azaltmamıza olanak sağladı, ancak eksik kaldı. Aynı eseri temsil eden OCLC numaralarını tekilleştirmek için yeni bir yola ihtiyacımız vardı."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Başlangıçtaki WorldCat kazısının daha fazlasını araştırdıktan sonra, ISBN’lere dayalı bir yöntem geliştirdik. Tek bir WorldCat kaydının birden fazla ISBN listeleyebileceğini ve tek bir ISBN’nin farklı OCLC numaralarına sahip birden fazla WorldCat kaydına bağlanabileceğini unutmamak önemlidir. Bazen aynı ISBN’ye sahip WorldCat kayıtları, belirgin şekilde farklı kitapları (başlık, yazar vb. ile) temsil eder. Bu yinelenen ve örtüşen bilgiyi anlamlandırmak için bir ISBN’den OCLC numaralarına harita oluşturduk, daha sonra aynı ISBN ve benzer başlıklara sahip (Levenshtein benzerliği >80%% ile belirlenen) tüm kayıtları birleştirdik. Her ISBN-başlık çifti için bir OCLC numarası seçmemizi sağladı. Daha önce keşfedilen baskı kümelerine dayalı olarak (aynı baskı kümesindeki OCLC numaraları birleştirildi) ve başlangıçtaki WorldCat kazısındaki bazı kayıtlardan alınmış \"diğer formatlar\" alanına dayalı olarak kazı yapmamız gereken sahiplik bilgileri listesini daha da azalttık. Başlangıçta 170M olan 70M listelik sahiplik bilgileriyle kazıya başladık."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Kazı yaptığımız ilk uç nokta \"search_holdings_summary\" uç noktası oldu. Bu sorguları \"tüm baskılar\" parametresi ayarlanmış olarak gerçekleştirdik. Bu, bir OCLC numarası için sahiplik ve baskı sayısı hakkında bilgi döndürdü. Bu kayıtlar, <code>search_holdings_summary_all_editions</code> türü ile yayında yer almaktadır."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Özet uç noktası, kitabın bir kopyasına sahip olan kütüphanelerin toplam sayısını verdi ve bu da nadir kitaplar için gerçek sahiplik uç noktasının sorgularını önceliklendirmemizi sağladı. Daha sonra her kitabı elinde bulunduran kütüphaneler hakkında bilgi veren <code>search_holdings</code> uç noktasını sorguladık. Bu kayıtlar, <code>search_holdings_all_editions_response</code> türü ile yayında yer almaktadır. Sahiplik listesi, <code>\"other_meta_type\":\"library\"</code> kayıtlarında belirtilen kütüphane kimliklerine karşılık gelmektedir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Öncelikle on veya daha az kütüphanede bulunan kitaplar için <code>search_holdings</code> uç noktasını sorgulamaya odaklandık. Sahiplik uç noktasına yönelik kısıtlamalar nedeniyle, çoğu cevap on sonuçla sınırlıydı, ancak bu, nadir kitapları tanımlama amacımız için daha az önemlidir. Gerekirse, sorgudaki yer parametrelerini değiştirerek daha fazla sonuç elde edilebilir. Zaman zaman, iki sahiplik uç noktası \"totalHoldingCount\" sayısı için oldukça farklı bilgiler verdi. Bu olduğunda, uç noktalardan birini veya her ikisini yeniden kazıdık ve önemli ölçüde farklı sayımlara sahip kayıtların çoğunu geliştirebildik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code> türüne sahip kayıtlar, <code>search_holdings</code> uç nokta yanıtının kalitesine karşılık gelir. <code>general</code> kayıtlar en eksiksiz olanlardır, <code>syndicated</code> kayıtlar ise \"öne çıkan\" kütüphaneler setiyle sınırlıdır. <code>null</code>, uç noktanın sınırlanmadan önce toplandığı kayıtlara karşılık gelir ve <code>general</code> olduğu varsayılabilir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Bu yayın toplamda 71M OCLC numarası için sahiplik sayısı bilgilerini ve 50M OCLC numarası için sahiplik bilgilerini içeriyor; bu, on veya daha az kütüphanede bulunan kitapların çoğunluğunu temsil ediyor."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Nadir kitapları belirleme"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "On milyonlarca OCLC numarası ve ISBN için elimizde bulundurma sayıları ve konumlar olsa da, gerçekten nadir kitapları belirlemek, en az tutulanları sıralamak kadar basit değildir. OCLC veritabanında, bu görevi zorlaştıran hatalı, eksik ve kopyalanmış kayıtlar bulunmaktadır. Yüksek kaliteli nadir kitapları belirlemek için aşağıdaki üstünlük kriterlerini kullandık. Diğer Anna’nın Arşivi metadata koleksiyonları arasında kolayca karşılaştırma yapabilmek amacıyla bu analizde birincil anahtar olarak ISBN kullanıldı."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Her iki tutma uç noktasının da “totalHoldingCount” <em>X</em> verdiği tüm OCLC numaralarını alın, burada <em>X</em> en fazla ondur. Bu, kütüphanede gerçekten var olma olasılığı yüksek olan, uyumlu tutma bilgilerine sahip daha kaliteli kayıtları filtreler."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Her iki uç noktasının da tuttuğu sayı 1 olan 8M OCLC numarasından:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% seviye 1'dir<br>\n"
+"      * <strong>Seviye 1 kayıtlarının yalnızca %1,8%%'i Anna’nın Arşivi’nde bulunmaktadır!</strong><br>\n"
+"  * 6%% seviye 2'dir<br>\n"
+"      * <strong>Seviye 2 kayıtlarının yalnızca %2,3%%'ü Anna’nın Arşivi’nde bulunmaktadır!</strong><br>\n"
+"  * 35%% seviye 3'tür — yanlış olumlu nadir kitaplar olabilir<br>\n"
+"      * <strong>Seviye 3 kayıtlarının %4,8%%'i Anna’nın Arşivi’nde bulunmaktadır ve bu diğer kategorilerin üzerinde.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Her tutma sayısı aralığı için bu işlemi tekrarlayarak nadir kitapların sıralı bir listesini elde edebiliriz."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Nadir kitaplar nerede tutuluyor?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Nadir kitapların nerede tutulduğunu ve bunlar arasında herhangi bir ortak nokta olup olmadığını belirlemek için listeye bakabiliriz. Sadece tek bir kütüphanede bulunan seviye 1 kitaplar için, en sık rastlanan kütüphaneler şunlardır:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Bu listede birçok ulusal ve akademik kütüphane göreceksiniz. Birçok \"nadir kitap\" doktora tezleridir ve İsveç gibi bazı ülkelerde ISBN'ye sahip olmaları gerekmektedir. Doktora tezlerinin korunması önemlidir, ancak ulusal kütüphaneler genellikle bu tezlerin herkesin erişimine açık olmasını sağlamakta başarılıdır. Anna’nın Arşivi’ne öncelikli olarak eklenmesi gereken en iyi kitapları bulmak için daha fazla filtreleme yapmamız gerekecek."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Gelecek yönelimler"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Bu veri kümesini toplamak ve düzenlemek için zor işi tamamladık ancak analiz yeni başladı. Gerçekten nadir kitapları bulmak için daha fazla çalışmalıyız. O yüzden <a %(worldcat)s>torrent</a>'i indirip bir veritabanına atın ve bize yardım edin! En iyi projeler için ömür boyu üyelik vereceğiz. Daha uzun vadede, nadir kitapları tarayıp sonsuza kadar saklanmalarını sağlamaya yönelik bir çaba hayal ediyoruz (ve muhtemelen bu konuda mali ödüller vereceğiz). Bizi izlemeye devam edin."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Teşekkürler"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "OCLC ekibine bir kez daha teşekkürler. Dünyadaki en büyük ve en değerli metadata koleksiyonlarından birini oluşturdunuz. Birlikte, bu kitapların sonsuza kadar korunmasını sağlayabiliriz. WorldCat hakkında daha derin bilgiye sahip olan herhangi biri yöntemlerimiz veya bu ya da diğer <a %(oclc)s>datasets</a> üzerindeki yorumlar hakkında yorum yapmak isterse, lütfen bizimle iletişime geçin."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7250,4 +7310,3 @@ msgstr "Sonraki"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Dünyanın en büyük açık kaynaklı açık-veri kütüphanesi. <br>⭐️ Scihub, Libgen, Zlib ve daha fazlası."
-

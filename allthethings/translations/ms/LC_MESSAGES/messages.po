@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Permintaan tidak sah. Lawati %(websites)s."
 
@@ -3230,8 +3246,9 @@ msgstr "Perhatikan bahawa laman web ini hanyalah sebuah blog. Kami hanya menempa
 msgid "blog.index.heading"
 msgstr "Kiriman blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Penerbitan edisi dan pegangan Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3245,101 +3262,144 @@ msgstr "Meletakkan 5,998,794 buku di IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Amaran: catatan blog ini telah dihentikan. Kami telah memutuskan bahawa IPFS belum bersedia untuk digunakan secara meluas. Kami masih akan memautkan fail pada IPFS dari Arkib Anna apabila mungkin, tetapi kami tidak akan menjadi hosnya sendiri lagi, dan kami juga tidak mengesyorkan orang lain untuk mencerminkannya menggunakan IPFS. Sila lihat halaman Torrents kami jika anda ingin membantu memelihara koleksi kami."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> kami sedang menerbitkan data edisi dan pegangan untuk puluhan juta rekod metadata WorldCat, mewakili hampir kesemua ISBN yang direkodkan di WorldCat. Penerbitan ini merangkumi data mengenai ~20 juta buku yang kami percaya disimpan di sejumlah kecil institusi di seluruh dunia dan belum ada dalam Arkib Anna.<br> <br>\n"
+"    Kini kami mempunyai senarai TODO buku-buku langka untuk diarkibkan dan memastikan ia dipelihara untuk selama-lamanya. Penerbitan ini boleh didapati sebagai <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Latar belakang"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arkib Anna bertujuan untuk memelihara bahasa bertulis manusia. Walaupun terdapat 53 juta buku yang diedarkan dalam torrent kami di seluruh dunia, kami baru mula mendapatkan jawapan kepada soalan-soalan utama:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Berapa banyak buku yang pernah diterbitkan?<br>\n"
+"  2. Berapakah peratusan buku yang diterbitkan telah dipelihara dalam arkib?<br>\n"
+"  3. Buku manakah yang patut kita laksanakan usaha untuk memelihara terlebih dahulu?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Pada Oktober 2023, kami menerbitkan <a %(blog)s>1.3B WorldCat scrape</a>, yang merangkumi metadata mengenai hampir kesemua buku yang direkodkan di WorldCat. Scrape ini memberikan jawapan kepada soalan pertama. Kami kemudian mengadakan <a %(blog_2)s>pertandingan sains data dan visualisasi</a>, yang membantu kami memahami yang kedua (kami mempunyai kira-kira 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Walaupun set data WorldCat mempunyai 1.3B rekod metadata, ia kekurangan maklumat mengenai edisi dan pegangan. Data pegangan memberitahu kita berapa banyak perpustakaan di seluruh dunia yang memiliki salinan sesebuah buku, dan yang paling penting, di mana buku itu terletak. Maklumat edisi juga berguna kerana ia membolehkan kita menduplikasikan rekod yang tergolong kepada karya asas yang sama. Data edisi dan pegangan adalah fokus penerbitan ini."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Dengan menggabungkan metadata WorldCat sebelumnya dengan maklumat pegangan baru, akhirnya kita boleh menghasilkan senarai TODO buku-buku langka untuk diarkib dan dipelihara!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Penerangan teknikal"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Scrape WorldCat yang diterbitkan sebelum ini mengandungi rekod metadata terperinci dari ratusan juta buku individu, diindeks mengikut \"nombor OCLC\" mereka. Sejak 2023, WorldCat menjadi lebih dilindungi daripada akses pukal dan pelayapan - mereka kini menggunakan CloudFlare pada semua halaman dan titik akhir API. Walaupun ini menyukarkan tugas kami, kami tidak terhalang! Kami cuma memerlukan cara untuk menapis dan memprioritaskan senarai nombor OCLC sebelum dengan hati-hati melayapi rekod edisi dan pegangan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Pertama, kami mengehadkan pelayapan kepada rekod yang mempunyai ISBN yang ditetapkan. Walaupun ini mengecualikan buku yang diterbitkan sebelum ISBN diambil pada tahun 1970-an, ia mengurangkan ruang carian dari 1.3B kepada rekod 170M yang lebih realistik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Titik akhir API untuk data pegangan di WorldCat boleh diminta untuk \"satu edisi\" atau \"semua edisi.\" Oleh kerana kami lebih peduli tentang karya langka (dan kurang tentang edisi individu karya itu), mengumpulkan data pegangan untuk \"semua edisi\" sudah mencukupi. Kami juga boleh menggunakan data mengenai nombor OCLC yang mewakili edisi karya yang sama, atau \"kluster edisi,\" untuk mengurangkan bilangan permintaan dengan lebih lanjut. Kami hanya perlu membuat permintaan untuk data pegangan dari satu anggota kluster edisi, dengan parameter \"semua edisi\" yang ditetapkan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Kami memulakan dengan melayari titik akhir <code>search_editions</code> untuk menemui kluster edisi ini. Ini bersesuaian dengan maklumat di https://search.worldcat.org/formats-editions/{oclc_number}. Kami mengumpulkan data edisi dari 71 juta nombor OCLC sebelum titik akhir menjadi terlalu dilindungi untuk dilayari dengan cekap. Titik akhir <code>search_editions</code> memulangkan maklumat dalam format <code>briefRecords</code> yang pernah kami lihat sebelumnya, dengan satu entri untuk setiap anggota kluster edisi. Rekod-rekod ini ada dalam peluncuran dengan baris yang mengandungi <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Kluster edisi yang kami temui membolehkan kami mengurangkan dengan ketara bilangan permintaan pegangan, tetapi ia tidak lengkap. Kami memerlukan cara baru untuk menduplikasi nombor OCLC yang mewakili karya yang sama."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Selepas meneroka pelayapan WorldCat awal lebih lanjut, kami membuat kaedah berdasarkan ISBN. Penting untuk diperhatikan bahawa satu rekod WorldCat boleh menyenaraikan pelbagai ISBN, dan satu ISBN boleh disambungkan kepada pelbagai rekod WorldCat dengan nombor OCLC yang berbeza. Kadangkala, rekod WorldCat dengan ISBN yang sama mewakili buku yang jelas berbeza (mengikut tajuk, pengarang, dsb). Untuk membuatkan maklumat yang digandakan dan bertindih ini lebih mudah difahami, kami membuat peta dari ISBN kepada nombor OCLC, kemudian menggabungkan semua rekod dengan ISBN yang sama dan tajuk yang serupa, ditentukan oleh kesamaan Levenshtein lebih 80%%. Ini membolehkan kami memilih satu nombor OCLC untuk melayari setiap pasangan ISBN-tajuk. Kami seterusnya mengurangkan senarai maklumat pegangan untuk dilayari berdasarkan kluster edisi yang ditemui sebelum ini (nombor OCLC dalam kluster edisi yang sama digabungkan) dan berdasarkan medan \"format lain\" yang hadir dalam beberapa rekod dari pelayapan WorldCat awal. Kami memulakan pelayapan pegangan dengan senarai 70 juta rekod, turun dari 170 juta pada awalnya."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Titik akhir pertama yang kami layari ialah titik akhir \"search_holdings_summary\". Kami melakukan permintaan ini dengan parameter \"semua edisi\" yang ditetapkan. Ini mengembalikan maklumat mengenai bilangan pegangan dan edisi untuk nombor OCLC. Rekod-rekod ini ada dalam peluncuran dengan jenis <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Titik akhir ringkasan memberikan kami jumlah perpustakaan yang mempunyai salinan buku itu, yang membolehkan kami memprioritaskan permintaan titik akhir pegangan sebenar untuk buku langka. Kami kemudian melakukan pertanyaan kepada titik akhir <code>search_holdings</code>, yang mengembalikan maklumat mengenai perpustakaan yang memegang setiap buku. Rekod-rekod ini ada dalam peluncuran dengan jenis <code>search_holdings_all_editions_response</code>. Senarai pegangan bersesuaian dengan id perpustakaan, yang ditentukan dalam rekod <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Kami memfokuskan untuk menanyakan titik akhir <code>search_holdings</code> untuk buku yang dipegang di sepuluh atau lebih sedikit perpustakaan dahulu. Oleh kerana sekatan pada titik akhir pegangan, kebanyakan jawapan adalah terhad kepada sepuluh hasil pertama, tetapi itu tidak terlalu penting bagi tujuan kami untuk mengenalpasti buku langka. Lebih banyak hasil boleh diperoleh dengan menukar parameter lokasi dalam pertanyaan, jika diperlukan. Kadangkala, kedua-dua titik akhir pegangan memberikan maklumat yang amat berbeza untuk nombor “totalHoldingCount”. Kami melakukan penyusunan semula satu atau kedua-dua titik akhir apabila ini terjadi dan dapat memperbaiki kebanyakan rekod dengan jumlah yang jauh berbeza."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Rekod dengan jenis <code>search_holdings_all_editions_response_type</code> berkaitan dengan kualiti jawapan titik akhir <code>search_holdings</code>. Rekod <code>general</code> adalah paling lengkap, sementara rekod <code>syndicated</code> adalah terhad kepada set perpustakaan \"tertampil\". <code>null</code> bersesuaian dengan rekod yang dikumpulkan sebelum titik akhir dihadkan, dan boleh dianggap sebagai <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Secara keseluruhan, penerbitan ini mengandungi maklumat kiraan pegangan untuk 71 juta nombor OCLC, dan maklumat pegangan untuk 50 juta nombor OCLC, mewakili majoriti buku yang dipegang di sepuluh atau lebih sedikit perpustakaan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Mengenal pasti buku langka"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Walaupun kami mempunyai pengiraan pemilikan dan lokasi untuk puluhan juta nombor OCLC/ISBN, mengenal pasti buku yang benar-benar langka tidak semudah menyusun item yang paling sedikit dimiliki. Pangkalan data OCLC mengandungi sejumlah besar rekod yang tidak lengkap, tidak tepat, dan duplikat yang menjadikan tugas ini sukar. Untuk mengenal pasti buku langka yang berkualiti tinggi, kami menggunakan heuristik berikut. Kami menggunakan ISBN sebagai kunci utama dalam analisis ini untuk membolehkan perbandingan yang mudah antara koleksi metadata Arkib Anna yang lain."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Ambil semua nombor OCLC di mana kedua-dua titik penghujung pemilikan memberikan \"jumlahPemilikan\" sebanyak <em>X</em>, di mana <em>X</em> adalah paling banyak sepuluh. Ini menapis untuk rekod berkualiti tinggi dengan maklumat pemilikan yang selaras yang mungkin sebenarnya wujud di perpustakaan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Daripada 8 juta nombor OCLC di mana kedua-dua titik penghujung mengembalikan \"jumlahPemilikan\" sebanyak 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% adalah tahap 1<br>\n"
+"      * <strong>Hanya 1.8%% daripada rekod tahap 1 terdapat dalam Arkib Anna!</strong><br>\n"
+"  * 6%% adalah tahap 2<br>\n"
+"      * <strong>Hanya 2.3%% daripada rekod tahap 2 terdapat dalam Arkib Anna!</strong><br>\n"
+"  * 35%% adalah tahap 3 — mungkin kesalahan positif buku langka<br>\n"
+"      * <strong>4.8%% daripada rekod tahap 3 ada dalam Arkib Anna, lebih tinggi daripada kategori lain.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Kita boleh mengulangi ini untuk setiap julat kiraan pemilikan untuk mendapatkan senarai buku langka yang disusun."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Di mana buku langka disimpan?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Kita boleh melihat senarai buku langka untuk mengenal pasti di mana ia disimpan, serta sebarang persamaan antara mereka. Untuk buku tahap 1 yang hanya disimpan di satu perpustakaan, perpustakaan yang paling umum adalah:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Anda akan perhatikan banyak perpustakaan nasional dan akademik dalam senarai ini. Banyak \"buku langka\" adalah tesis kedoktoran, yang diperlukan untuk mempunyai ISBN di beberapa negara, seperti <a %(intra_kth_se)s>Sweden</a>. Walaupun penting untuk dipelihara, perpustakaan nasional biasanya melakukan kerja yang baik dalam menjadikan tesis kedoktoran tersedia secara percuma. Kita perlu melakukan penapisan lebih lanjut untuk mencari buku terbaik untuk diutamakan dimasukkan ke dalam Arkib Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Arah masa depan"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Kami telah menyelesaikan kerja keras untuk mengumpul dan menyusun dataset ini, tetapi analisis baru sahaja bermula. Kami perlukan lebih banyak usaha untuk mencari buku yang benar-benar langka. Jadi dapatkan <a %(worldcat)s>torrent</a>, pindahkan ke dalam pangkalan data, dan bantu kami! Kami akan memberikan keahlian seumur hidup untuk projek terbaik. Dalam jangka panjang, kami membayangkan satu usaha untuk mengimbas buku langka supaya ia dapat dipelihara selama-lamanya (dan kami mungkin akan mempunyai ganjaran wang mengenainya). Nantikan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Terima kasih"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Sekali lagi, kepada pasukan OCLC. Anda telah mencipta salah satu koleksi metadata yang paling besar dan berharga. Dengan usaha gabungan kita, kita dapat memastikan bahawa buku-buku ini dipelihara selama-lamanya. Jika sesiapa dengan pengetahuan yang lebih mendalam tentang WorldCat mempunyai komen terhadap kaedah atau tafsiran kami mengenai ini atau <a %(oclc)s>datasets</a> lain, sila hubungi kami."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7474,4 +7534,3 @@ msgstr "Seterusnya"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Perpustakaan sumber terbuka data terbuka terbesar di dunia.<br>⭐️ Cermin Scihub, Libgen, Zlib, dan banyak lagi."
-

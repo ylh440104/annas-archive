@@ -76,3 +76,9 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 # Hentai
 - aacid__upload_records_hentai__20241216T112726Z__1208415__PiPVJEvx3jqAZcM95a3LC9 / aacid__upload_files_hentai__20241215T150316Z__mZUciN2d3r6e2L7nfN6Rmn => aacid__hentai_records__20241229T110308Z__Zudq8fTN7KwYftG64jgqfQ
 - aacid__upload_records_hentai__20241223T180840Z__1336029__fnPjDwqtrwvv8nPVp8ZbAg / aacid__upload_files_hentai__20241215T150316Z__33ztpUaQnG22ryJ8njPAt5 => aacid__hentai_records__20241229T110308Z__AjWDgvvER3XDwkjhDoVX4e (very different format)
+
+# Bloomsbury
+- libgenrs_updated 3321885 => ISBNs 9781786993946,9781786993960,9781786993977 => aacid__bloomsbury_records__20241229T215714Z__dXgXX9KxoXJSiU3vxpFkkv
+
+# Kulturpass
+- aacid__zlib3_records__20250322T165537Z__115423949__TCjbhE23SbtqRM855orMve / aacid__zlib3_files__20250322T155615Z__115423949__bYFMvLPLQsASd6eVeiSQdF => ISBN 9783757700072 => aacid__kulturpass_records__20241229T210957Z__KRSLN3QqgEpH3XBBKt43fn

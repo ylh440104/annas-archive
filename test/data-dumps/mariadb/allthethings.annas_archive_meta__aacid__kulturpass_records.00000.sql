@@ -2,5 +2,5 @@
 /*!40014 SET FOREIGN_KEY_CHECKS=0*/;
 /*!40101 SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION'*/;
 /*!40103 SET TIME_ZONE='+00:00' */;
-INSERT INTO `annas_archive_meta__aacid__kulturpass_records` VALUES("aacid__kulturpass_records__20241229T210957Z__UaJCxR9sk8fAvnj7WR7Zzt","mp-03281627",NULL,0,5852)
+INSERT INTO `annas_archive_meta__aacid__kulturpass_records` VALUES("aacid__kulturpass_records__20241229T210957Z__KRSLN3QqgEpH3XBBKt43fn","mp-02078420",NULL,0,9521)
 ;

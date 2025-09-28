@@ -6901,7 +6901,19 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
                 raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
             for return_dict in get_aac_chinese_architecture_book_dicts(session, 'chinese_architecture_id', split_ids['chinese_architecture']):
                 for code in codes_by_aarecord_ids[f"chinese_architecture:{return_dict['chinese_architecture_id']}"]:
-                    retval[code].append(return_dict)        
+                    retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_bloomsbury_for_lookup':
+            if len(split_ids['bloomsbury']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_bloomsbury_book_dicts(session, 'bloomsbury_id', split_ids['bloomsbury']):
+                for code in codes_by_aarecord_ids[f"bloomsbury:{return_dict['bloomsbury_id']}"]:
+                    retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_kulturpass_for_lookup':
+            if len(split_ids['kulturpass']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass']):
+                for code in codes_by_aarecord_ids[f"kulturpass:{return_dict['kulturpass_id']}"]:
+                    retval[code].append(return_dict)
         else:
             raise Exception(f"Unknown {lookup_table_name=} in get_transitive_lookup_dicts")
         # Sort by total data size, as a rough approximation for the usefulness of the record.
@@ -7353,6 +7365,22 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         if any([source_record['source_record']['hentai_id'] == ia_record_dict['hentai_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_hentai']):
                 continue
         source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_hentai', 'source_record': hentai_book_dict, 'source_why': f"get_aac_hentai_book_dicts('md5') -- {md5}"})
+    for code_full, bloomsbury_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_bloomsbury_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
+        for aarecord_id in transitive_codes[code_full]:
+            if len(bloomsbury_book_dicts) > 10:
+                print(f"WARNING: {len(bloomsbury_book_dicts)=} > 10 for {aarecord_id=}")
+            for bloomsbury_book_dict in bloomsbury_book_dicts[0:10]: # Just a precaution.
+                if any([source_record['source_record']['bloomsbury_id'] == bloomsbury_book_dict['bloomsbury_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_bloomsbury']):
+                    continue
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_bloomsbury', 'source_record': bloomsbury_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_bloomsbury_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
+    for code_full, kulturpass_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_kulturpass_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
+        for aarecord_id in transitive_codes[code_full]:
+            if len(kulturpass_book_dicts) > 10:
+                print(f"WARNING: {len(kulturpass_book_dicts)=} > 10 for {aarecord_id=}")
+            for kulturpass_book_dict in kulturpass_book_dicts[0:10]: # Just a precaution.
+                if any([source_record['source_record']['kulturpass_id'] == kulturpass_book_dict['kulturpass_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_kulturpass']):
+                    continue
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_kulturpass', 'source_record': kulturpass_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_kulturpass_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     
     # Second pass
     for aarecord in aarecords:

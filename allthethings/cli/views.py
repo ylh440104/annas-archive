@@ -235,6 +235,11 @@ def mysql_build_aac_tables_internal():
                     if chinese_architecture_records_matches is None:
                         raise Exception(f"Incorrect chinese_architecture line: '{line}'")
                     primary_id = chinese_architecture_records_matches[1].encode()
+                elif collection == 'kulturpass_records':
+                    if b'"voucherProductWsDTO"' in line:
+                        return None
+                    if b'"seasonTicketProductWsDTO"' in line:
+                        return None
 
                 md5 = matches[6]
                 if collection in ['hentai_records']:

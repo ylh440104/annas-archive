@@ -5,7 +5,10 @@
 INSERT INTO `aarecords_codes_kulturpass_without_id` VALUES("aacid:aacid__kulturpass_records__20241229T210957Z__UaJCxR9sk8fAvnj7WR7Zzt","kulturpass:mp-03281627")
 ,("aarecord_id:kulturpass:mp-03281627","kulturpass:mp-03281627")
 ,("collection:kulturpass","kulturpass:mp-03281627")
-,("content_type:book_unknown","kulturpass:mp-03281627")
+,("content_type:book_nonfiction","kulturpass:mp-03281627")
 ,("date_kulturpass_meta_scrape:2024-12-29","kulturpass:mp-03281627")
+,("isbn10:9754541361","kulturpass:mp-03281627")
+,("isbn13:9789754541366","kulturpass:mp-03281627")
 ,("kulturpass:mp-03281627","kulturpass:mp-03281627")
+,("lang:tr","kulturpass:mp-03281627")
 ;

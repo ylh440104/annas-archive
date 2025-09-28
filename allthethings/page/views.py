@@ -6059,7 +6059,7 @@ def get_aac_hentai_book_dicts(session, key, values):
             aac_hentai_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
         if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
             aac_hentai_book_dict['file_unified_data']['year_best'] = year_stripped
-        if (description_stripped := (aac_record['metadata'].get('description') or '').strip()) != '':
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
             aac_hentai_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
         if (sourceurl_stripped := (aac_record['metadata'].get('sourceurl') or '').strip()) != '':
             allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'link', sourceurl_stripped)
@@ -6330,6 +6330,8 @@ def get_aac_kulturpass_book_dicts(session, key, values):
             aac_kulturpass_book_dict['file_unified_data']['author_best'] = author_stripped
         if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
             aac_kulturpass_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_kulturpass_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
 
         if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
             allthethings.utils.add_isbns_unified(aac_kulturpass_book_dict['file_unified_data'], [isbn_stripped])

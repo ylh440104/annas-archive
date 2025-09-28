@@ -237,7 +237,7 @@ def mysql_build_aac_tables_internal():
                     primary_id = chinese_architecture_records_matches[1].encode()
 
                 md5 = matches[6]
-                if collection in ['hentai_records', 'newsarch_magz_records']:
+                if collection in ['hentai_records']:
                     primary_id = md5
                     md5 = None
                 elif ('duxiu_files' in collection and b'"original_md5"' in line):
@@ -658,7 +658,6 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'chinese_architecture': 'aarecords_codes_chinese_architecture',
     'hentai': 'aarecords_codes_hentai',
     'kulturpass': 'aarecords_codes_kulturpass',
-    'newsarch_magz': 'aarecords_codes_newsarch_magz',
 
     'hathi': 'aarecords_codes_hathi',
 }
@@ -883,7 +882,6 @@ def elastic_build_aarecords_all_internal():
     elastic_build_aarecords_chinese_architecture_internal()
     elastic_build_aarecords_hentai_internal()
     elastic_build_aarecords_kulturpass_internal()
-    elastic_build_aarecords_newsarch_magz_internal()
     elastic_build_aarecords_hathitrust_internal()
     elastic_build_aarecords_magzdb_internal()
     elastic_build_aarecords_nexusstc_internal()
@@ -1199,16 +1197,6 @@ def elastic_build_aarecords_kulturpass():
 def elastic_build_aarecords_kulturpass_internal():
     new_tables_internal('aarecords_codes_kulturpass') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__kulturpass_records', lambda batch: [f"kulturpass:{row['primary_id']}" for row in batch])
-
-
-#################################################################################################
-# ./run flask cli elastic_build_aarecords_newsarch_magz
-@cli.cli.command('elastic_build_aarecords_newsarch_magz')
-def elastic_build_aarecords_newsarch_magz():
-    elastic_build_aarecords_newsarch_magz_internal()
-def elastic_build_aarecords_newsarch_magz_internal():
-    new_tables_internal('aarecords_codes_newsarch_magz') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
-    build_common('annas_archive_meta__aacid__newsarch_magz_records', lambda batch: [f"newsarch_magz:{row['primary_id']}" for row in batch])
 
 
 #################################################################################################

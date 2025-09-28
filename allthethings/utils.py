@@ -403,7 +403,6 @@ def split_aarecord_ids(aarecord_ids):
         'chinese_architecture': [],
         'hentai': [],
         'kulturpass': [],
-        'newsarch_magz': [],
     }
     for aarecord_id in aarecord_ids:
         split_aarecord_id = aarecord_id.split(':', 1)
@@ -1851,7 +1850,6 @@ UNIFIED_IDENTIFIERS = {
     "chinese_architecture": { "label": "Ch_arch ID", "url": "/chinese_architecture/%s", "description": "chinese_architecture metadata ID.", "website": "/datasets/chinese_architecture" },
     "hentai": { "label": "Hentai ID", "url": "/hentai/%s", "description": "Hentai metadata ID.", "website": "/datasets/hentai" },
     "kulturpass": { "label": "Kulturpass ID", "url": "/kulturpass/%s", "description": "Kulturpass ID.", "website": "/datasets/kulturpass" },
-    "newsarch_magz": { "label": "Newsarch_magz ID", "url": "/newsarch_magz/%s", "description": "newsarch_magz metadata ID.", "website": "/datasets/newsarch_magz" },
     "czech_oo42hcks_filename": { "label": "Czech Metadata Filename", "url": "", "description": "Czech metadata canonical filename.", "website": "/datasets/czech_oo42hcks" },
     "oclc_library": { "label": "OCLC Library ID", "url": "https://worldcat.org/libraries/%s", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
     "gbooks_other": { "label": "Google Books 'OTHER' ID", "description": "Google Books 'industryIdentifiers' field with 'OTHER' type.", "website": "/datasets/gbooks" },
@@ -1908,7 +1906,6 @@ UNIFIED_CLASSIFICATIONS = {
     "date_chinese_architecture_meta_scrape": { "label": "chinese_architecture Source Scrape Date", "website": "/datasets/chinese_architecture", "description": "Date Anna’s Archive scraped the chinese_architecture collection." },
     "date_hentai_meta_scrape": { "label": "hentai Source Scrape Date", "website": "/datasets/hentai", "description": "Date Anna’s Archive scraped the hentai collection." },
     "date_kulturpass_meta_scrape": { "label": "kulturpass Source Scrape Date", "website": "/datasets/kulturpass", "description": "Date Anna’s Archive scraped the kulturpass collection." },
-    "date_newsarch_magz_meta_scrape": { "label": "newsarch_magz Source Scrape Date", "website": "/datasets/newsarch_magz", "description": "Date Anna’s Archive scraped the newsarch_magz collection." },
     "oclc_holdings": { "label": "OCLC Holdings", "url": "", "description": "Number of library holdings (for all editions) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
     "oclc_editions": { "label": "OCLC Editions", "url": "", "description": "Number of editions (unique OCLC IDs) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
     "oclc_holdings_editions": { "label": "OCLC Holdings+Editions (to find rare books)", "url": "", "description": "<number of oclc_holdings>/<number of oclc_editions>. If both numbers are low (but not zero) this might be a rare book.", "website": "/datasets/oclc" },
@@ -2246,7 +2243,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
     'meta': 'aarecords_metadata',
 }
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'newsarch_magz'])
+    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass'])
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):

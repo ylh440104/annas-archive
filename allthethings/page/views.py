@@ -6094,55 +6094,6 @@ def get_aac_kulturpass_book_dicts(session, key, values):
         aac_kulturpass_book_dicts.append(aac_kulturpass_book_dict)
     return aac_kulturpass_book_dicts
 
-def get_aac_newsarch_magz_book_dicts(session, key, values):
-    if len(values) == 0:
-        return []
-    try:
-        session.connection().connection.ping(reconnect=True)
-        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
-        if key == 'newsarch_magz_id':
-            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__newsarch_magz_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
-        else:
-            raise Exception(f"Unexpected 'key' in get_aac_newsarch_magz_book_dicts: '{key}'")
-    except Exception as err:
-        print(f"Error in get_aac_newsarch_magz_book_dicts when querying {key}; {values}")
-        print(repr(err))
-        traceback.print_tb(err.__traceback__)
-        return []
-
-    record_offsets_and_lengths = []
-    primary_ids = []
-    for row_index, row in enumerate(list(cursor.fetchall())):
-        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
-        primary_ids.append(row['primary_id'])
-    if len(record_offsets_and_lengths) == 0:
-        return []
-
-    aac_records_by_primary_id = {}
-    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'newsarch_magz_records', record_offsets_and_lengths)):
-        aac_record = orjson.loads(line_bytes)
-        aac_records_by_primary_id[primary_ids[index]] = aac_record
-
-    aac_newsarch_magz_book_dicts = []
-    for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_newsarch_magz_book_dict = {
-            "requested_func": "get_aac_newsarch_magz_book_dicts",
-            "requested_key": key,
-            "requested_value": primary_id,
-            "canonical_record_url": f"/newsarch_magz/{primary_id}",
-            "debug_url": f"/db/source_record/get_aac_newsarch_magz_book_dicts/{key}/{primary_id}.json.html",
-            "newsarch_magz_id": primary_id,
-            "file_unified_data": allthethings.utils.make_file_unified_data(),
-            "aac_record": aac_record,
-        }
-        aac_newsarch_magz_book_dict["file_unified_data"]["added_date_unified"]["date_newsarch_magz_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
-
-        allthethings.utils.add_identifier_unified(aac_newsarch_magz_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        allthethings.utils.add_identifier_unified(aac_newsarch_magz_book_dict['file_unified_data'], 'newsarch_magz', primary_id)
-
-        aac_newsarch_magz_book_dicts.append(aac_newsarch_magz_book_dict)
-    return aac_newsarch_magz_book_dicts
-
 
 def get_aac_hathi_book_dicts(session, key, values):
     if len(values) == 0:
@@ -6550,7 +6501,6 @@ def get_aarecord_sources(aarecord):
         *(['chinese_architecture'] if (aarecord_id_split[0] == 'chinese_architecture' and len(source_records_by_type['aac_chinese_architecture']) > 0) else []),
         *(['hentai']               if (aarecord_id_split[0] == 'hentai'               and len(source_records_by_type['aac_hentai'])               > 0) else []),
         *(['kulturpass']           if (aarecord_id_split[0] == 'kulturpass'           and len(source_records_by_type['aac_kulturpass'])           > 0) else []),
-        *(['newsarch_magz']        if (aarecord_id_split[0] == 'newsarch_magz'        and len(source_records_by_type['aac_newsarch_magz'])        > 0) else []),
     ]))
 
 def get_primary_source(aarecord_id_split, sources, added_date_unified):
@@ -6570,7 +6520,7 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
     for date, key in sorted_added_date_unified:
-        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_newsarch_magz_meta_scrape']:
+        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape']:
             continue
         if key == 'date_duxiu_filegen':
             return 'duxiu'
@@ -6861,7 +6811,6 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_chinese_architecture_book_dicts = {('chinese_architecture:' + item['chinese_architecture_id']): item for item in get_aac_chinese_architecture_book_dicts(session, 'chinese_architecture_id', split_ids['chinese_architecture'])}
     aac_hentai_book_dicts = {('hentai:' + item['hentai_id']): item for item in get_aac_hentai_book_dicts(session, 'hentai_id', split_ids['hentai'])}
     aac_kulturpass_book_dicts = {('kulturpass:' + item['kulturpass_id']): item for item in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass'])}
-    aac_newsarch_magz_book_dicts = {('newsarch_magz:' + item['newsarch_magz_id']): item for item in get_aac_newsarch_magz_book_dicts(session, 'newsarch_magz_id', split_ids['newsarch_magz'])}
     aac_hathi_book_dicts = {('hathi:' + item['hathi_id']): item for item in get_aac_hathi_book_dicts(session, 'hathi_id', split_ids['hathi'])}
     aac_hathi_book_dicts2 = {('md5:' + item['requested_value']): item for item in get_aac_hathi_book_dicts(session, 'md5', split_ids['md5'])}
 
@@ -6965,8 +6914,6 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             first_pass_source_records.append({'source_type': 'aac_hentai', 'source_record': source_record, 'source_why': 'aac_hentai_book_dicts'})
         if source_record := aac_kulturpass_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_kulturpass', 'source_record': source_record, 'source_why': 'aac_kulturpass_book_dicts'})
-        if source_record := aac_newsarch_magz_book_dicts.get(aarecord_id):
-            first_pass_source_records.append({'source_type': 'aac_newsarch_magz', 'source_record': source_record, 'source_why': 'aac_newsarch_magz_book_dicts'})
 
         if source_record := aac_hathi_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_hathi', 'source_record': source_record, 'source_why': 'aac_hathi_book_dicts'})
@@ -7434,9 +7381,6 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         elif aarecord_id_split[0] == 'kulturpass':
             if 'date_kulturpass_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_kulturpass_meta_scrape']
-        elif aarecord_id_split[0] == 'newsarch_magz':
-            if 'date_newsarch_magz_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
-                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_newsarch_magz_meta_scrape']
         elif aarecord_id_split[0] in ['nexusstc', 'nexusstc_download']:
             if 'date_nexusstc_source_update' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_nexusstc_source_update']
@@ -7830,16 +7774,6 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                         'kulturpass_id': source_record['source_record']['kulturpass_id'],
                     },
                 })
-            elif source_record['source_type'] == 'aac_newsarch_magz':
-                aarecord['source_records'].append({
-                    **source_record,
-                    'source_record': {
-                        "requested_func": source_record['source_record']['requested_func'],
-                        "requested_key": source_record['source_record']['requested_key'],
-                        "requested_value": source_record['source_record']['requested_value'],
-                        'newsarch_magz_id': source_record['source_record']['newsarch_magz_id'],
-                    },
-                })
             elif source_record['source_type'] == 'aac_hathi':
                 aarecord['source_records'].append({
                     **source_record,
@@ -8052,7 +7986,6 @@ def get_record_sources_mapping(display_lang):
             "chinese_architecture": "chinese_architecture", # TODO:TRANSLATE
             "hentai": "hentai", # TODO:TRANSLATE
             "kulturpass": "kulturpass", # TODO:TRANSLATE
-            "newsarch_magz": "newsarch_magz", # TODO:TRANSLATE
         }
 
 @functools.cache
@@ -8596,7 +8529,6 @@ def get_additional_for_aarecord(aarecord):
             "chinese_architecture" if aarecord_id_split[0] == 'chinese_architecture' else '', # TODO:TRANSLATE
             "hentai" if aarecord_id_split[0] == 'hentai' else '', # TODO:TRANSLATE
             "kulturpass" if aarecord_id_split[0] == 'kulturpass' else '', # TODO:TRANSLATE
-            "newsarch_magz" if aarecord_id_split[0] == 'newsarch_magz' else '', # TODO:TRANSLATE
         ]),
         'filename': additional['original_filename_best'],
         'original_filename_additional': additional['original_filename_additional'][0:5],
@@ -8831,13 +8763,6 @@ def hentai_page(hentai_id):
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def kulturpass_page(kulturpass_id):
     return render_aarecord(f"kulturpass:{kulturpass_id}")
-
-@page.get("/newsarch_magz/<string:newsarch_magz_id>")
-@page.get("/newsarch_magz/<string:newsarch_magz_id>/")
-@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def newsarch_magz_page(newsarch_magz_id):
-    return render_aarecord(f"newsarch_magz:{newsarch_magz_id}")
-
 
 @page.get("/hathi/<path:hathi_id>")
 @page.get("/hathi/<path:hathi_id>/")
@@ -9158,8 +9083,6 @@ def db_source_record_json(raw_path):
             result_dicts = get_aac_hentai_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_aac_kulturpass_book_dicts':
             result_dicts = get_aac_kulturpass_book_dicts(session, path_key, [path_id])
-        elif path_func == 'get_aac_newsarch_magz_book_dicts':
-            result_dicts = get_aac_newsarch_magz_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_aac_hathi_book_dicts':
             result_dicts = get_aac_hathi_book_dicts(session, path_key, [path_id])
         else:

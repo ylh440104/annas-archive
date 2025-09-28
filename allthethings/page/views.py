@@ -4232,6 +4232,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 potential_languages.append('Japanese')
             elif 'polish' in subcollection:
                 potential_languages.append('Polish')
+            elif subcollection in ['longquan_archives']
+              potential_languages.append('Chinese')
             # elif subcollection in ['chinese_architecture']:
             #     pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
             elif subcollection in ['airitibooks']:

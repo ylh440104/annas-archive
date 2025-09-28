@@ -5897,22 +5897,23 @@ def get_aac_bloomsbury_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_bloomsbury_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_bloomsbury_book_dict['file_unified_data'], 'bloomsbury', primary_id)
 
-        aac_bloomsbury_book_dict['file_unified_data']['publisher_additional'].append('Bloomsbury')
-
         if (title_stripped := (aac_record['metadata'].get('Title') or '').strip()) != '':
             aac_bloomsbury_book_dict['file_unified_data']['title_best'] = title_stripped
         if (subtitle_stripped := (aac_record['metadata'].get('Subtitle') or '').strip()) != '':
             aac_bloomsbury_book_dict['file_unified_data']['title_additional'].append(subtitle_stripped)
         if (author_stripped := (aac_record['metadata'].get('Author') or '').strip()) != '':
             aac_bloomsbury_book_dict['file_unified_data']['author_best'] = author_stripped
-        if (imprint_stripped := (aac_record['metadata'].get('Imprint') or '').strip()) != '':
-            aac_bloomsbury_book_dict['file_unified_data']['publisher_best'] = imprint_stripped
         if (series_stripped := (aac_record['metadata'].get('Series') or '').strip()) != '':
             aac_bloomsbury_book_dict['file_unified_data']['edition_varia_best'] = series_stripped
-        if (editor_stripped := (aac_record['metadata'].get('Editor') or '').strip()) != '':
-            aac_bloomsbury_book_dict['file_unified_data']['publisher_additional'].append(editor_stripped)
         if (publication_date_stripped := (aac_record['metadata'].get('Publication date') or '').strip()) != '':
             aac_bloomsbury_book_dict['file_unified_data']['year_best'] = publication_date_stripped.split('-', 1)[0]
+        if (editor_stripped := (aac_record['metadata'].get('Editor') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_additional'].append(editor_stripped)
+
+        if (imprint_stripped := (aac_record['metadata'].get('Imprint') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_best'] = f"{imprint_stripped}; Bloomsbury"
+        else:
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_best'] = 'Bloomsbury'
 
         if (online_isbn_stripped := (aac_record['metadata'].get('ONLINE ISBN') or '').strip()) != '':
             allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [online_isbn_stripped])

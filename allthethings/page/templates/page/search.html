@@ -498,7 +498,7 @@
             <div class="mb-2 {% if search_dict.display_value == '' %}sm:px-3{% endif %}"> <!-- Keep in sync with below (partial results) -->
               <div class="js-aarecord-list-outer"> <!-- Keep in sync with below (partial results) -->
                 {% from 'macros/aarecord_list.html' import aarecord_list %}
-                {{ aarecord_list(search_dict.search_aarecords, display_value=search_dict.display_value) }}
+                {{ aarecord_list(search_dict.search_aarecords, display_value=search_dict.display_value, ads=True) }}
     
                 {% if (search_dict.additional_search_aarecords | length) > 0 %}
                       </div>

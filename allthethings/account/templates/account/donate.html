@@ -68,6 +68,8 @@
     <div class="flex flex-wrap justify-between md:overflow-hidden">
       {% call membership_tier('2', 2, 7, 'md:min-w-[170px] md:w-[21%]') %}
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🚀 {{ fast_downloads(MEMBERSHIP_DOWNLOADS_PER_DAY['2'], 2.0) | safe }}</li>
+        <li class="relative mb-1">{{ checkmark_icon | safe }} ⌛&nbsp;<strong>No waitlist</strong><!-- TODO:TRANSLATE --></li>
+        <li class="relative mb-1">{{ checkmark_icon | safe }} 💁‍♀️&nbsp;<strong>No ads</strong><!-- TODO:TRANSLATE --></li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🧬&nbsp;{{ gettext('page.donate.perks.scidb') }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 👩‍💻 {{ gettext('page.donate.perks.jsonapi', a_api=(a.faqs_api | xmlattr)) }}</li>
         <!-- <li class="relative mb-1">{{ checkmark_icon | safe }} 💁‍♀️ {{ gettext('page.donate.perks.refer', percentage=30, a_refer=(a.refer | xmlattr)) }}</li> -->

@@ -1,7 +1,8 @@
-{% macro aarecord_list(aarecords=[], display_value='list') -%}
+{% macro aarecord_list(aarecords=[], display_value='list', ads=False) -%}
   {% from 'macros/cover_image.html' import cover_image %}
   {% from 'macros/aarecord_save_lists_button.html' import aarecord_save_lists_button %}
   {% from 'macros/aarecord_inline_info.html' import aarecord_inline_info %}
+  {% from 'macros/ad_box.html' import ad_box %}
 
   <script>
     // We can't do this in Jinja because of https://github.com/pallets/jinja/issues/1693 :(
@@ -55,6 +56,16 @@
 
     <table class="text-sm w-full mt-4 h-fit">
       {% for aarecord in aarecords %}
+        {% if ads and (loop.index0 % 7 == 6) %}
+          <tr class="[html.aa-logged-in_&]:hidden">
+            <td colspan="100">
+              <div class="flex pt-1 pb-1">
+                {{ ad_box() }}
+              </div>
+            </td>
+          </tr>
+        {% endif %}
+
         <tr class="group h-full even:bg-[#f2f2f2] hover:bg-yellow-100 aria-selected:bg-yellow-100 cursor-pointer relative {% if aarecord.file_unified_data.has_meaningful_problems %} opacity-40 {% endif %}">
           <td class="h-full w-[22px]">
             <a href="{{ aarecord.additional.path }}" tabindex="-1" aria-disabled="true" style="overflow-wrap: break-word; max-height: 92px">
@@ -92,6 +103,12 @@
     </table>
   {% elif display_value == 'list_compact' %}
     {% for aarecord in aarecords %}
+      {% if ads and (loop.index0 % 5 == 4) %}
+        <div class="flex pt-3 pb-3 border-t border-b border-gray-100 [html.aa-logged-in_&]:hidden">
+          {{ ad_box() }}
+        </div>
+      {% endif %}
+
       <div class="h-[110px] flex flex-col justify-center">
         <a href="{{ aarecord.additional.path }}" class="js-vim-focus h-[110px] custom-a flex items-center relative left-[-10px] w-[calc(100%+20px)] px-2.5 outline-offset-[-2px] outline-2 rounded-[3px] hover:bg-black/6.7 focus:outline {% if aarecord.file_unified_data.has_meaningful_problems %}opacity-40{% endif %}">
           <div class="flex-none">
@@ -118,6 +135,12 @@
     {% endfor %}
   {% else %}
     {% for aarecord in aarecords %}
+      {% if ads and (loop.index0 % 5 == 4) %}
+        <div class="flex pt-3 pb-3 border-b last:border-b-0 border-gray-100 [html.aa-logged-in_&]:hidden">
+          {{ ad_box() }}
+        </div>
+      {% endif %}
+
       <div class="flex {% if aarecord.file_unified_data.has_meaningful_problems %}opacity-40{% endif %} pt-3 pb-3 border-b last:border-b-0 border-gray-100">
         <a href="{{ aarecord.additional.path }}" class="custom-a block mr-2 sm:mr-4 hover:opacity-80">
           {{ cover_image(aarecord) }}

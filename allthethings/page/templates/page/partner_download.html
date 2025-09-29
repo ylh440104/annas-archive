@@ -48,24 +48,57 @@
   {% endif %}
 
   {% if url %}
-    <p class="mb-4 text-xl font-bold">
-      {{ gettext('page.partner_download.url', a_download=((' href="' + url + '"') | safe)) }}
-    </p>
+    {% if copy_url %}
+      <p class="mb-4 font-bold">
+        <!-- TODO:TRANSLATE -->
+        To download, copy this URL and then paste it in your browser’s URL bar:
+      </p>
 
-    <p class="mb-4 text-xs">
-      <!-- TODO:TRANSLATE -->
-      ⭐️ Great file? ⚠️ A file with issues? Report it in the <a href="/md5/{{ canonical_md5 }}#md5-tab-discussion">Comments tab</a>.
-    </p>
+      <p class="mb-4 text-xs break-all">
+        {% from 'macros/copy_button.html' import copy_button %}
+        {{ url }} {{ copy_button(url) }}
+      </p>
 
-    <p class="mb-4 text-xs">
-      <!-- TODO:TRANSLATE -->
-      <a href="{{ url_short_filename }}">Download with short filename</a>
-    </p>
+      <p class="mb-4 text-sm">
+        Paste the URL into a download manager for faster downloads.
+      </p>
 
-    <p class="mb-4 text-xs break-all">
-      {% from 'macros/copy_button.html' import copy_button %}
-      {{ url }} {{ copy_button(url) }}
-    </p>
+      <div class="p-4 bg-gray-100 mb-4">
+        <p class="mb-4 text-xs">
+          <!-- TODO:TRANSLATE -->
+          ⭐️ Great file? ⚠️ A file with issues? Report it in the <a href="/md5/{{ canonical_md5 }}#md5-tab-discussion">Comments tab</a>.
+        </p>
+
+        <p class="mb-4 text-xs">
+          <!-- TODO:TRANSLATE -->
+          Use this URL to get a shorter filename when saving:
+        </p>
+
+        <p class="text-xs break-all">
+          {% from 'macros/copy_button.html' import copy_button %}
+          {{ url_short_filename }} {{ copy_button(url_short_filename) }}
+        </p>
+      </div>
+    {% else %}
+      <p class="mb-4 text-xl font-bold">
+        {{ gettext('page.partner_download.url', a_download=((' href="' + url + '" target="_blank"') | safe)) }}
+      </p>
+
+      <p class="mb-4 text-xs">
+        <!-- TODO:TRANSLATE -->
+        ⭐️ Great file? ⚠️ A file with issues? Report it in the <a href="/md5/{{ canonical_md5 }}#md5-tab-discussion">Comments tab</a>.
+      </p>
+
+      <p class="mb-4 text-xs">
+        <!-- TODO:TRANSLATE -->
+        <a href="{{ url_short_filename }}" target="_blank">Download with short filename</a>
+      </p>
+
+      <p class="mb-4 text-xs break-all">
+        {% from 'macros/copy_button.html' import copy_button %}
+        {{ url }} {{ copy_button(url) }}
+      </p>
+    {% endif %}
   {% endif %}
 
   {% if not fast_partner %}

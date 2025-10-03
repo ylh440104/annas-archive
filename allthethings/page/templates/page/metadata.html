@@ -53,49 +53,53 @@
     }}
   </p>
 
-  <h3 class="group mt-4 mb-1 text-xl font-bold" id="openlib">{{ gettext('page.metadata.openlib.title') }} <a href="#openlib" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
+  <div class="line-through">
+    <h3 class="group mt-4 mb-1 text-xl font-bold" id="openlib">{{ gettext('page.metadata.openlib.title') }} <a href="#openlib" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
 
-  <p class="mb-4">
-    {{ gettext('page.metadata.openlib.body1') }}
-  </p>
+    <p class="mb-4">
+      {{ gettext('page.metadata.openlib.body1') }}
+    </p>
 
-  <p class="mb-4">
-    {{ gettext('page.metadata.openlib.body2') }}
-  </p>
+    <p class="mb-4">
+      {{ gettext('page.metadata.openlib.body2') }}
+    </p>
 
-  <p class="mb-4">
-    {{ gettext('page.metadata.openlib.body3') }}
-  </p>
+    <p class="mb-4">
+      {{ gettext('page.metadata.openlib.body3') }}
+    </p>
 
-  <p class="mb-4">
-    {{ gettext('page.metadata.openlib.body4') }}
-  </p>
+    <p class="mb-4">
+      {{ gettext('page.metadata.openlib.body4') }}
+    </p>
 
-  <ul class="list-inside mb-4">
-    <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.1', a_openlib=(' href="https://openlibrary.org/"' | safe) ) }}</li>
-    <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2') }}
-      <ul class="list-inside ml-4">
-        <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.1') }}</li>
-        <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2') }}
-          <ul class="list-inside ml-4">
-            <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.1') }}</li>
-            <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.2') }}</li>
-            <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.3') }}</li>
-          </ul>
-        </li>
-        <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.3') }}</li>
-      </ul>
-    </li>
-    <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.3') }}</li>
-    <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.4') }}
-      <ul class="list-inside ml-4">
-        <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.4.1') }}</li>
-      </ul>
-    </li>
-    <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.5', a_contact=(' href="/contact"' | safe)) }}</li>
-  </ul>
+    <ul class="list-inside mb-4">
+      <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.1', a_openlib=(' href="https://openlibrary.org/"' | safe) ) }}</li>
+      <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2') }}
+        <ul class="list-inside ml-4">
+          <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.1') }}</li>
+          <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2') }}
+            <ul class="list-inside ml-4">
+              <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.1') }}</li>
+              <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.2') }}</li>
+              <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.2.3') }}</li>
+            </ul>
+          </li>
+          <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.2.3') }}</li>
+        </ul>
+      </li>
+      <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.3') }}</li>
+      <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.4') }}
+        <ul class="list-inside ml-4">
+          <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.4.1') }}</li>
+        </ul>
+      </li>
+      <li class="list-disc">{{ gettext('page.metadata.openlib.howto.item.5', a_contact=(' href="/contact"' | safe)) }}</li>
+    </ul>
 
-  <p class="mb-4">
-    {{ gettext('page.metadata.openlib.body5') }}
-  </p>
+    <p class="mb-4">
+      {{ gettext('page.metadata.openlib.body5') }}
+    </p>
+  </div>
+
+  <div><a href="https://www.reddit.com/r/Annas_Archive/comments/1nweq8o/openlibrary_removed_aas_md5_linking/">Metadata linking is broken.</a></div>
 {% endblock %}

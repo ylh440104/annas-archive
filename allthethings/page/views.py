@@ -3198,13 +3198,17 @@ def get_oclc_dicts(session, key, values):
         oclc_dict["aa_oclc_derived"]["rft_multiple"] = []
         oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"] = []
         oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"] = []
-        oclc_dict["aa_oclc_derived"]["total_holding_count"] = -1
-        oclc_dict["aa_oclc_derived"]["total_edition_count"] = -1
+        oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] = -1
+        oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] = -1
         oclc_dict["aa_oclc_derived"]["library_ids_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["from_filenames_multiple"] = []
         oclc_dict["aac_records"] = aac_records
 
         for aac_record in aac_records:
             aac_metadata = aac_record['metadata']
+
+            if 'from_filenames' in aac_metadata:
+                oclc_dict["aa_oclc_derived"]["from_filenames_multiple"] += aac_metadata['from_filenames']
             
             if 'other_meta_type' in aac_metadata:
                 if aac_metadata['other_meta_type'] == 'search_editions_response':
@@ -3306,8 +3310,8 @@ def get_oclc_dicts(session, key, values):
             elif aac_metadata['type'] == 'search_holdings_summary_all_editions':
                 # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
                 # We use this sorting here.
-                oclc_dict["aa_oclc_derived"]["total_holding_count"] = aac_metadata['record']['total_holding_count']
-                oclc_dict["aa_oclc_derived"]["total_edition_count"] = aac_metadata['record']['total_editions']
+                oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] = aac_metadata['record']['total_holding_count']
+                oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] = aac_metadata['record']['total_editions']
             elif aac_metadata['type'] == 'search_holdings_all_editions_response_type':
                 # TODO
                 pass
@@ -3386,19 +3390,39 @@ def get_oclc_dicts(session, key, values):
         oclc_dict["file_unified_data"]["publisher_best"] = max([string for string in oclc_dict["file_unified_data"]["publisher_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
         oclc_dict["file_unified_data"]["edition_varia_best"] = max([string for string in oclc_dict["file_unified_data"]["edition_varia_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
 
-        total_holding_count = max([len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 else -1, oclc_dict["aa_oclc_derived"]["total_holding_count"]] + oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"], default=-1)
-        total_edition_count = max([oclc_dict["aa_oclc_derived"]["total_edition_count"]] + oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"], default=-1)
-        total_holding_count_str = (str(total_holding_count) if total_holding_count < 20 else 'many') if total_holding_count > -1 else None
-        total_edition_count_str = (str(total_edition_count) if total_edition_count < 20 else 'many') if total_edition_count > -1 else None
+        if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 and len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_libids', len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]))
+        if oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] > -1 and oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_shsae', oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"])
+        for amount in oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"]:
+            if amount < 20:
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_shaer', amount)
+
+        if oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] > -1 and oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions_from_shsae', oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"])
+        for amount in oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"]:
+            if amount < 20:
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions_from_shaer', amount)
+
+        total_holding_count = max([len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 else -1, oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"]] + oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"], default=-1)
+        total_edition_count = max([oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"]] + oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"], default=-1)
+        total_holding_count_str = (str(total_holding_count) if total_holding_count < 20 else None) if total_holding_count > -1 else None
+        total_edition_count_str = (str(total_edition_count) if total_edition_count < 20 else None) if total_edition_count > -1 else None
         if total_holding_count_str is not None:
             allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings', total_holding_count_str)
         if total_edition_count_str is not None:
             allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions', total_edition_count_str)
         if (total_holding_count_str is not None) and (total_edition_count_str is not None):
             allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_editions', f"{total_holding_count_str}/{total_edition_count_str}")
-        if total_holding_count > 0 and total_holding_count < 10:
-            for library_id in oclc_dict["aa_oclc_derived"]["library_ids_multiple"]:
-                allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'oclc_library', library_id)
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_isbns_holdings_editions', f"{len(oclc_dict['aa_oclc_derived']['isbn_multiple'])}/{total_holding_count_str}/{total_edition_count_str}")
+        for library_id in oclc_dict["aa_oclc_derived"]["library_ids_multiple"]:
+            allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'oclc_library', library_id)
+            if (total_holding_count_str is not None) and (total_edition_count_str is not None):
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_editions_library', f"{total_holding_count_str}/{total_edition_count_str}/{library_id}")
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_isbns_holdings_editions_library', f"{len(oclc_dict['aa_oclc_derived']['isbn_multiple'])}/{total_holding_count_str}/{total_edition_count_str}/{library_id}")
+
+        for filename in oclc_dict["aa_oclc_derived"]["from_filenames_multiple"]:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_from_filename', filename)
 
         oclc_dict['file_unified_data']["added_date_unified"]["date_oclc_scrape"] = "2025-01-01"
 

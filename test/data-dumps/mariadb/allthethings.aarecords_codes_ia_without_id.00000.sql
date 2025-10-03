@@ -121,6 +121,7 @@ INSERT INTO `aarecords_codes_ia_without_id` VALUES("aacid:aacid__cerlalc_records
 ,("oclc:1412398593","ia:1000carsofnycsol0000kore")
 ,("oclc:35599285","ia:tankkillingantit0000hogg")
 ,("oclc:909713202","ia:isbn_9787539190235")
+,("oclc_from_filename:w2/v7/4192/419203804","ia:isbn_9787539190235")
 ,("ol:OL1000000M","ia:tankkillingantit0000hogg")
 ,("ol:OL1000003M","ia:isbn_9781861523501")
 ,("ol:OL10000075M","ia:1000carsofnycsol0000kore")

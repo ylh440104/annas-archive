@@ -25,6 +25,7 @@ import xmltodict
 import html
 import string
 import more_itertools
+import natsort
 
 from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory
 from allthethings.extensions import engine, es, es_aux, mariapersist_engine
@@ -3163,7 +3164,12 @@ def get_oclc_dicts(session, key, values):
         aac_records_by_oclc_id[str(worldcat_oclc_ids[index])].append(orjson.loads(line_bytes))
 
     oclc_dicts = []
-    for oclc_id, aac_records in aac_records_by_oclc_id.items():
+    for oclc_id, aac_records_unsorted in aac_records_by_oclc_id.items():
+        # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
+        # We use this sorting here.
+        natsort_key = natsort.natsort_keygen()
+        aac_records = sorted(aac_records_unsorted, key=lambda aac_record: ([natsort_key(filename) for filename in aac_record['metadata'].get('from_filenames') or []], aac_record['aacid']))
+
         oclc_dict = {
             "requested_func": "get_oclc_dicts",
             "requested_key": key,
@@ -3190,8 +3196,10 @@ def get_oclc_dicts(session, key, values):
         oclc_dict["aa_oclc_derived"]["general_format_multiple"] = []
         oclc_dict["aa_oclc_derived"]["specific_format_multiple"] = []
         oclc_dict["aa_oclc_derived"]["rft_multiple"] = []
-        oclc_dict["aa_oclc_derived"]["total_holding_count_multiple"] = []
-        oclc_dict["aa_oclc_derived"]["total_edition_count_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"] = []
+        oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["total_holding_count"] = -1
+        oclc_dict["aa_oclc_derived"]["total_edition_count"] = -1
         oclc_dict["aa_oclc_derived"]["library_ids_multiple"] = []
         oclc_dict["aac_records"] = aac_records
 
@@ -3200,7 +3208,7 @@ def get_oclc_dicts(session, key, values):
             
             if 'other_meta_type' in aac_metadata:
                 if aac_metadata['other_meta_type'] == 'search_editions_response':
-                    oclc_dict["aa_oclc_derived"]["total_edition_count_multiple"].append(aac_metadata['number_of_records'])
+                    oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"].append(aac_metadata['number_of_records'])
                 else:
                     raise Exception(f"Unexpected aac_metadata.other_meta_type: {aac_metadata['other_meta_type']=} {aac_record=}")
             elif aac_metadata['type'] in 'title_json':
@@ -3293,11 +3301,16 @@ def get_oclc_dicts(session, key, values):
                 oclc_dict["aa_oclc_derived"]["issn_multiple"] += (rft.get('rft.eissn') or [])
                 # TODO: series/volume?
             elif aac_metadata['type'] == 'search_holdings_all_editions_response':
-                oclc_dict["aa_oclc_derived"]["total_holding_count_multiple"].append(aac_metadata['record']['totalHoldingCount'])
+                oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"].append(aac_metadata['record']['totalHoldingCount'])
                 oclc_dict["aa_oclc_derived"]["library_ids_multiple"] += aac_metadata['record']['holdings']
             elif aac_metadata['type'] == 'search_holdings_summary_all_editions':
-                oclc_dict["aa_oclc_derived"]["total_holding_count_multiple"].append(aac_metadata['record']['total_holding_count'])
-                oclc_dict["aa_oclc_derived"]["total_edition_count_multiple"].append(aac_metadata['record']['total_editions'])
+                # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
+                # We use this sorting here.
+                oclc_dict["aa_oclc_derived"]["total_holding_count"] = aac_metadata['record']['total_holding_count']
+                oclc_dict["aa_oclc_derived"]["total_edition_count"] = aac_metadata['record']['total_editions']
+            elif aac_metadata['type'] == 'search_holdings_all_editions_response_type':
+                # TODO
+                pass
             elif aac_metadata['type'] in ['not_found_title_json', 'redirect_title_json']:
                 raise Exception(f"Should not encounter worldcat aac_metadata.type here (must be filtered out at AAC ingestion level): {aac_metadata['type']}")
             else:
@@ -3373,10 +3386,10 @@ def get_oclc_dicts(session, key, values):
         oclc_dict["file_unified_data"]["publisher_best"] = max([string for string in oclc_dict["file_unified_data"]["publisher_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
         oclc_dict["file_unified_data"]["edition_varia_best"] = max([string for string in oclc_dict["file_unified_data"]["edition_varia_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
 
-        total_holding_count = max([len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"])] + oclc_dict["aa_oclc_derived"]["total_holding_count_multiple"], default=0)
-        total_edition_count = max(oclc_dict["aa_oclc_derived"]["total_edition_count_multiple"], default=0)
-        total_holding_count_str = (str(total_holding_count) if total_holding_count < 20 else 'many') if total_holding_count > 0 else None
-        total_edition_count_str = (str(total_edition_count) if total_edition_count < 20 else 'many') if total_edition_count > 0 else None
+        total_holding_count = max([len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 else -1, oclc_dict["aa_oclc_derived"]["total_holding_count"]] + oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"], default=-1)
+        total_edition_count = max([oclc_dict["aa_oclc_derived"]["total_edition_count"]] + oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"], default=-1)
+        total_holding_count_str = (str(total_holding_count) if total_holding_count < 20 else 'many') if total_holding_count > -1 else None
+        total_edition_count_str = (str(total_edition_count) if total_edition_count < 20 else 'many') if total_edition_count > -1 else None
         if total_holding_count_str is not None:
             allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings', total_holding_count_str)
         if total_edition_count_str is not None:

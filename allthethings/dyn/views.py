@@ -406,7 +406,7 @@ def copyright():
         return "{}", {'Content-Type': 'text/json; charset=utf-8'}
 
 @dyn.get("/dyn/md5/inline_info/<string:md5_input>")
-@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*5)
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*24)
 def md5_inline_info(md5_input):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
@@ -427,7 +427,7 @@ def md5_inline_info(md5_input):
         return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count) }), {'Content-Type': 'text/css; charset=utf-8'}
 
 @dyn.get("/dyn/md5/summary/<string:md5_input>")
-@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*5)
+@allthethings.utils.public_cache(minutes=1, cloudflare_minutes=60*24)
 def md5_summary(md5_input):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
@@ -1022,7 +1022,7 @@ def search_counts_page():
 
     multi_searches_by_es_handle = collections.defaultdict(list)
     all_indexes = list(allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING.values())
-    indexes = [index_name for index_name in all_indexes if index_name != 'aarecords_metadata']
+    indexes = [index_name for index_name in all_indexes if index_name not in ['aarecords_journals', 'aarecords_digital_lending', 'aarecords_metadata']]
     for search_index in indexes:
         multi_searches = multi_searches_by_es_handle[allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index]]
         multi_searches.append({ "index": allthethings.utils.all_virtshards_for_index(search_index) })

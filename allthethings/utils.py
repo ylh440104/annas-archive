@@ -810,7 +810,7 @@ def receipt_id_to_donation_id(receipt_id):
     except:
         return None
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), condition=threading.Condition())
+# @cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), condition=threading.Condition())
 def usd_currency_rates_cached():
     # try:
     #     return forex_python.converter.CurrencyRates().get_rates('USD')

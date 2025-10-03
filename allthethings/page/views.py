@@ -41,10 +41,17 @@ HASHED_DOWNLOADS_SECRET_KEY = hashlib.sha256(DOWNLOADS_SECRET_KEY.encode()).dige
 
 page = Blueprint("page", __name__, template_folder="templates")
 
+# TODO: get back to these values by debugging extremely long running queries
+# ES_TIMEOUT_PRIMARY = "3s"
+# ES_TIMEOUT_PRIMARY_METADATA  = "10s"
+# ES_TIMEOUT_ALL_AGG = "20s"
+# ES_TIMEOUT = "1s"
+# ES_TIMEOUT_METADATA = "10s"
 ES_TIMEOUT_PRIMARY = "400ms"
-ES_TIMEOUT_PRIMARY_METADATA  = "2000ms"
+ES_TIMEOUT_PRIMARY_METADATA  = "2s"
 ES_TIMEOUT_ALL_AGG = "20s"
 ES_TIMEOUT = "100ms"
+ES_TIMEOUT_METADATA = "100ms"
 
 # Taken from https://github.com/internetarchive/openlibrary/blob/e7e8aa5b8c/openlibrary/plugins/openlibrary/pages/languages.page
 # because https://openlibrary.org/languages.json doesn't seem to give a complete list? (And ?limit=.. doesn't seem to work.)
@@ -5838,11 +5845,14 @@ def get_aac_airitibooks_book_dicts(session, key, values):
 
         bookmark_data = []
         def recurse_bookmark_data(bookmark_list):
+            if bookmark_list is None:
+                return
             for bookmark_item in bookmark_list:
                 bookmark_data.append(f"{bookmark_item['page']}. {bookmark_item['Title']}")
                 if bookmark_item['BookMarkData'] is not None:
                     recurse_bookmark_data(bookmark_item['BookMarkData'])
-        recurse_bookmark_data(aac_record['metadata']['bookmark_json']['BookMarkData'])
+        if (bookmark_json := aac_record['metadata'].get('bookmark_json')) is not None:
+            recurse_bookmark_data(bookmark_json.get('BookMarkData'))
         aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(bookmark_data))
         
         if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
@@ -5982,7 +5992,8 @@ def get_aac_chinese_architecture_book_dicts(session, key, values):
         if (title_stripped := (aac_record['metadata'].get('Book Name') or '').strip()) != '':
             aac_chinese_architecture_book_dict['file_unified_data']['title_best'] = title_stripped
         if (author_stripped := (aac_record['metadata'].get('Author') or '').strip()) != '':
-            aac_chinese_architecture_book_dict['file_unified_data']['author_best'] = author_stripped
+            if 'dlib.cabplink' not in author_stripped: # Some weird records with the link in the Author field.
+                aac_chinese_architecture_book_dict['file_unified_data']['author_best'] = author_stripped
         if (publisher_stripped := (aac_record['metadata'].get('Publisher') or '').strip()) != '':
             aac_chinese_architecture_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
         if (publication_date_stripped := (aac_record['metadata'].get('Publication date') or '').strip()) != '':
@@ -6055,7 +6066,7 @@ def get_aac_hentai_book_dicts(session, key, values):
         if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
             aac_hentai_book_dict['file_unified_data']['author_best'] = author_stripped
         if (translator_stripped := (aac_record['metadata'].get('translator') or '').strip()) != '':
-            aac_hentai_book_dict['file_unified_data']['author_best'].append(f"{translator_stripped} (translator)")
+            aac_hentai_book_dict['file_unified_data']['author_additional'].append(f"{translator_stripped} (translator)")
         if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
             aac_hentai_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
         if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
@@ -9892,7 +9903,7 @@ def search_page():
     for attempt in range(1, 100):
         try:
             search_results_raw = dict(es_handle.msearch(
-                request_timeout=5,
+                request_timeout=(20 if es_handle == es_aux else 8),
                 max_concurrent_searches=64,
                 max_concurrent_shard_requests=64,
                 searches=primary_search_searches,
@@ -10005,7 +10016,7 @@ def search_page():
         for attempt in range(1, 100):
             try:
                 search_results_raw2 = dict(es_handle.msearch(
-                    request_timeout=4,
+                    request_timeout=(20 if es_handle == es_aux else 6),
                     max_concurrent_searches=64,
                     max_concurrent_shard_requests=64,
                     searches=[
@@ -10016,7 +10027,7 @@ def search_page():
                             "query": search_query if custom_search_sorting not in ["___aa_random_sorting"] else {"function_score":{"random_score":{}, "query":search_query}},
                             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
                             "track_total_hits": False,
-                            "timeout": ES_TIMEOUT,
+                            "timeout": (ES_TIMEOUT_METADATA if es_handle == es_aux else ES_TIMEOUT),
                         },
                         # Then do an "OR" query, but this time with the filters again.
                         { "index": allthethings.utils.all_virtshards_for_index(search_index_long) },
@@ -10026,7 +10037,7 @@ def search_page():
                             # Don't use our own sorting here; otherwise we'll get a bunch of garbage at the top typically.
                             "sort": ['_score'],
                             "track_total_hits": False,
-                            "timeout": ES_TIMEOUT,
+                            "timeout": (ES_TIMEOUT_METADATA if es_handle == es_aux else ES_TIMEOUT),
                         },
                         # If we still don't have enough, do another OR query but this time without filters.
                         { "index": allthethings.utils.all_virtshards_for_index(search_index_long) },
@@ -10036,7 +10047,7 @@ def search_page():
                             # Don't use our own sorting here; otherwise we'll get a bunch of garbage at the top typically.
                             "sort": ['_score'],
                             "track_total_hits": False,
-                            "timeout": ES_TIMEOUT,
+                            "timeout": (ES_TIMEOUT_METADATA if es_handle == es_aux else ES_TIMEOUT),
                         },
                     ]
                 ))

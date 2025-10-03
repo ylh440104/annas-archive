@@ -233,7 +233,10 @@ def mysql_build_aac_tables_internal():
                     chinese_architecture_record = orjson.loads(line)
                     chinese_architecture_records_matches = re.search(r'http://dlib.cabplink.com/book/(\d+).shtml', chinese_architecture_record['metadata']['Link'])
                     if chinese_architecture_records_matches is None:
-                        raise Exception(f"Incorrect chinese_architecture line: '{line}'")
+                        # Some weird records with the link in the Author field.
+                        chinese_architecture_records_matches = re.search(r'http://dlib.cabplink.com/book/(\d+).shtml', chinese_architecture_record['metadata']['Author'])
+                        if chinese_architecture_records_matches is None:
+                            raise Exception(f"Incorrect chinese_architecture line: '{line}'")
                     primary_id = chinese_architecture_records_matches[1].encode()
                 elif collection == 'kulturpass_records':
                     if b'"voucherProductWsDTO"' in line:

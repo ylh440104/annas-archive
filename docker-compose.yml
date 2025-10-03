@@ -201,6 +201,8 @@ services:
       - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
       - "ES_JAVA_OPTS=${ES_JAVA_OPTS_ELASTICSEARCH:-}"
       - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+      - "ES_SETTING_NODE_PROCESSORS=${ES_NODE_PROCESSORS}"
     deploy:
       resources:
         limits:
@@ -236,6 +238,8 @@ services:
       - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
       - "ES_JAVA_OPTS=${ES_JAVA_OPTS_ELASTICSEARCHAUX:-}"
       - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+      - "ES_SETTING_NODE_PROCESSORS=${ESAUX_NODE_PROCESSORS}"
     deploy:
       resources:
         limits:

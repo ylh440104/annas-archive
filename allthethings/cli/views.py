@@ -23,7 +23,7 @@ import base64
 import allthethings.utils
 
 from flask import Blueprint
-from allthethings.extensions import engine, mariadb_url_no_timeout, mail, mariapersist_url, mariapersist_engine
+from allthethings.extensions import engine, mariadb_url_no_timeout, mail, mariapersist_url, mariapersist_engine, es, es_aux
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from pymysql.constants import CLIENT
@@ -1486,6 +1486,284 @@ def mysql_build_aarecords_codes_numbers_internal():
         cursor.execute('ALTER TABLE aarecords_codes_prefixes_new RENAME aarecords_codes_prefixes')
         cursor.execute('COMMIT')
     print(f"Done!")
+
+#################################################################################################
+# ./run flask cli mysql_build_smallstats
+@cli.cli.command('mysql_build_smallstats')
+def mysql_build_smallstats():
+    mysql_build_smallstats_internal()
+def mysql_build_smallstats_internal():
+    with engine.connect() as connection:
+        connection.connection.ping(reconnect=True)
+        cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
+
+        cursor.execute('SELECT TimeLastModified FROM libgenrs_updated ORDER BY ID DESC LIMIT 1')
+        libgenrs_time = allthethings.utils.fetch_one_field(cursor)
+        libgenrs_date = str(libgenrs_time.date()) if libgenrs_time is not None else 'Unknown'
+
+        cursor.execute('SELECT time_last_modified FROM libgenli_files ORDER BY f_id DESC LIMIT 1')
+        libgenli_time = allthethings.utils.fetch_one_field(cursor)
+        libgenli_date = str(libgenli_time.date()) if libgenli_time is not None else 'Unknown'
+
+        # OpenLibrary author keys seem randomly distributed, so some random prefix is good enough.
+        cursor.execute("SELECT last_modified FROM ol_base WHERE ol_key LIKE '/authors/OL111%' ORDER BY last_modified DESC LIMIT 1")
+        openlib_time = allthethings.utils.fetch_one_field(cursor)
+        openlib_date = str(openlib_time.date()) if openlib_time is not None else 'Unknown'
+
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__ia2_acsmpdf_files ORDER BY aacid DESC LIMIT 1')
+        ia_aacid = allthethings.utils.fetch_one_field(cursor)
+        ia_date_raw = ia_aacid.split('__')[2][0:8]
+        ia_date = f"{ia_date_raw[0:4]}-{ia_date_raw[4:6]}-{ia_date_raw[6:8]}"
+
+        # # WARNING! Sorting by primary ID does a lexical sort, not numerical. Sorting by zlib3_records.aacid gets records from refreshes. zlib3_files.aacid is most reliable.
+        # cursor.execute('SELECT annas_archive_meta__aacid__zlib3_records.byte_offset, annas_archive_meta__aacid__zlib3_records.byte_length FROM annas_archive_meta__aacid__zlib3_records JOIN annas_archive_meta__aacid__zlib3_files USING (primary_id) ORDER BY annas_archive_meta__aacid__zlib3_files.aacid DESC LIMIT 1')
+        # zlib3_record = cursor.fetchone()
+        # zlib_date = ''
+        # if zlib3_record is not None:
+        #     zlib_aac_lines = allthethings.utils.get_lines_from_aac_file(cursor, 'zlib3_records', [(zlib3_record['byte_offset'], zlib3_record['byte_length'])])
+        #     if len(zlib_aac_lines) > 0:
+        #         zlib_date = orjson.loads(zlib_aac_lines[0])['metadata']['date_modified']
+        ########
+        # The above also doesn't get good dates. :( Let's just look at the aacid for an approximation.
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__zlib3_files ORDER BY aacid DESC LIMIT 1')
+        zlib_aacid = cursor.fetchone()['aacid']
+        zlib_date_raw = zlib_aacid.split('__')[2][0:8]
+        zlib_date = f"{zlib_date_raw[0:4]}-{zlib_date_raw[4:6]}-{zlib_date_raw[6:8]}"
+
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__duxiu_files ORDER BY aacid DESC LIMIT 1')
+        duxiu_file_aacid = cursor.fetchone()['aacid']
+        duxiu_file_date_raw = duxiu_file_aacid.split('__')[2][0:8]
+        duxiu_file_date = f"{duxiu_file_date_raw[0:4]}-{duxiu_file_date_raw[4:6]}-{duxiu_file_date_raw[6:8]}"
+
+        # Deal with the sub-collections in the aacids.
+        cursor.execute('SELECT DISTINCT SUBSTRING_INDEX(aacid, "T", 1) FROM annas_archive_meta__aacid__upload_files LIMIT 10000')
+        upload_file_partial_aacids = allthethings.utils.fetch_scalars(cursor)
+        upload_file_dates_raw = [partial_aacid.split('__')[2][0:8] for partial_aacid in upload_file_partial_aacids]
+        upload_file_date_raw = max(upload_file_dates_raw)
+        upload_file_date = f"{upload_file_date_raw[0:4]}-{upload_file_date_raw[4:6]}-{upload_file_date_raw[6:8]}"
+
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__nexusstc_records ORDER BY aacid DESC LIMIT 1')
+        nexusstc_aacid = cursor.fetchone()['aacid']
+        nexusstc_date_raw = nexusstc_aacid.split('__')[2][0:8]
+        nexusstc_date = f"{nexusstc_date_raw[0:4]}-{nexusstc_date_raw[4:6]}-{nexusstc_date_raw[6:8]}"
+
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__hathitrust_files ORDER BY aacid DESC LIMIT 1')
+        hathitrust_file_aacid = cursor.fetchone()['aacid']
+        hathitrust_file_date_raw = hathitrust_file_aacid.split('__')[2][0:8]
+        hathitrust_file_date = f"{hathitrust_file_date_raw[0:4]}-{hathitrust_file_date_raw[4:6]}-{hathitrust_file_date_raw[6:8]}"
+
+        cursor.execute('SELECT aacid FROM annas_archive_meta__aacid__gbooks_records ORDER BY aacid DESC LIMIT 1')
+        gbooks_record_aacid = cursor.fetchone()['aacid']
+        gbooks_record_date_raw = gbooks_record_aacid.split('__')[2][0:8]
+        gbooks_record_date = f"{gbooks_record_date_raw[0:4]}-{gbooks_record_date_raw[4:6]}-{gbooks_record_date_raw[6:8]}"
+
+        stats_data_es = dict(es.msearch(
+            request_timeout=300,
+            max_concurrent_searches=10,
+            max_concurrent_shard_requests=10,
+            searches=[
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords") },
+                { "track_total_hits": True, "timeout": "200s", "size": 0 },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "aggs": {
+                        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "include": "aa_download" } },
+                        "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                    },
+                },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "aggs": {
+                        "search_record_sources": {
+                            "terms": { "field": "search_only_fields.search_record_sources" },
+                            "aggs": {
+                                "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } },
+                                "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "include": "aa_download" } },
+                                "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                            },
+                        },
+                    },
+                },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "query": { "term": { "search_only_fields.search_access_types": "aa_download" } },
+                    "aggs": {
+                        "search_record_primary_source": {
+                            "terms": { "field": "search_only_fields.search_record_primary_source" },
+                            "aggs": {
+                                "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } },
+                                "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                            },
+                        },
+                    },
+                },
+            ],
+        ))
+        stats_data_esaux = dict(es_aux.msearch(
+            request_timeout=300,
+            max_concurrent_searches=10,
+            max_concurrent_shard_requests=10,
+            searches=[
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                { "track_total_hits": True, "timeout": "200s", "size": 0 },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "aggs": {
+                        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "include": "aa_download" } },
+                        "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                    },
+                },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "aggs": { "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } } },
+                },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "aggs": {
+                        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "include": "aa_download" } },
+                        "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                    },
+                },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_digital_lending") },
+                { "track_total_hits": True, "timeout": "200s", "size": 0, "aggs": { "total_filesize": { "sum": { "field": "search_only_fields.search_filesize" } } } },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_metadata") },
+                { "track_total_hits": True, "timeout": "200s", "size": 0, "query": { "term": { "search_only_fields.search_record_sources": "hathi" } } },
+                { "index": allthethings.utils.all_virtshards_for_index("aarecords_journals") },
+                {
+                    "track_total_hits": True,
+                    "timeout": "200s",
+                    "size": 0,
+                    "query": { "term": { "search_only_fields.search_access_types": "aa_download" } },
+                    "aggs": {
+                        "search_record_primary_source": {
+                            "terms": { "field": "search_only_fields.search_record_primary_source" },
+                            "aggs": {
+                                "search_filesize": { "sum": { "field": "search_only_fields.search_filesize" } },
+                                "search_bulk_torrents": { "terms": { "field": "search_only_fields.search_bulk_torrents", "include": "has_bulk_torrents" } },
+                            },
+                        },
+                    },
+                },
+            ],
+        ))
+        responses_without_timed_out = [response for response in (stats_data_es['responses'] + stats_data_esaux['responses']) if 'timed_out' not in response]
+        if len(responses_without_timed_out) > 0:
+            raise Exception(f"One of the 'mysql_build_smallstats_internal' responses didn't have 'timed_out' field in it: {responses_without_timed_out=}")
+        if any([response['timed_out'] for response in (stats_data_es['responses'] + stats_data_esaux['responses'])]):
+            # WARNING: don't change this message because we match on 'timed out' below
+            raise Exception("One of the 'mysql_build_smallstats_internal' responses timed out")
+
+        # print(f'{orjson.dumps(stats_data_es)=}')
+        # print(f'{orjson.dumps(stats_data_esaux)=}')
+
+        stats_by_group = {
+            'lgrs': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'journals': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'lgli': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'zlib': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'zlibzh': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'ia': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'duxiu': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'upload': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'magzdb': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'nexusstc': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+            'hathi': {'count': 0, 'filesize': 0, 'aa_count': 0, 'torrent_count': 0},
+        }
+        for bucket in stats_data_es['responses'][2]['aggregations']['search_record_sources']['buckets']:
+            stats_by_group[bucket['key']] = {
+                'count': bucket['doc_count'],
+                'filesize': bucket['search_filesize']['value'],
+                'aa_count': bucket['search_access_types']['buckets'][0]['doc_count'] if len(bucket['search_access_types']['buckets']) > 0 else 0,
+                'torrent_count': bucket['search_bulk_torrents']['buckets'][0]['doc_count'] if len(bucket['search_bulk_torrents']['buckets']) > 0 else 0,
+            }
+        stats_by_group['journals'] = {
+            'count': stats_data_esaux['responses'][2]['hits']['total']['value'],
+            'filesize': stats_data_esaux['responses'][2]['aggregations']['search_filesize']['value'],
+            'aa_count': stats_data_esaux['responses'][3]['aggregations']['search_access_types']['buckets'][0]['doc_count'] if len(stats_data_esaux['responses'][3]['aggregations']['search_access_types']['buckets']) > 0 else 0,
+            'torrent_count': stats_data_esaux['responses'][3]['aggregations']['search_bulk_torrents']['buckets'][0]['doc_count'] if len(stats_data_esaux['responses'][3]['aggregations']['search_bulk_torrents']['buckets']) > 0 else 0,
+        }
+        stats_by_group['total'] = {
+            'count': stats_data_es['responses'][0]['hits']['total']['value']+stats_data_esaux['responses'][0]['hits']['total']['value'],
+            'aa_count': (stats_data_es['responses'][1]['aggregations']['search_access_types']['buckets'][0]['doc_count'] if len(stats_data_es['responses'][1]['aggregations']['search_access_types']['buckets']) > 0 else 0)+(stats_data_esaux['responses'][1]['aggregations']['search_access_types']['buckets'][0]['doc_count'] if len(stats_data_esaux['responses'][1]['aggregations']['search_access_types']['buckets']) > 0 else 0),
+            'torrent_count': (stats_data_es['responses'][1]['aggregations']['search_bulk_torrents']['buckets'][0]['doc_count'] if len(stats_data_es['responses'][1]['aggregations']['search_bulk_torrents']['buckets']) > 0 else 0)+(stats_data_esaux['responses'][1]['aggregations']['search_bulk_torrents']['buckets'][0]['doc_count'] if len(stats_data_esaux['responses'][1]['aggregations']['search_bulk_torrents']['buckets']) > 0 else 0),
+        }
+        stats_by_group['ia']['count'] += stats_data_esaux['responses'][4]['hits']['total']['value']
+        stats_by_group['total']['count'] += stats_data_esaux['responses'][4]['hits']['total']['value']
+        stats_by_group['ia']['filesize'] += stats_data_esaux['responses'][4]['aggregations']['total_filesize']['value']
+
+        stats_by_group['total']['count'] -= stats_by_group['zlibzh']['count']
+        stats_by_group['total']['aa_count'] -= stats_by_group['zlibzh']['aa_count']
+        stats_by_group['total']['torrent_count'] -= stats_by_group['zlibzh']['torrent_count']
+
+        hathi_additional = stats_data_esaux['responses'][5]['hits']['total']['value'] - stats_by_group['hathi']['count']
+        stats_by_group['hathi']['count'] += hathi_additional
+        stats_by_group['total']['count'] += hathi_additional
+
+        ### TODO: Not actually using this for anything yet.
+        stats_aa_download_by_primary_source = {
+            'duxiu': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'hathi': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'ia': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'lgli': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'lgrs': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'magzdb': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'scihub': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'upload': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+            'zlib': {'count': 0, 'filesize': 0, 'torrent_count': 0},
+        }
+        for bucket in stats_data_es['responses'][3]['aggregations']['search_record_primary_source']['buckets']:
+            stats_aa_download_by_primary_source[bucket['key']]['count'] += bucket['doc_count']
+            stats_aa_download_by_primary_source[bucket['key']]['filesize'] += bucket['search_filesize']['value']
+            stats_aa_download_by_primary_source[bucket['key']]['torrent_count'] += bucket['search_bulk_torrents']['buckets'][0]['doc_count'] if len(bucket['search_bulk_torrents']['buckets']) > 0 else 0
+        for bucket in stats_data_esaux['responses'][6]['aggregations']['search_record_primary_source']['buckets']:
+            stats_aa_download_by_primary_source[bucket['key']]['count'] += bucket['doc_count']
+            stats_aa_download_by_primary_source[bucket['key']]['filesize'] += bucket['search_filesize']['value']
+            stats_aa_download_by_primary_source[bucket['key']]['torrent_count'] += bucket['search_bulk_torrents']['buckets'][0]['doc_count'] if len(bucket['search_bulk_torrents']['buckets']) > 0 else 0
+
+        dataset_stats = {
+            'stats_by_group': stats_by_group,
+            'stats_aa_download_by_primary_source': stats_aa_download_by_primary_source,
+            'libgenrs_date': libgenrs_date,
+            'libgenli_date': libgenli_date,
+            'openlib_date': openlib_date,
+            'zlib_date': zlib_date,
+            'ia_date': ia_date,
+            'upload_file_date': upload_file_date,
+            'duxiu_date': duxiu_file_date,
+            'isbn_country_date': '2022-02-11',
+            'oclc_date': '2023-10-01',
+            'magzdb_date': '2024-07-29',
+            'nexusstc_date': nexusstc_date,
+            'hathitrust_file_date': hathitrust_file_date,
+            'gbooks_record_date': gbooks_record_date,
+        }
+
+        smallstats_json = {
+            'dataset_stats': dataset_stats,
+        }
+
+        cursor.execute('DROP TABLE IF EXISTS smallstats_json')
+        cursor.execute('CREATE TABLE smallstats_json (json JSON NOT NULL, PRIMARY KEY(json(100))) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin')
+        cursor.execute('INSERT INTO smallstats_json (json) VALUES (%(json)s)', {'json': orjson.dumps(smallstats_json)})
+        cursor.execute('COMMIT')
 
 #################################################################################################
 # Add a better primary key to the aarecords_codes_* tables so we get better diffs in bin/check-dumps.

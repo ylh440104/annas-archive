@@ -2293,6 +2293,15 @@ def virtshard_for_aarecord_id(aarecord_id):
 def all_virtshards_for_index(index_name):
     return [f'{index_name}__{virtshard}' for virtshard in range(0, ES_VIRTUAL_SHARDS_NUM)]
 
+def search_query_aggs():
+    return {
+        "search_content_type": { "terms": { "field": "search_only_fields.search_content_type", "size": 100 } },
+        "search_extension": { "terms": { "field": "search_only_fields.search_extension", "size": 100 } },
+        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "size": 100 } },
+        "search_record_sources": { "terms": { "field": "search_only_fields.search_record_sources", "size": 100 } },
+        "search_most_likely_language_code": { "terms": { "field": "search_only_fields.search_most_likely_language_code", "size": 100 } },
+    }
+
 def attempt_fix_chinese_uninterrupted_text(text):
     try:
         return text.encode().decode('gbk')

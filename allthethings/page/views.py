@@ -9433,22 +9433,13 @@ def ipfs_downloads(aarecord_id):
         original_path=allthethings.utils.path_for_aarecord_id(aarecord_id),
     )
 
-def search_query_aggs(search_index_long):
-    return {
-        "search_content_type": { "terms": { "field": "search_only_fields.search_content_type", "size": 100 } },
-        "search_extension": { "terms": { "field": "search_only_fields.search_extension", "size": 100 } },
-        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "size": 100 } },
-        "search_record_sources": { "terms": { "field": "search_only_fields.search_record_sources", "size": 100 } },
-        "search_most_likely_language_code": { "terms": { "field": "search_only_fields.search_most_likely_language_code", "size": 100 } },
-    }
-
 @cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=60*60), condition=threading.Condition())
 def all_search_aggs(display_lang, search_index_long):
     try:
-        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=search_query_aggs(search_index_long), timeout=ES_TIMEOUT_ALL_AGG)
+        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout=ES_TIMEOUT_ALL_AGG)
     except Exception:
         # Simple retry, just once.
-        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=search_query_aggs(search_index_long), timeout=ES_TIMEOUT_ALL_AGG)
+        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout=ES_TIMEOUT_ALL_AGG)
 
     all_aggregations = {}
     # Unfortunately we have to special case the "unknown language", which is currently represented with an empty string `bucket['key'] != ''`, otherwise this gives too much trouble in the UI.
@@ -9667,7 +9658,7 @@ def search_page():
             "size": max_display_results,
             "from": (page_value-1)*max_display_results,
             "query": search_query if custom_search_sorting not in ["___aa_random_sorting"] else {"function_score":{"random_score":{}, "query":search_query}},
-            "aggs": search_query_aggs(search_index_long),
+            "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": { "bool": { "filter": post_filter } },
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
             # "track_total_hits": False, # Set to default

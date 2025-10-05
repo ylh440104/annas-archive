@@ -2796,6 +2796,13 @@ def get_torrents_json_aa_currently_seeding_by_torrent_path():
         cursor.execute('SELECT json FROM torrents_json LIMIT 1')
         return { row['url'].split('dyn/small_file/torrents/', 1)[1]: row['aa_currently_seeding'] for row in orjson.loads(cursor.fetchone()['json']) }
 
+@functools.cache
+def get_smallstats():
+    with engine.connect() as connection:
+        cursor = get_cursor_ping_conn(connection)
+        cursor.execute('SELECT json FROM smallstats_json LIMIT 1')
+        return orjson.loads(cursor.fetchone()['json'])
+
 def format_filesize(num):
     if num < 100000:
         return "0.1MB"

@@ -1756,8 +1756,18 @@ def mysql_build_smallstats_internal():
             'gbooks_record_date': gbooks_record_date,
         }
 
+
+        aggs_search_results_raw_by_search_index_long = {}
+        for search_index_long in allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING.keys():
+            try:
+                aggs_search_results_raw_by_search_index_long[search_index_long] = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout="100s").body
+            except Exception:
+                # Simple retry, just once.
+                aggs_search_results_raw_by_search_index_long[search_index_long] = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout="100s").body
+
         smallstats_json = {
             'dataset_stats': dataset_stats,
+            'aggs_search_results_raw_by_search_index_long': aggs_search_results_raw_by_search_index_long,
         }
 
         cursor.execute('DROP TABLE IF EXISTS smallstats_json')

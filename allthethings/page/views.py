@@ -45,12 +45,10 @@ page = Blueprint("page", __name__, template_folder="templates")
 # TODO: get back to these values by debugging extremely long running queries
 # ES_TIMEOUT_PRIMARY = "3s"
 # ES_TIMEOUT_PRIMARY_METADATA  = "10s"
-# ES_TIMEOUT_ALL_AGG = "20s"
 # ES_TIMEOUT = "1s"
 # ES_TIMEOUT_METADATA = "10s"
 ES_TIMEOUT_PRIMARY = "400ms"
 ES_TIMEOUT_PRIMARY_METADATA  = "2s"
-ES_TIMEOUT_ALL_AGG = "20s"
 ES_TIMEOUT = "100ms"
 ES_TIMEOUT_METADATA = "100ms"
 
@@ -384,13 +382,6 @@ def llm_page():
 def browser_verification_page():
     return render_template("page/browser_verification.html", header_active="search")
 
-@functools.cache
-def get_stats_data():
-    with engine.connect() as connection:
-        cursor = allthethings.utils.get_cursor_ping_conn(connection)
-        cursor.execute('SELECT json FROM smallstats_json LIMIT 1')
-        return orjson.loads(cursor.fetchone()['json'])['dataset_stats']
-
 isbn_visualzation_prefix = f"{allthethings.utils.aac_path_prefix()}isbn-visualization"
 isbn_visualization_latest_timestamp = ''
 try:
@@ -411,7 +402,7 @@ def isbn_visualization_static(filename='index.html'):
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets.html", header_active="home/datasets", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -423,7 +414,7 @@ def datasets_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_ia_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_ia.html", header_active="home/datasets/ia", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -435,7 +426,7 @@ def datasets_ia_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_duxiu_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_duxiu.html", header_active="home/datasets/duxiu", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -453,7 +444,7 @@ def datasets_uploads_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_upload_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_upload.html", header_active="home/datasets/upload", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -471,7 +462,7 @@ def datasets_zlibzh_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_zlib_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_zlib.html", header_active="home/datasets/zlib", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -483,7 +474,7 @@ def datasets_zlib_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_scihub_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_scihub.html", header_active="home/datasets/scihub", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -501,7 +492,7 @@ def datasets_libgen_rs_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_lgrs_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_lgrs.html", header_active="home/datasets/lgrs", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -519,7 +510,7 @@ def datasets_libgen_li_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_lgli_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_lgli.html", header_active="home/datasets/lgli", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -539,7 +530,7 @@ def datasets_openlib_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_ol_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_ol.html", header_active="home/datasets/ol", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -557,7 +548,7 @@ def datasets_worldcat_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_oclc_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_oclc.html", header_active="home/datasets/oclc", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -569,7 +560,7 @@ def datasets_oclc_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_magzdb_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_magzdb.html", header_active="home/datasets/magzdb", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -581,7 +572,7 @@ def datasets_magzdb_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_nexusstc_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_nexusstc.html", header_active="home/datasets/nexusstc", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -593,7 +584,7 @@ def datasets_nexusstc_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_other_metadata_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_other_metadata.html", header_active="home/datasets/other_metadata", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -681,7 +672,7 @@ def datasets_newsarch_magz_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_hathi_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_hathi.html", header_active="home/datasets/hathi", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -693,7 +684,7 @@ def datasets_hathi_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_gbooks_page():
     try:
-        stats_data = get_stats_data()
+        stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_gbooks.html", header_active="home/datasets/gbooks", stats_data=stats_data)
     except Exception as e:
         if 'timed out' in str(e):
@@ -706,7 +697,7 @@ def datasets_gbooks_page():
 # @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 # def datasets_isbn_ranges_page():
 #     try:
-#         stats_data = get_stats_data()
+#         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
 #     except Exception as e:
 #         if 'timed out' in str(e):
 #             return "Error with datasets page, please try again.", 503
@@ -9433,13 +9424,9 @@ def ipfs_downloads(aarecord_id):
         original_path=allthethings.utils.path_for_aarecord_id(aarecord_id),
     )
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=30000, ttl=60*60), condition=threading.Condition())
+@functools.cache
 def all_search_aggs(display_lang, search_index_long):
-    try:
-        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout=ES_TIMEOUT_ALL_AGG)
-    except Exception:
-        # Simple retry, just once.
-        search_results_raw = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, aggs=allthethings.utils.search_query_aggs(), timeout=ES_TIMEOUT_ALL_AGG)
+    search_results_raw = allthethings.utils.get_smallstats()['aggs_search_results_raw_by_search_index_long'][search_index_long]
 
     all_aggregations = {}
     # Unfortunately we have to special case the "unknown language", which is currently represented with an empty string `bucket['key'] != ''`, otherwise this gives too much trouble in the UI.

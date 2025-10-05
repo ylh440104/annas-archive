@@ -5513,6 +5513,7 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__airitibooks_r
 ,("oclc:310200319","md5:86cc11d4e61ced2a36995b8d009ef962")
 ,("oclc:719991592","md5:50ddda7ef741abe47d8372903027deca")
 ,("oclc_editions:4","md5:784cb034f3b06e3d791f685afe849195")
+,("oclc_editions_from_shsae:4","md5:784cb034f3b06e3d791f685afe849195")
 ,("oclc_from_filename:2023_05_v4_type123/4721/472103107","md5:b6b75de1b3a330095eb7388068c1b948")
 ,("oclc_from_filename:range_query/7513717###","md5:529566fb502ee2ea3f949d8b2b3158a1")
 ,("oclc_from_filename:range_query/7513717###____2","md5:529566fb502ee2ea3f949d8b2b3158a1")

@@ -458,8 +458,12 @@ def md5_summary(md5_input):
                 downloads_left = account_fast_download_info['downloads_left']
                 if canonical_md5 in account_fast_download_info['recently_downloaded_md5s']:
                     download_still_active = 1
+
         # "text/css" for DDOS-GUARD caching.
-        return orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active }), {'Content-Type': 'text/css; charset=utf-8'}
+        r = make_response(orjson.dumps({ "reports_count": int(reports_count), "comments_count": int(comments_count), "lists_count": int(lists_count), "downloads_total": int(downloads_total), "great_quality_count": int(great_quality_count), "user_reaction": user_reaction, "downloads_left": downloads_left, "is_member": is_member, "download_still_active": download_still_active }), {'Content-Type': 'text/css; charset=utf-8'})
+        if len(request.args.get("cachebust", "").strip()) > 0:
+           r.headers.add("Cache-Control", "no-cache")
+        return r
 
 @dyn.put("/dyn/md5_report/<string:md5_input>")
 @allthethings.utils.no_cache()

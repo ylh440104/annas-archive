@@ -221,7 +221,7 @@
 
         window.md5ReloadSummary = function() {
           // "text/css" for DDOS-GUARD caching.
-          fetch("/dyn/md5/summary/" + md5, { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((json) => {
+          fetch("/dyn/md5/summary/" + md5 + (localStorage["aa_logged_in"] === "1" ? '?cachebust=1' : ''), { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((json) => {
             if ((json.comments_count + json.reports_count + json.great_quality_count) > 0) {
               document.querySelector(".js-md5-tab-discussion").innerText = (json.comments_count + json.reports_count + json.great_quality_count);
               document.querySelector(".js-md5-tab-discussion").classList.remove('hidden')

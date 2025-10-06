@@ -9643,7 +9643,7 @@ def search_page():
             "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": { "bool": { "filter": post_filter } },
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
-            "track_total_hits": 100,
+            "track_total_hits": min(1000, (page_value+4)*max_display_results),
             "timeout": (ES_TIMEOUT_PRIMARY_METADATA if es_handle == es_aux else ES_TIMEOUT_PRIMARY),
             # "knn": { "field": "search_only_fields.search_e5_small_query", "query_vector": list(map(float, get_e5_small_model().encode(f"query: {search_input}", normalize_embeddings=True))), "k": 10, "num_candidates": 1000 },
         },

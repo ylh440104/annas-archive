@@ -42,15 +42,10 @@ HASHED_DOWNLOADS_SECRET_KEY = hashlib.sha256(DOWNLOADS_SECRET_KEY.encode()).dige
 
 page = Blueprint("page", __name__, template_folder="templates")
 
-# TODO: get back to these values by debugging extremely long running queries
-# ES_TIMEOUT_PRIMARY = "3s"
-# ES_TIMEOUT_PRIMARY_METADATA  = "10s"
-# ES_TIMEOUT = "1s"
-# ES_TIMEOUT_METADATA = "10s"
-ES_TIMEOUT_PRIMARY = "400ms"
-ES_TIMEOUT_PRIMARY_METADATA  = "2s"
-ES_TIMEOUT = "100ms"
-ES_TIMEOUT_METADATA = "100ms"
+ES_TIMEOUT_PRIMARY = "1s"
+ES_TIMEOUT_PRIMARY_METADATA  = "3s"
+ES_TIMEOUT = "300ms"
+ES_TIMEOUT_METADATA = "500ms"
 
 # Taken from https://github.com/internetarchive/openlibrary/blob/e7e8aa5b8c/openlibrary/plugins/openlibrary/pages/languages.page
 # because https://openlibrary.org/languages.json doesn't seem to give a complete list? (And ?limit=.. doesn't seem to work.)
@@ -2042,7 +2037,7 @@ def get_lgrsnf_book_dicts(session, key, values):
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a Libgen.rs Non-Fiction record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/lgrs",
-                              "Most of these fields are explained at https://wiki.mhut.org/content:bibliographic_data",
+                              "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
                               allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
         }
         lgrs_book_dicts.append(add_comments_to_dict(lgrs_book_dict, lgrs_book_dict_comments))
@@ -2148,7 +2143,7 @@ def get_lgrsfic_book_dicts(session, key, values):
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a Libgen.rs Fiction record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/lgrs",
-                              "Most of these fields are explained at https://wiki.mhut.org/content:bibliographic_data",
+                              "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
                               allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
         }
         lgrs_book_dicts.append(add_comments_to_dict(lgrs_book_dict, lgrs_book_dict_comments))
@@ -9648,7 +9643,7 @@ def search_page():
             "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": { "bool": { "filter": post_filter } },
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
-            # "track_total_hits": False, # Set to default
+            "track_total_hits": 100,
             "timeout": (ES_TIMEOUT_PRIMARY_METADATA if es_handle == es_aux else ES_TIMEOUT_PRIMARY),
             # "knn": { "field": "search_only_fields.search_e5_small_query", "query_vector": list(map(float, get_e5_small_model().encode(f"query: {search_input}", normalize_embeddings=True))), "k": 10, "num_candidates": 1000 },
         },

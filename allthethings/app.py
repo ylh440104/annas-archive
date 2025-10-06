@@ -247,19 +247,23 @@ def extensions(app):
         g.languages = [(allthethings.utils.get_domain_lang_code(locale), allthethings.utils.get_domain_lang_code_display_name(locale), locale.get_display_name(get_locale())) for locale in allthethings.utils.list_translations().values()]
         g.languages.sort()
 
-        doc_counts = {content_type['key']: content_type['doc_count'] for content_type in all_search_aggs('en', 'aarecords')[0]['search_content_type']}
-        doc_counts['total_without_journals'] = sum(doc_counts.values())
-        doc_counts_journals = {}
-        try:
-            doc_counts_journals = {content_type['key']: content_type['doc_count'] for content_type in all_search_aggs('en', 'aarecords_journals')[0]['search_content_type']}
-        except Exception:
-            pass
-        doc_counts['journal_article'] = doc_counts_journals.get('journal_article') or 100000000
-        doc_counts['total'] = doc_counts['total_without_journals'] + doc_counts['journal_article']
-        doc_counts['book_comic'] = doc_counts.get('book_comic') or 0
-        doc_counts['magazine'] = doc_counts.get('magazine') or 0
-        doc_counts['book_any'] = (doc_counts.get('book_unknown') or 0) + (doc_counts.get('book_fiction') or 0) + (doc_counts.get('book_nonfiction') or 0)
-        g.header_stats = {key: babel_numbers.format_decimal(value, locale=get_locale()) for key, value in doc_counts.items() }
+        # doc_counts = {content_type['key']: content_type['doc_count'] for content_type in all_search_aggs('en', 'aarecords')[0]['search_content_type']}
+        # doc_counts['total_without_journals'] = sum(doc_counts.values())
+        # doc_counts_journals = {}
+        # try:
+        #     doc_counts_journals = {content_type['key']: content_type['doc_count'] for content_type in all_search_aggs('en', 'aarecords_journals')[0]['search_content_type']}
+        # except Exception:
+        #     pass
+        # doc_counts['journal_article'] = doc_counts_journals.get('journal_article') or 100000000
+        # doc_counts['total'] = doc_counts['total_without_journals'] + doc_counts['journal_article']
+        # doc_counts['book_comic'] = doc_counts.get('book_comic') or 0
+        # doc_counts['magazine'] = doc_counts.get('magazine') or 0
+        # doc_counts['book_any'] = (doc_counts.get('book_unknown') or 0) + (doc_counts.get('book_fiction') or 0) + (doc_counts.get('book_nonfiction') or 0)
+        search_results_raw = allthethings.utils.get_smallstats()['aggs_search_results_raw_by_search_index_long']
+        g.header_stats = {
+            'total_without_journals': babel_numbers.format_decimal(search_results_raw['aarecords']['hits']['total']['value'], locale=get_locale()),
+            'journal_article': babel_numbers.format_decimal(search_results_raw['aarecords_journals']['hits']['total']['value'], locale=get_locale()),
+        }
 
         # new_header_tagline_scihub = gettext('layout.index.header.tagline_scihub')
         # new_header_tagline_libgen = gettext('layout.index.header.tagline_libgen')
@@ -270,9 +274,10 @@ def extensions(app):
         # new_header_tagline_separator = gettext('layout.index.header.tagline_separator')
         # new_header_tagline_and = gettext('layout.index.header.tagline_and')
         # new_header_tagline_and_more = gettext('layout.index.header.tagline_and_more')
+        search_results_raw = allthethings.utils.get_smallstats()['aggs_search_results_raw_by_search_index_long']
         new_stats = {
-            'book_count': babel_numbers.format_decimal((doc_counts.get('book_unknown') or 0) + (doc_counts.get('book_fiction') or 0) + (doc_counts.get('book_nonfiction') or 0) + (doc_counts.get('book_comic') or 0) + (doc_counts.get('musical_score') or 0), locale=get_locale()),
-            'paper_count': babel_numbers.format_decimal((doc_counts.get('journal_article') or 0) + (doc_counts.get('standards_document') or 0) + (doc_counts.get('magazine') or 0), locale=get_locale()),
+            'book_count': g.header_stats['total_without_journals'],
+            'paper_count': g.header_stats['journal_article'],
             # 'libraries': new_header_tagline_separator.join([new_header_tagline_scihub, new_header_tagline_libgen]),
             # 'libraries': "".join([new_header_tagline_scihub, new_header_tagline_and, new_header_tagline_libgen]),
             # 'scraped': new_header_tagline_separator.join([new_header_tagline_zlib, new_header_tagline_duxiu, new_header_tagline_and_more]),

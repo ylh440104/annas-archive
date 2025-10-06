@@ -71,11 +71,16 @@
   </p>
 
   <p class="mb-4">
-    {{ gettext('page.datasets.libgen_rs.description.metadata', a_metadata=(dict(href="https://wiki.mhut.org/content:bibliographic_data") | xmlattr)) }}
+    {{ gettext('page.datasets.libgen_rs.description.metadata', a_metadata=(dict(href="https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data") | xmlattr)) }}
   </p>
 
   <p class="mb-4">
     {{ gettext('page.datasets.libgen_rs.description.new_torrents', a_href=(dict(href="https://forum.mhut.org/viewtopic.php?f=17&t=6395&p=217286") | xmlattr)) }}
+  </p>
+
+  <p class="mb-4">
+    <!-- TODO:TRANSLATE -->
+    As of 2025, the website and forum are both completely defunct. We have an <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/281">outstanding bounty</a> for anyone who has a full dump of the forum.
   </p>
 
   <p class="font-bold">{{ gettext('page.datasets.common.resources') }}</p>
@@ -91,7 +96,7 @@
     <li class="list-disc"><a href="https://libgen.is/">{{ gettext('page.datasets.common.main_website', source=gettext('page.datasets.libgen_rs.title')) }}</a></li>
 
     <li class="list-disc"><a href="https://libgen.is/dbdumps/">{{ gettext('page.datasets.libgen_rs.link_metadata') }}</a></li>
-    <li class="list-disc"><a href="https://wiki.mhut.org/content:bibliographic_data">{{ gettext('page.datasets.libgen_rs.link_metadata_fields') }}</a></li>
+    <li class="list-disc"><a href="https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data">{{ gettext('page.datasets.libgen_rs.link_metadata_fields') }}</a></li>
     <li class="list-disc"><a href="https://libgen.is/repository_torrent/">{{ gettext('page.datasets.libgen_rs.link_nonfiction') }}</a></li>
     <li class="list-disc"><a href="https://libgen.is/fiction/repository_torrent/">{{ gettext('page.datasets.libgen_rs.link_fiction') }}</a></li>
     <li class="list-disc"><a href="https://forum.mhut.org/">{{ gettext('page.datasets.libgen_rs.link_forum') }}</a></li>

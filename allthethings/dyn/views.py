@@ -1013,8 +1013,12 @@ def lists(resource):
 def search_counts_page():
     search_input = request.args.get("q", "").strip()
 
-    search_query = None
-    if search_input != "":
+    any_timeout = False
+    all_indexes = list(allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING.values())
+    if search_input == "":
+        search_results_raw = allthethings.utils.get_smallstats()['aggs_search_results_raw_by_search_index_long']
+        total_by_index_long = {index: {**search_results_raw[index]['hits']['total'], 'value_formatted': babel_numbers.format_decimal(search_results_raw[index]['hits']['total']['value'], locale=get_locale())} for index in all_indexes}
+    else:
         search_query = {
             "bool": {
                 "should": [
@@ -1024,38 +1028,33 @@ def search_counts_page():
             },
         }
 
-    multi_searches_by_es_handle = collections.defaultdict(list)
-    all_indexes = list(allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING.values())
-    indexes = [index_name for index_name in all_indexes if index_name not in ['aarecords_journals', 'aarecords_digital_lending', 'aarecords_metadata']]
-    for search_index in indexes:
-        multi_searches = multi_searches_by_es_handle[allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index]]
-        multi_searches.append({ "index": allthethings.utils.all_virtshards_for_index(search_index) })
-        if search_query is None:
-            multi_searches.append({ "size": 0, "track_total_hits": True, "timeout": ES_TIMEOUT_PRIMARY })
-        else:
-            multi_searches.append({ "size": 0, "query": search_query, "track_total_hits": 100, "timeout": ES_TIMEOUT_PRIMARY })
+        multi_searches_by_es_handle = collections.defaultdict(list)
+        indexes = [index_name for index_name in all_indexes if index_name not in ['aarecords_metadata']]
+        for search_index in indexes:
+            multi_searches = multi_searches_by_es_handle[allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index]]
+            multi_searches.append({ "index": allthethings.utils.all_virtshards_for_index(search_index) })
+            multi_searches.append({ "size": 0, "query": search_query, "track_total_hits": 10, "terminate_after": 10, "timeout": ES_TIMEOUT_PRIMARY })
 
-    total_by_index_long = {index: {'value': -1, 'relation': ''} for index in all_indexes}
-    any_timeout = False
-    try:
-        # TODO: do these in parallel?
-        for es_handle, multi_searches in multi_searches_by_es_handle.items():
-            total_all_indexes = es_handle.msearch(
-                request_timeout=10,
-                max_concurrent_searches=10,
-                max_concurrent_shard_requests=10,
-                searches=multi_searches,
-            )
-            for i, result in enumerate(total_all_indexes['responses']):
-                if 'hits' in result:
-                    result['hits']['total']['value_formatted'] = babel_numbers.format_decimal(result['hits']['total']['value'], locale=get_locale())
-                    total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]] = result['hits']['total']
-                if result['timed_out']:
-                    total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]]['timed_out'] = True
-                    any_timeout = True
-                total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]]['took'] = result['took']
-    except Exception:
-        pass
+        total_by_index_long = {index: {'value': -1, 'relation': ''} for index in all_indexes}
+        try:
+            # TODO: do these in parallel?
+            for es_handle, multi_searches in multi_searches_by_es_handle.items():
+                total_all_indexes = es_handle.msearch(
+                    request_timeout=10,
+                    max_concurrent_searches=10,
+                    max_concurrent_shard_requests=10,
+                    searches=multi_searches,
+                )
+                for i, result in enumerate(total_all_indexes['responses']):
+                    if 'hits' in result:
+                        result['hits']['total']['value_formatted'] = babel_numbers.format_decimal(result['hits']['total']['value'], locale=get_locale())
+                        total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]] = result['hits']['total']
+                    if result['timed_out']:
+                        total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]]['timed_out'] = True
+                        any_timeout = True
+                    total_by_index_long[multi_searches[i*2]['index'][0].split('__', 1)[0]]['took'] = result['took']
+        except Exception:
+            pass
 
     # "text/css" for DDOS-GUARD caching.
     r = make_response(orjson.dumps(total_by_index_long), {'Content-Type': 'text/css; charset=utf-8'})

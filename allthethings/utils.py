@@ -3124,7 +3124,7 @@ def extract_doi_from_filepath(filepath):
         filepath_without_extension, extension = filepath.rsplit('.', 1)
         if len(extension) > 4:
             filepath_without_extension = filepath
-    filepath_without_extension_split = filepath_without_extension.split('/')
+    filepath_without_extension_split = re.split(r'[\\/]', filepath_without_extension)
     for index, part in reversed(list(enumerate(filepath_without_extension_split))):
         if part.startswith('10.'):
             if part == filepath_without_extension_split[-1]:

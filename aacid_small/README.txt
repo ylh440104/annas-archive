@@ -51,6 +51,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 # Upload
 - .lit files shouldn't be marked as having a problem due to exiftool failing: aacid__upload_records_duxiu_main2__20250115T164002Z__2161813__Hz7FmJgpsNbFkf6WTysAma / aacid__upload_files_duxiu_main2__20250114T221524Z__UzKP3QAnBfjBhoPrg26GsM
 - calibre .opf file matching: aacid__upload_records_misc__20241216T123335Z__63469__HcsA5RCMhhkukE7gvX4pK5 / aacid__upload_records_misc__20241216T123335Z__63459__2TVKKSqzS8YCwmaG7ZJRec / aacid__upload_files_misc__20241215T124604Z__FRVJ7ievvVKCjSy2RqrbLk / aacid__upload_files_misc__20241215T124604Z__iVvn8Jh3PZwZ3JJ4AoWDnr
+- more .opf file matching (NOT metadata.opf but <filename>.opf): aacid__upload_records_emo37c__20241223T193903Z__1049746__Jq9MsY4TvKbMdoCoo6zNV9 / aacid__upload_records_emo37c__20241216T103312Z__1049749__MTbjTCEJTMJJrEjbVtuUv2 / aacid__upload_files_emo37c__20241216T032402Z__Tj39dYhjjba4765iQza6Nf
 - extract DOI from filename: aacid__upload_records_elsevier__20241216T123018Z__32093__gkpcW93eCAWnCULpqotmWr / aacid__upload_files_elsevier__20241215T175535Z__iatyC8h6sQ5XuFUKFuynjG
 
 # DuXiu

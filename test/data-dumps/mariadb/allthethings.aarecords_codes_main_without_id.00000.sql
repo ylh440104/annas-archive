@@ -141,6 +141,7 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__airitibooks_r
 ,("aacid:aacid__upload_records_duxiu_main__20240627T214141Z__6367248__64Qp3DyW93XcJFvMJQZC9H","md5:aeb1aa6872e503eecc1d4aa756839e1b")
 ,("aacid:aacid__upload_records_duxiu_main__20240627T214141Z__6367253__izTrUkyyGKeSpQE6RAtiJv","md5:620a2def451a252c916b7e2747680db5")
 ,("aacid:aacid__upload_records_elsevier__20241216T123018Z__32093__gkpcW93eCAWnCULpqotmWr","md5:b6f4c51860b089ad4d39e1a0a7ba0347")
+,("aacid:aacid__upload_records_emo37c__20241216T103312Z__1049749__MTbjTCEJTMJJrEjbVtuUv2","md5:9d9723c4980926175df4eb7147030795")
 ,("aacid:aacid__upload_records_emo37c__20241223T193903Z__1049746__Jq9MsY4TvKbMdoCoo6zNV9","md5:9d9723c4980926175df4eb7147030795")
 ,("aacid:aacid__upload_records_hentai__20241216T112726Z__1208415__PiPVJEvx3jqAZcM95a3LC9","md5:af0e58993799080df41e3260e2fac509")
 ,("aacid:aacid__upload_records_hentai__20241223T180840Z__1336029__fnPjDwqtrwvv8nPVp8ZbAg","md5:d75006978793a7766d23f9f648095a6b")

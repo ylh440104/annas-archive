@@ -3846,22 +3846,28 @@ def get_aac_upload_book_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    metadata_opf_path_md5s_to_book_md5 = {}
+    opf_path_md5s_to_book_md5 = {}
     for aac_upload_book_dict_raw in aac_upload_book_dicts_raw:
         for record in aac_upload_book_dict_raw['records']:
             filepath_raw = allthethings.utils.get_filepath_raw_from_upload_aac_metadata(record['metadata'])
             subcollection = record['aacid'].split('__')[1].removeprefix('upload_records_')
-            filepath_raw_base = subcollection.encode() + b'/' + filepath_raw.rsplit(b'/', 1)[0]
-            opf_path = filepath_raw_base + b'/metadata.opf'
-            opf_path_md5 = hashlib.md5(opf_path).hexdigest()
-            metadata_opf_path_md5s_to_book_md5[opf_path_md5] = aac_upload_book_dict_raw['md5']
+            # <basepath>/metadata.opf style
+            metadata_opf_filepath_raw_base = subcollection.encode() + b'/' + filepath_raw.rsplit(b'/', 1)[0]
+            metadata_opf_path = metadata_opf_filepath_raw_base + b'/metadata.opf'
+            metadata_opf_path_md5 = hashlib.md5(metadata_opf_path).hexdigest()
+            opf_path_md5s_to_book_md5[metadata_opf_path_md5] = aac_upload_book_dict_raw['md5']
+            # <basename>.opf style
+            basename_opf_filepath_raw_base = subcollection.encode() + b'/' + filepath_raw.rsplit(b'.', 1)[0]
+            basename_opf_path = basename_opf_filepath_raw_base + b'.opf'
+            basename_opf_path_md5 = hashlib.md5(basename_opf_path).hexdigest()
+            opf_path_md5s_to_book_md5[basename_opf_path_md5] = aac_upload_book_dict_raw['md5']
 
-    metadata_opf_path_md5s = list(metadata_opf_path_md5s_to_book_md5.keys())
+    opf_path_md5s = list(opf_path_md5s_to_book_md5.keys())
     metadata_opf_upload_records_by_book_md5 = collections.defaultdict(list)
-    if len(metadata_opf_path_md5s) > 0:
+    if len(opf_path_md5s) > 0:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
-        cursor.execute(f'SELECT byte_offset, byte_length, filepath_raw_md5 FROM annas_archive_meta__aacid__upload_records WHERE filepath_raw_md5 IN %(metadata_opf_path_md5s)s', { "metadata_opf_path_md5s": metadata_opf_path_md5s })
+        cursor.execute(f'SELECT byte_offset, byte_length, filepath_raw_md5 FROM annas_archive_meta__aacid__upload_records WHERE filepath_raw_md5 IN %(opf_path_md5s)s', { "opf_path_md5s": opf_path_md5s })
 
         metadata_upload_records_path_md5s = []
         metadata_upload_records_offsets_and_lengths = []
@@ -3871,7 +3877,7 @@ def get_aac_upload_book_dicts(session, key, values):
         for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'upload_records', metadata_upload_records_offsets_and_lengths)):
             record = orjson.loads(line_bytes)
             filepath_raw_md5 = metadata_upload_records_path_md5s[index]
-            book_md5 = metadata_opf_path_md5s_to_book_md5[filepath_raw_md5]
+            book_md5 = opf_path_md5s_to_book_md5[filepath_raw_md5]
             metadata_opf_upload_records_by_book_md5[book_md5].append(record)
 
     aac_upload_book_dicts = []
@@ -3899,17 +3905,17 @@ def get_aac_upload_book_dicts(session, key, values):
 
         allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'md5', aac_upload_book_dict_raw['md5'])
 
-        # Add metadata.opf fields first, so they take precedence.
+        # Add .opf fields first, so they take precedence.
         for metadata_opf_upload_record in aac_upload_book_dict['metadata_opf_upload_records']:
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', metadata_opf_upload_record['aacid'])
             if 'serialized_files' not in metadata_opf_upload_record['metadata']:
                 subcollection = metadata_opf_upload_record['aacid'].split('__')[1].removeprefix('upload_records_')
                 if subcollection != 'polish':
-                    raise Exception(f"Warning: missing 'serialized_file' for metadata.opf: {metadata_opf_upload_record['aacid']=} {subcollection=}")
+                    raise Exception(f"Warning: missing 'serialized_file' for .opf: {metadata_opf_upload_record['aacid']=} {subcollection=}")
                 else:
                     continue
             for serialized_file in metadata_opf_upload_record['metadata']['serialized_files']:
-                if not serialized_file['filename'].lower().endswith('metadata.opf'):
+                if not serialized_file['filename'].lower().endswith('.opf'):
                     continue
                 opf_xml = base64.b64decode(serialized_file['data_base64'].encode()).decode()
                 allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(opf_xml))

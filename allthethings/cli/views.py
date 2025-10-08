@@ -296,7 +296,7 @@ def mysql_build_aac_tables_internal():
                     return_data['filepath_raw_md5'] = hashlib.md5(subcollection.encode() + b'/' + filepath_raw_suffix).hexdigest()
                     filepath_raw_suffix_lower = filepath_raw_suffix.lower()
                     return_data['dont_index_file'] = 0
-                    if filepath_raw_suffix_lower.endswith(b'metadata.opf') or filepath_raw_suffix_lower.endswith(b'cover.jpg'):
+                    if filepath_raw_suffix_lower.endswith(b'.opf') or filepath_raw_suffix_lower.endswith(b'cover.jpg'):
                         return_data['dont_index_file'] = 1
                 elif collection == 'hathitrust_records':
                     json = orjson.loads(line)

@@ -4295,6 +4295,8 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__airitibooks_r
 ,("lang:fr","md5:f2a7e08c9de2a5a131d23ca75696bf9d")
 ,("lang:fr","md5:f30bb9f6b3aff23ca1e24ad93e05725d")
 ,("lang:fr","md5:f32f8e0a86b97b342a7ebfede5df271d")
+,("lang:hu","md5:9d9723c4980926175df4eb7147030795")
+,("lang:hu","md5:edb9cb00b053ab502bac711173d42a1d")
 ,("lang:ja","md5:8ee094eccff05c67db85962bdd6a1046")
 ,("lang:ja","md5:a493d10913ad5943c5066ed4e32f5be2")
 ,("lang:ja","md5:af0e58993799080df41e3260e2fac509")

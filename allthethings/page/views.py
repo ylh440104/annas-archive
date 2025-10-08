@@ -3902,6 +3902,7 @@ def get_aac_upload_book_dicts(session, key, values):
         aac_upload_book_dict['aa_upload_derived']['description_cumulative'] = []
         aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] = []
         aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['potential_languages'] = []
 
         allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'md5', aac_upload_book_dict_raw['md5'])
 
@@ -3935,6 +3936,15 @@ def get_aac_upload_book_dicts(session, key, values):
                     aac_upload_book_dict['file_unified_data']['publisher_additional'] += opf_extract_text(opf_xml_dict_meta['dc:publisher'])
                 if 'dc:description' in opf_xml_dict_meta:
                     aac_upload_book_dict['aa_upload_derived']['description_cumulative'] += opf_extract_text(opf_xml_dict_meta['dc:description'])
+                if 'dc:subject' in opf_xml_dict_meta:
+                    aac_upload_book_dict['aa_upload_derived']['description_cumulative'] += opf_extract_text(opf_xml_dict_meta['dc:subject'])
+                if 'dc:language' in opf_xml_dict_meta:
+                    aac_upload_book_dict['aa_upload_derived']['potential_languages'] += opf_extract_text(opf_xml_dict_meta['dc:language'])
+                edition_varia_normalized = []
+                edition_varia_normalized += [(item.get('@content') or '').strip() for item in (opf_xml_dict_meta.get('meta') or []) if item.get('@name') == 'calibre:series' and (item.get('@content') or '').strip() != '']
+                edition_varia_normalized += [(item.get('@content') or '').strip() for item in (opf_xml_dict_meta.get('meta') or []) if item.get('@name') == 'calibre:series_index' and (item.get('@content') or '').strip() != '']
+                if len(edition_varia_normalized) > 0:
+                    aac_upload_book_dict['file_unified_data']['edition_varia_additional'].append(', '.join(edition_varia_normalized))
 
         for record in aac_upload_book_dict['records']:
             if 'filesize' not in record['metadata']:
@@ -3997,26 +4007,25 @@ def get_aac_upload_book_dicts(session, key, values):
             if (record['metadata'].get('exiftool_failed') or False) and ('Wide character in print' not in ((record['metadata'].get('exiftool_output') or {}).get('error') or '')) and ('lit' not in aac_upload_book_dict['file_unified_data']['extension_additional']) and ('txt' not in aac_upload_book_dict['file_unified_data']['extension_additional']) and ('updb' not in aac_upload_book_dict['file_unified_data']['extension_additional']):
                 aac_upload_book_dict['file_unified_data']['problems'].append({ 'type': 'upload_exiftool_failed', 'descr': '', 'only_if_no_partner_server': False, 'better_aarecord_id': '' })
 
-            potential_languages = []
             # Sadly metadata doesn’t often have reliable information about languages. Many tools seem to default to tagging with English when writing PDFs.
-            # upload_book_exiftool_append(potential_languages, record, 'Language')
-            # upload_book_exiftool_append(potential_languages, record, 'Languages')
+            # upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['potential_languages'], record, 'Language')
+            # upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['potential_languages'], record, 'Languages')
             # if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Language') or '').strip()) > 0:
-            #     potential_languages.append(record['metadata']['pikepdf_docinfo']['/Language'] or '')
+            #     aac_upload_book_dict['aa_upload_derived']['potential_languages'].append(record['metadata']['pikepdf_docinfo']['/Language'] or '')
             # if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Languages') or '').strip()) > 0:
-            #     potential_languages.append(record['metadata']['pikepdf_docinfo']['/Languages'] or '')
+            #     aac_upload_book_dict['aa_upload_derived']['potential_languages'].append(record['metadata']['pikepdf_docinfo']['/Languages'] or '')
             if 'japanese_manga' in subcollection:
-                potential_languages.append('Japanese')
+                aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Japanese')
             elif 'polish' in subcollection:
-                potential_languages.append('Polish')
+                aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Polish')
             elif subcollection in ['longquan_archives']:
-              potential_languages.append('Chinese')
+              aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Chinese')
             # elif subcollection in ['chinese_architecture']:
             #     pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
             elif subcollection in ['airitibooks']:
                 pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
-            if len(potential_languages) > 0:
-                aac_upload_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language) for language in potential_languages])
+            if len(aac_upload_book_dict['aa_upload_derived']['potential_languages']) > 0:
+                aac_upload_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language) for language in aac_upload_book_dict['aa_upload_derived']['potential_languages']])
 
             if len(str((record['metadata'].get('exiftool_output') or {}).get('Identifier') or '').strip()) > 0:
                 allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(str(record['metadata']['exiftool_output']['Identifier'] or '')))

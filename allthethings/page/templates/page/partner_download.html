@@ -41,6 +41,10 @@
     {% endif %}
   {% endif %}
 
+  {% if not fast_partner %}
+    <div><script data-cfasync="false" async type="text/javascript" src="//cx.dornrusky.com/t4LhhWuYLSB/130450"></script></div>
+  {% endif %}
+
   {% if wait_seconds %}
     <div class="mb-4 font-bold text-xl">
       {{ gettext('page.partner_download.wait_banner', span_countdown=(' class="js-partner-countdown"' | safe), wait_seconds=wait_seconds) }}

@@ -93,6 +93,7 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
 
     # Bad/corrupted files
     "md5:66ae173a13618676eab9d717b9c89bee",
+    "md5:f9b8e754eb0c1b506210b9098714cc47",
 
     # HathiTrust deletions (no matching record)
     "md5:fbc6ecb25c78bcb62dca6a03ba550ea0",

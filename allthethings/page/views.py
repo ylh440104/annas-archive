@@ -4590,7 +4590,7 @@ def get_aac_nexusstc_book_dicts(session, key, values):
             if (link.get('md5') or '') != '':
                 allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'md5', link['md5'].lower())
                 extension_with_dot = f".{link['extension'].lower()}" if (link.get('extension') or '') != '' else ''
-                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('nexusstc', f"{title_stripped.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('nexusstc//d3db2b67d7c14bb100608b6a50f56ccf.pdf')-10].decode(errors='replace') + '/' if title_stripped != '' else ''}{link['md5'].lower()}{extension_with_dot}"))
+                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('nexusstc', f"{title_stripped.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:nexusstc//d3db2b67d7c14bb100608b6a50f56ccf.pdf')-10].decode(errors='replace') + '/' if title_stripped != '' else ''}{link['md5'].lower()}{extension_with_dot}"))
             if (link.get('cid') or '') != '':
                 allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'ipfs_cid', link['cid'])
 

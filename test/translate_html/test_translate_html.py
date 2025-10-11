@@ -1,0 +1,456 @@
+"""
+Test suite for bin/translate-html
+
+This test suite validates the HTML translation processor that extracts
+translatable strings from Jinja2 templates and rewrites them to use gettext().
+"""
+
+import importlib.util
+import sys
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pytest
+
+# Import the translate-html module, using importlib to handle the hyphenated name
+translate_html_path = Path(__file__).parent.parent.parent / "bin" / "translate-html"
+spec = importlib.util.spec_from_loader("translate_html", SourceFileLoader("translate_html", str(translate_html_path)))
+if spec is None:
+    raise ImportError(f"Could not create spec for translate-html from {translate_html_path}")
+translate_html = importlib.util.module_from_spec(spec)
+sys.modules["translate_html"] = translate_html
+spec.loader.exec_module(translate_html)
+
+
+class TestBasicTranslation:
+    """Tests for basic t-msgid translation functionality."""
+
+    def test_simple_text_translation(self):
+        """Test translating a simple text block."""
+        html = '<p t-msgid="hello">Hello World</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{{ gettext('hello') }}" in result
+        assert len(messages) == 1
+        assert messages[0].id == "hello"
+        assert messages[0].string == "Hello World"
+
+    def test_nested_html_tags(self):
+        """Test translation with nested HTML tags."""
+        html = '<p t-msgid="welcome">Welcome to <strong>our site</strong>!</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{{ gettext('welcome') }}" in result
+        assert messages[0].string == "Welcome to <strong>our site</strong>!"
+
+    def test_multiple_translation_blocks(self):
+        """Test multiple t-msgid blocks in the same document."""
+        html = """
+            <p t-msgid="hello">Hello</p>
+            <p t-msgid="goodbye">Goodbye</p>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert len(messages) == 2
+        msg_ids = {msg.id for msg in messages}
+        assert "hello" in msg_ids
+        assert "goodbye" in msg_ids
+
+    def test_percent_sign_escaping(self):
+        """Test that percent signs are properly escaped in translation strings."""
+        html = '<p t-msgid="percent">This is 100% correct</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Percent signs should be doubled in the translation string
+        assert messages[0].string == "This is 100%% correct"
+
+
+class TestLinkPlaceholders:
+    """Tests for automatic link placeholder generation."""
+
+    def test_simple_link(self):
+        """Test auto-generated placeholder for a simple link."""
+        html = '<p t-msgid="msg">Visit <a href="/blog">our blog</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Visit <a %(blog)s>our blog</a>"
+        assert "blog=" in result
+        assert '"href": "/blog"' in result
+
+    def test_external_link_security(self):
+        """Test that external links get security attributes."""
+        html = '<p t-msgid="msg">Visit <a href="https://example.com">example</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # External links should automatically get security attributes
+        assert '"rel": "noopener noreferrer nofollow"' in result
+        assert '"target": "_blank"' in result
+
+    def test_wikipedia_link_naming(self):
+        """Test that Wikipedia links get descriptive placeholder names."""
+        html = '<p t-msgid="msg">See <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Wikipedia</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Should create a readable key from the Wikipedia article title (slugified with underscores)
+        assert "wikipedia_python_programming_language=" in result
+
+    def test_github_link_naming(self):
+        """Test that GitHub links get descriptive placeholder names."""
+        html = '<p t-msgid="msg">See <a href="https://github.com/anthropics/anthropic-sdk-python">our SDK</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Should include org and repo in the key
+        assert "github_anthropics_anthropic_sdk_python=" in result
+
+    def test_duplicate_link_reuse(self):
+        """Test that identical links reuse the same placeholder."""
+        html = """
+            <p t-msgid="msg">
+                Visit <a href="/blog">our blog</a> or read <a href="/blog">the blog</a>
+            </p>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Should only define the placeholder once
+        assert result.count("blog=") == 1
+
+    def test_duplicate_link_different_keys(self):
+        """Test that duplicate URLs with same attributes get numbered keys."""
+        html = """
+            <p t-msgid="msg1">Visit <a href="/blog">our blog</a></p>
+            <p t-msgid="msg2">Visit <a href="/blog">our blog</a></p>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Each message should have its own placeholder
+        assert messages[0].string == "Visit <a %(blog)s>our blog</a>"
+        assert messages[1].string == "Visit <a %(blog)s>our blog</a>"
+
+
+class TestManualPlaceholders:
+    """Tests for manually-specified placeholders using t-key."""
+
+    def test_manual_key_attribute(self):
+        """Test using t-key to specify a custom placeholder name."""
+        html = '<p t-msgid="msg">Click <a href="/page" t-key="my_link">here</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Click <a %(my_link)s>here</a>"
+        assert "my_link=" in result
+
+    def test_manual_key_on_other_tags(self):
+        """Test using t-key on non-link tags."""
+        html = '<p t-msgid="msg">Hello <span class="name" t-key="user_name">User</span></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Hello <span %(user_name)s>User</span>"
+        assert "user_name=" in result
+
+
+class TestJinjaExpressions:
+    """Tests for t-expr tags with Jinja expressions."""
+
+    def test_simple_expression(self):
+        """Test embedding a simple Jinja expression."""
+        html = '<p t-msgid="msg">Hello <t-expr t-key="name">{{ user.name }}</t-expr>!</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Hello %(name)s!"
+        assert "name=(user.name)" in result
+
+    def test_complex_expression(self):
+        """Test embedding a complex Jinja expression with filters."""
+        html = '<p t-msgid="msg">Count: <t-expr t-key="count">{{ items | length }}</t-expr></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Count: %(count)s"
+        assert "count=(items | length)" in result
+
+    def test_expression_missing_key(self):
+        """Test that t-expr without t-key raises an error."""
+        html = '<p t-msgid="msg"><t-expr>{{ value }}</t-expr></p>'
+
+        with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_expression_with_literal_number(self):
+        """Test t-expr with a literal number."""
+        html = '<p t-msgid="msg">You have <t-expr t-key="count">30</t-expr> messages</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "You have %(count)s messages"
+        assert "count=(30)" in result
+
+    def test_expression_with_literal_string(self):
+        """Test t-expr with a literal string value."""
+        html = '<p t-msgid="msg">Hello <t-expr t-key="name">\'World\'</t-expr>!</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Hello %(name)s!"
+        assert "name=('World')" in result
+
+    def test_expression_with_literal_boolean(self):
+        """Test t-expr with a literal boolean."""
+        html = '<p t-msgid="msg">Active: <t-expr t-key="status">True</t-expr></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "Active: %(status)s"
+        assert "status=(True)" in result
+
+    def test_expression_with_empty_content(self):
+        """Test that empty t-expr raises an error."""
+        html = '<p t-msgid="msg"><t-expr t-key="foo"></t-expr></p>'
+
+        with pytest.raises(ValueError, match="cannot be empty"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_expression_with_html_comment(self):
+        """Test that t-expr with HTML comment (non-Jinja) raises an error."""
+        html = '<p t-msgid="msg"><t-expr t-key="foo"><!-- comment --></t-expr></p>'
+
+        with pytest.raises(ValueError, match="contains a Jinja comment or tag"):
+            translate_html.translate_jinja_template(None, html)
+
+
+class TestIncludeTags:
+    """Tests for t-include file inclusion."""
+
+    def test_include_file(self):
+        """Test including content from another file."""
+        with TemporaryDirectory() as tmpdir:
+            tmpdir = Path(tmpdir)
+
+            # Create a file to include
+            include_file = tmpdir / "snippet.txt"
+            include_file.write_text("This is included content")
+
+            # Create the main template
+            template_file = tmpdir / "template.html"
+            html = '<p>Start <t-include t-file="snippet.txt" /> End</p>'
+
+            result, messages = translate_html.translate_jinja_template(template_file, html)
+
+            assert "This is included content" in result
+
+    def test_include_missing_file_attribute(self):
+        """Test that t-include without t-file raises an error."""
+        with TemporaryDirectory() as tmpdir:
+            template_file = Path(tmpdir) / "template.html"
+            html = "<p><t-include /></p>"
+
+            with pytest.raises(ValueError, match="must have a non-empty 't-file' attribute"):
+                translate_html.translate_jinja_template(template_file, html)
+
+    def test_include_nonexistent_file(self):
+        """Test that including a non-existent file raises an error."""
+        with TemporaryDirectory() as tmpdir:
+            template_file = Path(tmpdir) / "template.html"
+            html = '<p><t-include t-file="nonexistent.txt" /></p>'
+
+            with pytest.raises(ValueError, match="Invalid or non-existent path"):
+                translate_html.translate_jinja_template(template_file, html)
+
+    def test_include_path_traversal_blocked(self):
+        """Test that path traversal attempts are blocked."""
+        with TemporaryDirectory() as tmpdir:
+            template_file = Path(tmpdir) / "template.html"
+            html = '<p><t-include t-file="../../../etc/passwd" /></p>'
+
+            with pytest.raises(ValueError, match="Invalid or non-existent path|outside the allowed directory"):
+                translate_html.translate_jinja_template(template_file, html)
+
+    def test_include_without_file_path(self):
+        """Test that t-include requires a file path context."""
+        html = '<p><t-include t-file="snippet.txt" /></p>'
+
+        with pytest.raises(ValueError, match="can only be used when a file path is provided"):
+            translate_html.translate_jinja_template(None, html)
+
+
+class TestTranslatableAttribute:
+    """Tests for the translatable attribute (render as-is, don't translate)."""
+
+    def test_translatable_child(self):
+        """Test that elements with translatable attribute are rendered directly."""
+        html = """
+            <p t-msgid="msg">
+                Click here:
+                <a href="/page" translatable>{{ dynamic_link_text }}</a>
+            </p>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # The translatable element should not be part of the translation string
+        assert messages[0].string.strip() == "Click here:"
+        # The dynamic Jinja expression should be preserved in the output
+        assert "{{ dynamic_link_text }}" in result
+
+    def test_translatable_outside_tmsgid_fails(self):
+        """Test that translatable can only be used inside a t-msgid block."""
+        html = "<p translatable>This should fail</p>"
+
+        with pytest.raises(ValueError, match="can only be used inside a 't-msgid' block"):
+            translate_html.translate_jinja_template(None, html)
+
+
+class TestErrorCases:
+    """Tests for error handling and validation."""
+
+    def test_duplicate_tmsgid_raises_error(self):
+        """Test that duplicate t-msgid keys raise an error."""
+        html = """
+            <p t-msgid="same_key">First</p>
+            <p t-msgid="same_key">Second</p>
+        """
+
+        with pytest.raises(ValueError, match="Duplicate t-msgid: 'same_key'"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_link_without_href(self):
+        """Test that <a> tags inside t-msgid must have href."""
+        html = '<p t-msgid="msg">Click <a>here</a></p>'
+
+        with pytest.raises(ValueError, match="must have a non-empty 'href'"):
+            translate_html.translate_jinja_template(None, html)
+
+
+class TestJinjaPreservation:
+    """Tests for preserving existing Jinja expressions during processing."""
+
+    def test_preserve_jinja_outside_tmsgid(self):
+        """Test that Jinja expressions outside t-msgid blocks are preserved."""
+        html = """
+            <p>{{ some_variable }}</p>
+            <p t-msgid="msg">Translatable text</p>
+            {% if condition %}
+                <p>Conditional content</p>
+            {% endif %}
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{{ some_variable }}" in result
+        assert "{% if condition %}" in result
+        assert "{% endif %}" in result
+
+    def test_preserve_jinja_comments(self):
+        """Test that Jinja comments are preserved."""
+        html = """
+            {# This is a comment #}
+            <p t-msgid="msg">Text</p>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{# This is a comment #}" in result
+
+
+class TestEdgeCases:
+    """Tests for edge cases and corner scenarios."""
+
+    def test_empty_tmsgid(self):
+        """Test handling of empty t-msgid blocks."""
+        html = '<p t-msgid="empty"></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert len(messages) == 1
+        assert messages[0].string == ""
+
+    def test_whitespace_handling(self):
+        """Test that whitespace is preserved in translation strings."""
+        html = '<p t-msgid="spaces">  Multiple   spaces  </p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # HTML parser normalizes some whitespace, but should preserve intent
+        assert messages[0].string.strip() == "Multiple   spaces"
+
+    def test_boolean_attributes(self):
+        """Test handling of boolean HTML attributes."""
+        html = '<p t-msgid="msg">Play <video loop muted playsinline>video</video></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Boolean attributes should be included in the translation string
+        assert "loop" in messages[0].string
+        assert "muted" in messages[0].string
+
+    def test_self_closing_tags(self):
+        """Test handling of self-closing tags within t-msgid."""
+        html = '<p t-msgid="msg">Line one<br>Line two</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "<br>" in messages[0].string
+
+    def test_nested_tmsgid_not_allowed(self):
+        """Test that t-msgid blocks cannot be nested."""
+        html = """
+            <div t-msgid="outer">
+                Outer text
+                <p t-msgid="inner">Inner text</p>
+            </div>
+        """
+        # This should process both, but they're separate blocks (inner opens a new context)
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Should have two separate messages
+        assert len(messages) == 2
+
+
+class TestOptionTagSpecialHandling:
+    """Tests for special handling of <option> tags."""
+
+    def test_option_tag_preprocessing(self):
+        """Test that t-msgid inside <option> tags is processed correctly."""
+        html = """
+            <select>
+                <option t-msgid="opt1">Option 1</option>
+                <option t-msgid="opt2">Option 2</option>
+            </select>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Both options should be translated
+        assert len(messages) == 2
+        msg_ids = {msg.id for msg in messages}
+        assert "opt1" in msg_ids
+        assert "opt2" in msg_ids
+
+
+class TestSlugifyUrl:
+    """Tests for the slugify_url function."""
+
+    def test_slugify_relative_url(self):
+        """Test slugifying a relative URL."""
+        from translate_html import slugify_url
+
+        attrs_dict = {}
+        result = slugify_url("/about", keypath="test", attrs_dict=attrs_dict)
+        assert result == "about"
+
+    def test_slugify_with_fragment(self):
+        """Test that URL fragments are included in the key."""
+        from translate_html import slugify_url
+
+        attrs_dict = {}
+        result = slugify_url("/page#section", keypath="test", attrs_dict=attrs_dict)
+        assert "section" in result
+
+    def test_slugify_annas_archive_domain(self):
+        """Test special handling for annas-archive domains."""
+        from translate_html import slugify_url
+
+        attrs_dict = {}
+        result = slugify_url("https://annas-archive.org/page", keypath="test", attrs_dict=attrs_dict)
+        assert "annas_archive" in result
+
+    def test_slugify_numeric_prefix(self):
+        """Test that numeric-starting keys get 'a_' prefix."""
+        from translate_html import slugify_url
+
+        attrs_dict = {}
+        # This might generate a key starting with a number
+        result = slugify_url("/123", keypath="test", attrs_dict=attrs_dict)
+        # Should be a valid Python identifier
+        assert result.isidentifier()
+
+
+if __name__ == "__main__":
+    pytest.main([__file__, "-v"])

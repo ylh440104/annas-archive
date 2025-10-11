@@ -687,6 +687,13 @@ class HTMLTranslator:
         # but we need to look up the original expression here so that we can
         # substitute the correct value into the translations.
         if self.current_t_expr_info:
+            # Only JINJA_PLACEHOLDER comments are allowed inside <t-expr>, as
+            # they're added post-processing
+            if not self.jinja_placeholder_pattern.search(data):
+                raise ValueError(
+                    f"<t-expr> tag with key {self.current_t_expr_info.key!r} contains a Jinja comment or tag, "
+                    f"but expected a Jinja expression like `{{{{ variable }}}}`."
+                )
             self.current_t_expr_info.value += data
             return
 

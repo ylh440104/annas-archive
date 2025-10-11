@@ -48,7 +48,7 @@ def is_external_link(href: str) -> bool:
     return (
         url.scheme in ("http", "https")
         and url.hostname is not None
-        and not re.match("^(.*\\.)?annas-archive\\.", url.hostname)
+        and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
     )
 
 
@@ -61,21 +61,40 @@ def secure_external_link(href: str, attrs_dict: dict[str, str | None]):
 
 
 def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -> str:
+    """
+    Generate a readable, unique placeholder key for a URL.
+
+    This function creates a descriptive key from a URL for use in translation placeholders.
+    For example, an <a> tag linking to Wikipedia will get a key like "wikipedia_article_name"
+    instead of a generic "link_1".
+
+    Args:
+        href: The URL to generate a key for
+        keypath: The parent translation key (for error messages)
+        attrs_dict: The attributes dict (modified to add security attributes for external links)
+
+    Returns:
+        A valid Python identifier like "wikipedia_python_programming" or "github_anthropics_claude"
+    """
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
     domain = url.hostname
 
     assert url, f"Invalid URL: {href}"
 
-    # autoamticall add [noopener noreferrer nofollow] to external links
+    # Automatically add [noopener noreferrer nofollow] to external links for security
     if is_external_link(href):
         secure_external_link(href, attrs_dict)
 
     if domain:
-        if re.match("^(.*\\.)?annas-archive\\.", domain):
+        if re.match(r"^(.*\.)?annas-archive\.", domain):
             domain = "annas_archive"
-        elif re.match("^(.*\\.)?wikipedia\\.org", domain):
+        elif re.match(r"^(.*\.)?wikipedia\.org", domain):
             domain = "wikipedia"
+        elif re.match(r"^(.*\.)?github\.com", domain):
+            domain = "github"
+        elif re.match(r"^(.*\.)?gitlab\.com", domain):
+            domain = "gitlab"
 
         if domain.startswith("www."):
             domain = domain[4:]
@@ -99,7 +118,7 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     # Replace dots and dashes with underscores to create a valid key.
     attr_key_segments = [domain]
 
-    # For Wikipedia links, include the page title in the key
+    # For select domains, include the page title in the key
     if url.path and url.path != "/":
         path_parts = []
 
@@ -255,7 +274,6 @@ class TranslationContext:
     key: str
     marker: str
     placeholders: dict[str, str] = dataclasses.field(default_factory=dict)
-    has_closed_translatable_child: bool = False
 
 
 @dataclasses.dataclass(slots=True)
@@ -361,7 +379,32 @@ class HTMLTranslator:
                     self._handle_decl(token)
 
     def _handle_tmsgid(self, token: dict) -> None:
-        """Handles elements with the 't-msgid' attribute."""
+        """
+        Handles elements with the 't-msgid' attribute.
+
+        When a t-msgid block is encountered:
+        1. Extract the translation key from the t-msgid attribute
+        2. Create a unique marker ID to track where the gettext() call should go
+        3. Push a TranslationContext onto the stack to collect the content
+        4. Insert the opening tag (without t-msgid attribute) into the output
+        5. Insert a TranslationPlaceholder marker that will be replaced with gettext() later
+
+        Example::
+
+        .. code-block:: html
+            <p t-msgid="welcome_message">Hello <a href="/world">world</a>!</p>
+
+        Becomes::
+
+        .. code-block:: jinja
+            <p>{{ gettext('welcome_message', world=(dict(href="/world") | xmlattr)) }}</p>
+
+        And extracts::
+
+        .. code-block:: gettext
+            msgid: "welcome_message"
+            msgstr: "Hello <a %(world)s>world</a>!"
+        """
         # logger.debug("handle_t-msgid:%r", token)
 
         new_data = cast(dict[tuple[None, str], str], token["data"].copy())
@@ -374,8 +417,7 @@ class HTMLTranslator:
         marker_id = f"__TRANSLATION_MARKER_{uuid.uuid4().hex}__"
         self.context_stack.append(TranslationContext(tag=token["name"], key=translation_key, marker=marker_id))
         if translation_key in self.translations:
-            stderr(f"{RED_BOLD}Duplicate t-msgid!{RESET} {translation_key} already exists.")
-        # TODO: is this needed?
+            raise ValueError(f"Duplicate t-msgid: {translation_key!r} already exists.")
         self.translations[translation_key] = ""
 
         # Insert the same start token, then insert a special "translation placeholder" token for later use
@@ -406,10 +448,13 @@ class HTMLTranslator:
         if "t-file" not in attrs_dict or not (include_path_str := attrs_dict["t-file"]):
             raise ValueError("<t-include> tag must have a non-empty 't-file' attribute.")
 
-        if ".." in Path(include_path_str).parts:
-            raise ValueError("Directory traversal is not allowed in 't-file' attribute.")
+        # Resolve the path with strict=True to ensure it exists and prevent symlink exploitation
+        try:
+            file_path = (root / include_path_str).resolve(strict=True)
+        except (OSError, RuntimeError) as e:
+            raise ValueError(f"Invalid or non-existent path in 't-file' attribute: {include_path_str}") from e
 
-        file_path = (root / include_path_str).resolve()
+        # Verify the resolved path is within the allowed directory
         if root.resolve() not in file_path.parents:
             raise ValueError("Path for 't-file' is outside the allowed directory.")
 
@@ -420,6 +465,29 @@ class HTMLTranslator:
         self.processed_tokens.append({"type": "Characters", "data": included_content})
 
     def _handle_starttag(self, token: dict) -> None:
+        """
+        Process start tags, handling special translation attributes and placeholders.
+
+        This method implements the core translation logic:
+
+        1. If the tag has ``t-msgid``, start a new translation block
+        2. If the tag has ``translatable``, mark it to be rendered as-is (not translated)
+        3. If we're inside a ``t-msgid`` block:
+            - ``<t-expr t-key="foo">{{ var }}</t-expr>`` - Create a placeholder for a Jinja expression
+            - Tags with ``t-key`` - Use the specified key for the placeholder
+            - ``<a>`` tags without ``t-key`` - Auto-generate a readable key from the URL
+            - Other tags - Include the tag with its attributes in the translation string
+
+        Example inside a ``t-msgid`` block::
+
+        .. code-block:: html
+            <a href="/blog">Visit our blog</a>
+
+        .. code-block:: text
+            -> Translation string: "...<a %(blog)s>Visit our blog</a>..."
+            -> Placeholder: blog=({ "href": "/blog" } | xmlattr)
+            -> Output: <a {{ { "href": "/blog" } | xmlattr }}>{{ gettext(...) }}</a>
+        """
         # logger.debug("handle_starttag:%s", token)
         tag = token["name"]
         attrs_dict = self._convert_attrs(token["data"])
@@ -444,6 +512,7 @@ class HTMLTranslator:
                 return
 
             elif "t-key" in attrs_dict:
+                # Manual placeholder key specified with t-key attribute
                 placeholder_key = str(attrs_dict.pop("t-key"))
                 if tag == "a" and (href := attrs_dict.get("href", None)) is not None:
                     if is_external_link(href):
@@ -453,19 +522,22 @@ class HTMLTranslator:
                 self.translations[parent_translation_key] += f"<{tag} %({placeholder_key})s>"
 
             elif tag == "a":
+                # Auto-generate a readable placeholder key for <a> tags from the URL
                 href = attrs_dict.get("href")
                 if not href:
                     raise ValueError(
-                        f"<a> tag must have a non-empty 'href'. Found in block '{parent_translation_key}'."
+                        f"<a> tag must have a non-empty 'href'. Found in block {parent_translation_key!r}."
                     )
 
                 attr_key = slugify_url(href, keypath=parent_translation_key, attrs_dict=attrs_dict)
 
+                # Handle duplicate keys by appending _2, _3, etc.
                 base_key, counter = attr_key, 2
                 while attr_key in placeholders:
                     attr_key = f"{base_key}_{counter}"
                     counter += 1
 
+                # Reuse existing placeholder if attributes match exactly
                 attr_value = f"({json.dumps(attrs_dict)} | xmlattr)"
                 existing_key = next((k for k, v in placeholders.items() if v == attr_value), None)
                 if existing_key:
@@ -475,6 +547,7 @@ class HTMLTranslator:
                 self.translations[parent_translation_key] += f"<{tag} %({attr_key})s>"
 
             else:
+                # For other tags, just include them with their attributes in the translation string
                 original_attrs = [k if v is None else f'{k}="{v}"' for k, v in attrs_dict.items()]
                 self.translations[parent_translation_key] += (
                     f"<{tag}{' ' if original_attrs else ''}{' '.join(original_attrs)}>"
@@ -486,26 +559,78 @@ class HTMLTranslator:
             self.processed_tokens.append(token)
 
     def _handle_data(self, token: dict) -> None:
+        """
+        Process text content, collecting it into translation strings.
+
+        Text inside ``t-msgid`` blocks is added to the translation string.
+        Percent signs are escaped (%% -> %) because the translation strings
+        use Python's % formatting for placeholder substitution.
+
+        Text inside ``<t-expr>`` tags is accumulated as literal content.
+        """
         # logger.debug("handle_data:%s", token)
         data = token["data"]
 
+        # Text content inside <t-expr> tags is accumulated (can be literal values like "30" or "'text'")
+        if self.current_t_expr_info:
+            self.current_t_expr_info.value += data
+            return
+
         parent_context_info = self.context_stack[-1] if self.context_stack else None
         if isinstance(parent_context_info, TranslationContext):
-            self.translations[parent_context_info.key] += data.replace('%', '%%')
+            # Escape % signs for Python string formatting (used in gettext placeholders)
+            self.translations[parent_context_info.key] += data.replace("%", "%%")
         else:
             self.processed_tokens.append(token)
 
     def _handle_endtag(self, token: dict) -> None:
+        """
+        Process end tags, finalizing translation blocks and generating gettext() calls.
+
+        When a t-msgid block closes:
+        1. Pop the TranslationContext from the stack
+        2. Build the complete gettext() call with all collected placeholders
+        3. Find the TranslationPlaceholder marker in the token stream
+        4. Replace it with the gettext() call
+
+        Example:
+            - Translation string: ``"Hello <a %(world)s>world</a>!"``
+            - Placeholders: ``{ world: ({ "href": "/world" } | xmlattr) }``
+            - Generated call: ``{{ gettext('welcome_message', world=({ "href": "/world" } | xmlattr)) }}``
+        """
         # logger.debug("handle_endtag:%s", token)
         tag = token["name"]
 
         if tag == "t-expr" and self.current_t_expr_info:
+            # Extract the expression (either Jinja or literal) and add it to the parent translation
             info, self.current_t_expr_info = self.current_t_expr_info, None
-            key, placeholder_id = info.key, info.value.strip()
-            value = self.jinja_expr_map[placeholder_id.split("=", maxsplit=1)[1]]
-            if not value.startswith("{{") or not value.endswith("}}"):
-                raise ValueError(f"<t-expr> content must be a Jinja2 expression. Found {value!r}")
-            expression = value[2:-2].strip()
+            key, content = info.key, info.value.strip()
+
+            if not content:
+                raise ValueError(f"<t-expr> tag with key '{key}' cannot be empty.")
+
+            # Check if it's a Jinja placeholder comment or literal text
+            if content.startswith("JINJA_PLACEHOLDER="):
+                # Extract the UUID from the placeholder comment
+                parts = content.split("=", maxsplit=1)
+                if len(parts) != 2:
+                    raise ValueError(f"<t-expr> tag with key '{key}' has invalid placeholder format.")
+
+                value = self.jinja_expr_map.get(parts[1])
+                if not value:
+                    raise ValueError(f"<t-expr> tag with key '{key}' has invalid placeholder reference.")
+
+                if not value.startswith("{{") or not value.endswith("}}"):
+                    raise ValueError(
+                        f"<t-expr> tag with key {key!r} contains a Jinja comment or tag, "
+                        f"but expected a Jinja expression like {{{{ variable }}}}. Found {value!r}"
+                    )
+                expression = value[2:-2].strip()
+            else:
+                # It's literal text (e.g., "30", "'hello'", "True")
+                # Use it as-is in the Jinja expression
+                expression = content
+
             parent_context = self.context_stack[-1]
             assert isinstance(parent_context, TranslationContext)
             parent_context.placeholders[key] = f"({expression})"
@@ -525,7 +650,7 @@ class HTMLTranslator:
         if current_tag == tag:
             self.context_stack.pop()
             if isinstance(current_info, TranslationContext):
-                # Replace the "translation goes here" HTML comment with the fully-constructed Jinja expression
+                # Build and insert the complete gettext() call
                 key, placeholders, marker = current_info.key, current_info.placeholders, current_info.marker
 
                 gettext_args = [f"'{key}'"]
@@ -533,6 +658,7 @@ class HTMLTranslator:
                     gettext_args.append(f"{p_key}={p_expression}")
                 gettext_call = f"{{{{ gettext({', '.join(gettext_args)}) }}}}"
 
+                # Find and replace the TranslationPlaceholder marker
                 for i, t in enumerate(self.processed_tokens):
                     if t.get("type") == "TranslationPlaceholder" and t.get("data") == marker:
                         self.processed_tokens[i] = {"type": "JinjaExpression", "data": gettext_call}
@@ -540,12 +666,9 @@ class HTMLTranslator:
                 else:
                     stderr(f"{RED_BOLD}Internal Error:{RESET} Could not find translation marker for key '{key}'.")
 
-            elif isinstance(current_info, RenderContext):
-                if self.context_stack and isinstance(self.context_stack[-1], TranslationContext):
-                    self.context_stack[-1].has_closed_translatable_child = True
-
             self.processed_tokens.append(token)
         else:
+            # This is a nested tag inside the translation block, add its closing tag to the translation string
             if isinstance(current_info, TranslationContext):
                 self.translations[current_info.key] += f"</{tag}>"
             else:
@@ -599,6 +722,20 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
     """
     Translates t-msgid tags by temporarily replacing Jinja tags with placeholder
     HTML comments, processing the pure HTML, and then restoring the Jinja tags.
+
+    Roughly speaking,
+    1. Find all HTML comment spans (to avoid processing Jinja syntax inside comments)
+    2. Replace Jinja expressions ({% %}, {{ }}, {# #}) with placeholder HTML comments
+    3. Parse and process the now-valid HTML with html5lib
+    4. Extract translation strings and build gettext() calls
+    5. Restore the original Jinja expressions from placeholders
+
+    This two-phase approach allows html5lib to parse templates containing Jinja
+    without treating Jinja syntax as invalid HTML.
+
+    NOTE: this probably doesn't handle Jinja inside of HTML attributes, but I think it
+    works - as long as the Jinja syntax is still technically valid HTML. This is likely
+    why certain pages can't be translated yet.
     """
 
     def is_in_html_comment(pos: int) -> bool:
@@ -606,7 +743,13 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         return any(start <= pos < end for start, end in comment_spans)
 
     def hide_jinja(match: re.Match) -> str:
-        """Hide all pre-existing Jinja tags as HTML comments."""
+        """
+        Hide all pre-existing Jinja tags as HTML comments.
+
+        Converts Jinja expressions like {{ foo }} into placeholder comments like
+        <!-- JINJA_PLACEHOLDER=abc123 --> so html5lib can parse the template.
+        The original expression is stored in translator.jinja_expr_map for later use.
+        """
         # If the match starts inside a comment, leave it untouched.
         if is_in_html_comment(match.start()):
             return match.group(0)
@@ -617,7 +760,11 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         return f"<!-- JINJA_PLACEHOLDER={placeholder_id} -->"
 
     def restore_jinja(match: re.Match) -> str:
-        """Restore the original Jinja tags from the placeholders."""
+        """
+        Restore the original Jinja tags from the placeholders.
+
+        Converts placeholder comments back into the original Jinja expressions.
+        """
         placeholder_id = match.group(1)
         return translator.jinja_expr_map.get(placeholder_id, "")
 

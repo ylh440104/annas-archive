@@ -41,10 +41,6 @@
     {% endif %}
   {% endif %}
 
-  {% if not fast_partner %}
-    <div><script data-cfasync="false" async type="text/javascript" src="//cx.dornrusky.com/t4LhhWuYLSB/130450"></script></div>
-  {% endif %}
-
   {% if wait_seconds %}
     <div class="mb-4 font-bold text-xl">
       {{ gettext('page.partner_download.wait_banner', span_countdown=(' class="js-partner-countdown"' | safe), wait_seconds=wait_seconds) }}
@@ -58,9 +54,9 @@
         To download, copy this URL and then paste it in your browser’s URL bar:
       </p>
 
-      <p class="mb-4 text-xs break-all">
+      <p class="mb-4 text-xs">
         {% from 'macros/copy_button.html' import copy_button %}
-        {{ url }} {{ copy_button(url) }}
+        {{ copy_button(url, url) }}
       </p>
 
       <p class="mb-4 text-sm">
@@ -78,9 +74,9 @@
           Use this URL to get a shorter filename when saving:
         </p>
 
-        <p class="text-xs break-all">
+        <p class="text-xs">
           {% from 'macros/copy_button.html' import copy_button %}
-          {{ url_short_filename }} {{ copy_button(url_short_filename) }}
+          {{ copy_button(url_short_filename, url_short_filename) }}
         </p>
       </div>
     {% else %}
@@ -98,11 +94,17 @@
         <a href="{{ url_short_filename }}" target="_blank">Download with short filename</a>
       </p>
 
-      <p class="mb-4 text-xs break-all">
+      <p class="mb-4 text-xs">
         {% from 'macros/copy_button.html' import copy_button %}
-        {{ url }} {{ copy_button(url) }}
+        {{ copy_button(url, url) }}
       </p>
     {% endif %}
+  {% endif %}
+
+  {% if not fast_partner and 1 == 0 %}
+    <div class="p-4 mb-4 bg-gray-100">
+      <div class="mb-1 text-xs text-gray-500">Advertisement to support Anna’s Archive<!--TODO:TRANSLATE--></div>
+    </div>
   {% endif %}
 
   {% if not fast_partner %}

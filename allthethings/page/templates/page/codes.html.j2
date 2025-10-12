@@ -5,8 +5,6 @@
 {% block title %}{{ gettext('page.codes.title') }}{% endblock %}
 
 {% block body %}
-  {% from 'macros/copy_button.html' import copy_button %}
-
   <h2 class="mt-4 mb-1 text-3xl font-bold" t-msgid="page.codes.heading">Codes Explorer</h2>
 
   {% if prefix_label == '' %}

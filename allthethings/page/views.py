@@ -4112,6 +4112,8 @@ def get_aac_upload_book_dicts(session, key, values):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'magazine'
         elif 'longquan_archives' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        elif 'imslp' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
         elif any('misc/music_books' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
         elif any('misc/oo42hcksBxZYAOjqwGWu' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):

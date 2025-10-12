@@ -1151,7 +1151,7 @@ def account_buy_membership():
                 payment1_data = {
                     "pid": PAYMENT1C_ID,
                     "key": PAYMENT1C_KEY,
-                    "payment1_url_prefix": "https://api.idapap.top/submit.php?",
+                    "payment1_url_prefix": "https://pay.aaabacad.top/submit.php?",
                     "notify_url": "https://annas-archive.li/dyn/payment1c_notify/",
                     "type": "alipay" if method in ['payment1c_alipay', 'payment1c_alipay_cc'] else "wxpay",
                 }

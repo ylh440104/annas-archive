@@ -32,13 +32,18 @@ from sqlalchemy.orm import Session
 from flask_babel import gettext, get_babel, force_locale
 
 from allthethings.extensions import es, es_aux, engine
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_URL, PAYMENT2_URL, PAYMENT2_API_KEY, PAYMENT2_PROXIES, FAST_PARTNER_SERVER1, HOODPAY_URL, HOODPAY_AUTH, PAYMENT3_DOMAIN, PAYMENT3_KEY, AACID_SMALL_DATA_IMPORTS
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_URL, PAYMENT2_URL, PAYMENT2_API_KEY, PAYMENT2_PROXIES, FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, HOODPAY_URL, HOODPAY_AUTH, PAYMENT3_DOMAIN, PAYMENT3_KEY, AACID_SMALL_DATA_IMPORTS
 
 FEATURE_FLAGS = {}
 
 # FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'wbsg8v.xyz', 'momot.rs'] if x is not None]
-FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, 'http://45.151.91.208:6060', 'wbsg8v.xyz'] if x is not None]
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, False] # KEEP SAME LENGTH
+FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'http://45.151.91.208:6060', 'wbsg8v.xyz'] if x is not None]
+NGINX_DOMAIN_MAP = {
+    FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
+    "http://62.182.80.113:6060": "wbsg8v.xyz",
+    "http://195.128.249.104:6060": "momot.rs",
+}
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False] # KEEP SAME LENGTH
 def download_variant(data_ip):
     return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder='big', signed=False)) % 2
 def get_slow_download_domains(data_ip, domain_index):
@@ -46,12 +51,12 @@ def get_slow_download_domains(data_ip, domain_index):
     #     return ['wbsg8v.xyz', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
     # else:
     #     return ['b4mcx2ml.net', 'wbsg8v.xyz', 'momot.rs'][domain_index] # KEEP SAME LENGTH
-    return ['wbsg8v.xyz', 'http://45.151.91.208:6060', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+    return ['wbsg8v.xyz', 'http://62.182.80.113:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ['wbsg8v.xyz', 'momot.rs', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+        return ['wbsg8v.xyz', 'http://62.182.80.113:6060', 'momot.rs', 'http://195.128.249.104:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
     else:
-        return ['momot.rs', 'wbsg8v.xyz', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+        return ['momot.rs', 'http://195.128.249.104:6060', 'wbsg8v.xyz', 'http://62.182.80.113:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
 SCIDB_SLOW_DOWNLOAD_DOMAINS = ['wbsg8v.xyz']
 SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else 'momot.rs']
 
@@ -1570,7 +1575,8 @@ def hoodpay_check(cursor, hoodpay_id, donation_id):
 def make_anon_download_uri(limit_multiple, speed_kbps, path, filename, domain):
     limit_multiple_field = 'y' if limit_multiple else 'x'
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
-    secure_str = f"{domain}/{limit_multiple_field}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
+    mapped_domain = NGINX_DOMAIN_MAP.get(domain, domain)
+    secure_str = f"{mapped_domain}/{limit_multiple_field}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode('utf-8')).digest()).decode('utf-8').rstrip('=')
     return f"d3/{limit_multiple_field}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
 

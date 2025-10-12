@@ -150,7 +150,7 @@
           {% set code_item = make_code_for_display(code_from_additional) %}
           <div id="md5-codes-panel-{{ loop.index }}" role="tabpanel" style="contain: layout" aria-labelledby="md5-codes-tab-{{ loop.index }}" hidden class="text-sm mt-2">
             <div><strong>{{ code_item.info.label or code_item.key }}:</strong>
-            {% if code_item.masked_isbn %}{{ code_item.masked_isbn }} {{ copy_button(code_item.masked_isbn) }} / {% endif %}{{ code_item.value }} {{ copy_button(code_item.value) }}</div>
+            {% if code_item.masked_isbn %}{{ copy_button(code_item.masked_isbn, code_item.masked_isbn) }} / {% endif %}{{ copy_button(code_item.value, code_item.value) }}</div>
             {% if code_item.info.description %}<div class="">{{ code_item.info.description }}</div>{% endif %}
             {% if code_item.info.url %}<div class="">{{ gettext('page.md5.codes.url') }} <a href="{{ code_item.info.url | replace('%s', code_item.value) }}" rel="noopener noreferrer nofollow">{{ code_item.info.url | replace('%s', code_item.value) }}</a></div>{% endif %}
             {% if code_item.info.website %}<div class="">{{ gettext('page.md5.codes.website') }} <a href="{{ code_item.info.website }}" rel="noopener noreferrer nofollow">{{ code_item.info.website }}</a></div>{% endif %}

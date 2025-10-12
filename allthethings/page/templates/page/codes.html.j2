@@ -4,6 +4,10 @@
 
 {% block title %}{{ gettext('page.codes.title') }}{% endblock %}
 
+{% macro records_label_with_note() -%}
+  {{ gettext('page.codes.records_prefix') }}<a href="#" onclick="return false" title="Includes duplicates with multiple codes that share the same prefix.">*</a>
+{%- endmacro %}
+
 {% block body %}
   <h2 class="mt-4 mb-1 text-3xl font-bold" t-msgid="page.codes.heading">Codes Explorer</h2>
 
@@ -16,8 +20,12 @@
       This page can take a while to generate, which is why it requires a Cloudflare captcha. <a t-key="a_donate" href="/donate">Members</a> can skip the captcha.
     </div>
 
-    <div class="mt-4 pb-2 text-sm text-gray-500" t-msgid="page.codes.dont_scrape">
+    <div class="mt-4 text-sm text-gray-500" t-msgid="page.codes.dont_scrape">
       Please do not scrape these pages. Instead we recommend <a t-key="a_import" href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md">generating</a> or <a t-key="a_download" href="/torrents#aa_derived_mirror_metadata">downloading</a> our ElasticSearch and MariaDB databases, and running our <a t-key="a_software" href="https://software.annas-archive.li/">open source code</a>. The raw data can be manually explored through JSON files such as <a t-key="a_json_file" href="/db/aarecord_elasticsearch/md5:8336332bf5877e3adbfb60ac70720cd5.json.html">this one</a>.
+    </div>
+
+    <div class="mt-4 pb-2 text-sm text-gray-500" t-msgid="page.codes.note_duplicates">
+      Note that <q>records</q> counts include duplicates: records that have N different codes with the same prefix, are counted N different times. It is currently not possible to get the number of unique records given a prefix. This also means that <q>records</q> will never be smaller than <q>codes</q>.
     </div>
   {% endif %}
 
@@ -117,7 +125,7 @@
       {% endmacro %}
 
       {% if prefix_label == '' %}
-        <tr><td class="pt-4 text-sm font-bold">Most interesting codes<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
+        <tr><td class="pt-4 text-sm font-bold">Most interesting codes<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ records_label_with_note() }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
         {% for prefix_row_label in INTERESTING_LABELS %}
           {% for prefix_row in prefix_rows %}
             {% if prefix_row.label == prefix_row_label %}
@@ -127,14 +135,14 @@
         {% endfor %}
 
         {% set magic_number = 10000 %}
-        <tr><td class="pt-4 text-sm font-bold">More than {{ magic_number | numberformat }} records<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
+        <tr><td class="pt-4 text-sm font-bold">More than {{ magic_number | numberformat }} records<!--TODO:TRANSLATE--></td><td></td><td class="text-sm text-gray-500 px-4">{{ records_label_with_note() }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
         {% for prefix_row in prefix_rows %}
           {% if (prefix_row.records >= magic_number) and (prefix_row.label not in INTERESTING_LABELS) %}
             {{ prefix_row_render(prefix_row) }}
           {% endif %}
         {% endfor %}
 
-        <tr><td class="pt-4 text-sm font-bold" t-msgid="page.codes.fewer_than">Fewer than <t-expr t-key="count">{{ magic_number | numberformat }}</t-expr> records</td><td></td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
+        <tr><td class="pt-4 text-sm font-bold" t-msgid="page.codes.fewer_than">Fewer than <t-expr t-key="count">{{ magic_number | numberformat }}</t-expr> records</td><td></td><td class="text-sm text-gray-500 px-4">{{ records_label_with_note() }}</td><td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td></tr>
         {% for prefix_row in prefix_rows %}
           {% if (prefix_row.records < magic_number) and (prefix_row.label not in INTERESTING_LABELS) %}
             {{ prefix_row_render(prefix_row) }}
@@ -148,7 +156,7 @@
             {% endif %}
           </td>
           <td></td>
-          <td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_prefix') }}</td>
+          <td class="text-sm text-gray-500 px-4">{{ records_label_with_note() }}</td>
           <td class="text-sm text-gray-500 px-4">{{ gettext('page.codes.records_codes') }}</td>
         </tr>
         {% for prefix_row in prefix_rows %}

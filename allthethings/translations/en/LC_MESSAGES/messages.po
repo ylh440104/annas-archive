@@ -3490,6 +3490,9 @@ msgstr "It may also help to turn off ad blockers and other browser extensions."
 msgid "page.codes.title"
 msgstr "Codes"
 
+msgid "page.codes.records_prefix"
+msgstr "records"
+
 msgid "page.codes.heading"
 msgstr "Codes Explorer"
 
@@ -3501,6 +3504,9 @@ msgstr "This page can take a while to generate, which is why it requires a Cloud
 
 msgid "page.codes.dont_scrape"
 msgstr "Please do not scrape these pages. Instead we recommend <a %(a_import)s>generating</a> or <a %(a_download)s>downloading</a> our ElasticSearch and MariaDB databases, and running our <a %(a_software)s>open source code</a>. The raw data can be manually explored through JSON files such as <a %(a_json_file)s>this one</a>."
+
+msgid "page.codes.note_duplicates"
+msgstr "Note that <q>records</q> counts include duplicates: records that have N different codes with the same prefix, are counted N different times. It is currently not possible to get the number of unique records given a prefix. This also means that <q>records</q> will never be smaller than <q>codes</q>."
 
 msgid "page.codes.prefix"
 msgstr "Prefix"
@@ -3558,9 +3564,6 @@ msgstr "Codes starting with <q>%(prefix_label)s</q>"
 
 msgid "page.codes.index_of_dir_path"
 msgstr "Index of"
-
-msgid "page.codes.records_prefix"
-msgstr "records"
 
 msgid "page.codes.records_codes"
 msgstr "codes"
@@ -4248,10 +4251,10 @@ msgid "page.datasets.upload.source.hentai"
 msgstr "Scrape of erotic books, by volunteer <q>do no harm</q>. Corresponds to <q>hentai</q> metadata in <a %(a1)s><q>Other metadata scrapes</q></a>."
 
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Small collection of <q>multipart</q> files from the Internet Archive."
 
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "International Music Score Library Project (IMSLP) files by volunteer <q>ya</q>. These are mostly public domain, but laws around that are tricky around the world, and the collection <a %(imslpforums)s>can’t normally be mirrored in bulk</a>. <strong>2025-10:</strong> we discovered that due to a scraping error, over 100k files are missing. We are looking to correct this."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Collection scraped from a Japanese Manga publisher by volunteer <q>t</q>."

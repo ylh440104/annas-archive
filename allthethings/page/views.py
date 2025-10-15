@@ -1476,7 +1476,7 @@ def get_ia_record_dicts(session, key, values):
         ia_record_dict['file_unified_data']['extension_best'] = (ia_record_dict['aa_ia_file']['extension'] or '').lower() if ia_record_dict['aa_ia_file'] is not None else ''
         ia_record_dict['file_unified_data']['filesize_best'] = (ia_record_dict['aa_ia_file']['filesize'] or 0) if ia_record_dict['aa_ia_file'] is not None else 0
         if ia_record_dict['aa_ia_file'] is not None:
-            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ia', ia_record_dict['ia_id'] + '.pdf'))
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ia', ia_record_dict['ia_id'] + '.pdf').encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         ia_record_dict['file_unified_data']['cover_url_best'] = f"https://archive.org/download/{ia_record_dict['ia_id']}/__ia_thumb.jpg"
         ia_record_dict['file_unified_data']['title_best'] = (' '.join(extract_list_from_ia_json_field(ia_record_dict, 'title'))).replace(' : ', ': ')
         ia_record_dict['file_unified_data']['author_best'] = ('; '.join(extract_list_from_ia_json_field(ia_record_dict, 'creator') + extract_list_from_ia_json_field(ia_record_dict, 'associated-names'))).replace(' : ', ': ')
@@ -1970,7 +1970,7 @@ def get_lgrsnf_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', (lgrs_book_dict['locator'] or '').strip()))
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', (lgrs_book_dict['locator'] or '').strip()).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
@@ -2083,7 +2083,7 @@ def get_lgrsfic_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', (lgrs_book_dict['locator'] or '').strip()))
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', (lgrs_book_dict['locator'] or '').strip()).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
@@ -2413,7 +2413,7 @@ def get_lgli_file_dicts(session, key, values):
                     *[allthethings.utils.prefix_filepath('lgli', (lgli_file_dict['locator'] or '').strip())],
                     *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
                 ])):
-            allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath)
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         lgli_file_dict['editions_all'] = []
         for edition in lgli_file['editions']:
@@ -3686,7 +3686,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         for aacid in duxiu_dict['aa_duxiu_derived']['aacid_multiple']:
             allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'aacid', aacid)
         for filepath in duxiu_dict['aa_duxiu_derived']['original_filename_multiple']:
-            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'filepath', filepath)
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         # We know this collection is mostly Chinese language, so mark as Chinese if any of these (lightweight) tests pass.
         if 'isbn13' in duxiu_dict['file_unified_data']['identifiers_unified']:
@@ -3911,7 +3911,7 @@ def get_aac_upload_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', metadata_opf_upload_record['aacid'])
             if 'serialized_files' not in metadata_opf_upload_record['metadata']:
                 subcollection = metadata_opf_upload_record['aacid'].split('__')[1].removeprefix('upload_records_')
-                if subcollection != 'polish':
+                if subcollection not in ['polish', 'aaaaarg']:
                     raise Exception(f"Warning: missing 'serialized_file' for .opf: {metadata_opf_upload_record['aacid']=} {subcollection=}")
                 else:
                     continue
@@ -4122,7 +4122,7 @@ def get_aac_upload_book_dicts(session, key, values):
             aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
 
         for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']:
-            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'filepath', filename)
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'filepath', filename.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         aac_upload_dict_comments = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
@@ -5555,7 +5555,7 @@ def get_aac_trantor_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'sha256', base64.b64decode(sha256_stripped.encode()).hex())
 
         if (local_file_path_stripped := (aac_record['metadata'].get('LocalFilePath') or '').strip()) != '':
-            allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('trantor', local_file_path_stripped.replace('\\', '/')))
+            allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('trantor', local_file_path_stripped.replace('\\', '/')).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
             aac_trantor_book_dict['file_unified_data']['extension_best'] = local_file_path_stripped.rsplit('.', 1)[-1].lower() if ('.' in local_file_path_stripped) else ''
 
         if (size_stripped := ((aac_record['metadata'].get('Size') or {}).get('$numberLong') or '').strip()) != '':
@@ -8166,7 +8166,7 @@ def get_additional_for_aarecord(aarecord):
             else:
                 new_part = filepath_from_codes_split[filepath_from_codes_split_pos]
             if len(new_part) == 0:
-                raise Exception(f"Unexpected empty new_part for {aarecord_id_split=} {additional['original_filename_best']=} {filepath_from_codes_split=} {filepath_from_codes_split_so_far=} {filepath_from_codes_split_pos=}")
+                break # Sometimes paths end in "/" or "\"
             filepath_from_codes_split_so_far = f"{filepath_from_codes_split_so_far}{new_part}"
             code_base64 = base64.b64encode(f"filepath:{filepath_from_codes_split_so_far}".encode()).decode()
             filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))

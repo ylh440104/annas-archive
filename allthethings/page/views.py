@@ -1239,6 +1239,10 @@ def get_aac_zlib3_book_dicts(session, key, values):
         aac_zlib3_book_dict['file_unified_data']['filesize_best'] = (aac_zlib3_book_dict.get('filesize') or 0)
         if aac_zlib3_book_dict['file_unified_data']['filesize_best'] == 0:
             aac_zlib3_book_dict['file_unified_data']['filesize_best'] = (aac_zlib3_book_dict.get('filesize_reported') or 0)
+        if (aac_zlib3_book_dict.get('filesize') or 0) != 0:
+            allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'filesize_bytes', aac_zlib3_book_dict.get('filesize'))
+        if (aac_zlib3_book_dict.get('filesize_reported') or 0) != 0:
+            allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'filesize_bytes', aac_zlib3_book_dict.get('filesize_reported'))
         aac_zlib3_book_dict['file_unified_data']['extension_best'] = (aac_zlib3_book_dict.get('extension') or '').strip().lower()
         aac_zlib3_book_dict['file_unified_data']['title_best'] = (aac_zlib3_book_dict.get('title') or '').strip()
         aac_zlib3_book_dict['file_unified_data']['author_best'] = (aac_zlib3_book_dict.get('author') or '').strip()
@@ -3724,6 +3728,9 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), ''),
             next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), ''),
         ]))))
+        for filesize in duxiu_dict['aa_duxiu_derived']['filesize_additional']:
+            if filesize != 0:
+                allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'filesize_bytes', filesize)
 
         for duxiu_problem_info in duxiu_dict['aa_duxiu_derived']['problems_infos']:
             if duxiu_problem_info['duxiu_problem_type'] == 'pdg_broken_files':
@@ -3918,7 +3925,7 @@ def get_aac_upload_book_dicts(session, key, values):
             for serialized_file in metadata_opf_upload_record['metadata']['serialized_files']:
                 if not serialized_file['filename'].lower().endswith('.opf'):
                     continue
-                opf_xml = base64.b64decode(serialized_file['data_base64'].encode()).decode()
+                opf_xml = base64.b64decode(serialized_file['data_base64'].encode()).decode(errors='backslashreplace')
                 allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(opf_xml))
 
                 try:
@@ -4275,6 +4282,8 @@ def get_aac_magzdb_book_dicts(session, key, values):
             else:
                 allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}{extension_with_dot}"))
 
+            allthethings.utils.add_classification_unified(aac_magzdb_book_dict['file_unified_data'], 'filesize_bytes', int(upload['sizeB']))
+
         aac_magzdb_book_dict['file_unified_data']['content_type_best'] = 'magazine'
         aac_magzdb_book_dicts.append(aac_magzdb_book_dict)
     return aac_magzdb_book_dicts
@@ -4598,6 +4607,9 @@ def get_aac_nexusstc_book_dicts(session, key, values):
 
             if ((link.get('cid') or '') != '') and ((link.get('md5') or '') == ''):
                 aac_nexusstc_book_dict['aa_nexusstc_derived']['cid_only_links'].append(link['cid'])
+
+            if (link.get('filesize') or 0) != 0:
+                allthethings.utils.add_classification_unified(aac_nexusstc_book_dict['file_unified_data'], 'filesize_bytes', int(link['filesize']))
 
             # Do something with link['iroh_hash']?
 
@@ -7234,6 +7246,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         if aarecord['file_unified_data']['filesize_best'] == 0:
             aarecord['file_unified_data']['filesize_best'] = max(filesize_multiple + [0])
         aarecord['file_unified_data']['filesize_additional'] = [s for s in dict.fromkeys(filter(lambda fz: fz > 0, filesize_multiple)) if s != aarecord['file_unified_data']['filesize_best']]
+        for filesize in filesize_multiple:
+            if filesize != 0:
+                allthethings.utils.add_classification_unified(aarecord['file_unified_data'], 'filesize_bytes', filesize)
 
         aarecord['file_unified_data']['title_best'], aarecord['file_unified_data']['title_additional'], debug_by_id[aarecord_id]['title_provenance'] = merge_file_unified_data_strings(source_records_presented_metadata_by_type, [
             [('ol_book_dicts_primary_linked', 'title_best')],

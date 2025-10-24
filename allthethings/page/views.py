@@ -827,6 +827,9 @@ def codes_page():
         'lgrsnf_topic:⋯', 
         'zlib_category_name:⋯',
         'oclc_holdings_editions:⋯',
+        'oclc_isbns_holdings_editions:⋯',
+        'oclc_holdings_editions_library:⋯',
+        'oclc_isbns_holdings_editions_library:⋯',
         'lang:⋯',
     ]
     FILEPATH_PREFIXES = [
@@ -856,6 +859,9 @@ def codes_page():
         b'content_type',
         b'lang',
         b'oclc_holdings_editions',
+        b'oclc_isbns_holdings_editions',
+        b'oclc_holdings_editions_library',
+        b'oclc_isbns_holdings_editions_library',
         b'oclc_editions',
         b'oclc_holdings',
         b'year',
@@ -3918,7 +3924,7 @@ def get_aac_upload_book_dicts(session, key, values):
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', metadata_opf_upload_record['aacid'])
             if 'serialized_files' not in metadata_opf_upload_record['metadata']:
                 subcollection = metadata_opf_upload_record['aacid'].split('__')[1].removeprefix('upload_records_')
-                if subcollection not in ['polish', 'aaaaarg']:
+                if (subcollection not in ['polish', 'aaaaarg']) and (metadata_opf_upload_record['aacid'] not in ['aacid__upload_records_woz9ts_direct__20240627T212842Z__5953875__8hQMunSTyKk6q3TTXKA5eX']):
                     raise Exception(f"Warning: missing 'serialized_file' for .opf: {metadata_opf_upload_record['aacid']=} {subcollection=}")
                 else:
                     continue

@@ -33,6 +33,8 @@
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Contains all torrent files from /torrents on 2025-07-14, from <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/287">#287</a>.</td>
 </tr>{% endif %}{% if 'scihub___dois-2022-02-12' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">The Sci-Hub DOIs file from <a href="https://sci-hub.se/data/dois-2022-02-12.7z">the Sci-Hub website</a>.</td>
+</tr>{% endif %}{% if 'production_triage_results' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
+  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Estimates of rare books based on our WorldCat data, from <a href="https://www.reddit.com/r/Annas_Archive/comments/1ockfr8/worldcat_and_rarity/">this Reddit post</a>.</td>
 </tr>{% endif %}
 {%- endmacro %}
 

@@ -8346,6 +8346,8 @@ def get_additional_for_aarecord(aarecord):
         additional['download_urls'].append((gettext('page.md5.box.download.lgrsfic'), f"https://libgen.is/fiction/{source_record['md5'].upper()}", '')) # Old (we now link to Libgen itself, not to its download server): gettext('page.md5.box.download.extra_also_click_get') if shown_click_get else gettext('page.md5.box.download.extra_click_get')
         # shown_click_get = True
     for source_record in source_records_by_type['lgli_file']:
+        # IMPORTANT: libgen_id is below at the end!
+
         lglific_id = source_record['fiction_id']
         if lglific_id > 0 and lglific_id < 6695000: # 004_lgli_upload_hardlink.sh
             lglific_thousands_dir = (lglific_id // 1000) * 1000
@@ -8579,6 +8581,22 @@ def get_additional_for_aarecord(aarecord):
         for source_record in source_records_by_type['aac_airitibooks']:
             # TODO:TRANSLATE
             additional['download_urls'].append(('Airitibooks', f"https://airiti.airitibooks.com/Publication/Details?publicationID={source_record['airitibooks_id']}", ""))
+
+    # IMPORTANT: has to be after all other `add_partner_servers` calls!
+    for source_record in source_records_by_type['lgli_file']:
+        lglilibgen_id = source_record['libgen_id']
+        if lglilibgen_id >= 2473000 and lglilibgen_id < 6623000: # 004_lgli_upload_hardlink.sh
+            lglilibgen_thousands_dir = (lglilibgen_id // 1000) * 1000
+            lglilibgen_filename = source_record['md5'].lower()
+            ########## has to be after all other `add_partner_servers` calls because of this (lgli has deduplicated their files against zlib and other releases):
+            if len(additional['fast_partner_urls']) == 0:
+                add_partner_servers(f"gi/lglihard/libgen/repository/{lglilibgen_thousands_dir}/{lglilibgen_filename}", '', aarecord, additional)
+
+            # TODO: add torrents
+            # lglistandarts_torrent_path = f"external/libgen_li_standarts/s_{lglilibgen_thousands_dir}.torrent"
+            # if lglistandarts_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
+            #     additional['torrent_paths'].append({ "collection": "libgen_li_standarts", "torrent_path": lglistandarts_torrent_path, "file_level1": lglilibgen_filename, "file_level2": "" }) # Note: no leading zero
+
 
     additional['has_scidb'] = 0
     additional['scidb_info'] = allthethings.utils.scidb_info(aarecord, additional)

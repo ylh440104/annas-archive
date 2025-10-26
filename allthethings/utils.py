@@ -27,6 +27,7 @@ import email
 import email.policy
 import py_pinyin_split
 import natsort
+import random
 from sqlalchemy.orm import Session
 
 from flask_babel import gettext, get_babel, force_locale

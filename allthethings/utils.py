@@ -38,26 +38,26 @@ from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_U
 FEATURE_FLAGS = {}
 
 # FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'wbsg8v.xyz', 'momot.rs'] if x is not None]
-FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'http://45.151.91.208:6060', 'wbsg8v.xyz'] if x is not None]
+FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'http://45.151.91.208:6060', 'b4mcx2ml.net'] if x is not None]
 NGINX_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
-    "http://62.182.80.113:6060": "wbsg8v.xyz",
-    "http://195.128.249.104:6060": "momot.rs",
+    "http://93.123.118.11:6060": "b4mcx2ml.net",
+    "http://93.123.118.12:6060": "momot.rs",
 }
 SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False] # KEEP SAME LENGTH
 def download_variant(data_ip):
     return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder='big', signed=False)) % 2
 def get_slow_download_domains(data_ip, domain_index):
     # if download_variant(data_ip) == 0:
-    #     return ['wbsg8v.xyz', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
     # else:
-    #     return ['b4mcx2ml.net', 'wbsg8v.xyz', 'momot.rs'][domain_index] # KEEP SAME LENGTH
-    return ['wbsg8v.xyz', 'http://62.182.80.113:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
+    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ['wbsg8v.xyz', 'http://62.182.80.113:6060', 'momot.rs', 'http://195.128.249.104:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
+        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH
     else:
-        return ['momot.rs', 'http://195.128.249.104:6060', 'wbsg8v.xyz', 'http://62.182.80.113:6060', 'momot.rs', 'http://195.128.249.104:6060'][domain_index] # KEEP SAME LENGTH
+        return ['momot.rs', 'http://93.123.118.12:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH
 SCIDB_SLOW_DOWNLOAD_DOMAINS = ['wbsg8v.xyz']
 SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else 'momot.rs']
 
@@ -1830,7 +1830,7 @@ UNIFIED_IDENTIFIERS = {
     "ean13": { "label": "EAN-13", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/International_Article_Number" },
     "duxiu_ssid": { "label": "DuXiu SSID", "url": "", "description": "", "website": "/datasets/duxiu" },
     "duxiu_dxid": { "label": "DuXiu DXID", "url": "", "description": "", "website": "/datasets/duxiu" },
-    "cadal_ssno": { "label": "CADAL SSNO", "url": "", "description": "", "website": "/datasets/duxiu" },
+    "cadal_ssno": { "label": "CADAL SSNO", "url": "https://cadal.edu.cn/cardpage/bookCardPage?ssno=%s", "description": "", "website": "/datasets/duxiu" },
     "lgli_libgen_id": { "label": "Libgen.li libgen_id", "description": "Repository ID for the 'libgen' repository in Libgen.li. Directly taken from the 'libgen_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
     "lgli_fiction_id": { "label": "Libgen.li fiction_id", "description": "Repository ID for the 'fiction' repository in Libgen.li. Directly taken from the 'fiction_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
     "lgli_fiction_rus_id": { "label": "Libgen.li fiction_rus_id", "description": "Repository ID for the 'fiction_rus' repository in Libgen.li. Directly taken from the 'fiction_rus_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },

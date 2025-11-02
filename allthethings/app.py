@@ -378,6 +378,7 @@ def extensions(app):
     @app.errorhandler(werkzeug.exceptions.NotFound)
     @app.errorhandler(werkzeug.exceptions.MethodNotAllowed)
     @app.errorhandler(werkzeug.exceptions.BadRequest)
+    @app.errorhandler(werkzeug.exceptions.RequestedRangeNotSatisfiable)
     def handle_not_found_exception(err):
         return '404 Not found', 404
 

@@ -2341,7 +2341,7 @@ def get_lgli_file_dicts_fetch_data(session, key, values):
                     'issue_day_end': edition_row['issue_day_end'],
                     'issue_closed': edition_row['issue_closed'],
                     'doi': edition_row['doi'],
-                    'full_text': edition_row['full_text'],
+                    # 'full_text': edition_row['full_text'],
                     'time_added': edition_row['time_added'],
                     'time_last_modified': edition_row['time_last_modified'],
                     'visible': edition_row['visible'],

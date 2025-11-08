@@ -2316,8 +2316,12 @@ def search_query_aggs():
 # This often leads to garbled text! Make sure to only add this secondarily.
 def attempt_fix_chinese_uninterrupted_text(text):
     try:
-        return text.encode().decode('gbk')
+        new_text = text.encode().decode('gbk')
     except Exception:
+        return text
+    if new_text != text:
+        return 'as-gbk-encoding-- ' + new_text
+    else:
         return text
 
 # This often leads to garbled text! Make sure to only add this secondarily.

@@ -2313,12 +2313,14 @@ def search_query_aggs():
         "search_most_likely_language_code": { "terms": { "field": "search_only_fields.search_most_likely_language_code", "size": 100 } },
     }
 
+# This often leads to garbled text! Make sure to only add this secondarily.
 def attempt_fix_chinese_uninterrupted_text(text):
     try:
         return text.encode().decode('gbk')
     except Exception:
         return text
 
+# This often leads to garbled text! Make sure to only add this secondarily.
 def attempt_fix_chinese_filepath(filepath):
     return '/'.join([attempt_fix_chinese_uninterrupted_text(part) for part in filepath.split('/')])
 

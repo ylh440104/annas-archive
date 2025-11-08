@@ -8172,6 +8172,7 @@ def get_additional_for_aarecord(aarecord):
         else:
             cover_url = ""
 
+    # The order of filepath matters, particularly with upload_records due to `attempt_fix_chinese_filepath` (which often results in garbled text).
     filepaths_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''], key=lambda filepath: ((-allthethings.utils.FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES[filepath.split('/', 1)[0]]) if filepath != '' else 0, -(filepath.count('/')+filepath.count('\\')), filepath))
     additional['original_filename_best'] = filepaths_from_codes[0]
     additional['original_filename_additional'] = filepaths_from_codes[1:]

@@ -522,7 +522,10 @@
                       </div>
                     </div>
                   </div>
-                  <div class="bg-white px-2 rounded-lg mt-6" style="contain: layout"> <!-- Keep in sync with above -->
+                  <div class="bg-white px-4 py-4 rounded-lg shadow-lg mt-6 js-partial-matches-remove" style="contain: layout">
+                    <button type="submit" class="mr-2 bg-[#777] hover:bg-[#999] text-white font-bold py-1 px-3 rounded shadow" onclick="document.querySelector('.js-partial-matches-remove').classList.add('hidden'); document.querySelector('.js-partial-matches-show').classList.remove('hidden'); event.preventDefault(); return false"><!--TODO:TRANSLATE-->Show {{ search_dict.additional_search_aarecords | length }} partial matches</button>
+                  </div>
+                  <div class="bg-white px-2 rounded-lg shadow-lg mt-6 js-partial-matches-show hidden" style="contain: layout; border-left: 5px dashed #ccc"> <!-- Keep in sync with above -->
                     <div class="mb-4 {% if search_dict.display_value == '' %}sm:px-3{% endif %}"> <!-- Keep in sync with above -->
                       <div class="js-aarecord-list-outer"> <!-- Keep in sync with above -->
 

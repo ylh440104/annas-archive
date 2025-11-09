@@ -2320,13 +2320,9 @@ def attempt_fix_chinese_uninterrupted_text(text):
     except Exception:
         return text
     if new_text != text:
-        return 'as-gbk-encoding-- ' + new_text
+        return new_text + ' (as-gbk-encoding)'
     else:
         return text
-
-# This often leads to garbled text! Make sure to only add this secondarily.
-def attempt_fix_chinese_filepath(filepath):
-    return '/'.join([attempt_fix_chinese_uninterrupted_text(part) for part in filepath.split('/')])
 
 FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'ia': 0,

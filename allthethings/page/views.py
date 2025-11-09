@@ -4082,7 +4082,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 aac_upload_book_dict['file_unified_data']['added_date_unified']['date_file_created'] = min(file_created_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_file_created') or file_created_date)
 
         if any([('duxiu' in subcollection) or ('chinese' in subcollection) for subcollection in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']]):
-            aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] += [allthethings.utils.attempt_fix_chinese_filepath(text) for text in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']]
+            # Don't do this for files since it almost always becomes garbled.
+            # aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] += [allthethings.utils.attempt_fix_chinese_filepath(text) for text in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']]
             aac_upload_book_dict['file_unified_data']['title_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['title_additional']]
             aac_upload_book_dict['file_unified_data']['author_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['author_additional']]
             aac_upload_book_dict['file_unified_data']['publisher_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['publisher_additional']]

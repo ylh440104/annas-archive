@@ -2966,6 +2966,22 @@ def torrent_group_data_from_file_path(file_path):
         group = 'other_metadata'
     if 'annas-torrents-2025-07-14' in file_path:
         group = 'other_metadata'
+    if 'huawen_library_records' in file_path:
+        group = 'other_metadata'
+    if 'ptpress_records' in file_path:
+        group = 'other_metadata'
+    if 'sciencereading_records' in file_path:
+        group = 'other_metadata'
+    if 'shukui_records' in file_path:
+        group = 'other_metadata'
+    if 'sklib_records' in file_path:
+        group = 'other_metadata'
+    if 'twlibrary_records' in file_path:
+        group = 'other_metadata'
+    if 'wanfang_records' in file_path:
+        group = 'other_metadata'
+    if 'zjjd_records' in file_path:
+        group = 'other_metadata'
 
     return { 'group': group, 'aac_meta_group': aac_meta_group }
 

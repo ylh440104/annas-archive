@@ -85,3 +85,28 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # Kulturpass
 - aacid__zlib3_records__20250322T165537Z__115423949__TCjbhE23SbtqRM855orMve / aacid__zlib3_files__20250322T155615Z__115423949__bYFMvLPLQsASd6eVeiSQdF => ISBN 9783757700072 => aacid__kulturpass_records__20241229T210957Z__KRSLN3QqgEpH3XBBKt43fn
+
+# huawen_library
+- aacid__huawen_library_records__20251108T000000Z__TqeNnhmSYC8RsHW53pn25q (no connections yet)
+
+# ptpress
+- aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s (no connections yet)
+
+# sciencereading
+- aacid__sciencereading_records__20251108T000000Z__5zbfhDFH5swWk8C9QQL8E7 (no connections yet)
+
+# shukui
+- aacid__shukui_records__20251108T000000Z__mMfzRgrJ82trLpBh5AY4Jh (no connections yet)
+
+# sklib
+- aacid__sklib_records__20251108T000000Z__5o7K8NBHNmbijK93VwadmT (no connections yet)
+
+# twlibrary
+- aacid__twlibrary_records__20251108T000000Z__SbdfxAqLM2LgwEAam3sLaS (no connections yet)
+
+# wanfang
+- aacid__wanfang_records__20251108T000000Z__Q22NnKwimUK3zgaSjMkzrz (no connections yet)
+
+# zjjd
+- aacid__zjjd_records__20251108T000000Z__ZoHPKY4rseF3cTXoKLVeoz (no connections yet)
+

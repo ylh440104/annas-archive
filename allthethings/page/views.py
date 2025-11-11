@@ -661,6 +661,46 @@ def datasets_kulturpass_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_newsarch_magz_page():
     return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/huawen_library")
+@page.get("/datasets/huawen_library/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_huawen_library_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/ptpress")
+@page.get("/datasets/ptpress/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_ptpress_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/sciencereading")
+@page.get("/datasets/sciencereading/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_sciencereading_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/shukui")
+@page.get("/datasets/shukui/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_shukui_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/sklib")
+@page.get("/datasets/sklib/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_sklib_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/twlibrary")
+@page.get("/datasets/twlibrary/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_twlibrary_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/wanfang")
+@page.get("/datasets/wanfang/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_wanfang_page():
+    return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/zjjd")
+@page.get("/datasets/zjjd/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_zjjd_page():
+    return redirect("/datasets/other_metadata", code=302)
 
 @page.get("/datasets/hathi")
 @page.get("/datasets/hathi/")

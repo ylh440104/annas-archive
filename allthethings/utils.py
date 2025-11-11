@@ -414,6 +414,14 @@ def split_aarecord_ids(aarecord_ids):
         'chinese_architecture': [],
         'hentai': [],
         'kulturpass': [],
+        'huawen_library': [],
+        'ptpress': [],
+        'sciencereading': [],
+        'shukui': [],
+        'sklib': [],
+        'twlibrary': [],
+        'wanfang': [],
+        'zjjd': [],
     }
     for aarecord_id in aarecord_ids:
         split_aarecord_id = aarecord_id.split(':', 1)
@@ -2265,7 +2273,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
     'meta': 'aarecords_metadata',
 }
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass'])
+    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd'])
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):

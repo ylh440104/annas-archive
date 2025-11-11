@@ -6361,7 +6361,7 @@ def get_aac_huawen_library_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
@@ -6413,7 +6413,7 @@ def get_aac_ptpress_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
@@ -6465,7 +6465,7 @@ def get_aac_sciencereading_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
@@ -6517,7 +6517,7 @@ def get_aac_shukui_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
@@ -6569,7 +6569,7 @@ def get_aac_sklib_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
@@ -6621,7 +6621,7 @@ def get_aac_twlibrary_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
@@ -6673,7 +6673,7 @@ def get_aac_wanfang_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
@@ -6725,7 +6725,7 @@ def get_aac_zjjd_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        # aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         # allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
@@ -7029,6 +7029,14 @@ def get_aarecord_sources(aarecord):
         *(['chinese_architecture'] if (aarecord_id_split[0] == 'chinese_architecture' and len(source_records_by_type['aac_chinese_architecture']) > 0) else []),
         *(['hentai']               if (aarecord_id_split[0] == 'hentai'               and len(source_records_by_type['aac_hentai'])               > 0) else []),
         *(['kulturpass']           if (aarecord_id_split[0] == 'kulturpass'           and len(source_records_by_type['aac_kulturpass'])           > 0) else []),
+        *(['huawen_library']       if (aarecord_id_split[0] == 'huawen_library'       and len(source_records_by_type['aac_huawen_library'])       > 0) else []),
+        *(['ptpress']              if (aarecord_id_split[0] == 'ptpress'              and len(source_records_by_type['aac_ptpress'])              > 0) else []),
+        *(['sciencereading']       if (aarecord_id_split[0] == 'sciencereading'       and len(source_records_by_type['aac_sciencereading'])       > 0) else []),
+        *(['shukui']               if (aarecord_id_split[0] == 'shukui'               and len(source_records_by_type['aac_shukui'])               > 0) else []),
+        *(['sklib']                if (aarecord_id_split[0] == 'sklib'                and len(source_records_by_type['aac_sklib'])                > 0) else []),
+        *(['twlibrary']            if (aarecord_id_split[0] == 'twlibrary'            and len(source_records_by_type['aac_twlibrary'])            > 0) else []),
+        *(['wanfang']              if (aarecord_id_split[0] == 'wanfang'              and len(source_records_by_type['aac_wanfang'])              > 0) else []),
+        *(['zjjd']                 if (aarecord_id_split[0] == 'zjjd'                 and len(source_records_by_type['aac_zjjd'])                 > 0) else []),
     ]))
 
 def get_primary_source(aarecord_id_split, sources, added_date_unified):
@@ -7353,6 +7361,15 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_kulturpass_book_dicts = {('kulturpass:' + item['kulturpass_id']): item for item in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass'])}
     aac_hathi_book_dicts = {('hathi:' + item['hathi_id']): item for item in get_aac_hathi_book_dicts(session, 'hathi_id', split_ids['hathi'])}
     aac_hathi_book_dicts2 = {('md5:' + item['requested_value']): item for item in get_aac_hathi_book_dicts(session, 'md5', split_ids['md5'])}
+    aac_huawen_library_book_dicts = {('huawen_library:' + item['huawen_library_id']): item for item in get_aac_huawen_library_book_dicts(session, 'huawen_library_id', split_ids['huawen_library'])}
+    aac_ptpress_book_dicts = {('ptpress:' + item['ptpress_id']): item for item in get_aac_ptpress_book_dicts(session, 'ptpress_id', split_ids['ptpress'])}
+    aac_sciencereading_book_dicts = {('sciencereading:' + item['sciencereading_id']): item for item in get_aac_sciencereading_book_dicts(session, 'sciencereading_id', split_ids['sciencereading'])}
+    aac_shukui_book_dicts = {('shukui:' + item['shukui_id']): item for item in get_aac_shukui_book_dicts(session, 'shukui_id', split_ids['shukui'])}
+    aac_sklib_book_dicts = {('sklib:' + item['sklib_id']): item for item in get_aac_sklib_book_dicts(session, 'sklib_id', split_ids['sklib'])}
+    aac_twlibrary_book_dicts = {('twlibrary:' + item['twlibrary_id']): item for item in get_aac_twlibrary_book_dicts(session, 'twlibrary_id', split_ids['twlibrary'])}
+    aac_wanfang_book_dicts = {('wanfang:' + item['wanfang_id']): item for item in get_aac_wanfang_book_dicts(session, 'wanfang_id', split_ids['wanfang'])}
+    aac_zjjd_book_dicts = {('zjjd:' + item['zjjd_id']): item for item in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd'])}
+
 
     TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath']
     transitive_codes = collections.defaultdict(list)
@@ -7459,6 +7476,23 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             first_pass_source_records.append({'source_type': 'aac_hathi', 'source_record': source_record, 'source_why': 'aac_hathi_book_dicts'})
         if source_record := aac_hathi_book_dicts2.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_hathi', 'source_record': source_record, 'source_why': 'aac_hathi_book_dicts2'})
+
+        if source_record := aac_huawen_library_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_huawen_library', 'source_record': source_record, 'source_why': 'aac_huawen_library_book_dicts'})
+        if source_record := aac_ptpress_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_ptpress', 'source_record': source_record, 'source_why': 'aac_ptpress_book_dicts'})
+        if source_record := aac_sciencereading_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_sciencereading', 'source_record': source_record, 'source_why': 'aac_sciencereading_book_dicts'})
+        if source_record := aac_shukui_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_shukui', 'source_record': source_record, 'source_why': 'aac_shukui_book_dicts'})
+        if source_record := aac_sklib_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_sklib', 'source_record': source_record, 'source_why': 'aac_sklib_book_dicts'})
+        if source_record := aac_twlibrary_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_twlibrary', 'source_record': source_record, 'source_why': 'aac_twlibrary_book_dicts'})
+        if source_record := aac_wanfang_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_wanfang', 'source_record': source_record, 'source_why': 'aac_wanfang_book_dicts'})
+        if source_record := aac_zjjd_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_zjjd', 'source_record': source_record, 'source_why': 'aac_zjjd_book_dicts'})
 
         aarecord['file_unified_data'] = allthethings.utils.make_file_unified_data()
         allthethings.utils.add_identifier_unified(aarecord['file_unified_data'], 'aarecord_id', aarecord_id)
@@ -7943,6 +7977,22 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         elif aarecord_id_split[0] in ['nexusstc', 'nexusstc_download']:
             if 'date_nexusstc_source_update' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_nexusstc_source_update']
+        elif aarecord_id_split[0] == 'huawen_library':
+            pass # TODO
+        elif aarecord_id_split[0] == 'ptpress':
+            pass # TODO
+        elif aarecord_id_split[0] == 'sciencereading':
+            pass # TODO
+        elif aarecord_id_split[0] == 'shukui':
+            pass # TODO
+        elif aarecord_id_split[0] == 'sklib':
+            pass # TODO
+        elif aarecord_id_split[0] == 'twlibrary':
+            pass # TODO
+        elif aarecord_id_split[0] == 'wanfang':
+            pass # TODO
+        elif aarecord_id_split[0] == 'zjjd':
+            pass # TODO
         else:
             raise Exception(f"Unknown {aarecord_id_split[0]=}")
 
@@ -8347,6 +8397,86 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                         } if source_record['source_record']['aac_file'] else None,
                     },
                 })
+            elif source_record['source_type'] == 'aac_huawen_library':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'huawen_library_id': source_record['source_record']['huawen_library_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_ptpress':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'ptpress_id': source_record['source_record']['ptpress_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_sciencereading':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'sciencereading_id': source_record['source_record']['sciencereading_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_shukui':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'shukui_id': source_record['source_record']['shukui_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_sklib':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'sklib_id': source_record['source_record']['sklib_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_twlibrary':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'twlibrary_id': source_record['source_record']['twlibrary_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_wanfang':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'wanfang_id': source_record['source_record']['wanfang_id'],
+                    },
+                })
+            elif source_record['source_type'] == 'aac_zjjd':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'zjjd_id': source_record['source_record']['zjjd_id'],
+                    },
+                })
             else:
                 raise Exception(f"Unknown {source_record['source_type']=}")
 
@@ -8545,6 +8675,14 @@ def get_record_sources_mapping(display_lang):
             "chinese_architecture": "chinese_architecture", # TODO:TRANSLATE
             "hentai": "hentai", # TODO:TRANSLATE
             "kulturpass": "kulturpass", # TODO:TRANSLATE
+            "huawen_library": "huawen_library", # TODO:TRANSLATE
+            "ptpress": "ptpress", # TODO:TRANSLATE
+            "sciencereading": "sciencereading", # TODO:TRANSLATE
+            "shukui": "shukui", # TODO:TRANSLATE
+            "sklib": "sklib", # TODO:TRANSLATE
+            "twlibrary": "twlibrary", # TODO:TRANSLATE
+            "wanfang": "wanfang", # TODO:TRANSLATE
+            "zjjd": "zjjd", # TODO:TRANSLATE
         }
 
 @functools.cache
@@ -9107,6 +9245,14 @@ def get_additional_for_aarecord(aarecord):
             "chinese_architecture" if aarecord_id_split[0] == 'chinese_architecture' else '', # TODO:TRANSLATE
             "hentai" if aarecord_id_split[0] == 'hentai' else '', # TODO:TRANSLATE
             "kulturpass" if aarecord_id_split[0] == 'kulturpass' else '', # TODO:TRANSLATE
+            "huawen_library" if aarecord_id_split[0] == 'huawen_library' else '', # TODO:TRANSLATE
+            "ptpress" if aarecord_id_split[0] == 'ptpress' else '', # TODO:TRANSLATE
+            "sciencereading" if aarecord_id_split[0] == 'sciencereading' else '', # TODO:TRANSLATE
+            "shukui" if aarecord_id_split[0] == 'shukui' else '', # TODO:TRANSLATE
+            "sklib" if aarecord_id_split[0] == 'sklib' else '', # TODO:TRANSLATE
+            "twlibrary" if aarecord_id_split[0] == 'twlibrary' else '', # TODO:TRANSLATE
+            "wanfang" if aarecord_id_split[0] == 'wanfang' else '', # TODO:TRANSLATE
+            "zjjd" if aarecord_id_split[0] == 'zjjd' else '', # TODO:TRANSLATE
         ]),
         'filename': additional['original_filename_best'],
         'original_filename_additional': additional['original_filename_additional'][0:5],
@@ -9347,6 +9493,54 @@ def kulturpass_page(kulturpass_id):
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def hathi_page(hathi_id):
     return render_aarecord(f"hathi:{hathi_id}")
+
+@page.get("/huawen_library/<string:huawen_library_id>")
+@page.get("/huawen_library/<string:huawen_library_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def huawen_library_page(huawen_library_id):
+    return render_aarecord(f"huawen_library:{huawen_library_id}")
+
+@page.get("/ptpress/<string:ptpress_id>")
+@page.get("/ptpress/<string:ptpress_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def ptpress_page(ptpress_id):
+    return render_aarecord(f"ptpress:{ptpress_id}")
+
+@page.get("/sciencereading/<string:sciencereading_id>")
+@page.get("/sciencereading/<string:sciencereading_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def sciencereading_page(sciencereading_id):
+    return render_aarecord(f"sciencereading:{sciencereading_id}")
+
+@page.get("/shukui/<string:shukui_id>")
+@page.get("/shukui/<string:shukui_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def shukui_page(shukui_id):
+    return render_aarecord(f"shukui:{shukui_id}")
+
+@page.get("/sklib/<string:sklib_id>")
+@page.get("/sklib/<string:sklib_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def sklib_page(sklib_id):
+    return render_aarecord(f"sklib:{sklib_id}")
+
+@page.get("/twlibrary/<string:twlibrary_id>")
+@page.get("/twlibrary/<string:twlibrary_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def twlibrary_page(twlibrary_id):
+    return render_aarecord(f"twlibrary:{twlibrary_id}")
+
+@page.get("/wanfang/<string:wanfang_id>")
+@page.get("/wanfang/<string:wanfang_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def wanfang_page(wanfang_id):
+    return render_aarecord(f"wanfang:{wanfang_id}")
+
+@page.get("/zjjd/<string:zjjd_id>")
+@page.get("/zjjd/<string:zjjd_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def zjjd_page(zjjd_id):
+    return render_aarecord(f"zjjd:{zjjd_id}")
 
 
 VIEWER_SUPPORTED_EXTENSIONS = {

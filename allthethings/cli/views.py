@@ -669,6 +669,15 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'kulturpass': 'aarecords_codes_kulturpass',
 
     'hathi': 'aarecords_codes_hathi',
+
+    'huawen_library': 'aarecords_codes_huawen_library',
+    'ptpress': 'aarecords_codes_ptpress',
+    'sciencereading': 'aarecords_codes_sciencereading',
+    'shukui': 'aarecords_codes_shukui',
+    'sklib': 'aarecords_codes_sklib',
+    'twlibrary': 'aarecords_codes_twlibrary',
+    'wanfang': 'aarecords_codes_wanfang',
+    'zjjd': 'aarecords_codes_zjjd',
 }
 
 AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
@@ -894,6 +903,14 @@ def elastic_build_aarecords_all_internal():
     elastic_build_aarecords_hentai_internal()
     elastic_build_aarecords_kulturpass_internal()
     elastic_build_aarecords_hathitrust_internal()
+    elastic_build_aarecords_huawen_library_internal()
+    elastic_build_aarecords_ptpress_internal()
+    elastic_build_aarecords_sciencereading_internal()
+    elastic_build_aarecords_shukui_internal()
+    elastic_build_aarecords_sklib_internal()
+    elastic_build_aarecords_twlibrary_internal()
+    elastic_build_aarecords_wanfang_internal()
+    elastic_build_aarecords_zjjd_internal()
     elastic_build_aarecords_magzdb_internal()
     elastic_build_aarecords_nexusstc_internal()
     elastic_build_aarecords_isbndb_internal()
@@ -1209,6 +1226,77 @@ def elastic_build_aarecords_kulturpass_internal():
     new_tables_internal('aarecords_codes_kulturpass', 'aarecords_codes_kulturpass_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__kulturpass_records', lambda batch: [f"kulturpass:{row['primary_id']}" for row in batch])
 
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_huawen_library
+@cli.cli.command('elastic_build_aarecords_huawen_library')
+def elastic_build_aarecords_huawen_library():
+    elastic_build_aarecords_huawen_library_internal()
+def elastic_build_aarecords_huawen_library_internal():
+    new_tables_internal('aarecords_codes_huawen_library') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__huawen_library_records', lambda batch: [f"huawen_library:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_ptpress
+@cli.cli.command('elastic_build_aarecords_ptpress')
+def elastic_build_aarecords_ptpress():
+    elastic_build_aarecords_ptpress_internal()
+def elastic_build_aarecords_ptpress_internal():
+    new_tables_internal('aarecords_codes_ptpress') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__ptpress_records', lambda batch: [f"ptpress:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_sciencereading
+@cli.cli.command('elastic_build_aarecords_sciencereading')
+def elastic_build_aarecords_sciencereading():
+    elastic_build_aarecords_sciencereading_internal()
+def elastic_build_aarecords_sciencereading_internal():
+    new_tables_internal('aarecords_codes_sciencereading') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__sciencereading_records', lambda batch: [f"sciencereading:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_shukui
+@cli.cli.command('elastic_build_aarecords_shukui')
+def elastic_build_aarecords_shukui():
+    elastic_build_aarecords_shukui_internal()
+def elastic_build_aarecords_shukui_internal():
+    new_tables_internal('aarecords_codes_shukui') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__shukui_records', lambda batch: [f"shukui:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_sklib
+@cli.cli.command('elastic_build_aarecords_sklib')
+def elastic_build_aarecords_sklib():
+    elastic_build_aarecords_sklib_internal()
+def elastic_build_aarecords_sklib_internal():
+    new_tables_internal('aarecords_codes_sklib') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__sklib_records', lambda batch: [f"sklib:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_twlibrary
+@cli.cli.command('elastic_build_aarecords_twlibrary')
+def elastic_build_aarecords_twlibrary():
+    elastic_build_aarecords_twlibrary_internal()
+def elastic_build_aarecords_twlibrary_internal():
+    new_tables_internal('aarecords_codes_twlibrary') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__twlibrary_records', lambda batch: [f"twlibrary:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_wanfang
+@cli.cli.command('elastic_build_aarecords_wanfang')
+def elastic_build_aarecords_wanfang():
+    elastic_build_aarecords_wanfang_internal()
+def elastic_build_aarecords_wanfang_internal():
+    new_tables_internal('aarecords_codes_wanfang') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__wanfang_records', lambda batch: [f"wanfang:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_zjjd
+@cli.cli.command('elastic_build_aarecords_zjjd')
+def elastic_build_aarecords_zjjd():
+    elastic_build_aarecords_zjjd_internal()
+def elastic_build_aarecords_zjjd_internal():
+    new_tables_internal('aarecords_codes_zjjd') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__zjjd_records', lambda batch: [f"zjjd:{row['primary_id']}" for row in batch])
 
 #################################################################################################
 # ./run flask cli elastic_build_aarecords_magzdb

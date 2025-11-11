@@ -6320,6 +6320,423 @@ def get_aac_hathi_book_dicts(session, key, values):
         aac_hathi_book_dicts.append(aac_hathi_book_dict)
     return aac_hathi_book_dicts
 
+def get_aac_huawen_library_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'huawen_library_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__huawen_library_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_huawen_library_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_huawen_library_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'huawen_library_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_huawen_library_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_huawen_library_book_dict = {
+            "requested_func": "get_aac_huawen_library_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/huawen_library/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_huawen_library_book_dicts/{key}/{primary_id}.json.html",
+            "huawen_library_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_huawen_library_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_huawen_library_book_dicts.append(aac_huawen_library_book_dict)
+    return aac_huawen_library_book_dicts
+
+def get_aac_ptpress_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'ptpress_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__ptpress_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_ptpress_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_ptpress_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'ptpress_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_ptpress_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_ptpress_book_dict = {
+            "requested_func": "get_aac_ptpress_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/ptpress/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_ptpress_book_dicts/{key}/{primary_id}.json.html",
+            "ptpress_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_ptpress_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_ptpress_book_dicts.append(aac_ptpress_book_dict)
+    return aac_ptpress_book_dicts
+
+def get_aac_sciencereading_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'sciencereading_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__sciencereading_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_sciencereading_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_sciencereading_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'sciencereading_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_sciencereading_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_sciencereading_book_dict = {
+            "requested_func": "get_aac_sciencereading_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/sciencereading/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_sciencereading_book_dicts/{key}/{primary_id}.json.html",
+            "sciencereading_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_sciencereading_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_sciencereading_book_dicts.append(aac_sciencereading_book_dict)
+    return aac_sciencereading_book_dicts
+
+def get_aac_shukui_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'shukui_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__shukui_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_shukui_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_shukui_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'shukui_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_shukui_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_shukui_book_dict = {
+            "requested_func": "get_aac_shukui_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/shukui/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_shukui_book_dicts/{key}/{primary_id}.json.html",
+            "shukui_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_shukui_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_shukui_book_dicts.append(aac_shukui_book_dict)
+    return aac_shukui_book_dicts
+
+def get_aac_sklib_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'sklib_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__sklib_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_sklib_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_sklib_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'sklib_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_sklib_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_sklib_book_dict = {
+            "requested_func": "get_aac_sklib_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/sklib/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_sklib_book_dicts/{key}/{primary_id}.json.html",
+            "sklib_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_sklib_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_sklib_book_dicts.append(aac_sklib_book_dict)
+    return aac_sklib_book_dicts
+
+def get_aac_twlibrary_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'twlibrary_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__twlibrary_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_twlibrary_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_twlibrary_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'twlibrary_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_twlibrary_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_twlibrary_book_dict = {
+            "requested_func": "get_aac_twlibrary_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/twlibrary/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_twlibrary_book_dicts/{key}/{primary_id}.json.html",
+            "twlibrary_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_twlibrary_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_twlibrary_book_dicts.append(aac_twlibrary_book_dict)
+    return aac_twlibrary_book_dicts
+
+def get_aac_wanfang_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'wanfang_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__wanfang_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_wanfang_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_wanfang_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'wanfang_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_wanfang_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_wanfang_book_dict = {
+            "requested_func": "get_aac_wanfang_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/wanfang/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_wanfang_book_dicts/{key}/{primary_id}.json.html",
+            "wanfang_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_wanfang_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_wanfang_book_dicts.append(aac_wanfang_book_dict)
+    return aac_wanfang_book_dicts
+
+def get_aac_zjjd_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'zjjd_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__zjjd_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_zjjd_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_zjjd_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zjjd_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_zjjd_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_zjjd_book_dict = {
+            "requested_func": "get_aac_zjjd_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/zjjd/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_zjjd_book_dicts/{key}/{primary_id}.json.html",
+            "zjjd_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        # allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
+
+        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+        #     aac_zjjd_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_zjjd_book_dicts.append(aac_zjjd_book_dict)
+    return aac_zjjd_book_dicts
+
+
 
 # def get_embeddings_for_aarecords(session, aarecords):
 #     filtered_aarecord_ids = [aarecord['id'] for aarecord in aarecords if aarecord['id'].startswith('md5:')]
@@ -9246,6 +9663,22 @@ def db_source_record_json(raw_path):
             result_dicts = get_aac_kulturpass_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_aac_hathi_book_dicts':
             result_dicts = get_aac_hathi_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_huawen_library_book_dicts':
+            result_dicts = get_aac_huawen_library_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_ptpress_book_dicts':
+            result_dicts = get_aac_ptpress_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_sciencereading_book_dicts':
+            result_dicts = get_aac_sciencereading_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_shukui_book_dicts':
+            result_dicts = get_aac_shukui_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_sklib_book_dicts':
+            result_dicts = get_aac_sklib_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_twlibrary_book_dicts':
+            result_dicts = get_aac_twlibrary_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_wanfang_book_dicts':
+            result_dicts = get_aac_wanfang_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_zjjd_book_dicts':
+            result_dicts = get_aac_zjjd_book_dicts(session, path_key, [path_id])
         else:
             return render_db_page(request, '{"error":"Unknown path"}', 404)
         if len(result_dicts) == 0:

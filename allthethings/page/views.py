@@ -6933,6 +6933,10 @@ def get_aac_wanfang_book_dicts(session, key, values):
 
         allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
 
+        if (title1_stripped := (aac_record['metadata'].get('title1') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('wanfang', title1_stripped + '.pdf'))
+            aac_wanfang_book_dict['file_unified_data']['extension_best'] = 'pdf'
+
         aac_wanfang_book_dict['file_unified_data']['language_codes'] = ['zh']
         aac_wanfang_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
@@ -7481,6 +7485,12 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             for return_dict in get_aac_ptpress_book_dicts(session, 'ptpress_id', split_ids['ptpress']):
                 for code in codes_by_aarecord_ids[f"ptpress:{return_dict['ptpress_id']}"]:
                     retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_wanfang_for_lookup':
+            if len(split_ids['wanfang']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_wanfang_book_dicts(session, 'wanfang_id', split_ids['wanfang']):
+                for code in codes_by_aarecord_ids[f"wanfang:{return_dict['wanfang_id']}"]:
+                    retval[code].append(return_dict)
         elif lookup_table_name == 'aarecords_codes_zjjd_for_lookup':
             if len(split_ids['zjjd']) != len(codes_by_aarecord_ids):
                 raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
@@ -7870,6 +7880,17 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 source_record = {'source_type': 'aac_ptpress', 'source_record': ptpress_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_ptpress_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
                 _1_5_pass_source_records.append(source_record)
+
+    # wanfang_partial_code_full_to_original_filepath = {(code[0], 'wanfang/' + code[1].rsplit('/', 1)[-1].split('.', 1)[1]): code[1] for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/duxiu_main2/万方新方志45616/')}
+    # for partial_code_full, wanfang_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_wanfang_for_lookup", list(wanfang_partial_code_full_to_original_filepath.keys())).items():
+    #     code_full = (partial_code_full[0], wanfang_partial_code_full_to_original_filepath[partial_code_full])
+    #     for aarecord_id in transitive_codes[code_full]:
+    #         for wanfang_book_dict in wanfang_book_dicts:
+    #             if any([source_record['source_record']['wanfang_id'] == wanfang_book_dict['wanfang_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_wanfang']):
+    #                 continue
+    #             source_record = {'source_type': 'aac_wanfang', 'source_record': wanfang_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_wanfang_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
+    #             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+    #             _1_5_pass_source_records.append(source_record)
 
     for partial_code_full, zjjd_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_zjjd_for_lookup", [(code[0], code[1][len('upload/chinese_2025_10/'):].rsplit('.', 1)[0] + '.zjjd') for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_2025_10/zjjd/')]).items():
         for code_full in [(partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.pdf')}"), (partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.epub')}")]:

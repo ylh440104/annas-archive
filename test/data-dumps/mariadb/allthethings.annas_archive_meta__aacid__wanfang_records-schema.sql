@@ -8,9 +8,7 @@ CREATE TABLE `annas_archive_meta__aacid__wanfang_records` (
   `md5` char(32) CHARACTER SET ascii COLLATE ascii_general_ci DEFAULT NULL,
   `byte_offset` bigint(20) NOT NULL,
   `byte_length` bigint(20) NOT NULL,
-  `wanfang_title1` varbinary(1000) NOT NULL,
   PRIMARY KEY (`aacid`),
   KEY `primary_id` (`primary_id`),
-  KEY `md5` (`md5`),
-  KEY `wanfang_title1` (`wanfang_title1`)
+  KEY `md5` (`md5`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;

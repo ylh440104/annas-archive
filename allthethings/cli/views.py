@@ -181,8 +181,6 @@ def mysql_build_aac_tables_internal():
                 extra_index_fields['dont_index_file'] = 'TINYINT NOT NULL'
             elif collection in ['hathitrust_records', 'hathitrust_files']:
                 extra_index_fields['pairtree_filename'] = 'VARCHAR(250) NOT NULL'
-            elif collection == 'wanfang_records':
-                extra_index_fields['wanfang_title1'] = 'VARBINARY(1000) NOT NULL'
 
             def build_insert_data(line, byte_offset):
                 if SLOW_DATA_IMPORTS:
@@ -306,9 +304,6 @@ def mysql_build_aac_tables_internal():
                 elif collection == 'hathitrust_files':
                     json = orjson.loads(line)
                     return_data['pairtree_filename'] = json['metadata']['filepath']
-                elif collection == 'wanfang_records':
-                    json = orjson.loads(line)
-                    return_data['wanfang_title1'] = json['metadata']['title1']
                 return return_data
 
             AAC_CHUNK_SIZE = 100000
@@ -702,6 +697,7 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     'bloomsbury': { 'table_name': 'aarecords_codes_bloomsbury_for_lookup', 'code_names': ['isbn13'] },
     'kulturpass': { 'table_name': 'aarecords_codes_kulturpass_for_lookup', 'code_names': ['isbn13'] },
     'ptpress': { 'table_name': 'aarecords_codes_ptpress_for_lookup', 'code_names': ['filepath'] },
+    'wanfang': { 'table_name': 'aarecords_codes_wanfang_for_lookup', 'code_names': ['filepath'] },
     'zjjd': { 'table_name': 'aarecords_codes_zjjd_for_lookup', 'code_names': ['filepath'] },
 }
 
@@ -1293,7 +1289,7 @@ def elastic_build_aarecords_twlibrary_internal():
 def elastic_build_aarecords_wanfang():
     elastic_build_aarecords_wanfang_internal()
 def elastic_build_aarecords_wanfang_internal():
-    new_tables_internal('aarecords_codes_wanfang') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_wanfang', 'aarecords_codes_wanfang_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__wanfang_records', lambda batch: [f"wanfang:{row['primary_id']}" for row in batch])
 
 #################################################################################################

@@ -12,6 +12,8 @@ INSERT INTO `aarecords_codes_wanfang_without_id` VALUES("aacid:aacid__wanfang_re
 ,("content_type:book_nonfiction","wanfang:FZ201850488")
 ,("date_wanfang_meta_scrape:2025-11-08","wanfang:FZ011552")
 ,("date_wanfang_meta_scrape:2025-11-08","wanfang:FZ201850488")
+,("filepath:wanfang/安徽沿江地区经济概览.pdf","wanfang:FZ201850488")
+,("filepath:wanfang/石家庄市邮政志.pdf","wanfang:FZ011552")
 ,("isbn10:7202017156","wanfang:FZ011552")
 ,("isbn10:7212008141","wanfang:FZ201850488")
 ,("isbn13:9787202017159","wanfang:FZ011552")

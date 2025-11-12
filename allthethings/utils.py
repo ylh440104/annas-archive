@@ -2365,6 +2365,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'ptpress': 0,
     'scihub': 1, # has DOI
     'zjjd': 1, # has ISBN
+    'wanfang': 1, # has name
     'duxiu': 2,
     'lgli': 2,
     'lgrsfic': 2,

@@ -2,6 +2,6 @@
 /*!40014 SET FOREIGN_KEY_CHECKS=0*/;
 /*!40101 SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION'*/;
 /*!40103 SET TIME_ZONE='+00:00' */;
-INSERT INTO `annas_archive_meta__aacid__wanfang_records` VALUES("aacid__wanfang_records__20251108T000000Z__gvd5RnuRKWz3fXn3sQ5jVr","FZ011552",NULL,692,650)
-,("aacid__wanfang_records__20251108T000000Z__Q22NnKwimUK3zgaSjMkzrz","FZ201850488",NULL,0,692)
+INSERT INTO `annas_archive_meta__aacid__wanfang_records` VALUES("aacid__wanfang_records__20251108T000000Z__gvd5RnuRKWz3fXn3sQ5jVr","FZ011552",NULL,692,650,"石家庄市邮政志")
+,("aacid__wanfang_records__20251108T000000Z__Q22NnKwimUK3zgaSjMkzrz","FZ201850488",NULL,0,692,"安徽沿江地区经济概览")
 ;

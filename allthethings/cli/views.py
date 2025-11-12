@@ -181,6 +181,8 @@ def mysql_build_aac_tables_internal():
                 extra_index_fields['dont_index_file'] = 'TINYINT NOT NULL'
             elif collection in ['hathitrust_records', 'hathitrust_files']:
                 extra_index_fields['pairtree_filename'] = 'VARCHAR(250) NOT NULL'
+            elif collection == 'wanfang_records':
+                extra_index_fields['wanfang_title1'] = 'VARBINARY(1000) NOT NULL'
 
             def build_insert_data(line, byte_offset):
                 if SLOW_DATA_IMPORTS:
@@ -304,6 +306,9 @@ def mysql_build_aac_tables_internal():
                 elif collection == 'hathitrust_files':
                     json = orjson.loads(line)
                     return_data['pairtree_filename'] = json['metadata']['filepath']
+                elif collection == 'wanfang_records':
+                    json = orjson.loads(line)
+                    return_data['wanfang_title1'] = json['metadata']['title1']
                 return return_data
 
             AAC_CHUNK_SIZE = 100000
@@ -696,6 +701,8 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     'chinese_architecture': { 'table_name': 'aarecords_codes_chinese_architecture_for_lookup', 'code_names': ['filepath'] },
     'bloomsbury': { 'table_name': 'aarecords_codes_bloomsbury_for_lookup', 'code_names': ['isbn13'] },
     'kulturpass': { 'table_name': 'aarecords_codes_kulturpass_for_lookup', 'code_names': ['isbn13'] },
+    'ptpress': { 'table_name': 'aarecords_codes_ptpress_for_lookup', 'code_names': ['filepath'] },
+    'zjjd': { 'table_name': 'aarecords_codes_zjjd_for_lookup', 'code_names': ['filepath'] },
 }
 
 def elastic_build_aarecords_job(aarecord_ids):
@@ -1241,7 +1248,7 @@ def elastic_build_aarecords_huawen_library_internal():
 def elastic_build_aarecords_ptpress():
     elastic_build_aarecords_ptpress_internal()
 def elastic_build_aarecords_ptpress_internal():
-    new_tables_internal('aarecords_codes_ptpress') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_ptpress', 'aarecords_codes_ptpress_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__ptpress_records', lambda batch: [f"ptpress:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1295,7 +1302,7 @@ def elastic_build_aarecords_wanfang_internal():
 def elastic_build_aarecords_zjjd():
     elastic_build_aarecords_zjjd_internal()
 def elastic_build_aarecords_zjjd_internal():
-    new_tables_internal('aarecords_codes_zjjd') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_zjjd', 'aarecords_codes_zjjd_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__zjjd_records', lambda batch: [f"zjjd:{row['primary_id']}" for row in batch])
 
 #################################################################################################

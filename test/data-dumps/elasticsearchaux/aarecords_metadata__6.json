@@ -141467,6 +141467,14 @@
 					{
 						"key": "content_type",
 						"value": "book_unknown"
+					},
+					{
+						"key": "date_ptpress_meta_scrape",
+						"value": "2025-11-08"
+					},
+					{
+						"key": "ptpress",
+						"value": "200"
 					}
 				],
 				"download_urls": [],
@@ -141515,7 +141523,12 @@
 					"cover_missing_pastel_color": "hsl(90, 60%, 90%)",
 					"cover_url": "",
 					"filepath_from_codes_parts": [],
-					"freeform_fields": [],
+					"freeform_fields": [
+						[
+							"2025-11-08",
+							"date open sourced"
+						]
+					],
 					"meta_information": [],
 					"new_bottom_row": "Metadata \u00b7 \ud83d\udcd7\u00a0Book (unknown) \u00b7 ptpress \u00b7 ptpress",
 					"publisher_and_edition": "",
@@ -141525,8 +141538,10 @@
 				"torrent_paths": []
 			},
 			"file_unified_data": {
-				"added_date_best": "",
-				"added_date_unified": {},
+				"added_date_best": "2025-11-08",
+				"added_date_unified": {
+					"date_ptpress_meta_scrape": "2025-11-08"
+				},
 				"author_additional": [],
 				"author_best": "",
 				"classifications_unified": {
@@ -141535,6 +141550,9 @@
 					],
 					"content_type": [
 						"book_unknown"
+					],
+					"date_ptpress_meta_scrape": [
+						"2025-11-08"
 					]
 				},
 				"comments_multiple": [],
@@ -141558,6 +141576,9 @@
 					],
 					"aarecord_id": [
 						"ptpress:200"
+					],
+					"ptpress": [
+						"200"
 					]
 				},
 				"ipfs_infos": [],
@@ -141584,7 +141605,7 @@
 				"search_access_types": [
 					"meta_explore"
 				],
-				"search_added_date": "",
+				"search_added_date": "2025-11-08",
 				"search_author": "",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
@@ -141601,8 +141622,8 @@
 				"search_record_sources": [
 					"ptpress"
 				],
-				"search_score_base_rank": 10002,
-				"search_text": "\n\n\n\nptpress:200\n\naacid:aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s aacid aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s\naarecord_id:ptpress:200 aarecord_id ptpress:200\ncollection:ptpress\ncontent_type:book_unknown content_type book_unknown\n\nptpress 200 ptpress records 20251108T000000Z Z6wbryj8gZHu47FPvk6B5s ptpress records 20251108T000000Z Z6wbryj8gZHu47FPvk6B5s aarecord id ptpress 200 aarecord id ptpress 200 collection ptpress content type book unknown content type book unknown",
+				"search_score_base_rank": 10004,
+				"search_text": "\n\n\n\nptpress:200\n\naacid:aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s aacid aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s\naarecord_id:ptpress:200 aarecord_id ptpress:200\nptpress:200\ncollection:ptpress\ncontent_type:book_unknown content_type book_unknown\ndate_ptpress_meta_scrape:2025-11-08 date_ptpress_meta_scrape 2025-11-08\n\nptpress 200 ptpress records 20251108T000000Z Z6wbryj8gZHu47FPvk6B5s ptpress records 20251108T000000Z Z6wbryj8gZHu47FPvk6B5s aarecord id ptpress 200 aarecord id ptpress 200 ptpress 200 collection ptpress content type book unknown content type book unknown date ptpress meta scrape 2025 11 08 date ptpress meta scrape 2025 11 08",
 				"search_title": "",
 				"search_year": ""
 			},

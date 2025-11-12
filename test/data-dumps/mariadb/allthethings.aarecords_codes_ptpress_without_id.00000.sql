@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_ptpress_without_id` VALUES("aacid:aacid__ptpress_re
 ,("aarecord_id:ptpress:200","ptpress:200")
 ,("collection:ptpress","ptpress:200")
 ,("content_type:book_unknown","ptpress:200")
+,("date_ptpress_meta_scrape:2025-11-08","ptpress:200")
+,("ptpress:200","ptpress:200")
 ;

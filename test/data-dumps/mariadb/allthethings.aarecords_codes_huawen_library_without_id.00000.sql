@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_huawen_library_without_id` VALUES("aacid:aacid__hua
 ,("aarecord_id:huawen_library:TNGS-9910016070.PDF","huawen_library:TNGS-9910016070.PDF")
 ,("collection:huawen_library","huawen_library:TNGS-9910016070.PDF")
 ,("content_type:book_unknown","huawen_library:TNGS-9910016070.PDF")
+,("date_huawen_library_meta_scrape:2025-11-08","huawen_library:TNGS-9910016070.PDF")
+,("huawen_library:TNGS-9910016070.PDF","huawen_library:TNGS-9910016070.PDF")
 ;

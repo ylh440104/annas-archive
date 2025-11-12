@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_sciencereading_without_id` VALUES("aacid:aacid__sci
 ,("aarecord_id:sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000","sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000")
 ,("collection:sciencereading","sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000")
 ,("content_type:book_unknown","sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000")
+,("date_sciencereading_meta_scrape:2025-11-08","sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000")
+,("sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000","sciencereading:B00A077ABB0B74681A5AC6ED93EF410EA000")
 ;

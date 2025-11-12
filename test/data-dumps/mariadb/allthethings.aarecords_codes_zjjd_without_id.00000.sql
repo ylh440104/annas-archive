@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_zjjd_without_id` VALUES("aacid:aacid__zjjd_records_
 ,("aarecord_id:zjjd:1837405867989794817","zjjd:1837405867989794817")
 ,("collection:zjjd","zjjd:1837405867989794817")
 ,("content_type:book_unknown","zjjd:1837405867989794817")
+,("date_zjjd_meta_scrape:2025-11-08","zjjd:1837405867989794817")
+,("zjjd:1837405867989794817","zjjd:1837405867989794817")
 ;

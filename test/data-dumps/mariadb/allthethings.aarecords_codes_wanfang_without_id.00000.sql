@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_wanfang_without_id` VALUES("aacid:aacid__wanfang_re
 ,("aarecord_id:wanfang:FZ201850488","wanfang:FZ201850488")
 ,("collection:wanfang","wanfang:FZ201850488")
 ,("content_type:book_unknown","wanfang:FZ201850488")
+,("date_wanfang_meta_scrape:2025-11-08","wanfang:FZ201850488")
+,("wanfang:FZ201850488","wanfang:FZ201850488")
 ;

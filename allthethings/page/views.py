@@ -6361,10 +6361,10 @@ def get_aac_huawen_library_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_huawen_library_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6413,10 +6413,10 @@ def get_aac_ptpress_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
+        allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_ptpress_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6465,10 +6465,10 @@ def get_aac_sciencereading_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
+        allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_sciencereading_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6517,10 +6517,10 @@ def get_aac_shukui_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_shukui_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6569,10 +6569,10 @@ def get_aac_sklib_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
+        allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_sklib_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6621,10 +6621,10 @@ def get_aac_twlibrary_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_twlibrary_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6673,10 +6673,10 @@ def get_aac_wanfang_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
+        allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_wanfang_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -6725,10 +6725,10 @@ def get_aac_zjjd_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
-        # aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
-        # allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
+        allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
 
         # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
         #     aac_zjjd_book_dict['file_unified_data']['title_best'] = title_stripped
@@ -7056,7 +7056,7 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
     for date, key in sorted_added_date_unified:
-        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape']:
+        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_huawen_library_meta_scrape', 'date_ptpress_meta_scrape', 'date_sciencereading_meta_scrape', 'date_shukui_meta_scrape', 'date_sklib_meta_scrape', 'date_twlibrary_meta_scrape', 'date_wanfang_meta_scrape', 'date_zjjd_meta_scrape']:
             continue
         if key == 'date_duxiu_filegen':
             return 'duxiu'
@@ -7978,21 +7978,29 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if 'date_nexusstc_source_update' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_nexusstc_source_update']
         elif aarecord_id_split[0] == 'huawen_library':
-            pass # TODO
+            if 'date_huawen_library_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_huawen_library_meta_scrape']
         elif aarecord_id_split[0] == 'ptpress':
-            pass # TODO
+            if 'date_ptpress_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_ptpress_meta_scrape']
         elif aarecord_id_split[0] == 'sciencereading':
-            pass # TODO
+            if 'date_sciencereading_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_sciencereading_meta_scrape']
         elif aarecord_id_split[0] == 'shukui':
-            pass # TODO
+            if 'date_shukui_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_shukui_meta_scrape']
         elif aarecord_id_split[0] == 'sklib':
-            pass # TODO
+            if 'date_sklib_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_sklib_meta_scrape']
         elif aarecord_id_split[0] == 'twlibrary':
-            pass # TODO
+            if 'date_twlibrary_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_twlibrary_meta_scrape']
         elif aarecord_id_split[0] == 'wanfang':
-            pass # TODO
+            if 'date_wanfang_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_wanfang_meta_scrape']
         elif aarecord_id_split[0] == 'zjjd':
-            pass # TODO
+            if 'date_zjjd_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_zjjd_meta_scrape']
         else:
             raise Exception(f"Unknown {aarecord_id_split[0]=}")
 

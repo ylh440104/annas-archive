@@ -134973,6 +134973,14 @@
 					{
 						"key": "content_type",
 						"value": "book_unknown"
+					},
+					{
+						"key": "date_twlibrary_meta_scrape",
+						"value": "2025-11-08"
+					},
+					{
+						"key": "twlibrary",
+						"value": "16806"
 					}
 				],
 				"download_urls": [],
@@ -135021,7 +135029,12 @@
 					"cover_missing_pastel_color": "hsl(345, 60%, 90%)",
 					"cover_url": "",
 					"filepath_from_codes_parts": [],
-					"freeform_fields": [],
+					"freeform_fields": [
+						[
+							"2025-11-08",
+							"date open sourced"
+						]
+					],
 					"meta_information": [],
 					"new_bottom_row": "Metadata \u00b7 \ud83d\udcd7\u00a0Book (unknown) \u00b7 twlibrary \u00b7 twlibrary",
 					"publisher_and_edition": "",
@@ -135031,8 +135044,10 @@
 				"torrent_paths": []
 			},
 			"file_unified_data": {
-				"added_date_best": "",
-				"added_date_unified": {},
+				"added_date_best": "2025-11-08",
+				"added_date_unified": {
+					"date_twlibrary_meta_scrape": "2025-11-08"
+				},
 				"author_additional": [],
 				"author_best": "",
 				"classifications_unified": {
@@ -135041,6 +135056,9 @@
 					],
 					"content_type": [
 						"book_unknown"
+					],
+					"date_twlibrary_meta_scrape": [
+						"2025-11-08"
 					]
 				},
 				"comments_multiple": [],
@@ -135064,6 +135082,9 @@
 					],
 					"aarecord_id": [
 						"twlibrary:16806"
+					],
+					"twlibrary": [
+						"16806"
 					]
 				},
 				"ipfs_infos": [],
@@ -135090,7 +135111,7 @@
 				"search_access_types": [
 					"meta_explore"
 				],
-				"search_added_date": "",
+				"search_added_date": "2025-11-08",
 				"search_author": "",
 				"search_bulk_torrents": "no_bulk_torrents",
 				"search_content_type": "book_unknown",
@@ -135107,8 +135128,8 @@
 				"search_record_sources": [
 					"twlibrary"
 				],
-				"search_score_base_rank": 10002,
-				"search_text": "\n\n\n\ntwlibrary:16806\n\naacid:aacid__twlibrary_records__20251108T000000Z__SbdfxAqLM2LgwEAam3sLaS aacid aacid__twlibrary_records__20251108T000000Z__SbdfxAqLM2LgwEAam3sLaS\naarecord_id:twlibrary:16806 aarecord_id twlibrary:16806\ncollection:twlibrary\ncontent_type:book_unknown content_type book_unknown\n\ntwlibrary 16806 twlibrary records 20251108T000000Z SbdfxAqLM2LgwEAam3sLaS twlibrary records 20251108T000000Z SbdfxAqLM2LgwEAam3sLaS aarecord id twlibrary 16806 aarecord id twlibrary 16806 collection twlibrary content type book unknown content type book unknown",
+				"search_score_base_rank": 10004,
+				"search_text": "\n\n\n\ntwlibrary:16806\n\naacid:aacid__twlibrary_records__20251108T000000Z__SbdfxAqLM2LgwEAam3sLaS aacid aacid__twlibrary_records__20251108T000000Z__SbdfxAqLM2LgwEAam3sLaS\naarecord_id:twlibrary:16806 aarecord_id twlibrary:16806\ntwlibrary:16806\ncollection:twlibrary\ncontent_type:book_unknown content_type book_unknown\ndate_twlibrary_meta_scrape:2025-11-08 date_twlibrary_meta_scrape 2025-11-08\n\ntwlibrary 16806 twlibrary records 20251108T000000Z SbdfxAqLM2LgwEAam3sLaS twlibrary records 20251108T000000Z SbdfxAqLM2LgwEAam3sLaS aarecord id twlibrary 16806 aarecord id twlibrary 16806 twlibrary 16806 collection twlibrary content type book unknown content type book unknown date twlibrary meta scrape 2025 11 08 date twlibrary meta scrape 2025 11 08",
 				"search_title": "",
 				"search_year": ""
 			},

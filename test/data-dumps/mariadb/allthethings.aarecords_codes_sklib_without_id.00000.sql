@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_sklib_without_id` VALUES("aacid:aacid__sklib_record
 ,("aarecord_id:sklib:10000046","sklib:10000046")
 ,("collection:sklib","sklib:10000046")
 ,("content_type:book_unknown","sklib:10000046")
+,("date_sklib_meta_scrape:2025-11-08","sklib:10000046")
+,("sklib:10000046","sklib:10000046")
 ;

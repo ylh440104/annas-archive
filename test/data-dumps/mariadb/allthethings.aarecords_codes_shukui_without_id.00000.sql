@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_shukui_without_id` VALUES("aacid:aacid__shukui_reco
 ,("aarecord_id:shukui:37000000","shukui:37000000")
 ,("collection:shukui","shukui:37000000")
 ,("content_type:book_unknown","shukui:37000000")
+,("date_shukui_meta_scrape:2025-11-08","shukui:37000000")
+,("shukui:37000000","shukui:37000000")
 ;

@@ -6,4 +6,6 @@ INSERT INTO `aarecords_codes_twlibrary_without_id` VALUES("aacid:aacid__twlibrar
 ,("aarecord_id:twlibrary:16806","twlibrary:16806")
 ,("collection:twlibrary","twlibrary:16806")
 ,("content_type:book_unknown","twlibrary:16806")
+,("date_twlibrary_meta_scrape:2025-11-08","twlibrary:16806")
+,("twlibrary:16806","twlibrary:16806")
 ;

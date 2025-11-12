@@ -6372,6 +6372,8 @@ def get_aac_huawen_library_book_dicts(session, key, values):
             aac_huawen_library_book_dict['file_unified_data']['title_additional'].append(other_title_stripped)
         if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
             aac_huawen_library_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('press') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
         if (collection_agency_stripped := (aac_record['metadata'].get('collection_agency') or '').strip()) != '':
             aac_huawen_library_book_dict['file_unified_data']['comments_multiple'].append(f'Collection institution: {collection_agency_stripped}')
 
@@ -6380,7 +6382,6 @@ def get_aac_huawen_library_book_dicts(session, key, values):
             aac_huawen_library_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
         aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
-            aac_record['metadata']["press"],
             aac_record['metadata']["publishing_place"],
             aac_huawen_library_book_dict['file_unified_data']['year_best'],
         ]))])
@@ -6391,10 +6392,14 @@ def get_aac_huawen_library_book_dicts(session, key, values):
 
         if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
             allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('huawen_library', filename_stripped))
+            aac_huawen_library_book_dict['file_unified_data']['extension_best'] = filename_stripped.rsplit('.', 1)[-1].lower()
 
         # Appears to only work with correct `Referer` header.
         # huawen_basename = primary_id.split('.', 1)[0]
         # aac_huawen_library_book_dict['file_unified_data']['cover_url_best'] = f"https://taiwanebook.ncl.edu.tw/ebkFiles/{huawen_basename}/{huawen_basename}-C.JPG"
+
+        aac_huawen_library_book_dict['file_unified_data']['language_codes'] = ['zh-Hant']
+        aac_huawen_library_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
         aac_huawen_library_book_dicts.append(aac_huawen_library_book_dict)
     return aac_huawen_library_book_dicts
@@ -6463,7 +6468,12 @@ def get_aac_ptpress_book_dicts(session, key, values):
         allthethings.utils.add_isbns_unified(aac_ptpress_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(aac_record['metadata']['cover']))
 
         if (link_stripped := (aac_record['metadata'].get('link') or '').strip()) != '':
-            allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ptpress', link_stripped.rsplit('/', 1)[-1]))
+            filename = link_stripped.rsplit('/', 1)[-1]
+            allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ptpress', filename))
+            aac_ptpress_book_dict['file_unified_data']['extension_best'] = filename.rsplit('.', 1)[-1].lower()
+
+        aac_ptpress_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_ptpress_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
         aac_ptpress_book_dicts.append(aac_ptpress_book_dict)
     return aac_ptpress_book_dicts
@@ -6514,8 +6524,30 @@ def get_aac_sciencereading_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_sciencereading_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_sciencereading_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_sciencereading_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('abstract') or '')) != '':
+            aac_sciencereading_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        allthethings.utils.add_isbns_unified(aac_sciencereading_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_date"])
+        if allthethings.utils.validate_year(potential_year[0]):
+            aac_sciencereading_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_sciencereading_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_record['metadata']["version"],
+            aac_record['metadata']["series"],
+            aac_record['metadata']["publication_date"],
+        ]))])
+
+        allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'clc', aac_record['metadata']['clc'])
+        allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading_category', aac_record['metadata']['discipline_classification'])
+
+        aac_sciencereading_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_sciencereading_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
         aac_sciencereading_book_dicts.append(aac_sciencereading_book_dict)
     return aac_sciencereading_book_dicts
@@ -6566,8 +6598,26 @@ def get_aac_shukui_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_shukui_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (filesize_stripped := (aac_record['metadata'].get('file_size') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['filesize_best'] = int(filesize_stripped)
+
+        # Never set.
+        # potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["year"])
+        # if allthethings.utils.validate_year(potential_year[0]):
+        #     aac_shukui_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_shukui_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'md5', aac_record['metadata']["md5"])
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui_acc', aac_record['metadata']["id"])
+
+        aac_shukui_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_shukui_book_dict['file_unified_data']['content_type_best'] = 'book_unknown'
         
         aac_shukui_book_dicts.append(aac_shukui_book_dict)
     return aac_shukui_book_dicts

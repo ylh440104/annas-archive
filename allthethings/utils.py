@@ -1882,6 +1882,7 @@ UNIFIED_IDENTIFIERS = {
     "wanfang": { "label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang" },
     "zjjd": { "label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd" },
     "huawen_acc": { "label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library" },
+    "shukui_acc": { "label": "Shukui Acc.", "url": "https://www.shukui.net/ebook/%s.html", "description": "Shukui 'ebook' accession number ('/ebook/', NOT '/book/')", "website": "/datasets/huawen_library" },
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
@@ -1974,6 +1975,8 @@ UNIFIED_CLASSIFICATIONS = {
     "filesize_bytes": { "label": "Filesize", "description": "Filesize in bytes." },
     "huawen_category": { "label": "Huawen Category", "website": "/datasets/huawen_library", "description": "" },
     "ptpress_author_id": { "label": "Ptpress Author ID", "website": "/datasets/ptpress", "description": "" },
+    "clc": { "label": "CLC", "url": "", "description": "Chinese Library Classification.", "website": "https://en.wikipedia.org/wiki/Chinese_Library_Classification" },
+    "sciencereading_category": { "label": "ScienceReading Category", "website": "/datasets/sciencereading", "description": "" },
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }

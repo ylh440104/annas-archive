@@ -6457,6 +6457,8 @@ def get_aac_ptpress_book_dicts(session, key, values):
 
         authors = []
         for author in (aac_record['metadata'].get('author') or []):
+            if author is None:
+                continue
             if (author_stripped := (author.get('name') or '').strip()) != '':
                 authors.append(author_stripped)
             if (memo_stripped := (author.get('memo') or '').strip()) != '':
@@ -6612,7 +6614,7 @@ def get_aac_shukui_book_dicts(session, key, values):
         # if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
         #     aac_shukui_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_shukui_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_isbns_unified(aac_shukui_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'md5', aac_record['metadata']["md5"])
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui_acc', aac_record['metadata']["id"])
 
@@ -6687,10 +6689,10 @@ def get_aac_sklib_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_sklib_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_sklib_book_dict['file_unified_data'], aac_record['metadata']["ISBN"].split(','))
+        allthethings.utils.add_isbns_unified(aac_sklib_book_dict['file_unified_data'], (aac_record['metadata']["ISBN"] or '').split(','))
 
-        for keyword in aac_record['metadata']['keyWords'].split(';'):
-            allthethings.utils.add_classification_unified(aac_sklib_book_dict['file_unified_data'], 'sklib_keyword', keyword)
+        for keyword in (aac_record['metadata'].get('keyWords') or '').split(';'):
+            allthethings.utils.add_classification_unified(aac_sklib_book_dict['file_unified_data'], 'sklib_keyword', keyword.strip())
 
         aac_sklib_book_dict['file_unified_data']['language_codes'] = ['zh']
         aac_sklib_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
@@ -6921,7 +6923,7 @@ def get_aac_wanfang_book_dicts(session, key, values):
             aac_record['metadata']["publication_date"] or '',
         ]))])
 
-        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
 
         aac_wanfang_book_dict['file_unified_data']['language_codes'] = ['zh']
         aac_wanfang_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
@@ -6988,7 +6990,7 @@ def get_aac_zjjd_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_zjjd_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
 
         aac_zjjd_book_dict['file_unified_data']['language_codes'] = ['zh']
         aac_zjjd_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'

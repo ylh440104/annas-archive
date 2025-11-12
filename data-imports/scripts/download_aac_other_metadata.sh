@@ -64,13 +64,14 @@ if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_
     webtorrent --verbose download zjjd_records.torrent || webtorrent --verbose download zjjd_records.torrent || webtorrent --verbose download zjjd_records.torrent
 else
     echo "Environment variables are set, attempting to copy files via rclone."
+    touch files_to_include.txt
     # Parse the list of files from the torrent files
     webtorrent info airitibooks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info bloomsbury_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info cerlalc_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info chinese_architecture_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info czech_oo42hcks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
-    webtorrent info ebscohost_records.torrent | jq -r '.files[].path' > files_to_include.txt
+    webtorrent info ebscohost_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info gbooks_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info goodreads_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info hentai_records.torrent | jq -r '.files[].path' >> files_to_include.txt

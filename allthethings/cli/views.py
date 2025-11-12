@@ -987,11 +987,11 @@ def build_common(table_name, batch_to_aarecord_ids, primary_id_column='primary_i
                         try:
                             result = future.result()
                         except Exception as err:
-                            print(f"ERROR in future resolution: {repr(err)}\n\nTraceback:\n{traceback.format_exc()}\n\n" + f"{future=}"[:500])
+                            print(f"ERROR in future resolution: {repr(err)}\n\nTraceback:\n{traceback.format_exc()}\n\n{before_first_primary_id=}\n\n" + f"{future=}"[:500])
                             os._exit(1)
                         # If the result object signals an internal error:
                         if result:
-                            print("Error detected; exiting")
+                            print(f"Error detected; exiting {batch[:2]=}")
                             os._exit(1)
                     pbar.update(batch_count)
 

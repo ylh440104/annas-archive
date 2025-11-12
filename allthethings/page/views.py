@@ -7819,7 +7819,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         aarecords.append(aarecord)
 
     # Second-order transitive records "1.5-pass" (codes added by these records are added to `transitive_codes` for further transitivity)
-    _1_5_pass_source_records = []
+    _1_5_pass_source_records_by_aarecord_id = collections.defaultdict(list)
 
     for airitibooks_book_dict in get_aac_airitibooks_book_dicts(session, 'airitibooks_id', [code[1] for code in transitive_codes.keys() if code[0] == 'airitibooks']):
         for aarecord_id in transitive_codes[('airitibooks', airitibooks_book_dict['airitibooks_id'])]:
@@ -7827,7 +7827,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             source_record = {'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': f"get_aac_airitibooks_book_dicts('airitibooks_id') -- transitive_codes[{('airitibooks', airitibooks_book_dict['airitibooks_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('airitibooks', airitibooks_book_dict['airitibooks_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-            _1_5_pass_source_records.append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for huawen_library_book_dict in get_aac_huawen_library_book_dicts(session, 'huawen_library_id', [code[1] for code in transitive_codes.keys() if code[0] == 'huawen_library']):
         for aarecord_id in transitive_codes[('huawen_library', huawen_library_book_dict['huawen_library_id'])]:
@@ -7835,7 +7835,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             source_record = {'source_type': 'aac_huawen_library', 'source_record': huawen_library_book_dict, 'source_why': f"get_aac_huawen_library_book_dicts('huawen_library_id') -- transitive_codes[{('huawen_library', huawen_library_book_dict['huawen_library_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('huawen_library', huawen_library_book_dict['huawen_library_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-            _1_5_pass_source_records.append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for sciencereading_book_dict in get_aac_sciencereading_book_dicts(session, 'sciencereading_id', [code[1] for code in transitive_codes.keys() if code[0] == 'sciencereading']):
         for aarecord_id in transitive_codes[('sciencereading', sciencereading_book_dict['sciencereading_id'])]:
@@ -7843,7 +7843,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             source_record = {'source_type': 'aac_sciencereading', 'source_record': sciencereading_book_dict, 'source_why': f"get_aac_sciencereading_book_dicts('sciencereading_id') -- transitive_codes[{('sciencereading', sciencereading_book_dict['sciencereading_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('sciencereading', sciencereading_book_dict['sciencereading_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-            _1_5_pass_source_records.append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for shukui_book_dict in get_aac_shukui_book_dicts(session, 'shukui_id', [code[1] for code in transitive_codes.keys() if code[0] == 'shukui']):
         for aarecord_id in transitive_codes[('shukui', shukui_book_dict['shukui_id'])]:
@@ -7851,7 +7851,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             source_record = {'source_type': 'aac_shukui', 'source_record': shukui_book_dict, 'source_why': f"get_aac_shukui_book_dicts('shukui_id') -- transitive_codes[{('shukui', shukui_book_dict['shukui_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('shukui', shukui_book_dict['shukui_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-            _1_5_pass_source_records.append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for twlibrary_book_dict in get_aac_twlibrary_book_dicts(session, 'twlibrary_id', [code[1] for code in transitive_codes.keys() if code[0] == 'twlibrary']):
         for aarecord_id in transitive_codes[('twlibrary', twlibrary_book_dict['twlibrary_id'])]:
@@ -7859,7 +7859,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 continue
             source_record = {'source_type': 'aac_twlibrary', 'source_record': twlibrary_book_dict, 'source_why': f"get_aac_twlibrary_book_dicts('twlibrary_id') -- transitive_codes[{('twlibrary', twlibrary_book_dict['twlibrary_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('twlibrary', twlibrary_book_dict['twlibrary_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-            _1_5_pass_source_records.append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for partial_code_full, chinese_architecture_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_chinese_architecture_for_lookup", [(code[0], code[1][len('upload/'):]) for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_architecture/')]).items():
         code_full = (partial_code_full[0], f"upload/{partial_code_full[1]}")
@@ -7869,7 +7869,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                     continue
                 source_record = {'source_type': 'aac_chinese_architecture', 'source_record': chinese_architecture_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_chinese_architecture_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-                _1_5_pass_source_records.append(source_record)
+                _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for partial_code_full, ptpress_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_ptpress_for_lookup", [(code[0], code[1][len('upload/chinese_2025_10/'):]) for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_2025_10/ptpress/')]).items():
         code_full = (partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1]}")
@@ -7879,7 +7879,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                     continue
                 source_record = {'source_type': 'aac_ptpress', 'source_record': ptpress_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_ptpress_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-                _1_5_pass_source_records.append(source_record)
+                _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     # wanfang_partial_code_full_to_original_filepath = {(code[0], 'wanfang/' + code[1].rsplit('/', 1)[-1].split('.', 1)[1]): code[1] for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/duxiu_main2/万方新方志45616/')}
     # for partial_code_full, wanfang_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_wanfang_for_lookup", list(wanfang_partial_code_full_to_original_filepath.keys())).items():
@@ -7890,7 +7890,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     #                 continue
     #             source_record = {'source_type': 'aac_wanfang', 'source_record': wanfang_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_wanfang_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
     #             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-    #             _1_5_pass_source_records.append(source_record)
+    #             _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     for partial_code_full, zjjd_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_zjjd_for_lookup", [(code[0], code[1][len('upload/chinese_2025_10/'):].rsplit('.', 1)[0] + '.zjjd') for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_2025_10/zjjd/')]).items():
         for code_full in [(partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.pdf')}"), (partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.epub')}")]:
@@ -7900,14 +7900,14 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                         continue
                     source_record = {'source_type': 'aac_zjjd', 'source_record': zjjd_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_zjjd_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                     source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
-                    _1_5_pass_source_records.append(source_record)
+                    _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     # Add codes from second-order transitive records to `transitive_codes` and combine `first_and_1_5_pass_debugs_url_by_identifiers_codes` for debug purposes.
-    _1_5_pass_identifiers_unified, _1_5_pass_debug_urls_by_identifiers_code_tuple = allthethings.utils.merge_unified_fields_with_provenance([(source_record['source_record']['debug_url'], source_record['source_record']['file_unified_data']['identifiers_unified']) for source_record in _1_5_pass_source_records])
-    add_to_transitive_codes(_1_5_pass_identifiers_unified)
-    debug_by_id[aarecord_id]['1.5_pass_debugs_url_by_identifiers_codes'] = { (':'.join(code_tuple)): debug_urls for code_tuple, debug_urls in _1_5_pass_debug_urls_by_identifiers_code_tuple.items() }
     first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id = {}
     for aarecord_id in aarecord_ids:
+        _1_5_pass_identifiers_unified, _1_5_pass_debug_urls_by_identifiers_code_tuple = allthethings.utils.merge_unified_fields_with_provenance([(source_record['source_record']['debug_url'], source_record['source_record']['file_unified_data']['identifiers_unified']) for source_record in _1_5_pass_source_records_by_aarecord_id[aarecord_id]])
+        add_to_transitive_codes(_1_5_pass_identifiers_unified)
+        debug_by_id[aarecord_id]['1.5_pass_debugs_url_by_identifiers_codes'] = { (':'.join(code_tuple)): debug_urls for code_tuple, debug_urls in _1_5_pass_debug_urls_by_identifiers_code_tuple.items() }
         first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id] = collections.defaultdict(list)
         for code_full, debug_urls in (debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'] or {}).items():
             first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][code_full] += debug_urls

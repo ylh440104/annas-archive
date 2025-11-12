@@ -6389,6 +6389,9 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_acc', aac_record['metadata']["enter_i"])
         allthethings.utils.add_classification_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_category', aac_record['metadata']["type"])
 
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('huawen_library', filename_stripped))
+
         # Appears to only work with correct `Referer` header.
         # huawen_basename = primary_id.split('.', 1)[0]
         # aac_huawen_library_book_dict['file_unified_data']['cover_url_best'] = f"https://taiwanebook.ncl.edu.tw/ebkFiles/{huawen_basename}/{huawen_basename}-C.JPG"
@@ -6442,8 +6445,25 @@ def get_aac_ptpress_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_ptpress_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('name') or '').strip()) != '':
+            aac_ptpress_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_ptpress_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        authors = []
+        for author in (aac_record['metadata'].get('author') or []):
+            if (author_stripped := (author.get('name') or '').strip()) != '':
+                authors.append(author_stripped)
+            if (memo_stripped := (author.get('memo') or '').strip()) != '':
+                aac_ptpress_book_dict['file_unified_data']['comments_multiple'].append(f'Author memo for {author.get("name") or ""}: {memo_stripped}')
+            allthethings.utils.add_classification_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress_author_id', author['id'])
+        if len(authors) > 0:
+            aac_ptpress_book_dict['file_unified_data']['author_best'] = '; '.join(authors)
+
+        allthethings.utils.add_isbns_unified(aac_ptpress_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(aac_record['metadata']['cover']))
+
+        if (link_stripped := (aac_record['metadata'].get('link') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ptpress', link_stripped.rsplit('/', 1)[-1]))
         
         aac_ptpress_book_dicts.append(aac_ptpress_book_dict)
     return aac_ptpress_book_dicts

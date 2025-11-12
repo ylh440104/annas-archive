@@ -91,6 +91,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # ptpress
 - aacid__ptpress_records__20251108T000000Z__Z6wbryj8gZHu47FPvk6B5s (no connections yet)
+- aacid__ptpress_records__20251108T000000Z__gMob6cpXjVH9US4b6pQnFt (no connections yet but has ISBN and potentially matching file)
 
 # sciencereading
 - aacid__sciencereading_records__20251108T000000Z__5zbfhDFH5swWk8C9QQL8E7 (no connections yet)

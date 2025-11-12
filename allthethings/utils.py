@@ -1973,6 +1973,7 @@ UNIFIED_CLASSIFICATIONS = {
     "hathi_access_profile_code": { "label": "HathiTrust 'access_profile_code'", "website": "/datasets/hathi", "description": "The 'access_profile_code' field from the Hathifile." },
     "filesize_bytes": { "label": "Filesize", "description": "Filesize in bytes." },
     "huawen_category": { "label": "Huawen Category", "website": "/datasets/huawen_library", "description": "" },
+    "ptpress_author_id": { "label": "Ptpress Author ID", "website": "/datasets/ptpress", "description": "" },
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }
@@ -2352,6 +2353,8 @@ def attempt_fix_chinese_uninterrupted_text(text):
 FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'ia': 0,
     'hathi': 0,
+    'huawen_library': 0,
+    'ptpress': 0,
     'scihub': 1,
     'duxiu': 2,
     'lgli': 2,

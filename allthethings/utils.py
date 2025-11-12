@@ -1883,6 +1883,9 @@ UNIFIED_IDENTIFIERS = {
     "zjjd": { "label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd" },
     "huawen_acc": { "label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library" },
     "shukui_acc": { "label": "Shukui Acc.", "url": "https://www.shukui.net/ebook/%s.html", "description": "Shukui 'ebook' accession number ('/ebook/', NOT '/book/')", "website": "/datasets/huawen_library" },
+    "twlib_mlid": { "label": "Twlibrary mlid", "url": "", "description": "", "website": "/datasets/twlibrary" },
+    "twlib_book_id": { "label": "Twlibrary book_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
+    "twlib_index_id": { "label": "Twlibrary index_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
@@ -1977,6 +1980,8 @@ UNIFIED_CLASSIFICATIONS = {
     "ptpress_author_id": { "label": "Ptpress Author ID", "website": "/datasets/ptpress", "description": "" },
     "clc": { "label": "CLC", "url": "", "description": "Chinese Library Classification.", "website": "https://en.wikipedia.org/wiki/Chinese_Library_Classification" },
     "sciencereading_category": { "label": "ScienceReading Category", "website": "/datasets/sciencereading", "description": "" },
+    "sklib_keyword": { "label": "Sklib Keyword", "website": "/datasets/sklib", "description": "" },
+    "twlib_class": { "label": "Twlibrary Classification", "website": "/datasets/twlibrary", "description": "" },
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }
@@ -2366,6 +2371,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'nexusstc': 2,
     'trantor': 3,
     'chinese_architecture': 3,
+    'twlibrary': 3, # Same quality as upload, but upload can lead people to discover other collections.
     'upload': 4,
     'hentai': 5, # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
     'magzdb': 5,

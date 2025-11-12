@@ -5,7 +5,11 @@
 INSERT INTO `aarecords_codes_zjjd_without_id` VALUES("aacid:aacid__zjjd_records__20251108T000000Z__ZoHPKY4rseF3cTXoKLVeoz","zjjd:1837405867989794817")
 ,("aarecord_id:zjjd:1837405867989794817","zjjd:1837405867989794817")
 ,("collection:zjjd","zjjd:1837405867989794817")
-,("content_type:book_unknown","zjjd:1837405867989794817")
+,("content_type:book_nonfiction","zjjd:1837405867989794817")
 ,("date_zjjd_meta_scrape:2025-11-08","zjjd:1837405867989794817")
+,("isbn10:7030794052","zjjd:1837405867989794817")
+,("isbn13:9787030794055","zjjd:1837405867989794817")
+,("lang:zh","zjjd:1837405867989794817")
+,("year:2024","zjjd:1837405867989794817")
 ,("zjjd:1837405867989794817","zjjd:1837405867989794817")
 ;

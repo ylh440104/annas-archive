@@ -6378,7 +6378,7 @@ def get_aac_huawen_library_book_dicts(session, key, values):
             aac_huawen_library_book_dict['file_unified_data']['comments_multiple'].append(f'Collection institution: {collection_agency_stripped}')
 
         potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_data"])
-        if allthethings.utils.validate_year(potential_year[0]):
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_huawen_library_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
         aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
@@ -6534,7 +6534,7 @@ def get_aac_sciencereading_book_dicts(session, key, values):
         allthethings.utils.add_isbns_unified(aac_sciencereading_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
 
         potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_date"])
-        if allthethings.utils.validate_year(potential_year[0]):
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_sciencereading_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
         aac_sciencereading_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
@@ -6609,7 +6609,7 @@ def get_aac_shukui_book_dicts(session, key, values):
 
         # Never set.
         # potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["year"])
-        # if allthethings.utils.validate_year(potential_year[0]):
+        # if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
         #     aac_shukui_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
         allthethings.utils.add_isbns_unified(aac_shukui_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
@@ -6668,8 +6668,34 @@ def get_aac_sklib_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_sklib_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (search_title_stripped := (aac_record['metadata'].get('searchTitle') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_additional'].append(search_title_stripped)
+        if (en_title_stripped := (aac_record['metadata'].get('enTitle') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_additional'].append(en_title_stripped)
+        if (author_stripped := (aac_record['metadata'].get('authorInfo') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['author_best'] = author_stripped.replace(';', '; ')
+        if len(publisher_list := (aac_record['metadata'].get('publisher') or [])) > 0:
+            aac_sklib_book_dict['file_unified_data']['publisher_best'] = '; '.join(publisher_list)
+        if (description_stripped := strip_description(aac_record['metadata'].get('summary') or '')) != '':
+            aac_sklib_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+        if (awards_stripped := (aac_record['metadata'].get('awards') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['comments_multiple'].append(f'Awards: {awards_stripped}')
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publishDate"])
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_sklib_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_sklib_book_dict['file_unified_data'], aac_record['metadata']["ISBN"].split(','))
+
+        for keyword in aac_record['metadata']['keyWords'].split(';'):
+            allthethings.utils.add_classification_unified(aac_sklib_book_dict['file_unified_data'], 'sklib_keyword', keyword)
+
+        aac_sklib_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_sklib_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+
+        # `indexType` is always "Book"
         
         aac_sklib_book_dicts.append(aac_sklib_book_dict)
     return aac_sklib_book_dicts
@@ -6715,13 +6741,114 @@ def get_aac_twlibrary_book_dicts(session, key, values):
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
+        metadata_json = orjson.loads(aac_record['metadata']["metadata"])
+
         aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
 
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_twlibrary_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_twlibrary_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (pinyin_title_stripped := (metadata_json.get('拼音題名') or '').strip()) != '': # Pinyin Title
+            aac_twlibrary_book_dict['file_unified_data']['title_additional'].append(pinyin_title_stripped)
+        if (other_titles_stripped := (metadata_json.get('其它題名') or '').strip()) != '': # Other Titles
+            aac_twlibrary_book_dict['file_unified_data']['title_additional'].append(other_titles_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_twlibrary_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (meta_author_stripped := (metadata_json.get('作者姓名') or '').strip()) != '': # Author
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author_stripped)
+        if (meta_author2_stripped := (metadata_json.get('序跋者') or '').strip()) != '': # Authors
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author2_stripped)
+        if (meta_author3_stripped := (metadata_json.get('序跋') or '').strip()) != '': # Authors
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author3_stripped)
+        if (meta_co_creator_stripped := (metadata_json.get('共同創作者姓名') or '').strip()) != '': # Co-creator
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_co_creator_stripped)
+        if (description_stripped := strip_description(metadata_json.get('題跋釋文') or '')) != '': # Colophon
+            aac_twlibrary_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["year"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_twlibrary_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_twlibrary_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_record['metadata']["version"] or '',
+            metadata_json.get('卷數') or '', # Number of Volumes
+            metadata_json.get('數量') or '', # Quantity
+            metadata_json.get('出版地') or '', # Place of Publication
+            metadata_json.get('出版年(中曆)') or '', # Publication Year (Chinese Calendar)
+            aac_record['metadata']["year"] or '',
+        ]))])
+
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_mlid', aac_record['metadata']["mlid"])
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_book_id', aac_record['metadata']["book_id"])
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_index_id', aac_record['metadata']["index_id"])
+        allthethings.utils.add_classification_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_class', metadata_json.get('四部類目') or '') # Classification
+
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('twlibrary', filename_stripped))
+            aac_twlibrary_book_dict['file_unified_data']['extension_best'] = filename_stripped.rsplit('.', 1)[-1].lower()
+
+        aac_twlibrary_book_dict['file_unified_data']['language_codes'] = ['zh-Hant']
+        aac_twlibrary_book_dict['file_unified_data']['content_type_best'] = 'book_unknown'
+
+        aac_twlibrary_book_dict['file_unified_data']['comments_multiple'] += [s for s in dict.fromkeys(filter(len, [
+            f"現藏者 (Current Holder): {aac_record['metadata']['現藏者']}" if '現藏者' in aac_record['metadata'] else '',
+            f"收藏印記 (Collector’s Marks): {aac_record['metadata']['收藏印記']}" if '收藏印記' in aac_record['metadata'] else '',
+            f"版本行款 (Print Layout): {aac_record['metadata']['版本行款']}" if '版本行款' in aac_record['metadata'] else '',
+            f"高廣 (Height): {aac_record['metadata']['高廣']}" if '高廣' in aac_record['metadata'] else '',
+            f"現藏者國家 (Current Holder’s Country): {aac_record['metadata']['現藏者國家']}" if '現藏者國家' in aac_record['metadata'] else '',
+            f"附註項 (Notes): {aac_record['metadata']['附註項']}" if '附註項' in aac_record['metadata'] else '',
+            f"刻工 (Engraver): {aac_record['metadata']['刻工']}" if '刻工' in aac_record['metadata'] else '',
+            f"開放頁數 (Open Pages): {aac_record['metadata']['開放頁數']}" if '開放頁數' in aac_record['metadata'] else '',
+            f"來源 (Source): {aac_record['metadata']['來源']}" if '來源' in aac_record['metadata'] else '',
+        ]))]
+
+        # From README.md:
+        # * db_id: Primary key in `guji.dbx`
+        # * mlid: Original book id (原序号)
+        # * file_id: Number prefix in filename
+        # * title: Book title
+        # * author: Book author
+        # * version: Book version
+        # * location: Current physical location (現藏者)
+        # * book_id: Library book id (書號)
+        # * index_id: Library book index id (索書號)
+        # * year: Publish year
+        # * cover: Cover image file
+        # * tid2: Unknown, not needed, in `guji.dbx`
+        # * orig_filename: Filename in `【新】台湾特藏目录.xlsx`
+        # * filename: Filename of the actual file
+        # * pages: Page number, or image number
+        # * metadata: Parsed detail metadata
+        # All metadata keys:
+        # * 正題名 (Title): 17351 -- same as `title`
+        # * 拼音題名 (Pinyin Title): 14781
+        # * 作者姓名 (Author): 15570 -- slightly different than `author`
+        # * 四部類目 (Classification): 12127
+        # * 版本 (Edition): 16654 -- same as `version`
+        # * 卷數 (Number of Volumes): 13156
+        # * 裝訂 (Binding): 12617
+        # * 數量 (Quantity): 16219
+        # * 書號 (Book ID): 17351 -- same as `book_id`
+        # * 索書號 (Call Number): 15933 -- same as `index_id`
+        # * 現藏者 (Current Holder): 17351 -- same as `location`
+        # * 序跋者 (Authors): 6408
+        # * 序跋 (Authors): 6298
+        # * 收藏印記 (Collector's Marks): 7792
+        # * 版本行款 (Print Layout): 10508
+        # * 出版地 (Place of Publication): 5569
+        # * 出版年(中曆) (Publication Year (Chinese Calendar)): 10073
+        # * 出版年(西曆) (Publication Year (Western Calendar)): 10673 -- same as `year`
+        # * 高廣 (Height): 9833
+        # * 其它題名 (Other Titles): 3083
+        # * 現藏者國家 (Current Holder's Country): 3288
+        # * 附註項 (Notes): 5408
+        # * 刻工 (Engraver): 1540
+        # * 共同創作者姓名 (Co-creator): 2969
+        # * 題跋釋文 (Colophon): 1048
+        # * 開放頁數 (Open Pages): 20
+        # * 來源 (Source): 1
         
         aac_twlibrary_book_dicts.append(aac_twlibrary_book_dict)
     return aac_twlibrary_book_dicts
@@ -6772,8 +6899,32 @@ def get_aac_wanfang_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_wanfang_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title1_stripped := (aac_record['metadata'].get('title1') or '').strip()) != '':
+            aac_wanfang_book_dict['file_unified_data']['title_best'] = title1_stripped
+        if (title2_stripped := (aac_record['metadata'].get('title2') or '').strip()) != '':
+            aac_wanfang_book_dict['file_unified_data']['title_additional'].append(title2_stripped)
+        aac_wanfang_book_dict['file_unified_data']['author_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_record['metadata']["compiling_staff"] or '',
+            aac_record['metadata']["compilation_unit"] or '',
+        ]))])
+        if (description_stripped := strip_description(aac_record['metadata'].get('intro') or '')) != '':
+            aac_wanfang_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_date"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_wanfang_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_wanfang_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_record['metadata']["content_time_limit"] or '',
+            aac_record['metadata']["publishing_unit"] or '',
+            aac_record['metadata']["province"] or '',
+            aac_record['metadata']["publication_date"] or '',
+        ]))])
+
+        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+
+        aac_wanfang_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_wanfang_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
         aac_wanfang_book_dicts.append(aac_wanfang_book_dict)
     return aac_wanfang_book_dicts
@@ -6824,8 +6975,23 @@ def get_aac_zjjd_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_zjjd_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('publisherName') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_zjjd_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publishDate"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_zjjd_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+
+        aac_zjjd_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_zjjd_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         
         aac_zjjd_book_dicts.append(aac_zjjd_book_dict)
     return aac_zjjd_book_dicts

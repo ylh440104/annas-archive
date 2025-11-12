@@ -7,5 +7,11 @@ INSERT INTO `aarecords_codes_twlibrary_without_id` VALUES("aacid:aacid__twlibrar
 ,("collection:twlibrary","twlibrary:16806")
 ,("content_type:book_unknown","twlibrary:16806")
 ,("date_twlibrary_meta_scrape:2025-11-08","twlibrary:16806")
+,("filepath:twlibrary/16806·周易參同契_(元)黃瑞節附錄_傳鈔道藏本.zip","twlibrary:16806")
+,("lang:zh-Hant","twlibrary:16806")
+,("twlib_book_id:09245-0001","twlibrary:16806")
+,("twlib_class:子部-道家類","twlibrary:16806")
+,("twlib_index_id:261 09245-0001","twlibrary:16806")
+,("twlib_mlid:36215","twlibrary:16806")
 ,("twlibrary:16806","twlibrary:16806")
 ;

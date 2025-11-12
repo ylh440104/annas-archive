@@ -2363,7 +2363,8 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'hathi': 0,
     'huawen_library': 0,
     'ptpress': 0,
-    'scihub': 1,
+    'scihub': 1, # has DOI
+    'zjjd': 1, # has ISBN
     'duxiu': 2,
     'lgli': 2,
     'lgrsfic': 2,

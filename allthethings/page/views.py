@@ -6992,6 +6992,20 @@ def get_aac_zjjd_book_dicts(session, key, values):
 
         allthethings.utils.add_isbns_unified(aac_zjjd_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
 
+        if (pdfUrl_stripped := (aac_record['metadata'].get('pdfUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', pdfUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('pdf')
+        if (epubUrl_stripped := (aac_record['metadata'].get('epubUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', epubUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')
+        if (probationPdfUrl_stripped := (aac_record['metadata'].get('probationPdfUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', probationPdfUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('pdf')
+        if (probationEpubUrl_stripped := (aac_record['metadata'].get('probationEpubUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', probationEpubUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')            
+        aac_zjjd_book_dict['file_unified_data']['extension_best'] = next(iter(aac_zjjd_book_dict['file_unified_data']['extension_additional']), '')
+
         aac_zjjd_book_dict['file_unified_data']['language_codes'] = ['zh']
         aac_zjjd_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
         

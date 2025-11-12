@@ -1688,9 +1688,14 @@ def mysql_build_smallstats_internal():
         for search_index_long in allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING.keys():
             try:
                 aggs_search_results_raw_by_search_index_long[search_index_long] = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, track_total_hits=True, aggs=allthethings.utils.search_query_aggs(), timeout="100s").body
+                if aggs_search_results_raw_by_search_index_long[search_index_long]['timed_out']:
+                    raise Exception(f"Timed out: {search_index_long=}")
             except Exception:
                 # Simple retry, just once.
                 aggs_search_results_raw_by_search_index_long[search_index_long] = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long].search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, track_total_hits=True, aggs=allthethings.utils.search_query_aggs(), timeout="100s").body
+                if aggs_search_results_raw_by_search_index_long[search_index_long]['timed_out']:
+                    raise Exception(f"Timed out: {search_index_long=}")
+            del aggs_search_results_raw_by_search_index_long[search_index_long]['took']
 
         smallstats_json = {
             'dataset_stats': dataset_stats,

@@ -7475,6 +7475,18 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             for return_dict in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass']):
                 for code in codes_by_aarecord_ids[f"kulturpass:{return_dict['kulturpass_id']}"]:
                     retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_ptpress_for_lookup':
+            if len(split_ids['ptpress']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_ptpress_book_dicts(session, 'ptpress_id', split_ids['ptpress']):
+                for code in codes_by_aarecord_ids[f"ptpress:{return_dict['ptpress_id']}"]:
+                    retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_zjjd_for_lookup':
+            if len(split_ids['zjjd']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd']):
+                for code in codes_by_aarecord_ids[f"zjjd:{return_dict['zjjd_id']}"]:
+                    retval[code].append(return_dict)
         else:
             raise Exception(f"Unknown {lookup_table_name=} in get_transitive_lookup_dicts")
         # Sort by total data size, as a rough approximation for the usefulness of the record.
@@ -7848,6 +7860,26 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 source_record = {'source_type': 'aac_chinese_architecture', 'source_record': chinese_architecture_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_chinese_architecture_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
                 _1_5_pass_source_records.append(source_record)
+
+    for partial_code_full, ptpress_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_ptpress_for_lookup", [(code[0], code[1][len('upload/chinese_2025_10/'):]) for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_2025_10/ptpress/')]).items():
+        code_full = (partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1]}")
+        for aarecord_id in transitive_codes[code_full]:
+            for ptpress_book_dict in ptpress_book_dicts:
+                if any([source_record['source_record']['ptpress_id'] == ptpress_book_dict['ptpress_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_ptpress']):
+                    continue
+                source_record = {'source_type': 'aac_ptpress', 'source_record': ptpress_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_ptpress_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
+                source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+                _1_5_pass_source_records.append(source_record)
+
+    for partial_code_full, zjjd_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_zjjd_for_lookup", [(code[0], code[1][len('upload/chinese_2025_10/'):].rsplit('.', 1)[0] + '.zjjd') for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/chinese_2025_10/zjjd/')]).items():
+        for code_full in [(partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.pdf')}"), (partial_code_full[0], f"upload/chinese_2025_10/{partial_code_full[1].replace('.zjjd', '.epub')}")]:
+            for aarecord_id in transitive_codes[code_full]:
+                for zjjd_book_dict in zjjd_book_dicts:
+                    if any([source_record['source_record']['zjjd_id'] == zjjd_book_dict['zjjd_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_zjjd']):
+                        continue
+                    source_record = {'source_type': 'aac_zjjd', 'source_record': zjjd_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_zjjd_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
+                    source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+                    _1_5_pass_source_records.append(source_record)
 
     # Add codes from second-order transitive records to `transitive_codes` and combine `first_and_1_5_pass_debugs_url_by_identifiers_codes` for debug purposes.
     _1_5_pass_identifiers_unified, _1_5_pass_debug_urls_by_identifiers_code_tuple = allthethings.utils.merge_unified_fields_with_provenance([(source_record['source_record']['debug_url'], source_record['source_record']['file_unified_data']['identifiers_unified']) for source_record in _1_5_pass_source_records])

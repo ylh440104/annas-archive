@@ -4104,6 +4104,14 @@ def get_aac_upload_book_dicts(session, key, values):
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'czech_oo42hcks_filename', normalized_filename)
             if subcollection in ['airitibooks']:
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'airitibooks', filepath_raw_str.split('_', 1)[0])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('huawen_library/ebook/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'huawen_library', filepath_raw_str.rsplit('/', 1)[-1])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('sciencereading1/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sciencereading', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'shukui_net_cdl':
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'shukui', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'twlibrary' and ('·' in filepath_raw_str):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'twlibrary', filepath_raw_str.rsplit('/', 1)[-1].split('·', 1)[0])
 
             upload_record_date = datetime.datetime.strptime(record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
             aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_record'] = min(upload_record_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_record') or upload_record_date)
@@ -7647,7 +7655,8 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_zjjd_book_dicts = {('zjjd:' + item['zjjd_id']): item for item in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd'])}
 
 
-    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath']
+    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary']
+
     transitive_codes = collections.defaultdict(list)
     def add_to_transitive_codes(identifiers_unified):
         for code_name, code_values in identifiers_unified.items():
@@ -7795,6 +7804,38 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if any([source_record['source_record']['airitibooks_id'] == airitibooks_book_dict['airitibooks_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_airitibooks']):
                 continue
             source_record = {'source_type': 'aac_airitibooks', 'source_record': airitibooks_book_dict, 'source_why': f"get_aac_airitibooks_book_dicts('airitibooks_id') -- transitive_codes[{('airitibooks', airitibooks_book_dict['airitibooks_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('airitibooks', airitibooks_book_dict['airitibooks_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records.append(source_record)
+
+    for huawen_library_book_dict in get_aac_huawen_library_book_dicts(session, 'huawen_library_id', [code[1] for code in transitive_codes.keys() if code[0] == 'huawen_library']):
+        for aarecord_id in transitive_codes[('huawen_library', huawen_library_book_dict['huawen_library_id'])]:
+            if any([source_record['source_record']['huawen_library_id'] == huawen_library_book_dict['huawen_library_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_huawen_library']):
+                continue
+            source_record = {'source_type': 'aac_huawen_library', 'source_record': huawen_library_book_dict, 'source_why': f"get_aac_huawen_library_book_dicts('huawen_library_id') -- transitive_codes[{('huawen_library', huawen_library_book_dict['huawen_library_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('huawen_library', huawen_library_book_dict['huawen_library_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records.append(source_record)
+
+    for sciencereading_book_dict in get_aac_sciencereading_book_dicts(session, 'sciencereading_id', [code[1] for code in transitive_codes.keys() if code[0] == 'sciencereading']):
+        for aarecord_id in transitive_codes[('sciencereading', sciencereading_book_dict['sciencereading_id'])]:
+            if any([source_record['source_record']['sciencereading_id'] == sciencereading_book_dict['sciencereading_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_sciencereading']):
+                continue
+            source_record = {'source_type': 'aac_sciencereading', 'source_record': sciencereading_book_dict, 'source_why': f"get_aac_sciencereading_book_dicts('sciencereading_id') -- transitive_codes[{('sciencereading', sciencereading_book_dict['sciencereading_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('sciencereading', sciencereading_book_dict['sciencereading_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records.append(source_record)
+
+    for shukui_book_dict in get_aac_shukui_book_dicts(session, 'shukui_id', [code[1] for code in transitive_codes.keys() if code[0] == 'shukui']):
+        for aarecord_id in transitive_codes[('shukui', shukui_book_dict['shukui_id'])]:
+            if any([source_record['source_record']['shukui_id'] == shukui_book_dict['shukui_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_shukui']):
+                continue
+            source_record = {'source_type': 'aac_shukui', 'source_record': shukui_book_dict, 'source_why': f"get_aac_shukui_book_dicts('shukui_id') -- transitive_codes[{('shukui', shukui_book_dict['shukui_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('shukui', shukui_book_dict['shukui_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records.append(source_record)
+
+    for twlibrary_book_dict in get_aac_twlibrary_book_dicts(session, 'twlibrary_id', [code[1] for code in transitive_codes.keys() if code[0] == 'twlibrary']):
+        for aarecord_id in transitive_codes[('twlibrary', twlibrary_book_dict['twlibrary_id'])]:
+            if any([source_record['source_record']['twlibrary_id'] == twlibrary_book_dict['twlibrary_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_twlibrary']):
+                continue
+            source_record = {'source_type': 'aac_twlibrary', 'source_record': twlibrary_book_dict, 'source_why': f"get_aac_twlibrary_book_dicts('twlibrary_id') -- transitive_codes[{('twlibrary', twlibrary_book_dict['twlibrary_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('twlibrary', twlibrary_book_dict['twlibrary_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
             _1_5_pass_source_records.append(source_record)
 

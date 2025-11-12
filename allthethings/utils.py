@@ -1881,6 +1881,7 @@ UNIFIED_IDENTIFIERS = {
     "twlibrary": { "label": "twlibrary ID", "url": "/twlibrary/%s", "description": "twlibrary ID.", "website": "/datasets/twlibrary" },
     "wanfang": { "label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang" },
     "zjjd": { "label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd" },
+    "huawen_acc": { "label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library" },
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
@@ -1971,6 +1972,7 @@ UNIFIED_CLASSIFICATIONS = {
     "hathi_digitization_agent_code": { "label": "HathiTrust 'digitization_agent_code'", "website": "/datasets/hathi", "description": "The 'digitization_agent_code' field from the Hathifile." },
     "hathi_access_profile_code": { "label": "HathiTrust 'access_profile_code'", "website": "/datasets/hathi", "description": "The 'access_profile_code' field from the Hathifile." },
     "filesize_bytes": { "label": "Filesize", "description": "Filesize in bytes." },
+    "huawen_category": { "label": "Huawen Category", "website": "/datasets/huawen_library", "description": "" },
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }
@@ -2275,7 +2277,6 @@ def get_isbnlike(text):
         for potential_isbn in isbnlib.get_isbnlike(match):
             if isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn):
                 matches.add(potential_isbn)
-
     for potential_isbn in isbnlib.get_isbnlike(text):
         # Only extract ISBN-13 when using regular matching, ISBN-10 yields too many false positives.
         if isbnlib.is_isbn13(potential_isbn):

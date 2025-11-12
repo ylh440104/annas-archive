@@ -6366,8 +6366,32 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
 
-        # if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
-        #     aac_huawen_library_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (other_title_stripped := (aac_record['metadata'].get('other_title') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['title_additional'].append(other_title_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (collection_agency_stripped := (aac_record['metadata'].get('collection_agency') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['comments_multiple'].append(f'Collection institution: {collection_agency_stripped}')
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_data"])
+        if allthethings.utils.validate_year(potential_year[0]):
+            aac_huawen_library_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_record['metadata']["press"],
+            aac_record['metadata']["publishing_place"],
+            aac_huawen_library_book_dict['file_unified_data']['year_best'],
+        ]))])
+
+        allthethings.utils.add_isbns_unified(aac_huawen_library_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_acc', aac_record['metadata']["enter_i"])
+        allthethings.utils.add_classification_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_category', aac_record['metadata']["type"])
+
+        # Appears to only work with correct `Referer` header.
+        # huawen_basename = primary_id.split('.', 1)[0]
+        # aac_huawen_library_book_dict['file_unified_data']['cover_url_best'] = f"https://taiwanebook.ncl.edu.tw/ebkFiles/{huawen_basename}/{huawen_basename}-C.JPG"
         
         aac_huawen_library_book_dicts.append(aac_huawen_library_book_dict)
     return aac_huawen_library_book_dicts

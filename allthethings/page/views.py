@@ -3618,6 +3618,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     # Make sure to prepend these, in case there is another 'aa_catalog_files' entry without a generated_file.
                     # No need to check for include_deep_transitive_md5s_size_path here, because generated_file_aacid only exists
                     # for the primary (non-transitive) md5 record.
+                    duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(aac_record['generated_file_aacid'])
                     duxiu_dict['aa_duxiu_derived']['md5_multiple'] = [aac_record['generated_file_metadata']['md5'], aac_record['generated_file_metadata']['original_md5']] + duxiu_dict['aa_duxiu_derived']['md5_multiple']
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'] = [int(aac_record['generated_file_metadata']['filesize'])] + duxiu_dict['aa_duxiu_derived']['filesize_additional']
                     duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
@@ -3737,6 +3738,8 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'aacid', aacid)
         for filepath in duxiu_dict['aa_duxiu_derived']['original_filename_multiple']:
             allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+            if filepath.startswith('duxiu/g/data/duxiu_and_related/twlibrary/'):
+                allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'twlibrary', filepath.rsplit('/', 1)[-1].split('·', 1)[0])
 
         # We know this collection is mostly Chinese language, so mark as Chinese if any of these (lightweight) tests pass.
         if 'isbn13' in duxiu_dict['file_unified_data']['identifiers_unified']:

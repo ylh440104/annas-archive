@@ -38742,7 +38742,7 @@ INSERT INTO `aarecords_codes_duxiu_without_id` VALUES("date_duxiu_meta_scrape:20
 ,("duxiu_ssid:13715586","duxiu_ssid:13715586")
 ,("duxiu_ssid:13715587","duxiu_ssid:13715587")
 ,("duxiu_ssid:14648061","duxiu_ssid:14648061")
-,("filepath:duxiu/读秀/DX/2.0/2.0等多个文件/25a/其余书库等多个文件/25a/淮阴师范9 非清晰/1/开明文库第一辑看云集_10000431.uvz","duxiu_ssid:10000431")
+,("filepath:duxiu/related_files/initial_release//读秀/DX/2.0/2.0等多个文件/25a/其余书库等多个文件/25a/淮阴师范9 非清晰/1/开明文库第一辑看云集_10000431.uvz","duxiu_ssid:10000431")
 ,("isbn10:0713991240","cadal_ssno:11411736")
 ,("isbn10:7010000069","duxiu_ssid:10001577")
 ,("isbn10:7010006903","duxiu_ssid:10002601")

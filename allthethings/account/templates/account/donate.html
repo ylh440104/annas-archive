@@ -111,7 +111,7 @@
 
     <div class="mb-4 text-sm text-gray-500 text-center">
       {{ gettext('page.donate.header.large_donations_wealthy') }}
-      {{ gettext('page.donate.header.large_donations', email=(a.contact_page_link | safe)) }}
+      {{ gettext('page.donate.header.large_donations', email=(a.html_a(gettext('page.contact.title'), **a.contact) | safe)) }}
       <div class="mt-1">
         {{ gettext('page.donate.header.recurring', faq=(dict(href="/donation_faq") | xmlattr)) }}
       </div>

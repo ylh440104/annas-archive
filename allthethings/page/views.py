@@ -3623,11 +3623,11 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['filesize_additional'] = [int(aac_record['generated_file_metadata']['filesize'])] + duxiu_dict['aa_duxiu_derived']['filesize_additional']
 
                     duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] = datetime.datetime.strptime(aac_record['generated_file_aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
-                    directory_prefix = ''
-                    if duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] < '2025-01-01':
-                        directory_prefix = 'initial_release/'
 
                     duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
+                    directory_prefix = ''
+                    if (duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] < '2025-01-01') and (not duxiu_filename_decoded.startswith('g/')):
+                        directory_prefix = 'initial_release/'
                     duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = [allthethings.utils.prefix_filepath('duxiu', directory_prefix + duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_multiple']
 
                     # Only check for problems when we have generated_file_aacid, since that indicates this is the main file record.
@@ -3712,7 +3712,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(related_file['aacid'])
 
                     related_filefilegen_date = datetime.datetime.strptime(related_file['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
-                    if related_filefilegen_date < '2025-01-01':
+                    if (related_filefilegen_date < '2025-01-01') and (not related_file['filepath'].startswith('g/')):
                         related_file_directory_prefix = 'initial_release/'
                 if related_file['md5'] is not None:
                     duxiu_dict['aa_duxiu_derived']['md5_multiple'].append(related_file['md5'])

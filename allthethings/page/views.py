@@ -3221,19 +3221,6 @@ def duxiu_get_filename_decoded(aac_record):
     else:
         return base64.b64decode(aac_record['metadata']['record']['full_filepath_raw_base64']).decode('utf8','replace')
 
-# Good examples:
-# select primary_id, count(*) as c, group_concat(json_extract(metadata, '$.type')) as type from annas_archive_meta__aacid__duxiu_records group by primary_id order by c desc limit 100;
-# duxiu_ssid_10000431    |        3 | "dx_20240122__books","dx_20240122__remote_files","512w_final_csv"
-# cadal_ssno_06G48911    |        2 | "cadal_table__site_journal_items","cadal_table__sa_newspaper_items"
-# cadal_ssno_01000257    |        2 | "cadal_table__site_book_collection_items","cadal_table__sa_collection_items"
-# cadal_ssno_06G48910    |        2 | "cadal_table__sa_newspaper_items","cadal_table__site_journal_items"
-# cadal_ssno_ZY297043388 |        2 | "cadal_table__sa_collection_items","cadal_table__books_aggregation"
-# cadal_ssno_01000001    |        2 | "cadal_table__books_solr","cadal_table__books_detail"
-# duxiu_ssid_11454502    |        1 | "dx_toc_db__dx_toc"
-# duxiu_ssid_10002062    |        1 | "DX_corrections240209_csv"
-#
-# duxiu_ssid_14084714 has Miaochuan link.
-# cadal_ssno_44517971 has some <font>s.
 def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path):
     if len(values) == 0:
         return []

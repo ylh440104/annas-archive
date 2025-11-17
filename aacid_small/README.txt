@@ -67,6 +67,22 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - aacid__duxiu_records__20240205T000000Z__fbDLXcjwTSEwQj4Xgh4qXa (512w_final_csv)
   - aacid__duxiu_records__20240305T000000Z__HPrRx8J4cXKVfDzqHy7TwS (aa_catalog_files; `"aac_record_added_because": "filename_decoded_basename"`)
   - aacid__duxiu_records__20240305T000000Z__bg7tR5kCx2pY6jkZbhxXa6 (aa_catalog_files; `"aac_record_added_because": "filename_decoded_basename"`)
+- Previous "good examples" (select primary_id, count(*) as c, group_concat(json_extract(metadata, '$.type')) as type from annas_archive_meta__aacid__duxiu_records group by primary_id order by c desc limit 100;)
+  - duxiu_ssid_10000431    |        3 | "dx_20240122__books","dx_20240122__remote_files","512w_final_csv"
+  - cadal_ssno_06G48911    |        2 | "cadal_table__site_journal_items","cadal_table__sa_newspaper_items"
+    - aacid__duxiu_records__20240130T000000Z__93BLoTdNq8U9GUExPC7cHK (cadal_table__site_journal_items)
+    - aacid__duxiu_records__20240130T000000Z__NBQkhsxPrS4MSfBYCdXsgN (cadal_table__sa_newspaper_items)
+    - aacid__duxiu_records__20240130T000000Z__jGW2jnJtgCTjLaBzEFMmfk (cadal_table__books_aggregation)
+    - aacid__duxiu_records__20240130T000000Z__Vuqco6gcbmvEUBhTgtuB83 (cadal_table__books_detail)
+    - aacid__duxiu_records__20240130T000000Z__UrX9LBgcfAnZzP63bVMyaC (cadal_table__books_solr)
+    - aacid__duxiu_records__20240130T000000Z__3hE2nvZNAsfExLETwKt9z3 (cadal_table__sa_collection_items)
+  - cadal_ssno_01000257    |        2 | "cadal_table__site_book_collection_items","cadal_table__sa_collection_items"
+  - cadal_ssno_06G48910    |        2 | "cadal_table__sa_newspaper_items","cadal_table__site_journal_items"
+  - cadal_ssno_ZY297043388 |        2 | "cadal_table__sa_collection_items","cadal_table__books_aggregation"
+  - cadal_ssno_01000001    |        2 | "cadal_table__books_solr","cadal_table__books_detail"
+  - duxiu_ssid_11454502    |        1 | "dx_toc_db__dx_toc"
+  - duxiu_ssid_10002062    |        1 | "DX_corrections240209_csv"
+  - cadal_ssno_44517971 has some <font>s.
 
 # DuXiu new (from start of 2025)
 - aacid__duxiu_records__20241116T000000Z__dm5WSBTVKGD6nbEJe3kxd3 => aacid__duxiu_files__20241205T044708Z__QXP63NKZK7Ax9Jj22XvKha

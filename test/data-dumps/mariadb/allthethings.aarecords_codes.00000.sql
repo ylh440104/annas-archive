@@ -45273,7 +45273,7 @@ INSERT INTO `aarecords_codes` VALUES(41851,20167,12340,5546,"duxiu_dxid:00000091
 ,(45265,23559,2732,1220,"filepath:duxiu/initial_release/《生物学各专业期刊学术论文资料目录索引 （一九八二年-至三季度）》_11454502.zip","md5:abfd5d823be635970971397f6a1f7d94","md5")
 ,(45266,23560,2733,1221,"filepath:duxiu/initial_release/开明文库第一辑看云集_10000431.zip","md5:79cb6eb3f10a9e0ce886d85a592b5462","md5")
 ,(45267,23561,2734,1222,"filepath:duxiu/initial_release/近百年来之东北_13155367.uvz","md5:44474cd979f6b762c8074c39491cc19e","md5")
-,(45268,23562,15699,8905,"filepath:duxiu/related_files/initial_release//读秀/DX/2.0/2.0等多个文件/25a/其余书库等多个文件/25a/淮阴师范9 非清晰/1/开明文库第一辑看云集_10000431.uvz","duxiu_ssid:10000431","duxiu_ssid")
+,(45268,23562,15699,8905,"filepath:duxiu/related_files/initial_release/读秀/DX/2.0/2.0等多个文件/25a/其余书库等多个文件/25a/淮阴师范9 非清晰/1/开明文库第一辑看云集_10000431.uvz","duxiu_ssid:10000431","duxiu_ssid")
 ,(45269,23563,2735,1223,"filepath:hathi/aeu/pairtree_root/ar/k+/=1/39/60/=t/3t/t5/cr/6j/ark+=13960=t3tt5cr6j/ark+=13960=t3tt5cr6j.zip","md5:50ddda7ef741abe47d8372903027deca","md5")
 ,(45270,23564,11,8,"filepath:hentai/arikawa satoru - Kuchikukan Amatsukaze Seibi Kiroku.cbz","hentai:af0e58993799080df41e3260e2fac509","hentai")
 ,(45271,23564,2736,1224,"filepath:hentai/arikawa satoru - Kuchikukan Amatsukaze Seibi Kiroku.cbz","md5:af0e58993799080df41e3260e2fac509","md5")

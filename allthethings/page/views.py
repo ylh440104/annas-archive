@@ -199,9 +199,12 @@ def get_bcp47_lang_codes_parse_substr(substr):
     WRITING_POPULATION_MIN = 500000
     lang = ''
     debug_from = []
-    if substr.lower() in ['china', 'chinese', 'han', 'hant', 'hans', 'mandarin', 'taiwan']:
+    if substr.lower() in ['china', 'chinese', 'han', 'hans', 'mandarin', '中文']:
         debug_from.append('ZH special case')
         return 'zh'
+    if substr.lower() in ['hant', 'taiwan', 'taiwanese']:
+        debug_from.append('ZH-HANT special case')
+        return 'zh-Hant'
     if substr.lower() in ['esl']:
         debug_from.append('ES special case')
         return 'es'
@@ -3408,6 +3411,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['aa_duxiu_derived']['added_date_unified'] = {}
         duxiu_dict['aa_duxiu_derived']['problems_infos'] = []
         duxiu_dict['aa_duxiu_derived']['related_files'] = []
+        duxiu_dict['aa_duxiu_derived']['content_type_multiple'] = []
         duxiu_dict['aac_records'] = list(aac_records.values())
 
         if key == 'duxiu_ssid':
@@ -3514,6 +3518,8 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_detail: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('title') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['title'])
+                if len(aac_record['metadata']['record'].get('common_title') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['common_title'])
                 if len(aac_record['metadata']['record'].get('creator') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['author_additional'].append(aac_record['metadata']['record']['creator'])
                 if len(aac_record['metadata']['record'].get('publisher') or '') > 0:
@@ -3524,22 +3530,18 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date'])
                 if len(aac_record['metadata']['record'].get('page_num') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(aac_record['metadata']['record']['page_num'])
-                if len(aac_record['metadata']['record'].get('common_title') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['common_title'])
                 if len(aac_record['metadata']['record'].get('topic') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['topic'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"topic: {aac_record['metadata']['record']['topic']}")
                 if len(aac_record['metadata']['record'].get('tags') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['tags'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tags: {aac_record['metadata']['record']['tags']}")
                 if len(aac_record['metadata']['record'].get('period') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['period'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period: {aac_record['metadata']['record']['period']}")
                 if len(aac_record['metadata']['record'].get('period_year') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['period_year'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period_year: {aac_record['metadata']['record']['period_year']}")
                 if len(aac_record['metadata']['record'].get('publication_place') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['publication_place'])
-                if len(aac_record['metadata']['record'].get('common_title') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['common_title'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publication_place: {aac_record['metadata']['record']['publication_place']}")
                 if len(aac_record['metadata']['record'].get('type') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['type'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['type']}")
             elif aac_record['metadata']['type'] == 'cadal_table__books_solr':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_solr: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('Title') or '') > 0:
@@ -3557,27 +3559,27 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 if len(aac_record['metadata']['record'].get('Description') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(aac_record['metadata']['record']['Description'])
                 if len(aac_record['metadata']['record'].get('Subject') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Subject'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Subject: {aac_record['metadata']['record']['Subject']}")
                 if len(aac_record['metadata']['record'].get('theme') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['theme'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"theme: {aac_record['metadata']['record']['theme']}")
                 if len(aac_record['metadata']['record'].get('label') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['label'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"label: {aac_record['metadata']['record']['label']}")
                 if len(aac_record['metadata']['record'].get('HostID') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['HostID'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"HostID: {aac_record['metadata']['record']['HostID']}")
                 if len(aac_record['metadata']['record'].get('Contributor') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Contributor'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Contributor: {aac_record['metadata']['record']['Contributor']}")
                 if len(aac_record['metadata']['record'].get('Relation') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Relation'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Relation: {aac_record['metadata']['record']['Relation']}")
                 if len(aac_record['metadata']['record'].get('Rights') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Rights'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Rights: {aac_record['metadata']['record']['Rights']}")
                 if len(aac_record['metadata']['record'].get('Format') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Format'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Format: {aac_record['metadata']['record']['Format']}")
                 if len(aac_record['metadata']['record'].get('Type') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Type'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['Type']}")
                 if len(aac_record['metadata']['record'].get('BookType') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['BookType'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['BookType']}")
                 if len(aac_record['metadata']['record'].get('Coverage') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(aac_record['metadata']['record']['Coverage'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Coverage: {aac_record['metadata']['record']['Coverage']}")
             elif aac_record['metadata']['type'] == 'cadal_table__site_journal_items':
                 if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
@@ -3593,7 +3595,143 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
                 pass # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__books_aggregation':
-                pass # TODO
+                if (title_stripped := strip_description(aac_record['metadata'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (title_old_stripped := strip_description(aac_record['metadata'].get('title_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_old_stripped)
+                if (title_standard_stripped := strip_description(aac_record['metadata'].get('title_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_standard_stripped)
+                if (common_title_stripped := strip_description(aac_record['metadata'].get('common_title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(common_title_stripped)
+                if (common_title_standard_stripped := strip_description(aac_record['metadata'].get('common_title_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(common_title_standard_stripped)
+
+                if (creator_stripped := strip_description(aac_record['metadata'].get('creator') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_stripped)
+                if (creator_old_stripped := strip_description(aac_record['metadata'].get('creator_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_old_stripped)
+
+                if (publisher_stripped := strip_description(aac_record['metadata'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (publisher_old_stripped := strip_description(aac_record['metadata'].get('publisher_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_old_stripped)
+
+                if (series_stripped := strip_description(aac_record['metadata'].get('series') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['series_multiple'].append(series_stripped)
+
+                if (pagenum_stripped := strip_description(aac_record['metadata'].get('pagenum') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(pagenum_stripped)
+
+                if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_stripped)
+                if (description_standard_stripped := strip_description(aac_record['metadata'].get('description_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_standard_stripped)
+                if (description_old_stripped := strip_description(aac_record['metadata'].get('description_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_old_stripped)
+
+                if (date_stripped := strip_description(aac_record['metadata'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (date_standard_stripped := strip_description(aac_record['metadata'].get('date_standard') or '')) != '':
+                    potential_year_date_standard = re.search(r"(\d\d\d\d)", date_standard_stripped)
+                    if potential_year_date_standard is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_standard[0])
+                if (date_old_stripped := strip_description(aac_record['metadata'].get('date_old') or '')) != '':
+                    potential_year_date_old = re.search(r"(\d\d\d\d)", date_old_stripped)
+                    if potential_year_date_old is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_old[0])
+                if (publish_date_stripped := strip_description(aac_record['metadata'].get('publish_date') or '')) != '':
+                    potential_year_publish_date = re.search(r"(\d\d\d\d)", publish_date_stripped)
+                    if potential_year_publish_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_publish_date[0])
+
+                if (language_stripped := strip_description(aac_record['metadata'].get('language') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['language_codes'] += get_bcp47_lang_codes(language_stripped)
+
+                if (isbn_stripped := strip_description(aac_record['metadata'].get('isbn') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'] += isbn_stripped.split('；')
+                if (ssno_stripped := strip_description(aac_record['metadata'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (dxid_stripped := strip_description(aac_record['metadata'].get('dxid') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(dxid_stripped)
+
+                # Common `type` fields
+                # 古籍 -- Ancient Books
+                # 当代图书 -- Contemporary Books 
+                # 当代学位论文 -- Contemporary Dissertations
+                # 报纸 -- Newspapers
+                # 民国图书 -- Books from the Republican Era
+                # 民国期刊 -- Period Periodicals from the Republican Era
+                # 英文图书 -- English Books
+                if (type_stripped := strip_description(aac_record['metadata'].get('type') or '')) != '':
+                    if type_stripped in ['报纸']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('magazine')
+                    if type_stripped in ['当代学位论文', '民国期刊']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
+
+                if (tag_library_stripped := strip_description(aac_record['metadata'].get('tag_library') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tag_library: {tag_library_stripped}")
+                if (subject_stripped := strip_description(aac_record['metadata'].get('subject') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"subject: {subject_stripped}")
+                if (subject_old_stripped := strip_description(aac_record['metadata'].get('subject_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"subject: {subject_old_stripped}")
+                if (contributor_stripped := strip_description(aac_record['metadata'].get('contributor') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"contributor: {contributor_stripped}")
+                if (contributor_old_stripped := strip_description(aac_record['metadata'].get('contributor_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"contributor: {contributor_old_stripped}")
+                if (format_stripped := strip_description(aac_record['metadata'].get('format') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"format: {format_stripped}")
+                if (source_stripped := strip_description(aac_record['metadata'].get('source') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"source: {source_stripped}")
+                if (relation_stripped := strip_description(aac_record['metadata'].get('relation') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"relation: {relation_stripped}")
+                if (coverage_stripped := strip_description(aac_record['metadata'].get('coverage') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"coverage: {coverage_stripped}")
+                if (rights_stripped := strip_description(aac_record['metadata'].get('rights') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"rights: {rights_stripped}")
+                if (unit_name_stripped := strip_description(aac_record['metadata'].get('unit_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"unit_name: {unit_name_stripped}")
+                if (degree_awarding_unit_stripped := strip_description(aac_record['metadata'].get('degree_awarding_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"degree_awarding_unit: {degree_awarding_unit_stripped}")
+                if (mentor_name_stripped := strip_description(aac_record['metadata'].get('mentor_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"mentor_name: {mentor_name_stripped}")
+                if (degree_name_stripped := strip_description(aac_record['metadata'].get('degree_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"degree_name: {degree_name_stripped}")
+                if (redata_stripped := strip_description(aac_record['metadata'].get('redata') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"redata: {redata_stripped}")
+                if (major_stripped := strip_description(aac_record['metadata'].get('major') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"major: {major_stripped}")
+                if (guancang_unit_stripped := strip_description(aac_record['metadata'].get('guancang_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"guancang_unit: {guancang_unit_stripped}")
+                if (period_year_stripped := strip_description(aac_record['metadata'].get('period_year') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period_year: {period_year_stripped}")
+                if (publication_place_stripped := strip_description(aac_record['metadata'].get('publication_place') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publication_place: {publication_place_stripped}")
+                if (book_category_stripped := strip_description(aac_record['metadata'].get('book_category') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"book_category: {book_category_stripped}")
+                if (resource_type_stripped := strip_description(aac_record['metadata'].get('resource_type') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"resource_type: {resource_type_stripped}")
+                if (publisher_code_stripped := strip_description(aac_record['metadata'].get('publisher_code') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publisher_code: {publisher_code_stripped}")
+                if (fascicule_stripped := strip_description(aac_record['metadata'].get('fascicule') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"fascicule: {fascicule_stripped}")
+                if (workway_stripped := strip_description(aac_record['metadata'].get('workway') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"workway: {workway_stripped}")
+                if (publishway_stripped := strip_description(aac_record['metadata'].get('publishway') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publishway: {publishway_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata'].get('keyword') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"keyword: {keyword_stripped}")
+                if (creator_unit_stripped := strip_description(aac_record['metadata'].get('creator_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"creator_unit: {creator_unit_stripped}")
+                if (library_name_stripped := strip_description(aac_record['metadata'].get('library_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"library_name: {library_name_stripped}")
+                if (fenlei_stripped := strip_description(aac_record['metadata'].get('fenlei') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"fenlei: {fenlei_stripped}")
+                if (cnmarc_stripped := strip_description(aac_record['metadata'].get('cnmarc') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"cnmarc: {cnmarc_stripped}")
+                if (remark_stripped := strip_description(aac_record['metadata'].get('remark') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"remark: {remark_stripped}")
             elif aac_record['metadata']['type'] == 'aa_catalog_files':
                 if len(aac_record.get('generated_file_aacid') or '') > 0:
                     duxiu_dict['duxiu_file'] = {
@@ -3666,17 +3804,17 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(ini_value['value'])
 
                 for ini_value in (aa_derived_ini_values.get('参考文献格式') or []): # Reference format
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"参考文献格式: {ini_value['value']}")
                 for ini_value in (aa_derived_ini_values.get('原书定价') or []): # Original Book Pricing
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"原书定价: {ini_value['value']}")
                 for ini_value in (aa_derived_ini_values.get('中图法分类号') or []): # CLC Classification Number # TODO: more proper handling than throwing in description
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"中图法分类号: {ini_value['value']}")
                 for ini_value in (aa_derived_ini_values.get('主题词') or []): # Keywords
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"主题词: {ini_value['value']}")
                 for ini_value in (aa_derived_ini_values.get('Subject') or []):
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Subject: {ini_value['value']}")
                 for ini_value in (aa_derived_ini_values.get('Keywords') or []):
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(ini_value['value'])
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Keywords: {ini_value['value']}")
 
                 if 'aa_derived_duxiu_ssid' in aac_record['metadata']['record']:
                     duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['aa_derived_duxiu_ssid'])
@@ -3761,6 +3899,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['file_unified_data']['publisher_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['publisher_additional']), '')
         duxiu_dict['file_unified_data']['year_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), '')
         duxiu_dict['file_unified_data']['series_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), '')
+        duxiu_dict['file_unified_data']['content_type_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['content_type_multiple']), '')
         duxiu_dict['file_unified_data']['filesize_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['filesize_additional']), 0)
         duxiu_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['description_cumulative']))))
         _sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(duxiu_dict['aa_duxiu_derived']['source_multiple']))

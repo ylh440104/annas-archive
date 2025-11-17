@@ -57,6 +57,16 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # DuXiu
 - Record in which "书名" ("title") in the INI data is the SSID: aacid__duxiu_records__20240305T000000Z__Moo2RJtqdVf6egw9ENaS98 / aacid__duxiu_records__20240205T000000Z__Wi3Bz3CWe79fq2wdPqL2Uh / aacid__duxiu_files__20240613T190635Z__cTFx8Lq38ktE9Saq6j58ZQ
+- Transitive combo, particularly for `"aac_record_added_because": "filename_decoded_basename"`
+  - md5:bb1c51b02f9df69fe6d3b625db25c834
+  - aacid__duxiu_files__20240613T201750Z__4oVCZeHAXyD24YPTtehvnd
+  - aacid__duxiu_records__20240305T000000Z__h2bVkQNhk7Grae4CfZ7V7X (aa_catalog_files)
+  - aacid__duxiu_records__20240130T000000Z__BNBYDnCdXSudjtv8KBAqDg (dx_toc_db__dx_toc)
+  - aacid__duxiu_records__20240130T000000Z__igMBonViLDrwLn9aZiM7ry (dx_20240122__remote_files: combined_md5.tsv)
+  - aacid__duxiu_records__20240130T000000Z__Bx76W7cJdxuUaxwqG25fWA (dx_20240122__remote_files: 400w秒传短链.txt)
+  - aacid__duxiu_records__20240205T000000Z__fbDLXcjwTSEwQj4Xgh4qXa (512w_final_csv)
+  - aacid__duxiu_records__20240305T000000Z__HPrRx8J4cXKVfDzqHy7TwS (aa_catalog_files; `"aac_record_added_because": "filename_decoded_basename"`)
+  - aacid__duxiu_records__20240305T000000Z__bg7tR5kCx2pY6jkZbhxXa6 (aa_catalog_files; `"aac_record_added_because": "filename_decoded_basename"`)
 
 # DuXiu new (from start of 2025)
 - aacid__duxiu_records__20241116T000000Z__dm5WSBTVKGD6nbEJe3kxd3 => aacid__duxiu_files__20241205T044708Z__QXP63NKZK7Ax9Jj22XvKha

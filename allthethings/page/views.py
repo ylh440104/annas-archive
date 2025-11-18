@@ -3513,7 +3513,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 toc_xml = (aac_record['metadata']['record'].get('toc_xml') or '')
                 toc_matches = re.findall(r'id="([^"]+)" Caption="([^"]+)" PageNumber="([^"]+)"', toc_xml)
                 if len(toc_matches) > 0:
-                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('\n'.join([f"{match[2]} ({match[0]}): {match[1]}" for match in toc_matches]))
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks: ' + '\n'.join([f"{match[0]} (p{match[2]}): {match[1]}" for match in toc_matches]))
             elif aac_record['metadata']['type'] == 'cadal_table__books_detail':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_detail: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('title') or '') > 0:
@@ -3543,7 +3543,6 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 if len(aac_record['metadata']['record'].get('type') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['type']}")
 
-                # TODO: Better parsing; maintain tree structure.
                 bookmark_data = []
                 def recurse_bookmark_data(bookmark_list, ids):
                     if bookmark_list is None:

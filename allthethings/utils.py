@@ -2162,6 +2162,8 @@ def add_identifier_unified(output_dict, name, value):
         value = value.split('/')[0]
     if len(value) == 0:
         return
+    if name == 'duxiu_dxid':
+        value = str(int(value))
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
         if unified_name not in output_dict['identifiers_unified']:

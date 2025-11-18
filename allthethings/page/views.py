@@ -5304,6 +5304,11 @@ def get_aac_gbooks_book_dicts(session, key, values):
             else:
                 raise Exception(f"Unexpected {identifier['type']} in get_aac_gbooks_book_dicts for {aac_record=}")
 
+        # Can't use this, since we don't know whether the image is valid or not.
+        # aac_gbooks_book_dict['file_unified_data']['cover_url_best'] = f"https://books.google.com/books/content?id={primary_id}&printsec=frontcover&img=1&zoom=1&source=gbs_api&fife=w360"
+        # Same for:
+        # https://play.google.com/books/publisher/content/images/frontcover/{primary_id}?fife=w360
+
         aac_gbooks_book_dicts.append(aac_gbooks_book_dict)
     return aac_gbooks_book_dicts
 

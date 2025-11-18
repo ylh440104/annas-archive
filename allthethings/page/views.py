@@ -3513,7 +3513,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 toc_xml = (aac_record['metadata']['record'].get('toc_xml') or '')
                 toc_matches = re.findall(r'id="([^"]+)" Caption="([^"]+)" PageNumber="([^"]+)"', toc_xml)
                 if len(toc_matches) > 0:
-                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append('\n'.join([f"{match[2]} ({match[0]}): {match[1]}" for match in toc_matches]))
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('\n'.join([f"{match[2]} ({match[0]}): {match[1]}" for match in toc_matches]))
             elif aac_record['metadata']['type'] == 'cadal_table__books_detail':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_detail: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('title') or '') > 0:
@@ -3542,6 +3542,20 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publication_place: {aac_record['metadata']['record']['publication_place']}")
                 if len(aac_record['metadata']['record'].get('type') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['type']}")
+
+                # TODO: Better parsing; maintain tree structure.
+                bookmark_data = []
+                def recurse_bookmark_data(bookmark_list, ids):
+                    if bookmark_list is None:
+                        return
+                    for bookmark_index, bookmark_item in enumerate(bookmark_list):
+                        bookmark_data.append(f"{ids}{(bookmark_index+1)}. (p{bookmark_item['displaypage']}) {bookmark_item['title']}")
+                        if bookmark_item['children'] is not None:
+                            recurse_bookmark_data(bookmark_item['children'], f"{ids}{(bookmark_index+1)}.")
+                if (bookmark_json := aac_record['metadata']['record'].get('contents')) is not None:
+                    recurse_bookmark_data(orjson.loads(bookmark_json), '')
+                if len(bookmark_data) > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks:\n' + '\n'.join(bookmark_data))
             elif aac_record['metadata']['type'] == 'cadal_table__books_solr':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_solr: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('Title') or '') > 0:
@@ -5837,16 +5851,17 @@ def get_aac_airitibooks_book_dicts(session, key, values):
         aac_airitibooks_book_dict['file_unified_data']['author_best'] = '; '.join(main_authors + other_authors)
 
         bookmark_data = []
-        def recurse_bookmark_data(bookmark_list):
+        def recurse_bookmark_data(bookmark_list, ids):
             if bookmark_list is None:
                 return
-            for bookmark_item in bookmark_list:
-                bookmark_data.append(f"{bookmark_item['page']}. {bookmark_item['Title']}")
+            for bookmark_index, bookmark_item in enumerate(bookmark_list):
+                bookmark_data.append(f"{ids}{(bookmark_index+1)}. (p{bookmark_item['page']}) {bookmark_item['Title']}")
                 if bookmark_item['BookMarkData'] is not None:
-                    recurse_bookmark_data(bookmark_item['BookMarkData'])
+                    recurse_bookmark_data(bookmark_item['BookMarkData'], f"{ids}{(bookmark_index+1)}.")
         if (bookmark_json := aac_record['metadata'].get('bookmark_json')) is not None:
-            recurse_bookmark_data(bookmark_json.get('BookMarkData'))
-        aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(bookmark_data))
+            recurse_bookmark_data(bookmark_json.get('BookMarkData'), '')
+        if len(bookmark_data) > 0:
+            aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('Bookmarks:\n' + '\n'.join(bookmark_data))
         
         if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
             allthethings.utils.add_isbns_unified(aac_airitibooks_book_dict['file_unified_data'], [isbn_stripped])

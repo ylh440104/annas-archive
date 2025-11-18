@@ -3602,7 +3602,49 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
                 # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__books_search':
-                pass # TODO
+                if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (creator_stripped := strip_description(aac_record['metadata']['record'].get('creator') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_stripped)
+                if (publisher_stripped := strip_description(aac_record['metadata']['record'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (date_old_stripped := strip_description(aac_record['metadata']['record'].get('date_old') or '')) != '':
+                    potential_year_date_old = re.search(r"(\d\d\d\d)", date_old_stripped)
+                    if potential_year_date_old is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_old[0])
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('tags') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tags: {keyword_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('topic') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"topic: {keyword_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('item_type') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"item_type: {keyword_stripped}")
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+
+                # All possible `type` fields:
+                # 侨批 -- Overseas Chinese remittances
+                # 其他 -- Others
+                # 图形图像 -- Graphics and images
+                # 地方志 -- Local chronicles
+                # 当代学位论文 -- Contemporary dissertations
+                # 当代期刊 -- Contemporary periodicals
+                # 报纸 -- Newspapers
+                # 民国图书 -- Republican-era books
+                # 民国学位论文 -- Republican-era dissertations
+                # 民国期刊 -- Republican-era periodicals
+                # 满铁 -- South Manchuria Railway
+                # 生活资料 -- Daily necessities
+                # 视频 -- Videos
+                # 音视频 -- Audio and video
+                # 音频 -- Audio
+                if (type_stripped := strip_description(aac_record['metadata']['record'].get('type') or '')) != '':
+                    if type_stripped in ['报纸', '当代期刊', '民国期刊', '地方志']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('magazine')
+                    if type_stripped in ['当代学位论文', '民国学位论文', '满铁', '生活资料']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
+                    if type_stripped in ['图形图像', '视频', '音视频', '音频']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')
+
             elif aac_record['metadata']['type'] == 'cadal_table__site_book_collection_items':
                 pass # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
@@ -3687,9 +3729,9 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 # 英文图书 -- English books
                 # 音视频 -- Audio and video
                 if (type_stripped := strip_description(aac_record['metadata']['record'].get('type') or '')) != '':
-                    if type_stripped in ['报纸']:
+                    if type_stripped in ['当代期刊', '地方志', '报纸', '民国期刊']:
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('magazine')
-                    if type_stripped in ['地方志', '当代学位论文', '当代期刊', '民国期刊']:
+                    if type_stripped in ['当代学位论文']:
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
                     if type_stripped in ['图形图像', '音视频']:
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')

@@ -397,6 +397,7 @@ def split_aarecord_ids(aarecord_ids):
         'oclc': [],
         'duxiu_ssid': [],
         'cadal_ssno': [],
+        'cadal_books_search_uuid': [],
         'magzdb': [],
         'nexusstc': [],
         'nexusstc_download': [],
@@ -1842,6 +1843,7 @@ UNIFIED_IDENTIFIERS = {
     "duxiu_ssid": { "label": "DuXiu SSID", "url": "", "description": "", "website": "/datasets/duxiu" },
     "duxiu_dxid": { "label": "DuXiu DXID", "url": "", "description": "", "website": "/datasets/duxiu" },
     "cadal_ssno": { "label": "CADAL SSNO", "url": "https://cadal.edu.cn/cardpage/bookCardPage?ssno=%s", "description": "", "website": "/datasets/duxiu" },
+    "cadal_books_search_uuid": { "label": "CADAL Books Search UUID", "url": "", "description": "Record in our CADAL books_search table, which is missing a typical cadal_ssno, so we use this ephemeral identifier instead.", "website": "/datasets/duxiu" },
     "lgli_libgen_id": { "label": "Libgen.li libgen_id", "description": "Repository ID for the 'libgen' repository in Libgen.li. Directly taken from the 'libgen_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
     "lgli_fiction_id": { "label": "Libgen.li fiction_id", "description": "Repository ID for the 'fiction' repository in Libgen.li. Directly taken from the 'fiction_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
     "lgli_fiction_rus_id": { "label": "Libgen.li fiction_rus_id", "description": "Repository ID for the 'fiction_rus' repository in Libgen.li. Directly taken from the 'fiction_rus_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
@@ -2302,7 +2304,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
     'meta': 'aarecords_metadata',
 }
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd'])
+    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd'])
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):

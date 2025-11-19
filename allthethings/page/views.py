@@ -3227,10 +3227,13 @@ def duxiu_get_filename_decoded(aac_record):
 def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path):
     if len(values) == 0:
         return []
-    if key not in ['duxiu_ssid', 'cadal_ssno', 'md5', 'filename_decoded_basename']:
+    if key not in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'md5', 'filename_decoded_basename']:
         raise Exception(f"Unexpected 'key' in get_duxiu_dicts: '{key}'")
 
-    primary_id_prefix = f"{key}_"
+    if key == 'cadal_books_search_uuid':
+        primary_id_prefix = 'cadal_table__books_search__uuid_'
+    else:
+        primary_id_prefix = f"{key}_"
 
     aac_records_by_primary_id = collections.defaultdict(dict)
     try:
@@ -3364,6 +3367,8 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             requested_value = primary_id.replace('duxiu_ssid_', '')
         elif key == 'cadal_ssno':
             requested_value = primary_id.replace('cadal_ssno_', '')
+        elif key == 'cadal_books_search_uuid':
+            requested_value = primary_id.replace('cadal_table__books_search__uuid_', '')
         elif key == 'md5':
             requested_value = primary_id
         elif key == 'filename_decoded_basename':
@@ -3644,7 +3649,6 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
                     if type_stripped in ['图形图像', '视频', '音视频', '音频']:
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')
-
             elif aac_record['metadata']['type'] == 'cadal_table__site_book_collection_items':
                 pass # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
@@ -7856,6 +7860,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     duxiu_dicts = {('duxiu_ssid:' + item['duxiu_ssid']): item for item in get_duxiu_dicts(session, 'duxiu_ssid', split_ids['duxiu_ssid'], include_deep_transitive_md5s_size_path=True)}
     duxiu_dicts2 = {('cadal_ssno:' + item['cadal_ssno']): item for item in get_duxiu_dicts(session, 'cadal_ssno', split_ids['cadal_ssno'], include_deep_transitive_md5s_size_path=True)}
     duxiu_dicts3 = {('md5:' + item['md5']): item for item in get_duxiu_dicts(session, 'md5', split_ids['md5'], include_deep_transitive_md5s_size_path=False)}
+    duxiu_dicts4 = {('cadal_books_search_uuid:' + item['cadal_books_search_uuid']): item for item in get_duxiu_dicts(session, 'cadal_books_search_uuid', split_ids['cadal_books_search_uuid'], include_deep_transitive_md5s_size_path=True)}
     aac_upload_md5_dicts = {('md5:' + item['md5']): item for item in get_aac_upload_book_dicts(session, 'md5', split_ids['md5'])}
     aac_magzdb_book_dicts = {('md5:' + item['requested_value']): item for item in get_aac_magzdb_book_dicts(session, 'md5', split_ids['md5'])}
     aac_magzdb_book_dicts2 = {('magzdb:' + item['requested_value']): item for item in get_aac_magzdb_book_dicts(session, 'magzdb_id', split_ids['magzdb'])}
@@ -7949,6 +7954,8 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             first_pass_source_records.append({'source_type': 'duxiu', 'source_record': source_record, 'source_why': 'duxiu_dicts2'})
         elif source_record := duxiu_dicts3.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'duxiu', 'source_record': source_record, 'source_why': 'duxiu_dicts3'})
+        elif source_record := duxiu_dicts4.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'duxiu', 'source_record': source_record, 'source_why': 'duxiu_dicts4'})
 
         if source_record := aac_upload_md5_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_upload', 'source_record': source_record, 'source_why': 'aac_upload_md5_dicts'})
@@ -8506,6 +8513,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if 'date_duxiu_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_duxiu_meta_scrape']
         elif aarecord_id_split[0] == 'cadal_ssno':
+            if 'date_duxiu_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_duxiu_meta_scrape']
+        elif aarecord_id_split[0] == 'cadal_books_search_uuid':
             if 'date_duxiu_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_duxiu_meta_scrape']
         elif aarecord_id_split[0] == 'magzdb':
@@ -9757,7 +9767,9 @@ def get_additional_for_aarecord(aarecord):
     if aarecord_id_split[0] == 'cadal_ssno':
         additional['download_urls'].append((gettext('page.md5.box.download.aa_cadal'), f'/search?q="cadal_ssno:{aarecord_id_split[1]}"', ""))
         additional['download_urls'].append((gettext('page.md5.box.download.original_cadal'), f'https://cadal.edu.cn/cardpage/bookCardPage?ssno={aarecord_id_split[1]}', ""))
-    if aarecord_id_split[0] in ['duxiu_ssid', 'cadal_ssno']:
+    if aarecord_id_split[0] == 'cadal_books_search_uuid':
+        additional['download_urls'].append((gettext('page.md5.box.download.aa_cadal'), f'/search?q="cadal_books_search_uuid:{aarecord_id_split[1]}"', ""))
+    if aarecord_id_split[0] in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid']:
         if 'duxiu_dxid' in aarecord['file_unified_data']['identifiers_unified']:
             for duxiu_dxid in aarecord['file_unified_data']['identifiers_unified']['duxiu_dxid']:
                 additional['download_urls'].append((gettext('page.md5.box.download.aa_dxid'), f'/search?q="duxiu_dxid:{duxiu_dxid}"', ""))
@@ -9843,6 +9855,7 @@ def get_additional_for_aarecord(aarecord):
             "twlibrary" if aarecord_id_split[0] == 'twlibrary' else '', # TODO:TRANSLATE
             "wanfang" if aarecord_id_split[0] == 'wanfang' else '', # TODO:TRANSLATE
             "zjjd" if aarecord_id_split[0] == 'zjjd' else '', # TODO:TRANSLATE
+            "CADAL Book Search UUID" if aarecord_id_split[0] == 'cadal_books_search_uuid' else '', # TODO:TRANSLATE
         ]),
         'filename': additional['original_filename_best'],
         'original_filename_additional': additional['original_filename_additional'][0:5],
@@ -9975,6 +9988,12 @@ def duxiu_ssid_page(duxiu_ssid_input):
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def cadal_ssno_page(cadal_ssno_input):
     return render_aarecord(f"cadal_ssno:{cadal_ssno_input}")
+
+@page.get("/cadal_books_search_uuid/<string:cadal_books_search_uuid_input>")
+@page.get("/cadal_books_search_uuid/<string:cadal_books_search_uuid_input>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def cadal_books_search_uuid_page(cadal_books_search_uuid_input):
+    return render_aarecord(f"cadal_books_search_uuid:{cadal_books_search_uuid_input}")
 
 @page.get("/magzdb/<string:magzdb_id>")
 @page.get("/magzdb/<string:magzdb_id>/")
@@ -10410,7 +10429,7 @@ def db_source_record_json(raw_path):
         elif path_func == 'get_oclc_dicts':
             result_dicts = get_oclc_dicts(session, path_key, [path_id])
         elif path_func == 'get_duxiu_dicts':
-            result_dicts = get_duxiu_dicts(session, path_key, [path_id], include_deep_transitive_md5s_size_path=(path_key in ['duxiu_ssid', 'cadal_ssno']))
+            result_dicts = get_duxiu_dicts(session, path_key, [path_id], include_deep_transitive_md5s_size_path=(path_key in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid']))
         elif path_func == 'get_aac_upload_book_dicts':
             result_dicts = get_aac_upload_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_aac_magzdb_book_dicts':

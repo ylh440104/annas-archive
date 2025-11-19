@@ -647,6 +647,7 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'ol': 'aarecords_codes_ol',
     'duxiu_ssid': 'aarecords_codes_duxiu',
     'cadal_ssno': 'aarecords_codes_duxiu',
+    'cadal_books_search_uuid': 'aarecords_codes_duxiu',
     'oclc': 'aarecords_codes_oclc',
     'magzdb': 'aarecords_codes_magzdb',
     'nexusstc': 'aarecords_codes_nexusstc',
@@ -1059,6 +1060,9 @@ def elastic_build_aarecords_duxiu():
     elastic_build_aarecords_duxiu_internal()
 def elastic_build_aarecords_duxiu_internal():
     new_tables_internal('aarecords_codes_duxiu') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    
+    build_common('annas_archive_meta__aacid__duxiu_records', lambda batch: [f"cadal_books_search_uuid:{row['primary_id'].replace('cadal_table__books_search__uuid_', '')}" for row in batch], additional_where='(primary_id LIKE "cadal_table__books_search__uuid_%%")')
+
     def duxiu_batch_to_aarecord_ids(batch):
         with engine.connect() as connection:
             cursor = allthethings.utils.get_cursor_ping_conn(connection)

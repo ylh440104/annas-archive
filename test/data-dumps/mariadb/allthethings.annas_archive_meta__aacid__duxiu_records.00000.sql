@@ -5633,6 +5633,7 @@ INSERT INTO `annas_archive_meta__aacid__duxiu_records` VALUES("aacid__duxiu_reco
 ,("aacid__duxiu_records__20240130T000000Z__TnFzykVs4zZnCKn752neC4","cadal_ssno_06868599",NULL,7146168,322,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__TNmF7J7vzts8vF95qyD8K4","cadal_ssno_06838854",NULL,7059543,9991,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__TNo3QtyZPuP22qH8fBkKcQ","cadal_ssno_01000101",NULL,7069534,1954,NULL)
+,("aacid__duxiu_records__20240130T000000Z__TNTF6XzLZxENUpN973JMnE","cadal_table__books_search__uuid_dvKXeH5efC9wcU9SGfNBPp",NULL,13374526,675,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__TobypbaCxd3q9ABbQAmJ86","cadal_collection_id_7",NULL,7147205,203,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__ToJnGvDVnmUZsZLSgi7CPc","duxiu_ssid_14690763",NULL,7146490,438,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__ToVjTeLQoDSxrQGGrCEkZK","cadal_ssno_06B03900",NULL,7146928,277,NULL)

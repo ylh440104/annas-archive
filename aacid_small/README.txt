@@ -83,6 +83,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - duxiu_ssid_11454502    |        1 | "dx_toc_db__dx_toc"
   - duxiu_ssid_10002062    |        1 | "DX_corrections240209_csv"
   - cadal_ssno_44517971 has some <font>s.
+- `cadal_books_search_uuid` example: aacid__duxiu_records__20240130T000000Z__TNTF6XzLZxENUpN973JMnE
 
 # DuXiu new (from start of 2025)
 - aacid__duxiu_records__20241116T000000Z__dm5WSBTVKGD6nbEJe3kxd3 => aacid__duxiu_files__20241205T044708Z__QXP63NKZK7Ax9Jj22XvKha

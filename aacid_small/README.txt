@@ -54,6 +54,9 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - more .opf file matching (NOT metadata.opf but <filename>.opf): aacid__upload_records_emo37c__20241223T193903Z__1049746__Jq9MsY4TvKbMdoCoo6zNV9 / aacid__upload_records_emo37c__20241216T103312Z__1049749__MTbjTCEJTMJJrEjbVtuUv2 / aacid__upload_files_emo37c__20241216T032402Z__Tj39dYhjjba4765iQza6Nf
 - Another calibre .opf file matching, for series fields: aacid__upload_records_emo37c__20241216T103315Z__1050732__8qhfSkvbh7i2UENJ9HTZb5 / aacid__upload_records_emo37c__20241216T103315Z__1050729__dsVq7CjMCKpPgzEbr6ANGz / aacid__upload_files_emo37c__20241216T032402Z__BXqZbSbfbYiJ4fyepvggf5
 - extract DOI from filename: aacid__upload_records_elsevier__20241216T123018Z__32093__gkpcW93eCAWnCULpqotmWr / aacid__upload_files_elsevier__20241215T175535Z__iatyC8h6sQ5XuFUKFuynjG
+- DON'T extract Duxiu SSID from these filenames (TS*): 
+  - aacid__upload_records_chinese_2025_10__20251027T001008Z__356023__4oEoVUyoNnP8JJowZzTbW9 / aacid__upload_files_chinese_2025_10__20251026T233347Z__T2yhoC3BmYYND5PfBNztG8
+  - aacid__upload_records_duxiu_epub__20240627T211626Z__5689553__E87FJtY3tHG4r3VdnfKqEC / aacid__upload_files_duxiu_epub__20240510T045054Z__ACEPBGitTY6SEmsBYdaN2t
 
 # DuXiu
 - Record from 2024, file from 2025, should have `duxiu/initial_release/` filepath prefix: aacid__duxiu_records__20240305T000000Z__CXyWUjB4F9UUjvdgvWaRSZ / aacid__duxiu_files__20250127T143347Z__JgZoFbbqMNEgHDctxFEquh

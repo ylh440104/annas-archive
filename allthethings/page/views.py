@@ -4351,11 +4351,11 @@ def get_aac_upload_book_dicts(session, key, values):
             if doi_from_text is not None:
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'doi', doi_from_text)
 
-            if 'bpb9v_cadal' in subcollection:
+            if subcollection == 'bpb9v_cadal':
                 cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
                 if cadal_ssno_filename is not None:
                     allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'cadal_ssno', cadal_ssno_filename)
-            if ('duxiu' in subcollection) or ('chinese' in subcollection):
+            if (subcollection in ['duxiu_epub', 'duxiu_main', 'duxiu_main2', 'woz9ts_duxiu']) and (not filepath_raw_str.rsplit('/', 1)[-1].startswith('TS')):
                 duxiu_ssid_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
                 if duxiu_ssid_filename is not None:
                     allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid_filename)

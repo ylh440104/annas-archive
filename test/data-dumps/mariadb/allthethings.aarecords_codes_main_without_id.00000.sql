@@ -2822,8 +2822,6 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__airitibooks_r
 ,("duxiu_dxid:18097712","md5:bed1734fbf901360e98aba2c5234294d")
 ,("duxiu_dxid:346601","md5:79cb6eb3f10a9e0ce886d85a592b5462")
 ,("duxiu_dxid:7884002","md5:44474cd979f6b762c8074c39491cc19e")
-,("duxiu_ssid:00241531","md5:09e1b4b5a375acea97c807146ef8514f")
-,("duxiu_ssid:00264942","md5:b37290ce5c4b750dc74d797cba893f02")
 ,("duxiu_ssid:10000431","md5:79cb6eb3f10a9e0ce886d85a592b5462")
 ,("duxiu_ssid:11454502","md5:abfd5d823be635970971397f6a1f7d94")
 ,("duxiu_ssid:11832457","md5:15a27cb93137752abfca23c60ca41a52")

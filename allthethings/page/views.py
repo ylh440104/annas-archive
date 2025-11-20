@@ -3222,7 +3222,11 @@ def duxiu_get_filename_decoded(aac_record):
     if "filename_decoded" in aac_record["metadata"]["record"]:
         return aac_record["metadata"]["record"]["filename_decoded"]
     else:
-        return base64.b64decode(aac_record['metadata']['record']['full_filepath_raw_base64']).decode('utf8','replace')
+        decoded = base64.b64decode(aac_record['metadata']['record']['full_filepath_raw_base64']).decode('utf8','replace')
+        if decoded.startswith('g7/data/dbook-data-fix_bad_decryption/'):
+            return 'g7/data/dbook-data-fix_bad_decryption/' + base64.b64decode(decoded[len('g7/data/dbook-data-fix_bad_decryption/'):]).decode('utf8','replace')
+        else:
+            return decoded
 
 def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path):
     if len(values) == 0:

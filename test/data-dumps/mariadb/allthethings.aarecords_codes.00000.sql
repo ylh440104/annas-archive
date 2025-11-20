@@ -47898,7 +47898,7 @@ INSERT INTO `aarecords_codes` VALUES(41795,19653,11110,4846,"date_duxiu_meta_scr
 ,(47890,24061,2739,1223,"filepath:chinese_architecture/A 建筑学/建筑历史与理论/中国古代门窗建筑图片库 建筑门窗艺术.pdf","md5:ac0954b73be0da9efc9359d8a986b5c6","md5")
 ,(47891,24062,2740,1224,"filepath:duxiu/g/data/duxiu_and_related/DX5.0/zip/14646382.zip","md5:4ebf08714985bd55051b0a4949ac772a","md5")
 ,(47892,24063,2741,1225,"filepath:duxiu/g/data/duxiu_and_related/twlibrary/16001-17351/16806·周易參同契_(元)黃瑞節附錄_傳鈔道藏本.zip","md5:6b5f6c29763671b100798f6ddf2045a9","md5")
-,(47893,24064,2742,1226,"filepath:duxiu/g7/data/dbook-data-fix_bad_decryption/MTE4MzI0NTdf5YGa6Ieq5bex55qEQ0VPICDmiJDlip/nlJ/mtq/mnIDkvbPop4TliJIuemlw","md5:15a27cb93137752abfca23c60ca41a52","md5")
+,(47893,24064,2742,1226,"filepath:duxiu/g7/data/dbook-data-fix_bad_decryption/11832457_做自己的CEO  成功生涯最佳规划.zip","md5:15a27cb93137752abfca23c60ca41a52","md5")
 ,(47894,24065,2743,1227,"filepath:duxiu/g7/data/dbook-glm-data-baidu-pan__new-2024-05-29/【星空藏书馆】/【星空藏书馆】等多个文件/图书五区/2020年新科诺贝尔文学奖/13975683_（美）露易丝·格丽克著 柳向阳译_月光的合金_上海人民出版社2016.zip","md5:0baa22c3538a6ef3dd46244a47b533f9","md5")
 ,(47895,24066,2744,1228,"filepath:duxiu/ga/data/dbook-new-partial-2024-08-13/补充库/大学堂新增/BBC人体如何工作_14726250关注读秀更新【微信】zsdxtvip【公众号】星空荐书.zip","md5:5acadcb40c774710d4de10a43e4fb568","md5")
 ,(47896,24067,2745,1229,"filepath:duxiu/initial_release/11454502.zip","md5:abfd5d823be635970971397f6a1f7d94","md5")

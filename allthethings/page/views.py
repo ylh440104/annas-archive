@@ -3864,7 +3864,8 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
 
                     duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
                     directory_prefix = ''
-                    if (duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] < '2025-01-01') and (not duxiu_filename_decoded.startswith('g/')):
+                    record_timestamp = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+                    if (record_timestamp < '2025-01-01') and (not duxiu_filename_decoded.startswith('g/')):
                         directory_prefix = 'initial_release/'
                     duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = [allthethings.utils.prefix_filepath('duxiu', directory_prefix + duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_multiple']
 

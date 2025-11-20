@@ -57,6 +57,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - DON'T extract Duxiu SSID from these filenames (TS*): 
   - aacid__upload_records_chinese_2025_10__20251027T001008Z__356023__4oEoVUyoNnP8JJowZzTbW9 / aacid__upload_files_chinese_2025_10__20251026T233347Z__T2yhoC3BmYYND5PfBNztG8
   - aacid__upload_records_duxiu_epub__20240627T211626Z__5689553__E87FJtY3tHG4r3VdnfKqEC / aacid__upload_files_duxiu_epub__20240510T045054Z__ACEPBGitTY6SEmsBYdaN2t
+- Prioritize `upload/duxiu_main/v/djvu/` filenames over `upload/duxiu_main2/国学大师资源库/guji` filenames, and mark these folders as containing CADAL instead of Duxiu: aacid__upload_records_duxiu_main__20240627T215636Z__7047861__o8uhpK74SBdoXhoVmipPDG / aacid__upload_records_duxiu_main2__20250115T165157Z__1435512__9jFnhkSxgDs2BnyXjwmcVT / aacid__upload_files_duxiu_main__20240526T022910Z__nAFdBbuHziiafLx3AQXyEb
 
 # DuXiu
 - Record from 2024, file from 2025, should have `duxiu/initial_release/` filepath prefix: aacid__duxiu_records__20240305T000000Z__CXyWUjB4F9UUjvdgvWaRSZ / aacid__duxiu_files__20250127T143347Z__JgZoFbbqMNEgHDctxFEquh

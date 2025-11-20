@@ -31,6 +31,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_duxiu_main__20240526T014752Z__aBuXKHpU8c22g8tv6fCNP5","aeb1aa6872e503eecc1d4aa756839e1b",NULL,5497,394)
 ,("aacid__upload_files_duxiu_main__20240526T014752Z__FX8vGCW3g9vgrM8sCQejif","620a2def451a252c916b7e2747680db5",NULL,4853,322)
 ,("aacid__upload_files_duxiu_main__20240526T014752Z__SQLfA6TZRBviLS8SXeTDCN","3b773f5cfb586c9edbcebdf05568d078",NULL,5175,322)
+,("aacid__upload_files_duxiu_main__20240526T022910Z__nAFdBbuHziiafLx3AQXyEb","0cedb3102d05e04b929006f01d3f45ff",NULL,19651,321)
 ,("aacid__upload_files_duxiu_main__20240526T052421Z__5fgBwqgP5SmEtL8qvKpvMc","bed1734fbf901360e98aba2c5234294d",NULL,5891,294)
 ,("aacid__upload_files_duxiu_main__20240526T052421Z__QcQnPGKsvGxhC3e3FQhUWZ","cf33c8cf5cf88a2bb0eb793db9434848",NULL,6185,293)
 ,("aacid__upload_files_elsevier__20241215T175535Z__iatyC8h6sQ5XuFUKFuynjG","b6f4c51860b089ad4d39e1a0a7ba0347",NULL,14271,454)

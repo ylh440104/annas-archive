@@ -4273,6 +4273,7 @@ def get_aac_upload_book_dicts(session, key, values):
 
             filepath_raw_bytes = allthethings.utils.get_filepath_raw_from_upload_aac_metadata(record['metadata'])
             filepath_raw_str = filepath_raw_bytes.decode(errors='backslashreplace')
+            filepath_raw_str_lower = filepath_raw_bytes.decode(errors='backslashreplace')
             aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'].append(allthethings.utils.prefix_filepath('upload', f"{subcollection}/{filepath_raw_str}"))
             aac_upload_book_dict['file_unified_data']['filesize_additional'].append(int(record['metadata']['filesize']))
 
@@ -4356,9 +4357,14 @@ def get_aac_upload_book_dicts(session, key, values):
                 if cadal_ssno_filename is not None:
                     allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'cadal_ssno', cadal_ssno_filename)
             if (subcollection in ['duxiu_epub', 'duxiu_main', 'duxiu_main2', 'woz9ts_duxiu']) and (not filepath_raw_str.rsplit('/', 1)[-1].startswith('TS')):
-                duxiu_ssid_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
-                if duxiu_ssid_filename is not None:
-                    allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid_filename)
+                if ('/guji/' in filepath_raw_str_lower) or ('.djvu' in filepath_raw_str_lower) or ('/djvu/' in filepath_raw_str_lower) or ('cadal' in filepath_raw_str_lower):
+                    cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
+                    if cadal_ssno_filename is not None:
+                        allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'cadal_ssno', cadal_ssno_filename)
+                else:
+                    duxiu_ssid_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
+                    if duxiu_ssid_filename is not None:
+                        allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid_filename)
             if subcollection == 'misc' and (filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/SolenPapers/') or filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/CCCC/')):
                 normalized_filename = filepath_raw_str[len('oo42hcksBxZYAOjqwGWu/'):].replace(' (1)', '').replace(' (2)', '').replace(' (3)', '')
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'czech_oo42hcks_filename', normalized_filename)
@@ -9419,7 +9425,8 @@ def get_additional_for_aarecord(aarecord):
             cover_url = ""
 
     # The order of filepath matters, particularly with upload_records due to `attempt_fix_chinese_filepath` (which often results in garbled text).
-    filepaths_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''], key=lambda filepath: ((-allthethings.utils.FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES[filepath.split('/', 1)[0]]) if filepath != '' else 0, -(filepath.count('/')+filepath.count('\\')), filepath))
+    # Deprioritize `upload/duxiu_main2/国学大师资源库/guji` since it's worse than `upload/duxiu_main/v/djvu/`
+    filepaths_from_codes = sorted(aarecord['file_unified_data']['identifiers_unified'].get('filepath') or [''], key=lambda filepath: ((-allthethings.utils.FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES[filepath.split('/', 1)[0]]) if filepath != '' else 0, 1 if ('国学大师资源库/guji' in filepath) else 0, -(filepath.count('/')+filepath.count('\\')), filepath))
     additional['original_filename_best'] = filepaths_from_codes[0]
     additional['original_filename_additional'] = filepaths_from_codes[1:]
 

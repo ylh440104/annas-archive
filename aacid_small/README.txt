@@ -84,6 +84,29 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - duxiu_ssid_10002062    |        1 | "DX_corrections240209_csv"
   - cadal_ssno_44517971 has some <font>s.
 - `cadal_books_search_uuid` example: aacid__duxiu_records__20240130T000000Z__TNTF6XzLZxENUpN973JMnE
+- CADAL newspaper combo:
+  - Important: there is a RECORD with ssno:06E13580 and a COLLECTION with ssno:hj06e13580, and while the former is part of the latter, they are distinct!
+  - There is no real need to connect the `cadal_ssno_hj*` "parent" records, since the "child" records seem to contain all information already.
+  - aacid__duxiu_records__20240130T000000Z__fSbkW7QzBpSKG3KjvqxtDK (cadal_table__books_detail with id=cadal_ssno_06E13580)
+  - aacid__duxiu_records__20240130T000000Z__HsmjQYHGXqSGr5D8Y6Fd2v (cadal_table__books_aggregation with id=cadal_ssno_06E13580, and with parent_id=hj06e13580)
+  - aacid__duxiu_records__20240130T000000Z__QWgfT7ZXTLC5pqKdmBAviU (cadal_table__site_journal_items with id=cadal_ssno_06E13580, and with collection_id=1807)
+  - aacid__duxiu_records__20240130T000000Z__eYxGCrjx5jrz2aWsCeWh6s (cadal_table__sa_collection_items with collection_ssno=hj06e13580, and with id=cadal_ssno_06E13580)
+  - aacid__duxiu_records__20240130T000000Z__c4wVAvdkFGhfzXMHTXjvij (cadal_table__sa_newspaper_items with collection_ssno=hj06e13580, and with id=cadal_ssno_06E13580)
+  - aacid__duxiu_records__20240130T000000Z__SxQMohzYUM7Lsxro6XSKJK (cadal_table__books_search with id=cadal_ssno_hj06e13580)
+  - aacid__duxiu_records__20240130T000000Z__2CdTkPXhrfgnNZHrGYgYvD (cadal_table__books_aggregation with parent_id=hj06e13580, and id=cadal_ssno_06E04988)
+  - aacid__duxiu_records__20240130T000000Z__JPBNuRutoQkDzwU6XrMJjk (cadal_table__sa_collection_items with collection_ssno=hj06e13580, and id=cadal_ssno_06E04988)
+  - aacid__duxiu_records__20240130T000000Z__mhjn3sx4o2b6ksBv3pXbrA (cadal_table__sa_newspaper_items with collection_ssno=hj06e13580, and id=cadal_ssno_06E04988)
+  - aacid__duxiu_records__20240130T000000Z__XEyy3jwb83ZzYe6LLWTWyW (cadal_table__books_search with id=cadal_ssno_06E04988)
+  - aacid__duxiu_records__20240130T000000Z__nG7NK4zGCzZHkWDUyYWyqj (cadal_table__site_journal_items with id=cadal_ssno_06E04988, and with collection_id=1807)
+  - aacid__duxiu_records__20240130T000000Z__4HNwSgErFYSH7Zqr4GDsAs (cadal_table__site_journals with id=cadal_journal_id_1807)
+- CADAL book collection:
+  - Again there is no need to connect the `cadal_table__site_book_collections` parent record, since it contains no new info.
+  - aacid__duxiu_records__20240130T000000Z__TySym9so22gfe2xNs5LekQ (cadal_table__books_aggregation with id=cadal_ssno_01000397)
+  - aacid__duxiu_records__20240130T000000Z__XqwtiFbiwWhxKABwnqG3JV (cadal_table__books_detail with id=cadal_ssno_01000397)
+  - aacid__duxiu_records__20240130T000000Z__gmfMxzemvivD4hAVRt3uxx (cadal_table__books_solr with id=cadal_ssno_01000397)
+  - aacid__duxiu_records__20240130T000000Z__ENmBhkvsPNkt4xBgHpS7zN (cadal_table__sa_collection_items with id=cadal_ssno_01000397)
+  - aacid__duxiu_records__20240130T000000Z__2GHvSNU6MxPRkXXSosHYtj (cadal_table__site_book_collection_items with id=cadal_ssno_01000397 and collection_id=37)
+  - aacid__duxiu_records__20240130T000000Z__HNh5Pk7qVbYuqbT9qLwQeR (cadal_table__site_book_collections with id=cadal_collection_id_37)
 
 # DuXiu new (from start of 2025)
 - aacid__duxiu_records__20241116T000000Z__dm5WSBTVKGD6nbEJe3kxd3 => aacid__duxiu_files__20241205T044708Z__QXP63NKZK7Ax9Jj22XvKha

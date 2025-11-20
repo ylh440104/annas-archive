@@ -8562,6 +8562,7 @@ INSERT INTO `annas_archive_meta__aacid__duxiu_records` VALUES("aacid__duxiu_reco
 ,("aacid__duxiu_records__20240305T000000Z__8ScD4n3RjBeknQuqUEDdDA","md5_e8c5566b37dc3d85a41dda05bd32e787",NULL,12970314,37618,"《生物学各专业期刊学术论文资料目录索引 （一九八二年-至三季度）》_11454502")
 ,("aacid__duxiu_records__20240305T000000Z__bg7tR5kCx2pY6jkZbhxXa6","md5_6b6bbfdc1fe527b42fc6bc91d4967054",NULL,13262251,107241,"季风：印度洋与美国权力的未来_13356803")
 ,("aacid__duxiu_records__20240305T000000Z__Cag4gQ7Br3b2b8B2FNYTwG","md5_e8c5566b37dc3d85a41dda05bd32e787",NULL,13007932,37297,"11454502")
+,("aacid__duxiu_records__20240305T000000Z__CXyWUjB4F9UUjvdgvWaRSZ","md5_875ee4612421376cc255259b3eeecbd3",NULL,13396494,10641,"12444453")
 ,("aacid__duxiu_records__20240305T000000Z__ghUNpbL4svLE22t4LeKyMc","md5_c3114314d59ce884384b21ecaa08e350",NULL,12935889,34425,"开明文库第一辑看云集_10000431")
 ,("aacid__duxiu_records__20240305T000000Z__h2bVkQNhk7Grae4CfZ7V7X","md5_20d4b8b9301f64e2030e83cc72ea471a",NULL,13214815,40557,"季风：印度洋与美国权力的未来_13356803")
 ,("aacid__duxiu_records__20240305T000000Z__HPrRx8J4cXKVfDzqHy7TwS","md5_391452a94c3095a7df638cb8a55eb54f",NULL,13259970,2281,"季风：印度洋与美国权力的未来_13356803")

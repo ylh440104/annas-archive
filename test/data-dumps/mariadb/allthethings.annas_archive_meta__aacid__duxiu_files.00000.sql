@@ -12,4 +12,5 @@ INSERT INTO `annas_archive_meta__aacid__duxiu_files` VALUES("aacid__duxiu_files_
 ,("aacid__duxiu_files__20250127T133530Z__XEYUZpM5h7B6XDrmMsXaSx","5acadcb40c774710d4de10a43e4fb568","71c09b0cd043db3a964c006f17a20f04",1487,312)
 ,("aacid__duxiu_files__20250127T135216Z__YWYWeRMEfKr7trZ4K29ng2","0baa22c3538a6ef3dd46244a47b533f9","a56066d42712ae570be5072dd246e82c",1799,312)
 ,("aacid__duxiu_files__20250127T141940Z__RSvRNYC86P4XSAjHXavkNQ","15a27cb93137752abfca23c60ca41a52","db73d081c43ce2c3d8e88fc7eb1ec54b",2111,312)
+,("aacid__duxiu_files__20250127T143347Z__JgZoFbbqMNEgHDctxFEquh","d8c7df191a682e7e0dbaedc38eed3a4e","875ee4612421376cc255259b3eeecbd3",3047,312)
 ;

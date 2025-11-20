@@ -56,6 +56,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - extract DOI from filename: aacid__upload_records_elsevier__20241216T123018Z__32093__gkpcW93eCAWnCULpqotmWr / aacid__upload_files_elsevier__20241215T175535Z__iatyC8h6sQ5XuFUKFuynjG
 
 # DuXiu
+- Record from 2024, file from 2025, should have `duxiu/initial_release/` filepath prefix: aacid__duxiu_records__20240305T000000Z__CXyWUjB4F9UUjvdgvWaRSZ / aacid__duxiu_files__20250127T143347Z__JgZoFbbqMNEgHDctxFEquh
 - Record in which "书名" ("title") in the INI data is the SSID: aacid__duxiu_records__20240305T000000Z__Moo2RJtqdVf6egw9ENaS98 / aacid__duxiu_records__20240205T000000Z__Wi3Bz3CWe79fq2wdPqL2Uh / aacid__duxiu_files__20240613T190635Z__cTFx8Lq38ktE9Saq6j58ZQ
 - Transitive combo, particularly for `"aac_record_added_because": "filename_decoded_basename"`
   - md5:bb1c51b02f9df69fe6d3b625db25c834

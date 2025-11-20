@@ -3396,6 +3396,9 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['aa_duxiu_derived']['pages_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['isbn_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['issn_multiple'] = []
         duxiu_dict['aa_duxiu_derived']['ean13_multiple'] = []
@@ -3519,6 +3522,18 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 toc_matches = re.findall(r'id="([^"]+)" Caption="([^"]+)" PageNumber="([^"]+)"', toc_xml)
                 if len(toc_matches) > 0:
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks: ' + '\n'.join([f"{match[0]} (p{match[2]}): {match[1]}" for match in toc_matches]))
+
+            # Cadal counts:
+            # 2697526 "cadal_table__books_detail"
+            # 2586604 "cadal_table__books_solr"
+            # 598169 "cadal_table__books_aggregation"
+            # 496624 "cadal_table__sa_collection_items"
+            # 488130 "cadal_table__site_book_collection_items"
+            # 480827 "cadal_table__books_search"
+            # 271549 "cadal_table__site_journal_items"
+            # 174752 "cadal_table__sa_newspaper_items"
+            # 116116 "cadal_table__site_book_collections"
+            # 5791 "cadal_table__site_journals"
             elif aac_record['metadata']['type'] == 'cadal_table__books_detail':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_detail: {aac_record['aacid']}")
                 if len(aac_record['metadata']['record'].get('title') or '') > 0:
@@ -3598,14 +3613,6 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['BookType']}")
                 if len(aac_record['metadata']['record'].get('Coverage') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Coverage: {aac_record['metadata']['record']['Coverage']}")
-            elif aac_record['metadata']['type'] == 'cadal_table__site_journal_items':
-                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
-                # TODO
-            elif aac_record['metadata']['type'] == 'cadal_table__sa_newspaper_items':
-                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
-                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
-                # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__books_search':
                 if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
                     duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
@@ -3649,10 +3656,6 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
                     if type_stripped in ['图形图像', '视频', '音视频', '音频']:
                         duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')
-            elif aac_record['metadata']['type'] == 'cadal_table__site_book_collection_items':
-                pass # TODO
-            elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
-                pass # TODO
             elif aac_record['metadata']['type'] == 'cadal_table__books_aggregation':
                 if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
                     duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
@@ -3714,6 +3717,8 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
                 if (dxid_stripped := strip_description(aac_record['metadata']['record'].get('dxid') or '')) != '':
                     duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(dxid_stripped)
+                if (parent_id_stripped := strip_description(aac_record['metadata']['record'].get('parent_id') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(parent_id_stripped)
 
                 # All possible `type` fields:
                 # 俄文图书 -- Russian books
@@ -3802,6 +3807,40 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"cnmarc: {cnmarc_stripped}")
                 if (remark_stripped := strip_description(aac_record['metadata']['record'].get('remark') or '')) != '':
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"remark: {remark_stripped}")
+            elif aac_record['metadata']['type'] == 'cadal_table__site_journal_items':
+                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_id_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_id') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple'].append(collection_id_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__site_book_collection_items':
+                if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (publisher_stripped := strip_description(aac_record['metadata']['record'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (date_stripped := strip_description(aac_record['metadata']['record'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (collection_id_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_id') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple'].append(collection_id_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
+                if (date_stripped := strip_description(aac_record['metadata']['record'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_ssno_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_ssno') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(collection_ssno_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__sa_newspaper_items':
+                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_ssno_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_ssno') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(collection_ssno_stripped)
             elif aac_record['metadata']['type'] == 'aa_catalog_files':
                 if len(aac_record.get('generated_file_aacid') or '') > 0:
                     duxiu_dict['duxiu_file'] = {
@@ -3932,6 +3971,12 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid)
         for cadal_ssno in duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple']:
             allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'cadal_ssno', cadal_ssno)
+        for cadal_hj_collection in duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_hj_collection', cadal_hj_collection)
+        for cadal_journal_collection in duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_journal_collection', cadal_journal_collection)
+        for cadal_book_collection in duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_book_collection', cadal_book_collection)
         for issn in duxiu_dict['aa_duxiu_derived']['issn_multiple']:
             allthethings.utils.add_issn_unified(duxiu_dict['file_unified_data'], issn)
         for ean13 in duxiu_dict['aa_duxiu_derived']['ean13_multiple']:

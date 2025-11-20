@@ -1985,6 +1985,9 @@ UNIFIED_CLASSIFICATIONS = {
     "sciencereading_category": { "label": "ScienceReading Category", "website": "/datasets/sciencereading", "description": "" },
     "sklib_keyword": { "label": "Sklib Keyword", "website": "/datasets/sklib", "description": "" },
     "twlib_class": { "label": "Twlibrary Classification", "website": "/datasets/twlibrary", "description": "" },
+    "cadal_hj_collection": { "label": "CADAL HJ 合集", "url": "", "description": "CADAL “hj*” collection (lit: “heji” 合集, “collection”)", "website": "/datasets/duxiu" },
+    "cadal_journal_collection": { "label": "CADAL Journal Collection", "url": "", "description": "CADAL Journal collection ID", "website": "/datasets/duxiu" },
+    "cadal_book_collection": { "label": "CADAL Book Collection", "url": "", "description": "CADAL Book collection ID", "website": "/datasets/duxiu" },
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }

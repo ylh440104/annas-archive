@@ -4139,6 +4139,10 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
     #   - `dx_20240122__remote_files` and `w_baidu_csv` show as metadata directly. And include versions with uuids.
     #   - `07oso_duxiu_metadata` integration (didn't bother this time since too small and too much overlap).
     #   - `duxiu_meta_crawl` integration (didn't bother this time since too small and too much overlap).
+    #   - `release_note_for_chinese_2024_08_csv` integration (didn't seem to add enough new information).
+    #   - `release_note_for_starrysky_250127_csv` integration (didn't seem to add enough new information).
+    #   - `release_note_for_pdg_files_csv` integration (didn't seem to add enough new information).
+    #   - `cadal_final_list_csv` integration (didn't seem to add enough new information).
 
     return duxiu_dicts
 

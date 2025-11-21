@@ -3488,7 +3488,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 else:
                     duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__remote_files: {aac_record['aacid']}")
 
-                if len(str(aac_record['metadata']['record'].get('ss_id')) or '') > 0:
+                if len(str(aac_record['metadata']['record'].get('ss_id') or '')) > 0:
                     duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['ss_id'])    
                 if len(aac_record['metadata']['record'].get('dx_id') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(aac_record['metadata']['record']['dx_id'])
@@ -7821,6 +7821,18 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             for return_dict in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd']):
                 for code in codes_by_aarecord_ids[f"zjjd:{return_dict['zjjd_id']}"]:
                     retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_duxiu_ssid_for_lookup':
+            if len(split_ids['duxiu_ssid']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_duxiu_dicts(session, 'duxiu_ssid', split_ids['duxiu_ssid'], include_deep_transitive_md5s_size_path=False):
+                for code in codes_by_aarecord_ids[f"duxiu_ssid:{return_dict['duxiu_ssid']}"]:
+                    retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_cadal_ssno_for_lookup':
+            if len(split_ids['cadal_ssno']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_duxiu_dicts(session, 'cadal_ssno', split_ids['cadal_ssno'], include_deep_transitive_md5s_size_path=False):
+                for code in codes_by_aarecord_ids[f"cadal_ssno:{return_dict['cadal_ssno']}"]:
+                    retval[code].append(return_dict)
         else:
             raise Exception(f"Unknown {lookup_table_name=} in get_transitive_lookup_dicts")
         # Sort by total data size, as a rough approximation for the usefulness of the record.
@@ -8304,6 +8316,18 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if any([duxiu_dict['cadal_ssno'] == cadal_ssno for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] in ['duxiu', 'duxius_nontransitive_meta_only'] for cadal_ssno in (source_record['source_record']['file_unified_data']['identifiers_unified'].get('cadal_ssno') or [])]):
                     continue
             source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxius_nontransitive_meta_only', 'source_record': duxiu_dict, 'source_why': f"get_duxiu_dicts('cadal_ssno') -- transitive_codes[{('cadal_ssno', duxiu_dict['cadal_ssno'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('cadal_ssno', duxiu_dict['cadal_ssno']))])}"})
+    for code_full, duxiu_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_duxiu_ssid_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
+        for aarecord_id in transitive_codes[code_full]:
+            if len(duxiu_dicts) > 10:
+                print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
+            for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_duxiu_ssid_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
+    for code_full, duxiu_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_cadal_ssno_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
+        for aarecord_id in transitive_codes[code_full]:
+            if len(duxiu_dicts) > 10:
+                print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
+            for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_cadal_ssno_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     for code_full, trantor_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_trantor_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['sha256']]).items():
         for aarecord_id in transitive_codes[code_full]:
             if len(trantor_book_dicts) > 10:

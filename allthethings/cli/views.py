@@ -607,7 +607,7 @@ def elastic_reset_aarecords_internal():
 # These tables always need to be created new if they don't exist yet.
 # They should only be used when doing a full refresh, but things will
 # crash if they don't exist.
-def new_tables_internal(codes_table_name, codes_for_lookup_table_name=None):
+def new_tables_internal(codes_table_name, codes_for_lookup_table_names=[]):
     with Session(engine) as session:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -615,7 +615,7 @@ def new_tables_internal(codes_table_name, codes_for_lookup_table_name=None):
         cursor.execute(f'DROP TABLE IF EXISTS {codes_table_name}')
         cursor.execute(f'CREATE TABLE {codes_table_name} (code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin')
         cursor.execute('COMMIT')
-        if codes_for_lookup_table_name is not None:
+        for codes_for_lookup_table_name in codes_for_lookup_table_names:
             print(f"Creating fresh table {codes_for_lookup_table_name}")
             cursor.execute(f'DROP TABLE IF EXISTS {codes_for_lookup_table_name}')
             cursor.execute(f'CREATE TABLE {codes_for_lookup_table_name} (code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, PRIMARY KEY (code, aarecord_id)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin')
@@ -702,6 +702,8 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     'ptpress': { 'table_name': 'aarecords_codes_ptpress_for_lookup', 'code_names': ['filepath'] },
     'wanfang': { 'table_name': 'aarecords_codes_wanfang_for_lookup', 'code_names': ['filepath'] },
     'zjjd': { 'table_name': 'aarecords_codes_zjjd_for_lookup', 'code_names': ['filepath'] },
+    'duxiu_ssid': { 'table_name': 'aarecords_codes_duxiu_ssid_for_lookup', 'code_names': ['isbn13'] },
+    'cadal_ssno': { 'table_name': 'aarecords_codes_cadal_ssno_for_lookup', 'code_names': ['isbn13'] },
 }
 
 def elastic_build_aarecords_job(aarecord_ids):
@@ -1041,7 +1043,7 @@ def elastic_build_aarecords_ia_internal():
 def elastic_build_aarecords_isbndb():
     elastic_build_aarecords_isbndb_internal()
 def elastic_build_aarecords_isbndb_internal():
-    new_tables_internal('aarecords_codes_isbndb', 'aarecords_codes_isbndb_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_isbndb', ['aarecords_codes_isbndb_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('isbndb_isbns', lambda batch: [f"isbndb:{row['primary_id']}" for row in batch], primary_id_column='isbn13')
     build_common('isbndb_isbns', lambda batch: [f"isbndb:{isbnlib.ean13(row['primary_id'])}" for row in batch], primary_id_column='isbn10')
 
@@ -1051,7 +1053,7 @@ def elastic_build_aarecords_isbndb_internal():
 def elastic_build_aarecords_ol():
     elastic_build_aarecords_ol_internal()
 def elastic_build_aarecords_ol_internal():
-    new_tables_internal('aarecords_codes_ol', 'aarecords_codes_ol_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_ol', ['aarecords_codes_ol_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('ol_base', lambda batch: [f"ol:{row['primary_id'].replace('/books/','')}" for row in batch],
         primary_id_column='ol_key', additional_where='ol_key LIKE "/books/OL%%" AND ol_key LIKE "%%M"')
 
@@ -1061,7 +1063,7 @@ def elastic_build_aarecords_ol_internal():
 def elastic_build_aarecords_duxiu():
     elastic_build_aarecords_duxiu_internal()
 def elastic_build_aarecords_duxiu_internal():
-    new_tables_internal('aarecords_codes_duxiu') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_duxiu', ['aarecords_codes_duxiu_ssid_for_lookup', 'aarecords_codes_cadal_ssno_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     
     build_common('annas_archive_meta__aacid__duxiu_records', lambda batch: [f"cadal_books_search_uuid:{row['primary_id'].replace('cadal_table__books_search__uuid_', '')}" for row in batch], additional_where='(primary_id LIKE "cadal_table__books_search__uuid_%%")')
 
@@ -1101,7 +1103,7 @@ def elastic_build_aarecords_duxiu_internal():
 def elastic_build_aarecords_oclc():
     elastic_build_aarecords_oclc_internal()
 def elastic_build_aarecords_oclc_internal():
-    new_tables_internal('aarecords_codes_oclc', 'aarecords_codes_oclc_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_oclc', ['aarecords_codes_oclc_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__worldcat', lambda batch: [f"oclc:{int(row['primary_id'])}" for row in batch],
         additional_where='primary_id NOT LIKE "library__%%"')
 
@@ -1111,7 +1113,7 @@ def elastic_build_aarecords_oclc_internal():
 def elastic_build_aarecords_edsebk():
     elastic_build_aarecords_edsebk_internal()
 def elastic_build_aarecords_edsebk_internal():
-    new_tables_internal('aarecords_codes_edsebk', 'aarecords_codes_edsebk_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_edsebk', ['aarecords_codes_edsebk_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__ebscohost_records', lambda batch: [f"edsebk:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1120,7 +1122,7 @@ def elastic_build_aarecords_edsebk_internal():
 def elastic_build_aarecords_cerlalc():
     elastic_build_aarecords_cerlalc_internal()
 def elastic_build_aarecords_cerlalc_internal():
-    new_tables_internal('aarecords_codes_cerlalc', 'aarecords_codes_cerlalc_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_cerlalc', ['aarecords_codes_cerlalc_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__cerlalc_records', lambda batch: [f"cerlalc:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1129,7 +1131,7 @@ def elastic_build_aarecords_cerlalc_internal():
 def elastic_build_aarecords_czech_oo42hcks():
     elastic_build_aarecords_czech_oo42hcks_internal()
 def elastic_build_aarecords_czech_oo42hcks_internal():
-    new_tables_internal('aarecords_codes_czech_oo42hcks', 'aarecords_codes_czech_oo42hcks_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_czech_oo42hcks', ['aarecords_codes_czech_oo42hcks_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__czech_oo42hcks_records', lambda batch: [f"czech_oo42hcks:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1138,7 +1140,7 @@ def elastic_build_aarecords_czech_oo42hcks_internal():
 def elastic_build_aarecords_gbooks():
     elastic_build_aarecords_gbooks_internal()
 def elastic_build_aarecords_gbooks_internal():
-    new_tables_internal('aarecords_codes_gbooks', 'aarecords_codes_gbooks_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_gbooks', ['aarecords_codes_gbooks_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__gbooks_records', lambda batch: [f"gbooks:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1147,7 +1149,7 @@ def elastic_build_aarecords_gbooks_internal():
 def elastic_build_aarecords_goodreads():
     elastic_build_aarecords_goodreads_internal()
 def elastic_build_aarecords_goodreads_internal():
-    new_tables_internal('aarecords_codes_goodreads', 'aarecords_codes_goodreads_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_goodreads', ['aarecords_codes_goodreads_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__goodreads_records', lambda batch: [f"goodreads:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1156,7 +1158,7 @@ def elastic_build_aarecords_goodreads_internal():
 def elastic_build_aarecords_isbngrp():
     elastic_build_aarecords_isbngrp_internal()
 def elastic_build_aarecords_isbngrp_internal():
-    new_tables_internal('aarecords_codes_isbngrp', 'aarecords_codes_isbngrp_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_isbngrp', ['aarecords_codes_isbngrp_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__isbngrp_records', lambda batch: [f"isbngrp:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1165,7 +1167,7 @@ def elastic_build_aarecords_isbngrp_internal():
 def elastic_build_aarecords_libby():
     elastic_build_aarecords_libby_internal()
 def elastic_build_aarecords_libby_internal():
-    new_tables_internal('aarecords_codes_libby', 'aarecords_codes_libby_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_libby', ['aarecords_codes_libby_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__libby_records', lambda batch: [f"libby:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1174,7 +1176,7 @@ def elastic_build_aarecords_libby_internal():
 def elastic_build_aarecords_rgb():
     elastic_build_aarecords_rgb_internal()
 def elastic_build_aarecords_rgb_internal():
-    new_tables_internal('aarecords_codes_rgb', 'aarecords_codes_rgb_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_rgb', ['aarecords_codes_rgb_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__rgb_records', lambda batch: [f"rgb:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1183,7 +1185,7 @@ def elastic_build_aarecords_rgb_internal():
 def elastic_build_aarecords_trantor():
     elastic_build_aarecords_trantor_internal()
 def elastic_build_aarecords_trantor_internal():
-    new_tables_internal('aarecords_codes_trantor', 'aarecords_codes_trantor_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_trantor', ['aarecords_codes_trantor_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__trantor_records', lambda batch: [f"trantor:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1202,7 +1204,7 @@ def elastic_build_aarecords_airitibooks_internal():
 def elastic_build_aarecords_bloomsbury():
     elastic_build_aarecords_bloomsbury_internal()
 def elastic_build_aarecords_bloomsbury_internal():
-    new_tables_internal('aarecords_codes_bloomsbury', 'aarecords_codes_bloomsbury_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_bloomsbury', ['aarecords_codes_bloomsbury_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__bloomsbury_records', lambda batch: [f"bloomsbury:{row['primary_id']}" for row in batch])
 
 
@@ -1212,7 +1214,7 @@ def elastic_build_aarecords_bloomsbury_internal():
 def elastic_build_aarecords_chinese_architecture():
     elastic_build_aarecords_chinese_architecture_internal()
 def elastic_build_aarecords_chinese_architecture_internal():
-    new_tables_internal('aarecords_codes_chinese_architecture', 'aarecords_codes_chinese_architecture_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_chinese_architecture', ['aarecords_codes_chinese_architecture_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__chinese_architecture_records', lambda batch: [f"chinese_architecture:{row['primary_id']}" for row in batch])
 
 
@@ -1232,7 +1234,7 @@ def elastic_build_aarecords_hentai_internal():
 def elastic_build_aarecords_kulturpass():
     elastic_build_aarecords_kulturpass_internal()
 def elastic_build_aarecords_kulturpass_internal():
-    new_tables_internal('aarecords_codes_kulturpass', 'aarecords_codes_kulturpass_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_kulturpass', ['aarecords_codes_kulturpass_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__kulturpass_records', lambda batch: [f"kulturpass:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1250,7 +1252,7 @@ def elastic_build_aarecords_huawen_library_internal():
 def elastic_build_aarecords_ptpress():
     elastic_build_aarecords_ptpress_internal()
 def elastic_build_aarecords_ptpress_internal():
-    new_tables_internal('aarecords_codes_ptpress', 'aarecords_codes_ptpress_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_ptpress', ['aarecords_codes_ptpress_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__ptpress_records', lambda batch: [f"ptpress:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1295,7 +1297,7 @@ def elastic_build_aarecords_twlibrary_internal():
 def elastic_build_aarecords_wanfang():
     elastic_build_aarecords_wanfang_internal()
 def elastic_build_aarecords_wanfang_internal():
-    new_tables_internal('aarecords_codes_wanfang', 'aarecords_codes_wanfang_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_wanfang', ['aarecords_codes_wanfang_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__wanfang_records', lambda batch: [f"wanfang:{row['primary_id']}" for row in batch])
 
 #################################################################################################
@@ -1304,7 +1306,7 @@ def elastic_build_aarecords_wanfang_internal():
 def elastic_build_aarecords_zjjd():
     elastic_build_aarecords_zjjd_internal()
 def elastic_build_aarecords_zjjd_internal():
-    new_tables_internal('aarecords_codes_zjjd', 'aarecords_codes_zjjd_for_lookup') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal('aarecords_codes_zjjd', ['aarecords_codes_zjjd_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__zjjd_records', lambda batch: [f"zjjd:{row['primary_id']}" for row in batch])
 
 #################################################################################################

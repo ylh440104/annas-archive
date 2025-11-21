@@ -4502,6 +4502,7 @@ INSERT INTO `annas_archive_meta__aacid__duxiu_records` VALUES("aacid__duxiu_reco
 ,("aacid__duxiu_records__20240130T000000Z__MNUBvpdnpDxggvCraLYNhg","cadal_ssno_01000109",NULL,5240980,2014,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__MNWqFGaTMdPhAkY9LZ9k8D","cadal_ssno_09720136",NULL,5242994,656,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__mnxkqnEmB8csukwkmYo4ua","duxiu_ssid_13715568",NULL,11524934,9571,NULL)
+,("aacid__duxiu_records__20240130T000000Z__MODIFIEDgQQZ7iNTR5xmYD","dx_remote_file_uuid_MODIFIEDtesttesttest",NULL,13407686,442,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__mofmqvH9zLjBjHaYYSDog3","cadal_ssno_01000037",NULL,11534505,2373,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__mozSC2BbK43aiCPMRGHv2t","duxiu_ssid_33027425",NULL,11536878,185,NULL)
 ,("aacid__duxiu_records__20240130T000000Z__mP3x4S3e5JMaiwLksGQR44","cadal_ssno_06A00052",NULL,11469555,268,NULL)
@@ -8573,4 +8574,6 @@ INSERT INTO `annas_archive_meta__aacid__duxiu_records` VALUES("aacid__duxiu_reco
 ,("aacid__duxiu_records__20250623T000000Z__3gSMPWWrFoWa85dw3Gu8Gx","md5_71c09b0cd043db3a964c006f17a20f04",NULL,13109789,39853,"ga/data/dbook-new-partial-2024-08-13/补充库/大学堂新增/BBC人体如何工作_14726250关注读秀更新【微信】zsdxtvip【公众号】星空荐书")
 ,("aacid__duxiu_records__20250623T000001Z__AvmgXxksU66KNYuknJMrHL","md5_a56066d42712ae570be5072dd246e82c",NULL,13149642,40537,"g7/data/dbook-glm-data-baidu-pan__new-2024-05-29/【星空藏书馆】/【星空藏书馆】等多个文件/图书五区/2020年新科诺贝尔文学奖/13975683_（美）露易丝·格丽克著 柳向阳译_月光的合金_上海人民出版社2016")
 ,("aacid__duxiu_records__20250623T000002Z__cb3jySznuMszR2csuwWULd","md5_db73d081c43ce2c3d8e88fc7eb1ec54b",NULL,13190179,15400,"g7/data/dbook-data-fix_bad_decryption/MTE4MzI0NTdf5YGa6Ieq5bex55qEQ0VPICDmiJDlip/nlJ/mtq/mnIDkvbPop4TliJIuemlw")
+,("aacid__duxiu_records__20251102T000000Z__dGNaGhDMKn977GmquXvi2N","w_baidu_csv_uuid_h9imFmj5Dr9vvNQgXjCtBb",NULL,13408128,517,NULL)
+,("aacid__duxiu_records__20251102T000000Z__F8Atgde9AJJFeppcv5pvZc","md5_c3114314d59ce884384b21ecaa08e350",NULL,13407135,551,NULL)
 ;

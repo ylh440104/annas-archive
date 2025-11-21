@@ -64,6 +64,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - Record in which "书名" ("title") in the INI data is the SSID: aacid__duxiu_records__20240305T000000Z__Moo2RJtqdVf6egw9ENaS98 / aacid__duxiu_records__20240205T000000Z__Wi3Bz3CWe79fq2wdPqL2Uh / aacid__duxiu_files__20240613T190635Z__cTFx8Lq38ktE9Saq6j58ZQ
 - Transitive combo, particularly for `"aac_record_added_because": "filename_decoded_basename"`
   - md5:bb1c51b02f9df69fe6d3b625db25c834
+  - duxiu_ssid:13356803
   - aacid__duxiu_files__20240613T201750Z__4oVCZeHAXyD24YPTtehvnd
   - aacid__duxiu_records__20240305T000000Z__h2bVkQNhk7Grae4CfZ7V7X (aa_catalog_files)
   - aacid__duxiu_records__20240130T000000Z__BNBYDnCdXSudjtv8KBAqDg (dx_toc_db__dx_toc)
@@ -74,6 +75,8 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - aacid__duxiu_records__20240305T000000Z__bg7tR5kCx2pY6jkZbhxXa6 (aa_catalog_files; `"aac_record_added_because": "filename_decoded_basename"`)
 - Previous "good examples" (select primary_id, count(*) as c, group_concat(json_extract(metadata, '$.type')) as type from annas_archive_meta__aacid__duxiu_records group by primary_id order by c desc limit 100;)
   - duxiu_ssid_10000431    |        3 | "dx_20240122__books","dx_20240122__remote_files","512w_final_csv"
+    - aacid__duxiu_records__20251102T000000Z__F8Atgde9AJJFeppcv5pvZc (w_baidu_csv, md5=c3114314d59ce884384b21ecaa08e350)
+    - aacid__duxiu_records__20240130T000000Z__MODIFIEDgQQZ7iNTR5xmYD (dx_20240122__remote_files, md5=c3114314d59ce884384b21ecaa08e350, modified to NOT have Duxiu SSID)
   - cadal_ssno_06G48911    |        2 | "cadal_table__site_journal_items","cadal_table__sa_newspaper_items"
     - aacid__duxiu_records__20240130T000000Z__93BLoTdNq8U9GUExPC7cHK (cadal_table__site_journal_items)
     - aacid__duxiu_records__20240130T000000Z__NBQkhsxPrS4MSfBYCdXsgN (cadal_table__sa_newspaper_items)
@@ -112,6 +115,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - aacid__duxiu_records__20240130T000000Z__ENmBhkvsPNkt4xBgHpS7zN (cadal_table__sa_collection_items with id=cadal_ssno_01000397)
   - aacid__duxiu_records__20240130T000000Z__2GHvSNU6MxPRkXXSosHYtj (cadal_table__site_book_collection_items with id=cadal_ssno_01000397 and collection_id=37)
   - aacid__duxiu_records__20240130T000000Z__HNh5Pk7qVbYuqbT9qLwQeR (cadal_table__site_book_collections with id=cadal_collection_id_37)
+- w_baidu_csv_uuid_* record: aacid__duxiu_records__20251102T000000Z__dGNaGhDMKn977GmquXvi2N
 
 # DuXiu new (from start of 2025)
 - aacid__duxiu_records__20241116T000000Z__dm5WSBTVKGD6nbEJe3kxd3 => aacid__duxiu_files__20241205T044708Z__QXP63NKZK7Ax9Jj22XvKha

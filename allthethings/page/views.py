@@ -3527,6 +3527,10 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 if len(toc_matches) > 0:
                     duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks: ' + '\n'.join([f"{match[0]} (p{match[2]}): {match[1]}" for match in toc_matches]))
 
+            elif aac_record['metadata']['type'] == 'w_baidu_csv':
+                # TODO
+                pass
+
             # Cadal counts:
             # 2697526 "cadal_table__books_detail"
             # 2586604 "cadal_table__books_solr"

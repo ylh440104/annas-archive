@@ -3483,13 +3483,18 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                         else:
                             raise Exception(f"Unknown type of duxiu 512w_final_csv isbn_type {identifier_type=}")
             elif aac_record['metadata']['type'] == 'dx_20240122__remote_files':
+                # Too many cases of CADAL SSNO being marked as Duxiu SSID.
+                if key in ['duxiu_ssid', 'cadal_ssno']:
+                    continue
+
                 if len(aac_record['metadata']['record'].get('source') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__remote_files: {aac_record['metadata']['record']['source']} {aac_record['aacid']}")
                 else:
                     duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__remote_files: {aac_record['aacid']}")
 
-                if len(str(aac_record['metadata']['record'].get('ss_id') or '')) > 0:
-                    duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['ss_id'])    
+                # Too many cases of CADAL SSNO being marked as Duxiu SSID.
+                # if len(str(aac_record['metadata']['record'].get('ss_id') or '')) > 0:
+                #     duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['ss_id'])    
                 if len(aac_record['metadata']['record'].get('dx_id') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(aac_record['metadata']['record']['dx_id'])
                 if len(aac_record['metadata']['record'].get('isbn') or '') > 0:

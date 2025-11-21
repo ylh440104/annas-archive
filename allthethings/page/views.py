@@ -4128,12 +4128,12 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         }
         duxiu_dicts.append(add_comments_to_dict(duxiu_dict, duxiu_dict_comments))
 
-    # TODO: Look at more ways of associating remote files besides SSID.
-    # TODO: Parse TOCs.
     # TODO: Book covers.
-    # TODO: DuXiu book types mostly (even only?) non-fiction?
     # TODO: Mostly Chinese, detect non-Chinese based on English text or chars in title?
-    # TODO: Pull in more CADAL fields.
+    # TODO: Other types:
+    #   - `dx_20240122__remote_files` and `w_baidu_csv` show as metadata directly. And include versions with uuids.
+    #   - `07oso_duxiu_metadata` integration (didn't bother this time since too small and too much overlap).
+    #   - `duxiu_meta_crawl` integration (didn't bother this time since too small and too much overlap).
 
     return duxiu_dicts
 

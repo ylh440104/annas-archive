@@ -3495,7 +3495,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 if len(aac_record['metadata']['record'].get('isbn') or '') > 0:
                     duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(aac_record['metadata']['record']['isbn'])
 
-                related_file = {
+                remote_files_related_file = {
                     "filepath": None,
                     "md5": None,
                     "header_md5": None,
@@ -3507,28 +3507,54 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                     "aacid": aac_record['aacid'],
                 }
                 if len(aac_record['metadata']['record'].get('md5') or '') > 0:
-                    related_file['md5'] = aac_record['metadata']['record']['md5']
+                    remote_files_related_file['md5'] = aac_record['metadata']['record']['md5']
                 if len(aac_record['metadata']['record'].get('header_md5') or '') > 0:
-                    related_file['header_md5'] = aac_record['metadata']['record']['header_md5']
+                    remote_files_related_file['header_md5'] = aac_record['metadata']['record']['header_md5']
                 if (aac_record['metadata']['record'].get('size') or 0) > 0:
-                    related_file['filesize'] = aac_record['metadata']['record']['size']
+                    remote_files_related_file['filesize'] = aac_record['metadata']['record']['size']
                     
-                filepath_components = []
+                remote_files_filepath_components = []
                 if len(aac_record['metadata']['record'].get('path') or '') > 0:
-                    filepath_components.append(aac_record['metadata']['record']['path'])
+                    remote_files_filepath_components.append(aac_record['metadata']['record']['path'])
                     if not aac_record['metadata']['record']['path'].endswith('/'):
-                        filepath_components.append('/')
+                        remote_files_filepath_components.append('/')
                 if len(aac_record['metadata']['record'].get('filename') or '') > 0:
-                    filepath_components.append(aac_record['metadata']['record']['filename'])
-                if len(filepath_components) > 0:
-                    related_file['filepath'] = ''.join(filepath_components)
+                    remote_files_filepath_components.append(aac_record['metadata']['record']['filename'])
+                if len(remote_files_filepath_components) > 0:
+                    remote_files_related_file['filepath'] = ''.join(remote_files_filepath_components)
 
-                duxiu_dict['aa_duxiu_derived']['related_files'].append(related_file)
+                duxiu_dict['aa_duxiu_derived']['related_files'].append(remote_files_related_file)
 
             elif aac_record['metadata']['type'] == 'w_baidu_csv':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
 
-                # TODO
+                w_baidu_csv_related_file = {
+                    "filepath": None,
+                    "md5": None,
+                    "header_md5": None,
+                    "sha1": None,
+                    "sha256": None,
+                    "crc32": None,
+                    "filesize": None,
+                    "from": "dx_20240122__remote_files",
+                    "aacid": aac_record['aacid'],
+                }
+                if len(aac_record['metadata']['record'].get('md5') or '') > 0:
+                    w_baidu_csv_related_file['md5'] = aac_record['metadata']['record']['md5']
+                if int(aac_record['metadata']['record'].get('size') or '0') > 0:
+                    w_baidu_csv_related_file['filesize'] = aac_record['metadata']['record']['size']
+                    
+                w_baidu_csv_filepath_components = []
+                if len(aac_record['metadata']['record'].get('path') or '') > 0:
+                    w_baidu_csv_filepath_components.append(aac_record['metadata']['record']['path'])
+                    if not aac_record['metadata']['record']['path'].endswith('/'):
+                        w_baidu_csv_filepath_components.append('/')
+                if len(aac_record['metadata']['record'].get('filename') or '') > 0:
+                    w_baidu_csv_filepath_components.append(aac_record['metadata']['record']['filename'])
+                if len(w_baidu_csv_filepath_components) > 0:
+                    w_baidu_csv_related_file['filepath'] = ''.join(w_baidu_csv_filepath_components)
+
+                duxiu_dict['aa_duxiu_derived']['related_files'].append(w_baidu_csv_related_file)
 
             elif aac_record['metadata']['type'] == 'dx_toc_db__dx_toc':
                 duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_toc_db__dx_toc: {aac_record['aacid']}")

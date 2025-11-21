@@ -255,12 +255,14 @@ def mysql_build_aac_tables_internal():
                     if original_md5_matches is None:
                         raise Exception(f"'original_md5' found, but not in an expected format! '{line}'")
                     md5 = original_md5_matches[1]
-                elif md5 is None:
-                    if b'"md5_reported"' in line:
-                        md5_reported_matches = re.search(rb'"md5_reported":"([^"]*)"', line)
-                        if md5_reported_matches is None:
-                            raise Exception(f"'md5_reported' found, but not in an expected format! '{line}'")
-                        md5 = md5_reported_matches[1]
+                elif (md5 is None) and (b'"md5":"' in line) and ((b'"type":"w_baidu_csv"' in line) or (b'"type":"dx_20240122__remote_files"' in line)):
+                    md5_matches = re.search(rb'"md5":"([^"]*)"', line)
+                    md5 = md5_matches[1]
+                elif (md5 is None) and (b'"md5_reported"' in line):
+                    md5_reported_matches = re.search(rb'"md5_reported":"([^"]*)"', line)
+                    if md5_reported_matches is None:
+                        raise Exception(f"'md5_reported' found, but not in an expected format! '{line}'")
+                    md5 = md5_reported_matches[1]
                 if (md5 is not None) and (not bool(re.match(rb"^[a-f\d]{32}$", md5))):
                     # Remove if it's not md5.
                     md5 = None

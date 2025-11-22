@@ -395,6 +395,7 @@ def split_aarecord_ids(aarecord_ids):
         'ol': [],
         'doi': [],
         'oclc': [],
+        'oclc_library': [],
         'duxiu_ssid': [],
         'cadal_ssno': [],
         'cadal_books_search_uuid': [],
@@ -1875,6 +1876,8 @@ UNIFIED_IDENTIFIERS = {
     "kulturpass": { "label": "Kulturpass ID", "url": "/kulturpass/%s", "description": "Kulturpass ID.", "website": "/datasets/kulturpass" },
     "czech_oo42hcks_filename": { "label": "Czech Metadata Filename", "url": "", "description": "Czech metadata canonical filename.", "website": "/datasets/czech_oo42hcks" },
     "oclc_library": { "label": "OCLC Library ID", "url": "https://worldcat.org/libraries/%s", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
+    "oclc_library_name": { "label": "OCLC Library Name", "url": "", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
+    "oclc_library_code": { "label": "OCLC Library Code", "url": "", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
     "gbooks_other": { "label": "Google Books 'OTHER' ID", "description": "Google Books 'industryIdentifiers' field with 'OTHER' type.", "website": "/datasets/gbooks" },
     "huawen_library": { "label": "Huawen ID", "url": "/huawen_library/%s", "description": "huawen_library ID.", "website": "/datasets/huawen_library" },
     "ptpress": { "label": "ptpress ID", "url": "/ptpress/%s", "description": "ptpress ID.", "website": "/datasets/ptpress" },
@@ -2307,7 +2310,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
     'meta': 'aarecords_metadata',
 }
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd'])
+    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd', 'oclc_library'])
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):

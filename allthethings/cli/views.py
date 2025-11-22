@@ -651,6 +651,7 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'cadal_ssno': 'aarecords_codes_duxiu',
     'cadal_books_search_uuid': 'aarecords_codes_duxiu',
     'oclc': 'aarecords_codes_oclc',
+    'oclc_library': 'aarecords_codes_oclc_library',
     'magzdb': 'aarecords_codes_magzdb',
     'nexusstc': 'aarecords_codes_nexusstc',
     'md5': 'aarecords_codes_main',
@@ -1104,8 +1105,8 @@ def elastic_build_aarecords_oclc():
     elastic_build_aarecords_oclc_internal()
 def elastic_build_aarecords_oclc_internal():
     new_tables_internal('aarecords_codes_oclc', ['aarecords_codes_oclc_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
-    build_common('annas_archive_meta__aacid__worldcat', lambda batch: [f"oclc:{int(row['primary_id'])}" for row in batch],
-        additional_where='primary_id NOT LIKE "library__%%"')
+    new_tables_internal('aarecords_codes_oclc_library') # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__worldcat', lambda batch: [(f"oclc_library:{int(row['primary_id'].replace('library__', ''))}" if row['primary_id'].startswith('library__') else f"oclc:{int(row['primary_id'])}") for row in batch])
 
 #################################################################################################
 # ./run flask cli elastic_build_aarecords_edsebk

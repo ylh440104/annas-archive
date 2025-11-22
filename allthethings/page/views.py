@@ -3218,6 +3218,80 @@ def get_oclc_dicts(session, key, values):
         oclc_dicts.append(oclc_dict)
     return oclc_dicts
 
+def get_aac_oclc_library_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'oclc_library':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__worldcat WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": [f"library__{int(value):013}" for value in values] })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_oclc_library_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_oclc_library_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(str(int(row['primary_id'].replace('library__', ''))))
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'worldcat', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_oclc_library_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_oclc_library_book_dict = {
+            "requested_func": "get_aac_oclc_library_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/oclc_library/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_oclc_library_book_dicts/{key}/{primary_id}.json.html",
+            "oclc_library": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_oclc_library_book_dict["file_unified_data"]["added_date_unified"]["date_oclc_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library', primary_id)
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library_name', aac_record['metadata']['record'].get('institutionName') or '')
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library_code', aac_record['metadata']['record'].get('oclcSymbol') or '')
+
+        aac_oclc_library_book_dict['file_unified_data']['title_best'] = aac_record['metadata']['record'].get('institutionName') or ''
+
+        aac_oclc_library_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(list(dict.fromkeys(filter(len, [
+            aac_record['metadata']['record'].get('institutionName') or '',
+            aac_record['metadata']['record'].get('alsoCalled') or '',
+            aac_record['metadata']['record'].get('institutionType') or '',
+            ', '.join(list(dict.fromkeys(filter(len, [
+                aac_record['metadata']['record'].get('street1') or '',
+                aac_record['metadata']['record'].get('city') or '',
+                aac_record['metadata']['record'].get('state') or '',
+                aac_record['metadata']['record'].get('postalCode') or '',
+                aac_record['metadata']['record'].get('country') or '',
+            ])))),
+            ', '.join(list(dict.fromkeys(filter(len, [
+                str(aac_record['metadata']['record'].get('latitude') or ''),
+                str(aac_record['metadata']['record'].get('longitude') or ''),
+            ])))),
+        ])))))
+        
+        aac_oclc_library_book_dict['file_unified_data']['content_type_best'] = 'other'
+        
+        aac_oclc_library_book_dicts.append(aac_oclc_library_book_dict)
+
+    return aac_oclc_library_book_dicts
+
+
 def duxiu_get_filename_decoded(aac_record):
     if "filename_decoded" in aac_record["metadata"]["record"]:
         return aac_record["metadata"]["record"]["filename_decoded"]
@@ -7629,6 +7703,7 @@ def get_aarecord_sources(aarecord):
         *(['magzdb']    if len(source_records_by_type['aac_magzdb']) > 0 else []),
         *(['nexusstc']  if len(source_records_by_type['aac_nexusstc']) > 0 else []),
         *(['oclc']      if (aarecord_id_split[0] == 'oclc' and len(source_records_by_type['oclc']) > 0) else []),
+        *(['oclc_library'] if (aarecord_id_split[0] == 'oclc_library' and len(source_records_by_type['aac_oclc_library']) > 0) else []),
         *(['ol']        if (aarecord_id_split[0] == 'ol' and len(source_records_by_type['ol']) > 0) else []),
         *(['scihub']    if len(source_records_by_type['scihub_doi']) > 0 else []),
         *(['upload']    if len(source_records_by_type['aac_upload']) > 0 else []),
@@ -8021,6 +8096,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_twlibrary_book_dicts = {('twlibrary:' + item['twlibrary_id']): item for item in get_aac_twlibrary_book_dicts(session, 'twlibrary_id', split_ids['twlibrary'])}
     aac_wanfang_book_dicts = {('wanfang:' + item['wanfang_id']): item for item in get_aac_wanfang_book_dicts(session, 'wanfang_id', split_ids['wanfang'])}
     aac_zjjd_book_dicts = {('zjjd:' + item['zjjd_id']): item for item in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd'])}
+    aac_oclc_library_book_dicts = {('oclc_library:' + item['oclc_library']): item for item in get_aac_oclc_library_book_dicts(session, 'oclc_library', split_ids['oclc_library'])}
 
 
     TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary']
@@ -8148,6 +8224,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             first_pass_source_records.append({'source_type': 'aac_wanfang', 'source_record': source_record, 'source_why': 'aac_wanfang_book_dicts'})
         if source_record := aac_zjjd_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_zjjd', 'source_record': source_record, 'source_why': 'aac_zjjd_book_dicts'})
+
+        if source_record := aac_oclc_library_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_oclc_library', 'source_record': source_record, 'source_why': 'aac_oclc_library_book_dicts'})
 
         aarecord['file_unified_data'] = allthethings.utils.make_file_unified_data()
         allthethings.utils.add_identifier_unified(aarecord['file_unified_data'], 'aarecord_id', aarecord_id)
@@ -8541,7 +8620,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             allthethings.utils.add_classification_unified(aarecord['file_unified_data'], 'year', year)
 
         # Don't deduplicate these beyond just basic deduplication, since there might be duplicate information but presented in very different ways (e.g. raw MARC).
-        aarecord['file_unified_data']['comments_multiple'] = list(dict.fromkeys([comment for source_record in (source_records_presented_metadata + source_records_first_pass) for comment in source_record['source_record']['file_unified_data']['comments_multiple']]))
+        aarecord['file_unified_data']['comments_multiple'] = list(dict.fromkeys([comment for source_record in (source_records_presented_metadata + source_records_first_pass) if (source_record['source_type'] != 'aac_oclc_library' or aarecord_id_split[0] == 'oclc_library') for comment in source_record['source_record']['file_unified_data']['comments_multiple']]))
 
         # Make ia_record's description a very last resort here, since it's usually not very good.
         aarecord['file_unified_data']['stripped_description_best'], aarecord['file_unified_data']['stripped_description_additional'], debug_by_id[aarecord_id]['stripped_description_provenance'] = merge_file_unified_data_strings(source_records_presented_metadata_by_type, [
@@ -8647,7 +8726,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_ol_source']
         elif aarecord_id_split[0] == 'doi':
             pass # We don't have the information of when this was added to scihub sadly.
-        elif aarecord_id_split[0] == 'oclc':
+        elif aarecord_id_split[0] in ['oclc', 'oclc_library']:
             if 'date_oclc_scrape' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_oclc_scrape']
         elif aarecord_id_split[0] == 'duxiu_ssid':
@@ -8756,7 +8835,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             [('ol_book_dicts_primary_linked', 'content_type_best')],
             [('scihub_doi', 'content_type_best')],
             # `aac_hathi`: we don't get `content_type_best`.
-            [(UNIFIED_DATA_MERGE_EXCEPT(['oclc', 'aac_libby', 'aac_isbngrp']), 'content_type_best')],
+            [(UNIFIED_DATA_MERGE_EXCEPT(['oclc', 'aac_libby', 'aac_isbngrp', 'aac_oclc_library']), 'content_type_best')],
             [(UNIFIED_DATA_MERGE_ALL, 'content_type_best')],
         ])
         if aarecord['file_unified_data']['content_type_best'] == '':
@@ -9218,6 +9297,16 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                         'zjjd_id': source_record['source_record']['zjjd_id'],
                     },
                 })
+            elif source_record['source_type'] == 'aac_oclc_library':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'oclc_library': source_record['source_record']['oclc_library'],
+                    },
+                })
             else:
                 raise Exception(f"Unknown {source_record['source_type']=}")
 
@@ -9424,6 +9513,7 @@ def get_record_sources_mapping(display_lang):
             "twlibrary": "twlibrary", # TODO:TRANSLATE
             "wanfang": "wanfang", # TODO:TRANSLATE
             "zjjd": "zjjd", # TODO:TRANSLATE
+            "oclc_library": "oclc_library", # TODO:TRANSLATE
         }
 
 @functools.cache
@@ -9998,6 +10088,7 @@ def get_additional_for_aarecord(aarecord):
             "wanfang" if aarecord_id_split[0] == 'wanfang' else '', # TODO:TRANSLATE
             "zjjd" if aarecord_id_split[0] == 'zjjd' else '', # TODO:TRANSLATE
             "CADAL Book Search UUID" if aarecord_id_split[0] == 'cadal_books_search_uuid' else '', # TODO:TRANSLATE
+            "oclc_library" if aarecord_id_split[0] == 'oclc_library' else '', # TODO:TRANSLATE
         ]),
         'filename': additional['original_filename_best'],
         'original_filename_additional': additional['original_filename_additional'][0:5],
@@ -10293,6 +10384,12 @@ def wanfang_page(wanfang_id):
 def zjjd_page(zjjd_id):
     return render_aarecord(f"zjjd:{zjjd_id}")
 
+@page.get("/oclc_library/<string:oclc_library>")
+@page.get("/oclc_library/<string:oclc_library>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def oclc_library_page(oclc_library):
+    return render_aarecord(f"oclc_library:{oclc_library}")
+
 
 VIEWER_SUPPORTED_EXTENSIONS = {
     "pdfjs": ["pdf"], 
@@ -10570,6 +10667,8 @@ def db_source_record_json(raw_path):
             result_dicts = get_scihub_doi_dicts(session, path_key, [path_id])
         elif path_func == 'get_oclc_dicts':
             result_dicts = get_oclc_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_oclc_library_book_dicts':
+            result_dicts = get_aac_oclc_library_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_duxiu_dicts':
             result_dicts = get_duxiu_dicts(session, path_key, [path_id], include_deep_transitive_md5s_size_path=(path_key in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid']))
         elif path_func == 'get_aac_upload_book_dicts':

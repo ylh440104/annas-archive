@@ -8099,13 +8099,14 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_oclc_library_book_dicts = {('oclc_library:' + item['oclc_library']): item for item in get_aac_oclc_library_book_dicts(session, 'oclc_library', split_ids['oclc_library'])}
 
 
-    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary']
+    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary', 'oclc_library']
+    TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ['oclc_library']
 
     transitive_codes = collections.defaultdict(list)
     def add_to_transitive_codes(identifiers_unified):
         for code_name, code_values in identifiers_unified.items():
             # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
-            if len(code_values) >= 10:
+            if (len(code_values) >= 10) and (code_name not in TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES):
                 continue
             if code_name in TRANSITIVE_CODE_NAMES:
                 for code_value in code_values:
@@ -8238,7 +8239,10 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         debug_by_id[aarecord_id]['first_pass_debugs_url_by_classifications_codes'] = { (':'.join(code_tuple)): debug_urls for code_tuple, debug_urls in first_pass_debug_urls_by_classifications_code_tuple.items() }
 
         # TODO: This `if` is not necessary if we make sure that the fields of the primary records get priority.
-        if not allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0]):
+        if allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0]):
+            if aarecord_id_split[0] == 'oclc':
+                add_to_transitive_codes({ 'oclc_library': first_pass_identifiers_unified.get('oclc_library') or [] })
+        else:
             add_to_transitive_codes(first_pass_identifiers_unified)
         source_records_transitive_by_aarecord_id[aarecord_id] = first_pass_source_records
         source_records_first_pass_by_aarecord_id[aarecord_id] = [source_record for source_record in first_pass_source_records if source_record['source_type'] != 'ol_book_dicts_primary_linked']
@@ -8285,6 +8289,14 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if any([source_record['source_record']['twlibrary_id'] == twlibrary_book_dict['twlibrary_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_twlibrary']):
                 continue
             source_record = {'source_type': 'aac_twlibrary', 'source_record': twlibrary_book_dict, 'source_why': f"get_aac_twlibrary_book_dicts('twlibrary_id') -- transitive_codes[{('twlibrary', twlibrary_book_dict['twlibrary_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('twlibrary', twlibrary_book_dict['twlibrary_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
+
+    for oclc_library_book_dict in get_aac_oclc_library_book_dicts(session, 'oclc_library', [code[1] for code in transitive_codes.keys() if code[0] == 'oclc_library']):
+        for aarecord_id in transitive_codes[('oclc_library', oclc_library_book_dict['oclc_library'])]:
+            if any([source_record['source_record']['oclc_library'] == oclc_library_book_dict['oclc_library'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_oclc_library']):
+                continue
+            source_record = {'source_type': 'aac_oclc_library', 'source_record': oclc_library_book_dict, 'source_why': f"get_aac_oclc_library_book_dicts('oclc_library') -- transitive_codes[{('oclc_library', oclc_library_book_dict['oclc_library'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('oclc_library', oclc_library_book_dict['oclc_library']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
             _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
@@ -8561,10 +8573,10 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             [('ol_book_dicts_primary_linked', 'title_best')],
             [(['lgrsnf_book','lgrsfic_book','lgli_file','aac_zlib3_book','aac_magzdb','aac_nexusstc','aac_hathi'], 'title_best')],
             [(['duxiu', 'aac_edsebk'], 'title_best')],
-            [(UNIFIED_DATA_MERGE_EXCEPT(['aac_upload', 'ia_record', 'aac_isbngrp']), 'title_best')],
-            [(UNIFIED_DATA_MERGE_EXCEPT(['aac_upload', 'ia_record', 'aac_isbngrp']), 'title_additional')],
-            [(UNIFIED_DATA_MERGE_ALL, 'title_best')],
-            [(UNIFIED_DATA_MERGE_ALL, 'title_additional')],
+            [(UNIFIED_DATA_MERGE_EXCEPT(['aac_upload', 'ia_record', 'aac_isbngrp', 'aac_oclc_library']), 'title_best')],
+            [(UNIFIED_DATA_MERGE_EXCEPT(['aac_upload', 'ia_record', 'aac_isbngrp', 'aac_oclc_library']), 'title_additional')],
+            [(UNIFIED_DATA_MERGE_ALL if aarecord_id_split[0] == 'oclc_library' else UNIFIED_DATA_MERGE_EXCEPT(['aac_oclc_library']), 'title_best')],
+            [(UNIFIED_DATA_MERGE_EXCEPT(['aac_oclc_library']), 'title_additional')],
         ])
         aarecord['file_unified_data']['author_best'], aarecord['file_unified_data']['author_additional'], debug_by_id[aarecord_id]['author_provenance'] = merge_file_unified_data_strings(source_records_presented_metadata_by_type, [
             [('ol_book_dicts_primary_linked', 'author_best')],

@@ -2370,6 +2370,8 @@ def attempt_fix_chinese_uninterrupted_text(text):
         return text
 
 FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
+    'zlib': 0,
+    'zlibzh': 0,
     'ia': 0,
     'hathi': 0,
     'huawen_library': 0,

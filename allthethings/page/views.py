@@ -1334,6 +1334,7 @@ def get_aac_zlib3_book_dicts(session, key, values):
         if (aac_zlib3_book_dict.get('ipfs_cid_blake2b') or '') != '':
             aac_zlib3_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': aac_zlib3_book_dict['ipfs_cid_blake2b'], 'from': 'zlib_ipfs_cid_blake2b' })
 
+        category_name = None
         if aac_zlib3_book_dict['category_id'] != '':
             if aac_zlib3_book_dict['category_id'] not in allthethings.utils.ZLIB_CATEGORIES_NAME_BY_ID:
                 # There are quite a few "hidden categories", so don't print this for now.
@@ -1353,6 +1354,16 @@ def get_aac_zlib3_book_dicts(session, key, values):
                         aac_zlib3_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
                     else:
                         aac_zlib3_book_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+
+        filepath_prefix = 'zlib'
+        # NOTE(zlibzh): Keep in sync with other zlibzh logic
+        if (aac_zlib3_book_dict.get('storage') or '') == 'chinese':
+            filepath_prefix = 'zlibzh'
+        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath(filepath_prefix, '/'.join(filter(len, [
+            'no-category' if category_name is None else category_name,
+            aac_zlib3_book_dict['file_unified_data']['author_best'],
+            aac_zlib3_book_dict['file_unified_data']['title_best'] + '_' + str(aac_zlib3_book_dict['zlibrary_id']) + '.' + aac_zlib3_book_dict['file_unified_data']['extension_best'],
+        ]))))
 
         aac_zlib3_book_dict['raw_aac'] = raw_aac
 
@@ -7708,8 +7719,10 @@ def get_aarecord_sources(aarecord):
         *(['scihub']    if len(source_records_by_type['scihub_doi']) > 0 else []),
         *(['upload']    if len(source_records_by_type['aac_upload']) > 0 else []),
         *(['hathi']     if len(source_records_by_type['aac_hathi']) > 0 else []),
+         # NOTE(zlibzh): Keep in sync with other zlibzh logic
         *(['zlib']      if (len(source_records_by_type['aac_zlib3_book']) > 0) and (any((source_record.get('storage') or '') != 'chinese' for source_record in source_records_by_type['aac_zlib3_book'])) else []),
         *(['zlib']      if len(source_records_by_type['zlib_book']) > 0 else []),
+         # NOTE(zlibzh): Keep in sync with other zlibzh logic
         *(['zlibzh']    if (len(source_records_by_type['aac_zlib3_book']) > 0) and (any((source_record.get('storage') or '') == 'chinese' for source_record in source_records_by_type['aac_zlib3_book'])) else []),
 
         *(['cerlalc']              if (aarecord_id_split[0] == 'cerlalc'              and len(source_records_by_type['aac_cerlalc'])              > 0) else []),

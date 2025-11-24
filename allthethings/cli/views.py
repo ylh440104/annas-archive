@@ -585,12 +585,33 @@ def elastic_reset_aarecords():
 def elastic_reset_aarecords_internal():
     print("Deleting ES indices")
     for index_name, es_handle in allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING.items():
-        es_handle.options(ignore_status=[400,404]).indices.delete(index=index_name) # Old
+        for retry in range(0, 100):
+            print(f"* {index_name} ({retry})")
+            try:
+                es_handle.options(ignore_status=[400,404]).indices.delete(index=index_name, master_timeout='60s', timeout='60s') # Old
+                break
+            except:
+                if retry < 5:
+                    time.sleep(10)
+                    continue
+                else:
+                    raise
         for virtshard in range(0, 100): # Out of abundance, delete up to a large number
-            es_handle.options(ignore_status=[400,404]).indices.delete(index=f'{index_name}__{virtshard}')
+            for retry in range(0, 100):
+                print(f"* {index_name}__{virtshard} ({retry})")
+                try:
+                    es_handle.options(ignore_status=[400,404]).indices.delete(index=f'{index_name}__{virtshard}', master_timeout='60s', timeout='60s')
+                    break
+                except:
+                    if retry < 5:
+                        time.sleep(10)
+                        continue
+                    else:
+                        raise
     print("Creating ES indices")
     for index_name, es_handle in allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING.items():
         for full_index_name in allthethings.utils.all_virtshards_for_index(index_name):
+            print(f"* {full_index_name}")
             es_handle.indices.create(wait_for_active_shards=1,index=full_index_name, body=es_create_index_body)
 
     print("Creating MySQL aarecords tables")

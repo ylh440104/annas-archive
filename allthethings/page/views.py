@@ -11259,6 +11259,9 @@ def search_page():
                 max_concurrent_shard_requests=64,
                 searches=primary_search_searches,
             ))
+            for num, response in enumerate(search_results_raw['responses']):
+                if response.get('error'):
+                    raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
             number_of_search_primary_exceptions = 0
             break
         except Exception as err:
@@ -11402,6 +11405,9 @@ def search_page():
                         },
                     ]
                 ))
+                for num, response in enumerate(search_results_raw2['responses']):
+                    if response.get('error'):
+                        raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
                 break
             except Exception:
                 if attempt < 2:

@@ -22,6 +22,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_records` VALUES("aacid__upload_re
 ,("aacid__upload_records_chinese_2025_10__20251027T024313Z__1341231__63U65CowMdaZz4vMiKXVup","1341231","d095286d3286072ec6699df9059ecade",340838,13172,"b09db28a109ca05f459f23f0a477cbfe",0)
 ,("aacid__upload_records_chinese_2025_10__20251027T025844Z__1385764__KJvHWq7qEwPXoCqxW9dT3n","1385764","2423b92ef4b737040cb0efce33f65140",440582,1493,"530a422ff7dd20b788996535d9cb5b28",0)
 ,("aacid__upload_records_chinese_2025_10__20251027T030832Z__1435697__k4zcWa3E6mcHWQDJEZkrX4","1435697","7bf07c2b45875a9fdd68beaf4ee665f3",422422,18160,"95465af2d9020ed9dd5d0218f3afe86c",0)
+,("aacid__upload_records_chinese_2025_10__20251027T031914Z__1655713__SVJoJ2Amj4Qm29qGrWtJiR","1655713","1a2bdbabd12c44ca2f096ff0a6d352bc",517411,31231,"f3cc0f825ede764e580afd34cb95afec",0)
 ,("aacid__upload_records_chinese_architecture__20241216T123428Z__258093__ZMmuRNapAgASeC95BxjJSZ","258093","ac0954b73be0da9efc9359d8a986b5c6",295896,20212,"02066c0df6e58635aaaa47d7eb2cc8ea",0)
 ,("aacid__upload_records_degruyter__20240627T225155Z__8535937__3YcmEPnYM9aPe8V7arPcnW"," 8535937","cdd29fa09a6e30a1e26f937e2449fc20",165482,1706,"a04032509f1d674c02eddf10257f6d3b",0)
 ,("aacid__upload_records_degruyter__20240627T225155Z__8535938__DaFBU3Mvq85RW7CVxPGdLk"," 8535938","13c64e549db6d23a0b37d1847ba874dc",167188,1706,"956155cf525f8576c234b2e05168b8c4",0)

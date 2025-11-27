@@ -155,6 +155,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 
 # sciencereading
 - aacid__upload_records_chinese_2025_10__20251027T001939Z__591691__T3uGFtSG7rvyngbiToiJze / aacid__upload_files_chinese_2025_10__20251026T233700Z__EBKTm9GUR9tjg4ewbryonR => aacid__sciencereading_records__20251108T000000Z__5zbfhDFH5swWk8C9QQL8E7
+  - Same sciencereading ID (B00A077ABB0B74681A5AC6ED93EF410EA000) but in sciencereading3/ directory: aacid__upload_records_chinese_2025_10__20251027T031914Z__1655713__SVJoJ2Amj4Qm29qGrWtJiR / aacid__upload_files_chinese_2025_10__20251026T234613Z__e8K7FU9sfprCnwYL5ncmj8
 
 # shukui
 - aacid__upload_records_shukui_net_cdl__20241216T132020Z__812751__FdYNQdMLsRzFnDpckAjxN7 / aacid__upload_files_shukui_net_cdl__20241215T205605Z__ApbNPv29cr4qiAUyiePT32 +> aacid__shukui_records__20251108T000000Z__mMfzRgrJ82trLpBh5AY4Jh

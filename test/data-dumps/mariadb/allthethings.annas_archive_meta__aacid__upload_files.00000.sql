@@ -21,6 +21,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_chinese_2025_10__20251026T234229Z__Susbp6xxvSYQVeoVKMe9on","d095286d3286072ec6699df9059ecade",NULL,15754,407)
 ,("aacid__upload_files_chinese_2025_10__20251026T234259Z__6XiVM2e4CQ3X9eiVVcGQMJ","7bf07c2b45875a9fdd68beaf4ee665f3",NULL,18235,365)
 ,("aacid__upload_files_chinese_2025_10__20251026T234259Z__avdpyJrqqxbdatLiMBGFwd","2423b92ef4b737040cb0efce33f65140",NULL,18600,359)
+,("aacid__upload_files_chinese_2025_10__20251026T234613Z__e8K7FU9sfprCnwYL5ncmj8","1a2bdbabd12c44ca2f096ff0a6d352bc",NULL,19972,443)
 ,("aacid__upload_files_chinese_architecture__20241216T020346Z__fbKgk5eQnsQa2GhFVaQWzF","ac0954b73be0da9efc9359d8a986b5c6",NULL,12360,531)
 ,("aacid__upload_files_docer__20240510T033736Z__bp4vZMHXSwDijyxdaiMiLN","43bd76d2a5970d4a0490bae56097379b",NULL,4268,275)
 ,("aacid__upload_files_docer__20240510T033736Z__GcHbvsoso7GDcL4ifRzZrE","a5d023d1b4ea493d62cb96dacd49d8eb",NULL,3992,276)

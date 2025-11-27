@@ -4520,6 +4520,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'huawen_library', filepath_raw_str.rsplit('/', 1)[-1])
             if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('sciencereading1/'):
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sciencereading', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('sciencereading3/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sciencereading', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
             if subcollection == 'shukui_net_cdl':
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'shukui', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
             if subcollection == 'twlibrary' and ('·' in filepath_raw_str):

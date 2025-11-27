@@ -178,6 +178,7 @@
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/chinese_2025_10/gxds_epub">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">
             <!-- TODO: fill out (and don't forget to add t-msgid) -->
+            Split from duxiu_main2/国学大师资源库 (see below). Volunteer “woz9ts” explains: “国学大师资源库 is <a href="https://www.guoxuedashi.net/">https://www.guoxuedashi.net/</a>. This website has a good collection of ancient books. It released many versions of local book readers (with encrypted metadata and fulltext databases). I have found a way to extract the key and decrypt the databases. My "gxds" collection covers the 国学大师资源库/软件 folder.” Additional original data and code can be found in our <a href="/torrents/aa_misc_data">chinese_2025_10_original_metadata.tar.zst</a> archive.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -269,6 +270,11 @@
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/duxiu_main2">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">
             <!-- TODO: fill out (and don't forget to add t-msgid) -->
+            Contains different subfolders. Of note:
+            <br>&nbsp;<br>
+            <strong>万方新方志45616:</strong> Volunteer “woz9ts” explains: “万方新方志45616 is a important collection. 方志 is a type of book, that contains history, economy, agriculture, geography, culture, and other commentaries about a town/county. These are compiled every few decades by the local government. XFZ means 新 (new) 方志. 万方 is a digital library.” Data seems to be stitched together from smaller PDFs (see './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), and pdf content creator seems to be 'pdftk'. All seem to be generated around Aug 11, 2020. Filenames in duxiu_main2/万方新方志45616 are matched to Wanfang’s titles. Corresponds to <q>wanfang</q> metadata in <a t-key="a1" href="/datasets/other_metadata"><q>Other metadata scrapes</q></a>.
+            <br>&nbsp;<br>
+            <strong>国学大师资源库/guji</strong>: related links <a href="https://www.guoxuedashi.net/">[1]</a> <a href="https://www.guoxuedashi.com/">[2]</a> <a href="https://www.buyutu.com/d/899c234006790895.html">[3]</a> <a href="https://blog.ittutorial.top/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88-Guoxuedashi-v3.3-%E7%AE%80%E4%BD%93-%5BWindows%5D/">[4]</a> <a href="https://baike.baidu.com/item/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88/22038976">[5]</a>.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -484,7 +490,7 @@
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/twlibrary/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/twlibrary">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4" t-msgid="page.datasets.upload.source.twlibrary">
-            <span></span>
+            Scrape of a shadow library <a href="https://www.shuge.org/meet/topic/123832/">“台湾图书馆馆藏书籍（2T）”</a>, by volunteer “woz9ts”. It looks like it comes from these official sites <a href="https://rbook.ncl.edu.tw/NCLSearch/">[1]</a> <a href="https://catalog.digitalarchives.tw/Organization/Organization.jsp">[2]</a>. We combined metadata from <a href="/md5/fe21c9a4c60f0fb8ae156ec9be120fc6">台湾特藏预览.zip</a> and <a href="https://www.shuge.org/meet/topic/176924/">【新】台湾特藏目录.xlsx</a>. We <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUvZy9kYXRhL2R1eGl1X2FuZF9yZWxhdGVkL3R3bGlicmFyeS8=">converted files to PDFs</a> but also kept the <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3R3bGlicmFyeS8=">original .zip files</a> (since some didn’t convert properly). Corresponds to <q>twlibrary</q> metadata in <a t-key="a1" href="/datasets/other_metadata"><q>Other metadata scrapes</q></a>.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">

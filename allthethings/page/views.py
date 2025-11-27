@@ -6819,6 +6819,8 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
             allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('huawen_library', filename_stripped))
             aac_huawen_library_book_dict['file_unified_data']['extension_best'] = filename_stripped.rsplit('.', 1)[-1].lower()
+            # Make sure to include the original filename in the title, since multiple files point to the same metadata but are different parts (part 1,2,..)
+            aac_huawen_library_book_dict['file_unified_data']['title_best'] += ' ' + filename_stripped.rsplit('/', 1)[-1].rsplit('.', 1)[0]
 
         # Appears to only work with correct `Referer` header.
         # huawen_basename = primary_id.split('.', 1)[0]

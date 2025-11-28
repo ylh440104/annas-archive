@@ -82,6 +82,11 @@
     {{ gettext('page.datasets.duxiu.description3') }}
   </p>
 
+  <p class="mb-4">
+    <!-- TODO:TRANSLATE -->
+    The DuXiu <a href="/torrents/duxiu">torrents</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUv">filepath</a> contain the PDF files which have been converted from the original ZIP files. Part of this conversion has been done using our <a href="https://software.annas-archive.li/AnnaArchivist/pdgconvert">pdgconvert</a> tool, which was adapted from code by volunteers. The files which were already in an approprate format (such as PDF, EPUB, or DJVU) were included in different “upload” <a href="/torrents/upload">torrents subcollections</a>, <a href="/datasets/upload">dataset descriptions</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkLw==">filepaths</a>.
+  </p>
+
   <p class="font-bold">{{ gettext('page.datasets.common.resources') }}</p>
   <ul class="list-inside mb-4 ml-1">
     <li class="list-disc">{{ gettext('page.datasets.common.total_files', count=(stats_data.stats_by_group.duxiu.count | numberformat)) }}</li>
@@ -95,6 +100,14 @@
     <li class="list-disc"><a href="/blog/duxiu-exclusive.html">{{ gettext('page.datasets.duxiu.blog_post') }}</a></li>
     <li class="list-disc"><a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/tree/main/data-imports">{{ gettext('page.datasets.common.import_scripts') }}</a></li>
     <li class="list-disc"><a href="/blog/annas-archive-containers.html">{{ gettext('page.datasets.common.aac') }}</a></li>
+    <!-- TODO:TRANSLATE -->
+    <li class="list-disc"><a href="/torrents/aa_misc_data">Original data and additional code can be found in our chinese_2025_10_original_metadata.tar.zst archive</a></li>
+    <li class="list-disc"><a href="https://software.annas-archive.li/AnnaArchivist/pdgconvert">pdgconvert tool</a></li>
+    <li class="list-disc"><a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUv">filepath:duxiu/</a></li>
+    <li class="list-disc"><a href="/datasets/upload">upload dataset descriptions (contains DuXiu files)</a></li>
+    <li class="list-disc"><a href="/torrents/upload">upload torrents subcollections (contains DuXiu files)</a></li>
+    <li class="list-disc"><a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkLw==">filepath:upload/ (contains DuXiu files)</a></li>
+    <li class="list-disc">CADAL additional metadata: <a href="/md5/7787c7f7be367e6cfdb40bbf0d0522eb">[1]</a> <a href="/md5/b286a866dce93b3c582dc76b6e305a5c">[2]</a></li>
   </ul>
 
   <p class="font-bold">{{ gettext('page.datasets.duxiu.raw_notes.title') }}</p>
@@ -243,5 +256,101 @@ woz9ts: The ToC API will return an empty template XML for any unknown ID or unav
 In the database, it's the id=-1 record.
 If the table doesn't have some ID, it's because I don't know this ID and haven't checked with the API.
 To save space, I set the record to NULL if the content exactly matches this template XML
+
+### CADAL Readme
+
+Original data and additional code can be found in our <a href="/torrents/aa_misc_data">chinese_2025_10_original_metadata.tar.zst</a> archive.
+
+#### Book detail tables
+
+The book id is `ssno` across the tables. Collection ID (ssno) starts with `hj`.
+
+##### books_aggregation
+
+Source: https://cadal.edu.cn/cadalinfo/searchAggregation
+
+This API can get book details by collection ID. It can also dump 100000 books without parameters. It has the most columns.
+`dxid` is the same as the DX id in Duxiu collection.
+
+##### books_detail
+
+Source: https://cadal.edu.cn/cardpage/bookCardPage?ssno=
+
+This is the main detail page. It has table of contents.
+The column name is the original field name found in the page. Therefore, the name may not be accurate. The actual meaning of the columns:
+
+* creator: author, contributor
+* isbn: may contain ISBN-10, ISBN-13, CSBN
+* type: media type throughout the CADAL collection
+    * 古籍: ancient books
+    * 民国图书: books in ROC (Zhonghua Mingguo) era
+    * 当代图书: modern books
+    * 英文图书: English books
+    * 法文图书: French books
+    * 德文图书: German books
+    * 俄文图书: Russian books
+    * 其他外文图书: Other foreign books
+    * 民国期刊: journals in ROC era
+    * 当代期刊: modern journals
+    * 报纸: newspapers
+    * 民国学位论文: ROC degree dissertation
+    * 当代学位论文: modern degree dissertation
+    * 音视频: audio and video
+    * 图形图像: images
+    * 特藏资源: special resources
+    * 侨批: oversea letters and remittance
+    * 满铁: resources about South Manchuria Railway
+    * 地方志: local history/chronicles
+    * 生活资料: living material (old reports, notices, lists)
+    * 其他: other
+* contributor: library, located in
+* period: (magazine, newspaper) period
+* date: publication year
+* date_old: full publication date
+* contents: table of contents
+* updated: time of scaping
+
+##### books_search
+
+Source: https://cadal.edu.cn/cadalinfo/search?syear=&eyear=&searchId=&searchType=&leftSearchType=type&leftSearchContent=&left_type=&left_date=&left_tag_library=&pageSize=&searchForSort=&showType=result&startYear=&endYear=
+
+This is the results in the search page. It has book collections (hj*) listed first.
+
+Column names are the same as `books_detail` table.
+
+* item_type: If null, it's single item. If not null, it's the collection type.
+* aggregation_num: Item number in the collection.
+
+##### books_solr
+
+Source: http://210.32.15.51/cadal/cbook/
+
+This is the Solr API for external library access.
+The columns are original response fields.
+
+* BookNo: `ssno` in other tables
+* BookType: equal to books_detail.type:
+    * ancient: 古籍
+    * minguo: 民国图书
+    * modern: 当代图书
+    * journal_minguo: 民国期刊
+    * journal_modern: 当代期刊
+    * dst_minguo: 民国学位论文
+    * dst_modern: 当代学位论文
+    * audio: 音视频
+    * image: 图形图像
+    * difangzhi: 地方志
+    * mantie: 满铁
+    * qiaopi: 侨批
+
+#### Collections
+
+Collections (including book collection, journals and newspapers) are items with `ssno` starts with `hj`.
+
+* site_book_collection_items, site_book_collections: Collections listed in the book detail page. They don't have the collection `ssno` listed on the page.
+* site_journal_items, site_journals: Journal and newspapers listed in the book detail page. They don't have the collection `ssno` listed.
+* sa_collection_items: Collections listed in the search page. Collection description is in `books_search` table. Collection item detail is in `books_aggregation` table.
+* sa_newspaper_items: Newspapers listed in the search page. Newspaper general description is in `books_search` table. Each issue is in `books_aggregation` table.
+
   </div>
 {% endblock %}

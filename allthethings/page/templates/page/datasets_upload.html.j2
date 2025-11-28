@@ -113,7 +113,7 @@
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/bpb9v_direct/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/bpb9v_direct">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4" t-msgid="page.datasets.upload.source.bpb9v_direct">
-            More from our volunteer <q>bpb9v</q>, mostly DuXiu files, as well as a folder <q>WenQu</q> and <q>SuperStar_Journals</q> (SuperStar is the company behind DuXiu).
+            More from our volunteer <q>bpb9v</q>, mostly DuXiu files, as well as a folder <q>WenQu</q> and <q>SuperStar_Journals</q> (SuperStar is the company behind DuXiu). “<a href="http://m.wenqujingdian.com/pages/book/?ParentId=1">WenQu Classics Library(文曲经典图书馆):</a> This site is inaccessible now, because someone (probably book sellers) scraped too much data in a short time. There are about 80k PDF files, and 4k epub (and a few mobi) files. All pdf files are on the official site therefore inaccessible now. But epub files are stored on Aliyun server. They're all uploaded.” “SuperStar Journals(超星期刊): These journals can be read in links like https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html and the original PDF file can be downloaded in https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC is the abbreviation of 中国中医基础医学杂志(in Pinyin). 220101 means issue 1 in 2022.”
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -162,6 +162,7 @@
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/chinese_2025_10/dedao">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">
             <!-- TODO: fill out (and don't forget to add t-msgid) -->
+            Scrape of <a href="https://www.dedao.cn/">China Platform Book Library</a>, by volunteer “qp”.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -170,6 +171,7 @@
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/chinese_2025_10/duxiu_ts">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">
             <!-- TODO: fill out (and don't forget to add t-msgid) -->
+            More DuXiu files in the “TS*” format (newer files), scraped by volunteer “w”.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -187,6 +189,7 @@
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/chinese_2025_10/huafuzhi">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">
             <!-- TODO: fill out (and don't forget to add t-msgid) -->
+            Scrape of <a href="https://www.huafuzhi.com/">huafuzhi.com</a>, by volunteer “w”. Mainly published by <a href="https://epub.c-textilep.com">c-textilep</a> (China Textile Publishing). Additional metadata can be found in our <a href="/torrents/aa_misc_data">chinese_2025_10_original_metadata.tar.zst</a> archive.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -467,7 +470,7 @@
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/shukui_net_cdl/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/shukui_net_cdl">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4" t-msgid="page.datasets.upload.source.shukui_net_cdl">
-            Scrape of <a href="https://www.shukui.net/">Shukui.net</a>, a Chinese shadow library with a <a href="https://zhuanlan.zhihu.com/p/698671181">peculiar way</a> of distributing and encrypting files. We speculate that the decryption site <a href="https://web.jyjl.org">jyjl.org</a> is run by the same person but kept separate to avoid legal issues. We managed to get their “secondary library”. The “primary library” still remains to be done, though it seems to have signficant overlap with our existing “DuXiu” collection.<br>&nbsp;<br>Volunteer “bpb9v” explains: “They never mentioned the full name of this library but "中数". I guess it refers to "中国数字图书馆(Chinese DIgital Library, CDL)". This library is built by a company that belongs to the national library. Sometimes it's called "中数书屋(CDL Book Room)".”<br>&nbsp;<br>Additional code can be found in our <a href="/torrents/aa_misc_data">chinese_2025_10_original_metadata.tar.zst</a> archive. Corresponds to <q>shukui</q> metadata in <a t-key="a1" href="/datasets/other_metadata"><q>Other metadata scrapes</q></a>.
+            Scrape of <a href="https://www.shukui.net/">Shukui.net</a>, a Chinese shadow library with a <a href="https://zhuanlan.zhihu.com/p/698671181">peculiar way</a> of distributing and encrypting files. We speculate that the decryption site <a href="https://web.jyjl.org">jyjl.org</a> is run by the same person but kept separate to avoid legal issues. We managed to get their “secondary library” (CDL, Chinese Digital Library, 中国数字图书馆, built by National Library of China). The “primary library” still remains to be done, though it seems to have signficant overlap with our existing “DuXiu” collection.<br>&nbsp;<br>Volunteer “bpb9v” explains: “They never mentioned the full name of this library but "中数". I guess it refers to "中国数字图书馆(Chinese DIgital Library, CDL)". This library is built by a company that belongs to the national library. Sometimes it's called "中数书屋(CDL Book Room)".”<br>&nbsp;<br>Additional code can be found in our <a href="/torrents/aa_misc_data">chinese_2025_10_original_metadata.tar.zst</a> archive. Corresponds to <q>shukui</q> metadata in <a t-key="a1" href="/datasets/other_metadata"><q>Other metadata scrapes</q></a>.
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
@@ -507,7 +510,7 @@
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/woz9ts_direct/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&termval_1=upload/woz9ts_direct">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4" t-msgid="page.datasets.upload.source.woz9ts_direct">
-            Sub-sub-collections (represented as directories) from volunteer <q>woz9ts</q>: <a t-key="a_program_think" href="https://github.com/programthink/books" rel="noopener noreferrer nofollow" target="_blank">program-think</a>, <a t-key="a_haodoo" href="https://haodoo.net" rel="noopener noreferrer nofollow" target="_blank">haodoo</a>, <a t-key="a_skqs" href="https://en.wikipedia.org/wiki/Siku_Quanshu" rel="noopener noreferrer nofollow" target="_blank">skqs</a> (by <a t-key="a_sikuquanshu" href="http://www.sikuquanshu.com/" rel="noopener noreferrer nofollow" target="_blank">Dizhi(迪志)</a> in Taiwan), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>This site mainly focused on sharing high quality ebook files, some of which are typeset by the owner himself. The owner was <a t-key="a_arrested" href="https://www.thepaper.cn/newsDetail_forward_7943463" rel="noopener noreferrer nofollow" target="_blank">arrested in 2019</a>, and someone made a collection of files he shared.</q>).
+            Sub-sub-collections (represented as directories) from volunteer <q>woz9ts</q>: <a t-key="a_program_think" href="https://github.com/programthink/books" rel="noopener noreferrer nofollow" target="_blank">program-think</a>, <a t-key="a_haodoo" href="https://haodoo.net" rel="noopener noreferrer nofollow" target="_blank">haodoo</a> (additional metadata and code: <a href="/md5/5ec3de42db0afe6a885fd9c0572d6c4c">[1]</a> <a href="/md5/0087136c3663f7af882e67f6ca35b39e">[2]</a> <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3dvejl0c19kaXJlY3QvaGFvZG9vL3NjcmlwdHMv">[3]</a>), <a t-key="a_skqs" href="https://en.wikipedia.org/wiki/Siku_Quanshu" rel="noopener noreferrer nofollow" target="_blank">skqs</a> (by <a t-key="a_sikuquanshu" href="http://www.sikuquanshu.com/" rel="noopener noreferrer nofollow" target="_blank">Dizhi(迪志)</a> in Taiwan; in two places: <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUvZy9kYXRhL2R1eGl1X2FuZF9yZWxhdGVkL3NrcXMv">[1]</a> <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3dvejl0c19kaXJlY3Qvc2txcy8=">[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>This site mainly focused on sharing high quality ebook files, some of which are typeset by the owner himself. The owner was <a t-key="a_arrested" href="https://www.thepaper.cn/newsDetail_forward_7943463" rel="noopener noreferrer nofollow" target="_blank">arrested in 2019</a>, and someone made a collection of files he shared.</q>).
           </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">

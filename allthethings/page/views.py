@@ -10867,7 +10867,7 @@ def get_daily_download_count_from_ip(data_pseudo_ipv4):
         data_hour_since_epoch = int(time.time() / 3600)
         cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
         cursor.execute('SELECT SUM(count) AS count FROM mariapersist_slow_download_access_pseudo_ipv4_hourly WHERE pseudo_ipv4 = %(pseudo_ipv4)s AND hour_since_epoch > %(hour_since_epoch)s LIMIT 1', { "pseudo_ipv4": data_pseudo_ipv4, "hour_since_epoch": data_hour_since_epoch-24 })
-        return ((cursor.fetchone() or {}).get('count') or 0)
+        return allthethings.utils.fetch_one_field(cursor) or 0
 
 @page.get("/slow_download/<string:md5_input>/<int:path_index>/<int:domain_index>")
 @page.get("/slow_download/<string:md5_input>/<int:path_index>/<int:domain_index>/")

@@ -1059,12 +1059,18 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     downloads_per_day += bonus_downloads
 
     downloads_left = downloads_per_day
+    cursor.execute("SELECT COUNT(md5) FROM mariapersist_fast_download_access "
+                   "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
+                   "LIMIT 1",
+                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=18), 'account_id': account_id })
+    downloads_left -= fetch_one_field(cursor) or 0
+
     cursor.execute("SELECT md5 FROM mariapersist_fast_download_access "
                    "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
-                   "LIMIT 50000",
+                   "ORDER BY timestamp DESC "
+                   "LIMIT 10000",
                    { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=18), 'account_id': account_id })
     recently_downloaded_md5s = [md5.hex() for md5 in fetch_scalars(cursor)]
-    downloads_left -= len(recently_downloaded_md5s)
 
     max_tier = str(max([int(membership['membership_tier']) for membership in memberships]))
 

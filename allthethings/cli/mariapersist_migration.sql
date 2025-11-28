@@ -155,7 +155,7 @@ CREATE TABLE mariapersist_fast_download_access (
     `ip` BINARY(16) NOT NULL,
     PRIMARY KEY (`account_id`, `timestamp`, `md5`, `ip`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
+ALTER TABLE mariapersist_fast_download_access ADD INDEX `timestamp` (`timestamp`);
 
 CREATE TABLE mariapersist_small_files (
     `file_path` VARCHAR(256) NOT NULL,

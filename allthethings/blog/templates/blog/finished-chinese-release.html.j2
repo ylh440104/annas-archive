@@ -1,0 +1,123 @@
+{% extends "layouts/blog.html" %}
+
+{% block title %}{{ gettext('blog.finished-chinese-release.title') }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="We have finally finished the Chinese release which we started 2 years ago. We look at all the work involved." />
+<meta name="twitter:card" value="summary" />
+<meta property="og:title" content="We finished the Chinese release" />
+<meta property="og:image" content="https://annas-archive.li/blog/pdgconvert-pdg2pic-vnc.gif" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://annas-archive.li/blog/finished-chinese-release.html" />
+<meta property="og:description" content="We have finally finished the Chinese release which we started 2 years ago. We look at all the work involved." />
+<style>
+  .timeline-header { margin-top: 16px }
+  .timeline-item { margin-bottom: 16px; margin-left: 16px }
+  .timeline-img { margin-left: 16px }
+</style>
+{% endblock %}
+
+{% block body %}
+  <h1 t-msgid="blog.finished-chinese-release.title">We finished the Chinese release</h1>
+  <p style="font-style: italic">
+    annas-archive.li/blog, 2025-11-28
+  </p>
+
+  <p class="tldr" t-msgid="blog.finished-chinese-release.tldr">
+    <em><strong>TL;DR:</strong> We have finally finished the Chinese release which we started 2 years ago. We look at all the work involved.</em>
+  </p>
+
+  <p t-msgid="blog.finished-chinese-release.text1">We’re happy to announce that the Chinese release which we <a href="/blog/duxiu-exclusive.html">started</a> 2 years ago (this month) is finally finished. After much work by our group of Chinese volunteers, we finally managed to release and integrate the DuXiu and other Chinese collections. We’d like to give a quick overview of the different subcollections, and the work involved.</p>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header1">airitibooks</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem1">Scrape of <a href="http://airitibooks.com"><q>iRead eBooks</q></a> (= phonetically <q>ai rit i-books</q>; airitibooks.com), by volunteer <q>j</q>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header2">cadal</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem2"><a href="https://cadal.edu.cn/">CADAL</a> is a collection of ancient books. <q>bpb9v</q> explains: “1. CADAL has two building stages, the first one (one million books digitized) from 2001 to 2006 and the second one(1.5 million books digitized) from 2007 to 2012. The library whose download link were sent by "woz9ts" before is from the first stage.<br>2. This library was downloaded before 2016, by someone named "h". They exploited some loopholes to download. The earliest link I found about this library was posted in April 2015.<br>3. In this library there are more than 600,000 files, about half of them are books or magazines, the other half is papers. There doesn't seem to be a way to separate them by id.<br>4. I heard that "h" shared some files downloaded from the second stage in 2021, but I didn't find any other information source for this. Besides, I found a folder called &lt;REDACTED&gt; in my cloud drive, which contains many Duxiu books, but I don't know where it comes from.”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header3">cgiym</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem3">From our volunteer <q>cgiym</q>, texts from various sources (represented as subdirectories), including from <a t-key="a_href" href="http://cmpedu.com/" rel="noopener noreferrer nofollow" target="_blank">China Machine Press</a> (a major Chinese publisher).</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header4">chinese_architecture</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem4">Scrape of books about Chinese architecture, by volunteer <q>cm</q>: <q>I got it by exploiting a network vulnerability at the publishing house, but that loophole has since been closed</q>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header5">dedao</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem5">Scrape of <a href="https://www.dedao.cn/">China Platform Book Library</a>, by volunteer “qp”.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header6">duxiu</div></strong>
+  <div class="timeline-item">{{ gettext('page.datasets.duxiu.description',duxiu_link=(dict(href="https://www.duxiu.com/bottom/about.html") | xmlattr),superstar_link=(dict(href="https://www.chaoxing.com/") | xmlattr),princeton_link=(dict(href="https://library.princeton.edu/eastasian/duxiu") | xmlattr),uw_link=(dict(href="https://guides.lib.uw.edu/c.php?g=341344&p=2303522") | xmlattr),article_link=(dict(href="/scidb/10.1016/j.acalib.2009.03.012?scidb_verified=1") | xmlattr)) }}</div>
+  <div class="timeline-item">{{ gettext('page.datasets.duxiu.description2', link1=(dict(href="https://github.com/duty-machine/duty-machine/issues/2010") | xmlattr),link2=(dict(href="https://github.com/821/821.github.io/blob/7bbcdc8dd2ec4bb637480e054fe760821b4ad7b8/_Notes/IT/DX-CX.md") | xmlattr)) }}</div>
+  <div class="timeline-item">{{ gettext('page.datasets.duxiu.description3') }}</div>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem6">The DuXiu <a href="/torrents/duxiu">torrents</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUv">filepath</a> contain the PDF files which have been converted from the original ZIP files. Part of this conversion has been done using our <a href="https://software.annas-archive.li/AnnaArchivist/pdgconvert">pdgconvert</a> tool, which was adapted from code by volunteers. The files which were already in an approprate format (such as PDF, EPUB, or DJVU) were included in different “upload” <a href="/torrents/upload">torrents subcollections</a>, <a href="/datasets/upload">dataset descriptions</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkLw==">filepaths</a>.</div>
+
+  <img class="timeline-img" src="pdgconvert-pdg2pic-vnc.gif" style="max-height: 300px;">
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header7">duxiu_epub</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem7">DuXiu epubs, directly from DuXiu, collected by volunteer <q>w</q>. Only recent DuXiu books are available directly through ebooks, so most of these must be recent.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header8">duxiu_ts</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem8">More DuXiu files in the “TS*” format (newer files), scraped by volunteer “w”.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header9">gxds_epub</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem9">Volunteer “woz9ts” explains: “国学大师资源库 is <a href="https://www.guoxuedashi.net/">https://www.guoxuedashi.net/</a>. This website has a good collection of ancient books. It released many versions of local book readers (with encrypted metadata and fulltext databases). I have found a way to extract the key and decrypt the databases. My "gxds" collection covers the 国学大师资源库/软件 folder.”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header10">huafuzhi</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem10">Scrape of <a href="https://www.huafuzhi.com/">huafuzhi.com</a>, by volunteer “w”. Mainly published by <a href="https://epub.c-textilep.com">c-textilep</a> (China Textile Publishing).</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header11">huawen_library</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem11">Scrape of <a href="https://taiwanebook.ncl.edu.tw">台湾华文电子书库 (Taiwan e-Book)</a>, by volunteer “bl”. Volunteer “bpb9v” notes: “I think the private community in Guoxuedashi scraped this before. I saw a collection on a <a href="http://xy980.com/e/search/result/index.php?page=1&searchid=6172">book seller's site</a>.”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header12">longquan_archives</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem12"><a t-key="a_href" href="http://www.xinhuanet.com/english/2019-11/15/c_138557853.htm" rel="noopener noreferrer nofollow" target="_blank">Selected judicial archives of Longquan</a>, provided by volunteer <q>c</q>. Some metadata is available in <a t-key="a_meta" href="/md5/0483e450a6ddabb34a6c4044cc0eee70">index for Longquan archives.xls</a>, and more information in <a t-key="a_info" href="/md5/5ec76e491b62dca1d0191b7be5150d52">instruction.txt</a>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header13">ptpress</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem13">Scrape of <a href="https://www.ptpress.com.cn/">Posts & Telecom Press</a> by volunteer “w”.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header14">sciencereading</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem14">Scrape of <a href="https://sciencereading.cn/">ScienceReading</a>, by volunteers “qp”, “w”, and “ma”. “qp” explains: “In August 2024, there was an unprecedented vulnerability on the website. We arranged about 30 people to crawl it.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header15">shanghai_library_ancient</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem15">Ancient books from <a href="https://www.library.sh.cn/">Shanghai Library</a>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header16">zjjd</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem16">Scrape of <a href="https://www.zjjd.cn/">ZJJD.cn</a>, by volunteer “w”. More info: <a href="http://www.jcxzwsx.com/ShowNews.asp?id=8942">[1]</a>. Many books are only a preview version and have therefore only metadata. “w” decrypted ".zjjd" extension to ".pdf", using AES password <a href="https://www.52pojie.cn/thread-1960261-1-1.html">"xSeZw1dY2HKAj3yk"</a>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header17">shuge</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem17">Combined collections of <a t-key="a_href" href="https://www.shuge.org/" rel="noopener noreferrer nofollow" target="_blank">shuge.org</a> by volunteers <q>cgiym</q> and <q>woz9ts</q>.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header18">shukui_net_cdl</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem18">Scrape of <a href="https://www.shukui.net/">Shukui.net</a>, a Chinese shadow library with a <a href="https://zhuanlan.zhihu.com/p/698671181">peculiar way</a> of distributing and encrypting files. We speculate that the decryption site <a href="https://web.jyjl.org">jyjl.org</a> is run by the same person but kept separate to avoid legal issues. We managed to get their “secondary library” (CDL, Chinese Digital Library, 中国数字图书馆, built by National Library of China). The “primary library” still remains to be done, though it seems to have signficant overlap with our existing “DuXiu” collection.<br>&nbsp;<br>Volunteer “bpb9v” explains: “They never mentioned the full name of this library but "中数". I guess it refers to "中国数字图书馆(Chinese DIgital Library, CDL)". This library is built by a company that belongs to the national library. Sometimes it's called "中数书屋(CDL Book Room)".”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header19">sklib</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem19">Metadata scrape of <a href="https://www.sklib.cn/">China Social Science Library</a>, by volunteer “w”. Someone still needs to scrape the actual files.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header20">SuperStar_Journals</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem20"><a href="https://www.chaoxing.com/">SuperStar</a> is the company behind DuXiu. <q>bpb9v</q> explains: “SuperStar Journals(超星期刊): These journals can be read in links like https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html and the original PDF file can be downloaded in https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC is the abbreviation of 中国中医基础医学杂志(in Pinyin). 220101 means issue 1 in 2022.”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header21">twlibrary</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem21">Scrape of a shadow library <a href="https://www.shuge.org/meet/topic/123832/">“台湾图书馆馆藏书籍（2T）”</a>, by volunteer “woz9ts”. It looks like it comes from these official sites <a href="https://rbook.ncl.edu.tw/NCLSearch/">[1]</a> <a href="https://catalog.digitalarchives.tw/Organization/Organization.jsp">[2]</a>. We combined metadata from <a href="/md5/fe21c9a4c60f0fb8ae156ec9be120fc6">台湾特藏预览.zip</a> and <a href="https://www.shuge.org/meet/topic/176924/">【新】台湾特藏目录.xlsx</a>. We <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUvZy9kYXRhL2R1eGl1X2FuZF9yZWxhdGVkL3R3bGlicmFyeS8=">converted files to PDFs</a> but also kept the <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3R3bGlicmFyeS8=">original .zip files</a> (since some didn’t convert properly).</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header22">WenQu</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem22"><a href="http://m.wenqujingdian.com/pages/book/?ParentId=1">WenQu Classics Library(文曲经典图书馆).</a> <q>bpb9v</q> explains: “This site is inaccessible now, because someone (probably book sellers) scraped too much data in a short time. There are about 80k PDF files, and 4k epub (and a few mobi) files. All pdf files are on the official site therefore inaccessible now. But epub files are stored on Aliyun server. They're all uploaded.”</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header23">woz9ts</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem23">Collections from volunteer <q>woz9ts</q>: <a t-key="a_program_think" href="https://github.com/programthink/books" rel="noopener noreferrer nofollow" target="_blank">program-think</a>, <a t-key="a_haodoo" href="https://haodoo.net" rel="noopener noreferrer nofollow" target="_blank">haodoo</a> (additional metadata and code: <a href="/md5/5ec3de42db0afe6a885fd9c0572d6c4c">[1]</a> <a href="/md5/0087136c3663f7af882e67f6ca35b39e">[2]</a> <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3dvejl0c19kaXJlY3QvaGFvZG9vL3NjcmlwdHMv">[3]</a>), <a t-key="a_skqs" href="https://en.wikipedia.org/wiki/Siku_Quanshu" rel="noopener noreferrer nofollow" target="_blank">skqs</a> (by <a t-key="a_sikuquanshu" href="http://www.sikuquanshu.com/" rel="noopener noreferrer nofollow" target="_blank">Dizhi(迪志)</a> in Taiwan; in two places: <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUvZy9kYXRhL2R1eGl1X2FuZF9yZWxhdGVkL3NrcXMv">[1]</a> <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3dvejl0c19kaXJlY3Qvc2txcy8=">[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>This site mainly focused on sharing high quality ebook files, some of which are typeset by the owner himself. The owner was <a t-key="a_arrested" href="https://www.thepaper.cn/newsDetail_forward_7943463" rel="noopener noreferrer nofollow" target="_blank">arrested in 2019</a>, and someone made a collection of files he shared.</q>).</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header24">万方新方志45616</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem24">Volunteer “woz9ts” explains: “万方新方志45616 is a important collection. 方志 is a type of book, that contains history, economy, agriculture, geography, culture, and other commentaries about a town/county. These are compiled every few decades by the local government. XFZ means 新 (new) 方志. 万方 is a digital library.” Data seems to be stitched together from smaller PDFs (see './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), and pdf content creator seems to be 'pdftk'. All seem to be generated around Aug 11, 2020. Filenames in duxiu_main2/万方新方志45616 are matched to Wanfang’s titles.</div>
+
+  <strong><div class="timeline-header" t-msgid="blog.finished-chinese-release.header25">国学大师资源库/guji</div></strong>
+  <div class="timeline-item" t-msgid="blog.finished-chinese-release.timelineitem25">Related links <a href="https://www.guoxuedashi.net/">[1]</a> <a href="https://www.guoxuedashi.com/">[2]</a> <a href="https://www.buyutu.com/d/899c234006790895.html">[3]</a> <a href="https://blog.ittutorial.top/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88-Guoxuedashi-v3.3-%E7%AE%80%E4%BD%93-%5BWindows%5D/">[4]</a> <a href="https://baike.baidu.com/item/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88/22038976">[5]</a>.</div>
+
+  <p t-msgid="blog.finished-chinese-release.text2">
+    More information can be found on the pages for <a href="/datasets/duxiu">Duxiu Dataset</a>, <a href="/torrents/duxiu">Duxiu Torrents</a>, <a href="/datasets/upload">Upload Dataset</a>, <a href="/torrents/upload">Upload Torrents</a>, <a href="/datasets/other_metadata">Other Metadata Dataset</a>, <a href="/torrents/other_metadata">Other Metadata Torrents</a>.
+  </p>
+
+  <p t-msgid="blog.finished-chinese-release.text3">
+    Thanks so much to all the volunteers for their hard work. Of course, more is always coming. This work is never done.
+  </p>
+
+  <p t-msgid="blog.finished-chinese-release.footer">
+    - Anna and the team (<a href="https://www.reddit.com/r/Annas_Archive/">Reddit</a>)
+  </p>
+{% endblock %}

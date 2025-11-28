@@ -286,8 +286,15 @@
                   <!-- <div>
                     📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/all-isbns-winners.html">Winners of the ISBN visualization bounty</a>
                   </div> -->
-                  <div>
+                  <!-- <div>
                     📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/worldcat-editions-and-holdings.html">Worldcat editions and holdings release</a>
+                  </div> -->
+                  <div>
+                    {% if (g.domain_lang_code == 'zh') %}
+                      📄 新博客文章:  <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/finished-chinese-release.html">我们完成了中文版的发布</a>
+                    {% else %}
+                      📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/finished-chinese-release.html">We finished the Chinese release</a>
+                    {% endif %}
                   </div>
                   <div>
                     <a href="#" class="custom-a ml-2 text-[#fff] hover:text-[#ddd] js-top-banner-close">✕</a>
@@ -343,7 +350,7 @@
           <script>
             (function() {
               if (document.querySelector('.js-top-banner')) {
-                var latestTopBannerType = '19';
+                var latestTopBannerType = '20';
                 var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
                 var topBannerType = '';
                 if (topBannerMatch) {

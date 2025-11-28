@@ -11,6 +11,10 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+@blog.get("/finished-chinese-release.html")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def finished_chinese_release():
+    return render_template("blog/finished-chinese-release.html")
 @blog.get("/worldcat-editions-and-holdings.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def worldcat_editions_and_holdings():
@@ -225,6 +229,13 @@ def rss_xml():
             description = "Another step towards a TODO list of rare books.",
             author = "Anna and the team",
             pubDate = datetime.datetime(2025,9,11),
+        ),
+        Item(
+            title = "We finished the Chinese release",
+            link = "https://annas-archive.li/blog/finished-chinese-release.html",
+            description = "We have finally finished the Chinese release which we started 2 years ago. We look at all the work involved.",
+            author = "Anna and the team",
+            pubDate = datetime.datetime(2025,11,28),
         ),
     ]
 

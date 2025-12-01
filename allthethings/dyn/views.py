@@ -1091,7 +1091,7 @@ def account_buy_membership():
 
     with Session(mariapersist_engine) as mariapersist_session:
         fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
-        if fast_download_info['downloads_per_day'] >= 5000:
+        if (fast_download_info is not None) and (fast_download_info['downloads_per_day'] >= 5000):
             return orjson.dumps({ 'error': 'Too many existing memberships. Please contact us for Expert Access.' })
 
         donation_id = shortuuid.uuid()

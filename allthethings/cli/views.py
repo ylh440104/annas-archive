@@ -728,6 +728,7 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     'zjjd': { 'table_name': 'aarecords_codes_zjjd_for_lookup', 'code_names': ['filepath'] },
     'duxiu_ssid': { 'table_name': 'aarecords_codes_duxiu_ssid_for_lookup', 'code_names': ['isbn13'] },
     'cadal_ssno': { 'table_name': 'aarecords_codes_cadal_ssno_for_lookup', 'code_names': ['isbn13'] },
+    'motw': { 'table_name': 'aarecords_codes_motw_for_lookup', 'code_names': ['filepath'] },
 }
 
 def elastic_build_aarecords_job(aarecord_ids):

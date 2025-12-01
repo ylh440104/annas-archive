@@ -8053,6 +8053,12 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             for return_dict in get_duxiu_dicts(session, 'cadal_ssno', split_ids['cadal_ssno'], include_deep_transitive_md5s_size_path=False):
                 for code in codes_by_aarecord_ids[f"cadal_ssno:{return_dict['cadal_ssno']}"]:
                     retval[code].append(return_dict)
+        elif lookup_table_name == 'aarecords_codes_motw_for_lookup':
+            if len(split_ids['motw']) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_motw_book_dicts(session, 'motw_id', split_ids['motw']):
+                for code in codes_by_aarecord_ids[f"motw:{return_dict['motw_id']}"]:
+                    retval[code].append(return_dict)
         else:
             raise Exception(f"Unknown {lookup_table_name=} in get_transitive_lookup_dicts")
         # Sort by total data size, as a rough approximation for the usefulness of the record.
@@ -8480,6 +8486,16 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                     source_record = {'source_type': 'aac_zjjd', 'source_record': zjjd_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_zjjd_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
                     source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
                     _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
+
+    for partial_code_full, motw_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_motw_for_lookup", [(code[0], 'motw/' + code[1][len('upload/motw_shc_2025_10/shc/'):]) for code in transitive_codes.keys() if code[0] in ['filepath'] and code[1].startswith('upload/motw_shc_2025_10/shc/')]).items():
+        code_full = (partial_code_full[0], f"upload/motw_shc_2025_10/shc/{partial_code_full[1][len('motw/'):]}")
+        for aarecord_id in transitive_codes[code_full]:
+            for motw_book_dict in motw_book_dicts:
+                if any([source_record['source_record']['motw_id'] == motw_book_dict['motw_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_motw']):
+                    continue
+                source_record = {'source_type': 'aac_motw', 'source_record': motw_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_motw_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}" }
+                source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+                _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
     # Add codes from second-order transitive records to `transitive_codes` and combine `first_and_1_5_pass_debugs_url_by_identifiers_codes` for debug purposes.
     first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id = {}

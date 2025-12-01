@@ -7508,6 +7508,58 @@ def get_aac_motw_book_dicts(session, key, values):
 
         if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
             aac_motw_book_dict['file_unified_data']['title_best'] = title_stripped
+        if len(authors := (aac_record['metadata'].get('authors') or [])) > 0:
+            aac_motw_book_dict['file_unified_data']['authors_best'] = '; '.join([author.strip() for author in authors if author.strip() != ''])
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (pubdate_stripped := (aac_record['metadata'].get('pubdate') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['year_best'] = pubdate_stripped.split('-', 1)[0]
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_motw_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+                series_stripped,
+                aac_motw_book_dict['file_unified_data']['year_best'],
+            ]))])
+
+        for format_dict in (aac_record['metadata'].get('formats') or []):
+            allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('motw', format_dict['url'].strip().rsplit('/', 1)[-1]))
+
+        for identifier in (aac_record['metadata'].get('identifiers') or []):
+            # identifier schemes with >1000 occurrences:
+            #   1553 "barnesnoble"
+            #   3298 "goodreads"
+            #   4028 "mobi-asin"
+            #   4838 "loc_lccn"
+            #  11843 "oclc"
+            #  68839 "isni"
+            #  77875 "google"
+            #  78251 "lccn"
+            #  79156 "lc_authority_name" -- TODO
+            #  81548 "viaf_author_id" -- TODO
+            #  82362 "amazon"
+            #  83393 "oclc-owi" -- TODO
+            # 138771 "isbn"
+            if 'isbn' in identifier['scheme']:
+                allthethings.utils.add_isbns_unified(aac_motw_book_dict['file_unified_data'], [identifier['code']])
+            elif identifier['scheme'] in ['goodreads']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'goodreads', identifier['code'])
+            elif identifier['scheme'] in ['mobi-asin', 'amazon', 'asin', 'oasin']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'asin', identifier['code'])
+            elif identifier['scheme'] in ['oclc']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'oclc', identifier['code'])
+            elif identifier['scheme'] in ['google']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'gbooks', identifier['code'])
+            elif identifier['scheme'] in ['lccn']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'lccn', identifier['code'])
+
+        if (librarian_stripped := (aac_record['metadata'].get('librarian') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['comments_multiple'].append(f"Memory of the World Librarian: {librarian_stripped}")
+
+        aac_motw_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang) for lang in aac_record['metadata']['languages']])
+        
+        # TODO: tags?
         
         aac_motw_book_dicts.append(aac_motw_book_dict)
     return aac_motw_book_dicts

@@ -1900,6 +1900,7 @@ UNIFIED_IDENTIFIERS = {
     "twlib_mlid": { "label": "Twlibrary mlid", "url": "", "description": "", "website": "/datasets/twlibrary" },
     "twlib_book_id": { "label": "Twlibrary book_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
     "twlib_index_id": { "label": "Twlibrary index_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
+    "isni": { "label": "ISNI", "url": "https://isni.org/isni/%s.html", "description": "International Standard Name Identifier.", "website": "https://isni.org/" },
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
@@ -2174,9 +2175,12 @@ def add_identifier_unified(output_dict, name, value):
         return
     name = name.strip()
     value = str(value).strip()
-    if name == 'lccn' and 'http://lccn.loc.gov/' in value:
-        value = value.replace('http://lccn.loc.gov/', '') # for lccn_permalink
-        value = value.split('/')[0]
+    if name == 'lccn':
+        if 'http://lccn.loc.gov/' in value:
+            value = value.replace('http://lccn.loc.gov/', '') # for lccn_permalink
+            value = value.split('/')[0]
+        elif 'lccn-' in value:
+            value = value.replace('lccn-', '').strip()
     if len(value) == 0:
         return
     if name == 'duxiu_dxid':
@@ -2396,6 +2400,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     'trantor': 3,
     'chinese_architecture': 3,
     'twlibrary': 3, # Same quality as upload, but upload can lead people to discover other collections.
+    'motw': 3, # Same quality as upload, but upload can lead people to discover other collections.
     'upload': 4,
     'hentai': 5, # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
     'magzdb': 5,

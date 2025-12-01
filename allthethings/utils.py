@@ -425,6 +425,7 @@ def split_aarecord_ids(aarecord_ids):
         'twlibrary': [],
         'wanfang': [],
         'zjjd': [],
+        'motw': [],
     }
     for aarecord_id in aarecord_ids:
         split_aarecord_id = aarecord_id.split(':', 1)
@@ -1893,6 +1894,7 @@ UNIFIED_IDENTIFIERS = {
     "twlibrary": { "label": "twlibrary ID", "url": "/twlibrary/%s", "description": "twlibrary ID.", "website": "/datasets/twlibrary" },
     "wanfang": { "label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang" },
     "zjjd": { "label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd" },
+    "motw": { "label": "MotW ID", "url": "/motw/%s", "description": "Memory of the World ID.", "website": "/datasets/motw" },
     "huawen_acc": { "label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library" },
     "shukui_acc": { "label": "Shukui Acc.", "url": "https://www.shukui.net/ebook/%s.html", "description": "Shukui 'ebook' accession number ('/ebook/', NOT '/book/')", "website": "/datasets/huawen_library" },
     "twlib_mlid": { "label": "Twlibrary mlid", "url": "", "description": "", "website": "/datasets/twlibrary" },
@@ -1959,6 +1961,7 @@ UNIFIED_CLASSIFICATIONS = {
     "date_twlibrary_meta_scrape": { "label": "twlibrary Source Scrape Date", "website": "/datasets/twlibrary", "description": "Date Anna’s Archive scraped the twlibrary collection." },
     "date_wanfang_meta_scrape": { "label": "wanfang Source Scrape Date", "website": "/datasets/wanfang", "description": "Date Anna’s Archive scraped the wanfang collection." },
     "date_zjjd_meta_scrape": { "label": "zjjd Source Scrape Date", "website": "/datasets/zjjd", "description": "Date Anna’s Archive scraped the zjjd collection." },
+    "date_motw_meta_scrape": { "label": "MotW Source Scrape Date", "website": "/datasets/motw", "description": "Date Anna’s Archive scraped the MotW collection." },
     "oclc_holdings": { "label": "OCLC Holdings", "url": "", "description": "Number of library holdings (for all editions) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
     "oclc_editions": { "label": "OCLC Editions", "url": "", "description": "Number of editions (unique OCLC IDs) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
     "oclc_holdings_editions": { "label": "OCLC Holdings+Editions (to find rare books)", "shortenvalue": True, "url": "", "description": "<number of oclc_holdings>/<number of oclc_editions>. If both numbers are low (but not zero) this might be a rare book.", "website": "/datasets/oclc" },
@@ -2316,7 +2319,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
     'meta': 'aarecords_metadata',
 }
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd', 'oclc_library'])
+    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd', 'oclc_library', 'motw'])
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):
@@ -3039,6 +3042,8 @@ def torrent_group_data_from_file_path(file_path):
     if 'wanfang_records' in file_path:
         group = 'other_metadata'
     if 'zjjd_records' in file_path:
+        group = 'other_metadata'
+    if 'motw_records' in file_path:
         group = 'other_metadata'
 
     return { 'group': group, 'aac_meta_group': aac_meta_group }

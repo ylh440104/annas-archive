@@ -703,6 +703,8 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     'twlibrary': 'aarecords_codes_twlibrary',
     'wanfang': 'aarecords_codes_wanfang',
     'zjjd': 'aarecords_codes_zjjd',
+
+    'motw': 'aarecords_codes_motw',
 }
 
 AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
@@ -941,6 +943,7 @@ def elastic_build_aarecords_all_internal():
     elastic_build_aarecords_twlibrary_internal()
     elastic_build_aarecords_wanfang_internal()
     elastic_build_aarecords_zjjd_internal()
+    elastic_build_aarecords_motw_internal()
     elastic_build_aarecords_magzdb_internal()
     elastic_build_aarecords_nexusstc_internal()
     elastic_build_aarecords_isbndb_internal()
@@ -1330,6 +1333,15 @@ def elastic_build_aarecords_zjjd():
 def elastic_build_aarecords_zjjd_internal():
     new_tables_internal('aarecords_codes_zjjd', ['aarecords_codes_zjjd_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common('annas_archive_meta__aacid__zjjd_records', lambda batch: [f"zjjd:{row['primary_id']}" for row in batch])
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_motw
+@cli.cli.command('elastic_build_aarecords_motw')
+def elastic_build_aarecords_motw():
+    elastic_build_aarecords_motw_internal()
+def elastic_build_aarecords_motw_internal():
+    new_tables_internal('aarecords_codes_motw', ['aarecords_codes_motw_for_lookup']) # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common('annas_archive_meta__aacid__motw_records', lambda batch: [f"motw:{row['primary_id']}" for row in batch])
 
 #################################################################################################
 # ./run flask cli elastic_build_aarecords_magzdb

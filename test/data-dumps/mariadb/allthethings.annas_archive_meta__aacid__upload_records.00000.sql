@@ -53,6 +53,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_records` VALUES("aacid__upload_re
 ,("aacid__upload_records_misc__20240627T233937Z__495641__fKdrwYUC9FWcodTAVRAoJu","495641","ee0bc3f412a8a782c9c15f1076481814",253850,2427,"70f3d52e664a6afc75e5c99fdcb3fbc5",0)
 ,("aacid__upload_records_misc__20241216T123335Z__63459__2TVKKSqzS8YCwmaG7ZJRec","63459","7984cda523714635fe627db160d92df3",264424,1956,"ee0df8989cc410a0979daa3e976be4d5",0)
 ,("aacid__upload_records_misc__20241216T123335Z__63469__HcsA5RCMhhkukE7gvX4pK5","63469","443307a85ad9188227d23d036d42ca5a",260201,4223,"a269061d29cf23d99542c655a1c58658",1)
+,("aacid__upload_records_motw_shc_2025_10__20251027T074300Z__73594__Pw29sr3spvn4UtBC4FjiGc","73594","c62214e64c9f6f6303de44f26a2e97f3",548642,9613,"a9f281a723dc010178d904f0f534ae35",0)
 ,("aacid__upload_records_shuge__20240627T213054Z__5980648__6B7gDLnkfbzU27NVeJYBwv","5980648","2f405d352eff293ba60bd96ca3fff473",41144,5104,"1583ec6303a08080104bf01cedb233ce",0)
 ,("aacid__upload_records_shuge__20240627T213054Z__5980655__NFBNhnMArqWeyhAugSAHZc","5980655","66eb7a96e476713cc147febd57ab9e27",32936,8208,"043e2000398046b72d9bf339a143549a",0)
 ,("aacid__upload_records_shukui_net_cdl__20241216T132020Z__812751__FdYNQdMLsRzFnDpckAjxN7","812751","954b30aaefe5cdfd6a86f0d5b2566df9",386808,13971,"32e3754c3b5849abef23836974121d0f",0)

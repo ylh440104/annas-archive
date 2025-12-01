@@ -14,7 +14,7 @@ rows = 4
 
 [`allthethings`.`aarecords_all_md5`]
 real_table_name=aarecords_all_md5
-rows = 506
+rows = 507
 
 [`allthethings`.`aarecords_codes_airitibooks_without_id`]
 real_table_name=aarecords_codes_airitibooks_without_id
@@ -142,7 +142,15 @@ rows = 186
 
 [`allthethings`.`aarecords_codes_main_without_id`]
 real_table_name=aarecords_codes_main_without_id
-rows = 8396
+rows = 8410
+
+[`allthethings`.`aarecords_codes_motw_for_lookup`]
+real_table_name=aarecords_codes_motw_for_lookup
+rows = 0
+
+[`allthethings`.`aarecords_codes_motw_without_id`]
+real_table_name=aarecords_codes_motw_without_id
+rows = 12
 
 [`allthethings`.`aarecords_codes_nexusstc_without_id`]
 real_table_name=aarecords_codes_nexusstc_without_id
@@ -170,7 +178,7 @@ rows = 1323
 
 [`allthethings`.`aarecords_codes_prefixes`]
 real_table_name=aarecords_codes_prefixes
-rows = 170
+rows = 172
 
 [`allthethings`.`aarecords_codes_ptpress_for_lookup`]
 real_table_name=aarecords_codes_ptpress_for_lookup
@@ -230,7 +238,7 @@ rows = 33
 
 [`allthethings`.`aarecords_codes`]
 real_table_name=aarecords_codes
-rows = 89122
+rows = 89148
 
 [`allthethings`.`annas_archive_meta__aacid__airitibooks_records`]
 real_table_name=annas_archive_meta__aacid__airitibooks_records
@@ -316,6 +324,10 @@ rows = 16
 real_table_name=annas_archive_meta__aacid__magzdb_records
 rows = 20
 
+[`allthethings`.`annas_archive_meta__aacid__motw_records`]
+real_table_name=annas_archive_meta__aacid__motw_records
+rows = 2
+
 [`allthethings`.`annas_archive_meta__aacid__nexusstc_records__multiple_md5`]
 real_table_name=annas_archive_meta__aacid__nexusstc_records__multiple_md5
 rows = 10
@@ -354,11 +366,11 @@ rows = 1
 
 [`allthethings`.`annas_archive_meta__aacid__upload_files`]
 real_table_name=annas_archive_meta__aacid__upload_files
-rows = 52
+rows = 53
 
 [`allthethings`.`annas_archive_meta__aacid__upload_records`]
 real_table_name=annas_archive_meta__aacid__upload_records
-rows = 61
+rows = 62
 
 [`allthethings`.`annas_archive_meta__aacid__wanfang_records`]
 real_table_name=annas_archive_meta__aacid__wanfang_records
@@ -386,11 +398,11 @@ rows = 217
 
 [`allthethings`.`annas_archive_meta_aac_filenames`]
 real_table_name=annas_archive_meta_aac_filenames
-rows = 35
+rows = 36
 
 [`allthethings`.`computed_all_md5s`]
 real_table_name=computed_all_md5s
-rows = 506
+rows = 507
 
 [`allthethings`.`isbndb_isbns`]
 real_table_name=isbndb_isbns

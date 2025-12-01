@@ -34,6 +34,7 @@ curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/trantor_recor
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/twlibrary_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/twlibrary_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/twlibrary_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/twlibrary_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/twlibrary_records.torrent
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/wanfang_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/wanfang_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/wanfang_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/wanfang_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/wanfang_records.torrent
 curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/zjjd_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/zjjd_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/zjjd_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/zjjd_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/zjjd_records.torrent
+curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/motw_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/motw_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/motw_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/motw_records.torrent || curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/motw_records.torrent
 
 
 if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_USERNAME:-}" ] || [ -z "${AAC_SFTP_PASSWORD:-}" ] || [ -z "${AAC_SFTP_REMOTE_PATH:-}" ]; then
@@ -62,6 +63,7 @@ if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_
     webtorrent --verbose download twlibrary_records.torrent || webtorrent --verbose download twlibrary_records.torrent || webtorrent --verbose download twlibrary_records.torrent
     webtorrent --verbose download wanfang_records.torrent || webtorrent --verbose download wanfang_records.torrent || webtorrent --verbose download wanfang_records.torrent
     webtorrent --verbose download zjjd_records.torrent || webtorrent --verbose download zjjd_records.torrent || webtorrent --verbose download zjjd_records.torrent
+    webtorrent --verbose download motw_records.torrent || webtorrent --verbose download motw_records.torrent || webtorrent --verbose download motw_records.torrent
 else
     echo "Environment variables are set, attempting to copy files via rclone."
     touch files_to_include.txt
@@ -89,6 +91,7 @@ else
     webtorrent info twlibrary_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info wanfang_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info zjjd_records.torrent | jq -r '.files[].path' >> files_to_include.txt
+    webtorrent info motw_records.torrent | jq -r '.files[].path' >> files_to_include.txt
 
     # Obscure the SFTP password
     SFTP_PASS_OBSCURED=$(rclone obscure "${AAC_SFTP_PASSWORD}")

@@ -31,3 +31,4 @@ cp -n annas_archive_meta__aacid__trantor_records*.jsonl.seekable.zst /file-data/
 cp -n annas_archive_meta__aacid__twlibrary_records*.jsonl.seekable.zst /file-data/
 cp -n annas_archive_meta__aacid__wanfang_records*.jsonl.seekable.zst /file-data/
 cp -n annas_archive_meta__aacid__zjjd_records*.jsonl.seekable.zst /file-data/
+cp -n annas_archive_meta__aacid__motw_records*.jsonl.seekable.zst /file-data/

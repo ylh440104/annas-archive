@@ -704,6 +704,11 @@ def datasets_wanfang_page():
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def datasets_zjjd_page():
     return redirect("/datasets/other_metadata", code=302)
+@page.get("/datasets/motw")
+@page.get("/datasets/motw/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def datasets_motw_page():
+    return redirect("/datasets/other_metadata", code=302)
 
 @page.get("/datasets/hathi")
 @page.get("/datasets/hathi/")
@@ -2034,8 +2039,11 @@ def get_lgrsnf_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', (lgrs_book_dict['locator'] or '').strip()).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
+        filepath = (lgrs_book_dict['locator'] or '').strip()
+        if (filepath != '') and (lgrs_book_dict['file_unified_data']['extension_best'] != '') and (not filepath.lower().endswith('.' + lgrs_book_dict['file_unified_data']['extension_best'])):
+            filepath += '.' + lgrs_book_dict['file_unified_data']['extension_best']
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', filepath).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
         lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
@@ -2147,8 +2155,11 @@ def get_lgrsfic_book_dicts(session, key, values):
         }
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', (lgrs_book_dict['locator'] or '').strip()).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
+        filepath = (lgrs_book_dict['locator'] or '').strip()
+        if (filepath != '') and (lgrs_book_dict['file_unified_data']['extension_best'] != '') and (not filepath.lower().endswith('.' + lgrs_book_dict['file_unified_data']['extension_best'])):
+            filepath += '.' + lgrs_book_dict['file_unified_data']['extension_best']
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', filepath).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
         lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
         lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
         lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
@@ -2473,8 +2484,13 @@ def get_lgli_file_dicts(session, key, values):
         if lgli_file_dict['magz_id'] > 0:
             allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_magz_id', lgli_file_dict['magz_id'])
 
+        lgli_file_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        lgli_file_dict['file_unified_data']['extension_best'] = (lgli_file_dict.get('extension') or '').strip().lower()
+        locator_filepath = (lgli_file_dict['locator'] or '').strip()
+        if (locator_filepath != '') and (lgli_file_dict['file_unified_data']['extension_best'] != '') and (not locator_filepath.lower().endswith('.' + lgli_file_dict['file_unified_data']['extension_best'])):
+            locator_filepath += '.' + lgli_file_dict['file_unified_data']['extension_best']
         for filepath in list(filter(len, [
-                    *[allthethings.utils.prefix_filepath('lgli', (lgli_file_dict['locator'] or '').strip())],
+                    *[allthethings.utils.prefix_filepath('lgli', locator_filepath)],
                     *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
                 ])):
             allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
@@ -2617,8 +2633,6 @@ def get_lgli_file_dicts(session, key, values):
 
         lgli_file_dict['editions'] = lgli_file_dict['editions_all'][0:5]
 
-        lgli_file_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        lgli_file_dict['file_unified_data']['extension_best'] = (lgli_file_dict.get('extension') or '').strip().lower()
         lgli_file_dict['file_unified_data']['filesize_best'] = lgli_file_dict.get('filesize') or 0
         
         lgli_file_dict['file_unified_data']['title_best'] = (lgli_file_dict['editions'][0]['title'] or '').strip() if len(lgli_file_dict['editions']) == 1 else ''
@@ -7437,7 +7451,7 @@ def get_aac_zjjd_book_dicts(session, key, values):
             aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('pdf')
         if (probationEpubUrl_stripped := (aac_record['metadata'].get('probationEpubUrl') or '').strip()) != '':
             allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', probationEpubUrl_stripped.rsplit('/', 1)[-1]))
-            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')            
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')
         aac_zjjd_book_dict['file_unified_data']['extension_best'] = next(iter(aac_zjjd_book_dict['file_unified_data']['extension_additional']), '')
 
         aac_zjjd_book_dict['file_unified_data']['language_codes'] = ['zh']
@@ -7445,6 +7459,58 @@ def get_aac_zjjd_book_dicts(session, key, values):
         
         aac_zjjd_book_dicts.append(aac_zjjd_book_dict)
     return aac_zjjd_book_dicts
+
+def get_aac_motw_book_dicts(session, key, values):
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'motw_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__motw_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_motw_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_motw_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'motw_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_motw_book_dicts = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_motw_book_dict = {
+            "requested_func": "get_aac_motw_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/motw/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_motw_book_dicts/{key}/{primary_id}.json.html",
+            "motw_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_motw_book_dict["file_unified_data"]["added_date_unified"]["date_motw_meta_scrape"] = '2025-02-18'
+
+        allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'motw', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['title_best'] = title_stripped
+        
+        aac_motw_book_dicts.append(aac_motw_book_dict)
+    return aac_motw_book_dicts
 
 
 
@@ -7750,6 +7816,7 @@ def get_aarecord_sources(aarecord):
         *(['twlibrary']            if (aarecord_id_split[0] == 'twlibrary'            and len(source_records_by_type['aac_twlibrary'])            > 0) else []),
         *(['wanfang']              if (aarecord_id_split[0] == 'wanfang'              and len(source_records_by_type['aac_wanfang'])              > 0) else []),
         *(['zjjd']                 if (aarecord_id_split[0] == 'zjjd'                 and len(source_records_by_type['aac_zjjd'])                 > 0) else []),
+        *(['motw']                 if (aarecord_id_split[0] == 'motw'                 and len(source_records_by_type['aac_motw'])                 > 0) else []),
     ]))
 
 def get_primary_source(aarecord_id_split, sources, added_date_unified):
@@ -7769,7 +7836,7 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
     for date, key in sorted_added_date_unified:
-        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_huawen_library_meta_scrape', 'date_ptpress_meta_scrape', 'date_sciencereading_meta_scrape', 'date_shukui_meta_scrape', 'date_sklib_meta_scrape', 'date_twlibrary_meta_scrape', 'date_wanfang_meta_scrape', 'date_zjjd_meta_scrape']:
+        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_huawen_library_meta_scrape', 'date_ptpress_meta_scrape', 'date_sciencereading_meta_scrape', 'date_shukui_meta_scrape', 'date_sklib_meta_scrape', 'date_twlibrary_meta_scrape', 'date_wanfang_meta_scrape', 'date_zjjd_meta_scrape', 'date_motw_meta_scrape']:
             continue
         if key == 'date_duxiu_filegen':
             return 'duxiu'
@@ -8113,6 +8180,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_twlibrary_book_dicts = {('twlibrary:' + item['twlibrary_id']): item for item in get_aac_twlibrary_book_dicts(session, 'twlibrary_id', split_ids['twlibrary'])}
     aac_wanfang_book_dicts = {('wanfang:' + item['wanfang_id']): item for item in get_aac_wanfang_book_dicts(session, 'wanfang_id', split_ids['wanfang'])}
     aac_zjjd_book_dicts = {('zjjd:' + item['zjjd_id']): item for item in get_aac_zjjd_book_dicts(session, 'zjjd_id', split_ids['zjjd'])}
+    aac_motw_book_dicts = {('motw:' + item['motw_id']): item for item in get_aac_motw_book_dicts(session, 'motw_id', split_ids['motw'])}
     aac_oclc_library_book_dicts = {('oclc_library:' + item['oclc_library']): item for item in get_aac_oclc_library_book_dicts(session, 'oclc_library', split_ids['oclc_library'])}
 
 
@@ -8245,6 +8313,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
 
         if source_record := aac_oclc_library_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_oclc_library', 'source_record': source_record, 'source_why': 'aac_oclc_library_book_dicts'})
+
+        if source_record := aac_motw_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({'source_type': 'aac_motw', 'source_record': source_record, 'source_why': 'aac_motw_book_dicts'})
 
         aarecord['file_unified_data'] = allthethings.utils.make_file_unified_data()
         allthethings.utils.add_identifier_unified(aarecord['file_unified_data'], 'aarecord_id', aarecord_id)
@@ -8842,6 +8913,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         elif aarecord_id_split[0] == 'zjjd':
             if 'date_zjjd_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
                 aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_zjjd_meta_scrape']
+        elif aarecord_id_split[0] == 'motw':
+            if 'date_motw_meta_scrape' in aarecord['file_unified_data']['added_date_unified']:
+                aarecord['file_unified_data']['added_date_best'] = aarecord['file_unified_data']['added_date_unified']['date_motw_meta_scrape']
         else:
             raise Exception(f"Unknown {aarecord_id_split[0]=}")
 
@@ -9336,6 +9410,16 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                         'oclc_library': source_record['source_record']['oclc_library'],
                     },
                 })
+            elif source_record['source_type'] == 'aac_motw':
+                aarecord['source_records'].append({
+                    **source_record,
+                    'source_record': {
+                        "requested_func": source_record['source_record']['requested_func'],
+                        "requested_key": source_record['source_record']['requested_key'],
+                        "requested_value": source_record['source_record']['requested_value'],
+                        'motw_id': source_record['source_record']['motw_id'],
+                    },
+                })
             else:
                 raise Exception(f"Unknown {source_record['source_type']=}")
 
@@ -9543,6 +9627,7 @@ def get_record_sources_mapping(display_lang):
             "wanfang": "wanfang", # TODO:TRANSLATE
             "zjjd": "zjjd", # TODO:TRANSLATE
             "oclc_library": "oclc_library", # TODO:TRANSLATE
+            "motw": "motw", # TODO:TRANSLATE
         }
 
 @functools.cache
@@ -10118,6 +10203,7 @@ def get_additional_for_aarecord(aarecord):
             "zjjd" if aarecord_id_split[0] == 'zjjd' else '', # TODO:TRANSLATE
             "CADAL Book Search UUID" if aarecord_id_split[0] == 'cadal_books_search_uuid' else '', # TODO:TRANSLATE
             "oclc_library" if aarecord_id_split[0] == 'oclc_library' else '', # TODO:TRANSLATE
+            "motw" if aarecord_id_split[0] == 'motw' else '', # TODO:TRANSLATE
         ]),
         'filename': additional['original_filename_best'],
         'original_filename_additional': additional['original_filename_additional'][0:5],
@@ -10418,6 +10504,12 @@ def zjjd_page(zjjd_id):
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def oclc_library_page(oclc_library):
     return render_aarecord(f"oclc_library:{oclc_library}")
+
+@page.get("/motw/<string:motw_id>")
+@page.get("/motw/<string:motw_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def motw_page(motw_id):
+    return render_aarecord(f"motw:{motw_id}")
 
 
 VIEWER_SUPPORTED_EXTENSIONS = {
@@ -10752,6 +10844,8 @@ def db_source_record_json(raw_path):
             result_dicts = get_aac_wanfang_book_dicts(session, path_key, [path_id])
         elif path_func == 'get_aac_zjjd_book_dicts':
             result_dicts = get_aac_zjjd_book_dicts(session, path_key, [path_id])
+        elif path_func == 'get_aac_motw_book_dicts':
+            result_dicts = get_aac_motw_book_dicts(session, path_key, [path_id])
         else:
             return render_db_page(request, '{"error":"Unknown path"}', 404)
         if len(result_dicts) == 0:

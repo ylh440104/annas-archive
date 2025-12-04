@@ -8552,7 +8552,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[code_full]:
             if len(edsebk_dicts) > 10:
                 print(f"WARNING: {len(edsebk_dicts)=} > 10 for {aarecord_id=}")
-            for edsebk_dict in edsebk_dicts[0:10]: # Just a precaution.
+            for edsebk_dict in edsebk_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['edsebk_id'] == edsebk_dict['edsebk_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_edsebk']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_edsebk', 'source_record': edsebk_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_edsebk_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
@@ -8581,21 +8581,23 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxius_nontransitive_meta_only', 'source_record': duxiu_dict, 'source_why': f"get_duxiu_dicts('cadal_ssno') -- transitive_codes[{('cadal_ssno', duxiu_dict['cadal_ssno'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('cadal_ssno', duxiu_dict['cadal_ssno']))])}"})
     for code_full, duxiu_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_duxiu_ssid_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
         for aarecord_id in transitive_codes[code_full]:
-            if len(duxiu_dicts) > 10:
-                print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
-            for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
+            # if len(duxiu_dicts) > 10:
+            #     sample_duxiu_dicts = [{'requested_key': duxiu_dict['requested_key'], 'requested_value': duxiu_dict['requested_value']} for duxiu_dict in duxiu_dicts]
+            #     print(f"WARNING aarecords_codes_duxiu_ssid_for_lookup: {len(duxiu_dicts)=} > 10 for {aarecord_id=} {code_full=} {sample_duxiu_dicts[0:15]=}")
+            for duxiu_book_dict in duxiu_dicts[0:3]: # Common enough to limit it.
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_duxiu_ssid_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     for code_full, duxiu_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_cadal_ssno_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
         for aarecord_id in transitive_codes[code_full]:
-            if len(duxiu_dicts) > 10:
-                print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
-            for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
+            # if len(duxiu_dicts) > 10:
+            #     sample_duxiu_dicts = [{'requested_key': duxiu_dict['requested_key'], 'requested_value': duxiu_dict['requested_value']} for duxiu_dict in duxiu_dicts]
+            #     print(f"WARNING aarecords_codes_cadal_ssno_for_lookup: {len(duxiu_dicts)=} > 10 for {aarecord_id=} {code_full=} {sample_duxiu_dicts[0:15]=}")
+            for duxiu_book_dict in duxiu_dicts[0:3]: # Common enough to limit it.
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_cadal_ssno_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     for code_full, trantor_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_trantor_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['sha256']]).items():
         for aarecord_id in transitive_codes[code_full]:
             if len(trantor_book_dicts) > 10:
                 print(f"WARNING: {len(trantor_book_dicts)=} > 10 for {aarecord_id=}")
-            for trantor_book_dict in trantor_book_dicts[0:10]: # Just a precaution.
+            for trantor_book_dict in trantor_book_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['trantor_id'] == trantor_book_dict['trantor_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_trantor']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_trantor', 'source_record': trantor_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_trantor_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
@@ -8621,7 +8623,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[code_full]:
             if len(czech_oo42hcks_book_dicts) > 10:
                 print(f"WARNING: {len(czech_oo42hcks_book_dicts)=} > 10 for {aarecord_id=}")
-            for czech_oo42hcks_book_dict in czech_oo42hcks_book_dicts[0:10]: # Just a precaution.
+            for czech_oo42hcks_book_dict in czech_oo42hcks_book_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['czech_oo42hcks_id'] == czech_oo42hcks_book_dict['czech_oo42hcks_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_czech_oo42hcks']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_czech_oo42hcks', 'source_record': czech_oo42hcks_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_czech_oo42hcks_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
@@ -8629,7 +8631,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[code_full]:
             if len(cerlalc_book_dicts) > 10:
                 print(f"WARNING: {len(cerlalc_book_dicts)=} > 10 for {aarecord_id=}")
-            for cerlalc_book_dict in cerlalc_book_dicts[0:10]: # Just a precaution.
+            for cerlalc_book_dict in cerlalc_book_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['cerlalc_id'] == cerlalc_book_dict['cerlalc_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_cerlalc']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_cerlalc', 'source_record': cerlalc_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_cerlalc_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
@@ -8656,7 +8658,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[code_full]:
             if len(bloomsbury_book_dicts) > 10:
                 print(f"WARNING: {len(bloomsbury_book_dicts)=} > 10 for {aarecord_id=}")
-            for bloomsbury_book_dict in bloomsbury_book_dicts[0:10]: # Just a precaution.
+            for bloomsbury_book_dict in bloomsbury_book_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['bloomsbury_id'] == bloomsbury_book_dict['bloomsbury_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_bloomsbury']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_bloomsbury', 'source_record': bloomsbury_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_bloomsbury_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
@@ -8664,7 +8666,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[code_full]:
             if len(kulturpass_book_dicts) > 10:
                 print(f"WARNING: {len(kulturpass_book_dicts)=} > 10 for {aarecord_id=}")
-            for kulturpass_book_dict in kulturpass_book_dicts[0:10]: # Just a precaution.
+            for kulturpass_book_dict in kulturpass_book_dicts[0:3]: # Just a precaution.
                 if any([source_record['source_record']['kulturpass_id'] == kulturpass_book_dict['kulturpass_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_kulturpass']):
                     continue
                 source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'aac_kulturpass', 'source_record': kulturpass_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_kulturpass_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})

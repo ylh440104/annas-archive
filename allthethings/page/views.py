@@ -8577,13 +8577,13 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if len(duxiu_dicts) > 10:
                 print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
             for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
-                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_duxiu_ssid_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_duxiu_ssid_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     for code_full, duxiu_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_cadal_ssno_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['isbn13']]).items():
         for aarecord_id in transitive_codes[code_full]:
             if len(duxiu_dicts) > 10:
                 print(f"WARNING: {len(duxiu_dicts)=} > 10 for {aarecord_id=}")
             for duxiu_book_dict in duxiu_dicts[0:10]: # Just a precaution.
-                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_cadal_ssno_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
+                source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'duxiu', 'source_record': duxiu_book_dict, 'source_why': f"get_transitive_lookup_dicts('aarecords_codes_cadal_ssno_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(code_full)])}"})
     for code_full, trantor_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_trantor_for_lookup", [code for code in transitive_codes.keys() if code[0] in ['sha256']]).items():
         for aarecord_id in transitive_codes[code_full]:
             if len(trantor_book_dicts) > 10:

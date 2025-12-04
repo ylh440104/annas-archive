@@ -1368,7 +1368,7 @@ def get_aac_zlib3_book_dicts(session, key, values):
             'no-category' if category_name is None else category_name,
             aac_zlib3_book_dict['file_unified_data']['author_best'],
             aac_zlib3_book_dict['file_unified_data']['title_best'] + '_' + str(aac_zlib3_book_dict['zlibrary_id']) + '.' + aac_zlib3_book_dict['file_unified_data']['extension_best'],
-        ]))))
+        ]))).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         aac_zlib3_book_dict['raw_aac'] = raw_aac
 

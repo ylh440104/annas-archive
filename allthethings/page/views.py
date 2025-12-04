@@ -4419,14 +4419,18 @@ def get_aac_upload_book_dicts(session, key, values):
                 if len(edition_varia_normalized) > 0:
                     aac_upload_book_dict['file_unified_data']['edition_varia_additional'].append(', '.join(edition_varia_normalized))
 
+        for file in aac_upload_book_dict['files']:
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', file['aacid'])
+
+            upload_file_date = datetime.datetime.strptime(file['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+            aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_file'] = min(upload_file_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_file') or upload_file_date)
+
         for record in aac_upload_book_dict['records']:
             if 'filesize' not in record['metadata']:
                 print(f"WARNING: filesize missing in aac_upload_record: {record=}")
                 continue
 
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', record['aacid'])
-            for file in aac_upload_book_dict['files']:
-                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', file['aacid'])
 
             subcollection = record['aacid'].split('__')[1].removeprefix('upload_records_')
             aac_upload_book_dict['aa_upload_derived']['subcollection_multiple'].append(subcollection)
@@ -7875,8 +7879,6 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
     # Only set a primary source for files that are md5s which we actually have.
     if aarecord_id_split[0] != 'md5':
         return None
-    if sources in [['nexusstc'], ['magzdb']]:
-        return None
 
     if 'hathi' in sources:
         return 'hathi'
@@ -7884,6 +7886,9 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
         return 'scihub'
     if 'magzdb' in sources:
         return 'magzdb'
+
+    if 'date_upload_file' in added_date_unified:
+        return 'upload'
 
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
@@ -7900,11 +7905,13 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
             return 'lgrs'
         if key == 'date_lgrsnf_source':
             return 'lgrs'
-        if key == 'date_upload_record':
-            return 'upload'
         if key == 'date_zlib_source':
             return 'zlib'
         raise Exception(f"Unexpected key in get_primary_source: {aarecord_id_split=} {key=} {sources=} {sorted_added_date_unified=}")
+
+    if 'nexusstc' in sources:
+        return 'nexusstc'
+
     raise Exception(f"No primary source found in get_primary_source: {aarecord_id_split=} {sources=} {sorted_added_date_unified=}")
 
 # Dummy translation to keep this msgid around. TODO: fix see below.

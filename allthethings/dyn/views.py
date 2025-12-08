@@ -117,17 +117,22 @@ def api_md5_fast_download():
     if len(aarecords) == 0:
         return api_md5_fast_download_get_json(None, { "error": "Record not found" }), 404, {'Content-Type': 'text/json; charset=utf-8'}
     aarecord = aarecords[0]
-    try:
-        domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
-        path_info = aarecord['additional']['partner_url_paths'][path_index]
-    except Exception:
-        return api_md5_fast_download_get_json(None, { "error": "Invalid domain_index or path_index" }), 400, {'Content-Type': 'text/json; charset=utf-8'}
-    url = ('https://' if not domain.startswith('http://') else '') + domain + '/' + allthethings.utils.make_anon_download_uri(False, 20000, path_info['path'], aarecord['additional']['filename'], domain)
 
     with Session(mariapersist_engine) as mariapersist_session:
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if account_fast_download_info is None:
             return api_md5_fast_download_get_json(None, { "error": "Not a member" }), 403, {'Content-Type': 'text/json; charset=utf-8'}
+
+        try:
+            if account_fast_download_info['downloads_done_today'] > 800:
+                domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+            else:
+                domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+            path_info = aarecord['additional']['partner_url_paths'][path_index]
+        except Exception:
+            return api_md5_fast_download_get_json(None, { "error": "Invalid domain_index or path_index" }), 400, {'Content-Type': 'text/json; charset=utf-8'}
+
+        url = ('https://' if not domain.startswith('http://') else '') + domain + '/' + allthethings.utils.make_anon_download_uri(False, 20000, path_info['path'], aarecord['additional']['filename'], domain)
 
         if canonical_md5 not in account_fast_download_info['recently_downloaded_md5s']:
             if account_fast_download_info['downloads_left'] <= 0:
@@ -142,6 +147,7 @@ def api_md5_fast_download():
             "downloads_left": account_fast_download_info['downloads_left'],
             "downloads_per_day": account_fast_download_info['downloads_per_day'],
             "recently_downloaded_md5s": account_fast_download_info['recently_downloaded_md5s'],
+            "downloads_done_today": account_fast_download_info['downloads_done_today'],
         },
     }), {'Content-Type': 'text/json; charset=utf-8'}
 

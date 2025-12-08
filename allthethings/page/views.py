@@ -7232,7 +7232,8 @@ def get_aac_twlibrary_book_dicts(session, key, values):
 
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_mlid', aac_record['metadata']["mlid"])
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_book_id', aac_record['metadata']["book_id"])
-        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_index_id', aac_record['metadata']["index_id"])
+        if aac_record['metadata']["index_id"] is not None:
+            allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_index_id', aac_record['metadata']["index_id"])
         allthethings.utils.add_classification_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_class', metadata_json.get('四部類目') or '') # Classification
 
         if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
@@ -7893,7 +7894,7 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
     sorted_added_date_unified = [(date, key) for key, date in added_date_unified.items()]
     sorted_added_date_unified.sort()
     for date, key in sorted_added_date_unified:
-        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_huawen_library_meta_scrape', 'date_ptpress_meta_scrape', 'date_sciencereading_meta_scrape', 'date_shukui_meta_scrape', 'date_sklib_meta_scrape', 'date_twlibrary_meta_scrape', 'date_wanfang_meta_scrape', 'date_zjjd_meta_scrape', 'date_motw_meta_scrape']:
+        if key in ['date_duxiu_meta_scrape','date_file_created','date_ia_record_scrape','date_ia_source','date_isbndb_scrape','date_oclc_scrape','date_ol_source','date_cerlalc_meta_scrape','date_czech_oo42hcks_meta_scrape','date_gbooks_meta_scrape','date_goodreads_meta_scrape','date_isbngrp_meta_scrape','date_libby_meta_scrape','date_rgb_meta_scrape','date_trantor_meta_scrape','date_hathi_source', 'date_edsebk_meta_scrape', 'date_nexusstc_source_issued_at', 'date_nexusstc_source_update', 'date_airitibooks_meta_scrape', 'date_bloomsbury_meta_scrape', 'date_chinese_architecture_meta_scrape', 'date_hentai_meta_scrape', 'date_kulturpass_meta_scrape', 'date_huawen_library_meta_scrape', 'date_ptpress_meta_scrape', 'date_sciencereading_meta_scrape', 'date_shukui_meta_scrape', 'date_sklib_meta_scrape', 'date_twlibrary_meta_scrape', 'date_wanfang_meta_scrape', 'date_zjjd_meta_scrape', 'date_motw_meta_scrape', 'date_upload_record']:
             continue
         if key == 'date_duxiu_filegen':
             return 'duxiu'
@@ -10996,7 +10997,10 @@ def md5_fast_download(md5_input, path_index, domain_index):
                 return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=md5_input), 404
             aarecord = aarecords[0]
             try:
-                domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+                if account_fast_download_info['downloads_done_today'] > 800:
+                    domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+                else:
+                    domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
                 path_info = aarecord['additional']['partner_url_paths'][path_index]
             except Exception:
                 return redirect(f"/md5/{md5_input}", code=302)

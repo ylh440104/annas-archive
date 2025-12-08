@@ -37,8 +37,8 @@ from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_U
 
 FEATURE_FLAGS = {}
 
-# FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'wbsg8v.xyz', 'momot.rs'] if x is not None]
-FAST_DOWNLOAD_DOMAINS = [x for x in [FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg6.org', 'http://45.3.63.27:6060', 'http://45.151.91.208:6060', 'http://185.100.87.209:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None]
+FAST_DOWNLOAD_DOMAINS = [x for x in ['asuycdg6.org', 'http://45.3.63.27:6060', FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'http://185.100.87.209:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS2 = [x for x in ['asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'http://185.100.87.209:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
 NGINX_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
     "http://93.123.118.11:6060": "b4mcx2ml.net",
@@ -47,20 +47,20 @@ NGINX_DOMAIN_MAP = {
     "http://45.3.63.27:6060": "asuycdg6.org",
     "http://45.3.63.28:6060": "wbsg8v.xyz",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False] # KEEP SAME LENGTH
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False] # KEEP SAME LENGTH (2)
 def download_variant(data_ip):
     return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder='big', signed=False)) % 2
 def get_slow_download_domains(data_ip, domain_index):
     # if download_variant(data_ip) == 0:
-    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
+    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
-    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH
-    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH
+    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
+    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH
+        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
     else:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH
+        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
 SCIDB_SLOW_DOWNLOAD_DOMAINS = ['b4mcx2ml.net']
 SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else 'momot.rs']
 
@@ -322,6 +322,7 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:958c55fb84f2d07aaf0168c5652d9886",
     "md5:9be591a696de93285415464447da9f68",
     "md5:61db106e3a7008f0ff01c6e98df62c06",
+    "md5:05b903a4a5e8f863306ba337e95d08d9",
 ]
 
 DB_EXAMPLE_PAGES = [
@@ -969,15 +970,26 @@ MEMBERSHIP_METHOD_MINIMUM_CENTS_USD = {
     "ccexp": 99999999,
 }
 MEMBERSHIP_METHOD_MAXIMUM_CENTS_NATIVE = {
-    "payment1b_alipay": 100000,
-    "payment1b_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
-    "payment1b_wechat": 100000,
-    "payment1c_alipay": 100000,
-    "payment1c_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
-    "payment1c_wechat": 100000,
-    "payment1d_alipay": 100000,
-    "payment1d_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
-    "payment1d_wechat": 100000,
+    # Can actually do 100000 for all of these, but we don't want to incur fees for high donations in RMB.
+    # "payment1b_alipay": 100000,
+    # "payment1b_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    # "payment1b_wechat": 100000,
+    # "payment1c_alipay": 100000,
+    # "payment1c_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    # "payment1c_wechat": 100000,
+    # "payment1d_alipay": 100000,
+    # "payment1d_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    # "payment1d_wechat": 100000,
+    "payment1b_alipay": 70000,
+    "payment1b_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment1b_wechat": 70000,
+    "payment1c_alipay": 70000,
+    "payment1c_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment1c_wechat": 70000,
+    "payment1d_alipay": 70000,
+    "payment1d_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment1d_wechat": 70000,
+
     # "payment3a": 500000,
     # "payment3a_cc": round(500000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
     "payment3a": 50000,
@@ -1059,23 +1071,26 @@ def get_account_fast_download_info(mariapersist_session, account_id):
         bonus_downloads = MEMBERSHIP_MAX_BONUS_DOWNLOADS
     downloads_per_day += bonus_downloads
 
-    downloads_left = downloads_per_day
+    hours_window = 24
+    if downloads_per_day < 500: # More leeway for smaller accounts, so people are less likely to get confused
+        hours_window = 18
+
     cursor.execute("SELECT COUNT(md5) FROM mariapersist_fast_download_access "
                    "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
                    "LIMIT 1",
-                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=18), 'account_id': account_id })
-    downloads_left -= fetch_one_field(cursor) or 0
+                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), 'account_id': account_id })
+    downloads_done_today = fetch_one_field(cursor) or 0
 
     cursor.execute("SELECT md5 FROM mariapersist_fast_download_access "
                    "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
                    "ORDER BY timestamp DESC "
                    "LIMIT 10000",
-                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=18), 'account_id': account_id })
+                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), 'account_id': account_id })
     recently_downloaded_md5s = [md5.hex() for md5 in fetch_scalars(cursor)]
 
     max_tier = str(max([int(membership['membership_tier']) for membership in memberships]))
 
-    return { 'downloads_left': max(0, downloads_left), 'recently_downloaded_md5s': recently_downloaded_md5s, 'downloads_per_day': downloads_per_day, 'telegram_url': MEMBERSHIP_TELEGRAM_URL[max_tier] }
+    return { 'downloads_left': max(0, downloads_per_day - downloads_done_today), 'recently_downloaded_md5s': recently_downloaded_md5s, 'downloads_per_day': downloads_per_day, 'telegram_url': MEMBERSHIP_TELEGRAM_URL[max_tier], 'downloads_done_today': downloads_done_today }
 
 def validate_ref_id(ref_id):
     if not ref_id:
@@ -2185,7 +2200,11 @@ def add_identifier_unified(output_dict, name, value):
     if len(value) == 0:
         return
     if name == 'duxiu_dxid':
-        value = str(int(value))
+        try:
+            value = str(int(value))
+        except:
+            print(f"Warning: malformed duxiu_dxid: {value}")
+            return
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
         if unified_name not in output_dict['identifiers_unified']:

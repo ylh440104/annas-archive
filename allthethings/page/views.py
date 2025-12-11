@@ -4397,7 +4397,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 try:
                     opf_xml_dict = xmltodict.parse(opf_xml)
                 except:
-                    print(f"WARNING: opf_xml_dict couldn't be parsed in get_aac_upload_book_dicts: {metadata_opf_upload_record['aacid']=} {serialized_file['filename']=}")
+                    if not serialized_file['filename'].startswith('badco/'): # Known warnings
+                        print(f"WARNING: opf_xml_dict couldn't be parsed in get_aac_upload_book_dicts: {metadata_opf_upload_record['aacid']=} {serialized_file['filename']=}")
                     continue
                 opf_xml_dict_meta = opf_xml_dict['package']['metadata']
 

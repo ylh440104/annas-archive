@@ -103,6 +103,8 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     # Bad/corrupted files
     "md5:66ae173a13618676eab9d717b9c89bee",
     "md5:f9b8e754eb0c1b506210b9098714cc47",
+    "md5:f23501a25cfa99772b5d5e3452936fe1",
+    "md5:8323739c166a9ce4ed003bd7a35bd379",
 
     # HathiTrust deletions (no matching record)
     "md5:fbc6ecb25c78bcb62dca6a03ba550ea0",
@@ -2025,6 +2027,7 @@ OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING = {
     'abebooks,de': 'abebooks.de',
     'amazon': 'asin',
     'amazon.ca_asin': 'asin',
+    'amazon.co.jp': 'asin',
     'amazon.co.jp_asin': 'asin',
     'amazon.co.uk_asin': 'asin',
     'amazon.de_asin': 'asin',
@@ -2034,7 +2037,6 @@ OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING = {
     'british_library': 'bl',
     'british_national_bibliography': 'bnb',
     'depósito_legal_n.a.': 'depósito_legal',
-    'doi': 'doi', # TODO: Do reverse lookup based on this.
     'gallica_(bnf)': 'bibliothèque_nationale_de_france',
     'google': 'gbooks',
     'harvard_university_library': 'harvard',
@@ -2042,11 +2044,15 @@ OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING = {
     'isbn_13': 'isbn13',
     'isfdb': 'isfdbpubideditions',
     'lccn_permalink': 'lccn',
+    'lccn_permalink:': 'lccn',
     'library_of_congress': 'lccn',
     'library_of_congress_catalog_no.': 'lccn',
     'library_of_congress_catalogue_number': 'lccn',
     'national_diet_library,_japan': 'ndl',
     'oclc_numbers': 'oclc',
+    'national_library_of_australia': 'nla',
+    'smashwords.com': 'smashwords_book_download',
+    "deutsche_nationalbibliothek_(urn:nbn)": "dnb",
     **{key: key for key in UNIFIED_IDENTIFIERS.keys()},
     # Plus more added below!
 }
@@ -2088,7 +2094,6 @@ OPENLIB_LABELS = {
     "depósito_legal": "Depósito Legal",
     "digital_library_pomerania": "Pomerania",
     "discovereads": "Discovereads",
-    "dnb": "DNB",
     "dominican_institute_for_oriental_studies_library": "Al Kindi",
     "etsc": "ETSC",
     "fennica": "Fennica",
@@ -2104,7 +2109,6 @@ OPENLIB_LABELS = {
     "ilmiolibro": "Ilmiolibro",
     "inducks": "INDUCKS",
     "infosoup": "Infosoup",
-    "issn": "ISSN",
     "istc": "ISTC",
     "lccn": "LCCN",
     "learnawesome": "LearnAwesome",
@@ -2141,6 +2145,10 @@ OPENLIB_LABELS = {
     "wikisource": "Wikisource",
     "yakaboo": "Yakaboo",
     "zdb-id": "ZDB-ID",
+    "kindle.com": "Kindle.com",
+    "apple_ibook_store": "Apple iBook Store",
+    "create_space": "CreateSpace",
+    "flipkart": "Flipkart",
 }
 # Retrieved from https://openlibrary.org/config/edition.json on 2023-07-02
 ol_edition_json = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + '/page/ol_edition.json').read())
@@ -2203,7 +2211,8 @@ def add_identifier_unified(output_dict, name, value):
         try:
             value = str(int(value))
         except:
-            print(f"Warning: malformed duxiu_dxid: {value}")
+            if value not in ['rzt.sslibrary']: # Known bad values
+                print(f"Warning: malformed duxiu_dxid: {value}")
             return
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:

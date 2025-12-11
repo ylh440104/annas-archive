@@ -543,7 +543,7 @@ def referrals_page():
 
         return render_template(
             "account/referrals.html",
-            header_active="account",
+            header_active="account/referrals",
             earnings_by_day=[{"day": day, "earnings": babel.numbers.format_currency(earnings, 'USD', locale=get_locale()) } for day, earnings in earnings_by_day.items()],
             counts_by_day=counts_by_day,
             account_id=account_id,

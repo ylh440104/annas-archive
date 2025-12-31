@@ -37,8 +37,8 @@ from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_U
 
 FEATURE_FLAGS = {}
 
-FAST_DOWNLOAD_DOMAINS = [x for x in ['asuycdg6.org', 'http://45.3.63.27:6060', FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'http://185.100.87.209:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
-FAST_DOWNLOAD_DOMAINS2 = [x for x in ['asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'http://185.100.87.209:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS = [x for x in ['asuycdg6.org', 'http://45.3.63.27:6060', FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS2 = [x for x in ['asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
 NGINX_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
     "http://93.123.118.11:6060": "b4mcx2ml.net",
@@ -55,12 +55,12 @@ def get_slow_download_domains(data_ip, domain_index):
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
+    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'][domain_index] # KEEP SAME LENGTH (2)
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
+        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH (2)
     else:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'http://185.100.87.209:6060'][domain_index] # KEEP SAME LENGTH (2)
+        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH (2)
 SCIDB_SLOW_DOWNLOAD_DOMAINS = ['b4mcx2ml.net']
 SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else 'momot.rs']
 

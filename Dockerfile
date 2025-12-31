@@ -37,7 +37,7 @@ FROM --platform=linux/amd64 python:3.10.5-slim-bullseye AS app
 WORKDIR /app
 
 RUN sed -i -e's/ main/ main contrib non-free archive stretch /g' /etc/apt/sources.list
-RUN apt-get update && apt-get install -y build-essential curl libpq-dev python3-dev default-libmysqlclient-dev aria2 unrar unzip p7zip curl python3 python3-pip ctorrent mariadb-client pv rclone gcc g++ make wget git cmake ca-certificates curl gnupg sshpass p7zip-full p7zip-rar libatomic1 libglib2.0-0 pigz parallel shellcheck jq libpcre2-dev
+RUN apt-get update && apt-get install -y build-essential curl libpq-dev python3-dev default-libmysqlclient-dev aria2 unrar unzip p7zip curl python3 python3-pip ctorrent mariadb-client pv rclone gcc g++ make wget git cmake ca-certificates curl gnupg sshpass p7zip-full p7zip-rar libatomic1 libglib2.0-0 pigz parallel shellcheck jq libpcre2-dev imagemagick
 
 # https://github.com/nodesource/distributions
 RUN mkdir -p /etc/apt/keyrings
@@ -132,8 +132,8 @@ RUN sed -i '/response = await fetch(this.#request);/a\
     if (!response.ok) throw new Error(`Fetch error: ${response.statusText}`);' /public/kthoom/code/book.js
 
 # Get villain.js 
-RUN curl -L https://raw.githubusercontent.com/btzr-io/Villain/refs/heads/master/packages/villain-react/dist/villain.js --create-dirs -o /public/villainjs/villain.js
-RUN curl -L https://raw.githubusercontent.com/btzr-io/Villain/refs/heads/master/packages/villain-react/dist/style.css --create-dirs -o /public/villainjs/style.css
+RUN curl -L https://raw.githubusercontent.com/btzr-io/Villain/8af69e32c3ba617e87dcd945126c2bef517302d5/packages/villain-react/dist/villain.js --create-dirs -o /public/villainjs/villain.js
+RUN curl -L https://raw.githubusercontent.com/btzr-io/Villain/8af69e32c3ba617e87dcd945126c2bef517302d5/packages/villain-react/dist/style.css --create-dirs -o /public/villainjs/style.css
 # Get libarchive.js (villain.js dependancy)
 RUN wget https://github.com/nika-begiashvili/libarchivejs/archive/refs/tags/v1.3.0.zip -O /public/libarchive-v1.3.0.zip
 RUN rm -rf /public/libarchivejs
@@ -141,7 +141,7 @@ RUN mkdir /public/libarchivejs
 RUN unzip /public/libarchive-v1.3.0.zip -d /public/libarchivejs
 
 # Get zip.js
-# RUN curl -L https://raw.githubusercontent.com/gildas-lormeau/zip.js/refs/heads/master/dist/zip.min.js --create-dirs -o /public/zipjs/zip.min.js
+# RUN curl -L https://raw.githubusercontent.com/gildas-lormeau/zip.js/refs/tags/v2.8.11/dist/zip.min.js --create-dirs -o /public/zipjs/zip.min.js
 RUN wget https://github.com/gildas-lormeau/zip.js/archive/refs/tags/v2.7.57.zip -O /public/zipjs-v2.7.57.zip
 RUN rm -rf /public/zipjs
 RUN mkdir /public/zipjs

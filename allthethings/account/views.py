@@ -449,7 +449,7 @@ def donation_page(donation_id):
                 'amazon_ca': '.ca',
                 'amazon_de': '.de',
                 'amazon_es': '.es',
-                'amazon_au': '.com.au',
+                'amazon_au': '.com.au', # WARNING! Make sure to fix up '.au.au' resulting from this.
                 'amazon_jp': '.co.jp',
             }[donation_json['method']]
             donation_amazon_form = {

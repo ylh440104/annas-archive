@@ -59,7 +59,7 @@ ENV LD_LIBRARY_PATH=/usr/local/lib
 
 RUN npm install elasticdump@6.112.0 -g
 
-RUN wget https://github.com/mydumper/mydumper/releases/download/v0.19.4-8/mydumper_0.19.4-8.bullseye_amd64.deb
+RUN wget https://github.com/mydumper/mydumper/releases/download/v0.19.3-3/mydumper_0.19.3-3.bullseye_amd64.deb
 RUN dpkg -i mydumper_*.deb
 
 RUN rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man

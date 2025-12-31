@@ -177,7 +177,7 @@
     <a href="#" class="mt-4 js-md5-top-box-description-link text-sm" onclick="document.querySelector('.js-md5-top-box-description').classList.remove('line-clamp-[10]'); document.querySelector('.js-md5-codes-container').classList.remove('hidden'); this.parentNode.removeChild(this); event.preventDefault(); return false;">{{ gettext('page.md5.box.descr_read_more') }}</a>
   </div>
 
-  <div class="mb-4 px-6 py-3 overflow-hidden bg-white rounded-lg shadow-lg [html.aa-logged-in_&]:hidden hidden">
+  <div class="mb-4 px-6 py-3 overflow-hidden bg-white rounded-lg shadow-lg [html.aa-logged-in_&]:hidden">
     {% from 'macros/ad_box.html' import ad_box %}
     {{ ad_box() }}
   </div>

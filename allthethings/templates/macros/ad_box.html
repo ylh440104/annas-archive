@@ -1,5 +1,9 @@
 {% macro ad_box() -%}
   <div class="text-sm">
-    <a href="/faq#ads">Your ad here.</a>
+    {% if g.domain_lang_code == 'zh' %}
+      <a href="https://annahz.cc">火种VPN-永久免费使用</a> <span class="text-xs text-gray-500">广告</span>
+    {% else %}
+      <a href="/faq#ads">Your ad here.</a>
+    {% endif %}
   </div>
 {%- endmacro %}

@@ -313,6 +313,8 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:df8cff9983ca5768b76077ccf5033bd9",
     "md5:61b79e409935a09d7261575f48d44cf2",
 
+    "md5:a4fae46015f663c73b2f8e6ae4d157a1",
+
     # Unconfirmed CSAM but suspicious enough to remove (were removed from zlib)
     "md5:455e2478e64413b3634f07478a78e466",
     "md5:73578bd2f3f076097d9b3be9caea5b20",
@@ -372,7 +374,7 @@ def validate_oclc_ids(oclc_ids):
     return all([str(oclc_id).isdigit() for oclc_id in oclc_ids])
 
 def validate_duxiu_ssids(duxiu_ssids):
-    return all([str(duxiu_ssid).isdigit() for duxiu_ssid in duxiu_ssids])
+    return all([(str(duxiu_ssid).isdigit() and int(duxiu_ssid) > 0) for duxiu_ssid in duxiu_ssids])
 
 def validate_magzdb_ids(magzdb_ids):
     return all([str(magzdb_id).isdigit() for magzdb_id in magzdb_ids])
@@ -2210,6 +2212,8 @@ def add_identifier_unified(output_dict, name, value):
     if name == 'duxiu_dxid':
         try:
             value = str(int(value))
+            if value == '0':
+                raise Exception("Invalid duxiu_ssid '0'")
         except:
             if value not in ['rzt.sslibrary']: # Known bad values
                 print(f"Warning: malformed duxiu_dxid: {value}")

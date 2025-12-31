@@ -1428,13 +1428,13 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     if not any([subject_stripped.lower().endswith(suffix.lower()) for suffix in suffixes]):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong Subject: {message['Subject']}")
 
-    potential_money = re.findall(r"\n[$€£][ ]?([0123456789]+[.,][0123456789]{2})", message_body)
+    potential_money = re.findall(r"\n[$€£][ \xa0]?([0123456789]+[.,][0123456789]{2})", message_body)
     if len(potential_money) == 0:
-        potential_money = re.findall(r"\n([0123456789]+[.,][0123456789]{2})[ ]?[$€£]", message_body)
+        potential_money = re.findall(r"\n([0123456789]+[.,][0123456789]{2})[ \xa0]?[$€£]", message_body)
     if len(potential_money) == 0:
-        potential_money = re.findall(r"\n([￥][ ]?[0123456789]+,000)", message_body)
+        potential_money = re.findall(r"\n([￥][ \xa0]?[0123456789]+,000)", message_body)
     if len(potential_money) == 0:
-        potential_money = re.findall(r"\n([￥][ ]?[0123456789]+)", message_body)
+        potential_money = re.findall(r"\n([￥][ \xa0]?[0123456789]+)", message_body)
     if len(potential_money) == 0:
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with no matches for potential_money")
 

@@ -10026,7 +10026,7 @@ def get_additional_for_aarecord(aarecord):
                 additional['torrent_paths'].append({ "collection": "libgen_li_fic", "torrent_path": lglific_torrent_path, "file_level1": lglific_filename, "file_level2": "" })
 
         scimag_id = source_record['scimag_id']
-        if scimag_id > 0 and scimag_id <= 90299999: # 004_lgli_upload_hardlink.sh
+        if scimag_id > 0 and scimag_id <= 90871999: # 004_lgli_upload_hardlink.sh
             scimag_hundredthousand_dir = (scimag_id // 100000)
             scimag_thousand_dir = (scimag_id // 1000)
             scimag_filename = urllib.parse.quote(source_record['scimag_archive_path'].replace('\\', '/'))

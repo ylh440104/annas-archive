@@ -428,7 +428,7 @@
           <div class="text-center">
             <p class="mb-3 font-medium">{{ gettext('page.donation.crypto_qr_code_title') }}</p>
             <div class="inline-block p-4 bg-white border border-gray-300 rounded-lg shadow-sm">
-              <div id="qr-code-canvas" class="w-32 h-32 bg-gray-100 flex items-center justify-center">
+              <div id="qr-code-canvas" class="w-[250px] h-[250px] bg-gray-100 flex items-center justify-center">
                 <span class="text-gray-500 text-sm">Loading QR code...</span>
               </div>
             </div>
@@ -520,10 +520,13 @@
           try {
             const qrCode = new QRCode(container, {
               text: text,
-              width: 128,
-              height: 128,
+              width: 250,
+              height: 250,
+              padding: 20,
               colorDark: "#000000",
               colorLight: "#ffffff",
+              quietZone: 20,
+              quietZoneColor: "#ffffff",
               correctLevel: QRCode.CorrectLevel.H,
               dotScale: 1
             });

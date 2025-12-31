@@ -194,6 +194,13 @@
     </div> -->
   {% endif %}
 
+  {% if (aarecord_id_split[0] == 'md5') and (aarecord.file_unified_data.year_best in ['2022', '2023', '2024', '2025', '2026', '2027', '2028', '2029', '2030']) %}
+    <div class="mb-4 bg-yellow-100 p-4 rounded-lg">
+      <!-- TODO:TRANSLATE -->
+      We strongly recommend that you <strong>support the author</strong> by buying or donating on their personal website, or borrowing in your local library.
+    </div>
+  {% endif %}
+
   <div class="overflow-x-auto max-w-full">
     <div class="flex whitespace-nowrap text-black/64" role="tablist" aria-label="file tabs">
       <button class="mr-2 py-2 px-1 sm:px-4 aria-selected:px-4 aria-selected:shadow rounded-t-lg aria-selected:bg-white aria-selected:text-black aria-selected:font-bold js-md5-tab-downloads" aria-selected="true" id="md5-tab-downloads" aria-controls="md5-panel-downloads" tabindex="0">{% if aarecord_id_split[0] in ['md5','doi','nexusstc_download'] %}{{ gettext('page.md5.tabs.downloads', count='') | replace('(','') | replace(')','') }}{% elif aarecord_id_split[0] == 'ia' %}{{ gettext('page.md5.tabs.borrow', count='') | replace('(','') | replace(')','') }}{% elif aarecord.additional.is_metadata %}{{ gettext('page.md5.tabs.explore_metadata', count='') | replace('(','') | replace(')','') }}{% endif %}</button>

@@ -906,9 +906,9 @@ MEMBERSHIP_METHOD_DISCOUNTS = {
     "payment1c_alipay": 0,
     "payment1c_alipay_cc": 0,
     "payment1c_wechat": 0,
-    "payment1d_alipay": 0,
-    "payment1d_alipay_cc": 0,
-    "payment1d_wechat": 0,
+    # "payment1d_alipay": 0,
+    # "payment1d_alipay_cc": 0,
+    # "payment1d_wechat": 0,
     "payment3a": 0,
     "payment3a_cc": 0,
     "payment3b": 0,
@@ -961,9 +961,9 @@ MEMBERSHIP_METHOD_MINIMUM_CENTS_USD = {
     "payment1c_alipay": 0,
     "payment1c_alipay_cc": 0,
     "payment1c_wechat": 0,
-    "payment1d_alipay": 0,
-    "payment1d_alipay_cc": 0,
-    "payment1d_wechat": 0,
+    # "payment1d_alipay": 0,
+    # "payment1d_alipay_cc": 0,
+    # "payment1d_wechat": 0,
     "payment3a": 0,
     "payment3a_cc": 0,
     "payment3b": 0,
@@ -988,9 +988,9 @@ MEMBERSHIP_METHOD_MAXIMUM_CENTS_NATIVE = {
     "payment1c_alipay": 70000,
     "payment1c_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
     "payment1c_wechat": 70000,
-    "payment1d_alipay": 70000,
-    "payment1d_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
-    "payment1d_wechat": 70000,
+    # "payment1d_alipay": 70000,
+    # "payment1d_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    # "payment1d_wechat": 70000,
 
     # "payment3a": 500000,
     # "payment3a_cc": round(500000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
@@ -1032,9 +1032,9 @@ MEMBERSHIP_METHOD_FEES = {
     "payment1c": 0.15,
     "payment1c_alipay": 0.15,
     "payment1c_wechat": 0.15,
-    "payment1d_alipay": 0.15,
-    "payment1d_alipay_cc": 0.15,
-    "payment1d_wechat": 0.15,
+    # "payment1d_alipay": 0.15,
+    # "payment1d_alipay_cc": 0.15,
+    # "payment1d_wechat": 0.15,
     "payment2": 0.15,
     "payment2cashapp": 0.15,
     "payment2cc": 0.15,
@@ -1169,7 +1169,7 @@ def membership_costs_data(locale):
         native_currency_code = 'USD'
         cost_cents_native_currency = cost_cents_usd
         cost_cents_native_currency_no_discounts = cost_cents_usd_no_discounts
-        if method in ['alipay', 'payment1b_alipay', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_wechat', 'payment1d_alipay', 'payment1d_wechat', 'payment3a', 'payment3b']:
+        if method in ['alipay', 'payment1b_alipay', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_wechat', 'payment3a', 'payment3b']:
             native_currency_code = 'CNY'
             cost_cents_native_currency = math.floor(cost_cents_usd * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
             cost_cents_native_currency_no_discounts = math.floor(cost_cents_usd_no_discounts * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
@@ -1514,7 +1514,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     #     return False
 
     donation_json = orjson.loads(donation['json'])
-    if donation_json['method'] not in ['payment1b_alipay', 'payment1b_alipay_cc', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_alipay_cc', 'payment1c_wechat', 'payment1d_alipay', 'payment1d_alipay_cc', 'payment1d_wechat', 'payment2', 'payment2paypal', 'payment2cashapp', 'payment2revolut', 'payment2cc', 'amazon', 'amazon_co_uk', 'amazon_fr', 'amazon_it', 'amazon_ca', 'amazon_de', 'amazon_es', 'amazon_au', 'amazon_jp', 'hoodpay', 'payment3a', 'payment3a_cc', 'payment3b']:
+    if donation_json['method'] not in ['payment1b_alipay', 'payment1b_alipay_cc', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_alipay_cc', 'payment1c_wechat', 'payment2', 'payment2paypal', 'payment2cashapp', 'payment2revolut', 'payment2cc', 'amazon', 'amazon_co_uk', 'amazon_fr', 'amazon_it', 'amazon_ca', 'amazon_de', 'amazon_es', 'amazon_au', 'amazon_jp', 'hoodpay', 'payment3a', 'payment3a_cc', 'payment3b']:
         print(f"Warning: failed {data_key} request because method is not valid: {donation_id}")
         return False
 

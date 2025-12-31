@@ -11255,47 +11255,15 @@ def all_search_aggs(display_lang, search_index_long):
     return (all_aggregations, es_stat)
 
 number_of_search_primary_exceptions = 0
-@page.get("/search")
-@page.get("/search/")
-@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
-def search_page():
+def search(search_input, results_from: int, max_results:int, filter_values: dict = {}, custom_search_sorting=['_score'], search_desc:str="", search_index_short=""):
     global number_of_search_primary_exceptions
-
-    if allthethings.utils.DOWN_FOR_MAINTENANCE:
-        return render_template("page/maintenance.html", header_active="home/maintenance")
-
     search_page_timer = time.perf_counter()
     had_es_timeout = False
     had_primary_es_timeout = False
     had_fatal_es_timeout = False
     es_stats = []
 
-    search_input = request.args.get("q", "").strip()
-    filter_values = {
-        'search_most_likely_language_code': [val.strip()[0:100] for val in request.args.getlist("lang")],
-        'search_content_type': [val.strip()[0:100] for val in request.args.getlist("content")],
-        'search_extension': [val.strip()[0:100] for val in request.args.getlist("ext")],
-        'search_access_types': [val.strip()[0:100] for val in request.args.getlist("acc")],
-        'search_record_sources': [val.strip()[0:100] for val in request.args.getlist("src")],
-    }
-    search_desc = (request.args.get("desc", "").strip() == "1")
-    page_value_str = request.args.get("page", "").strip()
-    page_value = 1
-    try:
-        page_value = int(page_value_str)
-    except Exception:
-        pass
-    sort_value = request.args.get("sort", "").strip()
-    display_value = request.args.get("display", "").strip()
-    search_index_short = request.args.get("index", "").strip()
-    if search_index_short not in allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING:
-        search_index_short = ""
     search_index_long = allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING[search_index_short]
-
-    # Correct ISBN by removing dashes so our search for them actually works.
-    potential_isbn = search_input.replace('-', '')
-    if search_input != potential_isbn and (isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn)):
-        return redirect(f"/search?q={potential_isbn}", code=302)
 
     post_filter = []
     for key, values in filter_values.items():
@@ -11305,22 +11273,6 @@ def search_page():
             post_filter.append({ "bool": { "must_not": { "terms": { f"search_only_fields.{key}": [value[len('anti__'):] if value != 'anti___empty' else '' for value in values if value.startswith('anti__')] } } } })
         if any([(not value.startswith('anti__')) for value in values]):
             post_filter.append({ "terms": { f"search_only_fields.{key}": [value if value != '_empty' else '' for value in values if not value.startswith('anti__')] } })
-
-    custom_search_sorting = ['_score']
-    if sort_value == "newest":
-        custom_search_sorting = [{ "search_only_fields.search_year": "desc" }, '_score']
-    elif sort_value == "oldest":
-        custom_search_sorting = [{ "search_only_fields.search_year": "asc" }, '_score']
-    elif sort_value == "largest":
-        custom_search_sorting = [{ "search_only_fields.search_filesize": "desc" }, '_score']
-    elif sort_value == "smallest":
-        custom_search_sorting = [{ "search_only_fields.search_filesize": "asc" }, '_score']
-    elif sort_value == "newest_added":
-        custom_search_sorting = [{ "search_only_fields.search_added_date": "desc" }, '_score']
-    elif sort_value == "oldest_added":
-        custom_search_sorting = [{ "search_only_fields.search_added_date": "asc" }, '_score']
-    elif sort_value == "random":
-        custom_search_sorting = "___aa_random_sorting"
 
     main_search_fields = []
     if len(search_input) > 0:
@@ -11410,20 +11362,19 @@ def search_page():
             },
         }
 
-    max_display_results = 50
 
     es_handle = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long]
 
     primary_search_searches = [
         { "index": allthethings.utils.all_virtshards_for_index(search_index_long) },
         {
-            "size": max_display_results,
-            "from": (page_value-1)*max_display_results,
+            "size": max_results,
+            "from": results_from,
             "query": search_query if custom_search_sorting not in ["___aa_random_sorting"] else {"function_score":{"random_score":{}, "query":search_query}},
             "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": { "bool": { "filter": post_filter } },
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
-            "track_total_hits": min(10000, (page_value+4)*max_display_results),
+            "track_total_hits": min(10000, 1.05*(results_from+max_results)),
             "timeout": (ES_TIMEOUT_PRIMARY_METADATA if es_handle == es_aux else ES_TIMEOUT_PRIMARY),
             # "knn": { "field": "search_only_fields.search_e5_small_query", "query_vector": list(map(float, get_e5_small_model().encode(f"query: {search_input}", normalize_embeddings=True))), "k": 10, "num_candidates": 1000 },
         },
@@ -11543,8 +11494,8 @@ def search_page():
         primary_hits_total_obj = primary_response_raw['hits']['total']
 
     additional_search_aarecords = []
-    additional_display_results = max(0, max_display_results-len(search_aarecords))
-    if (page_value == 1) and (additional_display_results > 0) and (len(specific_search_fields) == 0):
+    additional_display_results = max(0, max_results-len(search_aarecords))
+    if (results_from == 0) and (additional_display_results > 0) and (len(specific_search_fields) == 0):
         search_names2 = ['search2', 'search3', 'search4']
         search_results_raw2 = {'responses': [{} for search_name in search_names2]}
         for attempt in range(1, 100):
@@ -11620,31 +11571,89 @@ def search_page():
 
     es_stats.append({ 'name': 'search_page_timer', 'took': (time.perf_counter() - search_page_timer) * 1000, 'timed_out': False })
 
-    primary_hits_pages = 1 + (max(0, primary_hits_total_obj['value'] - 1) // max_display_results)
 
     search_dict = {}
-    search_dict['search_aarecords'] = search_aarecords[0:max_display_results]
+    search_dict['search_aarecords'] = search_aarecords[0:max_results]
     search_dict['additional_search_aarecords'] = additional_search_aarecords[0:additional_display_results]
-    search_dict['max_search_aarecords_reached'] = (len(search_aarecords) >= max_display_results)
+    search_dict['max_search_aarecords_reached'] = (len(search_aarecords) >= max_results)
     search_dict['max_additional_search_aarecords_reached'] = (len(additional_search_aarecords) >= additional_display_results)
     search_dict['aggregations'] = aggregations
-    search_dict['sort_value'] = sort_value
     search_dict['search_index_short'] = search_index_short
     search_dict['es_stats_json'] = es_stats
     search_dict['had_primary_es_timeout'] = had_primary_es_timeout
     search_dict['had_es_timeout'] = had_es_timeout
     search_dict['had_fatal_es_timeout'] = had_fatal_es_timeout
-    search_dict['page_value'] = page_value
-    search_dict['primary_hits_pages'] = primary_hits_pages
-    search_dict['pagination_pages_with_dots_large'] = allthethings.utils.build_pagination_pages_with_dots(primary_hits_pages, page_value, True)
-    search_dict['pagination_pages_with_dots_small'] = allthethings.utils.build_pagination_pages_with_dots(primary_hits_pages, page_value, False)
     search_dict['pagination_base_url'] = request.path + '?' + urllib.parse.urlencode([(k,v) for k,values in request.args.lists() for v in values if k != 'page'] + [('page', '')])
     search_dict['primary_hits_total_obj'] = primary_hits_total_obj
-    search_dict['max_display_results'] = max_display_results
+    search_dict['max_display_results'] = max_results
     search_dict['search_desc'] = search_desc
-    search_dict['display_value'] = display_value
     search_dict['specific_search_fields'] = specific_search_fields
     search_dict['specific_search_fields_mapping'] = specific_search_fields_mapping
+    return search_dict
+
+
+
+MAX_DISPLAY_RESULTS = 50
+@page.get("/search")
+@page.get("/search/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
+def search_page():
+    if allthethings.utils.DOWN_FOR_MAINTENANCE:
+        return render_template("page/maintenance.html", header_active="home/maintenance")
+
+    search_input = request.args.get("q", "").strip()
+    filter_values = {
+        'search_most_likely_language_code': [val.strip()[0:100] for val in request.args.getlist("lang")],
+        'search_content_type': [val.strip()[0:100] for val in request.args.getlist("content")],
+        'search_extension': [val.strip()[0:100] for val in request.args.getlist("ext")],
+        'search_access_types': [val.strip()[0:100] for val in request.args.getlist("acc")],
+        'search_record_sources': [val.strip()[0:100] for val in request.args.getlist("src")],
+    }
+    search_desc = (request.args.get("desc", "").strip() == "1")
+    page_value_str = request.args.get("page", "").strip()
+    page_value = 1
+    try:
+        page_value = int(page_value_str)
+    except Exception:
+        pass
+
+    sort_value = request.args.get("sort", "").strip()
+    display_value = request.args.get("display", "").strip()
+    search_index_short = request.args.get("index", "").strip()
+    if search_index_short not in allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING:
+        search_index_short = ""
+
+    # Correct ISBN by removing dashes so our search for them actually works.
+    potential_isbn = search_input.replace('-', '')
+    if search_input != potential_isbn and (isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn)):
+        return redirect(f"/search?q={potential_isbn}", code=302)
+
+
+    custom_search_sorting = ['_score']
+    if sort_value == "newest":
+        custom_search_sorting = [{ "search_only_fields.search_year": "desc" }, '_score']
+    elif sort_value == "oldest":
+        custom_search_sorting = [{ "search_only_fields.search_year": "asc" }, '_score']
+    elif sort_value == "largest":
+        custom_search_sorting = [{ "search_only_fields.search_filesize": "desc" }, '_score']
+    elif sort_value == "smallest":
+        custom_search_sorting = [{ "search_only_fields.search_filesize": "asc" }, '_score']
+    elif sort_value == "newest_added":
+        custom_search_sorting = [{ "search_only_fields.search_added_date": "desc" }, '_score']
+    elif sort_value == "oldest_added":
+        custom_search_sorting = [{ "search_only_fields.search_added_date": "asc" }, '_score']
+    elif sort_value == "random":
+        custom_search_sorting = "___aa_random_sorting"
+
+    search_dict = search(search_input, (page_value-1)*MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS, filter_values, custom_search_sorting, search_desc, search_index_short)
+    primary_hits_pages = 1 + (max(0, search_dict['primary_hits_total_obj']['value'] - 1) // MAX_DISPLAY_RESULTS)
+    search_dict['primary_hits_pages'] = primary_hits_pages
+    search_dict['display_value'] = display_value
+    search_dict['sort_value'] = sort_value
+    search_dict['page_value'] = page_value
+    search_dict['pagination_pages_with_dots_large'] = allthethings.utils.build_pagination_pages_with_dots(primary_hits_pages, page_value, True)
+    search_dict['pagination_pages_with_dots_small'] = allthethings.utils.build_pagination_pages_with_dots(primary_hits_pages, page_value, False)
+
 
     g.live_debug = False
     if request.args.get('livedebug') in [1, '1']:

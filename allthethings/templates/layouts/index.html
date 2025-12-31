@@ -289,11 +289,18 @@
                   <!-- <div>
                     📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/worldcat-editions-and-holdings.html">Worldcat editions and holdings release</a>
                   </div> -->
-                  <div>
+                  <!-- <div>
                     {% if (g.domain_lang_code == 'zh') %}
                       📄 新博客文章:  <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/finished-chinese-release.html">我们完成了中文版的发布</a>
                     {% else %}
                       📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/finished-chinese-release.html">We finished the Chinese release</a>
+                    {% endif %}
+                  </div> -->
+                  <div>
+                    {% if (g.domain_lang_code == 'zh') %}
+                      📄 新博客文章:  <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/backing-up-spotify.html">备份 Spotify</a>
+                    {% else %}
+                      📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/backing-up-spotify.html">Backing up Spotify</a>
                     {% endif %}
                   </div>
                   <div>
@@ -350,7 +357,7 @@
           <script>
             (function() {
               if (document.querySelector('.js-top-banner')) {
-                var latestTopBannerType = '20';
+                var latestTopBannerType = '21';
                 var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
                 var topBannerType = '';
                 if (topBannerMatch) {

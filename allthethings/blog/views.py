@@ -11,6 +11,10 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+@blog.get("/backing-up-spotify.html")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
+def backing_up_spotify():
+    return render_template("blog/backing-up-spotify.html")
 @blog.get("/finished-chinese-release.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
 def finished_chinese_release():
@@ -236,6 +240,13 @@ def rss_xml():
             description = "We have finally finished the Chinese release which we started 2 years ago. We look at all the work involved.",
             author = "Anna and the team",
             pubDate = datetime.datetime(2025,11,28),
+        ),
+        Item(
+            title = "Backing up Spotify",
+            link = "https://annas-archive.li/blog/backing-up-spotify.html",
+            description = "We backed up Spotify (metadata and music files). It’s distributed in bulk torrents (~300TB). It’s the world’s first “preservation archive” for music which is fully open (meaning it can easily be mirrored by anyone with enough disk space), with 86 million music files, representing around 99.6% of listens.",
+            author = "Anna and the team",
+            pubDate = datetime.datetime(2025,12,20),
         ),
     ]
 

@@ -1052,10 +1052,10 @@ MEMBERSHIP_MAX_BONUS_DOWNLOADS = 10000
 
 def get_is_membership_double():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return now.strftime("%Y-%m") in ['2025-08'] # Remember to set to ONE MONTH LATER a few lines below
+    return now.strftime("%Y-%m") in ['2026-01'] # Remember to set to ONE MONTH LATER a few lines below
 def get_is_membership_double_with_leeway():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return get_is_membership_double() or (now.strftime("%Y-%m") == '2025-09' and now.day <= 2)
+    return get_is_membership_double() or (now.strftime("%Y-%m") == '2026-02' and now.day <= 2)
 
 def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)

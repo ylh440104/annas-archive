@@ -226,7 +226,7 @@
             </div>
 
             <!-- blue -->
-            <div class="bg-[#0195ff] hidden js-top-banner">
+            <!-- <div class="bg-[#0195ff] hidden js-top-banner">
               <div class="max-w-[1280px] mx-auto px-4 py-2 text-[#fff] flex justify-between">
                 <div>
                   📄 New blog post: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/worldcat-editions-and-holdings.html">Worldcat editions and holdings release</a>
@@ -235,7 +235,7 @@
                   <a href="#" class="custom-a ml-2 text-[#fff] hover:text-[#ddd] js-top-banner-close">✕</a>
                 </div>
               </div>
-            </div>
+            </div> -->
           {% else %}
             <!-- <div class="[html:not(.aa-logged-in)_&]:hidden"> -->
             {% if (g.domain_lang_code == 'zh') and (1 == 0) %}
@@ -375,25 +375,25 @@
                   });
                 }
               }
-              // if (document.querySelector('.js-fundraiser-banner')) {
-              //   var latestFundraiserBannerType = '3';
-              //   var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
-              //   var fundraiserBannerType = '';
-              //   if (fundraiserBannerMatch) {
-              //     fundraiserBannerType = fundraiserBannerMatch[1];
-              //     // Refresh cookie.
-              //     document.cookie = 'fundraiser_banner_hidden=' + fundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-              //   }
-              //   if (fundraiserBannerType !== latestFundraiserBannerType) {
-              //     document.querySelector('.js-fundraiser-banner').style.display = 'block';
-              //     document.querySelector('.js-fundraiser-banner-close').addEventListener('click', function(event) {
-              //       document.querySelector('.js-fundraiser-banner').style.display = 'none';
-              //       document.cookie = 'fundraiser_banner_hidden=' + latestFundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-              //       event.preventDefault();
-              //       return false;
-              //     });
-              //   }
-              // }
+              if (document.querySelector('.js-fundraiser-banner')) {
+                var latestFundraiserBannerType = '4';
+                var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
+                var fundraiserBannerType = '';
+                if (fundraiserBannerMatch) {
+                  fundraiserBannerType = fundraiserBannerMatch[1];
+                  // Refresh cookie.
+                  document.cookie = 'fundraiser_banner_hidden=' + fundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+                }
+                if (fundraiserBannerType !== latestFundraiserBannerType) {
+                  document.querySelector('.js-fundraiser-banner').style.display = 'block';
+                  document.querySelector('.js-fundraiser-banner-close').addEventListener('click', function(event) {
+                    document.querySelector('.js-fundraiser-banner').style.display = 'none';
+                    document.cookie = 'fundraiser_banner_hidden=' + latestFundraiserBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+                    event.preventDefault();
+                    return false;
+                  });
+                }
+              }
             })();
           </script>
         </div>

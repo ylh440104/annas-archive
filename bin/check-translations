@@ -68,7 +68,7 @@ def main():
         "/md5/74f3b80bbb292475043d13f21e5f5059",
         "/slow_download/74f3b80bbb292475043d13f21e5f5059/0/0",
         "/nexusstc_download/1040wjyuo9pwa31p5uquwt0wx",
-        "/scidb/10.1145/1543135.1542528",  # test pdf doi
+        "/scidb/10.1145/1543135.1542528/",  # test pdf doi
         # the donation pages
         "/donate",
         "/donate?tier=2&method=amazon",
@@ -91,15 +91,17 @@ def main():
         # the data set pages
         "/datasets",
         "/datasets/duxiu",
+        "/datasets/gbooks",
+        "/datasets/hathi",
         "/datasets/ia",
-        "/datasets/isbndb",
+        # "/datasets/isbn_ranges",  # disabled in site logic
         "/datasets/lgli",
         "/datasets/lgrs",
         "/datasets/magzdb",
-        "/datasets/edsebk",
         "/datasets/nexusstc",
         "/datasets/oclc",
         "/datasets/ol",
+        "/datasets/other_metadata",
         "/datasets/scihub",
         "/datasets/upload",
         "/datasets/zlib",
@@ -107,7 +109,7 @@ def main():
         "/codes?prefix_b64=",
         "/codes?prefix_b64=YWFjaWQ6",
         # the blog
-        "/blog",
+        "/blog/",
         "/blog/critical-window.html",
         # the api
         # "/dyn/api/fast_download.json", # TODO

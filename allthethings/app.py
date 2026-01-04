@@ -190,9 +190,9 @@ def extensions(app):
     @app.before_request
     def before_req():
         if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
-            return gettext('layout.index.invalid_request', websites='annas-archive.org, .se, .li')
+            return gettext('layout.index.invalid_request', websites=VALID_OTHER_DOMAINS.join(', '))
         if X_AA_SECRET is not None and request.headers.get('x-aa-secret') != X_AA_SECRET and (not request.full_path.startswith('/dyn/up')):
-            return gettext('layout.index.invalid_request', websites='annas-archive.org, .se, .li')
+            return gettext('layout.index.invalid_request', websites=VALID_OTHER_DOMAINS.join(', '))
 
         # Add English as a fallback language to all translations.
         translations = get_translations()
@@ -202,7 +202,7 @@ def extensions(app):
             translations_with_english_fallback.add(translations)
 
         g.app_debug = app.debug
-        g.base_domain = 'annas-archive.li'
+        g.base_domain = VALID_OTHER_DOMAINS[0]
         valid_other_domains = list(VALID_OTHER_DOMAINS)
         if app.debug:
             valid_other_domains.extend(['localtest.me:8000', 'localtest'])
@@ -214,6 +214,7 @@ def extensions(app):
                 g.base_domain = valid_other_domain
                 break
         g.valid_other_domains = valid_other_domains
+        g.official_domains = list(VALID_OTHER_DOMAINS)
 
         g.domain_lang_code = allthethings.utils.get_domain_lang_code(get_locale())
         g.full_lang_code = allthethings.utils.get_full_lang_code(get_locale())

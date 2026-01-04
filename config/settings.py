@@ -25,7 +25,7 @@ FAST_PARTNER_SERVER1_IP = os.getenv("FAST_PARTNER_SERVER1_IP", None)
 X_AA_SECRET = os.getenv("X_AA_SECRET", None)
 X_AA_SECRET_CF = os.getenv("X_AA_SECRET_CF", None)
 AA_EMAIL = os.getenv("AA_EMAIL", "")
-VALID_OTHER_DOMAINS = os.getenv("VALID_OTHER_DOMAINS", "annas-archive.org,annas-archive.se,annas-archive.li").split(',')
+VALID_OTHER_DOMAINS = os.getenv("VALID_OTHER_DOMAINS", "annas-archive.se,annas-archive.li,annas-archive.pm,annas-archive.in").split(',')
 PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", 20))
 
 

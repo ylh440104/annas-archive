@@ -354,7 +354,6 @@
     <li class="list-disc">{{ gettext('page.faq.resources.annas_software', a_software=(' href="https://software.annas-archive.li"' | safe)) }}</li>
     <li class="list-disc">{{ gettext('page.faq.resources.translate', a_translate=(' href="https://translate.annas-archive.li"' | safe)) }}</li>
     <li class="list-disc">{{ gettext('page.faq.resources.datasets', a_datasets=(' href="/datasets"' | safe)) }}</li>
-    <li class="list-disc">{{ gettext('page.faq.resources.domains', a_li=(' href="https://annas-archive.li"' | safe), a_se=(' href="https://annas-archive.se"' | safe), a_org=(' href="https://annas-archive.org"' | safe)) }}</li>
     <li class="list-disc">{{ gettext('page.faq.resources.wikipedia', a_wikipedia=(' href="https://en.wikipedia.org/wiki/Anna%27s_Archive"' | safe)) }}</li>
   </ul>
 
@@ -406,13 +405,13 @@
   </p>
 
   <!-- TODO:TRANSLATE -->
-  <h3 class="group mt-4 mb-1 text-xl font-bold" id="anna">What are your official mirrors? <a href="#mirrors" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
+  <h3 class="group mt-4 mb-1 text-xl font-bold" id="mirrors">What are your official mirrors? <a href="#mirrors" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
 
   <p class="mb-4">
     Currently our official mirrors are:<br>
-    - <a href="https://annas-archive.org" target="_blank">annas-archive.org</a><br>
-    - <a href="https://annas-archive.se" target="_blank">annas-archive.se</a><br>
-    - <a href="https://annas-archive.li" target="_blank">annas-archive.li</a><br>
+    {% for domain in g.official_domains %}
+      - <a href="https://{{ domain }}" target="_blank">{{ domain }}</a><br>
+    {% endfor %}
   </p>
 
   <p class="mb-4 text-orange-500">

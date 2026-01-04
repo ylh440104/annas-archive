@@ -1,5 +1,3 @@
-version: '3.6'
-
 x-app: &default-app
   build:
     context: "."
@@ -46,6 +44,9 @@ x-assets: &default-assets
 
 services:
   mariadb:
+    # If you run into crashes when running dbreset, and you're on a Mac, try
+    # changing your Docker's "Virtual Machine Manager" from "Docker VMM" to
+    # "Apple Virtualization Framework"
     container_name: mariadb
     network_mode: "${NETWORK_MODE:-bridge}"
     environment:

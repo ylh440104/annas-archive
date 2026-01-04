@@ -82,9 +82,9 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     """
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
-    domain = url.hostname
-
     assert url, f"Invalid URL: {href}"
+
+    domain = url.hostname
 
     # Automatically add [noopener noreferrer nofollow] to external links for security
     if is_external_link(href):

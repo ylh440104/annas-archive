@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Cerere invalidă. Vizitează %(websites)s."
 
@@ -3312,8 +3329,9 @@ msgstr "Rețineți că acest site este doar un blog. Găzduim aici doar propriil
 msgid "blog.index.heading"
 msgstr "Postări pe blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Lansare ediții și colecții WorldCat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3327,101 +3345,144 @@ msgstr "Punerea a 5.998.794 de cărți pe IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertisment: acest articol de blog a fost învechit. Am decis că IPFS nu este încă pregătit pentru utilizare pe scară largă. Vom continua să legăm fișierele pe IPFS din Arhiva Annei când este posibil, dar nu le vom mai găzdui noi înșine și nici nu recomandăm altora să le oglindească folosind IPFS. Vă rugăm să consultați pagina noastră de Torrents dacă doriți să ajutați la păstrarea colecției noastre."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Pe scurt:</strong> lansăm date despre ediții și colecții pentru zeci de milioane de înregistrări de metadata WorldCat, reprezentând aproape toate ISBN-urile înregistrate la WorldCat. Această lansare include date despre aproximativ 20M de cărți care credem că sunt deținute într-un număr mic de instituții din jurul lumii și care nu sunt încă în Arhiva Annei.<br><br>\n"
+"    Avem acum lista noastră de cărți rare de arhivat și de asigurat pentru a fi păstrate pentru eternitate. Această lansare este disponibilă ca un <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Context"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arhiva Annei are misiunea de a conserva limbajul scris al umanității. Deși există 53M de cărți distribuite în torrentele noastre în întreaga lume, abia începem să găsim răspunsuri la întrebările cheie:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Câte cărți au fost vreodată publicate?<br>\n"
+"  2. Ce procent din cărțile publicate au fost conservate în arhivă?<br>\n"
+"  3. În care cărți ar trebui să investim timpul și efortul de conservare mai întâi?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "În octombrie 2023, am lansat <a %(blog)s>1.3B WorldCat scrape</a>, care include metadate despre aproape toate cărțile înregistrate la WorldCat. Această culegere ne-a dat răspunsul la prima întrebare. Am organizat apoi <a %(blog_2)s>concursuri de știința datelor și vizualizare</a>, care ne-au ajutat să înțelegem a doua întrebare (avem aproximativ 10-20 de procente)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Deși setul de date WorldCat are 1.3B de înregistrări de metadate, îi lipsesc informațiile despre ediții și colecții. Datele despre colecții ne spun câte biblioteci din lume dețin o copie a unei cărți date și, cel mai important, unde sunt localizate acele cărți. Informațiile despre ediții sunt de asemenea utile pentru că ne permit să deduplicăm înregistrările ce aparțin aceleași lucrări de bază. Datele despre ediții și colecții sunt tema acestei lansări."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Prin combinarea metadatelor WorldCat anterioare cu noile informații despre colecții, putem în sfârșit crea o listă de TODO cu cărți rare de arhivat și păstrat!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Descriere tehnică"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "WorldCat scrape-ul lansat anterior conține înregistrări detaliate de metadate din sute de milioane de cărți individuale, indexate după „numărul OCLC”. Din 2023, WorldCat a devenit semnificativ mai protejat împotriva accesului în masă și scraping-ului - acum utilizează CloudFlare pe toate paginile și punctele finale ale API-ului. Deși acest lucru ne-a făcut sarcinile mai dificile, nu am fost descurajați! Am avut pur și simplu nevoie de o metodă pentru a filtra și prioritiza lista numerelor OCLC înainte de a culege cu grijă înregistrările de ediții și colecții."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Mai întâi, am limitat culegerea la înregistrări cu un ISBN definit. Deși aceasta exclude cărțile publicate înainte ca ISBN-urile să fie adoptate în anii ’70, reduce spațiul de căutare de la 1.3B la un număr mai realist de 170M de înregistrări."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Punctele finale API pentru datele despre colecții la WorldCat pot fi interogate pentru „o ediție” sau „toate edițiile”. Deoarece ne pasă cel mai mult de lucrările rare (și mai puțin de edițiile individuale ale acelei lucrări), obținerea datelor despre colecții pentru „toate edițiile” este suficientă. Putem folosi, de asemenea, date despre care numere OCLC reprezintă ediții ale aceleași lucrări, sau „clustere de ediții”, pentru a reduce și mai mult numărul de interogări. Trebuie să facem doar o interogare pentru datele despre colecții de la un membru al unui cluster de ediții, cu parametrul \"toate edițiile\" setat."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Am început prin culegerea de la endpoint-ul <code>search_editions</code> pentru a descoperi aceste clustere de ediții. Aceasta corespunde informațiilor de la https://search.worldcat.org/formats-editions/{oclc_number}. Am colectat date despre ediții de la 71M de numere OCLC înainte ca endpoint-ul să devină prea protejat pentru a fi cules eficient. Endpoint-ul <code>search_editions</code> a returnat informații în formatul <code>briefRecords</code> pe care l-am mai văzut, cu o intrare pentru fiecare membru al clusterului de ediții. Aceste înregistrări sunt în lansare cu linii ce conțin <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Clusterele de ediții pe care le-am descoperit ne-au permis să reducem semnificativ numărul de interogări despre colecții, dar a fost incomplet. Am avut nevoie de o nouă metodă pentru a deduplicarea numerelor OCLC care reprezentau aceeași lucrare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "După ce am explorat mai mult scrape-ul inițial WorldCat, am creat o metodă bazată pe ISBN-uri. Este important de notat că o singură înregistrare WorldCat poate lista mai multe ISBN-uri, și un singur ISBN poate fi legat de mai multe înregistrări WorldCat cu diferite numere OCLC. Uneori, înregistrările WorldCat cu același ISBN reprezintă cărți clar diferite (după titlu, autor etc.). Pentru a da sens acestei informații duplicate și suprapuse, am creat o hartă de la ISBN la numere OCLC, apoi am comprimat toate înregistrările cu același ISBN și titluri similare, determinate de similitudinea Levenshtein de >80. Acest lucru ne-a permis să alegem un singur număr OCLC pentru a culege pentru fiecare pereche ISBN-titlu. Am mai redus lista de informații despre colecții de cules bazat pe clusterele de ediții descoperite anterior (numerele OCLC din același cluster de ediții au fost comprimate) și pe câmpul \"alte formate\" care a fost prezent în unele înregistrări din scrape-ul inițial WorldCat. Am început colecția de date despre colecții cu o listă de 70M de înregistrări, față de 170M inițial."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Primul punct final pe care l-am cules a fost „search_holdings_summary”. Am efectuat aceste interogări cu parametrul „toate edițiile” setat. Acest lucru a returnat informații despre numărul de colecții și ediții pentru un număr OCLC. Aceste înregistrări sunt în lansare cu tipul <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Punctul final „summary” ne-a dat numărul total de biblioteci care dețin o copie a cărții, ceea ce ne-a permis să prioritizăm interogările la punctul final de colecții reale pentru cărțile rare. Apoi am interogat punctul final <code>search_holdings</code>, care returnează informații despre bibliotecile care dețin fiecare carte. Aceste înregistrări sunt în lansare cu tipul <code>search_holdings_all_editions_response</code>. Lista de colecții corespunde id-urilor bibliotecilor, care sunt specificate în înregistrările <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ne-am concentrat pe interogarea punctului final <code>search_holdings</code> pentru cărțile deținute de zece sau mai puține biblioteci mai întâi. Din cauza restricțiilor la punctul final de colecții, majoritatea răspunsurilor au fost limitate la primele zece rezultate, dar acest lucru contează mai puțin pentru scopul nostru de identificare a cărților rare. Mai multe rezultate pot fi obținute prin schimbarea parameterilor de locație în interogare, dacă este necesar. Ocazional, cele două puncte finale de colecții au oferit informații foarte diferite pentru numărul „totalHoldingCount”. Am recules unul sau ambele puncte finale când acest lucru s-a întâmplat și am reușit să îmbunătățim majoritatea înregistrărilor cu conturi semnificativ diferite."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Înregistrările de tip <code>search_holdings_all_editions_response_type</code> corespund calității răspunsului punctului final <code>search_holdings</code>. Înregistrările <code>general</code> sunt cele mai complete, în timp ce înregistrările <code>syndicated</code> sunt limitate la un set de biblioteci „recomandate”. <code>null</code> corespunde înregistrărilor colectate înainte ca punctul final să fie restricționat și pot fi asumate a fi <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "În total, această lansare conține informații despre numărul de colecții pentru 71M de numere OCLC, și informații despre colecții pentru 50M de numere OCLC, reprezentând majoritatea cărților deținute la zece sau mai puține biblioteci."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identificarea cărților rare"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Deși avem numărul și locațiile deținătorilor pentru zeci de milioane de numere OCLC/ISBN, identificarea cărților cu adevărat rare nu este la fel de simplă ca sortarea după cele mai puțin deținute articole. Baza de date OCLC conține un număr mare de înregistrări incomplete, inexacte sau duplicate care fac această sarcină dificilă. Pentru a identifica cărțile rare de înaltă calitate, am folosit următoarele euristici. Am folosit ISBN ca cheie principală în această analiză pentru a facilita comparațiile între celelalte colecții de metadata din Arhiva Annei."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Luați toate numerele OCLC unde ambele puncte de finalizare a deținerilor au dat un “totalHoldingCount” de <em>X</em>, iar <em>X</em> este cel mult zece. Acest lucru filtrează pentru înregistrări de calitate superioară cu informații deținute concordante care sunt probabil să existe efectiv într-o bibliotecă."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Din cele 8 milioane de numere OCLC unde ambele puncte finale au returnat un “totalHoldingCount” de 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% sunt de nivel 1<br>\n"
+"      * <strong>Doar 1.8%% din înregistrările de nivel 1 sunt conținute în Arhiva Annei!</strong><br>\n"
+"  * 6%% sunt de nivel 2<br>\n"
+"      * <strong>Doar 2.3%% din înregistrările de nivel 2 sunt conținute în Arhiva Annei!</strong><br>\n"
+"  * 35%% sunt de nivel 3 — pot fi false pozitive pentru cărți rare<br>\n"
+"      * <strong>4.8%% din înregistrările de nivel 3 sunt în Arhiva Annei, mai mare decât în celelalte categorii.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Putem repeta acest lucru pentru fiecare gamă de număr deținător, pentru a obține o listă ordonată de cărți rare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Unde sunt deținute cărțile rare?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Putem examina lista de cărți rare pentru a identifica unde sunt deținute, precum și punctele comune între ele. Pentru cărțile de nivel 1, care sunt deținute doar de o singură bibliotecă, cele mai comune biblioteci sunt:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Veți observa multe biblioteci naționale și academice pe această listă. Multe dintre \"cărțile rare\" sunt teze de doctorat, care sunt necesar să aibă un ISBN în unele țări, cum ar fi <a %(intra_kth_se)s>Suedia</a>. Deși este important de păstrat, bibliotecile naționale fac de obicei o treabă bună în a face tezele de doctorat disponibile gratuit. Vom avea nevoie de o filtrare suplimentară pentru a găsi cele mai bune cărți pe care să le prioritizăm pentru adăugarea în Arhiva Annei."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Direcții viitoare"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Am finalizat munca grea de a aduna și organiza acest dataset, dar analiza abia a început. Avem nevoie de mai multă muncă pentru a găsi cărți cu adevărat rare. Așa că luați <a %(worldcat)s>torrentul</a>, descărcați-l într-o bază de date și ajutați-ne! Vom oferi abonamente pe viață pentru cele mai bune proiecte. Pe termen lung, ne imaginăm un efort de scanare a cărților rare pentru a le păstra pentru totdeauna (și probabil vom avea recompense financiare pentru asta). Rămâneți pe fază."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Vă mulțumim"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Din nou, echipei OCLC. Ați creat una dintre cele mai mari și valoroase colecții de metadata. Cu eforturile noastre combinate, putem asigura ca aceste cărți să fie păstrate pentru totdeauna. Dacă cineva cu cunoștințe mai profunde despre WorldCat are comentarii despre metodele sau interpretarea acestei sau altor <a %(oclc)s>Datasets</a>, vă rugăm să luați legătura."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7792,4 +7853,3 @@ msgstr "Următorul"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Cea mai mare bibliotecă cu sursă deschisă și date deschise din lume.<br>⭐️ Include Sci-hub, Libgen, Zlib și altele."
-

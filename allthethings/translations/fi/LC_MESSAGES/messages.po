@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Virheellinen pyyntö. Vieraile osoitteessa %(websites)s."
 
@@ -3444,8 +3460,9 @@ msgstr "Huomaa, että tämä verkkosivusto on vain blogi. Isännöimme täällä
 msgid "blog.index.heading"
 msgstr "Blogikirjoitukset"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat-painosten ja omausten julkaisu"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3459,101 +3476,139 @@ msgstr "5 998 794 kirjan laittaminen IPFS:ään"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Varoitus: tämä blogikirjoitus on vanhentunut. Olemme päättäneet, että IPFS ei ole vielä valmis laajaan käyttöön. Linkitämme edelleen tiedostoihin IPFS:ssä Annan Arkistosta, kun mahdollista, mutta emme enää isännöi niitä itse, emmekä suosittele muita peilaamaan IPFS:n avulla. Katso Torrentit-sivumme, jos haluat auttaa kokoelmamme säilyttämisessä."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>TL;DR:</strong> olemme julkaisemassa painos- ja omaustietoja kymmenistä miljoonista WorldCat-merkinnöistä, jotka edustavat lähes kaikkia ISBN-numeroita WorldCatissa. Tämä julkaisu sisältää tietoja noin 20 miljoonasta kirjasta, joiden uskomme olevan vain muutamassa maailman laitoksessa ja jotka eivät vielä ole mukana Annan arkistossa.<br> <br> Meillä on nyt tehtävälistamme harvinaisista kirjoista arkistoitavaksi ja säilytettäväksi ikuisesti. Tämä julkaisu on saatavilla <a %(worldcat)s>torrenttina</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Tausta"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Annan arkisto pyrkii säilyttämään ihmiskunnan kirjoitetun kielen. Vaikka torrentteihimme on jaettu 53 miljoonaa kirjaa ympäri maailmaa, olemme vasta aloittamassa vastausten saamista avainkysymyksiin:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Kuinka monta kirjaa on koskaan julkaistu?<br> 2. Kuinka suuri osa julkaistuista kirjoista on säilynyt arkistossa?<br> 3. Mihin kirjoihin meidän tulisi ensin panostaa aikaa ja vaivaa säilyttämiseksi?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Lokakuussa 2023 julkaisimme <a %(blog)s>1,3 miljardin WorldCat-scrapen</a>, joka sisältää metadataa lähes kaikista WorldCatissa tallennetuista kirjoista. Tämä skrapaus antoi meille vastauksen ensimmäiseen kysymykseen. Järjestimme sitten <a %(blog_2)s>datanalyysi- ja visualisointikilpailuja</a>, jotka auttoivat meitä ymmärtämään toista (meillä on noin 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Vaikka WorldCat-datasetissä on 1,3 miljardia metadatamerkintää, siltä puuttuu tietoa painoksista ja omauksista. Omaustiedot kertovat meille, kuinka monessa kirjastossa ympäri maailman on kopio kyseisestä kirjasta ja – mikä tärkeintä – missä kirjat sijaitsevat. Painostiedot ovat myös hyödyllisiä, koska ne sallivat meidän poistaa päällekkäisiä merkintöjä, jotka kuuluvat samaan teokseen. Tämä julkaisu keskittyy painos- ja omaustietoihin."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Yhdistämällä aiemmat WorldCat-metatiedot uusiin omaustietoihin voimme vihdoin laatia tehtävälistan harvinaisten kirjojen arkistoimiseksi ja säilyttämiseksi!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Tekninen kuvaus"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Aiemmin julkaistu WorldCat-skrape sisältää yksityiskohtaisia metadatamerkintöjä sadoista miljoonista yksittäisistä kirjoista, joita indeksoidaan heidän \"OCLC-numeronsa\" perusteella. Vuodesta 2023 lähtien WorldCatista on tullut huomattavasti suojelevampi laajamittaiselta pääsyltä ja skrapaukselta – he käyttävät nyt CloudFlare-palvelua kaikilla sivuilla ja API-päätteillä. Vaikka tämä vaikeutti tehtäviämme, emme lannistuneet! Meidän täytyi vain suodattaa ja priorisoida OCLC-numeroiden luettelo ennen kuin huolellisesti skrapasimme painos- ja omausmerkinnät."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Ensin rajoitimme skrapen merkintöihin, joilla on määritelty ISBN. Vaikka tämä jättää pois kirjat, jotka julkaistiin ennen kuin ISBN-otettiin käyttöön 1970-luvulla, se pienentää hakutietokantaa 1,3 miljardista enemmän realistiseen 170 miljoonaan merkintään."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCatin omaustietojen API-päätteitä voi kysyä \"yhdestä painoksesta\" tai \"kaikista painoksista.\" Koska välitämme eniten harvinaisista teoksista (ja vähemmän kyseisen teoksen yksittäisistä painoksista), omaustietojen kerääminen \"kaikista painoksista\" riittää. Voimme myös käyttää tietoa siitä, mitkä OCLC-numerot edustavat saman teoksen painoksia eli ”painosklustereita” vähentääksemme kyselyjen määrää. Meidän tarvitsee tehdä kysely omaustiedoistä vain yhdestä painosklusterin jäsenestä asetetulla \"kaikki painokset\" -parametrilla."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Aloitimme skrapaamalla <code>search_editions</code>-päätteen löytääksemme nämä painosklusterit. Tämä vastaa tietoja osoitteessa https://search.worldcat.org/formats-editions/{oclc_number}. Keräsimme painostietoja 71 miljoonasta OCLC-numerosta ennen kuin pääte tuli liian suojatuksi tehokkaalle skrapaukselle. <code>search_editions</code>-pääte palautti tietoja <code>briefRecords</code>-muodossa, jonka olemme nähneet ennen, yhden merkinnän jokaiselle painosklusterin jäsenelle. Nämä merkinnät ovat julkaisussa riveinä, jotka sisältävät <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Havaitsemamme painosklusterit mahdollistivat omauskyselyjen määrän merkittävän vähentämisen, mutta se oli epätäydellinen. Tarvitsimme uuden tavan deduplikoida OCLC-numerot, jotka edustavat samaa teosta."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Tutkittuamme alkuperäistä WorldCat-skrapea enemmän kehitimme menetelmän, joka perustuu ISBN-numeroihin. On tärkeää huomata, että yksi WorldCat-merkintä voi sisältää useita ISBN-numeroita, ja yksi ISBN voi liittyä useisiin WorldCat-merkintöihin, joissa on eri OCLC-numerot. Joskus WorldCat-merkinnät saman ISBN:n kanssa edustavat selvästi eri kirjoja (otsikon, tekijän jne. perusteella). Järjestääksemme tämän päällekkäisen ja sekavan tiedon, loimme kartan ISBN:stä OCLC-numeroihin, ja yhdistimme kaikki merkinnät, joilla on sama ISBN ja samankaltaiset otsikot, Levenshtein-similariteetilla yli 80%%. Tämä mahdollisti meille yhden OCLC-numeron valitsemisen skrappaamista varten kullekin ISBN-otsikkoparille. Vähensimme edelleen listaamme skrappattavista omaustiedoista aiemmin havaittujen painosklusterien (saman painosklusterin OCLC-numerot yhdistettiin) ja \"muiden formaattien\" kentän perusteella, joka oli läsnä joissakin alkuperäisen WorldCat-skrappen merkinnöissä. Aloitimme omauksien skrapaamisen 70 miljoonan merkinnän listalla, joka oli pienentynyt alkuperäisestä 170 miljoonasta."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Ensimmäinen skrapaamamme päätepiste oli \"search_holdings_summary\" -päätepiste. Suoritimme nämä kyselyt \"kaikki painokset\" -parametri asetettuna. Tämä palautti tietoa omausten ja painosten määrästä OCLC-numerolle. Nämä merkinnät ovat julkaisussa tyypillä <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Yhteenvetopääte antoi meille tiedon siitä, kuinka monta kirjastoa pitää hallussa kirjan kopiota, mikä mahdollisti harvinaisten kirjojen todellisten omauspäätepistekyselyjen priorisoimisen. Kyselimme sitten <code>search_holdings</code>-päätepistettä, joka palauttaa tietoa niistä kirjastoista, jotka pitävät hallussaan kutakin kirjaa. Nämä merkinnät ovat julkaisussa tyypillä <code>search_holdings_all_editions_response</code>. Omausluettelo vastaa kirjastoiden tunnisteita, joita määritellään <code>\"other_meta_type\":\"library\"</code>-merkinnöissä."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Keskityimme <code>search_holdings</code>-päätteen kyselyihin ensin kirjoista, joita säilytetään kymmenessä tai vähemmässä kirjastossa. Omauspäätteen rajoitusten vuoksi useimmat vastaukset oli rajoitettu kymmeneen ensimmäiseen tulokseen, mutta sillä on vähemmän merkitystä harvinaisten kirjojen tunnistamistavoitteemme kannalta. Lisää tuloksia voidaan saada muuttamalla kyselyn sijaintiparametreja tarvittaessa. Toisinaan kaksi omauspäätettä antoi huomattavasti erilaista tietoa “totalHoldingCount”-numerolle. Skrappasimme uudelleen yhden tai molempia päätelaitteista, kun tämä tapahtui, ja pystyimme parantamaan useimpia merkittävästi poikkeavia tietueita."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Merkinnät, joilla on tyyppi <code>search_holdings_all_editions_response_type</code> vastaavat <code>search_holdings</code>-päätelaitteen vastausten laatua. <code>general</code>-merkinnät ovat täydellisimpiä, kun taas <code>syndicated</code>-merkinnät ovat rajoitettuja \"esitettyjen\" kirjastojen joukkoon. <code>null</code> vastaa merkintöjä, jotka kerättiin ennen kuin päätepiste oli rajoitettu, ja voidaan olettaa olevan <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Tässä julkaisussa on yhteensä omauslaskentatiedot 71 miljoonalle OCLC-numerolle ja omaustiedot 50 miljoonalle OCLC-numerolle, edustaen suurinta osaa kirjoista, joita säilytetään kymmenessä tai vähemmässä kirjastossa."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Harvinaisten kirjojen tunnistaminen"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Vaikka meillä on lukumäärät ja sijainnit kymmenille miljoonille OCLC-numeroille/ISBN-numeroille, harvinaisten kirjojen tunnistaminen ei ole niin yksinkertaista kuin vähiten säilytettyjen kohteiden lajittelu. OCLC-tietokanta sisältää suuren määrän epätäydellisiä, epätarkkoja ja päällekkäisiä tietueita, jotka tekevät tämän tehtävän haastavaksi. Patenttikirjojen tunnistamiseksi käytimme seuraavia heuristiikoja. Käytimme tässä analyysissä ISBN-numeroa ensisijaisena avaimena mahdollistaaksemme helpon vertailun muiden Annan Arkiston metadata-kokoelmien välillä."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Ota kaikki OCLC-numerot, joissa molemmat säilytyspisteet antoivat arvon ”totalHoldingCount” <em>X</em>:n, jossa <em>X</em> on enintään kymmenen. Tämä suodattaa korkealaatuiset tietueet, joissa on yhdenmukainen säilytystieto ja jotka ovat todennäköisesti todellisuudessa olemassa kirjastossa."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "8 miljoonasta OCLC-numerosta, joissa molemmat päätepisteet palauttivat arvon ”totalHoldingCount” 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% kuuluvat tasoon 1<br>\n"
+"      * <strong>Vain 1.8%% tason 1 tietueista sisältyy Annan Arkistoon!</strong><br>\n"
+"  * 6%% kuuluvat tasoon 2<br>\n"
+"      * <strong>Vain 2.3%% tason 2 tietueista sisältyy Annan Arkistoon!</strong><br>\n"
+"  * 35%% kuuluvat tasoon 3 — saattavat olla vääriä positiivisia harvinaisia kirjoja<br>\n"
+"      * <strong>4.8%% tason 3 tietueista on Annan Arkistossa, enemmän kuin muissa kategorioissa.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Voimme toistaa tämän jokaiselle säilytysmäärän alueelle saadaksemme lajitellun listan harvinaisista kirjoista."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Missä harvinaisia kirjoja säilytetään?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Voimme tarkastella harvinaisten kirjojen listaa selvittääksemme, missä niitä säilytetään, sekä tunnistaaksemme niiden mahdollisia yhteisiä piirteitä. Tason 1 kirjoista, joita säilytetään vain yhdessä kirjastossa, yleisimmät kirjastot ovat:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Huomaat, että monia kansallisia ja akateemisia kirjastoja on tällä listalla. Monet \"harvinaisista kirjoista\" ovat väitöskirjoja, joihin joissakin maissa, kuten <a %(intra_kth_se)s>Ruotsissa</a>, vaaditaan ISBN. Vaikka niiden säilyttäminen onkin tärkeää, kansalliset kirjastot tekevät yleensä hyvää työtä pitämällä väitöskirjat vapaasti saatavilla. Tarvitsemme lisäsuodatusta löytääksemme parhaat kirjat, jotka kannattaa lisätä Annan Arkistoon."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Tulevat suuntaukset"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Olemme tehneet raskasta työtä tämän tietoaineiston keräämisessä ja järjestämisessä, mutta analyysi on vasta alkanut. Tarvitsemme lisää työtä löytääksemme todella harvinaisia kirjoja. Joten lataa <a %(worldcat)s>torrent</a>, pura se tietokantaan ja auta meitä! Parhaille projekteille annamme elinikäisen jäsenyyden. Pitkällä aikavälillä kuvittelemme pyrkimyksen skannata harvinaisia kirjoja, jotta ne säilyisivät ikuisesti (ja luultavasti tarjoamme myös rahapalkintoja siitä). Pysy kuulolla."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Kiitos"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Vielä kerran, OCLC-tiimille. Olette luoneet yhden suurimmista ja arvokkaimmista metadatakokoelmista. Yhdistetyllä panostuksellamme voimme varmistaa, että nämä kirjat säilyvät ikuisesti. Jos joku, jolla on syvällisempää tietoa WorldCatista, haluaa kommentoida menetelmiämme tai tämän tai muiden <a %(oclc)s>Datasets</a>-aineistojen tulkintaa, olkaa yhteydessä."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7577,4 +7632,3 @@ msgstr "Seuraava"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Maailman suurin avoimen lähdekoodin ja avoimen datan kirjasto.<br>⭐️ Peilaa Scihubia, Libgeniä, Zlibiä ja muita."
-

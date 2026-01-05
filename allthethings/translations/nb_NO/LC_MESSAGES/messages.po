@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: nb_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Ugyldig forespørsel. Besøk %(websites)s."
 
@@ -3229,8 +3245,9 @@ msgstr "Merk at dette nettstedet bare er en blogg. Vi hoster kun våre egne ord 
 msgid "blog.index.heading"
 msgstr "Blogginnlegg"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat-utgaver og bestandsutgivelse"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3244,101 +3261,139 @@ msgstr "Legger 5 998 794 bøker på IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Advarsel: dette blogginnlegget er foreldet. Vi har bestemt at IPFS ennå ikke er klar for prime time. Vi vil fortsatt lenke til filer på IPFS fra Annas Arkiv når det er mulig, men vi vil ikke lenger hoste det selv, og vi anbefaler heller ikke andre å speile ved hjelp av IPFS. Vennligst se vår Torrents-side hvis du vil hjelpe til med å bevare vår samling."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>Kort fortalt:</strong> vi gir ut utgave- og bestandsdata for titalls millioner av WorldCat-metadata, som representerer nesten alle ISBN-er registrert hos WorldCat. Denne utgivelsen inneholder data om cirka 20 millioner bøker som vi tror finnes i et lite antall institusjoner rundt om i verden, og som ennå ikke er i Annas arkiv.<br><br> Vi har nå vår GJØREMÅL-liste over sjeldne bøker som må arkiveres og bevares for evigheten. Denne utgivelsen er tilgjengelig som en <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Bakgrunn"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Annas arkiv har som oppdrag å bevare menneskehetens skriftlige språk. Selv om det er 53 millioner bøker distribuert i våre torrenter rundt om i verden, har vi nettopp begynt å få svar på de viktigste spørsmålene:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Hvor mange bøker er noen gang blitt publisert?<br> 2. Hvilken prosentandel av de publiserte bøkene er bevart i arkivet?<br> 3. Hvilke bøker bør vi investere tid og krefter i å bevare først?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "I oktober 2023 ga vi ut <a %(blog)s>1,3 milliarder WorldCat-scrape</a>, som inneholder metadata om nesten alle bøker registrert hos WorldCat. Denne scrape ga oss svaret på det første spørsmålet. Vi arrangerte deretter <a %(blog_2)s>datasett- og visualiseringskonkurranser</a>, som hjalp oss med å forstå det andre spørsmålet (vi har cirka 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Mens WorldCat-datasettet har 1,3 milliarder metadataposter, mangler det informasjon om utgaver og bestander. Bestandsdata forteller oss hvor mange biblioteker rundt om i verden som har en kopi av en gitt bok, og viktigst av alt, hvor bøkene er lokalisert. Informasjon om utgaver er også nyttig fordi det lar oss fjerne duplikater av poster som tilhører samme underliggende verk. Utgaver og bestandsdata er fokuset for denne utgivelsen."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Ved å kombinere de tidligere WorldCat-metadataene med den nye bestandsinformasjonen, kan vi endelig lage en GJØREMÅL-liste over sjeldne bøker som skal arkiveres og bevares!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Teknisk beskrivelse"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Den tidligere utgitte WorldCat-scrapen inneholder detaljerte metadataposter fra hundrevis av millioner av individuelle bøker, indeksert etter deres \"OCLC-nummer.\" Siden 2023 har WorldCat blitt betydelig bedre beskyttet mot bulktilgang og scraping – de bruker nå CloudFlare på alle sider og API-endepunkter. Selv om dette gjorde oppgavene våre mer utfordrende, lot vi oss ikke avskrekke! Vi trengte bare en måte å filtrere og prioritere listen over OCLC-numre før vi nøye skrapte utgave- og bestandsregistrene."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Først begrenset vi skrapingen til poster med et definert ISBN. Selv om dette ekskluderer bøker publisert før ISBN-er ble innført på 1970-tallet, reduserer det søkeområdet fra 1,3 milliarder til mer realistiske 170 millioner poster."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "API-endepunktene for bestandsdata hos WorldCat kan forespørres for «en utgave» eller «alle utgaver.» Siden vi bryr oss mest om sjeldne verk (og mindre om enkeltutgaver av det verket), er det tilstrekkelig å samle bestandsdata for «alle utgaver». Vi kan også bruke data om hvilke OCLC-numre som representerer utgaver av samme verk, eller \"utgaveklynger,\" for å ytterligere redusere antall forespørsler. Vi trenger bare å gjøre en forespørsel om bestandsdata fra et medlem av en utgaveklynge, med \"alle utgaver\"-parameteren satt."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Vi begynte med å skrape <code>search_editions</code> endepunktet for å oppdage disse utgaveklyngene. Dette tilsvarer informasjonen på https://search.worldcat.org/formats-editions/{oclc_number}. Vi samlet utgavedata fra 71 millioner OCLC-numre før endepunktet ble for godt beskyttet til å skrape effektivt. <code>search_editions</code>-endepunktet returnerte informasjon i <code>briefRecords</code>-formatet som vi har sett før, med én oppføring for hvert medlem av utgaveklyngen. Disse postene er i utgivelsen med linjer som inneholder <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Utgaveklyngene vi oppdaget, tillot oss å redusere antall bestandsforespørsler betydelig, men det var ufullstendig. Vi trengte en ny måte å fjerne duplisering av OCLC-numre som representerte samme verk."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Etter å ha utforsket den innledende WorldCat-scrapen mer, utarbeidet vi en metode basert på ISBN-er. Det er viktig å merke seg at en enkelt WorldCat-post kan liste flere ISBN-er, og en enkelt ISBN kan være koblet til flere WorldCat-poster med forskjellige OCLC-numre. Noen ganger representerer WorldCat-poster med samme ISBN åpenbart forskjellige bøker (etter tittel, forfatter osv). For å forstå denne dupliserte og overlappende informasjonen, opprettet vi et kart fra ISBN til OCLC-numre, og deretter kollapset vi alle poster med samme ISBN og lignende titler, bestemt av Levenshteins lignende grad på >80%%. Dette tillot oss å velge ett OCLC-nummer for å skrape for hver ISBN-tittel-par. Vi redusere ytterligere listen over bestandsinformasjon å skrape basert på de tidligere oppdagede utgaveklyngene (OCLC-numre innenfor samme utgaveklynge ble kollapset) og basert på \"andre formater\"-feltet som var til stede i noen poster fra den innledende WorldCat-scrapen. Vi begynte bestandskantingen med en liste på 70 millioner poster, ned fra 170 millioner opprinnelig."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Det første endepunktet vi skrapet var \"search_holdings_summary\"-endepunktet. Vi utførte disse forespørslene med \"alle utgaver\"-parameteren satt. Dette returnerte informasjon om antall bestander og utgaver for et OCLC-nummer. Disse postene er i utgivelsen med typen <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Sammendraget endepunktet ga oss det totale antallet biblioteker som har en kopi av boken, noe som tillot oss å prioritere forespørslene til det faktiske bestandsendepunktet for sjeldne bøker. Vi spurte deretter <code>search_holdings</code> endepunktet, som returnerer informasjon om bibliotekene som har hver bok. Disse postene er i utgivelsen med typen <code>search_holdings_all_editions_response</code>. Listen over bestander tilsvarer biblioteks-ID-er, som er spesifisert i <code>\"other_meta_type\":\"library\"</code>-poster."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Vi fokuserte på å spørre <code>search_holdings</code> endepunktet for bøker som finnes ved ti eller færre biblioteker først. På grunn av begrensninger på bestandsendepunktet var de fleste svarene begrenset til de første ti resultatene, men det betyr mindre for vårt mål om å identifisere sjeldne bøker. Flere resultater kan oppnås ved å endre lokaliseringsparametrene i forespørselen, om nødvendig. Av og til ga de to bestandsendepunktene vidt forskjellig informasjon for \"totalHoldingCount\"-tallet. Vi re-skrapet ett eller begge endepunktene når dette skjedde, og kunne forbedre de fleste av postene med betydelig divergerende tellinger."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Poster med type <code>search_holdings_all_editions_response_type</code> tilsvarer kvaliteten på <code>search_holdings</code> endepunktresponsen. <code>general</code>-poster er de mest komplette, mens <code>syndicated</code>-poster er begrenset til et sett med \"utvalgte\" biblioteker. <code>null</code> tilsvarer poster samlet før endepunktet ble begrenset, og kan antas å være <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Totalt inneholder denne utgivelsen tellinger for 71 millioner OCLC-numre, og holdningsinformasjon for 50 millioner OCLC-numre, som representerer flertallet av bøker holdt ved ti eller færre biblioteker."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifisering av sjeldne bøker"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Selv om vi har data om antall og lokasjoner for titalls millioner OCLC-numre/ISBN-nummer, er det ikke så enkelt å identifisere virkelig sjeldne bøker ved å sortere etter de minst tilgjengelige elementene. OCLC-databasen inneholder et stort antall ufullstendige, unøyaktige og doble poster som gjør denne oppgaven vanskelig. For å identifisere sjeldne bøker av høy kvalitet, brukte vi følgende heuristikker. Vi brukte ISBN som primærnøkkel i denne analysen for å muliggjøre enkle sammenligninger mellom de andre metadata-samlingene i Annas Arkiv."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Ta alle OCLC-numre der begge holdingsendepunktene ga en \"totalHoldingCount\" på <em>X</em>, hvor <em>X</em> er på maksimalt ti. Dette filtrerer for høyere kvalitetsoppføringer med samsvarende holdingsinformasjon som sannsynligvis faktisk finnes ved et bibliotek."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Av de 8M OCLC-numrene hvor begge endepunktene returnerte en \"totalHoldingCount\" på 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% er nivå 1<br>\n"
+"      * <strong>Bare 1,8%% av nivå 1-poster er inkludert i Annas Arkiv!</strong><br>\n"
+"  * 6%% er nivå 2<br>\n"
+"      * <strong>Bare 2,3%% av nivå 2-poster er inkludert i Annas Arkiv!</strong><br>\n"
+"  * 35%% er nivå 3 — kan være falsk positive sjeldne bøker<br>\n"
+"      * <strong>4,8%% av nivå 3-poster er i Annas Arkiv, høyere enn de andre kategoriene.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Vi kan gjenta dette for hver intervall av holdingstellinger for å få en sortert liste over sjeldne bøker."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Hvor finnes sjeldne bøker?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Vi kan se på listen over sjeldne bøker for å identifisere hvor de finnes, samt eventuelle fellestrekk mellom dem. For nivå 1-bøker som bare finnes på et enkelt bibliotek, er de vanligste bibliotekene:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Du vil legge merke til mange nasjonale og akademiske biblioteker på denne listen. Mange av de \"sjeldne bøkene\" er doktoravhandlinger, som i noen land, som <a %(intra_kth_se)s>Sverige</a>, er pålagt å ha et ISBN. Mens det er viktig å bevare, gjør nasjonalbiblioteker typisk en god jobb med å gjøre doktoravhandlinger fritt tilgjengelige. Vi trenger ytterligere filtrering for å finne de beste bøkene å prioritere for å legge til i Annas Arkiv."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Fremtidige retninger"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Vi har fullført det harde arbeidet med å samle og organisere dette datagrunnlaget, men analysen har nettopp begynt. Vi trenger mer arbeid for å finne virkelig sjeldne bøker. Så last ned <a %(worldcat)s>torentfilen</a>, dump den i en database, og hjelp oss! Vi gir ut livsvarig medlemskap for de beste prosjektene. På lengre sikt tenker vi på en innsats for å skanne sjeldne bøker for å bevare dem for alltid (og vi vil sannsynligvis ha pengeutløsende premier rundt det). Hold deg oppdatert."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Takk"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Igjen, til OCLC-teamet. Dere har skapt en av de største og mest verdifulle metadata-samlingene. Med vår felles innsats kan vi sikre at disse bøkene blir bevart for alltid. Hvis noen med dypere kunnskap om WorldCat har kommentarer til våre metoder eller tolkning av dette eller andre <a %(oclc)s>Datasets</a>, vennligst ta kontakt."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7594,4 +7649,3 @@ msgstr "Neste"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Verdens største åpen-kildekode åpen-data bibliotek.<br>⭐️ Speiler Scihub, Libgen, Zlib, og flere."
-

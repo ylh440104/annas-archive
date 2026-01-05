@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-04 14:59+0000\n"
+"Last-Translator: Cassie Ains <artemc_cookie@hotmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Μη έγκυρο αίτημα. Επισκεφθείτε %(websites)s."
 
@@ -45,9 +60,8 @@ msgstr "Φανταστικός Αρχειοφύλακας"
 msgid "common.membership.format_currency.total"
 msgstr "%(amount)s συνολικά"
 
-#, fuzzy
 msgid "common.membership.format_currency.total_with_usd"
-msgstr "%(amount)s (%(amount_usd)s) συνολικά"
+msgstr "%(amount)s (%(amount_usd)s) σύνολο"
 
 msgid "common.membership.format_currency.amount_with_usd"
 msgstr "%(amount)s (%(amount_usd)s)"
@@ -78,9 +92,8 @@ msgstr "μη έγκυρο"
 msgid "page.donate.title"
 msgstr "Συνεισφορά"
 
-#, fuzzy
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "Έχετε μια <a %(a_donation)s>υπάρχουσα δωρεά</a> σε εξέλιξη. Παρακαλούμε ολοκληρώστε ή ακυρώστε αυτήν τη δωρεά πριν κάνετε μια νέα δωρεά."
+msgstr "Έχετε μια <a %(a_donation)s>υπάρχουσα δωρεά</a> σε εξέλιξη. Παρακαλούμε ολοκληρώστε ή ακυρώστε την υπάρχουσα δωρεά πριν κάνετε μια νέα."
 
 msgid "page.donate.header.existing_unpaid_donation_view_all"
 msgstr "<a %(a_all_donations)s>Προβολή όλων των δωρεών μου</a>"
@@ -106,9 +119,8 @@ msgstr "Αυτό ισχύει για ολόκληρη την περίοδο συ
 msgid "page.donate.perks.fast_downloads"
 msgstr "%(number)s γρήγορες λήψεις ανά ημέρα"
 
-#, fuzzy
 msgid "page.donate.perks.if_you_donate_this_month"
-msgstr "αν κάνετε δωρεά αυτόν τον μήνα!"
+msgstr "αν κάνετε δωρεά αυτόν το μήνα!"
 
 #, fuzzy
 msgid "page.donate.membership_per_month"
@@ -126,9 +138,8 @@ msgstr "Επιλεγμένο"
 msgid "page.donate.buttons.up_to_discounts"
 msgstr "έως %(percentage)s%% εκπτώσεις"
 
-#, fuzzy
 msgid "page.donate.perks.scidb"
-msgstr "Έγγραφα SciDB <strong>απεριόριστα</strong> χωρίς επαλήθευση"
+msgstr "<strong>απεριόριστα</strong> SciDB έγγραφα, χωρίς επαλήθευση"
 
 #, fuzzy
 msgid "page.donate.perks.jsonapi"
@@ -138,21 +149,18 @@ msgstr "<a %(a_api)s>Πρόσβαση στο JSON API</a>"
 msgid "page.donate.perks.refer"
 msgstr "Κερδίστε <strong>%(percentage)s%% επιπλέον λήψεις</strong> με <a %(a_refer)s>παραπομπή φίλων</a>."
 
-#, fuzzy
 msgid "page.donate.perks.credits"
-msgstr "Το όνομα χρήστη σας ή ανώνυμη αναφορά στα credits"
+msgstr "Το όνομα χρήστη σας ή ανώνυμη αναφορά στους συντελεστές"
 
 #, fuzzy
 msgid "page.donate.perks.previous_plus"
 msgstr "Προηγούμενα προνόμια, συν:"
 
-#, fuzzy
 msgid "page.donate.perks.early_access"
-msgstr "Πρόωρη πρόσβαση σε νέες λειτουργίες"
+msgstr "Πρώιμη πρόσβαση σε νέες λειτουργίες"
 
-#, fuzzy
 msgid "page.donate.perks.exclusive_telegram"
-msgstr "Αποκλειστικό Telegram με ενημερώσεις παρασκηνίου"
+msgstr "Αποκλειστικό Telegram με ενημερώσεις από το παρασκήνιο"
 
 msgid "page.donate.perks.adopt"
 msgstr "“Υιοθετήστε ένα torrent”: το όνομα χρήστη σας ή μήνυμα σε ένα όνομα αρχείου torrent <div %(div_months)s>μία φορά ανά 12 μήνες συνδρομής</div>"
@@ -172,9 +180,8 @@ msgstr "επικοινωνήστε μαζί μας"
 msgid "page.donate.small_team"
 msgstr "Είμαστε μια μικρή ομάδα εθελοντών. Μπορεί να χρειαστούν 1-2 εβδομάδες για να απαντήσουμε."
 
-#, fuzzy
 msgid "page.donate.expert.unlimited_access"
-msgstr "<strong>Απεριόριστη</strong> πρόσβαση υψηλής ταχύτητας"
+msgstr "<strong>Απεριόριστη</strong> πρόσβαση υψηλών ταχυτήτων"
 
 #, fuzzy
 msgid "page.donate.expert.direct_sftp"
@@ -3398,8 +3405,9 @@ msgstr "Σημειώστε ότι αυτός ο ιστότοπος είναι α
 msgid "blog.index.heading"
 msgstr "Αναρτήσεις ιστολογίου"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Κυκλοφορία εκδόσεων και συλλογών από το Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3413,101 +3421,144 @@ msgstr "Τοποθέτηση 5,998,794 βιβλίων στο IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Προειδοποίηση: αυτή η ανάρτηση στο ιστολόγιο έχει καταργηθεί. Αποφασίσαμε ότι το IPFS δεν είναι ακόμα έτοιμο για ευρεία χρήση. Θα συνεχίσουμε να συνδέουμε αρχεία στο IPFS από το Αρχείο της Άννας όταν είναι δυνατόν, αλλά δεν θα το φιλοξενούμε πλέον εμείς οι ίδιοι, ούτε συνιστούμε σε άλλους να καθρεφτίσουν χρησιμοποιώντας το IPFS. Παρακαλώ δείτε τη σελίδα μας για Torrents αν θέλετε να βοηθήσετε στη διατήρηση της συλλογής μας."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Σύνοψη:</strong> κυκλοφορούμε δεδομένα εκδόσεων και συλλογών για δεκάδες εκατομμύρια metadata εγγραφών από το WorldCat, που αντιπροσωπεύουν σχεδόν όλα τα ISBN που έχουν καταγραφεί στο WorldCat. Αυτή η κυκλοφορία περιλαμβάνει δεδομένα για ~20 εκατομμύρια βιβλία που πιστεύουμε ότι βρίσκονται σε έναν μικρό αριθμό ιδρυμάτων σε όλο τον κόσμο και δεν είναι ακόμα στο Αρχείο της Άννας.<br> <br>\n"
+"    Τώρα έχουμε τη λίστα με τα Σπάνια Βιβλία που πρέπει να αρχειοθετήσουμε και να διασφαλίσουμε ότι θα διατηρηθούν για πάντα. Αυτή η κυκλοφορία είναι διαθέσιμη ως <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Ιστορικό"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Το Αρχείο της Άννας έχει αναλάβει την αποστολή να διατηρήσει τη γραπτή γλώσσα της ανθρωπότητας. Αν και υπάρχουν 53 εκατομμύρια βιβλία διανεμημένα σε όλο τον κόσμο μέσω των torrents μας, μόλις αρχίζουμε να λαμβάνουμε απαντήσεις στα βασικά ερωτήματα:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Πόσα βιβλία έχουν δημοσιευτεί ποτέ;<br>\n"
+"  2. Ποιο ποσοστό των δημοσιευμένων βιβλίων έχει διατηρηθεί στο αρχείο;<br>\n"
+"  3. Σε ποια βιβλία πρέπει να επενδύσουμε χρόνο και κόπο για τη διατήρησή τους πρώτα;"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Τον Οκτώβριο του 2023, κυκλοφορήσαμε το <a %(blog)s>1.3B WorldCat scrape</a>, που περιλαμβάνει metadata για σχεδόν όλα τα βιβλία που έχουν καταγραφεί στο WorldCat. Αυτό το scrape μας παρείχε την απάντηση στο πρώτο ερώτημα. Στη συνέχεια φιλοξενήσαμε <a %(blog_2)s>δεδομένα επιστήμης και διαγωνισμούς οπτικοποίησης</a>, που μας βοήθησαν να κατανοήσουμε το δεύτερο (έχουμε περίπου 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Παρόλο που το σύνολο δεδομένων του WorldCat έχει 1.3 δισεκατομμύρια metadata εγγραφές, του λείπουν πληροφορίες για εκδόσεις και συλλογές. Τα δεδομένα συλλογών μας λένε πόσες βιβλιοθήκες σε όλο τον κόσμο κατέχουν ένα αντίγραφο ενός συγκεκριμένου βιβλίου και, το πιο σημαντικό, πού βρίσκονται τα βιβλία. Οι πληροφορίες για τις εκδόσεις είναι επίσης χρήσιμες, επειδή μας επιτρέπουν να εξαλείψουμε τα διπλότυπα που ανήκουν στο ίδιο πρωτότυπο έργο. Τα δεδομένα εκδόσεων και συλλογών είναι η εστία αυτής της κυκλοφορίας."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Συνδυάζοντας τα προηγούμενα metadata του WorldCat με τις νέες πληροφορίες συλλογών, μπορούμε επιτέλους να δημιουργήσουμε μία λίστα με τα Σπάνια Βιβλία που πρέπει να αρχειοθετήσουμε και να διατηρήσουμε!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Τεχνική περιγραφή"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Το προηγούμενο WorldCat scrape περιέχει λεπτομερείς εγγραφές metadata από εκατοντάδες εκατομμύρια ατομικά βιβλία, καταχωρημένα με τον \"OCLC αριθμό\" τους. Από το 2023, το WorldCat προστατεύεται σημαντικά περισσότερο έναντι μαζικής πρόσβασης και scraping - χρησιμοποιούν τώρα CloudFlare σε όλες τις σελίδες και τα API endpoints. Ενώ αυτό έκανε τα καθήκοντά μας πιο δύσκολα, δεν αποθαρρυνθήκαμε! Απλώς χρειαζόμασταν έναν τρόπο για να φιλτράρουμε και να προτεραιοποιήσουμε τη λίστα των OCLC αριθμών πριν προσεκτικά να γίνουν scrape οι εγγραφές εκδόσεων και συλλογών."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Πρώτον, περιορίσαμε το scrape σε εγγραφές με καθορισμένο ISBN. Αν και αυτό αποκλείει βιβλία που δημοσιεύτηκαν πριν την υιοθέτηση των ISBN τη δεκαετία του ‘70, μειώνει το χώρο αναζήτησης από 1.3 δισεκατομμύριο σε πιο ρεαλιστικά 170 εκατομμύρια εγγραφές."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Τα API endpoints για τα δεδομένα συλλογών στο WorldCat μπορούν να ερωτηθούν για “μία έκδοση” ή “όλες τις εκδόσεις”. Επειδή νοιαζόμαστε περισσότερο για σπάνια έργα (και λιγότερο για τις μεμονωμένες εκδόσεις του έργου), η συλλογή δεδομένων συλλογών για “όλες τις εκδόσεις” είναι επαρκής. Μπορούμε επίσης να χρησιμοποιήσουμε δεδομένα για το ποιους OCLC αριθμούς αντιπροσωπεύουν εκδόσεις του ίδιου έργου, ή “clusters εκδόσεων”, για να μειώσουμε περαιτέρω τον αριθμό των ερωτημάτων. Χρειάζεται απλώς να κάνουμε ένα ερώτημα για δεδομένα συλλογών από ένα μέλος ενός cluster εκδόσεων, με την παράμετρο \"όλες οι εκδόσεις\" ενεργοποιημένη."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Ξεκινήσαμε με το scrape του <code>search_editions</code> endpoint για να ανακαλύψουμε αυτά τα clusters εκδόσεων. Αυτό αντιστοιχεί στις πληροφορίες στη διεύθυνση https://search.worldcat.org/formats-editions/{oclc_number}. Συλλέξαμε δεδομένα εκδόσεων από 71 εκατομμύρια OCLC αριθμούς πριν το endpoint γίνει πολύ προστατευμένο για άμεσο scraping. Το <code>search_editions</code> endpoint επέστρεφε πληροφορίες στη μορφή <code>briefRecords</code> που είχαμε δει πριν, με μία καταχώριση για κάθε μέλος του cluster εκδόσεων. Αυτές οι εγγραφές είναι στην κυκλοφορία με γραμμές που περιέχουν <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Τα clusters εκδόσεων που ανακαλύψαμε μας επέτρεψαν να μειώσουμε σημαντικά τον αριθμό των ερωτημάτων συλλογών, αλλά ήταν ατελή. Χρειαζόμασταν ένα νέο τρόπο για να εξαλείψουμε τα διπλότυπα OCLC αριθμών που αντιπροσώπευαν το ίδιο έργο."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Αφού εξερευνήσαμε περισσότερο το αρχικό WorldCat scrape, επινοήσαμε μία μέθοδο βασισμένη στα ISBNs. Είναι σημαντικό να σημειωθεί ότι μια μεμονωμένη εγγραφή στο WorldCat μπορεί να περιέχει πολλαπλά ISBNs, και ένα μεμονωμένο ISBN μπορεί να συνδέεται με πολλαπλές εγγραφές στο WorldCat με διαφορετικούς OCLC αριθμούς. Μερικές φορές, εγγραφές στο WorldCat με το ίδιο ISBN αντιπροσωπεύουν προφανώς διαφορετικά βιβλία (με τίτλο, συγγραφέα κτλ.). Για να βγάλουμε νόημα σε αυτή τη διπλότυπη και επικαλυπτόμενη πληροφορία, δημιουργήσαμε ένα χάρτη από το ISBN στους OCLC αριθμούς, μετά συμπτύξαμε όλες τις εγγραφές με το ίδιο ISBN και παρεμφερείς τίτλους, καθορισμένους από την Ομοιότητα Levenshtein του >80%%. Αυτό μας επέτρεψε να επιλέξουμε έναν OCLC αριθμό για να κάνουμε scrape για κάθε ζεύγος ISBN-τίτλου. Μειώσαμε περαιτέρω τη λίστα για τα δεδομένα συλλογών που θα κάνουμε scrape βασισμένοι στα προανακαλύφθέντα clusters εκδόσεων (OCLC αριθμοί μέσα στο ίδιο cluster εκδόσεων συμπτύχθηκαν) και βασισμένοι στο πεδίο \"άλλες μορφές\" που παρουσιάστηκε σε μερικές εγγραφές από το αρχικό WorldCat scrape. Ξεκινήσαμε το scrape συλλογών με μία λίστα από 70 εκατομμύρια εγγραφές, μειωμένη από τις αρχικές 170 εκατομμύρια."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Η πρώτη endpoint που scrapeάραμε ήταν η \"search_holdings_summary\" endpoint. Εκτελέσαμε αυτά τα ερωτήματα με την παράμετρο \"όλες οι εκδόσεις\" ενεργοποιημένη. Αυτό επέστρεφε πληροφορίες για τον αριθμό των συλλογών και εκδόσεων για ένα OCLC αριθμό. Αυτές οι εγγραφές είναι στην κυκλοφορία με τύπο <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Το endpoint της περίληψης μας έδωσε τον συνολικό αριθμό των βιβλιοθηκών που κατέχουν ένα αντίγραφο του βιβλίου, γεγονός που μας επέτρεψε να προτεραιοποιήσουμε τα ερωτήματα του πραγματικού endpoint συλλογών για σπάνια βιβλία. Στη συνέχεια, ερωτήσαμε το <code>search_holdings</code> endpoint, το οποίο επιστρέφει πληροφορίες για τις βιβλιοθήκες που κατέχουν κάθε βιβλίο. Αυτές οι εγγραφές είναι στην κυκλοφορία με τύπο <code>search_holdings_all_editions_response</code>. Η λίστα των συλλογών αντιστοιχεί σε ταυτότητες βιβλιοθηκών, οι οποίες προσδιορίζονται σε <code>\"other_meta_type\":\"library\"</code> εγγραφές."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Εστιάσαμε στο να ερωτήσουμε το <code>search_holdings</code> endpoint για βιβλία που βρίσκονται σε δέκα ή λιγότερες βιβλιοθήκες πρώτα. Λόγω περιορισμών στον endpoint των συλλογών, οι περισσότερες απαντήσεις περιορίστηκαν στα πρώτα δέκα αποτελέσματα, αλλά αυτό έχει λιγότερη σημασία για το στόχο μας να εντοπίσουμε σπάνια βιβλία. Περισσότερα αποτελέσματα μπορούν να ληφθούν αλλάζοντας τις παραμέτρους τοποθεσίας στο ερώτημα, εάν χρειαστεί. Περιστασιακά, τα δύο endpoints των συλλογών έδιναν εντελώς διαφορετικές πληροφορίες για τον αριθμό \"totalHoldingCount\". Ξανακάναμε scrape ένα ή και τα δύο endpoints όταν συνέβαινε αυτό και βελτιώσαμε τις περισσότερες από τις εγγραφές με σημαντικά αποκλίνοντες αριθμούς."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Οι εγγραφές με τύπο <code>search_holdings_all_editions_response_type</code> αντιστοιχούν στην ποιότητα της απόκρισης του <code>search_holdings</code> endpoint. <code>general</code> εγγραφές είναι οι πιο πλήρεις, ενώ <code>syndicated</code> εγγραφές περιορίζονται σε ένα σύνολο \"προβαλλόμενων\" βιβλιοθηκών. <code>null</code> αντιστοιχούν σε εγγραφές που συλλέχθηκαν πριν να περιοριστεί το endpoint και μπορούν να θεωρηθούν <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Συνολικά, αυτή η κυκλοφορία περιέχει πληροφορίες για τον αριθμό των συλλογών για 71 εκατομμύρια OCLC αριθμούς, και πληροφορίες συλλογών για 50 εκατομμύρια OCLC αριθμούς, που αντιπροσωπεύουν την πλειονότητα των βιβλίων που κατέχονται σε δέκα ή λιγότερες βιβλιοθήκες."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Αναγνώριση σπάνιων βιβλίων"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Αν και διαθέτουμε αριθμό φύλαξης και τοποθεσίες για δεκάδες εκατομμύρια αριθμούς OCLC/ISBNs, η αναγνώριση πραγματικά σπάνιων βιβλίων δεν είναι τόσο απλή όσο η ταξινόμηση για τα λιγότερο κατέχοντα αντικείμενα. Η βάση δεδομένων OCLC περιέχει μεγάλο αριθμό ατελών, ανακριβών και διπλότυπων εγγραφών που καθιστούν αυτή την εργασία δύσκολη. Για να αναγνωρίσουμε σπάνια βιβλία υψηλής ποιότητας, χρησιμοποιήσαμε τις παρακάτω ευρητικές μεθόδους. Χρησιμοποιήσαμε το ISBN ως πρωτεύον κλειδί σε αυτή την ανάλυση για να διευκολύνουμε τις συγκρίσεις με τις άλλες συλλογές μεταδεδομένων του Αρχείου της Άννας."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Λήψη όλων των αριθμών OCLC όπου και οι δύο τελικοί σταθμοί φύλαξης έδωσαν έναν “totalHoldingCount” της τάξης του <em>X</em>, όπου το <em>X</em> είναι το πολύ δέκα. Αυτό φιλτράρει αρχεία υψηλότερης ποιότητας με συμφωνώντας στοιχεία φύλαξης που είναι πιθανό να υπάρχουν πραγματικά σε μια βιβλιοθήκη."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Από τους 8 εκατομμύρια αριθμούς OCLC όπου και οι δύο τελικοί σταθμοί επέστρεψαν ένα “totalHoldingCount” της τάξης του 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% είναι βαθμίδα 1<br>\n"
+"      * <strong>Μόνο το 1,8%%% των αρχείων της βαθμίδας 1 περιέχονται στο Αρχείο της Άννας!</strong><br>\n"
+"  * 6%% είναι βαθμίδα 2<br>\n"
+"      * <strong>Μόνο το 2,3%%% των αρχείων της βαθμίδας 2 περιέχονται στο Αρχείο της Άννας!</strong><br>\n"
+"  * 35%% είναι βαθμίδα 3 — μπορεί να είναι ψευδώς θετικά σπάνια βιβλία<br>\n"
+"      * <strong>4,8%%% των αρχείων της βαθμίδας 3 βρίσκονται στο Αρχείο της Άννας, υψηλότερο από τις άλλες κατηγορίες.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Μπορούμε να επαναλάβουμε αυτό για κάθε εύρος αριθμών φύλαξης για να αποκτήσουμε μια ταξινομημένη λίστα σπάνιων βιβλίων."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Που είναι τα σπάνια βιβλία;"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Μπορούμε να εξετάσουμε τη λίστα των σπάνιων βιβλίων για να αναγνωρίσουμε πού βρίσκονται και τυχόν κοινά στοιχεία μεταξύ τους. Για τα βιβλία βαθμίδας 1 που κρατούνται μόνο σε μία βιβλιοθήκη, οι πιο κοινές βιβλιοθήκες είναι οι εξής:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Θα παρατηρήσετε πολλές εθνικές και ακαδημαϊκές βιβλιοθήκες σε αυτή τη λίστα. Πολλά από τα \"σπάνια βιβλία\" είναι διδακτορικές διατριβές, οι οποίες απαιτούν να έχουν ISBN σε ορισμένες χώρες, όπως η <a %(intra_kth_se)s>Σουηδία</a>. Ενώ είναι σημαντικό να διατηρηθούν, οι εθνικές βιβλιοθήκες συνήθως κάνουν καλή δουλειά κάνοντας τις διδακτορικές διατριβές διαθέσιμες δωρεάν. Χρειάζεται περαιτέρω φιλτράρισμα για να βρεθούν τα καλύτερα βιβλία για προσθήκη στο Αρχείο της Άννας."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Μελλοντικές κατευθύνσεις"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Ολοκληρώσαμε τη δύσκολη δουλειά για τη συλλογή και οργάνωση αυτού του συνόλου δεδομένων, αλλά η ανάλυση μόλις άρχισε. Χρειαζόμαστε περισσότερη δουλειά για να βρούμε πραγματικά σπάνια βιβλία. Οπότε κατεβάστε το <a %(worldcat)s>torrent</a>, αποθεματίστε το σε μια βάση δεδομένων, και βοηθήστε μας! Θα δώσουμε δια βίου μέλος για τα καλύτερα έργα. Μακροπρόθεσμα, φανταζόμαστε μια προσπάθεια να σαρώσουμε σπάνια βιβλία για να διατηρηθούν για πάντα (και πιθανότατα θα έχουμε χρηματικές ανταμοιβές γι' αυτό). Μείνετε συντονισμένοι."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Ευχαριστούμε"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Για άλλη μια φορά, στην ομάδα OCLC. Έχετε δημιουργήσει μία από τις μεγαλύτερες, πιο πολύτιμες συλλογές μεταδεδομένων. Με τις συνδυασμένες προσπάθειές μας, μπορούμε να εξασφαλίσουμε ότι αυτά τα βιβλία θα διατηρηθούν για πάντα. Εάν κάποιος με βαθύτερη γνώση της WorldCat έχει σχόλια σχετικά με τις μεθόδους ή την ερμηνεία μας αυτής ή άλλων <a %(oclc)s>συνόλων δεδομένων</a>, παρακαλώ επικοινωνήστε μαζί μας."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7890,4 +7941,3 @@ msgstr "Επόμενο"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Η μεγαλύτερη ανοιχτού κώδικα βιβλιοθήκη ανοιχτών δεδομένων στον κόσμο.<br>⭐️ Καθρεφτίζει το Scihub, το Libgen, το Zlib και άλλα."
-

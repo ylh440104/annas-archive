@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Vigane päring. Külastage %(websites)s."
 
@@ -3413,8 +3429,9 @@ msgstr "Pange tähele, et see veebisait on lihtsalt blogi. Siin majutame ainult 
 msgid "blog.index.heading"
 msgstr "Blogipostitused"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat väljaannete ja kogude andmete avaldamine"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3428,101 +3445,144 @@ msgstr "5 998 794 raamatu paigutamine IPFS-i"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Hoiatus: see blogipostitus on aegunud. Oleme otsustanud, et IPFS ei ole veel valmis laialdaseks kasutamiseks. Me linkime endiselt faile IPFS-is Anna Arhiivist, kui võimalik, kuid me ei hosti neid enam ise ega soovita teistel kasutada IPFS-i peegeldamiseks. Kui soovite aidata meie kollektsiooni säilitada, vaadake meie Torrentsi lehte."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> avaldame väljaannete ja kogude andmeid kümnete miljonite WorldCati metainfoga kirjete kohta, mis esindavad peaaegu kõiki WorldCatis registreeritud ISBN-e. See väljaanne sisaldab andmeid umbes 20 miljoni raamatu kohta, mis meie arvates asuvad mõnes üksikus institutsioonis kogu maailmas ja mida pole veel ka Anna Arhiivis.<br> <br>\n"
+"    Nüüd on meil nimekiri haruldastest raamatutest, mida arhiivida ja tagada nende säilimine igavesti. See väljaanne on saadaval kui <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Taust"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna Arhiiv on pühendunud inimkonna kirjasõna säilitamisele. Kuigi meie torrentide kaudu on globaalselt saadaval 53 miljonit raamatut, oleme alles hakanud leidma vastuseid võtmeküsimustele:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Mitu raamatut on kunagi avaldatud?<br>\n"
+"  2. Mitme protsendi ulatuses on arhiivis säilinud avaldatud raamatud?<br>\n"
+"  3. Millistele raamatutele peaksime kõigepealt keskenduma, et need säilitada?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023. aasta oktoobris avaldasime <a %(blog)s>1,3 miljardi WorldCati metainfoga kirjete kogumi</a>, mis sisaldab andmeid peaaegu kõigi WorldCati raamatute kohta. See andis meile vastuse esimesele küsimusele. Seejärel korraldasime <a %(blog_2)s>andmeteaduse ja visualiseerimise konkursse</a>, mis aitasid vastata teisele küsimusele (meil on umbes 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Kuigi WorldCati andmestikus on 1,3 miljardit metainfoga kirjet, puuduvad seal teave väljaannete ja kogude kohta. Kogude andmed näitavad, kui paljudes raamatukogudes maailmas on konkreetne raamat olemas ja eelkõige, kus need asuvad. Väljaannete teave on samuti kasulik, kuna see võimaldab meil dedupleerida sama teosele vastavad kirjed. Väljaannete ja kogude andmed on selle väljaande fookuses."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Kombineerides varasemad WorldCati metainfoga kirjed uute kogude andmetega, saame lõpuks koostada nimekirja haruldastest raamatutest, mida arhiivida ja säilitada!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Tehniline kirjeldus"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Varem avaldatud WorldCati metainfoga kirjete kogum sisaldab üksikasjalikke metakirjeid sadade miljonite üksikute raamatute kohta, mida indekseerib nende \"OCLC number\". Alates aastast 2023 on WorldCat märgatavalt raskemini ligipääsetav andmemahule ja kogumisele - nad kasutavad nüüd CloudFlare'i kõigil lehekülgedel ja API lõpp-punktidel. Kuigi see tegi meie ülesandeid raskemaks, ei lasknud me end heidutada! Meil tuli lihtsalt leida viis OCLC numbrite loendi filtreerimiseks ja prioriseerimiseks enne, kui hoolikalt kogusime väljaannete ja kogude kirjeid."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Esiteks piirasime kogumise kirjetega, millel oli määratletud ISBN. Kuigi see välistab raamatud, mis on avaldatud enne ISBN-ide kasutuselevõttu 1970ndatel, vähendab see otsinguruumi 1,3 miljardilt rohkem realistlikule 170 miljonile kirjele."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCati kogude andmete API lõpp-punktide päringud võivad olla tehtud \"ühe väljaande\" või \"kõikide väljaannete\" puhul. Kuna me hoolime enim haruldastest teostest (ja vähem ühe teose individuaalsetest väljaannetest), on piisav koguda kogude andmeid \"kõigi väljaannete\" jaoks. Samuti saame kasutada andmeid selle kohta, millised OCLC numbrid esindavad sama teose väljaandeid ehk \"väljaannete klastri\", et veelgi vähendada päringute arvu. Peame koguma kogude andmete päringu ainult ühelt väljaande klastri liikmelt, määrates \"kõigi väljaannete\" parameetri."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Alustasime <code>search_editions</code> lõpp-punkti kraapimisega, et avastada need väljaannete klastrid. See vastab infole aadressil https://search.worldcat.org/formats-editions/{oclc_number}. Kogusime väljaannete andmeid 71 miljoni OCLC numbri kohta, enne kui see lõpp-punkt muutus liiga kaitstuks, et seda efektiivselt kraapida. <code>search_editions</code> lõpp-punkt tagastas teabe <code>briefRecords</code> formaadis, mida oleme varem näinud, kus iga väljaannete klastri liikme kohta on üks sissekanne. Need kirjed on väljaandes koos ridadega, mis sisaldavad <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Avastatud väljaannete klastrid võimaldasid meil märgatavalt vähendada kogude päringute arvu, kuid see oli puudulik. Vajasime uut viisi dedupleerimiseks OCLC numbrite keerukuse tõttu, mis esindasid sama teost."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Pärast algse WorldCati kogumi uurimist koostasime meetodi, mis põhines ISBN-del. Oluline on märkida, et üks WorldCati kirje võib loetleda mitu ISBN-i ja üks ISBN saab olla seotud mitme WorldCati kirjetega erinevate OCLC numbritega. Mõnikord esindavad WorldCati kirjed sama ISBN-ga erinevaid raamatuid (pealkirja, autori jne järgi). Selle dubleeritud ja kattuva teabe mõistmiseks lõime kaardistuse ISBN-i järgi OCLC numbriteks, seejärel koondasime kõik sama ISBN-iga ja sarnaste pealkirjadega kirjed, määrates Levenshteini sarnasuse >80%%. See võimaldas meil valida üks OCLC number iga ISBN-pealkirja paari jaoks. Vähendasime edasi kogude andmete kogumise nimekirja eelmiste väljaannete klastrite avastuste põhjal (selle sama väljaande klastri OCLC numbrid koondati) ja „muud formaadid“ väljal, mis esines mõnedes algse WorldCati metainfoga kirjetes. Alustasime kogude kraapimist 70 miljoni kirje nimekirjaga, mis vähenes algsest 170 miljonist."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Esimene kraapitud lõpp-punkt oli \"search_holdings_summary\" lõpp-punkt. Tegime need päringud seadistusega \"kõik väljaanded\". See tagastas teabe kogude ja väljaannete arvu kohta OCLC numbri puhul. Need kirjed on väljaandes koos tüübiga <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Kokkuvõtte lõpp-punkt andis meile info selle kohta, kui palju raamatukogusid omab eksemplari raamatust, mis võimaldas meil prioriseerida haruldaste raamatute tegeliku kogude lõpp-punkti päringuid. Seejärel pärisime <code>search_holdings</code> lõpp-punkti, mis tagastab andmed raamatukogude kohta, mis iga raamatut omavad. Need kirjed on väljaandes koos tüübiga <code>search_holdings_all_editions_response</code>. Kogumite loend vastab raamatukogude ID-le, mida täpsustatakse <code>\"other_meta_type\":\"library\"</code> kirjete juures."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Keskendusime <code>search_holdings</code> lõpp-punkti päringutele raamatute puhul, mida esineb kümnes või vähem raamatukogus. Piirangute tõttu kogude lõpp-punktis piirdus enamik vastuseid esimese kümne tulemusega, kuid see ei oma meie eesmärgi jaoks haruldaste raamatute tuvastamisel nii suurt tähtsust. Rääkides vajadusel saab päringus muutes asukoha parameetreid rohkem tulemusi. Aeg-ajalt andsid kaks kogude lõpp-punkti “totalHoldingCount” numbri jaoks väga erinevat teavet. Kui see juhtus, kraapisime ühe või mõlemad lõpp-punktid uuesti ja suutsime enamikku väga erinevate arvudega kirjetest parandada."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Kirjed tüübiga <code>search_holdings_all_editions_response_type</code> vastavad <code>search_holdings</code> lõpp-punkti vastuse kvaliteedile. <code>general</code> kirjed on kõige täielikumad, samas kui <code>syndicated</code> kirjed on piiratud \"esiletõstetud\" raamatukogude kogumiga. <code>null</code> vastab kogutud kirjetest enne, kui lõpp-punkt muutus piiratud, ja neid saab eeldatavasti pidada <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Kokku sisaldab see väljaanne kogude arvu teavet 71 miljoni OCLC numbri jaoks ja kogude teavet 50 miljoni OCLC numbri jaoks, esindades enamikku raamatuid, mida hoitakse kümnes või vähem raamatukogudes."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Haruldaste raamatute tuvastamine"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Kuigi meil on kümnete miljonite OCLC numbrite/ISBN-ide koguste ja asukohtade arvestus, ei ole tõeliselt haruldaste raamatute tuvastamine sama lihtne kui vähim säilitatavate esemete sorteerimine. OCLC andmebaasis on palju mittetäielikke, ebatäpseid ja dubleeritud kirjeid, mis teevad selle ülesande keeruliseks. Kvaliteetsete haruldaste raamatute tuvastamiseks kasutasime järgmisi heuristikaid. Kasutasime ISBN-i selle analüüsi peamise võtmena, et võimaldada lihtsat võrdlemist teiste Anna Arhiivi metadata kogudega."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Võtke kõik OCLC numbrid, kus mõlemad hoidlate lõpp-punktid andsid \"totalHoldingCount\" tulemuseks <em>X</em>, kus <em>X</em> on maksimaalselt kümme. See filtreerib kvaliteetsemad kirjed, millest kooskõlalise hoidla teabe kohaselt on suurem tõenäosus tegelikult raamatukogus olemas olla."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Kui 8M OCLC numbrist, mille puhul mõlemad lõpp-punktid andsid „totalHoldingCount“ 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% on tase 1<br>\n"
+"      * <strong>Vaid 1.8%% tase 1 kirjetest on Anna Arhiivis!</strong><br>\n"
+"  * 6%% on tase 2<br>\n"
+"      * <strong>Vaid 2.3%% tase 2 kirjetest on Anna Arhiivis!</strong><br>\n"
+"  * 35%% on tase 3 — võivad olla valepositiivsed haruldased raamatud<br>\n"
+"      * <strong>4.8%% tase 3 kirjetest on Anna Arhiivis, mis on rohkem kui teistes kategooriates.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Saame seda korrata iga säilitusarvu vahemiku puhul, et saada haruldaste raamatute sorteeriud nimekiri."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kus hoitakse haruldasi raamatuid?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Saame uurida haruldaste raamatute nimekirja, et välja selgitada, kus neid hoitakse, samuti otsida neis esinevaid ühiseid jooni. Tase 1 raamatute puhul, mida hoitakse vaid ühes raamatukogus, on enim levinud raamatukogud:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Näete selles nimekirjas palju riiklikke ja akadeemilisi raamatukogusid. Paljud \"haruldased raamatud\" on doktoritööd, mis peavad mõnes riigis näiteks <a %(intra_kth_se)s>Rootsis</a> sisaldama ISBN-i. Kuigi nende säilitamine on tähtis, teevad riiklikud raamatukogud tavaliselt head tööd doktoritööde tasuta kättesaadavaks tegemisel. Peame edasi filtreerima, et leida parimad raamatud, mida Anna Arhiivi lisamiseks prioriseerida."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Tulevikusuunad"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Oleme lõpetanud rasked tööd selle andmestiku kogumisel ja organiseerimisel, kuid analüüs alles algab. Vajame rohkem tööd, et leida tõeliselt haruldasi raamatuid. Nii et haarake <a %(worldcat)s>torrenti</a>, laadige see andmebaasi ja aidake meil kaasa! Parimatele projektidele jagame välja eluaegse liikmelisuse. Pikemas perspektiivis kujutame ette algatust skannida haruldased raamatud, et need igaveseks säilitada (ja tõenäoliselt pakume selle ümber rahalisi preemiaid). Püsige lainel."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Aitäh"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Veel kord OCLC meeskonnale. Olete loonud ühe suurima ja väärtuslikuma metadata kogu. Meie ühiste pingutuste abil saame tagada, et need raamatud on igaveseks säilitatud. Kui kellelgi, kellel on WorldCati kohta sügavamad teadmised, on kommentaare meie meetodite või selle või teiste <a %(oclc)s>andmekogude</a> tõlgendamise kohta, võtke meiega ühendust."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7546,4 +7606,3 @@ msgstr "Järgmine"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Maailma suurim avatud lähtekoodiga ja avatud andmetega raamatukogu.<br>⭐️ Peegeldab Scihubi, Libgeni, Zlibi ja palju muud."
-

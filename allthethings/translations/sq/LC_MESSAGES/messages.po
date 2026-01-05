@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Kërkesë e pavlefshme. Vizitoni %(websites)s."
 
@@ -3432,8 +3448,9 @@ msgstr "Vini re se kjo faqe interneti është vetëm një blog. Ne vetëm presim
 msgid "blog.index.heading"
 msgstr "Postime në blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Publikimet dhe fondet nga botimet e WorldCat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3447,101 +3464,139 @@ msgstr "Vendosja e 5,998,794 librave në IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Paralajmërim: ky postim në blog është deprecizuar. Kemi vendosur që IPFS ende nuk është gati për përdorim të gjerë. Ende do të lidhim me skedarët në IPFS nga Arkiva e Annës kur të jetë e mundur, por nuk do ta hostojmë më vetë, as nuk rekomandojmë të tjerët të pasqyrojnë duke përdorur IPFS. Ju lutemi shikoni faqen tonë të Torrenteve nëse dëshironi të ndihmoni në ruajtjen e koleksionit tonë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>TL;DR:</strong> ne po publikojmë të dhëna për botimet dhe mbajtjet për dhjetëra miliona regjistrime metadata të WorldCat, që përfaqësojnë pothuajse të gjitha ISBN-të e regjistruara në WorldCat. Ky publikim përfshin të dhëna për ~20 milionë libra që besojmë se mbahen në një numër të vogël institucionimesh në mbarë botën dhe që ende nuk janë në Arkivin e Annës.<br> <br> Tani kemi listën tonë të LIBRAVE TË RRALlË për t’i arkivuar dhe për t’u siguruar që ata të ruhen përgjithmonë. Ky publikim është i disponueshëm si një <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Prapavija"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arkivi i Annës është në një mision për të ruajtur gjuhën e shkruar të njerëzimit. Ndërsa ka 53 milionë libra të shpërndarë në torrentet tona në mbarë globin, ne sapo kemi filluar të marrim përgjigje për pyetjet kryesore:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Sa libra janë botuar ndonjëherë?<br> 2. Çfarë përqindje e librave të botuar janë ruajtur në arkiv?<br> 3. Cilat libra duhet të investojmë kohë dhe përpjekje për t'i ruajtur së pari?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Në tetor 2023, ne publikuam <a %(blog)s>1.3 miliardë WorldCat scrape</a>, që përfshinte metadata për pothuajse të gjithë librat e regjistruar në WorldCat. Kjo scrape na dha përgjigjen për pyetjen e parë. Më pas organizuam <a %(blog_2)s>konkurrenca për shkencën e të dhënave dhe vizualizimin</a>, që na ndihmuan të kuptojmë të dytën (ne kemi rreth 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Ndërkohë që dataset-i i WorldCat ka 1.3 miliardë regjistrime metadata, i mungon informacioni rreth botimeve dhe fonderimeve. Të dhënat e fonderimeve na tregojnë sa biblioteka në mbarë botën zotërojnë një kopje të një libri të caktuar, dhe më e rëndësishmja, ku ndodhen librat. Informacioni i botimeve gjithashtu është i dobishëm sepse na lejon të eliminojmë regjistrimet që i përkasin të njëjtës vepër themelore. Botimet dhe të dhënat e mbajtjeve janë në fokus të këtij publikimi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Duke kombinuar metadata-t e mëparshme të WorldCat me informacionin e ri të mbajtjeve, më në fund mund të krijojmë një listë të LIBRAVE TË RRALlË për t'i arkivuar dhe ruajtur!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Përshkrimi Teknik"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Scrape i mëparshëm i WorldCat përmban regjistrime të hollësishme metadata nga qindra miliona libra individuale, të indeksuar nga \"numri OCLC.\" Që nga viti 2023, WorldCat u bë ndjeshëm më i mbrojtur kundrejt qasjes masive dhe scraping-ut - tani përdorin CloudFlare në të gjitha faqet dhe pikat e API-së. Ndërkohë që kjo e bëri më të vështirë detyrat tona, nuk u dekurajuam! Thjesht kishim nevojë për një mënyrë për të filtruar dhe prioritarizuar listën e numrave OCLC përpara se të scrapenim me kujdes regjistrimet e botimeve dhe fondimeve."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Fillimisht, kufizuam scrape në regjistrime me një ISBN të përcaktuar. Ndërsa kjo përjashton librat e botuar para adoptimit të ISBN-ve në vitet 1970, redukton hapësirën e kërkimit nga 1.3 miliardë në një më realiste 170 milionë regjistrime."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Pikat e API-së për të dhënat e mbajtjeve në WorldCat mund të pyesen për “një botim” ose “të gjitha botimet.” Meqë na intereson më shumë për veprat e rralla (dhe më pak për botimet individuale të asaj vepre), mbledhja e të dhënave të mbajtjeve për “të gjitha botimet” është e mjaftueshme. Mund të përdorim gjithashtu të dhëna mbi cilat numra OCLC përfaqësojnë botime të së njëjtës vepër, ose “grupe botimesh,” për të reduktuar më tej numrin e kërkesave. Duhet vetëm të bëjmë një kërkesë për të dhënat e mbajtjeve nga një anëtar i një grupi botimesh, me parametrin \"të gjitha botimet\" të vendosur."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Filluam duke scrapen endpointin <code>search_editions</code> për të zbuluar këto grupe botimesh. Kjo korrespondon me informacionin në https://search.worldcat.org/formats-editions/{oclc_number}. Mblodhëm të dhëna botimesh nga 71 milionë numra OCLC përpara se endpointi të bëhej shumë i mbrojtur për të scrapuar në mënyrë efikase. Endpointi <code>search_editions</code> ktheu informacion në formatin <code>briefRecords</code> që kemi parë më parë, me një hyrje për secilin anëtar të grupit të botimeve. Këto regjistrime janë në publikimin me linja që përmbajnë <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Grupet e botimeve që zbuluam na lejuan të zvogëlojmë në mënyrë të konsiderueshme numrin e kërkesave për mbajtje, por kjo ishte e paplotë. Na nevojitej një mënyrë e re për të doppjinar numrat OCLC që përfaqësonin të njëjtën vepër."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Pas eksplorimit të scrape-it fillestar të WorldCat më shumë, ne krijuam një metodë bazuar në ISBN. Është e rëndësishme të theksohet se një regjistrim individual në WorldCat mund të listojë disa ISBN, dhe një ISBN i vetëm mund të lidhet me shumë regjistrime në WorldCat me numra të ndryshëm OCLC. Ndonjëherë, regjistrimet në WorldCat me të njëjtën ISBN përfaqësojnë libra dukshëm të ndryshëm (me titull, autor, etj). Për të bërë sens të këtij informacioni të dubluar dhe mbivendosur, krijuam një hartë nga ISBN në numrat OCLC, më pas kolapsuam të gjitha regjistrimet me të njëjtin ISBN dhe tituj të ngjashëm, të përcaktuar nga ngjashmëria Levenshtein prej >80%%. Kjo na lejon të zgjedhim një numër OCLC për të scrapuar për çdo çift ISBN-titull. Ne zvogëluam më tej listën e informacionit të mbajtjeve për të scrapuar bazuar në grupet e zbuluara më parë të botimeve (numrat OCLC brenda të njëjtit grup botimesh u kolapsuan) dhe bazuar në fushën \"formate të tjera\" që ishte e pranishme në disa regjistrime nga scrape fillestare e WorldCat. Filluam scrapin e mbajtjeve me një listë prej 70 milionë regjistrimesh, nga 170 milionë fillestare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Endpointi i parë që scrapeinit ishte endpointi “search_holdings_summary.” Këto kërkesa i kryem me parametrin “të gjitha botimet” të vendosur. Kjo kthente informacion mbi numrin e mbajtjeve dhe botimeve për një numër OCLC. Këto regjistrime janë në publikimin me tipin <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Endpointi i përmbledhjes na dha numrin total të bibliotekave që mbajnë një kopje të librit, që na lejon të prioritarizojmë kërkesat e endpointit aktual për mbajtjet për librat e rrallë. Më pas kërkuam në endpointin <code>search_holdings</code>, që kthen informacion mbi bibliotekat që mbajnë secilin libër. Këto regjistrime janë në publikimin me tipin <code>search_holdings_all_editions_response</code>. Lista e mbajtjeve përkon me ID-të e bibliotekave, të cilat janë specifikuar në regjistrimet <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ne u përqendruam në kërkimin e endpointit <code>search_holdings</code> për librat që mbahen fillimisht në dhjetë ose më pak biblioteka. Për shkak të kufizimeve në endpointin e mbajtjeve, shumica e përgjigjeve ishin të kufizuara në dhjetë rezultatet e para, por kjo nuk ka rëndësi për qëllimin tonë të identifikimit të librave të rrallë. Më shumë rezultate mund të sigurohen duke ndryshuar parametrat e vendndodhjes në kërkesë, nëse është e nevojshme. Herë pas here, të dy endpointet e mbajtjeve jepnin informacion shumë të ndryshëm për numrin \"totalHoldingCount.\" Ne re-scrapenim njërin ose të dy endpointet kur kjo ndodhte dhe ishim në gjendje të përmirësonim shumicën e regjistrimeve me numërime ndjeshëm të ndryshme."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Regjistrimet me tipin <code>search_holdings_all_editions_response_type</code> korrespondojnë me cilësinë e përgjigjes së endpointit <code>search_holdings</code>. Regjistrimet <code>general</code> janë më të plotat, ndërsa regjistrimet <code>syndicated</code> kufizohen në një grup bibliotekash “theksuara”. <code>null</code> korrespondon me regjistrimet e mbledhura përpara se endpointi të kufizohej dhe mund të supozohet të jenë <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Në total, ky publikim përmban informacion mbi numërimin e mbajtjeve për 71 milionë numra OCLC, dhe informacion mbi mbajtjet për 50 milionë numra OCLC, duke përfaqësuar shumicën e librave të mbajtur në dhjetë ose më pak biblioteka."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikimi i librave të rrallë"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Ndërsa kemi të dhëna mbi numrin e zotërimeve dhe vendndodhjet për dhjetëra miliona numra OCLC/ISBN, identifikimi i librave vërtetë të rrallë nuk është aq i thjeshtë sa të klasifikosh artikujt më të rrallë të përmbajtjes. Baza e të dhënave OCLC përmban një numër të madh të të dhënave të paplota, të pasakta dhe të dyfishta që e bëjnë këtë detyrë të vështirë. Për të identifikuar libra të rrallë me cilësi të lartë, kemi përdorur heuristika të mëposhtme. Përdorëm ISBN si çelës parësor në këtë analizë për të bërë krahasime të lehta ndërmjet koleksioneve të tjera të metadata-ve në Arkivi i Anës."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Merrni të gjitha numrat OCLC ku të dy pikat e skajit të zotërimit dhanë një “totalHoldingCount” të <em>X</em>, ku <em>X</em> është më së shumti dhjetë. Kjo filtron për të dhëna të një cilësie më të lartë me informacion zotërimi të përputhshëm që ka të ngjarë të jetë i vërtetë në një bibliotekë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Nga 8 milionë numra OCLC ku të dy pikat e skajit kthyen një “totalHoldingCount” prej 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% janë kategoria 1<br>\n"
+"      * <strong>Vetëm 1.8%% e të dhënave të kategorisë 1 gjenden në Arkivi i Anës!</strong><br>\n"
+"  * 6%% janë kategoria 2<br>\n"
+"      * <strong>Vetëm 2.3%% e të dhënave të kategorisë 2 gjenden në Arkivi i Anës!</strong><br>\n"
+"  * 35%% janë kategoria 3 — mund të jenë libra të rrallë me rezultate të rreme pozitive<br>\n"
+"      * <strong>4.8%% e të dhënave të kategorisë 3 janë në Arkivi i Anës, më e lartë se kategoritë tjera.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Këtë mund ta përsërisim për secilin diapazon të numrit të zotërimeve për të marrë një listë të renditur të librave të rrallë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Ku mbahen librat e rrallë?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Mund ta shikojmë listën e librave të rrallë për të identifikuar ku mbahen ata, si dhe ndonjë përbashkësi mes tyre. Për librat e kategorisë 1 që mbahen vetëm në një bibliotekë, bibliotekat më të zakonshme janë:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Do të vëreni shumë biblioteka kombëtare dhe akademike në këtë listë. Shumë nga \"librat e rrallë\" janë teza doktorale, të cilat kërkohet të kenë një ISBN në disa vende, si <a %(intra_kth_se)s>Suedi</a>. Ndërsa është e rëndësishme t'i ruajmë, bibliotekat kombëtare shpesh bëjnë një punë të mirë duke i bërë tezat doktorale të disponueshme falas. Do të na duhet një filtrimi më i mirë për të gjetur librat më të mirë për t’i shtuar në Arkivi i Anës."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Drejtimet e ardhshme"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Ne kemi përfunduar punën e vështirë për të mbledhur dhe organizuar këtë dataset, por analiza vetëm ka filluar. Na duhet më shumë punë për të gjetur libra vërtetë të rrallë. Pra, shkarkoni <a %(worldcat)s>torrentin</a>, e hidhni atë në një bazë të dhënash dhe na ndihmoni! Do të japim anëtarësim të përjetshëm për projektet më të mira. Në perspektivën afatgjatë, po imagjinojmë një përpjekje për të skanuar libra të rrallë për t'i ruajtur ata përgjithmonë (dhe ka të ngjarë të ofrojmë shpërblime monetare për këtë). Qëndroni të informuar."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Faleminderit"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Edhe një herë, ekipit të OCLC. Ju keni krijuar një nga koleksionet e metadata-ve më të mëdha dhe më të vlefshme. Me përpjekjet tona të përbashkëta, mund të sigurojmë që këto libra të ruhen përgjithmonë. Nëse dikush me njohuri më të thella të WorldCat ka komente mbi metodat ose interpretimin tonë të këtij ose të tjerë <a %(oclc)s>datasetesh</a>, ju lutemi na kontaktoni."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7848,4 +7903,3 @@ msgstr "Tjetër"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Biblioteka më e madhe në botë me burim të hapur dhe të dhëna të hapura.<br>⭐️ Pasqyron Scihub, Libgen, Zlib, dhe më shumë."
-

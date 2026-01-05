@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Neplatná požiadavka. Navštívte %(websites)s."
 
@@ -3441,8 +3457,9 @@ msgstr "Upozorňujeme, že táto webová stránka je len blog. Hostíme tu len n
 msgid "blog.index.heading"
 msgstr "Blogové príspevky"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Svetové vydania a výskyty"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3456,101 +3473,144 @@ msgstr "Umiestnenie 5 998 794 kníh na IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Upozornenie: tento blogový príspevok bol zastaraný. Rozhodli sme sa, že IPFS ešte nie je pripravený na hlavný čas. Stále budeme odkazovať na súbory na IPFS z Anninho Archívu, keď to bude možné, ale už ich nebudeme hostiť sami, ani neodporúčame ostatným zrkadliť pomocou IPFS. Ak chcete pomôcť uchovať našu zbierku, pozrite si našu stránku Torrents."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> vydávame údaje o vydaniach a výskytoch pre desiatky miliónov záznamov s metadátami zo Svetového katalógu, predstavujúce takmer všetky ISBN zaznamenané v Svetovom katalógu. Toto vydanie obsahuje údaje o ~20 miliónoch knihách, ktoré sú podľa nášho názoru držané v malom počte inštitúcií po celom svete a ešte nie sú v Archíve Anny.<br> <br>\n"
+"    Teraz máme zoznam pre vzácne knihy, ktoré chceme archivovať a zabezpečiť ich uchovanie na večnosť. Toto vydanie je dostupné ako <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Pozadie"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Archív Anny má za cieľ uchovať písané jazyky ľudstva. Hoci je v našich torrentoch distribuovaných 53M kníh po celom svete, práve začíname dostávať odpovede na kľúčové otázky:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Koľko kníh bolo kedy vydaných?<br>\n"
+"  2. Aké percento vydaných kníh bolo uchovaných v archíve?<br>\n"
+"  3. Do ktorých kníh by sme mali investovať čas a úsilie, aby boli uchované ako prvé?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "V októbri 2023 sme vydali <a %(blog)s>1,3 miliardy zoznam záznamov Svetového katalógu</a>, ktorý obsahuje metadáta takmer o všetkých knihách zaznamenaných v Svetovom katalógu. Tento záznam nám poskytol odpoveď na prvú otázku. Potom sme usporiadali <a %(blog_2)s>súťaže v dátovej vede a vizualizácii</a>, ktoré nám pomohli pochopiť druhú otázku (máme asi 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Aj keď dataset Svetového katalógu obsahuje 1,3 miliardy záznamov o metadátach, chýbajú mu informácie o vydaniach a výskytoch. Údaje o výskytoch nám hovoria, koľko knižníc po celom svete má kópiu danej knihy a čo je najdôležitejšie, kde sa knihy nachádzajú. Informácie o vydaniach sú tiež užitočné, pretože nám umožňujú eliminovať duplikáty záznamov patriacich tomu istému základnému dielu. Údaje o vydaniach a výskytoch sú hlavným zameraním tohto vydania."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Kombináciou predchádzajúcich metadát Svetového katalógu s novými informáciami o výskytoch môžeme konečne vytvoriť zoznam úloh pre vzácne knihy na archiváciu a uchovanie!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Technický popis"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Predtým vydané záznamy zo Svetového katalógu obsahujú podrobné záznamy metadát zo stoviek miliónov jednotlivých kníh, indexovaných ich \"číslom OCLC\". Od roku 2023 sa Svetový katalóg stal výrazne viac chráneným pred hromadným prístupom a záznamami - teraz používajú CloudFlare na všetkých stránkach a koncových bodoch API. Aj keď to naše úlohy urobilo náročnejšími, nenechali sme sa odradiť! Potrebovali sme iba spôsob, ako filtrovať a uprednostniť zoznam OCLC čísel predtým, ako opatrne získame záznamy o vydaniach a výskytoch."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Najprv sme obmedzili hľadanie na záznamy s definovaným ISBN. Aj keď to vylučuje knihy vydané predtým, ako sa v 70. rokoch prijali ISBN, znižuje to rozsah hľadania z 1,3 miliardy na realistickejšie 170 miliónov záznamov."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Koncové body API pre údaje o výskytoch v Svetovom katalógu sa dajú dotazovať na „jedno vydanie“ alebo „všetky vydania“. Pretože nás hlavne zaujímajú vzácne diela (a menej jednotlivé vydania toho diela), zhromaždenie údajov o výskytoch pre „všetky vydania“ je dostatočné. Môžeme tiež využiť údaje o tom, ktoré OCLC čísla predstavujú vydania toho istého diela, alebo „zhluky vydaní“, na ďalšie zníženie počtu dotazov. Musíme urobiť dotaz na údaje o výskytoch len z jedného člena zhluku vydaní so zadaným parametrom „všetky vydania“."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Začali sme hľadaním na koncovom bode <code>search_editions</code>, aby sme objavili tieto zhluky vydaní. To zodpovedá informáciám na stránke https://search.worldcat.org/formats-editions/{oclc_number}. Zhromaždili sme údaje o vydaniach z 71 miliónov OCLC čísel, skôr ako sa koncový bod stal príliš chráneným, aby sa účinne zozbierali. Koncový bod <code>search_editions</code> vrátil informácie vo formáte <code>briefRecords</code>, ktorý sme už videli, s jedným záznamom pre každého člena zhluku vydaní. Tieto záznamy sú vo vydaní s riadkami obsahujúcimi <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Zhluky vydaní, ktoré sme objavili, nám umožnili výrazne znížiť počet dotazov na výskyty, ale boli neúplné. Potrebovali sme nový spôsob, ako eliminovať duplikáty OCLC čísel, reprezentujúci to isté dielo."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Po ďalšom skúmaní pôvodného záznamu Svetového katalógu sme vyvinuli metódu na základe ISBN. Je dôležité poznamenať, že jeden záznam Svetového katalógu môže obsahovať viacero ISBN a jeden ISBN môže byť prepojený s viacerými záznamami Svetového katalógu s rôznymi číslami OCLC. Niekedy záznamy Svetového katalógu s rovnakým ISBN predstavujú zjavne rozdielne knihy (podľa názvu, autora atď.). Aby sme pochopili tieto duplicitné a prekrývajúce sa informácie, vytvorili sme mapu z ISBN na OCLC čísla, potom sme zhrnuli všetky záznamy s rovnakým ISBN a podobnými názvami, stanovené Levenshteinovou podobnosťou >80%%. To nám umožnilo vybrať jedno OCLC číslo na zbieranie údajov pre každý pár ISBN-názov. Ďalej sme skrátili zoznam informácií o výskytoch na zbieranie na základe predtým objavených zhlukov vydaní (OCLC čísla v tom istom zhluku vydaní boli zhrnuté) a na základe poľa \"iné formáty\", ktoré boli prítomné v niektorých záznamoch z pôvodného záznamu Svetového katalógu. Začali sme zbierať údaje o výskytoch so zoznamom zo 70 miliónov záznamov, z pôvodných 170 miliónov."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Prvý koncový bod, ktorý sme zhromaždili, bol \"search_holdings_summary\" endpoint. Tieto dotazy sme vykonali so zadaným parametrom „všetky vydania“. Toto vrátilo informácie o počte výskytoch a vydaniach pre OCLC číslo. Tieto záznamy sú vo vydaní s typom <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Sumárny koncový bod nám poskytol celkový počet knižníc, ktoré majú kópiu knihy, čo nám umožnilo uprednostniť dotazy na aktuálny koncový bod výskytov pre vzácne knihy. Potom sme vykonali dotazy na <code>search_holdings</code> endpoint, ktorý vracia informácie o knižniciach, ktoré držia každú knihu. Tieto záznamy sú vo vydaní s typom <code>search_holdings_all_editions_response</code>. Zoznam výskytov zodpovedá identifikátorom knižníc, ktoré sú špecifikované v <code>\"other_meta_type\":\"library\"</code> záznamoch."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Sústredili sme sa na dopyt na <code>search_holdings</code> endpoint pre knihy, ktoré sú držané v desiatich alebo menej knižniciach. Kvôli obmedzeniam na koncovom bode pre výskyty boli väčšina odpovedí obmedzená na prvých desať výsledkov, ale to má menší význam pre náš cieľ identifikovať vzácne knihy. Viac výsledkov možno získať zmenou parametrov polohy v dotaze, ak je to potrebné. Občas dva koncové body pre výskyty poskytli veľmi rozdielne informácie pre číslo „totalHoldingCount“. Keď sa to stalo, opätovne sme zhromažďovali jeden alebo oba koncové body a dokázali sme zlepšiť väčšinu záznamov so výrazne odlišnými počtami."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Záznamy s typom <code>search_holdings_all_editions_response_type</code> zodpovedajú kvalite odpovede koncového bodu <code>search_holdings</code>. <code>general</code> záznamy sú najúplnejšie, zatiaľ čo <code>syndicated</code> záznamy sú obmedzené na súbor \"význačných\" knižníc. <code>null</code> zodpovedá záznamom zozbieraným predtým, ako bol koncový bod obmedzený, a môžeme predpokladať, že sú <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Celkovo toto vydanie obsahuje informácie o počte výskytoch pre 71 miliónov OCLC čísel a informácie o výskytoch pre 50 miliónov OCLC čísel, predstavujúc väčšinu kníh držaných v desiatich alebo menej knižniciach."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikácia vzácnych kníh"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Hoci máme počty držaní a lokality pre desiatky miliónov OCLC čísel/ISBN, identifikácia skutočne vzácnych kníh nie je taká jednoduchá ako triedenie na základe najmenej zadržaných položiek. Databáza OCLC obsahuje veľké množstvo neúplných, nepresných a duplikovaných záznamov, ktoré túto úlohu sťažujú. Na identifikáciu kvalitných vzácnych kníh sme použili nasledujúce heuristiky. Použili sme ISBN ako primárny kľúč v tejto analýze, aby sme umožnili jednoduché porovnania medzi ostatnými metadátovými kolekciami Archívu Anny."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Vezmite všetky OCLC čísla, kde obidva body držania dali \"totalHoldingCount\" <em>X</em>, kde <em>X</em> je maximálne desať. To filtruje pre kvalitnejšie záznamy s súhlasnými informáciami o držaní, ktoré pravdepodobne skutočne existujú v knižnici."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Z 8M OCLC čísel, kde oba body vrátili \"totalHoldingCount\" 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% je úroveň 1<br>\n"
+"      * <strong>Len 1,8%% záznamov úrovne 1 je obsiahnutých v Archíve Anny!</strong><br>\n"
+"  * 6%% je úroveň 2<br>\n"
+"      * <strong>Len 2,3%% záznamov úrovne 2 je obsiahnutých v Archíve Anny!</strong><br>\n"
+"  * 35%% je úroveň 3 — môžu byť nesprávne pozitívne vzácne knihy<br>\n"
+"      * <strong>4,8%% záznamov úrovne 3 je v Archíve Anny, viac ako v iných kategóriách.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Môžeme to zopakovať pre každý rozsah počtov držaní a získať zoradený zoznam vzácnych kníh."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kde sú vzácne knihy držané?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Môžeme sa pozrieť na zoznam vzácnych kníh, aby sme identifikovali, kde sú držané, ako aj akékoľvek spoločné znaky medzi nimi. Pre knihy úrovne 1, ktoré sú držané len v jednej knižnici, sú najbežnejšie knižnice:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Na tomto zozname si všimnete mnoho národných a akademických knižníc. Mnohé z \"vzácnych kníh\" sú doktorandské práce, ktoré musia mať ISBN v niektorých krajinách, ako je <a %(intra_kth_se)s>Švédsko</a>. Aj keď je dôležité tieto knihy zachovať, národné knižnice zvyčajne robia dobrú prácu v sprístupňovaní doktorandských prác voľne. Budeme potrebovať ďalšie filtrovanie, aby sme našli najlepšie knihy na pridanie do Archívu Anny."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Budúce smerovanie"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Dokončili sme ťažkú prácu pri zhromažďovaní a organizovaní tejto databázy, ale analýza len začala. Potrebujeme ďalšiu prácu na nájdenie skutočne vzácnych kníh. Takže si stiahnite <a %(worldcat)s>torrent</a>, nehoďte ho do databázy a pomôžte nám! Najlepšie projekty dostanú doživotné členstvo. Dlhodobo si predstavujeme snahu skenovať vzácne knihy, aby sme ich uchovali navždy (a pravdepodobne budeme mať okolo toho finančné odmeny). Sledujte nás."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Ďakujeme"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Opäť, OCLC tímu. Vytvorili ste jednu z najväčších a najhodnotnejších kolekcií metadát. S našimi spojenými úsiliami môžeme zabezpečiť, že tieto knihy budú navždy zachované. Ak má niekto s hlbšími znalosťami WorldCat komentáre k našim metódam alebo interpretácii tohto alebo iných <a %(oclc)s>Datasets</a>, prosím, ozvite sa nám."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7942,4 +8002,3 @@ msgstr "Ďalšie"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Najväčšia otvorená knižnica s otvorenými dátami na svete.<br>⭐️ Zrkadlí Scihub, Libgen, Zlib a ďalšie."
-

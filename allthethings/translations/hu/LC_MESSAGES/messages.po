@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Érvénytelen kérelem. Látogatás %(websites)s."
 
@@ -3226,8 +3242,9 @@ msgstr "Vegye figyelembe, hogy ez a weboldal csak egy blog. Csak a saját szavai
 msgid "blog.index.heading"
 msgstr "Blogbejegyzések"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "WorldCat kiadások és állományok megjelenése"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3241,101 +3258,139 @@ msgstr "5 998 794 könyv feltöltése az IPFS-re"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Figyelem: ez a blogbejegyzés elavult. Úgy döntöttünk, hogy az IPFS még nem áll készen a széles körű használatra. Továbbra is linkelünk fájlokat az IPFS-en keresztül Anna Archívumából, amikor lehetséges, de már nem fogjuk magunk hosztolni, és nem is ajánljuk másoknak, hogy tükrözzék az IPFS használatával. Kérjük, tekintse meg a Torrents oldalunkat, ha segíteni szeretne gyűjteményünk megőrzésében."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>Lényeg:</strong> Kiadjuk a WorldCat metadata rekordok tízmillióinak kiadási és állományi adatait, amelyek szinte az összes WorldCatban rögzített ISBN-t képviselik. Ez a kiadás információkat tartalmaz kb. 20 millió könyvről, amelyek feltehetően kevés intézmény birtokában vannak világszerte, és még nem szerepelnek Anna Archívumában.<br> <br> Most van egy teendőlistánk a ritka könyvek archiválására és megőrzésük biztosítására az örökkévalóságig. Ez a kiadás torrentként érhető el <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Háttér"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna Archívuma küldetésének tekinti az emberiség írott nyelvének megőrzését. Bár 53 millió könyv található elosztva torrentjeinkben világszerte, most kezdjük el kapni a válaszokat a kulcskérdésekre:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Hány könyvet adtak ki valaha?<br> 2. A kiadott könyvek hány százalékát őriztük meg az archívumban?<br> 3. Mely könyvekre érdemes időt és energiát fordítani először a megőrzés érdekében?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023 októberében kiadtuk a <a %(blog)s>1,3 milliárd WorldCat adatgyűjtést</a>, amely a WorldCatban rögzített szinte összes könyvről tartalmaz metadata adatok. Ez az adatgyűjtés megadta az első kérdésre a választ. Ezután helyet adtunk <a %(blog_2)s>adatokkal kapcsolatos tudományos és vizualizációs versenyeknek</a>, amelyek segítettek megérteni a második kérdést (kb. 10-20%% a tartalmunkat)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Miközben a WorldCat adatbázis 1,3 milliárd metadata rekordot tartalmaz, hiányosak a kiadásokra és állományokra vonatkozó információk. Az állományok adatai azt mondják el nekünk, hogy hány könyvtár birtokol egy adott könyv példányát világszerte, és legfontosabb, hogy hol találhatók a könyvek. A kiadási információk is hasznosak, mert lehetővé teszik a rekordok duplikációjának kiszűrését, amelyek ugyanazon alapműhöz tartoznak. A kiadás és állományi adatok ennek a kiadásnak a középpontjában állnak."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "A korábbi WorldCat metadata adatokat az új állományi információkkal összevetve végre összeállíthatjuk a ritka könyvek archiválására és megőrzésére vonatkozó teendőlistánkat!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Műszaki leírás"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "A korábban kiadott WorldCat adatgyűjtés részletes metadata rekordokat tartalmaz több százmillió egyedi könyvről, \"OCLC szám\" alapján indexelve. 2023 óta a WorldCat jelentősen védettebb lett a tömeges hozzáféréssel és adatgyűjtéssel szemben – most már minden oldalukon és API végpontjukon CloudFlare-t használnak. Bár ez megnehezítette a feladatunkat, nem hagytuk magunkat elrettenteni! Egyszerűen szükségünk volt egy módra, hogy szűrjük és prioritásokat rendelünk az OCLC számok listájához, mielőtt gondosan megvizsgáljuk a kiadások és állományok rekordjait."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Először a meghatározott ISBN-nel rendelkező rekordokat korlátoztuk. Bár ez kizárja azokat a könyveket, amelyeket az ISBN-ek 1970-es években történő bevezetése előtt adtak ki, reálisabb 170 millió rekordra csökkenti a keresési teret az 1,3 milliárdról."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "A WorldCat állományi adatok API végpontjai kérdezhetők \"egy kiadás\" vagy \"összes kiadás\" alapján. Mivel a ritka művek érdekelnek minket leginkább (és kevésbé az adott mű egyedi kiadásai), az állományi adatok gyűjtése \"összes kiadás\" alapján elegendő. Azokat az adatokat is használhatjuk, hogy mely OCLC számok képviselik ugyanazon mű kiadásait, vagy \"kiadási klaszterek\", hogy tovább csökkentsük a lekérdezések számát. Csak egy kiadási klaszter tagjától kell lekérdeznünk az állományi adatokat, az \"összes kiadás\" paraméterrel."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Az <code>search_editions</code> végpont adatgyűjtésével kezdtük, hogy felfedezzük ezeket a kiadási klasztereket. Ez megfelel a https://search.worldcat.org/formats-editions/{oclc_number} oldalon található információknak. 71 millió OCLC számtól származó kiadási adatokat gyűjtöttünk, mielőtt a végpont túl védetté vált volna a hatékony adatgyűjtéshez. Az <code>search_editions</code> végpont az <code>briefRecords</code> formátumban adott vissza információkat, amelyeket már láttunk, minden egyes kiadási klaszter tagjának egy bejegyzéssel. Ezeket a rekordokat a kiadás sorai tartalmazzák <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Az általunk felfedezett kiadási klaszterek lehetővé tették számunkra, hogy jelentősen csökkentsük az állományi lekérdezések számát, de nem voltak teljesek. Új módszerre volt szükségünk az azonos művet képviselő OCLC számok deduplikálására."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Az eredeti WorldCat adatgyűjtés további feltárása után kifejlesztettünk egy módszert, amely az ISBN-ekre épül. Fontos megjegyezni, hogy egyetlen WorldCat rekord többszörös ISBN-t is listázhat, és egyetlen ISBN többféle WorldCat rekordhoz, különböző OCLC számokkal is kapcsolódhat. Néha a WorldCat rekordok ugyanazzal az ISBN-nel nyilvánvalóan más könyveket képviselnek (cím, szerző stb. alapján). Ennek a duplikált és átfedő információnak az értelmezése érdekében létrehoztunk egy térképet az ISBN-től az OCLC számokig, majd összevontuk az összes olyan rekordot, amely azonos ISBN-t és hasonló címeket tartalmaz, meghatározva 80%%-nál nagyobb Levenshtein hasonlóságot. Ez lehetővé tette számunkra, hogy minden ISBN-cím páros esetében egy OCLC számot válasszunk ki az adatgyűjtéshez. Tovább csökkentettük az állományi információk listáját az előzőekben felfedezett kiadási klaszterek alapján (az ugyanazon kiadási klaszterbe tartozó OCLC számokat összevonták), valamint az \"egyéb formátumok\" mező alapján, amely néhány rekordban szerepelt az eredeti WorldCat adatgyűjtésből. Az állományi adatgyűjtést 70 millió rekord listájával kezdtük, az eleinte 170 millióról csökkentve."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Az első végpont, amelyet adatgyűjtésre használtunk, a \"search_holdings_summary\" végpont volt. Ezen lekérdezéseket az \"összes kiadás\" paraméterrel végeztük. Ez az OCLC számokhoz tartozó állományok és kiadások számáról adott információkat vissza. Ezek a rekordok az <code>search_holdings_summary_all_editions</code> típusú kiadásban találhatók."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Az összefoglaló végpont megadta nekünk a könyv egy példányát birtokló könyvtárak összesszámát, amely lehetővé tette számunkra, hogy a ritka könyvek tényleges állománylekérdezéseinek priorizálását elvégezzük. Ezután lekérdeztük a <code>search_holdings</code> végpontot, amely információkat ad a könyvtárakról, amelyek minden könyvet birtokolnak. Ezek a rekordok az <code>search_holdings_all_editions_response</code> típusú kiadásban találhatók. Az állományi lista könyvtári azonosítókkal felel meg, melyeket az <code>\"other_meta_type\":\"library\"</code> rekordokban találhatók."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Az <code>search_holdings</code> végpont lekérdezésére tíz vagy annál kevesebb könyvtárban birtokolt könyvek esetében összpontosítottunk. Az állománylekérdezésekre vonatkozó korlátozások miatt a legtöbb válasz tíz eredményre volt korlátozva, de ez kevésbé számít a ritka könyvek azonosításának céljából. Több eredmény érhető el a lekérdezés helyparamétereinek megváltoztatásával, ha szükséges. Néha a két állománylekérdezési végpont nagyon eltérő információkat adott a \"totalHoldingCount\" számhoz. Amikor ez megtörtént, újra adtuk le az egyik vagy mindkét végpont lekérdezését, és jelentősen eltérő számoknál a legtöbb rekordot sikerült javítanunk."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "A <code>search_holdings_all_editions_response_type</code> típusú rekordok az <code>search_holdings</code> végpont válaszának minőségére vonatkoznak. Az <code>general</code> rekordok a legteljesebbek, míg az <code>syndicated</code> rekordok egy \"kiemelt\" könyvtári készletre korlátozódnak. Az <code>null</code> azokhoz a rekordokhoz tartozik, amelyeket azelőtt gyűjtöttek, hogy a végpont korlátozva lett volna, és általánosan <code>general</code> feltételezhetők."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Összességében ez a kiadás 71M OCLC számhoz tartalmaz állományszám információt, és 50M OCLC számhoz tartozik állományi információ, amelyek a tíz vagy annál kevesebb könyvtárban birtokolt könyvek többségét képviselik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Ritka könyvek azonosítása"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Bár tízmillió OCLC számra/ISBN-re vonatkozóan vannak példányszám és elhelyezkedési adataink, az igazán ritka könyvek azonosítása nem olyan egyszerű, mint a legkevesebb példányszámmal rendelkező tételek kiválasztása. Az OCLC adatbázis sok hiányos, pontatlan és duplikált rekordot tartalmaz, ami megnehezíti ezt a feladatot. Azért, hogy magas minőségű ritka könyveket azonosítsunk, a következő heurisztikákat használtuk. Az elemzésben az ISBN-t használtuk elsődleges kulcsként, hogy megkönnyítsük az Anna Archívuma metadata gyűjteményei közötti összehasonlítást."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Válasszunk ki minden OCLC számot, ahol mindkét példány végpontjai <em>X</em>-es „totalHoldingCount”-ot adtak, ahol <em>X</em> legfeljebb tíz. Ez szűri ki a jobb minőségű rekordokat, amelyek valószínűleg valóban léteznek egy könyvtárban."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "A 8 millió OCLC szám közül, ahol mindkét végpont „totalHoldingCount” értéket adott vissza 1-ként:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% tartozik az első kategóriába<br>\n"
+"      * <strong>Az első kategória rekordjai közül csak 1.8%% található meg az Anna Archívumában!</strong><br>\n"
+"  * 6%% a második kategóriába tartozik<br>\n"
+"      * <strong>A második kategória rekordjai közül csak 2.3%% található meg az Anna Archívumában!</strong><br>\n"
+"  * 35%% a harmadik kategóriába tartozik — lehetnek hamis pozitív ritka könyvek<br>\n"
+"      * <strong>A harmadik kategória rekordjai közül 4.8%% található meg az Anna Archívumában, ami magasabb, mint a másik kategóriák esetében.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Ezt megismételhetjük a példányszám tartományai szerint, hogy egy rendezett listát kapjunk a ritka könyvekről."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Hol találhatók a ritka könyvek?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "A ritka könyvek listáját áttekintve meghatározhatjuk, hogy hol találhatók, valamint az esetleges közös jellemzőiket. Az első kategóriás könyvek, amelyek csak egyetlen könyvtárban találhatók, leginkább a következő könyvtárakban vannak:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "A listán számos nemzeti és egyetemi könyvtárat talál majd. Sok \"ritka könyv\" doktori értekezés, amelyeknek egyes országokban, mint például <a %(intra_kth_se)s>Svédországban</a>, kötelező ISBN-t kapniuk. Bár megőrzésük fontos, a nemzeti könyvtárak általában jó munkát végeznek a doktori értekezések szabad hozzáférhetővé tételében. További szűrésre van szükség, hogy megtaláljuk a legjobb könyveket, amelyeket a legelőször be kellene tenni az Anna Archívumába."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Jövőbeli irányok"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Elvégeztük a nehéz munkát az adathalmaz összegyűjtésében és rendszerezésében, de az elemzés csak most kezdődik. További munkára van szükség, hogy valóban ritka könyveket találjunk. Ragadja meg a <a %(worldcat)s>torrentet</a>, töltse be egy adatbázisba, és segítsen nekünk! Élethosszig tartó tagságot adunk a legjobb projektekért. Hosszabb távon az a célunk, hogy ritka könyveket szkenneljünk, és megőrizzük őket örökre (valószínűleg pénzjutalmak is lesznek körülötte). Maradjon velünk."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Köszönjük"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Ismételten köszönjük az OCLC csapatának. Önök létrehozták az egyik legnagyobb és legértékesebb metadata gyűjteményt. Együttes erővel biztosíthatjuk, hogy ezek a könyvek örökre megmaradnak. Ha bárkinek a WorldCatról mélyebb ismeretei vannak, és észrevételei vannak módszereinkre vagy ennek, illetve más <a %(oclc)s>Datasets</a> elemzésére, kérjük, lépjen kapcsolatba velünk."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7573,4 +7628,3 @@ msgstr "Következő"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 A világ legnagyobb nyílt forráskódú nyílt adatkönyvtára.<br>⭐️ Tükrözi a Scihub-ot, a Libgen-t, a Zlib-et és még sok mást."
-

@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неодговарајући захтев. Посети %(websites)s."
 
@@ -3091,8 +3108,9 @@ msgstr "Имајте на уму да је ова веб страница сам
 msgid "blog.index.heading"
 msgstr "Блог постови"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Издања и фондови Worldcat издање"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3106,101 +3124,144 @@ msgstr "Постављање 5,998,794 књига на IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Упозорење: овај блог пост је застарео. Одлучили смо да IPFS још увек није спреман за главну сцену. И даље ћемо повезивати фајлове на IPFS из Архиве Ане када је то могуће, али их више нећемо сами хостовати, нити препоручујемо другима да пресликавају користећи IPFS. Молимо вас да погледате нашу страницу о Торентима ако желите да помогнете у очувању наше колекције."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Укратко:</strong> објављујемо податке о издањима и фондовима за десетине милиона метаподатака из WorldCat-а, који представљају готово све ISBN-ове забележене у WorldCat-у. Ово издање укључује податке о ~20M књига за које верујемо да су у поседу малог броја институција широм света и још нису услимљене у Андин Архив.<br> <br>\n"
+"    Сада имамо наш списак ретких књига које треба архивирати и осигурати њихово очување за вечност. Ово издање је доступно као <a %(worldcat)s>торент</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Позадина"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Андин Архив је на мисији чувања писаног језика човечанства. Иако је 53М књига дистрибуирано кроз наше торенте широм света, тек почињемо да добијамо одговоре на кључна питања:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Колико је књига икада објављено?<br>\n"
+"  2. Какав је проценат објављених књига сачуван у архиви?<br>\n"
+"  3. У које књиге треба уложити време и труд како бисмо их прве сачували?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "У октобру 2023. објавили смо <a %(blog)s>1.3Б WorldCat архиву</a>, која укључује метаподатке о скоро свим књигама забележеним у WorldCat-у. Ова архива нам је дала одговор на прво питање. Затим смо организовали <a %(blog_2)s>такмичења у области науке о подацима и визуализације</a>, што нам је помогло да разумемо друго (имамо око 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Иако WorldCat скуп података садржи 1.3Б метаподатака, недостаје му информација о издањима и фондовима. Подаци о фондацијама нам говоре колико библиотека широм света поседује копију одређене књиге и, што је најважније, где се књиге налазе. Информације о издањима су такође корисне јер нам омогућавају да уклонимо дупликате записа који припадају истом делу. Информације о издањима и фондовима су у фокусу овог издања."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Комбиновањем претходних WorldCat метаподатака са новим информацијама о фондовима, коначно можемо креирати списак ретких књига које треба архивирати и сачувати!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Технички опис"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Претходно објављена WorldCat архива садржи детаљне метаподатке из стотина милиона појединачних књига, индексираних према њиховом \"OCLC броју.\" Од 2023, WorldCat је постао значајно више заштићен од масовног приступа и преузимања података - сада користе CloudFlare на свим страницама и API тачке. Иако је ово отежало наше задатке, нисмо се обесхрабрили! Били смо у потрази за начином да филтрирамо и приоритизујемо списак OCLC бројева пре него што пажљиво преузмемо записе о издањима и фондовима."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Прво смо ограничили преузимање на записе са дефинисаним ISBN-ом. Иако ово искључује књиге објављене пре него што су ISBN-ови усвојени 1970-их, смањује простор за претрагу са 1.3Б на реалнијих 170М записа."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "API тачке за податке о фондацијама у WorldCat-у могу бити прегледане за \"једно издање\" или \"сва издања\". Како нам је најважније ретка дела (и мање важно појединачна издања тог дела), прикупљање података о фондацијама за \"сва издања\" је довољно. Такође можемо користити податке о којим OCLC бројевима представљају издања истог дела, или \"кластера издања\", даље смањити број упита. Морамо упутити упит за податке о фондовима само од једног члана кластера издања, са параметром \"сва издања\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Почели смо са преузимањем података са <code>search_editions</code> тачке да откријемо ове кластере издања. Ово одговара информацијама на https://search.worldcat.org/formats-editions/{oclc_number}. Прикупили смо податке о издањима са 71М OCLC бројева пре него што је тачка постала пребише заштићена за ефикасно преузимање. Тачка <code>search_editions</code> вратила је информације у формату <code>briefRecords</code> који смо већ видели, са једним уносом за сваког члана кластера издања. Ови записи су у издању са линијама које садрже <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Откривени кластери издања омогућили су нам да значајно смањимо број упита о фондацијама, али је то било непотпуно. Била нам је потребна нова метода за уклањање дупликата OCLC бројева који представљају исто дело."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Након додатног истраживања почетне WorldCat архиве, осмислили смо метод заснован на ISBN-овима. Важно је напоменути да један WorldCat запис може навести више ISBN-ова, и да један ISBN може бити повезан са више WorldCat записа са различитим OCLC бројевима. Понекад, WorldCat записи са истим ISBN-ом представљају очигледно различите књиге (по наслову, аутору, итд). Да бисмо разумели ову дуплицирану и преклапајућу информацију, креирали смо мапу од ISBN-а до OCLC бројева, затим смо спојили све записе са истим ISBN-ом и сличним насловима, одређеним Levenshtein сличношћу >80%%. Ово нам је омогућило да изаберемо један OCLC број за преузимање за сваки пар ISBN-наслов. Даље смо смањили списак информација о фондовима за преузимање на основу претходно откривених кластера издања (OCLC бројеви унутар истог кластера издања су спојени) и на основу поља \"други формати\" које је било присутно у неким записима из почетне WorldCat архиве. Започели смо преузимање података о фондовима са листом од 70М записа, уместо првобитних 170М."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Прва тачка коју смо преузели је била \"search_holdings_summary\" тачка. Ове упите смо обавили са параметром \"сва издања\" укљученим. Ово је вратило информације о броју фондација и издања за OCLC број. Ови записи су у издању са типом <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Сажета тачка нам је дала укупан број библиотека које имају копију књиге, што нам је омогућило да приоритетно обрадимо упите стварне тачке о фондацијама за ретке књиге. Затим смо питали <code>search_holdings</code> тачку, која враћа информације о библиотекама које држе сваку књигу. Ови записи су у издању са типом <code>search_holdings_all_editions_response</code>. Списак фондација одговара библиотечким идентификаторима, који су специфицирани у <code>\"other_meta_type\":\"library\"</code> записима."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Фокусирали смо се на упите <code>search_holdings</code> тачке за књиге које су у поседу десет или мање библиотека прво. Због ограничења тачке о фондацијама, већина одговора је ограничена на првих десет резултата, али то је мање важно за наш циљ идентификовaња ретких књига. Више резултата се може добити променом параметара локације у упиту, ако је потребно. Повремено, две тачке о фондацијама су давале потпуно различите информације о броју \"totalHoldingCount\". Поново смо преузели једну или обе тачке када се ово десило и успели смо да побољшамо већину записа са значајним различитим бројевима."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Записи са типом <code>search_holdings_all_editions_response_type</code> одговарају квалитету одговора <code>search_holdings</code> тачке. <code>general</code> записи су најкомплетнији, док су <code>syndicated</code> записи ограничени на сет \"истакнутих\" библиотека. <code>null</code> одговара записима прикупљеним пре него што је тачка била ограничена, и може се претпоставити да је <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Укупно, ово издање садржи информације о броју фондација за 71М OCLC броја, и информације о фондацијама за 50М OCLC бројева, што представља већину књига у поседу десет или мање библиотека."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikacija retkih knjiga"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Iako imamo podatke o broju i lokacijama za desetine miliona OCLC brojeva/ISBN-ova, identifikacija zaista retkih knjiga nije jednostavno kao sortiranje najmanje sačuvanih stavki. OCLC baza sadrži veliki broj nepotpunih, netačnih i duplih zapisa koji otežavaju ovaj zadatak. Da bismo identifikovali visokokvalitetne retke knjige, koristili smo sledeće heuristike. Koristili smo ISBN kao primarni ključ u ovoj analizi kako bismo omogućili laka poređenja između ostalih metapodataka u Aninom Arhivu."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Uzmite sve OCLC brojeve gde su oba krajnja zadržavanja dala “totalHoldingCount” od <em>X</em>, gde je <em>X</em> najviše deset. Ovo filtrira zapise višeg kvaliteta sa usklađenim informacijama o zadržavanju koji verovatno stvarno postoje u biblioteci."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Od 8M OCLC brojeva gde su oba krajnja zadržavanja dala “totalHoldingCount” od 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% je taman 1<br>\n"
+"      * <strong>Samo 1.8%% zapisa iz tiera 1 se nalazi u Aninom Arhivu!</strong><br>\n"
+"  * 6%% je taman 2<br>\n"
+"      * <strong>Samo 2.3%% zapisa iz tiera 2 se nalazi u Aninom Arhivu!</strong><br>\n"
+"  * 35%% je taman 3 — mogu biti lažno pozitivne retke knjige<br>\n"
+"      * <strong>4.8%% zapisa iz tiera 3 se nalazi u Aninom Arhivu, više nego u ostalim kategorijama.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Možemo ponoviti ovo za svaki raspon broja zadržavanja kako bismo dobili sortiran spisak retkih knjiga."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Gde se nalaze retke knjige?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Možemo pogledati spisak retkih knjiga kako bismo identifikovali gde su one sačuvane, kao i zajedničke osobine među njima. Za knjige tiera 1 koje se nalaze samo u jednoj biblioteci, najčešće biblioteke su:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Na ovoj listi ćete primetiti mnoge nacionalne i akademske biblioteke. Mnoge \"retke knjige\" su doktorske disertacije, koje su u nekim zemljama, kao što je <a %(intra_kth_se)s>Švedska</a>, obavezne da imaju ISBN. Iako je važno očuvati ih, nacionalne biblioteke obično se trude da doktorske disertacije budu dostupne besplatno. Potrebna nam je dalja filtracija kako bismo pronašli najbolje knjige koje treba prioritizovati za dodavanje u Anin Arhiv."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Budući pravci"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Obavili smo težak posao prikupljanja i organizovanja ovog seta podataka, ali analiza je tek počela. Potreban nam je dalji rad kako bismo pronašli zaista retke knjige. Zato preuzmite <a %(worldcat)s>torent</a>, ubacite ga u bazu podataka i pomozite nam! Daćemo doživotno članstvo za najbolje projekte. Na duže staze, zamišljamo napor skeniranja retkih knjiga kako bismo ih zauvek očuvali (verovatno ćemo imati i monetarne nagrade za to). Ostanite u toku."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Hvala vam"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Još jednom, timu iz OCLC-a. Kreirali ste jednu od najvećih najvrednijih kolekcija metapodataka. S našim udruženim naporima, možemo osigurati da ove knjige budu zauvek očuvane. Ako neko s dubljim znanjem o WorldCat ima komentare o našim metodama ili tumačenju ovog ili drugih <a %(oclc)s>datasets</a>, molimo vas da nas kontaktirate."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6992,4 +7053,3 @@ msgstr "Следећа"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚Највећа потпуно отворена библиотека у људској историји.<br>⭐️Kopira Sci-Hub, Library Genesis, Z-Library, и још."
-

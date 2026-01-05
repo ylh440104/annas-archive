@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Nieprawidłowe żądanie. Odwiedź %(websites)s."
 
@@ -3100,8 +3117,9 @@ msgstr "Zauważ, że ta strona to tylko blog. Hostujemy tutaj tylko nasze własn
 msgid "blog.index.heading"
 msgstr "Posty na blogu"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat - wydania i zasoby"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3115,101 +3133,144 @@ msgstr "Umieszczanie 5 998 794 książek na IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Uwaga: ten wpis na blogu został wycofany. Zdecydowaliśmy, że IPFS nie jest jeszcze gotowy na główny czas. Nadal będziemy linkować do plików na IPFS z Archiwum Anny, gdy to możliwe, ale nie będziemy już ich sami hostować, ani nie zalecamy innym mirrorowania za pomocą IPFS. Zobacz naszą stronę Torrents, jeśli chcesz pomóc w zachowaniu naszej kolekcji."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> wydajemy dane dotyczące wydań i zasobów dla dziesiątek milionów rekordów metadata WorldCat, reprezentujących niemal wszystkie ISBNy zarejestrowane w WorldCat. Ta wersja obejmuje dane dotyczące około 20 milionów książek, które według nas są przechowywane w niewielkiej liczbie instytucji na całym świecie i które jeszcze nie zostały dodane do Archiwum Anny.<br> <br>\n"
+"    Teraz mamy naszą listę TODO dotycząca rzadkich książek do zarchiwizowania i zapewnienia ich przetrwania na wieczność. Ta wersja dostępna jest jako <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Tło"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Misją Archiwum Anny jest ochrona pisemnej mowy ludzkości. Choć w naszych torrentach jest rozprowadzonych 53 miliony książek, dopiero zaczynamy uzyskiwać odpowiedzi na kluczowe pytania:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Ile książek kiedykolwiek zostało opublikowanych?<br>\n"
+"  2. Jaki procent opublikowanych książek został zachowany w archiwum?<br>\n"
+"  3. Które książki powinniśmy najpierw zainwestować czas i wysiłek, aby je zachować?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "W październiku 2023 roku opublikowaliśmy <a %(blog)s>skanowanie 1.3 miliarda WorldCat</a>, które obejmuje metadata niemal wszystkich książek zarejestrowanych w WorldCat. To skanowanie dało nam odpowiedź na pierwsze pytanie. Następnie zorganizowaliśmy <a %(blog_2)s>konkursy na temat nauki i wizualizacji danych</a>, co pomogło nam zrozumieć drugie pytanie (mamy około 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Podczas gdy zestaw danych WorldCat zawiera 1,3 miliarda rekordów metadata, brakuje mu informacji o wydaniach i zasobach. Dane dotyczące zasobów informują nas, ile bibliotek na całym świecie posiada kopię danej książki i, co najważniejsze, gdzie te książki się znajdują. Informacje o wydaniach są również przydatne, ponieważ pozwalają nam deduplikować rekordy należące do tego samego dzieła. Dane dotyczące wydań i zasobów są głównym tematem tego wydania."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Łącząc poprzednie metadata WorldCat z nowymi informacjami o zasobach, możemy w końcu stworzyć listę TODO dotyczącą rzadkich książek do archiwizacji i zachowania!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Opis techniczny"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Wcześniej opublikowane skanowanie WorldCat zawiera szczegółowe rekordy metadata setek milionów indywidualnych książek, indeksowanych według ich \"numeru OCLC\". Od 2023 roku WorldCat stał się znacznie bardziej chroniony przed dostępem masowym i skanowaniem - teraz używają CloudFlare na wszystkich stronach i punktach końcowych API. Choć to utrudniło nasze zadania, nie zniechęciliśmy się! Potrzebowaliśmy jedynie sposobu na filtrowanie i priorytetyzację listy numerów OCLC przed starannym skanowaniem rekordów wydań i zasobów."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Najpierw ograniczyliśmy skanowanie do rekordów z określonym ISBN. Choć wyklucza to książki opublikowane przed wprowadzeniem ISBN w latach 70., zmniejsza przestrzeń poszukiwań z 1,3 miliarda do bardziej realistycznych 170 milionów rekordów."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Punkty końcowe API dla danych o zasobach w WorldCat można zapytać o \"jedno wydanie\" lub \"wszystkie wydania\". Ponieważ najbardziej interesują nas rzadkie dzieła (a mniej poszczególne wydania tego dzieła), zebranie danych o zasobach dla \"wszystkich wydań\" jest wystarczające. Możemy również użyć danych o tym, które numery OCLC reprezentują wydania tego samego dzieła, czyli \"klastry wydań\", aby jeszcze bardziej zredukować liczbę zapytań. Musimy jedynie złożyć zapytanie o dane o zasobach od jednego członka klastra wydań, z ustawionym parametrem \"wszystkie wydania\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Zaczęliśmy od skanowania punktu końcowego <code>search_editions</code>, aby odkryć te klastry wydań. Odpowiada to informacjom na https://search.worldcat.org/formats-editions/{oclc_number}. Zebraliśmy dane o wydaniach z 71 milionów numerów OCLC, zanim punkt końcowy stał się zbyt chroniony, by skutecznie skanować. Punkt końcowy <code>search_editions</code> zwrócił informacje w formacie <code>briefRecords</code>, który wcześniej widzieliśmy, z jednym wpisem dla każdego członka klastra wydań. Te rekordy są w wydaniu z liniami zawierającymi <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Odkryte przez nas klastry wydań pozwoliły nam znacznie zmniejszyć liczbę zapytań o zasoby, ale było to niekompletne. Potrzebowaliśmy nowego sposobu na deduplikację numerów OCLC reprezentujących to samo dzieło."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Po dalszym rozważeniu początkowego skanowania WorldCat, opracowaliśmy metodę opartą na ISBN. Ważne jest, aby pamiętać, że jeden rekord WorldCat może zawierać wiele ISBN, a jeden ISBN może być powiązany z wieloma rekordami WorldCat z różnymi numerami OCLC. Czasami rekordy WorldCat z tym samym ISBN reprezentują wyraźnie różne książki (według tytułu, autora itp.). Aby zrozumieć te zduplikowane i nakładające się informacje, stworzyliśmy mapę od ISBN do numerów OCLC, a następnie połączyliśmy wszystkie rekordy z tym samym ISBN i podobnymi tytułami, określonymi przez podobieństwo Levenshteina >80%%. Pozwoliło nam to wybrać jeden numer OCLC do skanowania dla każdej pary ISBN-tytuł. Dalszą redukcję listy danych o zasobach do skanowania przeprowadziliśmy na podstawie wcześniej odkrytych klastrów wydań (numery OCLC w ramach tego samego klastra wydań zostały scalone) oraz na podstawie pola \"inne formaty\", które było obecne w niektórych rekordach z początkowego skanowania WorldCat. Rozpoczęliśmy skanowanie zasobów z listą 70 milionów rekordów, z początkowej liczby 170 milionów."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Pierwszym punktem końcowym, który skanowaliśmy, był punkt \"search_holdings_summary\". Wykonaliśmy te zapytania z ustawionym parametrem \"wszystkie wydania\". Zwrócono informacje o liczbie zasobów i wydań dla numeru OCLC. Te rekordy znajdują się w wydaniu jako typ <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Punkt końcowy w formie podsumowania dał nam łączną liczbę bibliotek, które posiadają kopię książki, co pozwoliło nam priorytetyzować zapytania o rzeczywiste dane zasobów dla rzadkich książek. Następnie zapytaliśmy punkt końcowy <code>search_holdings</code>, który zwraca informacje o bibliotekach, które posiadają każdą książkę. Te rekordy są w wydaniu jako typ <code>search_holdings_all_editions_response</code>. Lista zasobów odpowiada identyfikatorom bibliotek, które są określone w rekordach <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Skupiliśmy się na pytaniach do punktu końcowego <code>search_holdings</code> dotyczącego książek znajdujących się w dziesięciu lub mniej bibliotekach na początek. Z powodu ograniczeń dotyczących punktu końcowego zasobów, większość odpowiedzi była ograniczona do pierwszych dziesięciu wyników, ale ma to mniejsze znaczenie dla naszego celu zidentyfikowania rzadkich książek. Więcej wyników można uzyskać, zmieniając parametry lokalizacji w zapytaniu, w razie potrzeby. Okazjonalnie, dwa endpointy zasobów dawały zupełnie różne informacje o liczbie \"totalHoldingCount\". W takim przypadku ponownie skanowaliśmy jeden lub oba punkty końcowe i udało nam się poprawić większość rekordów ze znacznie różniącymi się liczbami."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Rekordy typu <code>search_holdings_all_editions_response_type</code> odpowiadają jakości odpowiedzi z punktu końcowego <code>search_holdings</code>. Rekordy <code>general</code> są najbardziej kompletne, podczas gdy rekordy <code>syndicated</code> są ograniczone do zestawu \"wyróżnionych\" bibliotek. <code>null</code> odpowiada rekordom zebranym przed ograniczeniem punktu końcowego i można je uznać za <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "W sumie, to wydanie zawiera informacje o liczbie zasobów dla 71 milionów numerów OCLC i informacje o zasobach dla 50 milionów numerów OCLC, co reprezentuje większość książek przechowywanych w dziesięciu lub mniej bibliotekach."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identyfikowanie rzadkich książek"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Podczas gdy mamy dane dotyczące liczby posiadanych pozycji i lokalizacji dla dziesiątek milionów numerów OCLC/ISBN, identyfikacja naprawdę rzadkich książek nie jest tak prosta jak sortowanie według najrzadziej posiadanych elementów. Baza danych OCLC zawiera dużą liczbę niekompletnych, niedokładnych i zduplikowanych rekordów, co utrudnia to zadanie. Aby zidentyfikować rzadkie książki wysokiej jakości, użyliśmy następujących heurystyk. Użyliśmy ISBN jako klucza głównego w tej analizie, aby umożliwić łatwe porównania z innymi kolekcjami metadanych z Archiwum Anny."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Weź wszystkie numery OCLC, gdzie oba końce posiadanych rekordów dały “totalHoldingCount” <em>X</em>, gdzie <em>X</em> wynosi maksymalnie dziesięć. Filtruje to rekordy wyższej jakości z zgodnymi informacjami o zasobach, które prawdopodobnie faktycznie istnieją w bibliotece."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Z 8M numerów OCLC, gdzie oba końce zwróciły “totalHoldingCount” 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% są poziomu 1<br>\n"
+"      * <strong>Tylko 1,8%% rekordów poziomu 1 jest zawartych w Archiwum Anny!</strong><br>\n"
+"  * 6%% są poziomu 2<br>\n"
+"      * <strong>Tylko 2,3%% rekordów poziomu 2 jest zawartych w Archiwum Anny!</strong><br>\n"
+"  * 35%% są poziomu 3 — mogą być fałszywie pozytywnymi rzadkimi książkami<br>\n"
+"      * <strong>4,8%% rekordów poziomu 3 jest w Archiwum Anny, co jest wyższe niż w innych kategoriach.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Możemy powtórzyć to dla każdego zakresu liczby posiadanych pozycji, aby uzyskać posortowaną listę rzadkich książek."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Gdzie są przechowywane rzadkie książki?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Możemy przyjrzeć się liście rzadkich książek, aby zidentyfikować, gdzie są przechowywane, a także jakie mają wspólne cechy. Dla książek poziomu 1, które są trzymane tylko w jednej bibliotece, najczęstsze biblioteki to:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Zauważysz wiele narodowych i akademickich bibliotek na tej liście. Wiele z \"rzadkich książek\" to prace doktorskie, które w niektórych krajach, jak <a %(intra_kth_se)s>Szwecja</a>, muszą mieć ISBN. Chociaż ważna jest ich ochrona, biblioteki narodowe zazwyczaj dobrze radzą sobie z udostępnianiem prac doktorskich za darmo. Potrzebujemy dalszego filtrowania, aby znaleźć najlepsze książki do priorytetowego dodania do Archiwum Anny."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Kierunki przyszłe"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Wykonaliśmy trudną pracę, aby zebrać i uporządkować ten zbiór danych, ale analiza dopiero się zaczyna. Potrzebujemy więcej pracy, aby znaleźć naprawdę rzadkie książki. Pobierz więc <a %(worldcat)s>torrent</a>, załaduj do bazy danych i pomóż nam! Przyznamy dożywotnie członkostwo za najlepsze projekty. W dłuższej perspektywie wyobrażamy sobie wysiłek skanowania rzadkich książek, aby zabezpieczyć je na zawsze (i prawdopodobnie będą związane z tym nagrody pieniężne). Bądźcie z nami na bieżąco."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Dziękujemy"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Jeszcze raz, dla zespołu OCLC. Stworzyliście jedną z największych, najcenniejszych kolekcji metadanych. Dzięki naszym wspólnym wysiłkom możemy zapewnić, że te książki będą zachowane na zawsze. Jeśli ktoś z głębszą wiedzą na temat WorldCat ma uwagi dotyczące naszych metod lub interpretacji tego lub innych <a %(oclc)s>Datasets</a>, prosimy o kontakt."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7425,4 +7486,3 @@ msgstr "Następne"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Największa otwartoźródłowa biblioteka. <br>⭐️ Dane ze Sci-Hub, Lib-gen, Zlib i innych."
-

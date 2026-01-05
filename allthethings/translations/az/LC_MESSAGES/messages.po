@@ -1,4 +1,20 @@
 #, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
+#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Yanlış sorğu. %(websites)s ziyarət edin."
 
@@ -3444,8 +3460,9 @@ msgstr "Qeyd edək ki, bu vebsayt sadəcə bir bloqdur. Burada yalnız öz sözl
 msgid "blog.index.heading"
 msgstr "Bloq yazıları"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat nəşrləri və saxlanma məlumatlarının buraxılışı"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3459,101 +3476,139 @@ msgstr "5,998,794 kitabı IPFS-ə yerləşdirmək"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Xəbərdarlıq: bu bloq yazısı köhnəlmişdir. Biz qərara gəldik ki, IPFS hələ əsas vaxt üçün hazır deyil. Anna'nın Arxivindən mümkün olduqda IPFS-dəki fayllara hələ də keçid verəcəyik, lakin artıq özümüz host etməyəcəyik və başqalarına IPFS istifadə edərək güzgü etməyi tövsiyə etmirik. Kolleksiyamızı qorumağa kömək etmək istəyirsinizsə, Torrents səhifəmizə baxın."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>Qısacası:</strong> biz, WorldCat metadata qeydlərinin on milyonlarla nəşrləri və saxlanma məlumatlarını açıqlayırıq; bu, WorldCat-da qeydə alınan demək olar ki, bütün ISBN-ləri təmsil edir. Bu buraxılışda dünyanın bir neçə azsaylı müəssisəsində saxlanıldığına inandığımız və hələ Anna’nın Arxivində olmayan təxminən 20M kitab haqqında məlumatlar var.<br> <br> Biz nadir kitabları arxivləşdirib əbədi olaraq qoruyub saxlamaq üçün edə biləcəyimiz işlərin siyahısını indi əldə etdik. Bu buraxılış <a %(worldcat)s>torrent</a> şəklində mövcuddur.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Haqqında"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna’nın Arxivi insanlığın yazılı dilini qoruma missiyasındadır. Dünyada 53M kitab bizim torrentlərdə yayılmış olsa da, biz əsas suallara yeni cavablar almağa başlayırıq:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Həmişə neçə kitab nəşr olunub? <br> 2. Arxivdə saxlanılan nəşr olunmuş kitabların hansı faizi? <br> 3. Hansı kitabların qorunması üçün əvvəlcə vaxt və səylər sərf etməliyik?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023-cü ilin oktyabr ayında biz WorldCat-da demək olar ki, bütün kitablar haqqında metadata daxil edən <a %(blog)s>1.3B WorldCat çırpını</a> təqdim etdik. Bu çırpı birinci suala cavabımızı təmin etdi. Biz sonra <a %(blog_2)s>data elm və vizualizasiya müsabiqələri</a> keçirdik ki, bu da bizə ikinci sualı anlamağa kömək etdi (bizdə təxminən 10-20%% var)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCat datasetində 1.3B metadata qeydləri olduğu halda, onda nəşr və saxlanma məlumatları yoxdur. Saxlanma məlumatları bizə, dünyadakı hansı kitabxanaların verilmiş kitabın nüsxəsini əldə etdiklərini və ən vacibi, kitabların harada yerləşdiyini göstərir. Nəşr haqqında məlumat da faydalıdır, çünki bu, eyni əsərə aid olan qeydləri təkrarlamamaq üçün bizə imkan verir. Nəşrlər və saxlanma məlumatları bu buraxılışın mərkəzindədir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Öncəki WorldCat metadata-nı yeni saxlanma məlumatları ilə birləşdirərək, nəhayət nadir kitabları arxivləşdirib qoruyacaq işlər siyahısı yarada bilərik!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Texniki təsvir"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Əvvəl buraxılan WorldCat çırpısı, \"OCLC nömrəsi\" ilə indeksləşdirilən yüz milyonlarla fərdi kitaba dair ətraflı metadata qeydləri ehtiva edirdi. 2023-cü ildən bəri WorldCat toplu daxilolma və çırpma ilə daha çox müdafiə olunmağa başladı - indi onlar bütün səhifələrdə və API uçlarında CloudFlare istifadə edirlər. Bu bizim işlərimizi daha çətinləşdirdi, amma biz mane olmadıq! Edilən və saxlanılan nəşrlərin siyahısını diqqətlə çırpmaqdan əvvəl OCLC nömrələrinin sırasını süzülər və üstünlük verilir halına gətirmək lazım idi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Əvvəl, çırpını müəyyən edilmiş ISBN olan qeydlərə məhdudlaşdırdıq. Bu, 1970-ci illərdən əvvəl ISBN-lər qəbul edilməmiş kitabları istisna etsə də, axtarış sahəsini 1.3B-dən daha realistik 170M qeydə azaldır."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat-da saxlanma məlumatları üçün API uçları \"bir nəşr\" və ya \"bütün nəşrlər\" üçün sorğulanabilir. Biz ən çox nadir əsərlərə əhəmiyyət verdiyimiz üçün (və o əsərin fərdi nəşrlərinə daha az) \"bütün nəşrlər\" üçün saxlanma məlumatlarını toplamaq kifayət edir. Biz həmçinin OCLC nömrələrinin eyni əsərin nəşrlərini təmsil etdiyini, ya da \"nəşr klasterləri\" üçün məlumatlardan istifadə edərək sorğuların sayını daha da azaldıra bilirik. Biz yalnız bir nəşr klasterindən olan bir üzvdən saxlanma məlumatları üçün sorğu göndərməliyik, \"bütün nəşrlər\" parametri ilə müəyyənləşdirilməklə."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Biz bu nəşr klasterlərini kəşf etmək üçün <code>search_editions</code> uç nöqtəsini çırpmaqla başladıq. Bu, https://search.worldcat.org/formats-editions/{oclc_number} ünvanındakı məlumatlara uyğun gəlir. Biz <code>search_editions</code> uç nöqtəsi <code>briefRecords</code> formatında məlumatları geri qaytardığında, bu klasterin hər üzvü üçün bir giriş olan əvvəllər gördüyümüz kimi 71M OCLC nömrəsindən nəşrlər məlumatı topladıq. Bu qeydlər <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> xəttlərində olan buraxılışda var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Kəşf etdiyimiz nəşr klasterləri saxlanma sorğularının sayını əhəmiyyətli dərəcədə azaltdı, amma bu tamamilə tamamlanmadı. OCLC nömrələrini eyni əsərə nümayəndə edənləri təkrarlamaq üçün yeni bir yola ehtiyacımız vardı."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "İlkin WorldCat çırpısını daha çox araşdırdıqca, ISBN-lərə əsaslanan bir metod hazırladıq. Bir WorldCat qeydinin bir neçə ISBN siyahıya ala biləcəyini, və tək bir ISBN-in müxtəlif OCLC nömrələri ilə fərqli WorldCat qeydlərinə bağlı ola biləcəyini qeyd etmək vacibdir. Bəzən, eyni ISBN-ə malik WorldCat qeydləri açıq-aşkar fərqli kitabları təmsil edir (başlıq, müəllif və s.). Bu təkrarlanan və üst-üstə düşən məlumatları anlamaq üçün, ISBN-dən OCLC nömrələrinə dair bir xəritə yaratdıq, daha sonra eyni ISBN və oxşar başlıqlara malik olduğunu müəyyən etdik (80%-dən yüksək Levenshtein oxşarlığı ilə). Bu, hər ISBN-başlıq cütü üçün çırpmaq üçün bir OCLC nömrəsi seçməyə imkan verdi. Daha əvvəl kəşf edilmiş nəşr klasterlərinə əsaslanaraq (eyni nəşr klasterindəki OCLC nömrələri ilə bir araya gətirildi) və ilkin WorldCat çırpısından əldə edilmiş məlumatlarda mövcud olan \"başqa formatlar\" sahəsinə əsaslanaraq saxlama məlumatlarını çırpmaq üçün siyahını daha da azaltdıq. Biz saxlanma çırpısını ilk olaraq 170M-dən 70M qeydə azaltdığımız bir siyahı ilə başladıq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Ilk çırpılan uç nöqtə \"search_holdings_summary\" uç nöqtəsi idi. Biz bu sorğuları \"bütün nəşrlər\" parametri ilə birlikdə həyata keçirdik. Bu, OCLC nömrəsi üçün saxlanma və nəşrlərin sayı haqqında məlumatları geri qaytardı. Bu qeydlər <code>search_holdings_summary_all_editions</code> tipi ilə buraxılışda var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Xülasə uç nöqtəsi, bizim nadir kitablar üçün həqiqi saxlanma uç nöqtəsi sorğularına üstünlük verməyə imkan verən kitabın bir nüsxəsini ehtiva edən kitabxanaların ümumi sayı ilə axsam bir məlumat təqdim etdi. Biz sonra hər kitabı sahibi olan kitabxanalar haqqında məlumatları qaytaran <code>search_holdings</code> uç nöqtəsinə sorğu göndərdik. Bu qeydlər <code>search_holdings_all_editions_response</code> tipi ilə buraxılışda var. Saxlamaların siyahısı, <code>\"other_meta_type\":\"library\"</code> qeydlərindəki kitabxana ID-ləri ilə müəyyənləşdirilmişdir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Biz ilk növbədə on və ya daha az kitabxanada saxlanılan kitablar üçün <code>search_holdings</code> uç nöqtəsini sorğulamağa diqqət yetirdik. Saxlama uç nöqtəsinə qoyulan məhdudiyyətlər səbəbindən çox sayda cavab ilk on nəticə ilə məhdudlaşdırıldı, amma nadir kitabları müəyyən etmək məqsədimiz üçün bu, daha az əhəmiyyətlidir. Lazım gələrsə, sorğudakı yerləşmə parametrlərini dəyişdirərək daha çox nəticə əldə edilə bilər. Bəzən, iki saxlama uç nöqtəsi \"totalHoldingCount\" rəqəmi üçün tamamilə fərqli məlumatlar verdi. Bu baş verəndə, biz uç nöqtələrdən birini və ya hər ikisini yenidən çırptıq və əhəmiyyətli dərəcədə fərqli saylar olan əksər qeydləri yaxşılaşdırmağa nail olduq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code> tipi olan qeydlər, <code>search_holdings</code> uç nöqtəsi cavabının keyfiyyətinə uyğundur. <code>general</code> qeydləri ən tam, <code>syndicated</code> qeydləri isə \"fəxri\" kitabxana kolleksiyası ilə məhdudlaşdırılıb. <code>null</code>, uç nöqtə məhdudlaşdırılmadan əvvəl toplanmış qeydlərə uyğun gəlir və onlar <code>general</code> kimi nəzərdə tutulur."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Ümumilikdə, bu buraxılışda, ən çox on və ya daha az kitabxanada saxlanılan kitabların çoxunu təmsil edən 71M OCLC nömrəsi üçün saxlanma sayları və 50M OCLC nömrəsi üçün saxlanma məlumatları var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Nadir rast gəlinən kitabların müəyyən edilməsi"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "On milyonlarla OCLC nömrələri/ISBN-lər üçün saxlanma sayını və yerlərini əldə etməmizə baxmayaraq, həqiqətən nadir kitabları müəyyən etmək ən az saxlanılan maddələri sıralamaq qədər sadə deyil. OCLC bazası bu tapşırığı çətinləşdirən çox sayda natamam, qeyri-dəqiq və təkrarlanan qeydlər ehtiva edir. Yüksək keyfiyyətli nadir kitabları müəyyən etmək üçün biz aşağıdakı heuristiklərdən istifadə etdik. Başqa metadata kolleksiyaları arasında asan müqayisələri təmin etmək üçün analizdə əsas açar olaraq ISBN-dən istifadə etdik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Hər iki saxlanma nöqtəsinin “totalHoldingCount” miqdarı <em>X</em>, burada <em>X</em> ən çox on olan bütün OCLC nömrələrini götürün. Bu, həqiqətən bir kitabxanada mövcud ola biləcək uyğun saxlanma məlumatları olan daha keyfiyyətli qeydlər üçün süzgəc təmin edir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Hər iki nöqtənin 1 “totalHoldingCount” miqdarı qaytardığı 8M OCLC nömrələrindən:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% 1-ci səviyyəyə aiddir<br>\n"
+"      * <strong>1-ci səviyyə qeydlərin yalnız 1.8%% Anna's Archive-də mövcuddur!</strong><br>\n"
+"  * 6%% 2-ci səviyyəyə aiddir<br>\n"
+"      * <strong>2-ci səviyyə qeydlərin yalnız 2.3%% Anna's Archive-də mövcuddur!</strong><br>\n"
+"  * 35%% 3-cü səviyyəyə aiddir — yəqin ki, yalan müsbət nadir kitablardır<br>\n"
+"      * <strong>3-cü səviyyə qeydlərin 4.8%% Anna's Archive-də mövcuddur, digər kateqoriyalardan daha yüksəkdir.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Nadir kitabların sıralanmış siyahısını almaq üçün saxlama saylarının hər diapazonunu təkrar edə bilərik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Nadir kitablar harada saxlanılır?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Nadir kitabların saxlandığı yerləri və onlar arasında hər hansı bir ümumiyyətləri müəyyən etmək üçün siyahısına baxa bilərik. Yalnız bir kitabxanada saxlanılan 1-ci səviyyə kitablar üçün ən ümumi kitabxanalar bunlardır:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Bu siyahıda bir çox milli və akademik kitabxananın olduğunu görəcəksiniz. \"Nadir kitabların\" əksəriyyəti doktorluq tezisləri olub, bəzi ölkələrdə, məsələn, <a %(intra_kth_se)s>İsveç</a>də onlardan ISBN tələb olunur. Qorunması vacib olan milli kitabxanalar adətən doktorluq tezislərini sərbəst şəkildə əlçatan etməkdə yaxşı iş aparırlar. Anna's Archive-yə əlavə edilməli olan ən yaxşı kitabları tapmaq üçün daha filtrasiya lazım olacaq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Gələcək istiqamətlər"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Biz bu dataların toplanması və təşkilində əhəmiyyətli işlər başa çatdırmışıq, lakin analiz yeni başlayıb. Həqiqətən nadir kitabları tapmaq üçün daha çox çalışmalıyıq. Beləliklə, <a %(worldcat)s>torrent</a>-i götürün, bir verilənlər bazasına atın və bizə kömək edin! Ən yaxşı layihələr üçün ömür boyu üzvülük hədsiz verəcəyik. Daha uzun müddətdə, nadir kitabların əbədi qorunması üçün skan edilməsini təsəvvür edirik (və yəqin ki, bunun ətrafında pul mükafatları olacaq). Gözləmədə qalın."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Təşəkkür edirik"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Bir daha OCLC komandasına. Siz ən böyük və ən dəyərli metadata kolleksiyalarından birini yaratmısınız. Birgə səylərimizlə bu kitabların sonsuza qədər qorunmasını təmin edə bilərik. WorldCat haqqında dərin biliklərə malik olan hər kəsin bu və ya digər <a %(oclc)s>Datasets</a> metodlarımız barədə şərhləri varsa, bizimlə əlaqə saxlasın."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7577,4 +7632,3 @@ msgstr "Növbəti"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Dünyanın ən böyük açıq mənbəli açıq məlumat kitabxanası.<br>⭐️ Scihub, Libgen, Zlib və daha çoxunu əks etdirir."
-

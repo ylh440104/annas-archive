@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Nevalida Peto. Vizitu %(websites)s."
 
@@ -3431,8 +3447,9 @@ msgstr "Notu, ke ĉi tiu retejo estas nur blogo. Ni nur gastigas niajn proprajn 
 msgid "blog.index.heading"
 msgstr "Blogaĵoj"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Eldonoj kaj havaĵoj de WorldCat eldonas"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3446,101 +3463,144 @@ msgstr "Metante 5,998,794 librojn en IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Averto: ĉi tiu bloga afiŝo estas malaktuala. Ni decidis, ke IPFS ankoraŭ ne estas preta por la ĉefa tempo. Ni ankoraŭ ligos al dosieroj en IPFS el la Arkivo de Anna kiam eble, sed ni ne gastigos ĝin mem plu, nek ni rekomendas al aliaj speguli uzante IPFS. Bonvolu vidi nian Torrents-paĝon se vi volas helpi konservi nian kolekton."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>En mallonga:</strong> ni publikigas datumojn pri eldonoj kaj havaĵoj por dekoj da milionoj da WorldCat metafaktoj, reprezentante preskaŭ ĉiujn ISBN-ojn registritajn ĉe WorldCat. Ĉi tiu eldono inkluzivas datumojn pri ĉirkaŭ 20M libroj, kiujn ni kredas esti tenataj en malmultaj institucioj tra la mondo kaj ankoraŭ ne en Arkivo de Anna.<br> <br>\n"
+"    Ni nun havas nian FARU-liston de raraj libroj por arkivi kaj certigi, ke ili konserviĝas por eterneco. Ĉi tiu eldono estas disponebla kiel <a %(worldcat)s>torento</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Fono"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arĥivo de Anna havas mision konservi la skriban lingvon de la homaro. Kvankam estas 53M libroj distribuitaj en niaj torentoj ĉirkaŭ la globo, ni nur komencas akiri respondojn al la ŝlosilaj demandoj:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Kiom da libroj iam estis publikigitaj?<br>\n"
+"  2. Kioma procento de publikigitaj libroj estis konservita en la arkivo?<br>\n"
+"  3. Kiuj libroj devus esti la unuaj, kiujn ni investu tempon kaj penadon por konservi?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "En oktobro 2023, ni publikigis la <a %(blog)s>1.3B WorldCat skrapon</a>, kiu inkluzivas metafaktojn pri preskaŭ ĉiuj libroj registritaj ĉe WorldCat. Ĉi tiu skrapo donis al ni la respondon al la unua demando. Ni tiam gastigis <a %(blog_2)s>datumsciencajn kaj vizialigajn konkursojn</a>, kiuj helpis nin kompreni la duan (ni havas ĉirkaŭ 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Kvankam la WorldCat-datumo enhavas 1.3B metafaktojn, ĝi mankas informojn pri eldonoj kaj havaĵoj. Havaĵaj datumoj diras al ni kiom da bibliotekoj ĉirkaŭ la mondo posedas ekzempleron de specifa libro, kaj plej grave, kie la libroj estas situantaj. Eldonaj informoj estas ankaŭ helpemaj ĉar ili permesas al ni dedupliki registrojn apartenantajn al la sama suba verko. Eldonoj kaj havaĵoj estas la fokuso de ĉi tiu eldono."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Kunigante la antaŭajn WorldCat metafaktojn kun la novaj informoj pri havaĵoj, ni finfine povas krei FARU-liston de raraj libroj por arkivi kaj konservi!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Teknika priskribo"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "La antaŭe publikigita WorldCat skrapo enhavas detalajn metafaktojn de centoj da milionoj da individuaj libroj, indeksitaj per sia \"OCLC-nombro.\" Ekde 2023, WorldCat fariĝis signife pli protektata kontraŭ amasaliro kaj skrapado - ili nun uzas CloudFlare en ĉiuj paĝoj kaj API-finpunktoj. Kvankam tio malfaciligis niajn taskojn, ni ne estis deteritaj! Ni simple bezonis manieron filtri kaj prioritati la liston de OCLC-nombroj antaŭ zorgeme skrapi la eldonaĵojn kaj havaĵojn."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Unue, ni limigis la skrapon al registroj kun difinita ISBN. Kvankam tio ekskludas librojn publikigitajn antaŭ ol ISBN-oj estis adoptitaj en la 1970-aj jaroj, ĝi reduktas la serĉespacon de 1.3B al pli realismaj 170M registroj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "La API-finpunktoj por havaĵaj datumoj ĉe WorldCat povas esti pridemanditaj por “unu eldono” aŭ “ĉiuj eldonoj.” Ĉar ni plej zorgas pri raraj verkoj (kaj malpli pri individuaj eldonoj de tiu verko), kolekti havaĵajn datumojn por “ĉiuj eldonoj” estas sufiĉa. Ni ankaŭ povas uzi datumojn pri kiuj OCLC-nombroj reprezentas eldonojn de la sama verko, aŭ “eldonklustroj,” por plue redukti la nombron de demandoj. Ni nur devas fari demandon por havaĵaj datumoj de unu membro de eldona klustro, kun la parametro \"ĉiuj eldonoj\" agordita."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Ni komencis skrapante la <code>search_editions</code> finpunkton por malkovri ĉi tiujn eldonaĵojn. Ĉi tio respondas al la informo ĉe https://search.worldcat.org/formats-editions/{oclc_number}. Ni kolektis eldonaĵajn datumojn de 71M OCLC-nombroj antaŭ ol la finpunktiĝo fariĝis tro protektita por efike skrapi. La <code>search_editions</code> finpunkto redonis informojn en la formato <code>briefRecords</code> kiun ni jam vidis, kun unu eniro por ĉiu membro de la eldonklustro. Ĉi tiuj registroj estas en la eldono kun linioj enhavantaj <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "La eldonklustroj, kiujn ni malkovris, permesis al ni signife malpliigi la nombron de havaĵaj demandoj, sed ĝi estis nekompleta. Ni bezonis novan manieron dedupliki OCLC-nombrojn, kiuj reprezentis la saman verkon."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Post esplorado de la komenca WorldCat-skrapo pli, ni elpensis metodon bazitan sur ISBN-oj. Estas grave noti ke unuopa WorldCat-registri povas listigi plurajn ISBN-ojn, kaj unu ISBN povas esti ligita al pluraj WorldCat-registri kun malsamaj OCLC-nombroj. Kelkfoje, WorldCat-registri kun la sama ISBN reprezentas evidente malsamajn librojn (laŭ titolo, aŭtoro, ktp). Por klarigi ĉi tiun duobligitan kaj interkovrantan informon, ni kreis mapon de ISBN ĝis OCLC-nombroj, poste kunfalis ĉiujn rekordojn kun la sama ISBN kaj similajn titolojn, determinita de la Levenshtein-simileco de >80%%. Ĉi tio permesis al ni elekti unu OCLC-nombron por skrapi por ĉiu ISBN-titola paro. Ni plue reduktis la liston de havaĵaj informoj por skrapi bazita sur la antaŭe malkovritaj eldonklustroj (OCLC-nombroj ene de la sama eldonklustro estis kunfanditaj) kaj sur \"aliaj formatoj\"-kampo, kiu estis en kelkaj registroj el la komenca WorldCat-skrapo. Ni komencis la havaĵan skrapadon kun listo de 70M registroj, malsupren de 170M origine."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "La unua finpunkto kiun ni skrapis estis la \"search_holdings_summary\" finpunkto. Ni faris ĉi tiujn demandojn kun la parametro \"ĉiuj eldonoj\" agordita. Ĉi tio redonis informojn pri la nombro de havaĵoj kaj eldonoj por OCLC-nombro. Ĉi tiuj registroj estas en la eldono kun tipo <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "La resumfinpunkto donis al ni la totalan nombron de bibliotekoj, kiuj tenas ekzempleron de la libro, kiu permesis al ni prioritati la demandojn de la efektivaj havaĵaj finpunktoj por raraj libroj. Ni tiam demandois la <code>search_holdings</code> finpunkton, kiu redonas informojn pri la bibliotekoj kiuj tenas ĉiun libron. Ĉi tiuj registroj estas en la eldono kun tipo <code>search_holdings_all_editions_response</code>. La listo de havaĵoj respondas al biblioteko-id'oj, kiuj estas specifitaj en <code>\"other_meta_type\":\"library\"</code> registroj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ni fokusiĝis pri demandado de la <code>search_holdings</code> finpunkto por libroj tenataj ĉe dek aŭ malpli bibliotekoj unue. Pro restriktoj de la havaĵa finpunkto, plej multaj respondoj estis limigitaj al la unuaj dek rezultoj, sed tio gravas malpli por nia celo identigi rarajn librojn. Pli da rezultoj povas esti atingitaj per ŝanĝado de la lokparametroj en la demando, se necese. Okaze, la du havaĵaj finpunktoj donis tre malsamajn informojn por la nombro “totalHoldingCount”. Ni reskrapis unu aŭ ambaŭ el la finpunktoj kiam tio okazis kaj estis eble plibonigi plej multaj el la registroj kun signife malkonektaj nombroj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Registroj kun tipo <code>search_holdings_all_editions_response_type</code> respondas al la kvalito de la <code>search_holdings</code> finpunktrespondo. <code>general</code> registroj estas la plej kompletaj, dum <code>syndicated</code> registroj estas limigitaj al aro de \"elstaraj\" bibliotekoj. <code>null</code> respondas al registroj kolektitaj antaŭ ol la finpunkto estis restriktita, kaj povas esti supozitaj kiel <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Entute, ĉi tiu eldono enhavas informojn pri la nombro de havaĵoj por 71M OCLC-nombroj, kaj informojn pri la havaĵoj por 50M OCLC-nombroj, reprezentante la plimulton de libroj tenataj ĉe dek aŭ malpli bibliotekoj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identigante rarajn librojn"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Dum ni havas nombron de ekzempleroj kaj lokoj por dekoj da milionoj da OCLC-nombroj/ISBN-oj, identigi vere rarajn librojn ne estas tiel simpla kiel ordigi por la malplej poseditaj eroj. La OCLC-datumbazo enhavas grandan nombron da nekompletaj, malprecizaj kaj duplikataj registroj, kio malfaciligas ĉi tiun taskon. Por identigi altkvalitajn rarajn librojn, ni uzis la jenajn heuristikojn. Ni uzis ISBN kiel la ĉefan ŝlosilon en ĉi tiu analizo por ebligi facilan komparon inter la aliaj Anna’s Archive metadatenaj kolektoj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Prenu ĉiujn OCLC-nombrojn kie ambaŭ tenigaj finoj donis \"totalHoldingCount\" de <em>X</em>, kie <em>X</em> estas maksimume dek. Tio filtrilas por pli altkvalitaj registroj kun konkorda teniga informo, kiuj plej verŝajne vere ekzistas en biblioteko."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "El la 8 milionoj da OCLC-nombroj kie ambaŭ finoj revenis kun \"totalHoldingCount\" de 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% estas nivela 1<br>\n"
+"      * <strong>Nur 1.8%% el nivela 1 registroj estas enhavitaj en La Arkivo de Anna!</strong><br>\n"
+"  * 6%% estas nivela 2<br>\n"
+"      * <strong>Nur 2.3%% el nivela 2 registroj estas enhavitaj en La Arkivo de Anna!</strong><br>\n"
+"  * 35%% estas nivela 3 — povus esti falsaj pozitivaj raraj libroj<br>\n"
+"      * <strong>4.8%% el nivela 3 registroj estas en La Arkivo de Anna, pli alta ol la aliaj kategorioj.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Ni povas ripeti tion por ĉiu gamo da tenigaj nombroj por akiri ordigitan liston de raraj libroj."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kie troviĝas raraj libroj?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Ni povas rigardi la liston de raraj libroj por determini kie ili troviĝas kaj kiajn komunajn trajtojn ili havas. Por nivela 1 libroj, kiuj estas tenataj nur en unu biblioteko, la plej komuna biblioteko estas:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Vi rimarkos multajn naciajn kaj akademiajn bibliotekojn sur ĉi tiu listo. Multaj el la \"raraj libroj\" estas doktoriĝaj tezoj, kiuj estas postulataj havi ISBN en iuj landoj, kiel <a %(intra_kth_se)s>Svedio</a>. Kvankam grava konservi, naciaj bibliotekoj tipe bone sukcesas igi doktoriĝajn tezojn libere disponeblaj. Ni bezonos plian filtradon por trovi la plej bonajn librojn por prioritati aldoni al La Arkivo de Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Postaj direktoj"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Ni finis la malfacilan laboron kolekti kaj organizi ĉi tiun datumbazon, sed la analizo nur komenciĝis. Ni bezonas pli da laboro por trovi vere rarajn librojn. Do prenu la <a %(worldcat)s>ŝutdonon</a>, elŝutu ĝin al datumbazo kaj helpu nin! Ni donacos dumvivan membrecon por la plej bonaj projektoj. Longtempe, ni imagas klopodon skani rarajn librojn por konservi ilin eterne (kaj ni probable havos monajn rekompencojn ĉirkaŭ tio). Restu sinsekva."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Dankon"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Denove, al la teamo de OCLC. Vi kreis unu el la plej grandaj plej valoraj kolektoj de metadatenoj. Kun niaj kombinitaj klopodoj, ni povas certigi ke ĉi tiuj libroj estos konservitaj eterne. Se iu kun pli profunda scio pri WorldCat havas komentojn pri niaj metodoj aŭ interpreto de ĉi tiu aŭ aliaj <a %(oclc)s>Datensetoj</a>, bonvolu kontakti nin."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7844,4 +7904,3 @@ msgstr "Sekva"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 La plej granda malfermfonta malfermdatuma biblioteko en la mondo.<br>⭐️ Speguloj de Scihub, Libgen, Zlib, kaj pli."
-

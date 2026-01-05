@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13.3\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Sol·licitud no vàlida. Visiteu %(websites)s."
 
@@ -3112,8 +3128,9 @@ msgstr "Tingueu en compte que aquest lloc web és només un blog. Només allotge
 msgid "blog.index.heading"
 msgstr "Entrades del blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Llançament de les edicions i col·leccions de Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3127,101 +3144,144 @@ msgstr "Posant 5.998.794 llibres a IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Advertència: aquesta entrada de blog ha estat obsoleta. Hem decidit que IPFS encara no està llest per al gran públic. Encara enllaçarem a fitxers a IPFS des de l'Arxiu d'Anna quan sigui possible, però ja no l'allotjarem nosaltres mateixos, ni recomanem a altres que facin rèpliques utilitzant IPFS. Consulteu la nostra pàgina de Torrents si voleu ajudar a preservar la nostra col·lecció."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>En resum:</strong> estem alliberant dades d'edicions i col·leccions per a desenes de milions de registres de metadata de WorldCat, que representen gairebé tots els ISBN enregistrats a WorldCat. Aquest llançament inclou dades d'aproximadament 20 milions de llibres que creiem que estan en poques institucions al voltant del món i encara no es troben a l'Arxiu d'Anna.<br> <br>\n"
+"    Ara tenim la nostra llista de tasques pendents de llibres rars per arxivar i assegurar-nos que es preservin per sempre. Aquest llançament està disponible com a <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Antecedents"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "L’Arxiu d’Anna té la missió de preservar la llengua escrita de la humanitat. Encara que hi ha 53 milions de llibres distribuïts en els nostres torrents arreu del món, tot just comencem a obtenir respostes a les preguntes clau:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Quants llibres s’han publicat mai?<br>\n"
+"  2. Quin percentatge de llibres publicats s’han preservat a l’arxiu?<br>\n"
+"  3. En quins llibres hauríem d’invertir temps i esforç per preservar-los primer?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "A l'octubre de 2023, vam alliberar el <a %(blog)s>1,3B WorldCat scrape</a>, que inclou metadata sobre gairebé tots els llibres enregistrats a WorldCat. Aquest scrape ens va donar la resposta a la primera pregunta. Llavors vam organitzar <a %(blog_2)s>concursos de ciència de dades i visualització</a>, que ens van ajudar a entendre la segona (tenim al voltant de 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Tot i que el conjunt de dades de WorldCat té 1,3 miliard de registres de metadata, li manca informació sobre edicions i col·leccions. Les dades de col·leccions ens diuen quantes biblioteques en el món posseeixen una còpia d'un llibre determinat i, més important encara, on es troben els llibres. La informació d'edicions també és útil perquè ens permet deduplicar registres que pertanyen a la mateixa obra subjacient. Les dades d'edicions i col·leccions són el focus d'aquest llançament."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Combinant la metadata anterior de WorldCat amb la nova informació de col·leccions, podem finalment crear una llista de tasques pendents de llibres rars per arxivar i preservar!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Descripció tècnica"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "L’anterior WorldCat scrape alliberat conté registres de metadata detallada de centenars de milions de llibres individuals, indexats pel seu \"OCLC number\". Des de 2023, WorldCat s’ha tornat significativament més protegit contra l'accés massiu i el scraping - ara utilitzen CloudFlare en totes les pàgines i entorns API. Tot i això ha dificultat les nostres tasques, no ens vam desanimar! Simplement necessitàvem una manera de filtrar i prioritzar la llista de números OCLC abans de rascar amb cura els registres d'edicions i col·leccions."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Primer, vam limitar el scraping a registres amb un ISBN definit. Tot i que exclou llibres publicats abans que els ISBN fossin adoptats en els anys 70, redueix l'espai de cerca de 1,3 miliard a uns més realistes 170 milions de registres."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Els entorns API per a les dades de col·leccions a WorldCat es poden consultar per \"una edició\" o \"totes les edicions\". Com que ens importen més les obres rares (i menys les edicions individuals d’aquesta obra), reunir dades de col·leccions per a “totes les edicions” és suficient. També podem utilitzar les dades sobre quins números OCLC representen edicions de la mateixa obra, o “clústers d’edicions”, per reduir encara més el nombre de consultes. Només hem de fer una consulta per a les dades de col·leccions d’un membre d’un clúster d’edicions, amb el paràmetre \"totes les edicions\" establert."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Vam començar rascant l'entorn <code>search_editions</code> per descobrir aquests clústers d'edicions. Això correspon a la informació a https://search.worldcat.org/formats-editions/{oclc_number}. Vam recollir dades d'edicions de 71 milions de números OCLC abans que l'entorn es tornés massa protegit per fer scraping eficientment. L'entorn <code>search_editions</code> va retornar informació en el format <code>briefRecords</code> que ja hem vist abans, amb una entrada per a cada membre del clúster d'edicions. Aquests registres estan a la versió alliberada amb línies que contenen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Els clústers d'edicions que vam descobrir ens van permetre reduir significativament el nombre de consultes de col·leccions, però estava incomplet. Necessitàvem una nova manera de deduplicar els números OCLC que representaven la mateixa obra."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Després d'explorar el rascat inicial de WorldCat més a fons, vam idear un mètode basat en els ISBN. És important notar que un sol registre de WorldCat pot llistar múltiples ISBN, i un sol ISBN pot estar vinculats a múltiples registres de WorldCat amb diferents números OCLC. De vegades, els registres de WorldCat amb el mateix ISBN representen clarament llibres diferents (per títol, autor, etc.). Per entendre aquesta informació duplicada i solapada, vam crear un mapa d'ISBN a números OCLC, després vam col·lapsar tots els registres amb el mateix ISBN i títols similars, determinats per la similitud de Levenshtein de >80%%. Això ens va permetre escollir un número OCLC per fer scraping per cada parella d'ISBN-títol. Vam reduir encara més la llista d'informació de col·leccions per fer scraping basant-nos en els clústers d'edicions descoberts prèviament (els números OCLC dins del mateix clúster d'edicions van ser col·lapsats) i basant-nos en el camp \"altres formats\" que estava present en alguns registres del rascat inicial de WorldCat. Vam començar el scraping de col·leccions amb una llista de 70 milions de registres, baixant de 170 milions inicialment."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "El primer entorn que vam rascar va ser l'entorn \"search_holdings_summary\". Vam fer aquestes consultes amb el paràmetre \"totes les edicions\" establert. Això va retornar informació sobre el nombre de col·leccions i edicions per a un número OCLC. Aquests registres estan en el llançament amb el tipus <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "L'entorn de resum ens va donar el número total de biblioteques que posseeixen una còpia del llibre, cosa que ens va permetre prioritzar les consultes de l'entorn de col·leccions real per a llibres rars. Llavors vam consultar l’entorn <code>search_holdings</code>, que retorna informació sobre les biblioteques que posseeixen cada llibre. Aquests registres estan en el llançament amb el tipus <code>search_holdings_all_editions_response</code>. La llista de col·leccions correspon a identificadors de biblioteques, que estan especificats en els registres <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ens vam centrar en les consultes de l'entorn <code>search_holdings</code> per a llibres que es troben en deu o menys biblioteques primer. Donades les restriccions en l'entorn de col·leccions, la majoria de respostes estaven limitades als primers deu resultats, però això importa menys per al nostre objectiu d'identificar llibres rars. Es poden obtenir més resultats canviant els paràmetres de localització en la consulta, si cal. De vegades, els dos entorns de col·leccions donaven informació molt diferent per al número “totalHoldingCount”. Vam tornar a fer scraping d'un o ambdós entorns quan això passava i vam poder millorar la majoria dels registres amb comptatges significativament divergents."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Els registres amb el tipus <code>search_holdings_all_editions_response_type</code> corresponen a la qualitat de la resposta de l’entorn <code>search_holdings</code>. Els registres <code>general</code> són els més complets, mentre que els registres <code>syndicated</code> es limiten a un conjunt de biblioteques \"destacades\". <code>null</code> correspon a registres recollits abans que l'entorn fos restringit, i es poden suposar <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "En total, aquest llançament conté informació sobre el número de col·lecció per a 71 milions de números OCLC, i informació de col·lecció per a 50 milions de números OCLC, representant la majoria de llibres que es troben en deu o menys biblioteques."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identificació de llibres rars"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Tot i que tenim comptatges i localitzacions per a desenes de milions de números OCLC/ISBN, identificar veritablement llibres rars no és tan senzill com ordenar els articles menys retinguts. La base de dades d'OCLC conté un gran nombre de registres incomplets, inexactes i duplicats que fan que aquesta tasca sigui difícil. Per identificar llibres rars de gran qualitat, hem utilitzat les següents heurístiques. Hem utilitzat l'ISBN com a clau principal en aquesta anàlisi per facilitar les comparacions entre les altres col·leccions de metadades de l'Arxiu d'Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Preneu tots els números OCLC on ambdós punts finals de holdings han donat un “totalHoldingCount” de <em>X</em>, on <em>X</em> és com a màxim deu. Això filtra registres de qualitat superior amb informació de holdings concordant que és probable que realment existeixin a una biblioteca."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Dels 8M de números OCLC on ambdós punts finals han retornat un “totalHoldingCount” d’1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% són de nivell 1<br>\n"
+"      * <strong>Només el 1.8%% dels registres de nivell 1 estan continguts en l'Arxiu d'Anna!</strong><br>\n"
+"  * 6%% són de nivell 2<br>\n"
+"      * <strong>Només el 2.3%% dels registres de nivell 2 estan continguts en l'Arxiu d'Anna!</strong><br>\n"
+"  * 35%% són de nivell 3 — poden ser falsos positius de llibres rars<br>\n"
+"      * <strong>4.8%% dels registres de nivell 3 estan en l'Arxiu d'Anna, més alt que les altres categories.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Podem repetir això per a cada rang de volum de holdings per obtenir una llista ordenada de llibres rars."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "On es troben els llibres rars?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Podem mirar la llista de llibres rars per identificar on es troben, així com qualsevol similitud entre ells. Per als llibres de nivell 1 que només estan en una única biblioteca, les biblioteques més comunes són:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Notaràs moltes biblioteques nacionals i acadèmiques en aquesta llista. Molts dels \"llibres rars\" són tesis doctorals, que requereixen un ISBN en alguns països, com <a %(intra_kth_se)s>Suècia</a>. Tot i que és important preservar-les, les biblioteques nacionals normalment fan una bona feina en fer que les tesis doctorals estiguin disponibles de manera gratuïta. Necessitarem filtres addicionals per trobar els millors llibres per prioritzar la seva addició a l'Arxiu d'Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Direccions futures"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Hem completat la feina dura de reunir i organitzar aquest conjunt de dades, però l'anàlisi tot just ha començat. Necessitem més feina per trobar llibres veritablement rars. Així que descarrega el <a %(worldcat)s>torrent</a>, bolca'l en una base de dades, i ajuda'ns! Donarem membresia de per vida per als millors projectes. A llarg termini, estem imaginant un esforç per escanejar llibres rars per conservar-los per sempre (i probablement tindrem recompenses monetàries per això). Estigues atent."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Gràcies"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Una vegada més, a l'equip OCLC. Heu creat una de les col·leccions de metadades més grans i valuoses. Amb els nostres esforços combinats, podem assegurar-nos que aquests llibres es conservin per sempre. Si algú amb coneixement més profund de WorldCat té comentaris sobre els nostres mètodes o interpretació d'aquest o altres <a %(oclc)s>datasets</a>, si us plau, posi's en contacte."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7278,4 +7338,3 @@ msgstr "Següent"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 La biblioteca d'informació lliure i de codi obert més gran del món.<br>⭐️ Inclou rèpliques de Scihub, Libgen i Zlib, entre d'altres."
-

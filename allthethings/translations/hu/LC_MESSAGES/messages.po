@@ -1,18 +1,17 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-05 23:55+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 5.15.1\n"
 
 msgid "layout.index.invalid_request"
 msgstr "Érvénytelen kérelem. Látogatás %(websites)s."
@@ -7628,3 +7627,239 @@ msgstr "Következő"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 A világ legnagyobb nyílt forráskódú nyílt adatkönyvtára.<br>⭐️ Tükrözi a Scihub-ot, a Libgen-t, a Zlib-et és még sok mást."
+
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Spotify biztonsági mentése"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Befejeztük a kínai kiadást"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Összefoglaló:</strong> Végre befejeztük a két éve elkezdett kínai kiadást. Megvizsgáljuk az összes ezzel járó munkát.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Örömmel jelentjük be, hogy a két éve (ebben a hónapban) elkezdett kínai kiadásunk végre elkészült. Kínai önkénteseink sok munkája után végre sikerült kiadni és integrálni a DuXiu és más kínai gyűjteményeket. Szeretnénk rövid áttekintést adni a különböző algyűjteményekről és az elvégzett munkáról."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Az <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetikusan <q>ai rit i-books</q>; airitibooks.com) lekérése, „j” önkéntes által."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "A <a %(cadal_edu)s>CADAL</a> egy ősi könyvgyűjtemény. „bpb9v” elmagyarázza: „1. A CADAL két építési szakaszból áll, az első (egymillió könyv digitalizálása) 2001-től 2006-ig tartott, a második (1,5 millió könyv digitalizálása) 2007-től 2012-ig. Az a könyvtár, amelynek letöltési linkjét korábban 'woz9ts' küldte, az első szakaszból származik.<br>2. Ezt a könyvtárat 2016 előtt töltötte le valaki, akit „h”-nek hívtak. Kihasználtak bizonyos réseket a letöltéshez. A legkorábbi link, amit találtam erről a könyvtárról, 2015 áprilisában került közzétételre.<br>3. Ebben a könyvtárban több mint 600 000 fájl található, körülbelül a fele könyv vagy magazin, a másik fele papír. Úgy tűnik, nincs mód ezek azonosító szerinti szétválasztására.<br>4. Azt hallottam, hogy 'h' 2021-ben megosztott néhány fájlt a második szakaszból letöltve, de erről nem találtam más információforrást. Emellett találtam egy <REDACTED> nevű mappát a felhőmeghajtómban, amely rengeteg Duxiu könyvet tartalmaz, de nem tudom, honnan származik.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "„cgiym” önkéntesünktől származó szövegek különböző forrásokból (alalmappákként képviselve), beleértve a <a %(a_href)s>China Machine Press</a>-t (egy nagy kínai kiadó)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Kínai építészetről szóló könyvek lekérése, <q>cm</q> önkéntes által: <q>Egy kiadóháznál talált hálózati sérülékenység kihasználásával szereztem meg, de azóta megszüntették ezt a rést</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "A <a %(dedao)s>Kínai Platform Könyvtár</a> lekérése, „qp” önkéntes által."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "A DuXiu <a %(duxiu)s>torrentei</a> és <a %(member_codes)s>fájl elérési útjai</a> tartalmazzák az eredeti ZIP fájlokból átkonvertált PDF fájlokat. Ennek a konverziónak egy részét a <a %(annas_archive)s>pdgconvert</a> eszközünkkel végeztük, amelyet önkéntesek kódjából alakítottak ki. Azok a fájlok, amelyek már megfelelő formátumban voltak (például PDF, EPUB vagy DJVU), külön „feltöltési” <a %(upload)s>torrentei algyűjteményekbe</a>, <a %(upload_2)s>adathalmaz leírásokba</a> és <a %(member_codes_2)s>fájl elérési útokba</a> lettek beillesztve."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubok, közvetlenül DuXiu-tól, <q>w</q> önkéntes által gyűjtve. Csak a legújabb DuXiu könyvek érhetők el közvetlenül e-könyvek formájában, így a legtöbbjük valószínűleg friss."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "További DuXiu fájlok a „TS*” formátumban (újabb fájlok), „w” önkéntes által lekérve."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Az önkéntes „woz9ts” magyarázata: „A 国学大师资源库 a következő helyen található: <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Ez a weboldal jó gyűjteménye a régi könyveknek. Számos verziót adott ki helyi könyvolvasókból (titkosított metadata és teljes szöveges adatbázisokkal). Megtaláltam a kulcsot, és sikerült visszafejtenem az adatbázisokat. A \"gxds\" gyűjteményem lefedi a 国学大师资源库/软件 mappát.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Szkenner az <a %(huafuzhi)s>huafuzhi.com</a> oldalról, „w” önkéntes által. Főként a <a %(epub_c_textilep)s>c-textilep</a> által (China Textile Publishing) publikálva."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Szkenner a <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a> oldalról, „bl” önkéntes által. Az önkéntes „bpb9v” megjegyzi: „Azt hiszem, a Guoxuedashi privát közössége ezt már korábban szkennelte. Láttam egy gyűjteményt egy <a %(xy980)s>könyveladó weboldalon</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Longquan válogatott bírósági archívuma</a>, „c” önkéntes által biztosítva. Néhány metadata elérhető a <a %(a_meta)s>index for Longquan archives.xls</a> fájlban, és további információ az <a %(a_info)s>instruction.txt</a> fájlban található."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Szkenner a <a %(ptpress_com)s>Posts & Telecom Press</a> oldalról „w” önkéntes által."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Szkenner a <a %(sciencereading)s>ScienceReading</a> oldalról, „qp”, „w” és „ma” önkéntesek által. „qp” megjegyzi: „2024 augusztusában egy példátlan sebezhetőség volt az oldalon. Körülbelül 30 embert szerveztünk be, hogy feltérképezzék."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Ősi könyvek a <a %(library_sh)s>Shanghai Library</a>-ból."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Szkenner a <a %(zjjd)s>ZJJD.cn</a> oldalról „w” önkéntes által. További információ: <a %(jcxzwsx)s>[1]</a>. Sok könyv csak előnézeti verzióban van, ezért csak metadata áll rendelkezésre. „w” visszafejtette a \".zjjd\" kiterjesztést \".pdf\"-re, az AES jelszóval <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "A <a %(a_href)s>shuge.org</a> kombinált gyűjteményei, „cgiym” és „woz9ts” önkéntesek által."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Szkenner a <a %(shukui)s>Shukui.net</a> oldalról, egy kínai árnyék könyvtárról, amelynek <a %(zhuanlan_zhihu)s>sajátos módja</a> van a fájlok terjesztésére és titkosítására. Feltételezzük, hogy a dekódoló oldal <a %(web_jyjl)s>jyjl.org</a> ugyanaz a személy futtatja, de külön tartják a jogi problémák elkerülése érdekében. Sikerült megszerezniük a „másodlagos könyvtárukat” (CDL, kínai digitális könyvtár, 中国数字图书馆, amit a Kína Nemzeti Könyvtára épített). Az „elsődleges könyvtár” még mindig feldolgozás alatt áll, de jelentős átfedése van a meglévő „DuXiu” gyűjteményünkkel.<br> <br>Az önkéntes „bpb9v” magyarázata: „Sosem említették ennek a könyvtárnak a teljes nevét, csak \"中数\". Azt gondolom, hogy ez \"中国数字图书馆(Kínai Digitális Könyvtár, CDL)\"-re utal. Ezt a könyvtárat egy társaság építette, amely a nemzeti könyvtárhoz tartozik. Néha \"中数书屋(CDL Könyvszoba)\"-nak hívják.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Metadata gyűjtés a <a %(sklib)s>Kínai Társadalomtudományi Könyvtárból</a>, önkéntes „w” által. Valakinek még le kell töltenie a tényleges fájlokat."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> a DuXiu mögött álló vállalat. <q>bpb9v</q> elmagyarázza: „A SuperStar folyóiratok (超星期刊): Ezeket a folyóiratokat olyan linkeken lehet olvasni, mint például https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html és az eredeti PDF fájl letölthető a következő helyről: https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. A ZYJC a 中国中医基础医学杂志 rövidítése (pinyinban). A 220101 jelentése az első szám 2022-ben.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Árnyékkönyvtár letöltése <a %(shuge)s>„台湾图书馆馆藏书籍（2T）”</a>, önkéntes „woz9ts” által. Úgy tűnik, hogy ezekről a hivatalos oldalakból származik <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Kombináltuk a metadata-t a <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> és a <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> tartalmából. <a %(member_codes)s>PDF-be konvertáltuk a fájlokat</a>, de az <a %(member_codes_2)s>eredeti .zip fájlokat</a> is megőriztük (mivel néhány nem konvertálódott megfelelően)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>WenQu Klasszikus Könyvtár (文曲经典图书馆).</a> <q>bpb9v</q> elmagyarázza: „Ez az oldal most elérhetetlen, mert valaki (valószínűleg könyvárusok) túl sok adatot töltött le rövid idő alatt. Körülbelül 80 ezer PDF fájl és 4 ezer epub (és néhány mobi) fájl található meg. Minden pdf fájl az hivatalos oldalon van, ezért jelenleg elérhetetlen. De az epub fájlok az Aliyun szerveren vannak tárolva. Mindegyiket feltöltöttük.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Gyűjtemények önkéntes <q>woz9ts</q> részéről: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (további metadata és kód: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (által <a %(a_sikuquanshu)s>Dizhi(迪志)</a> Tajvanon; két helyen: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, az én kis könyvszobám — woz9ts: <q>Ez az oldal elsősorban magas minőségű ebook fájlok megosztására fókuszált, amelyek közül néhányat maga a tulajdonos szedett össze. A tulajdonost <a %(a_arrested)s>2019-ben letartóztatták</a>, és valaki összegyűjtötte a megosztott fájlokat.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Önkéntes „woz9ts” elmagyarázza: „A 万方新方志45616 egy fontos gyűjtemény. A 方志 egy olyan könyvtípus, amely történelmi, gazdasági, mezőgazdasági, földrajzi, kulturális és egyéb kommentárokat tartalmaz egy városról/vármegyei területről. Ezeket néhány évtizedenként a helyi kormányzat állítja össze. Az XFZ jelentése 新 (új) 方志. A 万方 egy digitális könyvtár.” Az adatok kisebb PDF-fájlokból tűnnek összevarrottnak (ld. './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), és a pdf tartalomkészítő 'pdftk'-nek tűnik. Mindegyik kb. 2020. augusztus 11-én lett létrehozva. A duxiu_main2/万方新方志45616 fájlnevek a Wanfang címeihez vannak igazítva."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Kapcsolódó linkek <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "További információ található a következő oldalakon: <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Nagyon köszönjük az összes önkéntesnek a kemény munkáját. Természetesen mindig van mit csinálni. Ez a munka soha nem ér véget."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna és a csapat (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Önkéntes „M” az Anna Archívuma csapatából"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Megjegyzendő, hogy a <q>rekordok</q> számai tartalmazzák a duplikátumokat: azon rekordok, amelyek N különböző kódokkal rendelkeznek ugyanazon előtaggal, N különböző alkalommal számítanak. Jelenleg nem lehetséges megszerezni az egyedi rekordok számát egy előtaggal. Ez azt is jelenti, hogy <q>rekordok</q> sohasem lehetnek kisebbek mint <q>kódok</q>."

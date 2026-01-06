@@ -254,8 +254,11 @@ def extensions(app):
             print(f"Warning: redirecting {request.headers['Host']=} {request.full_path=} to {redir_path=} because {full_hostname=} {g.base_domain=}")
             if request.headers['Host'] == f"www.{g.base_domain}":
                 return redirect(redir_path, code=301)
-            elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers['Host'] == KNOWN_MIRROR_DOMAIN) and (request.path in ['/dyn/up/databases/']):
-                pass
+            elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers['Host'] == KNOWN_MIRROR_DOMAIN):
+                if request.path in ['/dyn/up/databases/']:
+                    pass
+                else:
+                    return '', 500
             else:
                 return render_template("page/redirect.html", redirect_url=redir_path), 500
 

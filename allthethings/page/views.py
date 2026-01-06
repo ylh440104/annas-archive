@@ -10682,13 +10682,9 @@ def scidb_page(doi_input):
     # if account_id is None:
     #     return render_template("page/login_to_view.html", header_active="account/login_to_view")
 
-    if ((request.headers.get('cf-worker') or '') != '') or g.known_mirror_mode:
-        return render_template(
-            "page/partner_download.html",
-            header_active="search",
-            only_official=True,
-            canonical_md5=canonical_md5,
-        )
+    if g.known_mirror_mode:
+        # TODO:TRANSLATE
+        return "Only available on the primary websites " + ', '.join(g.official_domains), 404
 
     doi_input = doi_input.strip().replace('\n', '')
 
@@ -11630,6 +11626,10 @@ def search_page():
     search_index_short = request.args.get("index", "").strip()
     if search_index_short not in allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING:
         search_index_short = ""
+
+    if g.known_mirror_mode and (search_index_short not in allthethings.utils.SEARCH_INDEXES_FOR_KNOWN_MIRRORS):
+        # TODO:TRANSLATE
+        return "Only available on the primary websites " + ', '.join(g.official_domains), 404
 
     # Correct ISBN by removing dashes so our search for them actually works.
     potential_isbn = search_input.replace('-', '')

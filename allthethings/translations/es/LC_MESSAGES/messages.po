@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-06 22:59+0000\n"
-"Last-Translator: Ignacio Sanguina <joseignaciosanguina@gmail.com>\n"
+"Last-Translator: Sofia <sofimanci2112@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1208,7 +1208,7 @@ msgid "common.last"
 msgstr "Último"
 
 msgid "blog.all-isbns-winner.text5"
-msgstr "Por favor, consulte la <a %(all_isbns)s>entrada original del blog</a> para mayor  información."
+msgstr "Por favor, consulte la <a %(all_isbns)s>publicación original del blog</a> para más información."
 
 #, fuzzy
 msgid "blog.all-isbns-winner.text6"
@@ -1503,9 +1503,8 @@ msgstr "Mientras tanto, tenemos algunos proyectos emocionantes en marcha. Tenemo
 msgid "blog.an-update-from-the-team.text10"
 msgstr "Sigue luchando."
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.footer"
-msgstr "- Voluntario «M» del equipo de Anna's Archive"
+msgstr "- Anna y el equipo (<a %(reddit)s>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -2974,9 +2973,11 @@ msgstr "Antecedentes"
 msgid "blog.worldcat-editions-and-holdings.text1"
 msgstr "El Archivo de Anna está en misión de preservar el lenguaje escrito de la humanidad. Aunque hay 53 millones de libros distribuidos en nuestros torrents alrededor del mundo, recién estamos comenzando a obtener respuestas a las preguntas clave:"
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr "1. ¿Cuántos libros se han publicado alguna vez?<br> 2. ¿Qué porcentaje de los libros publicados han sido preservados en el archivo?<br> 3. ¿En cuáles libros deberíamos invertir tiempo y esfuerzo para preservar primero?"
+msgstr ""
+"1. ¿Cuántos libros se han publicado hasta ahora?<br>\n"
+"2. ¿Qué porcentaje de libros publicados han sido preservados en el archivo?<br>\n"
+"3. ¿En qué libros deberíamos invertir tiempo y esfuerzo para preservar primero?"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
@@ -3007,7 +3008,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "Los puntos finales de API para datos de posesiones en WorldCat pueden consultarse para “una edición” o “todas las ediciones”. Dado que nos importan más las obras raras (y menos las ediciones individuales de esa obra), recopilar datos de posesiones para “todas las ediciones” es suficiente. También podemos usar datos sobre qué números OCLC representan ediciones de la misma obra, o “grupos de ediciones”, para reducir aún más la cantidad de consultas. Solo tenemos que hacer una consulta para obtener datos de posesiones de un miembro de un grupo de ediciones, con el parámetro \"todas las ediciones\" establecido."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Comenzamos raspando el endpoint <code>search_editions</code> para descubrir estos grupos de ediciones. Esto corresponde a la información en https://search.worldcat.org/formats-editions/{oclc_number}. Recopilamos datos de ediciones de 71 millones de números OCLC antes de que el endpoint se volviera demasiado protegido para raspar de manera eficiente. El endpoint <code>search_editions</code> devolvió información en el formato <code>briefRecords</code> que hemos visto antes, con una entrada para cada miembro del grupo de ediciones. Estos registros están en el lanzamiento con líneas que contienen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Comenzamos extrayendo el endpoint <code>search_editions</code> para descubrir estos grupos de ediciones. Esto corresponde a la información en https://search.worldcat.org/formats-editions/{oclc_number}. Recopilamos datos de ediciones de 71M de números OCLC antes de que el endpoint se volviera demasiado protegido para extraer de manera eficiente. El endpoint <code>search_editions</code> devolvió información en el formato <code>briefRecords</code> que hemos visto antes, con una entrada para cada miembro del grupo de ediciones. Estos registros están en el lanzamiento con líneas que contienen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
@@ -4740,9 +4741,8 @@ msgstr "De un sitio web privado de torrents de libros, <a %(a_href)s>Bibliotik</
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "De nuestro voluntario “bpb9v”. Para más información sobre <a %(a_href)s>CADAL</a>, vea las notas en nuestra <a %(a_duxiu)s>página del conjunto de datos de DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Más de nuestro voluntario <q>bpb9v</q>, principalmente archivos de DuXiu, así como una carpeta <q>WenQu</q> y <q>SuperStar_Journals</q> (SuperStar es la empresa detrás de DuXiu)."
+msgstr "Más de nuestro voluntario <q>bpb9v</q>, principalmente archivos de DuXiu, así como una carpeta <q>WenQu</q> y <q>SuperStar_Journals</q> (SuperStar es la empresa detrás de DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Este sitio ahora es inaccesible, porque alguien (probablemente vendedores de libros) extrajo demasiados datos en poco tiempo. Hay alrededor de 80k archivos PDF, y 4k archivos epub (y algunos mobi). Todos los archivos pdf están en el sitio oficial por lo tanto inacesibles ahora. Pero los archivos epub están almacenados en el servidor Aliyun. Todos están subidos.” “SuperStar Journals(超星期刊): Estas revistas se pueden leer en enlaces como https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html y el archivo PDF original se puede descargar en https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC es la abreviatura de 中国中医基础医学杂志 (en Pinyin). 220101 significa la edición 1 de 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
@@ -4770,44 +4770,37 @@ msgstr "Epubs de DuXiu, directamente de DuXiu, recopilados por el voluntario <q>
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Archivos restantes de DuXiu del voluntario “m”, que no estaban en el formato propietario PDG de DuXiu (el principal <a %(a_href)s>conjunto de datos de DuXiu</a>). Recopilados de muchas fuentes originales, lamentablemente sin preservar esas fuentes en la ruta del archivo."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Documentos de Elsevier por el voluntario <q>ni</q>. Los nombres de los archivos son DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Libros, principalmente de rastreadores de torrents privados y Usenet, por voluntarios <q>em</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Colección de libros y revistas en francés, por el voluntario <q>jo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
 msgstr "Extracción de libros eróticos, por el voluntario <q>do no harm</q>. Corresponde a la metadata de <q>hentai</q> en <a %(a1)s><q>Otras extracciones de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Pequeña colección de archivos <q>multipartes</q> del Archivo de Internet."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Archivos del International Music Score Library Project (IMSLP) (Proyecto Internacional de Biblioteca de Partituras Musicales) por un voluntario <q>ya</q>. La mayoría son de dominio público, pero las leyes en torno a esto son complicadas en todo el mundo, y la colección <a %(imslpforums)s>normalmente no puede ser replicada en masa</a>. <strong>2025-10:</strong> descubrimos que debido a un error de extracción, faltan más de 100,000 archivos. Estamos buscando corregir esto."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Colección raspada de un editor japonés de manga por el voluntario <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Archivos judiciales seleccionados de Longquan</a>, proporcionados por el voluntario “c”."
+msgstr "<a %(a_href)s>Archivos judiciales seleccionados de Longquan</a>, proporcionados por un voluntario <q>c</q>. Algunos metadatos están disponibles en <a %(a_meta)s>index for Longquan archives.xls</a>, y más información en <a %(a_info)s>instruction.txt</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raspado de <a %(a_href)s>magzdb.org</a>, un aliado de Library Genesis (está vinculado en la página de inicio de libgen.rs) pero que no quiso proporcionar sus archivos directamente. Obtenido por el voluntario “p” a finales de 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Manga japonés de Manga Library Z (mangaz.com), de este <a %(nyaa_land)s>torrent</a>, que fue liberado cuando el sitio web fue cerrado. A partir de 2025, el sitio web está de vuelta en funcionamiento."
 
 msgid "page.datasets.upload.source.misc"
 msgstr "Varias cargas pequeñas, demasiado pequeñas para ser su propia subcolección, pero representadas como directorios. El directorio <q>oo42hcksBxZYAOjqwGWu</q> corresponde a los metadatos <q>czech_oo42hcks</q> en <a %(a1)s><q>Otros metadatos extraídos/q></a>."
@@ -4831,9 +4824,8 @@ msgstr "Colección del voluntario <q>o</q> que recopiló libros polacos directam
 msgid "page.datasets.upload.source.shuge"
 msgstr "Colecciones combinadas de <a %(a_href)s>shuge.org</a> por los voluntarios “cgiym” y “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Recopilación de <a %(shukui)s>Shukui.net</a>, una biblioteca fantasma china con una <a %(zhuanlan_zhihu)s>forma peculiar</a> de distribuir y encriptar archivos. Especulamos que el sitio de desencriptación <a %(web_jyjl)s>jyjl.org</a> es gestionado por la misma persona pero se mantiene separado para evitar problemas legales. Logramos obtener su “biblioteca secundaria” (CDL, Biblioteca Digital China, 中国数字图书馆, construida por la Biblioteca Nacional de China). La “biblioteca primaria” aún está pendiente de ser obtenida, aunque parece tener un solapamiento significativo con nuestra colección existente “DuXiu”.<br> <br> El voluntario “bpb9v” explica: “Nunca mencionaron el nombre completo de esta biblioteca, solo \"中数\". Supongo que se refiere a \"中国数字图书馆 (Biblioteca Digital China, CDL)\". Esta biblioteca está construida por una empresa que pertenece a la biblioteca nacional. A veces se llama \"中数书屋 (Sala de libros CDL)\".<br> <br> Se puede encontrar código adicional en nuestro archivo <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Corresponde al metadata <q>shukui</q> en <a %(a1)s><q>Otros recopilaciones de metadata</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Biblioteca Imperial de Trantor</q></a> (nombrada en honor a la biblioteca ficticia), recopilada en 2022 por el voluntario <q>t</q>. Corresponde a los metadatos de <q>trantor</q> en <a %(a1)s><q>Otras recopilaciones de metadatos</q></a>."
@@ -4842,13 +4834,11 @@ msgstr "<a %(a_href)s><q>Biblioteca Imperial de Trantor</q></a> (nombrada en hon
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Extracción de una biblioteca fantasma <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, por el voluntario “woz9ts”. Parece que proviene de estos sitios oficiales <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Combinamos metadatos de <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> y <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. <a %(member_codes)s>Convertimos los archivos a PDF</a> pero también conservamos los <a %(member_codes_2)s>archivos .zip originales</a> (ya que algunos no se convirtieron correctamente). Corresponde a la metadata <q>twlibrary</q> en <a %(a1)s><q>Otras extracciones de metadatos</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Otra «biblioteca completa del mundo». La biblioteca original también contiene vídeos y música, y se ha preservado en su totalidad en un <a %(aa_misc_data)s>torrent</a>, como una curiosidad histórica."
 
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
@@ -6964,9 +6954,8 @@ msgstr "Raspado de <a %(dedao)s>Biblioteca de Libros de la Plataforma China</a>,
 msgid "blog.finished-chinese-release.header6"
 msgstr "duxiu"
 
-#, fuzzy
 msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "Los torrents de DuXiu y <a %(member_codes)s>ruta de archivo</a> contienen los archivos PDF que se han convertido de los archivos ZIP originales. Parte de esta conversión se ha realizado usando nuestra herramienta <a %(annas_archive)s>pdgconvert</a>, que fue adaptada a partir de código de voluntarios. Los archivos que ya estaban en un formato adecuado (como PDF, EPUB o DJVU) se incluyeron en diferentes <a %(upload)s>subcolecciones de carga</a>, <a %(upload_2)s>descripciones de datasets</a> y <a %(member_codes_2)s>rutas de archivo</a>."
+msgstr "Los <a %(duxiu)s>torrents</a> y <a %(member_codes)s>rutas de archivo</a> de DuXiu contienen los archivos PDF que han sido convertidos a partir de los archivos ZIP originales. Parte de esta conversión se ha realizado utilizando nuestra herramienta <a %(annas_archive)s>pdgconvert</a>, que fue adaptada a partir de código por voluntarios. Los archivos que ya estaban en un formato adecuado (como PDF, EPUB o DJVU) se incluyeron en diferentes <a %(upload)s>subcolecciones de torrents de “subida”</a>, <a %(upload_2)s>descripciones de datasets</a> y <a %(member_codes_2)s>rutas de archivo</a>."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header7"

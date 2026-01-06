@@ -723,10 +723,7 @@ def public_cache(cloudflare_minutes=0, minutes=0):
                 r.headers.add('Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
                 r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
             else:
-                r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-                r.headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-                r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-                r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+                add_nocache_to_headers(r.headers)
             return r
         return wrapped_f
     return fwrap
@@ -736,13 +733,16 @@ def no_cache():
         @functools.wraps(f)
         def wrapped_f(*args, **kwargs):
             r = flask.make_response(f(*args, **kwargs))
-            r.headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-            r.headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-            r.headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-            r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+            add_nocache_to_headers(r.headers)
             return r
         return wrapped_f
     return fwrap
+
+def add_nocache_to_headers(headers):
+    headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+    headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+    headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+    headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
 
 @functools.cache
 def get_md5_report_type_mapping(display_lang):

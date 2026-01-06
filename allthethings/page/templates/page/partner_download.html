@@ -12,7 +12,7 @@
 
   {% if only_official %}
     <p class="mb-4 font-bold underline">
-      {{ gettext('page.partner_download.slow_downloads_official', websites='annas-archive.li, or .org') }}
+      {{ gettext('page.partner_download.slow_downloads_official', websites=', '.join(g.official_domains)) }}
     </p>
   {% endif %}
 

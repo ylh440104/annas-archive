@@ -318,7 +318,7 @@
         </div>
         <div class="header-inner">
           <div class="header-inner-top">
-            <a href="/" class="custom-a text-black hover:text-[#444]"><h1 class="text-2xl mt-2 mb-1 sm:mt-3 sm:mb-2 sm:text-4xl">{{ gettext('layout.index.header.title') }}</h1></a>
+            <a href="/" class="custom-a text-black hover:text-[#444]"><h1 class="text-2xl mt-2 mb-1 sm:mt-3 sm:mb-2 sm:text-4xl">{% if g.known_mirror_mode %}<!--TODO:TRANSLATE-->Anna’s Archive MIRROR{% else %}{{ gettext('layout.index.header.title') }}{% endif %}</h1></a>
             
             <div class="flex gap-1 items-center">
               <button
@@ -334,12 +334,14 @@
                 onclick="window.handleThemeSwitch('light')"
               ><span class="icon-[ph--sun-bold]"></button>
               
-              <select class="text-md bg-center icon-[twemoji--globe-with-meridians] py-1 rounded text-gray-500 max-w-[50px] h-[24px] w-[24px] appearance-none bg-white" style="background-size: 1em;" onchange="window.handleChangeLang(event)">
-                <option></option>
-                {% for lang_code, lang_name, lang_name_current_locale in g.languages %}
-                  <option value="{{ lang_code }}">{{ lang_code }} - {{ lang_name }}{% if lang_name_current_locale %} - {{ lang_name_current_locale }}{% endif %}{% if lang_code == g.domain_lang_code %} ☑️{% endif %}</option>
-                {% endfor %}
-              </select>
+              {% if not g.known_mirror_mode %}
+                <select class="text-md bg-center icon-[twemoji--globe-with-meridians] py-1 rounded text-gray-500 max-w-[50px] h-[24px] w-[24px] appearance-none bg-white" style="background-size: 1em;" onchange="window.handleChangeLang(event)">
+                  <option></option>
+                  {% for lang_code, lang_name, lang_name_current_locale in g.languages %}
+                    <option value="{{ lang_code }}">{{ lang_code }} - {{ lang_name }}{% if lang_name_current_locale %} - {{ lang_name_current_locale }}{% endif %}{% if lang_code == g.domain_lang_code %} ☑️{% endif %}</option>
+                  {% endfor %}
+                </select>
+              {% endif %}
             </div>
           </div>
 
@@ -354,109 +356,116 @@
             <!-- 📚 The largest truly open library in human history: -->
           </div>
 
-          <div class="mt-1 flex lg:flex-nowrap flex-wrap whitespace-nowrap leading-[1.2] md:leading-tight text-[8pt] md:text-xs text-white text-center gap-[2px]">
-            {% for torrent_item in g.torrents_bar_items %}
-              <div class="flex justify-center items-center py-[2px] px-2 md:py-1 md:px-4 rounded-lg shadow" style="flex-basis: {{ torrent_item.width_percent }}%; background: {{ torrent_item.color }}ee">
-                <div>
-                  <!-- TODO:TRANSLATE -->
-                  {% if torrent_item.name == 'ia' %}
-                    <span class="font-bold">IA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
-                  {% elif torrent_item.name == 'duxiu' %}
-                    <span class="font-bold">DuXiu</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
-                  {% elif torrent_item.name == 'hathi' %}
-                    <span class="font-bold">Hathi</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
-                  {% elif torrent_item.name == 'upload' %}
-                    <span class="font-bold">AA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">direct uploads</div>
-                  {% elif torrent_item.name == 'libgen_li' %}
-                    <span class="font-bold">Libgen.li</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
-                  {% elif torrent_item.name == 'zlib' %}
-                    <span class="font-bold">Z-Lib</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
-                  {% elif torrent_item.name == 'libgen_rs' %}
-                    <span class="font-bold">Libgen.rs</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
-                  {% elif torrent_item.name == 'scihub' %}
-                    <span class="font-bold">Sci-Hub</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
-                  {% else %}
-                    {{ torrent_item.size_string }}: {{ torrent_item.name }}
-                  {% endif %}
+          {% if not g.known_mirror_mode %}
+            <div class="mt-1 flex lg:flex-nowrap flex-wrap whitespace-nowrap leading-[1.2] md:leading-tight text-[8pt] md:text-xs text-white text-center gap-[2px]">
+              {% for torrent_item in g.torrents_bar_items %}
+                <div class="flex justify-center items-center py-[2px] px-2 md:py-1 md:px-4 rounded-lg shadow" style="flex-basis: {{ torrent_item.width_percent }}%; background: {{ torrent_item.color }}ee">
+                  <div>
+                    <!-- TODO:TRANSLATE -->
+                    {% if torrent_item.name == 'ia' %}
+                      <span class="font-bold">IA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                    {% elif torrent_item.name == 'duxiu' %}
+                      <span class="font-bold">DuXiu</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                    {% elif torrent_item.name == 'hathi' %}
+                      <span class="font-bold">Hathi</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">scraped by AA</div>
+                    {% elif torrent_item.name == 'upload' %}
+                      <span class="font-bold">AA</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">direct uploads</div>
+                    {% elif torrent_item.name == 'libgen_li' %}
+                      <span class="font-bold">Libgen.li</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
+                    {% elif torrent_item.name == 'zlib' %}
+                      <span class="font-bold">Z-Lib</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">collab with AA</div>
+                    {% elif torrent_item.name == 'libgen_rs' %}
+                      <span class="font-bold">Libgen.rs</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
+                    {% elif torrent_item.name == 'scihub' %}
+                      <span class="font-bold">Sci-Hub</span> <span class="font-extralight">{{ torrent_item.size_string }}</span> <div class="text-[5pt] md:text-[7pt]">mirrored by AA</div>
+                    {% else %}
+                      {{ torrent_item.size_string }}: {{ torrent_item.name }}
+                    {% endif %}
+                  </div>
                 </div>
-              </div>
-            {% endfor %}
-          </div>
-
-          <div class="text-sm mt-1">
-            <!-- TODO:TRANSLATE -->
-            ⭐️ Our code and data are 100% open source. <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a>
-          </div>
-
-          <div class="hidden sm:flex text-xs js-recent-downloads-container mt-1.5" aria-hidden="true">
-            <!-- TODO:TRANSLATE ("Hide") -->
-            <div class="font-bold shrink-0"><a href="#" title="Hide" class="js-recent-downloads-hide">✕</a> {{ gettext('layout.index.header.recent_downloads') }}&nbsp;&nbsp;</div>
-            <div class="w-full overflow-hidden flex js-recent-downloads-scroll">
-              <!-- Make sure tailwind picks up these classes -->
-              <div class="shrink-0 min-w-full"></div>
-              <div class="inline-block max-w-[50%] truncate"></div>
+              {% endfor %}
             </div>
-            <script>
-              (function() {
-                if (!localStorage || localStorage.hideRecentDownloads) {
-                  const removeEl = document.querySelector('.js-recent-downloads-container');
-                  removeEl.parentNode.removeChild(removeEl);
-                  return;
-                }
 
-                document.querySelector('.js-recent-downloads-hide').addEventListener('click', function(clickEl) {
-                  if (localStorage) {
-                    localStorage.hideRecentDownloads = true;
+            <div class="text-sm mt-1">
+              <!-- TODO:TRANSLATE -->
+              ⭐️ Our code and data are 100% open source. <a class="text-xs" href="/faq">{{ gettext('layout.index.header.learn_more') }}</a>
+            </div>
+
+            <div class="hidden sm:flex text-xs js-recent-downloads-container mt-1.5" aria-hidden="true">
+              <!-- TODO:TRANSLATE ("Hide") -->
+              <div class="font-bold shrink-0"><a href="#" title="Hide" class="js-recent-downloads-hide">✕</a> {{ gettext('layout.index.header.recent_downloads') }}&nbsp;&nbsp;</div>
+              <div class="w-full overflow-hidden flex js-recent-downloads-scroll">
+                <!-- Make sure tailwind picks up these classes -->
+                <div class="shrink-0 min-w-full"></div>
+                <div class="inline-block max-w-[50%] truncate"></div>
+              </div>
+              <script>
+                (function() {
+                  if (!localStorage || localStorage.hideRecentDownloads) {
+                    const removeEl = document.querySelector('.js-recent-downloads-container');
+                    removeEl.parentNode.removeChild(removeEl);
+                    return;
                   }
-                  const removeEl = document.querySelector('.js-recent-downloads-container');
-                  removeEl.parentNode.removeChild(removeEl);
-                });
 
-                function showRecentDownloads(items) {
-                  // Biased towards initial positions, but whatever.
-                  const shuffledItems = [...items].sort(() => Math.random() - 0.5).slice(0, 8);
-
-                  const titlesLength = shuffledItems.map((item) => item.title).join("   ").length;
-                  const scrollHtml = `<div class="shrink-0 min-w-full" style="animation: scroll ${Math.round(titlesLength/4)}s linear infinite">` + shuffledItems.map((item) => `<span class="inline-block truncate">&nbsp;•&nbsp;</span><a tabindex="-1" href="${(item.path[0] == '/' ? '' : '/') + item.path}" class="inline-block max-w-[50%] truncate">${item.title}</a>`).join('') + '</div>';
-                  document.querySelector('.js-recent-downloads-scroll').innerHTML = scrollHtml + scrollHtml;
-                }
-
-                function fetchNewRecentDownloads(cb) {
-                  setTimeout(() => {
-                    // "text/css" for DDOS-GUARD caching.
-                    fetch("/dyn/recent_downloads/", { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((items) => {
-                      if (localStorage) {
-                        localStorage.recentDownloadsData = JSON.stringify({ items, time: Date.now() });
-                      }
-                      if (cb) {
-                        cb(items);
-                      }
-                    });
-                  }, 100);
-                }
-
-                if (localStorage && localStorage.recentDownloadsData) {
-                  const recentDownloadsData = JSON.parse(localStorage.recentDownloadsData);
-                  // console.log('recentDownloadsData', recentDownloadsData);
-                  showRecentDownloads(recentDownloadsData.items);
-
-                  const timeToRefresh = 65000 /* 65 sec */ - (Date.now() - recentDownloadsData.time);
-                  // Fetch new data for the next page load.
-                  if (timeToRefresh <= 0) {
-                    fetchNewRecentDownloads(undefined);
-                  } else {
-                    setTimeout(() => {
-                      fetchNewRecentDownloads(undefined);
-                    }, timeToRefresh);
-                  }
-                } else {
-                  fetchNewRecentDownloads((items) => {
-                    showRecentDownloads(items);
+                  document.querySelector('.js-recent-downloads-hide').addEventListener('click', function(clickEl) {
+                    if (localStorage) {
+                      localStorage.hideRecentDownloads = true;
+                    }
+                    const removeEl = document.querySelector('.js-recent-downloads-container');
+                    removeEl.parentNode.removeChild(removeEl);
                   });
-                }
-              })();
-            </script>
-          </div>
+
+                  function showRecentDownloads(items) {
+                    // Biased towards initial positions, but whatever.
+                    const shuffledItems = [...items].sort(() => Math.random() - 0.5).slice(0, 8);
+
+                    const titlesLength = shuffledItems.map((item) => item.title).join("   ").length;
+                    const scrollHtml = `<div class="shrink-0 min-w-full" style="animation: scroll ${Math.round(titlesLength/4)}s linear infinite">` + shuffledItems.map((item) => `<span class="inline-block truncate">&nbsp;•&nbsp;</span><a tabindex="-1" href="${(item.path[0] == '/' ? '' : '/') + item.path}" class="inline-block max-w-[50%] truncate">${item.title}</a>`).join('') + '</div>';
+                    document.querySelector('.js-recent-downloads-scroll').innerHTML = scrollHtml + scrollHtml;
+                  }
+
+                  function fetchNewRecentDownloads(cb) {
+                    setTimeout(() => {
+                      // "text/css" for DDOS-GUARD caching.
+                      fetch("/dyn/recent_downloads/", { headers: { 'Accept': 'text/css' } }).then((response) => response.json()).then((items) => {
+                        if (localStorage) {
+                          localStorage.recentDownloadsData = JSON.stringify({ items, time: Date.now() });
+                        }
+                        if (cb) {
+                          cb(items);
+                        }
+                      });
+                    }, 100);
+                  }
+
+                  if (localStorage && localStorage.recentDownloadsData) {
+                    const recentDownloadsData = JSON.parse(localStorage.recentDownloadsData);
+                    // console.log('recentDownloadsData', recentDownloadsData);
+                    showRecentDownloads(recentDownloadsData.items);
+
+                    const timeToRefresh = 65000 /* 65 sec */ - (Date.now() - recentDownloadsData.time);
+                    // Fetch new data for the next page load.
+                    if (timeToRefresh <= 0) {
+                      fetchNewRecentDownloads(undefined);
+                    } else {
+                      setTimeout(() => {
+                        fetchNewRecentDownloads(undefined);
+                      }, timeToRefresh);
+                    }
+                  } else {
+                    fetchNewRecentDownloads((items) => {
+                      showRecentDownloads(items);
+                    });
+                  }
+                })();
+              </script>
+            </div>
+          {% else %}
+            <div class="text-sm mt-1 mb-2">
+              <!--TODO:TRANSLATE-->
+              This is a mirror of Anna’s Archive. Whenever possible, use one of the primary domains. To find the list of primary domains, visit our <a target="_blank" href="https://en.wikipedia.org/wiki/Anna%27s_Archive">Wikipedia page</a>.
+            </div>
+          {% endif %}
 
           {% macro sidebar_and_footer(is_footer) %}
             <div>
@@ -696,136 +705,140 @@
         </div>
       </footer>
     {% endblock %}
-    <script type="module">
-        // Possible domains we can encounter:
-        const validDomains = [
-          {% for domain in g.valid_other_domains %}
-              {% if 'localhost' not in domain %}
-              {% if '-' in domain %}
-                {% set domain_parts = domain.split('-') %}
-                "{{ domain_parts[0] }}-" + "{{ domain_parts[1] }}",
-              {% else %}
-                "{{ domain }}",
-              {% endif %}
-              {% endif %}
-          {% endfor %}
-        ];
 
-        const domainsToReplace = [...validDomains, window.baseDomain];
-        // For checking and redirecting if our current host is down (but if Cloudflare still responds).
-        const initialCheckMs = 0;
-        const intervalCheckOtherDomains = 10000;
-        const domainsToNavigateTo = validDomains;
-        // For testing:
-        // const domainsToNavigateTo = ["localtest.me:8000", "testing_redirects.localtest.me:8000"];
+    <!-- Let's not use any of this redirecting, since we don't have at-edge caching anymore. -->
+    {% if False %}
+      <script type="module">
+          // Possible domains we can encounter:
+          const validDomains = [
+            {% for domain in g.valid_other_domains %}
+                {% if 'localhost' not in domain %}
+                {% if '-' in domain %}
+                  {% set domain_parts = domain.split('-') %}
+                  "{{ domain_parts[0] }}-" + "{{ domain_parts[1] }}",
+                {% else %}
+                  "{{ domain }}",
+                {% endif %}
+                {% endif %}
+            {% endfor %}
+          ];
 
-        // const isInvalidDomain = false;
-        // const isInvalidDomain = true;
-        const isInvalidDomain = !validDomains.includes(window.baseDomain);
-        if (isInvalidDomain) {
-          console.warn(`Invalid domain: ${window.baseDomain}. Valid: ${validDomains.join(', ')}`);
-          // If the domain is invalid, replace window.baseDomain first, in case the domain
-          // is something weird like 'weird.annas-archive.li'.
-          domainsToReplace.unshift(window.baseDomain);
-        }
+          const domainsToReplace = [...validDomains, window.baseDomain];
+          // For checking and redirecting if our current host is down (but if Cloudflare still responds).
+          const initialCheckMs = 0;
+          const intervalCheckOtherDomains = 10000;
+          const domainsToNavigateTo = validDomains;
+          // For testing:
+          // const domainsToNavigateTo = ["localtest.me:8000", "testing_redirects.localtest.me:8000"];
 
-        // First, set the mirror links at the bottom of the page.
-        const loc = window.location.toString();
-        const currentDomainToReplace = domainsToReplace.find(domain => loc.includes(domain)) || "localtest.me";
-
-        {% for domain in g.valid_other_domains %}
-          {% if ('localhost' not in domain) and 'localtest' not in domain %}
-            for (const el of document.querySelectorAll(".js-{{ domain.replace('.', '-') }}")) {
-              {% if '-' in domain %}
-                {% set domain_parts = domain.split('-') %}
-                el.href = loc.replace(currentDomainToReplace, "{{ domain_parts[0] }}-" + "{{ domain_parts[1] }}");
-              {% else %}
-                el.href = loc.replace(currentDomainToReplace, "{{ domain }}");
-              {% endif %}
-            }
-          {% endif %}
-        {% endfor %}
-
-        // Use the new domain in all links and forms.
-        let areUsingOtherDomain = false;
-        function useOtherDomain(domain) {
-          if (areUsingOtherDomain) {
-            return;
-          }
-          areUsingOtherDomain = true;
+          // const isInvalidDomain = false;
+          // const isInvalidDomain = true;
+          const isInvalidDomain = !validDomains.includes(window.baseDomain);
           if (isInvalidDomain) {
-            const newLoc = loc.replace(currentDomainToReplace, domain);
-            if (newLoc !== loc) {
-              window.location = newLoc;
+            console.warn(`Invalid domain: ${window.baseDomain}. Valid: ${validDomains.join(', ')}`);
+            // If the domain is invalid, replace window.baseDomain first, in case the domain
+            // is something weird like 'weird.annas-archive.li'.
+            domainsToReplace.unshift(window.baseDomain);
+          }
+
+          // First, set the mirror links at the bottom of the page.
+          const loc = window.location.toString();
+          const currentDomainToReplace = domainsToReplace.find(domain => loc.includes(domain)) || "localtest.me";
+
+          {% for domain in g.valid_other_domains %}
+            {% if ('localhost' not in domain) and 'localtest' not in domain %}
+              for (const el of document.querySelectorAll(".js-{{ domain.replace('.', '-') }}")) {
+                {% if '-' in domain %}
+                  {% set domain_parts = domain.split('-') %}
+                  el.href = loc.replace(currentDomainToReplace, "{{ domain_parts[0] }}-" + "{{ domain_parts[1] }}");
+                {% else %}
+                  el.href = loc.replace(currentDomainToReplace, "{{ domain }}");
+                {% endif %}
+              }
+            {% endif %}
+          {% endfor %}
+
+          // Use the new domain in all links and forms.
+          let areUsingOtherDomain = false;
+          function useOtherDomain(domain) {
+            if (areUsingOtherDomain) {
               return;
             }
-          }
-          const newOrigin = window.location.origin.replace(currentDomainToReplace, domain);
-          for (const el of document.querySelectorAll("a")) {
-            el.href = el.href.replace(currentDomainToReplace, domain);
-          }
-          for (const el of document.querySelectorAll("form")) {
-            el.action = el.action.replace(currentDomainToReplace, domain);
-          }
-        }
-        // useOtherDomain('annas-archive.li'); // For testing.
-
-        function getRandomString() {
-          return Math.random() + "." + Math.random() + "." + Math.random();
-        }
-
-        // Check if there are other domains that are still up. Use the first one that responds.
-        let foundOtherDomain = false;
-        function checkOtherDomains() {
-          console.log('checkOtherDomains');
-          if (foundOtherDomain) {
-            return;
-          }
-          const otherFetchOptions = { mode: "cors", method: "GET", credentials: "omit", cache: "no-cache", redirect: "error" };
-          for (const domain of domainsToNavigateTo) {
-            if (currentDomainToReplace !== domain) {
-              fetch('//' + domain + '/dyn/up/?' + getRandomString(), otherFetchOptions).then(function(response) {
-                if (foundOtherDomain) {
-                  return;
-                }
-                if (!(response.status >= 500 && response.status <= 599)) {
-                  foundOtherDomain = true;
-                  useOtherDomain(domain);
-                }
-              }).catch(function() {
-                // Ignore.
-              });
+            areUsingOtherDomain = true;
+            if (isInvalidDomain) {
+              const newLoc = loc.replace(currentDomainToReplace, domain);
+              if (newLoc !== loc) {
+                window.location = newLoc;
+                return;
+              }
+            }
+            const newOrigin = window.location.origin.replace(currentDomainToReplace, domain);
+            for (const el of document.querySelectorAll("a")) {
+              el.href = el.href.replace(currentDomainToReplace, domain);
+            }
+            for (const el of document.querySelectorAll("form")) {
+              el.action = el.action.replace(currentDomainToReplace, domain);
             }
           }
-        }
+          // useOtherDomain('annas-archive.li'); // For testing.
 
-        // If we're not on a valid domain, try to go to a valid domain.
-        if (isInvalidDomain) {
-          checkOtherDomains();
-          // Keep checking in case one comes online.
-          setInterval(checkOtherDomains, intervalCheckOtherDomains);
-        } else {
-          // Keep checking the current domain once, to see if it's still up.
-          function checkCurrentDomain() {
-            const currentFetchOptions = { method: "GET", credentials: "same-origin", cache: "no-cache", redirect: "error" };
-            fetch('/dyn/up/?' + getRandomString(), currentFetchOptions).then(function(response) {
-              // Only do something in the case of an actual error code from Cloudflare, not if the users network is bad.
-              if (response.status >= 500 && response.status <= 599) {
-                checkOtherDomains();
-                // Keep checking in case one comes online.
-                setInterval(checkOtherDomains, intervalCheckOtherDomains);
-              }
-              if (response.status === 200) {
-                return response.json().then(function(jsonResponse) {
-                  window.globalUpdateAaLoggedIn(jsonResponse.aa_logged_in);
+          function getRandomString() {
+            return Math.random() + "." + Math.random() + "." + Math.random();
+          }
+
+          // Check if there are other domains that are still up. Use the first one that responds.
+          let foundOtherDomain = false;
+          function checkOtherDomains() {
+            console.log('checkOtherDomains');
+            if (foundOtherDomain) {
+              return;
+            }
+            const otherFetchOptions = { mode: "cors", method: "GET", credentials: "omit", cache: "no-cache", redirect: "error" };
+            for (const domain of domainsToNavigateTo) {
+              if (currentDomainToReplace !== domain) {
+                fetch('//' + domain + '/dyn/up/?' + getRandomString(), otherFetchOptions).then(function(response) {
+                  if (foundOtherDomain) {
+                    return;
+                  }
+                  if (!(response.status >= 500 && response.status <= 599)) {
+                    foundOtherDomain = true;
+                    useOtherDomain(domain);
+                  }
+                }).catch(function() {
+                  // Ignore.
                 });
               }
-            }).catch(function() {
-              // Ignore; see above.
-            });
+            }
           }
-          setTimeout(checkCurrentDomain, initialCheckMs);
-        }
-    </script>
+
+          // If we're not on a valid domain, try to go to a valid domain.
+          if (isInvalidDomain) {
+            checkOtherDomains();
+            // Keep checking in case one comes online.
+            setInterval(checkOtherDomains, intervalCheckOtherDomains);
+          } else {
+            // Keep checking the current domain once, to see if it's still up.
+            function checkCurrentDomain() {
+              const currentFetchOptions = { method: "GET", credentials: "same-origin", cache: "no-cache", redirect: "error" };
+              fetch('/dyn/up/?' + getRandomString(), currentFetchOptions).then(function(response) {
+                // Only do something in the case of an actual error code from Cloudflare, not if the users network is bad.
+                if (response.status >= 500 && response.status <= 599) {
+                  checkOtherDomains();
+                  // Keep checking in case one comes online.
+                  setInterval(checkOtherDomains, intervalCheckOtherDomains);
+                }
+                if (response.status === 200) {
+                  return response.json().then(function(jsonResponse) {
+                    window.globalUpdateAaLoggedIn(jsonResponse.aa_logged_in);
+                  });
+                }
+              }).catch(function() {
+                // Ignore; see above.
+              });
+            }
+            setTimeout(checkCurrentDomain, initialCheckMs);
+          }
+      </script>
+    {% endif %}
   </body>
 </html>

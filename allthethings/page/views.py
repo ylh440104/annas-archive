@@ -10682,6 +10682,14 @@ def scidb_page(doi_input):
     # if account_id is None:
     #     return render_template("page/login_to_view.html", header_active="account/login_to_view")
 
+    if ((request.headers.get('cf-worker') or '') != '') or g.known_mirror_mode:
+        return render_template(
+            "page/partner_download.html",
+            header_active="search",
+            only_official=True,
+            canonical_md5=canonical_md5,
+        )
+
     doi_input = doi_input.strip().replace('\n', '')
 
     if not doi_input.startswith('10.'):
@@ -11054,7 +11062,7 @@ def md5_slow_download(md5_input, path_index, domain_index):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
 
-    if (request.headers.get('cf-worker') or '') != '':
+    if ((request.headers.get('cf-worker') or '') != '') or g.known_mirror_mode:
         return render_template(
             "page/partner_download.html",
             header_active="search",

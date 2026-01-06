@@ -33,7 +33,7 @@ from allthethings.page.views import page, all_search_aggs
 from allthethings.dyn.views import dyn
 from allthethings.cli.views import cli
 from allthethings.extensions import engine, mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, X_AA_SECRET_CF, VALID_OTHER_DOMAINS
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, X_AA_SECRET_CF, VALID_OTHER_DOMAINS, KNOWN_MIRROR_KEYS, KNOWN_MIRROR_DOMAIN
 
 import allthethings.utils
 
@@ -143,6 +143,9 @@ def extensions(app):
     mail.init_app(app)
 
     def localeselector():
+        if g.known_mirror_mode:
+            return request.headers.get('x-known-mirror-lang') or 'en'
+
         potential_locale = request.headers['Host'].split('.')[0]
         if potential_locale in [allthethings.utils.get_domain_lang_code(locale) for locale in allthethings.utils.list_translations().values()]:
             selected_locale = allthethings.utils.domain_lang_code_to_full_lang_code(potential_locale)
@@ -189,8 +192,13 @@ def extensions(app):
     translations_with_english_fallback = set()
     @app.before_request
     def before_req():
-        if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
-            return gettext('layout.index.invalid_request', websites=VALID_OTHER_DOMAINS.join(', '))
+        if request.headers.get('x-known-mirror-key') in KNOWN_MIRROR_KEYS:
+            g.known_mirror_mode = True
+        else:
+            g.known_mirror_mode = False
+            if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
+                return gettext('layout.index.invalid_request', websites=VALID_OTHER_DOMAINS.join(', '))
+
         if X_AA_SECRET is not None and request.headers.get('x-aa-secret') != X_AA_SECRET and (not request.full_path.startswith('/dyn/up')):
             return gettext('layout.index.invalid_request', websites=VALID_OTHER_DOMAINS.join(', '))
 
@@ -202,19 +210,23 @@ def extensions(app):
             translations_with_english_fallback.add(translations)
 
         g.app_debug = app.debug
-        g.base_domain = VALID_OTHER_DOMAINS[0]
         valid_other_domains = list(VALID_OTHER_DOMAINS)
         if app.debug:
             valid_other_domains.extend(['localtest.me:8000', 'localtest'])
         # Not just for app.debug, but also for Docker health check.
         if 'localhost:8000' not in valid_other_domains:
             valid_other_domains.append('localhost:8000')
-        for valid_other_domain in valid_other_domains:
-            if request.headers['Host'].endswith(valid_other_domain):
-                g.base_domain = valid_other_domain
-                break
         g.valid_other_domains = valid_other_domains
         g.official_domains = list(VALID_OTHER_DOMAINS)
+
+        if g.known_mirror_mode and (not app.debug):
+            g.base_domain = request.headers['x-known-mirror-host']
+        else:
+            g.base_domain = VALID_OTHER_DOMAINS[0]
+            for valid_other_domain in valid_other_domains:
+                if request.headers['Host'].endswith(valid_other_domain):
+                    g.base_domain = valid_other_domain
+                    break
 
         g.domain_lang_code = allthethings.utils.get_domain_lang_code(get_locale())
         g.full_lang_code = allthethings.utils.get_full_lang_code(get_locale())
@@ -222,7 +234,7 @@ def extensions(app):
         g.secure_domain = g.base_domain not in ['localtest.me:8000', 'localhost:8000']
         g.full_domain = g.base_domain
         full_hostname = g.base_domain
-        if g.domain_lang_code != 'en':
+        if (g.domain_lang_code != 'en') and (not g.known_mirror_mode):
             g.full_domain = g.domain_lang_code + '.' + g.base_domain
             full_hostname = g.domain_lang_code + '.' + g.base_domain
         if g.secure_domain:
@@ -242,6 +254,8 @@ def extensions(app):
             print(f"Warning: redirecting {request.headers['Host']=} {request.full_path=} to {redir_path=} because {full_hostname=} {g.base_domain=}")
             if request.headers['Host'] == f"www.{g.base_domain}":
                 return redirect(redir_path, code=301)
+            elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers['Host'] == KNOWN_MIRROR_DOMAIN) and (request.path in ['/dyn/up/databases/']):
+                pass
             else:
                 return render_template("page/redirect.html", redirect_url=redir_path), 500
 
@@ -364,8 +378,17 @@ def extensions(app):
             )
             return resp
 
+        if g.known_mirror_mode:
+            account_id = allthethings.utils.get_account_id(request.cookies)
+            if (account_id is None) and (request.path not in ['/account/', '/account', '/account/register', '/account/register/']):
+                return redirect("/account/", code=302)
+
     @app.after_request
     def after_req(response):
+        if g.known_mirror_mode:
+            allthethings.utils.add_nocache_to_headers(response.headers)
+            return response
+
         if request.path.startswith('/css/') or request.path.startswith('/js/') or request.path.endswith('.png') or request.path.endswith('site.webmanifest') or request.path.endswith('.ico'):
             minutes = 60 * 3
             cloudflare_minutes = minutes

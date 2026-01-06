@@ -1110,6 +1110,7 @@ def account_buy_membership():
             'full_domain': g.full_domain,
             'cookies_ref_id': cookies_ref_id,
             'cookies_ref_referer_header': cookies_ref_referer_header,
+            'known_mirror_key': request.headers.get('x-known-mirror-key'),
             # 'ref_account_id': allthethings.utils.get_referral_account_id(mariapersist_session, request.cookies.get('ref_id'), account_id),
         }
 

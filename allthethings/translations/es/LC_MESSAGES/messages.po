@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-06 22:59+0000\n"
-"Last-Translator: Lucas jimenez <downtest26@gmail.com>\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -3007,7 +3007,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "Los puntos finales de API para datos de posesiones en WorldCat pueden consultarse para “una edición” o “todas las ediciones”. Dado que nos importan más las obras raras (y menos las ediciones individuales de esa obra), recopilar datos de posesiones para “todas las ediciones” es suficiente. También podemos usar datos sobre qué números OCLC representan ediciones de la misma obra, o “grupos de ediciones”, para reducir aún más la cantidad de consultas. Solo tenemos que hacer una consulta para obtener datos de posesiones de un miembro de un grupo de ediciones, con el parámetro \"todas las ediciones\" establecido."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Comenzamos desprendiendo el endpoint <code>search_editions</code> para descubrir estos grupos de ediciones. Esto corresponde a la información en https://search.worldcat.org/formats-editions/{oclc_number}. Recopilamos datos de ediciones de 71 millones de números OCLC antes de que el endpoint se volviera demasiado protegido para desprender de manera eficiente. El endpoint <code>search_editions</code> devolvió información en el formato <code>briefRecords</code> que hemos visto antes, con una entrada para cada miembro del grupo de ediciones. Estos registros están en el lanzamiento con líneas que contienen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Comenzamos raspando el endpoint <code>search_editions</code> para descubrir estos grupos de ediciones. Esto corresponde a la información en https://search.worldcat.org/formats-editions/{oclc_number}. Recopilamos datos de ediciones de 71 millones de números OCLC antes de que el endpoint se volviera demasiado protegido para raspar de manera eficiente. El endpoint <code>search_editions</code> devolvió información en el formato <code>briefRecords</code> que hemos visto antes, con una entrada para cada miembro del grupo de ediciones. Estos registros están en el lanzamiento con líneas que contienen <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

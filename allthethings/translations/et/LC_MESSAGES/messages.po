@@ -1,18 +1,17 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 17:53+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #, fuzzy
 msgid "layout.index.invalid_request"
@@ -7606,3 +7605,239 @@ msgstr "Järgmine"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Maailma suurim avatud lähtekoodiga ja avatud andmetega raamatukogu.<br>⭐️ Peegeldab Scihubi, Libgeni, Zlibi ja palju muud."
+
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Spotify varundamine"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Oleme lõpetanud hiina väljaande"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>TL;DR:</strong> Oleme lõpuks lõpetanud hiina väljaande, mille alustasime 2 aastat tagasi. Vaatame üle kogu tehtud töö.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Meil on rõõm teatada, et hiina väljaanne, mille <a %(blog)s>alustasime</a> 2 aastat tagasi (sel kuul), on lõpuks valmis. Pärast meie hiina vabatahtlike meeskonna suurt tööd õnnestus meil lõpuks välja anda ja integreerida DuXiu ja teised hiina kogud. Sooviksime anda kiire ülevaate erinevatest alamkogudest ja tehtud tööst."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Veebilehe <a %(airitibooks)s><q>iRead eBooks</q></a> (= foneetiliselt <q>ai rit i-books</q>; airitibooks.com) kopeerimine, vabatahtliku j poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> on vanaajastu raamatute kogu. <q>bpb9v</q> selgitab: “1. CADALil on kaks ehitusetappi: esimeses etapis (miljon digitaliseeritud raamatut) aastatel 2001 kuni 2006 ja teine etapp (1,5 miljonit digitaliseeritud raamatut) aastatel 2007 kuni 2012. Raamatukogu, mille allalaadimise link saadeti varem \"woz9ts\" poolt, on esimesest etapist.<br>2. See raamatukogu allalaaditi enne 2016. aastat, kellegi pealt nimetusega \"h\". Nad kasutasid mõningaid lünki allalaadimiseks. Varaseim link, mille leidsin selle raamatukogu kohta, postitati aprillis 2015.<br>3. Selles raamatukogus on üle 600 000 faili, umbes pooled neist on raamatud või ajakirjad, ülejäänud on teadustööde referaadid. ID järgi eristamiseks ei näi olevat võimalust.<br>4. Kuulsin, et \"h\" jagas 2021. aastal mõningaid faile, mis olid allalaaditud teisest etapist, kuid ma ei leidnud selle kohta ühtki muud teabeallikat. Lisaks leidsin oma pilveketast kausta nimega <REDACTED>, mis sisaldab palju Duxiu raamatuid, kuid ma ei tea, kust need pärit on.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Meie vabatahtliku <q>cgiym</q> poolt, tekstid erinevatest allikatest (esindatud alamkataloogidena), kaasa arvatud <a %(a_href)s>China Machine Press</a> (oluline hiina kirjastaja)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Hiina arhitektuuri raamatute kopeerimine, vabatahtliku <q>cm</q> poolt: <q>saadud kirjastuse võrgusiilust leitud turvatõrkega, kuid see lünk on nüüdseks suletud</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "<a %(dedao)s>Hiina Platvormi Raamatukogu</a> kopeerimine, vabatahtliku “qp” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>torrendid</a> ja <a %(member_codes)s>failitee</a> sisaldavad PDF-faile, mis on konverteeritud originaal-ZIP-failidest. Osa sellest konversioonist on tehtud meie <a %(annas_archive)s>pdgconvert</a> tööriista abil, mis kohandati vabatahtlike kodeeringust. Failid, mis olid juba sobivas formaadis (näiteks PDF, EPUB või DJVU), kaasati erinevatesse “üleslaadimise” <a %(upload)s>torrendi alamkogudesse</a>, <a %(upload_2)s>andmekogumite kirjeldustesse</a> ja <a %(member_codes_2)s>failiteed</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubid, otse DuXiu'st, kogutud vabatahtliku <q>w</q> poolt. Ainult hiljutised DuXiu raamatud on saadaval otse e-raamatutena, seega enamik neist peab olema hiljutised."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Veel DuXiu faile „TS*” formaadis (uuemad failid), kogutud vabatahtliku “w” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Vabatahtlik \"woz9ts\" selgitab: \"国学大师资源库 on <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Sellel veebisaidil on hea valik iidseid raamatuid. See vabastas kohalikest raamatu lugejatest mitmeid versioone (krüptitud metadata ja täisteksti andmebaasidega). Olen leidnud viisi võtme ekstraheerimiseks ja andmebaaside dekrüpteerimiseks. Minu \"gxds\" kollektsioon hõlmab 国学大师资源库/软件 kausta.“"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "<a %(huafuzhi)s>huafuzhi.com</a> kraapimine, vabatahtlik “w”. Peamiselt avaldatud <a %(epub_c_textilep)s>c-textilep</a> (Hiina Tekstiili Kirjastus)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "<a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a> kraapimine, vabatahtlik “bl”. Vabatahtlik „bpb9v“ märgib: „Arvan, et eraühendus Guoxuedashis on selle varem kraapinud. Nägin kollektsiooni <a %(xy980)s>raamatu müüja saidil</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Valitud Longquani kohtuarhiivid</a>, esitatud vabatahtliku <q>c</q> poolt. Mõned metadata on saadaval <a %(a_meta)s>indeks Longquani arhiividele.xls</a>, ja rohkem teavet leiate <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "<a %(ptpress_com)s>Posts & Telecom Press</a> kraapimine vabatahtliku “w” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "<a %(sciencereading)s>ScienceReading</a> kraapimine, vabatahtlike “qp”, “w” ja “ma” poolt. „qp” selgitab: „2024. aasta augustis oli veebisaidil enneolematu haavatavus. Me korraldasime umbes 30 inimest selle kraapimiseks.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Iidsed raamatud <a %(library_sh)s>Shanghai Raamatukogust</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "<a %(zjjd)s>ZJJD.cn</a> kraapimine, vabatahtlik “w”. Rohkem infot: <a %(jcxzwsx)s>[1]</a>. Paljud raamatud on ainult eelvaatena ja neil on seetõttu ainult metadata. „w” dekrüpteeris \".zjjd\" laiendi \".pdf\"-iks, kasutades AES parooli <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Kombineeritud kollektsioonid <a %(a_href)s>shuge.org</a> vabatahtlike <q>cgiym</q> ja <q>woz9ts</q> poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "<a %(shukui)s>Shukui.net</a> kraapimine, Hiina variraamatukogu erilise viisi failide jaotamiseks ja krüpteerimiseks. Me oletame, et dekrüpteerimissait <a %(web_jyjl)s>jyjl.org</a> on hallatud sama isiku poolt, kuid hoitakse eraldi vältimaks õigusalaseid probleeme. Meil õnnestus hankida nende “sekundaarne raamatukogu” (CDL, Hiina Digitaalne Raamatukogu, 中国数字图书馆, ehitatud Hiina Rahvusraamatukogu poolt). „Esmane raamatukogu” on veel tegemata, kuigi tundub, et see kattub oluliselt meie olemasoleva “DuXiu” kollektsiooniga.<br> <br>Vabatahtlik „bpb9v“ selgitab: „Nad ei maininud kunagi selle raamatukogu täisnime, vaid \"中数\". Arvan, et see viitab \"中国数字图书馆(Hiina Digitaalne Raamatukogu, CDL)\". Selle raamatukogu ehitas ettevõte, mis kuulub rahvusraamatukogule. Mõnikord nimetatakse seda \"中数书屋(CDL Raamatukoda)\".“"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Metadata kogumine <a %(sklib)s>Hiina Sotsiaalteaduste Raamatukogu</a> jaoks, vabatahtliku \"w\" poolt. Keegi peab veel tegelikud failid koguma."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> on ettevõte, mis haldab DuXiu’d. <q>bpb9v</q> selgitab: \"SuperStar Journals(超星期刊): Neid ajakirju saab lugeda linkidelt nagu https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ja originaal PDF faile saab alla laadida aadressilt https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC on 中国中医基础医学杂志 (pinyinis) lühend. 220101 tähendab 2022. aasta esimest väljaannet.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Variraamatukogu <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a> kogumine, vabatahtliku “woz9ts” poolt. Tundub, et see pärineb nendelt ametlikelt saitidelt <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Koondasime metadata failidest <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> ja <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Me <a %(member_codes)s>muutsime failid PDFideks</a>, kuid hoidsime alles ka <a %(member_codes_2)s>originaalsed .zip failid</a> (kuna mõned ei konverteerunud õigesti)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>WenQu Klassikute Raamatukogu(文曲经典图书馆).</a> <q>bpb9v</q> selgitab: “See sait on nüüd ligipääsmatu, sest keegi (tõenäoliselt raamatu müüjad) kraapis liiga palju andmeid lühikese aja jooksul. Seal on umbes 80 000 PDF faili ja 4 000 epub (ning mõned mobi) faili. Kõik PDF failid on ametlikul saidil, seega praegu ligipääsmatud. Kuid epub failid on hoitud Aliyun serveril. Kõik on üles laaditud.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Kogud vabatahtlikult <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (lisametadata ja kood: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (autoriks <a %(a_sikuquanshu)s>Dizhi(迪志)</a> Taiwanis; kahel kohas: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, minu väike raamatupood — woz9ts: <q>See sait keskendus peamiselt kvaliteetsete e-raamatute failide jagamisele, millest osa oli omaniku enda küljendatud. Omanik <a %(a_arrested)s>arrestiti 2019</a>, ja keegi koostas kogutud failide kogumi.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Vabatahtlik “woz9ts” seletab: “万方新方志45616 on oluline kollektsioon. 方志 on raamatu tüüp, mis sisaldab kommentaare linna-/maakonna ajaloo, majanduse, põllumajanduse, geograafia, kultuuri ja muude alade kohta. Need koostatakse iga paari aastakümne tagant kohaliku omavalitsuse poolt. XFZ tähendab 新 (uus) 方志. 万方 on digitaalne raamatukogu.” Andmed tunduvad olevat kombineeritud väiksematest PDF-idest (vaata './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat') ja PDF-i sisu looja näib olevat 'pdftk'. Kõik paistavad olevat genereeritud umbes 11. augustil 2020. Failinimed duxiu_main2/万方新方志45616 sobituvad Wanfangi pealkirjadega."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Seotud lingid <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Rohkem infot võib leida lehtedelt <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Suur tänu kõigile vabatahtlikele nende raske töö eest. Muidugi, ja tulevikus tuleb veel juurde. See töö ei lõpe kunagi."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna ja meeskond (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Vabatahtlik “M” Anna Arhiivi tiimist"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Pange tähele, et <q>kirjed</q> sisaldavad duplikaate: kirjed, millel on N erinevat koodi sama prefiksiga, loetakse N korda. Praegu ei ole võimalik saada unikaalsete kirjete arvu antud prefiksiga. See tähendab ka, et <q>kirjed</q> ei saa kunagi olla väiksemad kui <q>koodid</q>."

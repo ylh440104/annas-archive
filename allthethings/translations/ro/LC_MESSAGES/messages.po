@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Cerere invalidă. Vizitează %(websites)s."
 
@@ -3312,8 +3327,9 @@ msgstr "Rețineți că acest site este doar un blog. Găzduim aici doar propriil
 msgid "blog.index.heading"
 msgstr "Postări pe blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Lansare ediții și colecții WorldCat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3327,101 +3343,144 @@ msgstr "Punerea a 5.998.794 de cărți pe IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertisment: acest articol de blog a fost învechit. Am decis că IPFS nu este încă pregătit pentru utilizare pe scară largă. Vom continua să legăm fișierele pe IPFS din Arhiva Annei când este posibil, dar nu le vom mai găzdui noi înșine și nici nu recomandăm altora să le oglindească folosind IPFS. Vă rugăm să consultați pagina noastră de Torrents dacă doriți să ajutați la păstrarea colecției noastre."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Pe scurt:</strong> lansăm date despre ediții și colecții pentru zeci de milioane de înregistrări de metadata WorldCat, reprezentând aproape toate ISBN-urile înregistrate la WorldCat. Această lansare include date despre aproximativ 20M de cărți care credem că sunt deținute într-un număr mic de instituții din jurul lumii și care nu sunt încă în Arhiva Annei.<br><br>\n"
+"    Avem acum lista noastră de cărți rare de arhivat și de asigurat pentru a fi păstrate pentru eternitate. Această lansare este disponibilă ca un <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Context"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arhiva Annei are misiunea de a conserva limbajul scris al umanității. Deși există 53M de cărți distribuite în torrentele noastre în întreaga lume, abia începem să găsim răspunsuri la întrebările cheie:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Câte cărți au fost vreodată publicate?<br>\n"
+"  2. Ce procent din cărțile publicate au fost conservate în arhivă?<br>\n"
+"  3. În care cărți ar trebui să investim timpul și efortul de conservare mai întâi?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "În octombrie 2023, am lansat <a %(blog)s>1.3B WorldCat scrape</a>, care include metadate despre aproape toate cărțile înregistrate la WorldCat. Această culegere ne-a dat răspunsul la prima întrebare. Am organizat apoi <a %(blog_2)s>concursuri de știința datelor și vizualizare</a>, care ne-au ajutat să înțelegem a doua întrebare (avem aproximativ 10-20 de procente)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Deși setul de date WorldCat are 1.3B de înregistrări de metadate, îi lipsesc informațiile despre ediții și colecții. Datele despre colecții ne spun câte biblioteci din lume dețin o copie a unei cărți date și, cel mai important, unde sunt localizate acele cărți. Informațiile despre ediții sunt de asemenea utile pentru că ne permit să deduplicăm înregistrările ce aparțin aceleași lucrări de bază. Datele despre ediții și colecții sunt tema acestei lansări."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Prin combinarea metadatelor WorldCat anterioare cu noile informații despre colecții, putem în sfârșit crea o listă de TODO cu cărți rare de arhivat și păstrat!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Descriere tehnică"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "WorldCat scrape-ul lansat anterior conține înregistrări detaliate de metadate din sute de milioane de cărți individuale, indexate după „numărul OCLC”. Din 2023, WorldCat a devenit semnificativ mai protejat împotriva accesului în masă și scraping-ului - acum utilizează CloudFlare pe toate paginile și punctele finale ale API-ului. Deși acest lucru ne-a făcut sarcinile mai dificile, nu am fost descurajați! Am avut pur și simplu nevoie de o metodă pentru a filtra și prioritiza lista numerelor OCLC înainte de a culege cu grijă înregistrările de ediții și colecții."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Mai întâi, am limitat culegerea la înregistrări cu un ISBN definit. Deși aceasta exclude cărțile publicate înainte ca ISBN-urile să fie adoptate în anii ’70, reduce spațiul de căutare de la 1.3B la un număr mai realist de 170M de înregistrări."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Punctele finale API pentru datele despre colecții la WorldCat pot fi interogate pentru „o ediție” sau „toate edițiile”. Deoarece ne pasă cel mai mult de lucrările rare (și mai puțin de edițiile individuale ale acelei lucrări), obținerea datelor despre colecții pentru „toate edițiile” este suficientă. Putem folosi, de asemenea, date despre care numere OCLC reprezintă ediții ale aceleași lucrări, sau „clustere de ediții”, pentru a reduce și mai mult numărul de interogări. Trebuie să facem doar o interogare pentru datele despre colecții de la un membru al unui cluster de ediții, cu parametrul \"toate edițiile\" setat."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Am început prin culegerea de la endpoint-ul <code>search_editions</code> pentru a descoperi aceste clustere de ediții. Aceasta corespunde informațiilor de la https://search.worldcat.org/formats-editions/{oclc_number}. Am colectat date despre ediții de la 71M de numere OCLC înainte ca endpoint-ul să devină prea protejat pentru a fi cules eficient. Endpoint-ul <code>search_editions</code> a returnat informații în formatul <code>briefRecords</code> pe care l-am mai văzut, cu o intrare pentru fiecare membru al clusterului de ediții. Aceste înregistrări sunt în lansare cu linii ce conțin <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Clusterele de ediții pe care le-am descoperit ne-au permis să reducem semnificativ numărul de interogări despre colecții, dar a fost incomplet. Am avut nevoie de o nouă metodă pentru a deduplicarea numerelor OCLC care reprezentau aceeași lucrare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "După ce am explorat mai mult scrape-ul inițial WorldCat, am creat o metodă bazată pe ISBN-uri. Este important de notat că o singură înregistrare WorldCat poate lista mai multe ISBN-uri, și un singur ISBN poate fi legat de mai multe înregistrări WorldCat cu diferite numere OCLC. Uneori, înregistrările WorldCat cu același ISBN reprezintă cărți clar diferite (după titlu, autor etc.). Pentru a da sens acestei informații duplicate și suprapuse, am creat o hartă de la ISBN la numere OCLC, apoi am comprimat toate înregistrările cu același ISBN și titluri similare, determinate de similitudinea Levenshtein de >80. Acest lucru ne-a permis să alegem un singur număr OCLC pentru a culege pentru fiecare pereche ISBN-titlu. Am mai redus lista de informații despre colecții de cules bazat pe clusterele de ediții descoperite anterior (numerele OCLC din același cluster de ediții au fost comprimate) și pe câmpul \"alte formate\" care a fost prezent în unele înregistrări din scrape-ul inițial WorldCat. Am început colecția de date despre colecții cu o listă de 70M de înregistrări, față de 170M inițial."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Primul punct final pe care l-am cules a fost „search_holdings_summary”. Am efectuat aceste interogări cu parametrul „toate edițiile” setat. Acest lucru a returnat informații despre numărul de colecții și ediții pentru un număr OCLC. Aceste înregistrări sunt în lansare cu tipul <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Punctul final „summary” ne-a dat numărul total de biblioteci care dețin o copie a cărții, ceea ce ne-a permis să prioritizăm interogările la punctul final de colecții reale pentru cărțile rare. Apoi am interogat punctul final <code>search_holdings</code>, care returnează informații despre bibliotecile care dețin fiecare carte. Aceste înregistrări sunt în lansare cu tipul <code>search_holdings_all_editions_response</code>. Lista de colecții corespunde id-urilor bibliotecilor, care sunt specificate în înregistrările <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ne-am concentrat pe interogarea punctului final <code>search_holdings</code> pentru cărțile deținute de zece sau mai puține biblioteci mai întâi. Din cauza restricțiilor la punctul final de colecții, majoritatea răspunsurilor au fost limitate la primele zece rezultate, dar acest lucru contează mai puțin pentru scopul nostru de identificare a cărților rare. Mai multe rezultate pot fi obținute prin schimbarea parameterilor de locație în interogare, dacă este necesar. Ocazional, cele două puncte finale de colecții au oferit informații foarte diferite pentru numărul „totalHoldingCount”. Am recules unul sau ambele puncte finale când acest lucru s-a întâmplat și am reușit să îmbunătățim majoritatea înregistrărilor cu conturi semnificativ diferite."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Înregistrările de tip <code>search_holdings_all_editions_response_type</code> corespund calității răspunsului punctului final <code>search_holdings</code>. Înregistrările <code>general</code> sunt cele mai complete, în timp ce înregistrările <code>syndicated</code> sunt limitate la un set de biblioteci „recomandate”. <code>null</code> corespunde înregistrărilor colectate înainte ca punctul final să fie restricționat și pot fi asumate a fi <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "În total, această lansare conține informații despre numărul de colecții pentru 71M de numere OCLC, și informații despre colecții pentru 50M de numere OCLC, reprezentând majoritatea cărților deținute la zece sau mai puține biblioteci."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identificarea cărților rare"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Deși avem numărul și locațiile deținătorilor pentru zeci de milioane de numere OCLC/ISBN, identificarea cărților cu adevărat rare nu este la fel de simplă ca sortarea după cele mai puțin deținute articole. Baza de date OCLC conține un număr mare de înregistrări incomplete, inexacte sau duplicate care fac această sarcină dificilă. Pentru a identifica cărțile rare de înaltă calitate, am folosit următoarele euristici. Am folosit ISBN ca cheie principală în această analiză pentru a facilita comparațiile între celelalte colecții de metadata din Arhiva Annei."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Luați toate numerele OCLC unde ambele puncte de finalizare a deținerilor au dat un “totalHoldingCount” de <em>X</em>, iar <em>X</em> este cel mult zece. Acest lucru filtrează pentru înregistrări de calitate superioară cu informații deținute concordante care sunt probabil să existe efectiv într-o bibliotecă."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Din cele 8 milioane de numere OCLC unde ambele puncte finale au returnat un “totalHoldingCount” de 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% sunt de nivel 1<br>\n"
+"      * <strong>Doar 1.8%% din înregistrările de nivel 1 sunt conținute în Arhiva Annei!</strong><br>\n"
+"  * 6%% sunt de nivel 2<br>\n"
+"      * <strong>Doar 2.3%% din înregistrările de nivel 2 sunt conținute în Arhiva Annei!</strong><br>\n"
+"  * 35%% sunt de nivel 3 — pot fi false pozitive pentru cărți rare<br>\n"
+"      * <strong>4.8%% din înregistrările de nivel 3 sunt în Arhiva Annei, mai mare decât în celelalte categorii.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Putem repeta acest lucru pentru fiecare gamă de număr deținător, pentru a obține o listă ordonată de cărți rare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Unde sunt deținute cărțile rare?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Putem examina lista de cărți rare pentru a identifica unde sunt deținute, precum și punctele comune între ele. Pentru cărțile de nivel 1, care sunt deținute doar de o singură bibliotecă, cele mai comune biblioteci sunt:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Veți observa multe biblioteci naționale și academice pe această listă. Multe dintre \"cărțile rare\" sunt teze de doctorat, care sunt necesar să aibă un ISBN în unele țări, cum ar fi <a %(intra_kth_se)s>Suedia</a>. Deși este important de păstrat, bibliotecile naționale fac de obicei o treabă bună în a face tezele de doctorat disponibile gratuit. Vom avea nevoie de o filtrare suplimentară pentru a găsi cele mai bune cărți pe care să le prioritizăm pentru adăugarea în Arhiva Annei."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Direcții viitoare"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Am finalizat munca grea de a aduna și organiza acest dataset, dar analiza abia a început. Avem nevoie de mai multă muncă pentru a găsi cărți cu adevărat rare. Așa că luați <a %(worldcat)s>torrentul</a>, descărcați-l într-o bază de date și ajutați-ne! Vom oferi abonamente pe viață pentru cele mai bune proiecte. Pe termen lung, ne imaginăm un efort de scanare a cărților rare pentru a le păstra pentru totdeauna (și probabil vom avea recompense financiare pentru asta). Rămâneți pe fază."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Vă mulțumim"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Din nou, echipei OCLC. Ați creat una dintre cele mai mari și valoroase colecții de metadata. Cu eforturile noastre combinate, putem asigura ca aceste cărți să fie păstrate pentru totdeauna. Dacă cineva cu cunoștințe mai profunde despre WorldCat are comentarii despre metodele sau interpretarea acestei sau altor <a %(oclc)s>Datasets</a>, vă rugăm să luați legătura."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7793,3 +7852,238 @@ msgstr "Următorul"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Cea mai mare bibliotecă cu sursă deschisă și date deschise din lume.<br>⭐️ Include Sci-hub, Libgen, Zlib și altele."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Copiind Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Am finalizat lansarea în chineză"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Pe scurt:</strong> În sfârșit, am încheiat lansarea în chineză pe care am început-o acum 2 ani. Ne uităm la toată munca implicată.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Suntem bucuroși să anunțăm că lansarea în chineză pe care am <a %(blog)s>început-o</a> cu 2 ani în urmă (în această lună) este în sfârșit gata. După multă muncă depusă de grupul nostru de voluntari chinezi, am reușit în cele din urmă să lansăm și să integrăm colecțiile DuXiu și alte colecții chinezești. Dorim să oferim o scurtă prezentare a diferitelor subcolecții și munca implicată."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Scrapare de <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetic <q>ai rit i-books</q>; airitibooks.com), de voluntarul <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> este o colecție de cărți vechi. <q>bpb9v</q> explică: “1. CADAL are două etape de construcție, prima (un milion de cărți digitalizate) din 2001 până în 2006 și a doua (1,5 milioane de cărți digitalizate) din 2007 până în 2012. Bibliotecă a cărei legătură de descărcare a fost trimisă de \"woz9ts\" înainte provine din prima etapă.<br>2. Această bibliotecă a fost descărcată înainte de 2016, de cineva numit \"h\". Ei au exploatat niște slăbiciuni pentru a descărca. Prima legătură pe care am găsit-o despre această bibliotecă a fost postată în aprilie 2015.<br>3. În această bibliotecă sunt mai mult de 600,000 fișiere, aproximativ jumătate dintre ele fiind cărți sau reviste, cealaltă jumătate fiind articole. Nu pare să existe o modalitate de a le separa prin id.<br>4. Am auzit că \"h\" a partajat unele fișiere descărcate din a doua etapă în 2021, dar nu am găsit nicio altă sursă de informații pentru aceasta. În plus, am găsit un dosar numit <REDACTED> în drive-ul meu cloud, care conține multe cărți Duxiu, dar nu știu de unde provine.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "De la voluntarul nostru <q>cgiym</q>, texte din diverse surse (reprezentate ca subdirectoare), inclusiv de la <a %(a_href)s>China Machine Press</a> (un editor chinez important)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "arhitectură_chineză"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Scrapare de cărți despre arhitectura chineză, de voluntarul <q>cm</q>: <q>Am obținut-o exploatând o vulnerabilitate de rețea la editura, dar acea lacună a fost închisă de atunci</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Scrapare a <a %(dedao)s>Bibliotecii de cărți China Platform</a>, de voluntarul “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "Torrentele DuXiu <a %(duxiu)s>torrents</a> și <a %(member_codes)s>filepath</a> conțin fișiere PDF care au fost convertite din fișierele originale ZIP. O parte din această conversie a fost realizată folosind instrumentul nostru <a %(annas_archive)s>pdgconvert</a>, care a fost adaptat din cod de către voluntari. Fișierele care erau deja într-un format adecvat (cum ar fi PDF, EPUB sau DJVU) au fost incluse în diverse subcolecții \"upload\" <a %(upload)s>torrents subcollections</a>, <a %(upload_2)s>dataset descriptions</a> și <a %(member_codes_2)s>filepaths</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubs, direct din DuXiu, colectate de voluntarul <q>w</q>. Doar cărțile DuXiu recente sunt disponibile direct prin ebooks, așa că majoritatea trebuie să fie recente."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Mai multe fișiere DuXiu în format \"TS*\" (fișiere mai noi), scrapate de voluntarul “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Voluntarul „woz9ts” explică: „国学大师资源库 este <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Acest site web are o bună colecție de cărți antice. A lansat multe versiuni ale cititorilor de cărți locale (cu metadata criptată și baze de date de text integral). Am găsit o modalitate de a obține cheia și de a decripta bazele de date. Colecția mea „gxds” acoperă directorul 国学大师资源库/软件.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Extracție de pe <a %(huafuzhi)s>huafuzhi.com</a>, de către voluntarul „w”. Publicat în principal de <a %(epub_c_textilep)s>c-textilep</a> (China Textile Publishing)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Extracție de pe <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>, de către voluntarul „bl”. Voluntarul „bpb9v” notează: „Cred că comunitatea privată din Guoxuedashi a extras asta înainte. Am văzut o colecție pe un <a %(xy980)s>site de vânzare de cărți</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Arhive judiciare selectate din Longquan</a>, oferite de voluntarul <q>c</q>. Unele metadata sunt disponibile în <a %(a_meta)s>index pentru arhivele Longquan.xls</a>, și mai multe informații în <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Extracție de pe <a %(ptpress_com)s>Posts & Telecom Press</a> de către voluntarul „w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Extracție de pe <a %(sciencereading)s>ScienceReading</a>, de către voluntarii „qp”, „w” și „ma”. „qp” explică: „În august 2024, a existat o vulnerabilitate fără precedent pe site-ul web. Am aranjat aproximativ 30 de persoane să îl acceseze."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Cărți antice de la <a %(library_sh)s>Biblioteca din Shanghai</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Extracție de pe <a %(zjjd)s>ZJJD.cn</a>, de către voluntarul „w”. Mai multe informații: <a %(jcxzwsx)s>[1]</a>. Multe cărți sunt doar în versiune de previzualizare și au, prin urmare, doar metadata. „w” a decriptat extensia \".zjjd\" în \".pdf\", folosind parola AES <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Colecții combinate de la <a %(a_href)s>shuge.org</a> de către voluntarii <q>cgiym</q> și <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Extracție de pe <a %(shukui)s>Shukui.net</a>, o bibliotecă umbră chineză cu un <a %(zhuanlan_zhihu)s>mod particular</a> de distribuire și criptare a fișierelor. Presupunem că site-ul de decriptare <a %(web_jyjl)s>jyjl.org</a> este administrat de aceeași persoană, dar este păstrat separat pentru a evita problemele legale. Am reușit să obținem „biblioteca secundară” a lor (CDL, Biblioteca Digitală Chineză, 中国数字图书馆, construită de Biblioteca Națională a Chinei). „Biblioteca primară” rămâne totuși de făcut, deși pare să aibă o suprapunere semnificativă cu colecția noastră existentă „DuXiu”.<br> <br>Voluntarul „bpb9v” explică: „Nu au menționat niciodată numele complet al acestei biblioteci, ci doar \"中数\". Presupun că se referă la \"中国数字图书馆 (Biblioteca Digitală Chineză, CDL)\". Această bibliotecă este construită de o companie care aparține bibliotecii naționale. Uneori este numită \"中数书屋 (CDL Book Room)\"."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Extracție de metadata din <a %(sklib)s>China Social Science Library</a>, de către voluntarul „w”. Cineva încă trebuie să extragă fișierele propriu-zise."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> este compania din spatele DuXiu. <q>bpb9v</q> explică: „SuperStar Journals(超星期刊): Aceste reviste pot fi citite în link-uri precum https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html și fișierul original PDF poate fi descărcat de la https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC este abrevierea pentru 中国中医基础医学杂志(în Pinyin). 220101 înseamnă numărul 1 din 2022.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Extracție dintr-o bibliotecă fantomă <a %(shuge)s>„台湾图书馆馆藏书籍（2T）”</a>, de către voluntarul „woz9ts”. Se pare că provine de pe aceste site-uri oficiale <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Am combinat metadata din <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> și <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Am <a %(member_codes)s>convertit fișierele în PDF-uri</a> dar am păstrat <a %(member_codes_2)s>fișierele .zip originale</a> (deoarece unele nu s-au convertit corect)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Biblioteca Clasicelor WenQu(文曲经典图书馆).</a> <q>bpb9v</q> explică: „Acest site nu mai este accesibil, deoarece cineva (probabil vânzători de cărți) a extras prea multe date într-un timp scurt. Există aproximativ 80k fișiere PDF și 4k fișiere epub (și câteva fișiere mobi). Toate fișierele pdf sunt pe site-ul oficial și, prin urmare, nu sunt accesibile acum. Dar fișierele epub sunt stocate pe serverul Aliyun. Toate sunt încărcate.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Colecții de la voluntarul <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata și cod adițional: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> în Taiwan; în două locuri: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, micul meu colț de cărți — woz9ts: <q>Acest site s-a axat în principal pe partajarea de fișiere ebook de înaltă calitate, unele dintre acestea fiind tipărite de proprietar însuși. Proprietarul a fost <a %(a_arrested)s>arestat în 2019</a>, și cineva a realizat o colecție a fișierelor pe care le-a partajat.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Voluntarul „woz9ts” explică: „万方新方志45616 este o colecție importantă. 方志 este un tip de carte, care conține istorie, economie, agricultură, geografie, cultură, și alte comentarii despre un oraș/comitat. Acestea sunt compilate la fiecare câteva decenii de către guvernul local. XFZ înseamnă 新 (nou) 方志. 万方 este o bibliotecă digitală.” Datele par să fie combinate din PDF-uri mai mici (vezi './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), iar creatorul conținutului pdf pare să fie 'pdftk'. Toate par să fi fost generate în jurul datei de 11 august 2020. Numele fișierelor în duxiu_main2/万方新方志45616 sunt potrivite cu titlurile Wanfang."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Linkuri asociate <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Mai multe informații pot fi găsite pe paginile pentru <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Mulțumiri speciale tuturor voluntarilor pentru munca lor asiduă. Desigur, mai multe date sunt întotdeauna în curs de adăugare. Această muncă nu este niciodată completă."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna și echipa (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Voluntarul „M” al echipei Arhiva Annei"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Rețineți că <q>înregistrările</q> includ duplicate: înregistrări care au N coduri diferite cu același prefix, sunt numărate de N ori. În prezent, nu este posibil să obțineți numărul de înregistrări unice dat un prefix. Aceasta înseamnă, de asemenea, că <q>înregistrările</q> nu vor fi niciodată mai puține decât <q>codurile</q>."

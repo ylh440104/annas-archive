@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Yêu cầu không hợp lệ. Truy cập %(websites)s."
 
@@ -3091,8 +3106,9 @@ msgstr "Lưu ý rằng trang web này chỉ là một blog. Chúng tôi chỉ l�
 msgid "blog.index.heading"
 msgstr "Bài viết blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Các phiên bản và số lượng lưu giữ của WorldCat được phát hành"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3106,101 +3122,144 @@ msgstr "Đưa 5.998.794 cuốn sách lên IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Cảnh báo: bài viết blog này đã bị ngừng sử dụng. Chúng tôi đã quyết định rằng IPFS chưa sẵn sàng cho thời điểm hiện tại. Chúng tôi vẫn sẽ liên kết đến các tệp trên IPFS từ Lưu trữ của Anna khi có thể, nhưng chúng tôi sẽ không tự lưu trữ nữa, cũng không khuyến khích người khác sao chép bằng IPFS. Vui lòng xem trang Torrents của chúng tôi nếu bạn muốn giúp bảo tồn bộ sưu tập của chúng tôi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Tóm tắt:</strong> chúng tôi đang phát hành dữ liệu về các phiên bản và số lượng lưu giữ cho hàng chục triệu bản ghi metadata WorldCat, đại diện cho gần như tất cả các mã ISBN được ghi nhận tại WorldCat. Bản phát hành này bao gồm dữ liệu về ~20M cuốn sách mà chúng tôi tin rằng chỉ tồn tại tại một số ít các tổ chức trên toàn thế giới và chưa có trong Anna’s Archive.<br> <br>\n"
+"    Giờ đây, chúng tôi có danh sách TODO về các cuốn sách quý hiếm cần lưu trữ và đảm bảo chúng được bảo quản vĩnh viễn. Bản phát hành này có sẵn dưới dạng <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Bối cảnh"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna’s Archive đang trong một sứ mệnh bảo tồn ngôn ngữ viết của nhân loại. Mặc dù có 53M cuốn sách được phân phối trong các torrents của chúng tôi trên toàn cầu, chúng tôi chỉ mới bắt đầu tìm ra câu trả lời cho các câu hỏi quan trọng:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Đã có bao nhiêu cuốn sách từng được xuất bản?<br>\n"
+"  2. Phần trăm nào của các sách được xuất bản đã được bảo quản trong lưu trữ?<br>\n"
+"  3. Chúng ta nên đầu tư thời gian và nỗ lực vào những cuốn sách nào trước tiên?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Vào tháng 10 năm 2023, chúng tôi đã phát hành <a %(blog)s>1.3B WorldCat scrape</a>, bao gồm metadata về gần như tất cả các sách được ghi nhận tại WorldCat. Scrape này đã cho chúng tôi câu trả lời cho câu hỏi đầu tiên. Sau đó, chúng tôi đã tổ chức <a %(blog_2)s>các cuộc thi khoa học dữ liệu và trực quan hóa</a>, giúp chúng tôi hiểu câu hỏi thứ hai (chúng tôi có khoảng 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Trong khi tập dữ liệu WorldCat có 1.3B bản ghi metadata, nó thiếu thông tin về các phiên bản và số lượng lưu giữ. Dữ liệu về số lượng lưu giữ cho chúng ta biết có bao nhiêu thư viện trên thế giới sở hữu một bản sao của một cuốn sách nhất định, và quan trọng nhất là, các sách này nằm ở đâu. Thông tin về phiên bản cũng rất hữu ích vì nó cho phép chúng tôi loại bỏ các bản ghi thuộc về cùng một tác phẩm. Dữ liệu về các phiên bản và số lượng lưu giữ là những trọng tâm của bản phát hành này."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Bằng cách kết hợp metadata WorldCat trước đây với thông tin lưu giữ mới, cuối cùng chúng tôi có thể tạo một danh sách TODo về các cuốn sách hiếm cần lưu trữ và bảo quản!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Mô tả kỹ thuật"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Dữ liệu WorldCat trước đó chứa các bản ghi metadata chi tiết từ hàng trăm triệu cuốn sách cá nhân, được lập chỉ mục bởi \"số OCLC\" của chúng. Kể từ năm 2023, WorldCat trở nên được bảo vệ đáng kể hơn chống lại việc truy cập lớn và scrape - họ giờ đây sử dụng CloudFlare trên tất cả các trang và đầu mối API. Mặc dù điều này làm cho công việc của chúng tôi trở nên khó khăn hơn, chúng tôi không nản chí! Chúng tôi chỉ cần một cách để lọc và ưu tiên danh sách số OCLC trước khi cẩn thận scrape các bản ghi về phiên bản và số lượng lưu giữ."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Đầu tiên, chúng tôi giới hạn việc scrape chỉ với các bản ghi có mã ISBN xác định. Mặc dù điều này loại trừ những cuốn sách xuất bản trước khi mã ISBN được áp dụng vào thập niên 1970, nó giúp giảm không gian tìm kiếm từ 1.3B xuống con số thực tế hơn là 170M bản ghi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Các đầu mối API về dữ liệu lưu giữ tại WorldCat có thể truy vấn cho “một phiên bản” hoặc “tất cả các phiên bản.” Vì chúng tôi quan tâm nhiều nhất đến các tác phẩm hiếm (và ít quan tâm đến các phiên bản cá nhân của tác phẩm đó hơn), việc thu thập dữ liệu lưu giữ cho “tất cả các phiên bản” là đủ. Chúng tôi cũng có thể sử dụng dữ liệu về số OCLC nào thể hiện các phiên bản của cùng một tác phẩm, hay \"cụm phiên bản,\" để giảm số lượng truy vấn. Chúng tôi chỉ cần thực hiện một truy vấn dữ liệu lưu giữ từ một thành viên của cụm phiên bản, với tham số \"tất cả các phiên bản\" được đặt."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Chúng tôi bắt đầu bằng cách scrape đầu mối <code>search_editions</code> để khám phá các cụm phiên bản này. Điều này tương ứng với thông tin tại https://search.worldcat.org/formats-editions/{oclc_number}. Chúng tôi đã thu thập dữ liệu về các phiên bản từ 71M số OCLC trước khi điểm mối này trở nên quá bảo vệ để scrape hiệu quả. Đầu mối <code>search_editions</code> trả về thông tin trong định dạng <code>briefRecords</code> mà chúng tôi đã thấy trước đây, với một mục nhập cho mỗi thành viên của cụm phiên bản. Những bản ghi này có trong bản phát hành với các dòng chứa <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Các cụm phiên bản chúng tôi phát hiện cho phép chúng tôi giảm đáng kể số lượng truy vấn lưu giữ, nhưng nó chưa hoàn chỉnh. Chúng tôi cần một cách mới để loại bỏ trùng số OCLC thể hiện cùng một tác phẩm."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Sau khi khám phá thêm lần scrape WorldCat ban đầu, chúng tôi đã nghĩ ra một phương pháp dựa trên mã ISBN. Quan trọng cần lưu ý rằng một bản ghi WorldCat duy nhất có thể liệt kê nhiều mã ISBN, và một mã ISBN duy nhất có thể được liên kết với nhiều bản ghi WorldCat với các số OCLC khác nhau. Đôi khi, các bản ghi WorldCat với cùng mã ISBN thể hiện rõ ràng các cuốn sách khác nhau (theo tựa, tác giả, v.v.). Để hiểu được thông tin trùng lặp và chồng chéo này, chúng tôi đã tạo ra một bản đồ từ mã ISBN đến các số OCLC, sau đó gom tất cả các bản ghi cùng mã ISBN và tiêu đề tương tự, được xác định bởi sự tương tự Levenshtein >80%%. Điều này cho phép chúng tôi chọn một số OCLC để scrape cho mỗi cặp ISBN-tiêu đề. Chúng tôi đã giảm thêm danh sách thông tin lưu giữ để scrape dựa trên các cụm phiên bản đã phát hiện trước đó (số OCLC trong cùng một cụm phiên bản đã được gom lại), và dựa trên trường \"các định dạng khác\" xuất hiện trong một số bản ghi từ lần scrape WorldCat ban đầu. Chúng tôi bắt đầu scrape lưu giữ với danh sách 70M bản ghi, giảm từ 170M ban đầu."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Đầu mối đầu tiên mà chúng tôi scrape là \"search_holdings_summary\" endpoint. Chúng tôi đã thực hiện các truy vấn này với tham số \"tất cả các phiên bản\" được đặt. Điều này trả về thông tin về số lượng lưu giữ và các phiên bản cho một số OCLC. Những bản ghi này có trong bản phát hành với loại <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Điểm mối tổng hợp đã cung cấp cho chúng tôi tổng số thư viện nắm giữ một bản sao của cuốn sách, điều này cho phép chúng tôi ưu tiên các truy vấn của điểm mối lưu giữ thực sự cho các cuốn sách hiếm. Sau đó, chúng tôi đã truy vấn đầu mối <code>search_holdings</code>, nó trả về thông tin về các thư viện nắm giữ mỗi cuốn sách. Những bản ghi này có trong bản phát hành với loại <code>search_holdings_all_editions_response</code>. Danh sách lưu giữ tương ứng với id thư viện, được chỉ định trong <code>\"other_meta_type\":\"library\"</code> bản ghi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Chúng tôi tập trung truy vấn đầu mối <code>search_holdings</code> cho các cuốn sách được giữ tại mười hoặc ít hơn thư viện đầu tiên. Vì những hạn chế về điểm mối lưu giữ, hầu hết các phản hồi bị giới hạn ở mười kết quả đầu tiên, nhưng điều đó ít quan trọng hơn cho mục tiêu của chúng tôi về xác định các cuốn sách hiếm. Nhiều kết quả hơn có thể đạt được bằng cách thay đổi tham số vị trí trong truy vấn, nếu cần. Đôi khi, hai điểm mối lưu giữ cho thông tin khác nhau rõ rệt về số \"totalHoldingCount\". Chúng tôi đã scrape lại một hoặc cả hai điểm mối khi điều này xảy ra và có thể cải thiện hầu hết các bản ghi với số liệu khác biệt đáng kể."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Các bản ghi loại <code>search_holdings_all_editions_response_type</code> tương ứng với chất lượng của phản hồi đầu mối <code>search_holdings</code>. Các bản ghi <code>general</code> là đầy đủ nhất, trong khi các bản ghi <code>syndicated</code> được giới hạn ở một tập hợp các thư viện \"nổi bật\". <code>null</code> tương ứng với các bản ghi được thu thập trước khi điểm mối bị hạn chế, và có thể được giả định là <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Tổng cộng, bản phát hành này chứa thông tin số lượng lưu giữ cho 71M số OCLC, và thông tin lưu giữ cho 50M số OCLC, đại diện cho phần lớn các sách được giữ tại mười hoặc ít hơn thư viện."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Xác định sách hiếm"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Mặc dù chúng tôi có số lượng giữ và vị trí cho hàng chục triệu số OCLC/ISBN, việc xác định sách thực sự hiếm không đơn giản chỉ là sắp xếp theo những mục ít được giữ nhất. Cơ sở dữ liệu OCLC chứa một số lượng lớn các bản ghi không hoàn chỉnh, không chính xác và trùng lặp khiến nhiệm vụ này trở nên khó khăn. Để xác định những cuốn sách hiếm chất lượng cao, chúng tôi đã sử dụng các phương pháp suy diễn sau. Chúng tôi dùng ISBN làm khóa chính trong phân tích này để dễ dàng so sánh giữa các bộ sưu tập metadata khác của Lưu Trữ Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Lấy tất cả số OCLC nơi cả hai điểm kết giữ liệu đều cho “totalHoldingCount” là <em>X</em>, nơi <em>X</em> tối đa là mười. Điều này lọc ra các bản ghi chất lượng cao hơn với thông tin giữ liệu phù hợp có khả năng thực sự tồn tại tại thư viện."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Trong số 8 triệu số OCLC nơi cả hai điểm kết đều trả về \"totalHoldingCount\" là 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% là hạng 1<br>\n"
+"      * <strong>Chỉ 1.8%% bản ghi hạng 1 được bao gồm trong Lưu Trữ Anna!</strong><br>\n"
+"  * 6%% là hạng 2<br>\n"
+"      * <strong>Chỉ 2.3%% bản ghi hạng 2 được bao gồm trong Lưu Trữ Anna!</strong><br>\n"
+"  * 35%% là hạng 3 — có thể là sách hiếm sai lầm<br>\n"
+"      * <strong>4.8%% bản ghi hạng 3 có trong Lưu Trữ Anna, cao hơn các hạng khác.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Chúng tôi có thể lặp lại điều này cho từng phạm vi số lượng giữ liệu để có một danh sách sách hiếm đã sắp xếp."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Sách hiếm được giữ ở đâu?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Chúng tôi có thể nhìn vào danh sách sách hiếm để xác định nơi chúng được giữ, cũng như bất kỳ điểm chung nào giữa chúng. Đối với sách hạng 1 chỉ được giữ tại một thư viện duy nhất, các thư viện phổ biến nhất là:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Quý vị sẽ nhận thấy nhiều thư viện quốc gia và học thuật trong danh sách này. Nhiều \"sách hiếm\" là luận án tiến sĩ, yêu cầu có ISBN ở một số quốc gia, như <a %(intra_kth_se)s>Thụy Điển</a>. Mặc dù việc lưu giữ là quan trọng, thư viện quốc gia thường làm tốt việc cung cấp miễn phí luận án tiến sĩ. Chúng tôi sẽ cần lọc thêm để tìm ra những cuốn sách tốt nhất nên ưu tiên thêm vào Lưu Trữ Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Hướng đi trong tương lai"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Chúng tôi đã hoàn tất công việc khó khăn để thu thập và tổ chức tập dữ liệu này, nhưng việc phân tích chỉ mới bắt đầu. Chúng tôi cần thêm công việc để tìm sách thực sự hiếm. Vì vậy hãy lấy ngay <a %(worldcat)s>torrent</a>, đổ dữ liệu vào cơ sở dữ liệu và giúp đỡ chúng tôi! Chúng tôi sẽ trao thành viên trọn đời cho các dự án tốt nhất. Về lâu dài, chúng tôi hình dung một nỗ lực để quét các sách hiếm nhằm bảo quản chúng mãi mãi (và có thể có phần thưởng tài chính xung quanh điều đó). Hãy chờ đón nhé."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Cảm ơn"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Một lần nữa, cảm ơn đến đội OCLC. Các bạn đã tạo ra một trong những bộ sưu tập metadata có giá trị lớn nhất. Với những nỗ lực kết hợp của chúng tôi, chúng tôi có thể đảm bảo rằng những cuốn sách này được bảo quản mãi mãi. Nếu ai có kiến thức sâu hơn về WorldCat có góp ý về phương pháp của chúng tôi hoặc cách diễn giải các <a %(oclc)s>bộ dữ liệu</a> này hoặc các bộ dữ liệu khác, vui lòng liên hệ."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6659,3 +6718,238 @@ msgstr "Tiếp theo"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Thưu viện mã nguồn mở lớn nhất thế giới.<br>⭐️ Bao gồm nội dung từ Scihub, Libgen, Zlib, và hơn nữa."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Sao lưu Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Chúng tôi đã hoàn thành bản phát hành tiếng Trung"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Tóm tắt ngắn gọn:</strong> Chúng tôi cuối cùng đã hoàn thành bản phát hành tiếng Trung mà chúng tôi bắt đầu cách đây 2 năm. Chúng tôi nhìn lại tất cả các công việc đã thực hiện.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Chúng tôi rất vui mừng thông báo rằng bản phát hành tiếng Trung mà chúng tôi <a %(blog)s>bắt đầu</a> 2 năm trước (trong tháng này) cuối cùng đã hoàn tất. Sau nhiều công sức của nhóm tình nguyện viên người Trung Quốc, chúng tôi cuối cùng đã phát hành và tích hợp các bộ sưu tập DuXiu và những bộ sưu tập Trung Quốc khác. Chúng tôi muốn cung cấp một cái nhìn tổng quan nhanh về các phân mục khác nhau, và công việc đã thực hiện."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Trích xuất từ <a %(airitibooks)s><q>iRead eBooks</q></a> (= phát âm như <q>ai rit i-books</q>; airitibooks.com), bởi tình nguyện viên <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> là một bộ sưu tập các sách cổ. <q>bpb9v</q> giải thích: “1. CADAL có hai giai đoạn xây dựng, giai đoạn đầu tiên (một triệu sách số hóa) từ năm 2001 đến 2006 và giai đoạn thứ hai (1,5 triệu sách số hóa) từ năm 2007 đến 2012. Thư viện có liên kết tải về đã được gửi bởi \"woz9ts\" trước đó là từ giai đoạn đầu.<br>2. Thư viện này đã được tải xuống trước năm 2016, bởi một người tên là \"h\". Họ đã khai thác một số lỗ hổng để tải về. Liên kết đầu tiên mà tôi tìm thấy về thư viện này đã được đăng tải vào tháng Tư năm 2015.<br>3. Trong thư viện này có hơn 600.000 tập tin, khoảng một nửa trong số đó là sách hoặc tạp chí, nửa còn lại là các tài liệu nghiên cứu. Dường như không có cách nào để tách chúng theo id.<br>4. Tôi nghe nói rằng \"h\" đã chia sẻ một số tập tin tải xuống từ giai đoạn thứ hai vào năm 2021, nhưng tôi không tìm thấy bất kỳ nguồn thông tin nào khác về điều này. Ngoài ra, tôi tìm thấy một thư mục gọi là <REDACTED> trong ổ đĩa đám mây của mình, chứa nhiều sách DuXiu, nhưng tôi không biết nó đến từ đâu.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Từ tình nguyện viên <q>cgiym</q>, văn bản từ nhiều nguồn khác nhau (đại diện dưới dạng thư mục phụ), bao gồm từ <a %(a_href)s>China Machine Press</a> (một nhà xuất bản lớn của Trung Quốc)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Trích xuất sách về kiến trúc Trung Quốc, bởi tình nguyện viên <q>cm</q>: <q>Tôi đã lấy được nó bằng cách khai thác một lỗ hổng mạng tại nhà xuất bản, nhưng lỗ hổng đó đã được khắc phục</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Trích xuất từ <a %(dedao)s>Thư viện Sách Nền tảng Trung Quốc</a>, bởi tình nguyện viên “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "Các <a %(duxiu)s>torrents</a> DuXiu và <a %(member_codes)s>đường dẫn tập tin</a> chứa các tệp PDF được chuyển đổi từ các tệp ZIP gốc. Một phần của việc chuyển đổi này đã được thực hiện bằng công cụ <a %(annas_archive)s>pdgconvert</a> của chúng tôi, được chỉnh sửa từ mã của các tình nguyện viên. Các tệp đã ở định dạng phù hợp (như PDF, EPUB, hoặc DJVU) đã được đưa vào các <a %(upload)s>torrents phân bộ sưu tập</a> “tải lên” khác nhau, <a %(upload_2)s>mô tả dữ liệu</a> và <a %(member_codes_2)s>đường dẫn tập tin</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "Các tệp epub từ DuXiu, trực tiếp từ DuXiu, được thu thập bởi tình nguyện viên <q>w</q>. Chỉ những sách DuXiu mới có sẵn trực tiếp thông qua ebooks, vì vậy hầu hết chúng có thể là mới nhất."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Nhiều tệp DuXiu hơn ở định dạng “TS*” (các tệp mới hơn), được trích xuất bởi tình nguyện viên “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Tình nguyện viên “woz9ts” giải thích: “国学大师资源库 là <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Trang web này có một bộ sưu tập tốt về sách cổ. Nó đã phát hành nhiều phiên bản của phần mềm đọc sách địa phương (với metadata và cơ sở dữ liệu văn bản đầy đủ được mã hóa). Tôi đã tìm ra cách để trích xuất khóa và giải mã cơ sở dữ liệu. Bộ sưu tập \"gxds\" của tôi bao gồm thư mục 国学大师资源库/软件.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Quét từ <a %(huafuzhi)s>huafuzhi.com</a>, bởi tình nguyện viên “w”. Chủ yếu được xuất bản bởi <a %(epub_c_textilep)s>c-textilep</a> (Nhà xuất bản Dệt may Trung Quốc)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Quét từ <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Thư viện Sách Điện tử Đài Loan)</a>, bởi tình nguyện viên “bl”. Tình nguyện viên “bpb9v” ghi chú: “Tôi nghĩ cộng đồng tư nhân ở Guoxuedashi đã quét cái này trước đây. Tôi đã thấy một bộ sưu tập trên <a %(xy980)s>trang bán sách của một cửa hàng</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Lưu trữ tư pháp chọn lọc của Longquan</a>, được cung cấp bởi tình nguyện viên <q>c</q>. Một số metadata có sẵn trong <a %(a_meta)s>chỉ mục cho Longquan archives.xls</a>, và thêm thông tin trong <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Quét từ <a %(ptpress_com)s>Posts & Telecom Press</a> bởi tình nguyện viên “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Quét từ <a %(sciencereading)s>ScienceReading</a>, bởi các tình nguyện viên “qp”, “w”, và “ma”. “qp” giải thích: “Vào tháng Tám 2024, đã có một lỗ hổng chưa từng có trên trang web. Chúng tôi đã sắp xếp khoảng 30 người để quét nó."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Sách cổ từ <a %(library_sh)s>Thư viện Thượng Hải</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Quét từ <a %(zjjd)s>ZJJD.cn</a>, bởi tình nguyện viên “w”. Thêm thông tin: <a %(jcxzwsx)s>[1]</a>. Nhiều sách chỉ là bản xem trước và do đó chỉ có metadata. “w” đã giải mã phần mở rộng \".zjjd\" thành \".pdf\", sử dụng mật khẩu AES <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Bộ sưu tập kết hợp từ <a %(a_href)s>shuge.org</a> bởi các tình nguyện viên <q>cgiym</q> và <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Quét từ <a %(shukui)s>Shukui.net</a>, một thư viện bóng tối Trung Quốc với một <a %(zhuanlan_zhihu)s>cách độc đáo</a> để phân phối và mã hóa tệp. Chúng tôi suy đoán rằng trang giải mã <a %(web_jyjl)s>jyjl.org</a> được điều hành bởi cùng một người nhưng được giữ riêng biệt để tránh các vấn đề pháp lý. Chúng tôi đã đạt được “thư viện thứ cấp” của họ (CDL, Thư viện số Trung Quốc, 中国数字图书馆, được xây dựng bởi Thư viện Quốc gia Trung Quốc). Tuy nhiên, “thư viện chính” vẫn chưa được thực hiện, mặc dù nó dường như có sự trùng lặp đáng kể với bộ sưu tập “DuXiu” hiện có của chúng tôi.<br> <br>Tình nguyện viên “bpb9v” giải thích: “Họ chưa bao giờ đề cập đến tên đầy đủ của thư viện này mà chỉ là \"中数\". Tôi đoán đó là \"中国数字图书馆(Thư viện Số Trung Quốc, CDL)\". Thư viện này được xây dựng bởi một công ty thuộc Thư viện Quốc gia. Đôi khi nó được gọi là \"中数书屋 (Phòng sách CDL)”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Quét metadata của <a %(sklib)s>Thư viện Khoa học Xã hội Trung Quốc</a>, bởi tình nguyện viên “w”. Vẫn cần ai đó để quét các tập tin thực tế."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> là công ty đứng sau DuXiu. <q>bpb9v</q> giải thích: “Tạp chí SuperStar (超星期刊): Các tạp chí này có thể được đọc qua các liên kết như https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html và tập tin PDF gốc có thể được tải xuống tại https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC là viết tắt của 中国中医基础医学杂志 (theo Pinyin). 220101 có nghĩa là số ra 1 năm 2022.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Quét một thư viện bóng tối <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, bởi tình nguyện viên “woz9ts”. Có vẻ như nó đến từ các trang chính thức này <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Chúng tôi đã kết hợp metadata từ <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> và <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Chúng tôi <a %(member_codes)s>chuyển đổi tập tin sang PDF</a> nhưng cũng giữ lại <a %(member_codes_2)s>các tập tin .zip gốc</a> (vì một số không chuyển đổi đúng)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Thư viện WenQu Classics (文曲经典图书馆).</a> <q>bpb9v</q> giải thích: “Trang web này hiện không truy cập được, vì ai đó (có lẽ là các nhà bán sách) đã quét quá nhiều dữ liệu trong khoảng thời gian ngắn. Có khoảng 80k tập tin PDF, và 4k tập tin epub (cùng với một số ít mobi). Tất cả các tập tin pdf hiện không thể truy cập được trên trang chính thức. Nhưng các tập tin epub được lưu trữ trên máy chủ Aliyun. Tất cả đều đã được tải lên.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Bộ sưu tập từ tình nguyện viên <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata và mã bổ sung: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (bởi <a %(a_sikuquanshu)s>Dizhi(迪志)</a> ở Đài Loan; ở hai địa điểm: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, phòng sách nhỏ của tôi — woz9ts: <q>Trang web này chủ yếu tập trung vào việc chia sẻ các tệp ebook chất lượng cao, một số trong đó được chủ sở hữu tự sắp xếp. Chủ sở hữu đã bị <a %(a_arrested)s>bắt giữ vào năm 2019</a>, và ai đó đã tạo một bộ sưu tập các tập tin mà ông ấy đã chia sẻ.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Tình nguyện viên “woz9ts” giải thích: “万方新方志45616 là một bộ sưu tập quan trọng. 方志 là một loại sách, chứa đựng lịch sử, kinh tế, nông nghiệp, địa lý, văn hóa, và các bình luận khác về một thị trấn/huyện. Những tài liệu này được biên soạn mỗi vài thập kỷ bởi chính quyền địa phương. XFZ có nghĩa là 新 (mới) 方志. 万方 là một thư viện số.” Dữ liệu có vẻ như được ghép lại từ các tệp PDF nhỏ hơn (xem './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), và người tạo nội dung pdf có vẻ là 'pdftk'. Tất cả đều dường như được tạo ra vào khoảng ngày 11 tháng 8 năm 2020. Tên tệp trong duxiu_main2/万方新方志45616 được kết nối với tiêu đề của Wanfang."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Liên kết liên quan <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Thêm thông tin có thể được tìm thấy trên trang cho <a %(duxiu)s>Bộ dữ liệu Duxiu</a>, <a %(duxiu_2)s>Torrents Duxiu</a>, <a %(upload)s>Tải lên Bộ dữ liệu</a>, <a %(upload_2)s>Tải lên Torrents</a>, <a %(other_metadata)s>Bộ dữ liệu Metadata Khác</a>, <a %(other_metadata_2)s>Torrents Metadata Khác</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Cảm ơn rất nhiều đến tất cả các tình nguyện viên vì công việc chăm chỉ của họ. Tất nhiên, luôn có nhiều điều đang đến. Công việc này không bao giờ kết thúc."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna và nhóm (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Tình nguyện viên “M” của nhóm Anna's Archive"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Lưu ý rằng <q>bản ghi</q> bao gồm các bản sao: các bản ghi có N mã khác nhau cùng tiền tố sẽ được đếm N lần khác nhau. Hiện tại không có cách nào để lấy số bản ghi độc nhất dựa trên một tiền tố. Điều này cũng có nghĩa là <q>bản ghi</q> sẽ không bao giờ nhỏ hơn <q>mã</q>."

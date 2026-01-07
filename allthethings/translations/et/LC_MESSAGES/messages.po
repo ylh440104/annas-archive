@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Vigane päring. Külastage %(websites)s."
@@ -3413,8 +3428,9 @@ msgstr "Pange tähele, et see veebisait on lihtsalt blogi. Siin majutame ainult 
 msgid "blog.index.heading"
 msgstr "Blogipostitused"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat väljaannete ja kogude andmete avaldamine"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3428,101 +3444,144 @@ msgstr "5 998 794 raamatu paigutamine IPFS-i"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Hoiatus: see blogipostitus on aegunud. Oleme otsustanud, et IPFS ei ole veel valmis laialdaseks kasutamiseks. Me linkime endiselt faile IPFS-is Anna Arhiivist, kui võimalik, kuid me ei hosti neid enam ise ega soovita teistel kasutada IPFS-i peegeldamiseks. Kui soovite aidata meie kollektsiooni säilitada, vaadake meie Torrentsi lehte."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> avaldame väljaannete ja kogude andmeid kümnete miljonite WorldCati metainfoga kirjete kohta, mis esindavad peaaegu kõiki WorldCatis registreeritud ISBN-e. See väljaanne sisaldab andmeid umbes 20 miljoni raamatu kohta, mis meie arvates asuvad mõnes üksikus institutsioonis kogu maailmas ja mida pole veel ka Anna Arhiivis.<br> <br>\n"
+"    Nüüd on meil nimekiri haruldastest raamatutest, mida arhiivida ja tagada nende säilimine igavesti. See väljaanne on saadaval kui <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Taust"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna Arhiiv on pühendunud inimkonna kirjasõna säilitamisele. Kuigi meie torrentide kaudu on globaalselt saadaval 53 miljonit raamatut, oleme alles hakanud leidma vastuseid võtmeküsimustele:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Mitu raamatut on kunagi avaldatud?<br>\n"
+"  2. Mitme protsendi ulatuses on arhiivis säilinud avaldatud raamatud?<br>\n"
+"  3. Millistele raamatutele peaksime kõigepealt keskenduma, et need säilitada?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023. aasta oktoobris avaldasime <a %(blog)s>1,3 miljardi WorldCati metainfoga kirjete kogumi</a>, mis sisaldab andmeid peaaegu kõigi WorldCati raamatute kohta. See andis meile vastuse esimesele küsimusele. Seejärel korraldasime <a %(blog_2)s>andmeteaduse ja visualiseerimise konkursse</a>, mis aitasid vastata teisele küsimusele (meil on umbes 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Kuigi WorldCati andmestikus on 1,3 miljardit metainfoga kirjet, puuduvad seal teave väljaannete ja kogude kohta. Kogude andmed näitavad, kui paljudes raamatukogudes maailmas on konkreetne raamat olemas ja eelkõige, kus need asuvad. Väljaannete teave on samuti kasulik, kuna see võimaldab meil dedupleerida sama teosele vastavad kirjed. Väljaannete ja kogude andmed on selle väljaande fookuses."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Kombineerides varasemad WorldCati metainfoga kirjed uute kogude andmetega, saame lõpuks koostada nimekirja haruldastest raamatutest, mida arhiivida ja säilitada!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Tehniline kirjeldus"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Varem avaldatud WorldCati metainfoga kirjete kogum sisaldab üksikasjalikke metakirjeid sadade miljonite üksikute raamatute kohta, mida indekseerib nende \"OCLC number\". Alates aastast 2023 on WorldCat märgatavalt raskemini ligipääsetav andmemahule ja kogumisele - nad kasutavad nüüd CloudFlare'i kõigil lehekülgedel ja API lõpp-punktidel. Kuigi see tegi meie ülesandeid raskemaks, ei lasknud me end heidutada! Meil tuli lihtsalt leida viis OCLC numbrite loendi filtreerimiseks ja prioriseerimiseks enne, kui hoolikalt kogusime väljaannete ja kogude kirjeid."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Esiteks piirasime kogumise kirjetega, millel oli määratletud ISBN. Kuigi see välistab raamatud, mis on avaldatud enne ISBN-ide kasutuselevõttu 1970ndatel, vähendab see otsinguruumi 1,3 miljardilt rohkem realistlikule 170 miljonile kirjele."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCati kogude andmete API lõpp-punktide päringud võivad olla tehtud \"ühe väljaande\" või \"kõikide väljaannete\" puhul. Kuna me hoolime enim haruldastest teostest (ja vähem ühe teose individuaalsetest väljaannetest), on piisav koguda kogude andmeid \"kõigi väljaannete\" jaoks. Samuti saame kasutada andmeid selle kohta, millised OCLC numbrid esindavad sama teose väljaandeid ehk \"väljaannete klastri\", et veelgi vähendada päringute arvu. Peame koguma kogude andmete päringu ainult ühelt väljaande klastri liikmelt, määrates \"kõigi väljaannete\" parameetri."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Alustasime <code>search_editions</code> lõpp-punkti kraapimisega, et avastada need väljaannete klastrid. See vastab infole aadressil https://search.worldcat.org/formats-editions/{oclc_number}. Kogusime väljaannete andmeid 71 miljoni OCLC numbri kohta, enne kui see lõpp-punkt muutus liiga kaitstuks, et seda efektiivselt kraapida. <code>search_editions</code> lõpp-punkt tagastas teabe <code>briefRecords</code> formaadis, mida oleme varem näinud, kus iga väljaannete klastri liikme kohta on üks sissekanne. Need kirjed on väljaandes koos ridadega, mis sisaldavad <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Avastatud väljaannete klastrid võimaldasid meil märgatavalt vähendada kogude päringute arvu, kuid see oli puudulik. Vajasime uut viisi dedupleerimiseks OCLC numbrite keerukuse tõttu, mis esindasid sama teost."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Pärast algse WorldCati kogumi uurimist koostasime meetodi, mis põhines ISBN-del. Oluline on märkida, et üks WorldCati kirje võib loetleda mitu ISBN-i ja üks ISBN saab olla seotud mitme WorldCati kirjetega erinevate OCLC numbritega. Mõnikord esindavad WorldCati kirjed sama ISBN-ga erinevaid raamatuid (pealkirja, autori jne järgi). Selle dubleeritud ja kattuva teabe mõistmiseks lõime kaardistuse ISBN-i järgi OCLC numbriteks, seejärel koondasime kõik sama ISBN-iga ja sarnaste pealkirjadega kirjed, määrates Levenshteini sarnasuse >80%%. See võimaldas meil valida üks OCLC number iga ISBN-pealkirja paari jaoks. Vähendasime edasi kogude andmete kogumise nimekirja eelmiste väljaannete klastrite avastuste põhjal (selle sama väljaande klastri OCLC numbrid koondati) ja „muud formaadid“ väljal, mis esines mõnedes algse WorldCati metainfoga kirjetes. Alustasime kogude kraapimist 70 miljoni kirje nimekirjaga, mis vähenes algsest 170 miljonist."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Esimene kraapitud lõpp-punkt oli \"search_holdings_summary\" lõpp-punkt. Tegime need päringud seadistusega \"kõik väljaanded\". See tagastas teabe kogude ja väljaannete arvu kohta OCLC numbri puhul. Need kirjed on väljaandes koos tüübiga <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Kokkuvõtte lõpp-punkt andis meile info selle kohta, kui palju raamatukogusid omab eksemplari raamatust, mis võimaldas meil prioriseerida haruldaste raamatute tegeliku kogude lõpp-punkti päringuid. Seejärel pärisime <code>search_holdings</code> lõpp-punkti, mis tagastab andmed raamatukogude kohta, mis iga raamatut omavad. Need kirjed on väljaandes koos tüübiga <code>search_holdings_all_editions_response</code>. Kogumite loend vastab raamatukogude ID-le, mida täpsustatakse <code>\"other_meta_type\":\"library\"</code> kirjete juures."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Keskendusime <code>search_holdings</code> lõpp-punkti päringutele raamatute puhul, mida esineb kümnes või vähem raamatukogus. Piirangute tõttu kogude lõpp-punktis piirdus enamik vastuseid esimese kümne tulemusega, kuid see ei oma meie eesmärgi jaoks haruldaste raamatute tuvastamisel nii suurt tähtsust. Rääkides vajadusel saab päringus muutes asukoha parameetreid rohkem tulemusi. Aeg-ajalt andsid kaks kogude lõpp-punkti “totalHoldingCount” numbri jaoks väga erinevat teavet. Kui see juhtus, kraapisime ühe või mõlemad lõpp-punktid uuesti ja suutsime enamikku väga erinevate arvudega kirjetest parandada."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Kirjed tüübiga <code>search_holdings_all_editions_response_type</code> vastavad <code>search_holdings</code> lõpp-punkti vastuse kvaliteedile. <code>general</code> kirjed on kõige täielikumad, samas kui <code>syndicated</code> kirjed on piiratud \"esiletõstetud\" raamatukogude kogumiga. <code>null</code> vastab kogutud kirjetest enne, kui lõpp-punkt muutus piiratud, ja neid saab eeldatavasti pidada <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Kokku sisaldab see väljaanne kogude arvu teavet 71 miljoni OCLC numbri jaoks ja kogude teavet 50 miljoni OCLC numbri jaoks, esindades enamikku raamatuid, mida hoitakse kümnes või vähem raamatukogudes."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Haruldaste raamatute tuvastamine"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Kuigi meil on kümnete miljonite OCLC numbrite/ISBN-ide koguste ja asukohtade arvestus, ei ole tõeliselt haruldaste raamatute tuvastamine sama lihtne kui vähim säilitatavate esemete sorteerimine. OCLC andmebaasis on palju mittetäielikke, ebatäpseid ja dubleeritud kirjeid, mis teevad selle ülesande keeruliseks. Kvaliteetsete haruldaste raamatute tuvastamiseks kasutasime järgmisi heuristikaid. Kasutasime ISBN-i selle analüüsi peamise võtmena, et võimaldada lihtsat võrdlemist teiste Anna Arhiivi metadata kogudega."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Võtke kõik OCLC numbrid, kus mõlemad hoidlate lõpp-punktid andsid \"totalHoldingCount\" tulemuseks <em>X</em>, kus <em>X</em> on maksimaalselt kümme. See filtreerib kvaliteetsemad kirjed, millest kooskõlalise hoidla teabe kohaselt on suurem tõenäosus tegelikult raamatukogus olemas olla."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Kui 8M OCLC numbrist, mille puhul mõlemad lõpp-punktid andsid „totalHoldingCount“ 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% on tase 1<br>\n"
+"      * <strong>Vaid 1.8%% tase 1 kirjetest on Anna Arhiivis!</strong><br>\n"
+"  * 6%% on tase 2<br>\n"
+"      * <strong>Vaid 2.3%% tase 2 kirjetest on Anna Arhiivis!</strong><br>\n"
+"  * 35%% on tase 3 — võivad olla valepositiivsed haruldased raamatud<br>\n"
+"      * <strong>4.8%% tase 3 kirjetest on Anna Arhiivis, mis on rohkem kui teistes kategooriates.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Saame seda korrata iga säilitusarvu vahemiku puhul, et saada haruldaste raamatute sorteeriud nimekiri."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kus hoitakse haruldasi raamatuid?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Saame uurida haruldaste raamatute nimekirja, et välja selgitada, kus neid hoitakse, samuti otsida neis esinevaid ühiseid jooni. Tase 1 raamatute puhul, mida hoitakse vaid ühes raamatukogus, on enim levinud raamatukogud:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Näete selles nimekirjas palju riiklikke ja akadeemilisi raamatukogusid. Paljud \"haruldased raamatud\" on doktoritööd, mis peavad mõnes riigis näiteks <a %(intra_kth_se)s>Rootsis</a> sisaldama ISBN-i. Kuigi nende säilitamine on tähtis, teevad riiklikud raamatukogud tavaliselt head tööd doktoritööde tasuta kättesaadavaks tegemisel. Peame edasi filtreerima, et leida parimad raamatud, mida Anna Arhiivi lisamiseks prioriseerida."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Tulevikusuunad"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Oleme lõpetanud rasked tööd selle andmestiku kogumisel ja organiseerimisel, kuid analüüs alles algab. Vajame rohkem tööd, et leida tõeliselt haruldasi raamatuid. Nii et haarake <a %(worldcat)s>torrenti</a>, laadige see andmebaasi ja aidake meil kaasa! Parimatele projektidele jagame välja eluaegse liikmelisuse. Pikemas perspektiivis kujutame ette algatust skannida haruldased raamatud, et need igaveseks säilitada (ja tõenäoliselt pakume selle ümber rahalisi preemiaid). Püsige lainel."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Aitäh"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Veel kord OCLC meeskonnale. Olete loonud ühe suurima ja väärtuslikuma metadata kogu. Meie ühiste pingutuste abil saame tagada, et need raamatud on igaveseks säilitatud. Kui kellelgi, kellel on WorldCati kohta sügavamad teadmised, on kommentaare meie meetodite või selle või teiste <a %(oclc)s>andmekogude</a> tõlgendamise kohta, võtke meiega ühendust."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7547,3 +7606,238 @@ msgstr "Järgmine"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Maailma suurim avatud lähtekoodiga ja avatud andmetega raamatukogu.<br>⭐️ Peegeldab Scihubi, Libgeni, Zlibi ja palju muud."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Spotify varundamine"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Oleme lõpetanud hiina väljaande"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>TL;DR:</strong> Oleme lõpuks lõpetanud hiina väljaande, mille alustasime 2 aastat tagasi. Vaatame üle kogu tehtud töö.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Meil on rõõm teatada, et hiina väljaanne, mille <a %(blog)s>alustasime</a> 2 aastat tagasi (sel kuul), on lõpuks valmis. Pärast meie hiina vabatahtlike meeskonna suurt tööd õnnestus meil lõpuks välja anda ja integreerida DuXiu ja teised hiina kogud. Sooviksime anda kiire ülevaate erinevatest alamkogudest ja tehtud tööst."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Veebilehe <a %(airitibooks)s><q>iRead eBooks</q></a> (= foneetiliselt <q>ai rit i-books</q>; airitibooks.com) kopeerimine, vabatahtliku j poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> on vanaajastu raamatute kogu. <q>bpb9v</q> selgitab: “1. CADALil on kaks ehitusetappi: esimeses etapis (miljon digitaliseeritud raamatut) aastatel 2001 kuni 2006 ja teine etapp (1,5 miljonit digitaliseeritud raamatut) aastatel 2007 kuni 2012. Raamatukogu, mille allalaadimise link saadeti varem \"woz9ts\" poolt, on esimesest etapist.<br>2. See raamatukogu allalaaditi enne 2016. aastat, kellegi pealt nimetusega \"h\". Nad kasutasid mõningaid lünki allalaadimiseks. Varaseim link, mille leidsin selle raamatukogu kohta, postitati aprillis 2015.<br>3. Selles raamatukogus on üle 600 000 faili, umbes pooled neist on raamatud või ajakirjad, ülejäänud on teadustööde referaadid. ID järgi eristamiseks ei näi olevat võimalust.<br>4. Kuulsin, et \"h\" jagas 2021. aastal mõningaid faile, mis olid allalaaditud teisest etapist, kuid ma ei leidnud selle kohta ühtki muud teabeallikat. Lisaks leidsin oma pilveketast kausta nimega <REDACTED>, mis sisaldab palju Duxiu raamatuid, kuid ma ei tea, kust need pärit on.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Meie vabatahtliku <q>cgiym</q> poolt, tekstid erinevatest allikatest (esindatud alamkataloogidena), kaasa arvatud <a %(a_href)s>China Machine Press</a> (oluline hiina kirjastaja)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Hiina arhitektuuri raamatute kopeerimine, vabatahtliku <q>cm</q> poolt: <q>saadud kirjastuse võrgusiilust leitud turvatõrkega, kuid see lünk on nüüdseks suletud</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "<a %(dedao)s>Hiina Platvormi Raamatukogu</a> kopeerimine, vabatahtliku “qp” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>torrendid</a> ja <a %(member_codes)s>failitee</a> sisaldavad PDF-faile, mis on konverteeritud originaal-ZIP-failidest. Osa sellest konversioonist on tehtud meie <a %(annas_archive)s>pdgconvert</a> tööriista abil, mis kohandati vabatahtlike kodeeringust. Failid, mis olid juba sobivas formaadis (näiteks PDF, EPUB või DJVU), kaasati erinevatesse “üleslaadimise” <a %(upload)s>torrendi alamkogudesse</a>, <a %(upload_2)s>andmekogumite kirjeldustesse</a> ja <a %(member_codes_2)s>failiteed</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubid, otse DuXiu'st, kogutud vabatahtliku <q>w</q> poolt. Ainult hiljutised DuXiu raamatud on saadaval otse e-raamatutena, seega enamik neist peab olema hiljutised."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Veel DuXiu faile „TS*” formaadis (uuemad failid), kogutud vabatahtliku “w” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Vabatahtlik \"woz9ts\" selgitab: \"国学大师资源库 on <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Sellel veebisaidil on hea valik iidseid raamatuid. See vabastas kohalikest raamatu lugejatest mitmeid versioone (krüptitud metadata ja täisteksti andmebaasidega). Olen leidnud viisi võtme ekstraheerimiseks ja andmebaaside dekrüpteerimiseks. Minu \"gxds\" kollektsioon hõlmab 国学大师资源库/软件 kausta.“"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "<a %(huafuzhi)s>huafuzhi.com</a> kraapimine, vabatahtlik “w”. Peamiselt avaldatud <a %(epub_c_textilep)s>c-textilep</a> (Hiina Tekstiili Kirjastus)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "<a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a> kraapimine, vabatahtlik “bl”. Vabatahtlik „bpb9v“ märgib: „Arvan, et eraühendus Guoxuedashis on selle varem kraapinud. Nägin kollektsiooni <a %(xy980)s>raamatu müüja saidil</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Valitud Longquani kohtuarhiivid</a>, esitatud vabatahtliku <q>c</q> poolt. Mõned metadata on saadaval <a %(a_meta)s>indeks Longquani arhiividele.xls</a>, ja rohkem teavet leiate <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "<a %(ptpress_com)s>Posts & Telecom Press</a> kraapimine vabatahtliku “w” poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "<a %(sciencereading)s>ScienceReading</a> kraapimine, vabatahtlike “qp”, “w” ja “ma” poolt. „qp” selgitab: „2024. aasta augustis oli veebisaidil enneolematu haavatavus. Me korraldasime umbes 30 inimest selle kraapimiseks.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Iidsed raamatud <a %(library_sh)s>Shanghai Raamatukogust</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "<a %(zjjd)s>ZJJD.cn</a> kraapimine, vabatahtlik “w”. Rohkem infot: <a %(jcxzwsx)s>[1]</a>. Paljud raamatud on ainult eelvaatena ja neil on seetõttu ainult metadata. „w” dekrüpteeris \".zjjd\" laiendi \".pdf\"-iks, kasutades AES parooli <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Kombineeritud kollektsioonid <a %(a_href)s>shuge.org</a> vabatahtlike <q>cgiym</q> ja <q>woz9ts</q> poolt."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "<a %(shukui)s>Shukui.net</a> kraapimine, Hiina variraamatukogu erilise viisi failide jaotamiseks ja krüpteerimiseks. Me oletame, et dekrüpteerimissait <a %(web_jyjl)s>jyjl.org</a> on hallatud sama isiku poolt, kuid hoitakse eraldi vältimaks õigusalaseid probleeme. Meil õnnestus hankida nende “sekundaarne raamatukogu” (CDL, Hiina Digitaalne Raamatukogu, 中国数字图书馆, ehitatud Hiina Rahvusraamatukogu poolt). „Esmane raamatukogu” on veel tegemata, kuigi tundub, et see kattub oluliselt meie olemasoleva “DuXiu” kollektsiooniga.<br> <br>Vabatahtlik „bpb9v“ selgitab: „Nad ei maininud kunagi selle raamatukogu täisnime, vaid \"中数\". Arvan, et see viitab \"中国数字图书馆(Hiina Digitaalne Raamatukogu, CDL)\". Selle raamatukogu ehitas ettevõte, mis kuulub rahvusraamatukogule. Mõnikord nimetatakse seda \"中数书屋(CDL Raamatukoda)\".“"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Metadata kogumine <a %(sklib)s>Hiina Sotsiaalteaduste Raamatukogu</a> jaoks, vabatahtliku \"w\" poolt. Keegi peab veel tegelikud failid koguma."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> on ettevõte, mis haldab DuXiu’d. <q>bpb9v</q> selgitab: \"SuperStar Journals(超星期刊): Neid ajakirju saab lugeda linkidelt nagu https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ja originaal PDF faile saab alla laadida aadressilt https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC on 中国中医基础医学杂志 (pinyinis) lühend. 220101 tähendab 2022. aasta esimest väljaannet.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Variraamatukogu <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a> kogumine, vabatahtliku “woz9ts” poolt. Tundub, et see pärineb nendelt ametlikelt saitidelt <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Koondasime metadata failidest <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> ja <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Me <a %(member_codes)s>muutsime failid PDFideks</a>, kuid hoidsime alles ka <a %(member_codes_2)s>originaalsed .zip failid</a> (kuna mõned ei konverteerunud õigesti)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>WenQu Klassikute Raamatukogu(文曲经典图书馆).</a> <q>bpb9v</q> selgitab: “See sait on nüüd ligipääsmatu, sest keegi (tõenäoliselt raamatu müüjad) kraapis liiga palju andmeid lühikese aja jooksul. Seal on umbes 80 000 PDF faili ja 4 000 epub (ning mõned mobi) faili. Kõik PDF failid on ametlikul saidil, seega praegu ligipääsmatud. Kuid epub failid on hoitud Aliyun serveril. Kõik on üles laaditud.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Kogud vabatahtlikult <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (lisametadata ja kood: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (autoriks <a %(a_sikuquanshu)s>Dizhi(迪志)</a> Taiwanis; kahel kohas: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, minu väike raamatupood — woz9ts: <q>See sait keskendus peamiselt kvaliteetsete e-raamatute failide jagamisele, millest osa oli omaniku enda küljendatud. Omanik <a %(a_arrested)s>arrestiti 2019</a>, ja keegi koostas kogutud failide kogumi.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Vabatahtlik “woz9ts” seletab: “万方新方志45616 on oluline kollektsioon. 方志 on raamatu tüüp, mis sisaldab kommentaare linna-/maakonna ajaloo, majanduse, põllumajanduse, geograafia, kultuuri ja muude alade kohta. Need koostatakse iga paari aastakümne tagant kohaliku omavalitsuse poolt. XFZ tähendab 新 (uus) 方志. 万方 on digitaalne raamatukogu.” Andmed tunduvad olevat kombineeritud väiksematest PDF-idest (vaata './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat') ja PDF-i sisu looja näib olevat 'pdftk'. Kõik paistavad olevat genereeritud umbes 11. augustil 2020. Failinimed duxiu_main2/万方新方志45616 sobituvad Wanfangi pealkirjadega."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Seotud lingid <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Rohkem infot võib leida lehtedelt <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Suur tänu kõigile vabatahtlikele nende raske töö eest. Muidugi, ja tulevikus tuleb veel juurde. See töö ei lõpe kunagi."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna ja meeskond (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Vabatahtlik “M” Anna Arhiivi tiimist"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Pange tähele, et <q>kirjed</q> sisaldavad duplikaate: kirjed, millel on N erinevat koodi sama prefiksiga, loetakse N korda. Praegu ei ole võimalik saada unikaalsete kirjete arvu antud prefiksiga. See tähendab ka, et <q>kirjed</q> ei saa kunagi olla väiksemad kui <q>koodid</q>."

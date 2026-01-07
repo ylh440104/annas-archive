@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неверный запрос. Посетите %(websites)s."
 
@@ -3093,8 +3108,9 @@ msgstr "Обратите внимание, что этот сайт — всег
 msgid "blog.index.heading"
 msgstr "Посты в блоге"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Выпуск изданий и хранилищ Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3108,101 +3124,144 @@ msgstr "Размещение 5 998 794 книг на IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Внимание: этот блог-пост устарел. Мы решили, что IPFS еще не готов для массового использования. Мы все еще будем ссылаться на файлы в IPFS из Архива Анны, когда это возможно, но больше не будем размещать их у себя и не рекомендуем другим зеркалировать с использованием IPFS. Пожалуйста, посетите нашу страницу Торрентов, если вы хотите помочь сохранить нашу коллекцию."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>Кратко:</strong> мы выпускаем данные о изданиях и хранилищах для десятков миллионов записей метаданных WorldCat, представляющих почти все ISBN, зарегистрированные в WorldCat. В этом выпуске содержится информация о ~20M книгах, которые, как мы полагаем, хранятся в небольшом числе учреждений по всему миру и ещё не добавлены в Аннин Архив.<br> <br>\n"
+"    Теперь у нас есть список редких книг, которые нужно архивировать и обеспечить их сохранность навечно. Этот выпуск доступен через <a %(worldcat)s>торрент</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Фон"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Аннин Архив ставит перед собой цель сохранить письменный язык человечества. Хотя в наших торрентах по всему миру распространяется 53M книг, мы только начинаем находить ответы на ключевые вопросы:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Сколько книг когда-либо было опубликовано?<br>\n"
+"  2. Какой процент опубликованных книг сохранён в архиве?<br>\n"
+"  3. Какие книги мы должны сохранять в первую очередь?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "В октябре 2023 года мы выпустили <a %(blog)s>1.3B вырезку WorldCat</a>, которая включает метаданные о почти всех книгах, зарегистрированных в WorldCat. Эта вырезка дала нам ответ на первый вопрос. Затем мы провели <a %(blog_2)s>конкурсы по науке о данных и визуализации</a>, которые помогли нам понять второй (у нас около 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Хотя набор данных WorldCat содержит 1.3B записей метаданных, в нём отсутствует информация об изданиях и хранилищах. Данные о хранилищах показывают, сколько библиотек по всему миру имеют копию данной книги и, что самое важное, где находятся книги. Информация об изданиях также полезна, поскольку позволяет нам дедублицировать записи, относящиеся к одному и тому же произведению. Данные о изданиях и хранилищах являются основным объектом этого выпуска."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Объединяя предыдущие метаданные WorldCat с новой информацией о хранилищах, мы наконец можем создать список редких книг, которые нужно архивировать и сохранять!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Техническое описание"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Ранее выпущенная вырезка WorldCat содержит подробные записи метаданных сотен миллионов отдельных книг, индексыруемых по их \"номеру OCLC\". С 2023 года WorldCat значительно усилили защиту от массового доступа и вырезки данных - теперь они используют CloudFlare на всех страницах и API. Хотя это усложнило наши задачи, мы не отступили! Нам нужно было просто найти способ фильтровать и приоритизировать список номеров OCLC перед тщательной вырезкой записей об изданиях и хранилищах."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Сначала мы ограничили вырезку записями с определённым ISBN. Хотя это исключает книги, опубликованные до принятия ISBN в 1970-х, это снижает область поиска с 1.3B до более реалистичных 170M записей."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Конечные точки API для данных о хранилищах в WorldCat могут запрашиваться для \"одного издания\" или \"всех изданий\". Поскольку нас больше всего интересуют редкие произведения (и меньше отдельные издания этого произведения), сбор данных о хранилищах для \"всех изданий\" является достаточным. Мы также можем использовать данные о том, какие номера OCLC представляют издания одного и того же произведения, или \"кластеры изданий\", чтобы дополнительно сократить количество запросов. Нам нужно сделать запрос на данные о хранилищах только для одного участника кластера изданий с установленным параметром \"все издания\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Мы начали с вырезки конечной точки <code>search_editions</code>, чтобы обнаружить эти кластеры изданий. Это соответствует информации на https://search.worldcat.org/formats-editions/{oclc_number}. Мы собрали данные о изданиях из 71M номеров OCLC до того, как конечная точка стала слишком защищённой для эффективного парсинга. Конечная точка <code>search_editions</code> возвращала информацию в формате <code>briefRecords</code>, с одной записью для каждого участника кластера изданий. Эти записи находятся в выпуске с линиями, содержащими <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Обнаруженные нами кластеры изданий позволили значительно сократить количество запросов на данные о хранилищах, но это было неполным. Нам нужен был новый способ дедубликации номеров OCLC, представляющих одно и то же произведение."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "После более глубокой проверки первоначальной вырезки WorldCat мы разработали метод, основанный на ISBN. Важно отметить, что одна запись WorldCat может содержать несколько ISBN, и один ISBN может быть связан с несколькими записями WorldCat с разными номерами OCLC. Иногда записи WorldCat с одним и тем же ISBN очевидно представляют разные книги (по названию, автору и т.д.). Чтобы разобраться в этой дублированной и перекрывающейся информации, мы создали карту от ISBN к номерам OCLC, затем объединили все записи с одинаковым ISBN и похожими названиями, определяемыми через Левенштейнову схожесть >80%%. Это позволило нам выбрать один номер OCLC для вырезки на каждую пару ISBN-название. Мы дополнительно сократили список информации о хранилищах для вырезки, основываясь на ранее обнаруженных кластерах изданий (номера OCLC внутри одного кластера изданий были объединены) и на поле \"другие форматы\", которое присутствовало в некоторых записях из первоначальной вырезки WorldCat. Мы начали вырезку данных о хранилищах со списка из 70M записей, сократив его с 170M изначально."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Первая конечная точка, которую мы вырезали, была \"search_holdings_summary\". Мы выполняли эти запросы с параметром \"все издания\". Это возвращало информацию об количестве хранилищ и изданий для номера OCLC. Эти записи находятся в выпуске с типом <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Конечная точка сводки дала нам общее количество библиотек, имеющих копию книги, что позволило приоритизировать запросы к актуальной конечной точке хранилищ для редких книг. Затем мы запрашивали конечную точку <code>search_holdings</code>, которая возвращает информацию о библиотеках, хранящих каждую книгу. Эти записи находятся в выпуске с типом <code>search_holdings_all_editions_response</code>. Список хранилищ соответствует идентификаторам библиотек, которые указаны в записях с <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Мы сосредоточились на запросе конечной точки <code>search_holdings</code> для книг, хранящихся в десяти или менее библиотек. Из-за ограничений конечной точки хранилищ, большинство ответов ограничивалось первыми десятью результатами, но это было не так важно для нашей цели идентификации редких книг. Больше результатов можно получить, изменив параметры местоположения в запросе при необходимости. Иногда две конечные точки хранилищ давали совершенно разные данные для числа “totalHoldingCount”. Мы повторно вырезали одну или обе конечные точки, когда это происходило, и в большинстве случаев улучшили записи с сильно различающимся количеством."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Записи с типом <code>search_holdings_all_editions_response_type</code> соответствуют качеству ответа конечной точки <code>search_holdings</code>. <code>general</code> записи самые полные, в то время как <code>syndicated</code> записи ограничиваются набором \"представленных\" библиотек. <code>null</code> соответствует записям, собранным до того, как конечная точка была ограничена, и могут считаться <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "В общей сложности этот выпуск содержит информацию о числе хранилищ для 71M номеров OCLC и информацию о хранилищах для 50M номеров OCLC, представляющих большинство ж книг, хранящихся в десяти или менее библиотеках."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Идентификация редких книг"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Несмотря на то, что у нас есть данные о экземплярах и местах для десятков миллионов OCLC номеров/ISBN, идентифицировать действительно редкие книги не так просто, как просто отсортировать наименее распространенные. База данных OCLC содержит множество неполных, неточных и дублированных записей, что усложняет эту задачу. Для идентификации качественных редких книг мы использовали следующие эвристики. Мы использовали ISBN в качестве основного ключа в этом анализе, чтобы упростить сравнение с другими коллекциями метаданных Архива Анны."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Выбрать все номера OCLC, где оба конца предоставили «totalHoldingCount» <em>X</em>, и где <em>X</em> не более десяти. Это фильтрует записи более высокого качества с согласованной информацией об экземплярах, которые, вероятно, действительно существуют в библиотеке."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Из 8 миллионов номеров OCLC, где оба конца вернули «totalHoldingCount» 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% являются уровня 1<br>\n"
+"      * <strong>Только 1.8%% записей уровня 1 содержатся в Архиве Анны!</strong><br>\n"
+"  * 6%% являются уровня 2<br>\n"
+"      * <strong>Только 2.3%% записей уровня 2 содержатся в Архиве Анны!</strong><br>\n"
+"  * 35%% являются уровня 3 — возможно, ложные результаты как редкие книги<br>\n"
+"      * <strong>4.8%% записей уровня 3 находятся в Архиве Анны, что выше, чем в других категориях.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Мы можем повторить это для каждого диапазона количества экземпляров, чтобы получить отсортированный список редких книг."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Где хранятся редкие книги?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Мы можем взглянуть на список редких книг, чтобы определить, где они хранятся, а также любые общие черты между ними. Для книг уровня 1, которые хранятся только в одной библиотеке, наиболее распространенные библиотеки:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Вы заметите множество национальных и академических библиотек в этом списке. Многие из «редких книг» — это докторские диссертации, которые в некоторых странах, таких как <a %(intra_kth_se)s>Швеция</a>, обязаны иметь ISBN. Хотя их важно сохранять, национальные библиотеки, как правило, хорошо справляются с тем, чтобы докторские диссертации были доступны бесплатно. Нам потребуется дальнейшая фильтрация, чтобы найти лучшие книги для добавления в Архив Анны."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Будущие направления"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Мы проделали тяжелую работу по сбору и организации этого набора данных, но анализ только начался. Нам нужно больше работы, чтобы найти действительно редкие книги. Так что загружайте <a %(worldcat)s>торрент</a>, сбрасывайте его в базу данных и помогите нам! Мы будем давать пожизненное членство за лучшие проекты. В долгосрочной перспективе мы представляем себе усилия по сканированию редких книг, чтобы они были сохранены навсегда (и, вероятно, будем предлагать денежные награды за это). Следите за обновлениями."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Спасибо"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Еще раз, команде OCLC. Вы создали одну из самых крупных и ценных коллекций метаданных. Благодаря нашим совместным усилиям, мы можем обеспечить сохранность этих книг навсегда. Если кто-то с более глубокими знаниями о WorldCat имеет комментарии по нашим методам или интерпретации этого или других <a %(oclc)s>наборов данных</a>, пожалуйста, свяжитесь с нами."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7109,3 +7168,238 @@ msgstr "Следующая"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Крупнейшая в мире библиотека с открытыми кодом и наборами данных.<br>⭐️ Зеркала Scihub, Libgen, ZLib и других."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Резервное копирование Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Мы завершили выпуск на китайском языке"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Коротко:</strong> Мы наконец-то завершили выпуск на китайском языке, который начали 2 года назад. Мы рассматриваем всю проделанную работу.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Мы рады сообщить, что выпуск на китайском языке, который мы <a %(blog)s>начали</a> 2 года назад (в этом месяце), наконец-то завершен. После большой работы нашей группы китайских волонтеров, мы наконец-то смогли выпустить и интегрировать DuXiu и другие китайские коллекции. Мы хотели бы быстро представить обзор различных подколлекций и проделанной работы."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Снимок <a %(airitibooks)s><q>iRead eBooks</q></a> (= фонетически <q>ai rit i-books</q>; airitibooks.com), выполненный волонтером <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> — это коллекция древних книг. <q>bpb9v</q> объясняет: «1. CADAL имеет два этапа строительства, первый (один миллион оцифрованных книг) с 2001 по 2006 год и второй (1,5 миллиона оцифрованных книг) с 2007 по 2012 год. Библиотека, ссылка на скачивание которой была отправлена \"woz9ts\", относится к первому этапу.<br>2. Эта библиотека была загружена до 2016 года, кем-то по имени \"h\". Они использовали некоторые уязвимости, чтобы скачать. Самая ранняя ссылка, которую я нашел на эту библиотеку, была размещена в апреле 2015 года.<br>3. В этой библиотеке более 600,000 файлов, примерно половина из них — это книги или журналы, другая половина — это статьи. Не похоже, чтобы было возможно разделять их по id.<br>4. Я слышал, что \"h\" поделился некоторыми файлами, загруженными со второго этапа в 2021 году, но я не нашел никакого другого источника информации об этом. Кроме того, я нашел папку под названием <REDACTED> на своем облачном диске, содержащую много книг Duxiu, но я не знаю, откуда она взялась»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "От нашего волонтера <q>cgiym</q>, тексты из различных источников (представленные как поддиректории), включая <a %(a_href)s>China Machine Press</a> (крупного китайского издателя)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Снимок книг о китайской архитектуре, выполненный волонтером <q>cm</q>: <q>Я получил его, используя уязвимость сети в издательстве, но эту уязвимость с тех пор закрыли</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Снимок <a %(dedao)s>Библиотеки книг Китайской платформы</a>, выполненный волонтером \"qp\"."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>торренты</a> и <a %(member_codes)s>пути файлов</a> содержат PDF файлы, которые были преобразованы из оригинальных ZIP файлов. Часть этого преобразования была выполнена с использованием нашего инструмента <a %(annas_archive)s>pdgconvert</a>, который был адаптирован из кода волонтеров. Файлы, которые уже находились в соответствующем формате (например, PDF, EPUB или DJVU), были включены в различные подколлекции <a %(upload)s>торрентов для загрузки</a>, <a %(upload_2)s>описания наборов данных</a> и <a %(member_codes_2)s>пути файлов</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu EPUB, собранные непосредственно из DuXiu, волонтером <q>w</q>. Только последние книги DuXiu доступны непосредственно через электронные книги, поэтому большинство из них должно быть недавними."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Больше файлов DuXiu в формате “TS*” (новые файлы), собранных волонтером “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Волонтёр «woz9ts» объясняет: «国学大师资源库 – это <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. На этом сайте представлено хорошее собрание древних книг. Он выпустил много версий локальных программ для чтения книг (с зашифрованными metadata и полными текстовыми базами данных). Я нашёл способ извлечь ключ и расшифровать базы данных. Моя коллекция \"gxds\" охватывает папку 国学大师资源库/软件»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Копия данных с <a %(huafuzhi)s>huafuzhi.com</a>, выполненная волонтёром «w». В основном публикуется <a %(epub_c_textilep)s>c-textilep</a> (Китайское текстильное издательство)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Копия данных с <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Электронная библиотека Тайваня)</a>, выполненная волонтёром «bl». Волонтёр «bpb9v» отмечает: «Я думаю, что частное сообщество в Guoxuedashi получило это ранее. Я видел эту коллекцию на <a %(xy980)s>сайте продавца книг</a>»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Избранные судебные архивы Лунцюань</a>, предоставленные волонтёром <q>c</q>. Некоторые metadata доступны в <a %(a_meta)s>index for Longquan archives.xls</a>, и больше информации в <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Копия данных с <a %(ptpress_com)s>Posts & Telecom Press</a> выполнена волонтёром «w»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Копия данных с <a %(sciencereading)s>ScienceReading</a>, выполненная волонтёрами «qp», «w» и «ma». «qp» объясняет: «В августе 2024 года была обнаружена беспрецедентная уязвимость на сайте. Мы привлекли около 30 человек для сбора данных."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Древние книги из <a %(library_sh)s>Шанхайской библиотеки</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Копия данных с <a %(zjjd)s>ZJJD.cn</a>, выполненная волонтёром «w». Дополнительная информация: <a %(jcxzwsx)s>[1]</a>. Многие книги предоставлены только в версии для просмотра, поэтому содержат только metadata. «w» расшифровал расширение \".zjjd\" в \".pdf\", используя AES-пароль <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Объединённые коллекции с <a %(a_href)s>shuge.org</a> волонтёрами <q>cgiym</q> и <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Копия данных с <a %(shukui)s>Shukui.net</a>, китайской теневой библиотеки с <a %(zhuanlan_zhihu)s>своеобразным способом</a> распространения и шифрования файлов. Мы предполагаем, что сайт дешифрования <a %(web_jyjl)s>jyjl.org</a> управляется тем же человеком, но остаётся отдельным для избежания юридических проблем. Нам удалось получить их «вторичную библиотеку» (CDL, Китайская цифровая библиотека, 中国数字图书馆, построенная Национальной библиотекой Китая). «Основная библиотека» всё ещё требует работы, хотя кажется, что она значительно пересекается с нашей существующей коллекцией «DuXiu».<br> <br>Волонтёр «bpb9v» объясняет: «Они никогда не упоминали полное название этой библиотеки, а только \"中数\". Я предполагаю, что это относится к \"中国数字图书馆 (Китайская цифровая библиотека, CDL)\". Эта библиотека построена компанией, принадлежащей национальной библиотеке. Иногда её называют \"中数书屋 (Книжная мастерская CDL)\"»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "склиб"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Метаданные о <a %(sklib)s>Китайской библиотеке общественных наук</a>, собранные волонтером «w». Все еще требуется собрать сами файлы."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> — это компания, стоящая за DuXiu. <q>bpb9v</q> объясняет: «SuperStar Journals(超星期刊): Эти журналы можно читать по ссылкам, таким как https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, а оригинальный PDF-файл можно загрузить с https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC — это аббревиатура от 中国中医基础医学杂志 (на пиньинь). 220101 означает выпуск 1 в 2022 году.»"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Скопировано из теневой библиотеки <a %(shuge)s>«Тайваньская библиотека: книги в коллекции (2T)»</a>, волонтером «woz9ts». Кажется, это исходит с этих официальных сайтов <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Мы объединили метаданные из <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>Тайваньский специальный каталог — предварительный обзор.zip</a> и <a %(shuge_2)s>【Новое】Тайваньский специальный каталог.xlsx</a>. Мы <a %(member_codes)s>конвертировали файлы в форматы PDF</a>, но также сохранили <a %(member_codes_2)s>оригинальные .zip файлы</a> (поскольку не все файлы конвертировались корректно)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Классическая библиотека WenQu (文曲经典图书馆).</a> <q>bpb9v</q> объясняет: «Этот сайт сейчас недоступен, потому что кто-то (возможно, продавцы книг) собрал слишком много данных за короткое время. Здесь около 80 тыс. PDF-файлов и 4 тыс. epub (и несколько mobi) файлов. Все pdf-файлы находятся на официальном сайте, следовательно, сейчас они недоступны. Но файлы epub хранятся на сервере Aliyun. Все они загружены.»"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Коллекции от волонтера <q>woz9ts</q>: <a %(a_program_think)s>программное мышление</a>, <a %(a_haodoo)s>haodoo</a> (дополнительные метаданные и код: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (от <a %(a_sikuquanshu)s>Dizhi(迪志)</a> на Тайване; в двух местах: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, Моя маленькая книжная лавка, my little bookroom — woz9ts: <q>Этот сайт в основном сосредоточен на распространении высококачественных файлов электронных книг, некоторые из которых верстаются самим владельцем. Владельца <a %(a_arrested)s>арестовали в 2019 году</a>, и кто-то собрал файлы, которые он делился.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Волонтер «woz9ts» объясняет: «万方新方志45616 — это важная коллекция. 方志 — это тип книги, содержащей историю, экономику, сельское хозяйство, географию, культуру и другие комментарии о городе или уезде. Эти книги составляются местным правительством каждые несколько десятилетий. XFZ означает 新 (новый) 方志. 万方 — это цифровая библиотека.» Данные кажутся собранными вместе из меньших PDF-файлов (см. './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), и создатель контента pdf кажется 'pdftk'. Все, похоже, было сгенерировано около 11 августа 2020 года. Имена файлов в duxiu_main2/万方新方志45616 сопоставлены с названиями Ванфан."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Связанные ссылки <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Более подробную информацию можно найти на страницах по <a %(duxiu)s>Набор данных Duxiu</a>, <a %(duxiu_2)s>Торренты Duxiu</a>, <a %(upload)s>Набор данных загрузки</a>, <a %(upload_2)s>Загрузка торрентов</a>, <a %(other_metadata)s>Прочие метаданные Набор данных</a>, <a %(other_metadata_2)s>Прочие метаданные Торренты</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Огромное спасибо всем волонтерам за их нелегкий труд. Конечно, поступления всегда продолжаются. Эта работа никогда не заканчивается."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Волонтер «М» из команды Архива Анны"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Обратите внимание, что подсчеты <q>записей</q> включают дубликаты: записи, которые имеют N различных кодов с тем же префиксом, подсчитываются N раз. В настоящее время невозможно получить число уникальных записей с заданным префиксом. Это также означает, что <q>записи</q> никогда не будут меньше <q>кодов</q>."

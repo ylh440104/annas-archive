@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sq\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Kërkesë e pavlefshme. Vizitoni %(websites)s."
@@ -3432,8 +3447,9 @@ msgstr "Vini re se kjo faqe interneti është vetëm një blog. Ne vetëm presim
 msgid "blog.index.heading"
 msgstr "Postime në blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Publikimet dhe fondet nga botimet e WorldCat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3447,101 +3463,139 @@ msgstr "Vendosja e 5,998,794 librave në IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Paralajmërim: ky postim në blog është deprecizuar. Kemi vendosur që IPFS ende nuk është gati për përdorim të gjerë. Ende do të lidhim me skedarët në IPFS nga Arkiva e Annës kur të jetë e mundur, por nuk do ta hostojmë më vetë, as nuk rekomandojmë të tjerët të pasqyrojnë duke përdorur IPFS. Ju lutemi shikoni faqen tonë të Torrenteve nëse dëshironi të ndihmoni në ruajtjen e koleksionit tonë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>TL;DR:</strong> ne po publikojmë të dhëna për botimet dhe mbajtjet për dhjetëra miliona regjistrime metadata të WorldCat, që përfaqësojnë pothuajse të gjitha ISBN-të e regjistruara në WorldCat. Ky publikim përfshin të dhëna për ~20 milionë libra që besojmë se mbahen në një numër të vogël institucionimesh në mbarë botën dhe që ende nuk janë në Arkivin e Annës.<br> <br> Tani kemi listën tonë të LIBRAVE TË RRALlË për t’i arkivuar dhe për t’u siguruar që ata të ruhen përgjithmonë. Ky publikim është i disponueshëm si një <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Prapavija"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arkivi i Annës është në një mision për të ruajtur gjuhën e shkruar të njerëzimit. Ndërsa ka 53 milionë libra të shpërndarë në torrentet tona në mbarë globin, ne sapo kemi filluar të marrim përgjigje për pyetjet kryesore:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Sa libra janë botuar ndonjëherë?<br> 2. Çfarë përqindje e librave të botuar janë ruajtur në arkiv?<br> 3. Cilat libra duhet të investojmë kohë dhe përpjekje për t'i ruajtur së pari?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Në tetor 2023, ne publikuam <a %(blog)s>1.3 miliardë WorldCat scrape</a>, që përfshinte metadata për pothuajse të gjithë librat e regjistruar në WorldCat. Kjo scrape na dha përgjigjen për pyetjen e parë. Më pas organizuam <a %(blog_2)s>konkurrenca për shkencën e të dhënave dhe vizualizimin</a>, që na ndihmuan të kuptojmë të dytën (ne kemi rreth 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Ndërkohë që dataset-i i WorldCat ka 1.3 miliardë regjistrime metadata, i mungon informacioni rreth botimeve dhe fonderimeve. Të dhënat e fonderimeve na tregojnë sa biblioteka në mbarë botën zotërojnë një kopje të një libri të caktuar, dhe më e rëndësishmja, ku ndodhen librat. Informacioni i botimeve gjithashtu është i dobishëm sepse na lejon të eliminojmë regjistrimet që i përkasin të njëjtës vepër themelore. Botimet dhe të dhënat e mbajtjeve janë në fokus të këtij publikimi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Duke kombinuar metadata-t e mëparshme të WorldCat me informacionin e ri të mbajtjeve, më në fund mund të krijojmë një listë të LIBRAVE TË RRALlË për t'i arkivuar dhe ruajtur!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Përshkrimi Teknik"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Scrape i mëparshëm i WorldCat përmban regjistrime të hollësishme metadata nga qindra miliona libra individuale, të indeksuar nga \"numri OCLC.\" Që nga viti 2023, WorldCat u bë ndjeshëm më i mbrojtur kundrejt qasjes masive dhe scraping-ut - tani përdorin CloudFlare në të gjitha faqet dhe pikat e API-së. Ndërkohë që kjo e bëri më të vështirë detyrat tona, nuk u dekurajuam! Thjesht kishim nevojë për një mënyrë për të filtruar dhe prioritarizuar listën e numrave OCLC përpara se të scrapenim me kujdes regjistrimet e botimeve dhe fondimeve."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Fillimisht, kufizuam scrape në regjistrime me një ISBN të përcaktuar. Ndërsa kjo përjashton librat e botuar para adoptimit të ISBN-ve në vitet 1970, redukton hapësirën e kërkimit nga 1.3 miliardë në një më realiste 170 milionë regjistrime."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Pikat e API-së për të dhënat e mbajtjeve në WorldCat mund të pyesen për “një botim” ose “të gjitha botimet.” Meqë na intereson më shumë për veprat e rralla (dhe më pak për botimet individuale të asaj vepre), mbledhja e të dhënave të mbajtjeve për “të gjitha botimet” është e mjaftueshme. Mund të përdorim gjithashtu të dhëna mbi cilat numra OCLC përfaqësojnë botime të së njëjtës vepër, ose “grupe botimesh,” për të reduktuar më tej numrin e kërkesave. Duhet vetëm të bëjmë një kërkesë për të dhënat e mbajtjeve nga një anëtar i një grupi botimesh, me parametrin \"të gjitha botimet\" të vendosur."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Filluam duke scrapen endpointin <code>search_editions</code> për të zbuluar këto grupe botimesh. Kjo korrespondon me informacionin në https://search.worldcat.org/formats-editions/{oclc_number}. Mblodhëm të dhëna botimesh nga 71 milionë numra OCLC përpara se endpointi të bëhej shumë i mbrojtur për të scrapuar në mënyrë efikase. Endpointi <code>search_editions</code> ktheu informacion në formatin <code>briefRecords</code> që kemi parë më parë, me një hyrje për secilin anëtar të grupit të botimeve. Këto regjistrime janë në publikimin me linja që përmbajnë <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Grupet e botimeve që zbuluam na lejuan të zvogëlojmë në mënyrë të konsiderueshme numrin e kërkesave për mbajtje, por kjo ishte e paplotë. Na nevojitej një mënyrë e re për të doppjinar numrat OCLC që përfaqësonin të njëjtën vepër."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Pas eksplorimit të scrape-it fillestar të WorldCat më shumë, ne krijuam një metodë bazuar në ISBN. Është e rëndësishme të theksohet se një regjistrim individual në WorldCat mund të listojë disa ISBN, dhe një ISBN i vetëm mund të lidhet me shumë regjistrime në WorldCat me numra të ndryshëm OCLC. Ndonjëherë, regjistrimet në WorldCat me të njëjtën ISBN përfaqësojnë libra dukshëm të ndryshëm (me titull, autor, etj). Për të bërë sens të këtij informacioni të dubluar dhe mbivendosur, krijuam një hartë nga ISBN në numrat OCLC, më pas kolapsuam të gjitha regjistrimet me të njëjtin ISBN dhe tituj të ngjashëm, të përcaktuar nga ngjashmëria Levenshtein prej >80%%. Kjo na lejon të zgjedhim një numër OCLC për të scrapuar për çdo çift ISBN-titull. Ne zvogëluam më tej listën e informacionit të mbajtjeve për të scrapuar bazuar në grupet e zbuluara më parë të botimeve (numrat OCLC brenda të njëjtit grup botimesh u kolapsuan) dhe bazuar në fushën \"formate të tjera\" që ishte e pranishme në disa regjistrime nga scrape fillestare e WorldCat. Filluam scrapin e mbajtjeve me një listë prej 70 milionë regjistrimesh, nga 170 milionë fillestare."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Endpointi i parë që scrapeinit ishte endpointi “search_holdings_summary.” Këto kërkesa i kryem me parametrin “të gjitha botimet” të vendosur. Kjo kthente informacion mbi numrin e mbajtjeve dhe botimeve për një numër OCLC. Këto regjistrime janë në publikimin me tipin <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Endpointi i përmbledhjes na dha numrin total të bibliotekave që mbajnë një kopje të librit, që na lejon të prioritarizojmë kërkesat e endpointit aktual për mbajtjet për librat e rrallë. Më pas kërkuam në endpointin <code>search_holdings</code>, që kthen informacion mbi bibliotekat që mbajnë secilin libër. Këto regjistrime janë në publikimin me tipin <code>search_holdings_all_editions_response</code>. Lista e mbajtjeve përkon me ID-të e bibliotekave, të cilat janë specifikuar në regjistrimet <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Ne u përqendruam në kërkimin e endpointit <code>search_holdings</code> për librat që mbahen fillimisht në dhjetë ose më pak biblioteka. Për shkak të kufizimeve në endpointin e mbajtjeve, shumica e përgjigjeve ishin të kufizuara në dhjetë rezultatet e para, por kjo nuk ka rëndësi për qëllimin tonë të identifikimit të librave të rrallë. Më shumë rezultate mund të sigurohen duke ndryshuar parametrat e vendndodhjes në kërkesë, nëse është e nevojshme. Herë pas here, të dy endpointet e mbajtjeve jepnin informacion shumë të ndryshëm për numrin \"totalHoldingCount.\" Ne re-scrapenim njërin ose të dy endpointet kur kjo ndodhte dhe ishim në gjendje të përmirësonim shumicën e regjistrimeve me numërime ndjeshëm të ndryshme."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Regjistrimet me tipin <code>search_holdings_all_editions_response_type</code> korrespondojnë me cilësinë e përgjigjes së endpointit <code>search_holdings</code>. Regjistrimet <code>general</code> janë më të plotat, ndërsa regjistrimet <code>syndicated</code> kufizohen në një grup bibliotekash “theksuara”. <code>null</code> korrespondon me regjistrimet e mbledhura përpara se endpointi të kufizohej dhe mund të supozohet të jenë <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Në total, ky publikim përmban informacion mbi numërimin e mbajtjeve për 71 milionë numra OCLC, dhe informacion mbi mbajtjet për 50 milionë numra OCLC, duke përfaqësuar shumicën e librave të mbajtur në dhjetë ose më pak biblioteka."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikimi i librave të rrallë"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Ndërsa kemi të dhëna mbi numrin e zotërimeve dhe vendndodhjet për dhjetëra miliona numra OCLC/ISBN, identifikimi i librave vërtetë të rrallë nuk është aq i thjeshtë sa të klasifikosh artikujt më të rrallë të përmbajtjes. Baza e të dhënave OCLC përmban një numër të madh të të dhënave të paplota, të pasakta dhe të dyfishta që e bëjnë këtë detyrë të vështirë. Për të identifikuar libra të rrallë me cilësi të lartë, kemi përdorur heuristika të mëposhtme. Përdorëm ISBN si çelës parësor në këtë analizë për të bërë krahasime të lehta ndërmjet koleksioneve të tjera të metadata-ve në Arkivi i Anës."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Merrni të gjitha numrat OCLC ku të dy pikat e skajit të zotërimit dhanë një “totalHoldingCount” të <em>X</em>, ku <em>X</em> është më së shumti dhjetë. Kjo filtron për të dhëna të një cilësie më të lartë me informacion zotërimi të përputhshëm që ka të ngjarë të jetë i vërtetë në një bibliotekë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Nga 8 milionë numra OCLC ku të dy pikat e skajit kthyen një “totalHoldingCount” prej 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% janë kategoria 1<br>\n"
+"      * <strong>Vetëm 1.8%% e të dhënave të kategorisë 1 gjenden në Arkivi i Anës!</strong><br>\n"
+"  * 6%% janë kategoria 2<br>\n"
+"      * <strong>Vetëm 2.3%% e të dhënave të kategorisë 2 gjenden në Arkivi i Anës!</strong><br>\n"
+"  * 35%% janë kategoria 3 — mund të jenë libra të rrallë me rezultate të rreme pozitive<br>\n"
+"      * <strong>4.8%% e të dhënave të kategorisë 3 janë në Arkivi i Anës, më e lartë se kategoritë tjera.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Këtë mund ta përsërisim për secilin diapazon të numrit të zotërimeve për të marrë një listë të renditur të librave të rrallë."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Ku mbahen librat e rrallë?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Mund ta shikojmë listën e librave të rrallë për të identifikuar ku mbahen ata, si dhe ndonjë përbashkësi mes tyre. Për librat e kategorisë 1 që mbahen vetëm në një bibliotekë, bibliotekat më të zakonshme janë:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Do të vëreni shumë biblioteka kombëtare dhe akademike në këtë listë. Shumë nga \"librat e rrallë\" janë teza doktorale, të cilat kërkohet të kenë një ISBN në disa vende, si <a %(intra_kth_se)s>Suedi</a>. Ndërsa është e rëndësishme t'i ruajmë, bibliotekat kombëtare shpesh bëjnë një punë të mirë duke i bërë tezat doktorale të disponueshme falas. Do të na duhet një filtrimi më i mirë për të gjetur librat më të mirë për t’i shtuar në Arkivi i Anës."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Drejtimet e ardhshme"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Ne kemi përfunduar punën e vështirë për të mbledhur dhe organizuar këtë dataset, por analiza vetëm ka filluar. Na duhet më shumë punë për të gjetur libra vërtetë të rrallë. Pra, shkarkoni <a %(worldcat)s>torrentin</a>, e hidhni atë në një bazë të dhënash dhe na ndihmoni! Do të japim anëtarësim të përjetshëm për projektet më të mira. Në perspektivën afatgjatë, po imagjinojmë një përpjekje për të skanuar libra të rrallë për t'i ruajtur ata përgjithmonë (dhe ka të ngjarë të ofrojmë shpërblime monetare për këtë). Qëndroni të informuar."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Faleminderit"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Edhe një herë, ekipit të OCLC. Ju keni krijuar një nga koleksionet e metadata-ve më të mëdha dhe më të vlefshme. Me përpjekjet tona të përbashkëta, mund të sigurojmë që këto libra të ruhen përgjithmonë. Nëse dikush me njohuri më të thella të WorldCat ka komente mbi metodat ose interpretimin tonë të këtij ose të tjerë <a %(oclc)s>datasetesh</a>, ju lutemi na kontaktoni."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7849,3 +7903,238 @@ msgstr "Tjetër"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Biblioteka më e madhe në botë me burim të hapur dhe të dhëna të hapura.<br>⭐️ Pasqyron Scihub, Libgen, Zlib, dhe më shumë."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Ruajtja e të dhënave nga Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Ne përfunduam publikimin në kinezisht"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>TL;DR:</strong> Më në fund përfunduam publikimin në kinezisht që e filluam 2 vite më parë. Ne shqyrtojmë të gjithë punën e përfshirë.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Jemi të lumtur të njoftojmë se publikimi në kinezisht, të cilin e <a %(blog)s>filluam</a> 2 vite më parë (këtë muaj), është më në fund i përfunduar. Pas shumë pune nga grupi ynë i vullnetarëve kinezë, më në fund arritëm të publikojmë dhe të integrojmë DuXiu dhe koleksionet tjera kineze. Dëshirojmë të japim një pasqyrë të shpejtë të nënkoleksioneve të ndryshme dhe të punës së përfshirë."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Nxjerrje nga <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetikisht <q>ai rit i-books</q>; airitibooks.com), nga vullnetari <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> është një koleksion librash të lashtë. <q>bpb9v</q> shpjegon: “1. CADAL ka dy faza ndërtimi, e para (një milion libra të dixhitalizuar) nga 2001 deri 2006 dhe e dyta (1.5 milion libra të dixhitalizuar) nga 2007 deri 2012. Biblioteka, lidhja e shkarkimit të së cilës u dërgua nga 'woz9ts' më parë, është nga faza e parë. <br>2. Kjo bibliotekë është shkarkuar para vitit 2016, nga dikush me emrin 'h'. Ata shfrytëzuan disa boshllëqe për të shkarkuar. Lidhjen më të hershme që gjeta për këtë bibliotekë u postua në prill 2015.<br>3. Në këtë bibliotekë ka më shumë se 600,000 skedarë, rreth gjysma e tyre janë libra ose revista, gjysma tjetër janë dokumente. Nuk duket se ka një mënyrë për t'i ndarë ato sipas ID.<br>4. Kam dëgjuar që 'h' ndau disa skedarë të shkarkuar nga faza e dytë në 2021, por nuk kam gjetur asnjë burim tjetër informacioni për këtë. Përveç kësaj, gjeta një dosje të quajtur <REDACTED> në disku im cloud, e cila përmban shumë libra Duxiu, por nuk e di se nga vjen.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Nga vullnetari ynë <q>cgiym</q>, tekste nga burime të ndryshme (të përfaqësuara si nën-dosje), përfshirë nga <a %(a_href)s>China Machine Press</a> (një botues i madh kinez)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Nxjerrje e librave rreth arkitekturës kineze, nga vullnetari <q>cm</q>: <q>E mora duke shfrytëzuar një dobësi të rrjetit në shtëpinë botuese, por ai boshllëk është mbyllur që atëherë</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Nxjerrje nga <a %(dedao)s>Biblioteka e Librave të Platformës së Kinës</a>, nga vullnetari “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "Torrenta dhe <a %(member_codes)s>shtegun e skedarëve</a> të DuXiu përmbajnë skedarët PDF të cilët janë konvertuar nga skedarët origjinalë ZIP. Një pjesë e këtij konvertimi është bërë duke përdorur mjetin tonë <a %(annas_archive)s>pdgconvert</a>, i cili është adaptuar nga kodi i vullnetarëve. Skedarët që ishin tashmë në format të përshtatshëm (si PDF, EPUB ose DJVU) janë përfshirë në nënkoleksione “ngarkimi” të ndryshme <a %(upload)s>torrenta</a>, <a %(upload_2)s>përshkrimet e grupeve të të dhënave</a> dhe <a %(member_codes_2)s>shtegun e skedarëve</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubs, drejtpërdrejt nga DuXiu, mbledhur nga vullnetari <q>w</q>. Vetëm librat e fundit të DuXiu janë të disponueshëm drejtpërdrejt përmes ebooks, kështu që shumica e tyre duhet të jenë të fundit."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Më shumë skedarë DuXiu në formatin “TS*” (skedarë më të rinj), të nxjerrë nga vullnetari “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Vullnetari “woz9ts” shpjegon: “国学大师资源库 është <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Ky website ka një koleksion të mirë të librave të lashtë. Ai ka lëshuar shumë versione të lexuesve lokalë të librave (me metadata të koduar dhe baza të dhënash me tekst të plotë). Kam gjetur një mënyrë për të nxjerrë çelësin dhe dekriptuar bazat e të dhënave. Koleksioni im \"gxds\" mbulon dosjen 国学大师资源库/软件.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Scrape nga <a %(huafuzhi)s>huafuzhi.com</a>, nga vullnetari “w”. Kryesisht i publikuar nga <a %(epub_c_textilep)s>c-textilep</a> (China Textile Publishing)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Scrape nga <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>, nga vullnetari “bl”. Vullnetari “bpb9v” shenon: “Mendoj se komuniteti privat në Guoxuedashi e ka scrapatur këtë më parë. Pashë një koleksion në <a %(xy980)s>faqen e shitësit të librit</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Arkivat gjyqësore të përzgjedhura të Longquan</a>, ofruar nga vullnetari <q>c</q>. Disa metadata janë të disponueshme në <a %(a_meta)s>indeksi për arkivat Longquan.xls</a>, dhe më shumë informacion në <a %(a_info)s>udhëzimet.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Scrape nga <a %(ptpress_com)s>Posts & Telecom Press</a> nga vullnetari “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Scrape nga <a %(sciencereading)s>ScienceReading</a>, nga vullnetarët “qp”, “w”, dhe “ma”. “qp” shpjegon: “Në Gusht 2024, ishte një dobësi e paprecedentë në website. Ne organizuam rreth 30 persona për ta crawl it."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Librat e lashtë nga <a %(library_sh)s>Biblioteka e Shangait</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Scrape nga <a %(zjjd)s>ZJJD.cn</a>, nga vullnetari “w”. Më shumë info: <a %(jcxzwsx)s>[1]</a>. Shumë libra janë vetëm një version parapamje dhe për këtë arsye kanë vetëm metadata. “w” dekriptoi shtesën \".zjjd\" në \".pdf\", duke përdorur fjalëkalimin AES <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Koleksionet e kombinuara të <a %(a_href)s>shuge.org</a> nga vullnetarët <q>cgiym</q> dhe <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Scrape nga <a %(shukui)s>Shukui.net</a>, një bibliotekë hije kineze me një <a %(zhuanlan_zhihu)s>mënyrë të veçantë</a> të shpërndarjes dhe enkriptimit të skedarëve. Ne spekulojmë se faqa e dekriptimit <a %(web_jyjl)s>jyjl.org</a> menaxhohet nga i njëjti person, por mbahet e ndarë për të shmangur problemet ligjore. Ne arritëm të marrim “bibliotekën dytësore” të tyre (CDL, Bibliotekë Digjitale Kineze, 中国数字图书馆, ndërtuar nga Biblioteka Kombëtare e Kinës). “Biblioteka parësore” mbetet ende për t'u bërë, megjithëse duket se ka mbivendosje të rëndësishme me koleksionin tonë ekzistues “DuXiu”.<br> <br>Vullnetari “bpb9v” shpjegon: “Ata kurrë nuk e përmendën emrin e plotë të kësaj biblioteke por \"中数\". Supozoj se i referohet \"中国数字图书馆(Biblioteka Digjitale Kineze, CDL)\". Kjo bibliotekë është ndërtuar nga një kompani që i përket bibliotekës kombëtare. Ndonjëherë quhet \"中数书屋(Dhoma e Librave CDL)\".”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklibrat"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Grumbullimi i metadatave nga <a %(sklib)s>Biblioteka e Shkencës Sociale të Kinës</a>, nga vullnetari \"w\". Dikush ende duhet të mbledhë skedarët e vërtetë."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> është kompania pas DuXiu. <q>bpb9v</q> shpjegon: “Revistat SuperStar(超星期刊): Këto revista mund të lexohen në lidhje si https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html dhe skedari origjinal PDF mund të shkarkohet në https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC është shkurtesa e 中国中医基础医学杂志(në Pinyin). 220101 do të thotë numri 1 në 2022.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Grumbullim i një biblioteke hije <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, nga vullnetari “woz9ts”. Duket se vjen nga këto faqe zyrtare <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Ne kombinuam metadatat nga <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> dhe <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Ne <a %(member_codes)s>konvertuam skedarët në PDF</a> por gjithashtu ruajtëm edhe <a %(member_codes_2)s>skedarët origjinalë .zip</a> (duke qenë se disa nuk u konvertuan si duhet)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Biblioteka Klasike WenQu(文曲经典图书馆).</a> <q>bpb9v</q> shpjegon: “Kjo faqe është e paaksesueshme tani, sepse dikush (ndoshta shitësit e librave) ka mbledhur shumë të dhëna në një kohë të shkurtër. Ka rreth 80k skedarë PDF dhe 4k EPUB (dhe disa Mobi) skedarë. Të gjitha skedarët pdf janë në faqen zyrtare ndaj janë të paaccessueshëm tani. Por skedarët EPUB janë ruajtur në serverin Aliyun. Të gjitha janë ngarkuar.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Koleksionet nga vullnetari <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata shtesë dhe kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (nga <a %(a_sikuquanshu)s>Dizhi(迪志)</a> në Tajvan; në dy vende: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, dhoma ime e vogël e librave — woz9ts: <q>Kjo faqe kryesisht fokusohej në ndarjen e skedarëve të librave elektronikë me cilësi të lartë, disa prej të cilëve janë të shtypur nga vetë pronari. Pronari u <a %(a_arrested)s>arrestua në 2019</a>, dhe dikush bëri një koleksion të skedarëve që ai ndau.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Vullnetari “woz9ts” shpjegon: “万方新方志45616 është një koleksion i rëndësishëm. 方志 është një lloj libri që përmban histori, ekonomi, bujqësi, gjeografi, kulturë dhe komente të tjera rreth një qyteti/rrethi. Këto përpilohen çdo disa dekada nga qeveria lokale. XFZ do të thotë 新 (i ri) 方志. 万方 është një bibliotekë digjitale.” Të dhënat duket të jenë përpunuar nga PDF më të vogla (shih './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), dhe krijuesi i përmbajtjes së pdf duket të jetë 'pdftk'. Të gjitha duken të jenë krijuar rreth 11 gusht 2020. Emrat e skedarëve në duxiu_main2/万方新方志45616 përputhen me titujt e Wanfang."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Lidhjet e lidhura <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Më shumë informacion mund të gjendet në faqet për <a %(duxiu)s> Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Ngarkoni Dataset</a>, <a %(upload_2)s>Ngarkoni Torrents</a>, <a %(other_metadata)s>Metadata të tjera Dataset</a>, <a %(other_metadata_2)s>Metadata të tjera Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Faleminderit shumë të gjithë vullnetarëve për punën e tyre të palodhur. Sigurisht, gjithmonë ka më shumë që vjen. Kjo punë nuk përfundon kurrë."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna dhe ekipi (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Vullnetari “M” i ekipit të Arkivit të Annës"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Vini re se <q>regjistrat</q> përfshijnë dublikatë: regjistrat që kanë N kode të ndryshme me të njëjtin parashtesë, numërohen N herë të ndryshme. Aktualisht nuk është e mundur të merren numrat e regjistrave unikë duke dhënë një parashtesë. Kjo gjithashtu do të thotë se <q>regjistrat</q> kurrë nuk do të jenë më të vegjël se <q>kodet</q>."

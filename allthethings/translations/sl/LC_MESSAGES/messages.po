@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Neveljavna zahteva. Obišči %(websites)s."
 
@@ -3205,8 +3220,9 @@ msgstr "Upoštevajte, da je ta spletna stran le blog. Tukaj gostimo le svoje bes
 msgid "blog.index.heading"
 msgstr "Objave na blogu"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Izidaje izvodov in zalog Worldcata"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3220,101 +3236,139 @@ msgstr "Postavljanje 5.998.794 knjig na IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Opozorilo: ta objava na blogu je zastarela. Odločili smo se, da IPFS še ni pripravljen za glavni čas. Še vedno bomo povezovali datoteke na IPFS iz Anninega arhiva, ko bo mogoče, vendar jih ne bomo več gostili sami, niti ne priporočamo drugim, da zrcalijo z uporabo IPFS. Prosimo, oglejte si našo stran Torrents, če želite pomagati pri ohranjanju naše zbirke."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>Kratek povzetek:</strong> Izpuščamo podatke o izvodih in zalogah za več deset milijonov zapisov metapodatkov WorldCat, ki predstavljajo skoraj vse ISBN-je zapisane v WorldCatu. Ta izdaja vključuje podatke o ~20M knjig, za katere verjamemo, da so na voljo v majhnem številu institucij po svetu in še niso v Anninem Arhivu.<br> <br> Zdaj imamo svoj seznam redkih knjig, ki jih moramo arhivirati in zagotoviti njihovo ohranitev za večnost. Ta izdaja je na voljo kot <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Ozadje"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Annin Arhiv je na misiji za ohranjanje človeškega pisnega jezika. Medtem ko je v naših torrentih po svetu razdeljenih 53M knjig, šele začenjamo dobivati odgovore na ključna vprašanja:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Koliko knjig je bilo kdaj izdano?<br> 2. Kolikšen odstotek izdanih knjig je bil ohranjen v arhivu?<br> 3. V katere knjige bi morali najprej vložiti čas in trud, da jih ohranimo?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Oktobra 2023 smo izdali <a %(blog)s>1,3 milijarde WorldCat podatkov</a>, ki vključujejo metapodatke o skoraj vseh knjigah, zapisanih v WorldCatu. Ti podatki so nam dali odgovor na prvo vprašanje. Nato smo gostili <a %(blog_2)s>tekmovanja v podatkovni znanosti in vizualizaciji</a>, ki so nam pomagala razumeti drugo (imamo približno 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Medtem ko ima nabor podatkov WorldCat 1,3 milijarde metapodatkovnih zapisov, manjkajo informacije o izvodih in zalogah. Podatki o zalogah nam povedo, koliko knjižnic po svetu hrani kopijo določene knjige, in najpomembneje, kje se knjige nahajajo. Informacije o izvodih so prav tako koristne, saj nam omogočajo deduplikacijo zapisov, ki pripadajo istemu temeljnemu delu. Izvodi in zaloge podatkov so osrednji del te izdaje."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "S kombinacijo prejšnjih metapodatkov WorldCat z novimi informacijami o zalogah lahko končno ustvarimo seznam redkih knjig, ki jih je treba arhivirati in ohraniti!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Tehnični opis"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Prej izdani WorldCat podatki vsebujejo podrobne metapodatkovne zapise iz stotin milijonov posameznih knjig, indeksiranih po njihovem \"OCLC številu\". Od leta 2023 je WorldCat postal občutno bolj zaščiten proti množičnemu dostopu in zbiranju podatkov – zdaj uporabljajo CloudFlare na vseh straneh in API končnih točkah. Kljub temu smo nadaljevali z delom! Preprosto smo morali poiskati način za filtriranje in prioritizacijo seznama OCLC številk, preden skrbno pridobimo zapise o izvodih in zalogah."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Najprej smo omejili zbiranje podatkov na zapise z določenim ISBN. Čeprav to izključuje knjige, izdane pred sprejetjem ISBN v 1970-ih, to zmanjša iskalni prostor iz 1,3 milijarde na bolj realističnih 170 milijonov zapisov."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "API končne točke za podatke o zalogah v WorldCatu omogočajo poizvedovanje za »en izvod« ali »vse izvode«. Ker nas najbolj zanimajo redka dela (in manj posamezni izvodi tega dela), je dovolj, da zberemo podatke o zalogah za »vse izvode«. Prav tako lahko uporabimo podatke o tem, katera OCLC številka predstavlja izvode istega dela, ali »grozde izvodov«, da še dodatno zmanjšamo število poizvedb. Poizvedbo za podatke o zalogah moramo izvesti le za enega člana grozda izvodov, pri čemer imamo nastavljen parameter \"vse izvode\"."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Začeli smo z zbiranjem podatkov s končne točke <code>search_editions</code>, da bi odkrili te grozde izvodov. To ustreza informacijam na spletnem naslovu https://search.worldcat.org/formats-editions/{oclc_number}. Podatke o izvodih smo zbrali iz 71 milijonov OCLC številk, preden je končna točka postala prezahtevna za učinkovito zbiranje. Končna točka <code>search_editions</code> je vrnila informacije v formatu <code>briefRecords</code>, ki smo ga že poznali, z enim vnosom za vsakega člana grozda izvodov. Ti zapisi so v izdaji z vrsticami, ki vsebujejo <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Odkriti grozdi izvodov so nam omogočili znatno zmanjšanje števila poizvedb o zalogah, a je bilo to nepopolno. Potrebovali smo nov način za deduplikacijo OCLC številk, ki predstavljajo isto delo."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Po nadaljnjem raziskovanju začetnega zbiranja podatkov WorldCat smo razvili metodo, ki temelji na ISBN. Pomembno je poudariti, da lahko en zapis WorldCat vsebuje več ISBN-jev, in en sam ISBN je lahko povezan z več WorldCAT zapisi z različnimi OCLC številkami. Včasih zapisi WorldCat z enakim ISBN predstavljajo očitno različne knjige (glede na naslov, avtorja itd.). Da bi razumeli to podvojeno in prekrivajočo se informacijo, smo ustvarili zemljevid od ISBN-ja do OCLC številk, nato pa združili vse zapise z enakim ISBN-jem in podobnimi naslovi, določenimi z Levenshteinovo podobnostjo >80%%. To nam je omogočilo, da izberemo eno OCLC številko za zapis vsakega para ISBN-naslov. Seznam informacij o zalogah, ki smo jih zbrali, smo še dodatno zmanjšali na podlagi prej odkritega grozda izvodov (OCLC številke znotraj istega grozda izvodov so bile združene) in na podlagi polja \"drugi formati\", ki je bilo prisotno v nekaterih zapisih iz prvotnega zbiranja podatkov WorldCat. Začeli smo z zbiranjem podatkov o informacijah o zalogah s seznamom 70 milijonov zapisov, iz začetnih 170 milijonov."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Prva končna točka, ki smo jo zbrali, je bila končna točka \"search_holdings_summary\". Te poizvedbe smo izvedli z nastavitvijo parametra \"vse izvode\". To je dalo informacije o številu zalog in izvodov za OCLC številko. Ti zapisi so v izdaji z vrsto <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Povzetna končna točka nam je dala skupaj število knjižnic, ki hranijo kopijo knjige, kar nam je omogočilo prednostno obravnavo poizvedb dejanske končne točke zalog za redke knjige. Nato smo poizvedovali končno točko <code>search_holdings</code>, ki vrača informacije o knjižnicah, ki hranijo vsako knjigo. Ti zapisi so v izdaji z vrsto <code>search_holdings_all_editions_response</code>. Seznam zalog ustreza ID-jem knjižnic, ki so specificirani v zapisih <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Osredotočili smo se na poizvedovanje končne točke <code>search_holdings</code> za knjige, ki jih hranijo najprej deset ali manj knjižnic. Zaradi omejitev končne točke zalog je bilo večina odgovorov omejena na prvih deset rezultatov, vendar je to manj pomembno za naš cilj prepoznavanja redkih knjig. Več rezultatov je mogoče pridobiti z uporabo različnih lokacijskih parametrov v poizvedbi, če je potrebno. Občasno sta dva končna točka zalog dala popolnoma različne informacije za številko »totalHoldingCount«. Ponovno smo pridobili enega ali oba končna točki, ko se je to zgodilo, in smo lahko izboljšali večino zapisov s očitno drugačnimi številkami."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Zapisov z vrsto <code>search_holdings_all_editions_response_type</code> ustrezajo kakovosti odgovora končne točke <code>search_holdings</code>. <code>general</code> zapisi so najpopolnejši, medtem ko so <code>syndicated</code> zapisi omejeni na niz \"izpostavljenih\" knjižnic. <code>null</code> ustreza zapisom, zbranim, preden je bila končna točka omejena, in jih lahko smatramo za <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "V tej izdaji so skupaj podatki o številu zalog za 71 milijonov OCLC številk in informacije o zalogah za 50 milijonov OCLC številk, kar predstavlja večino knjig, ki jih hranijo deset ali manj knjižnic."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Identifikacija redkih knjig"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Čeprav imamo število izvodov in lokacije za desetine milijonov številk OCLC/ISBN, identifikacija resnično redkih knjig ni tako preprosta, kot bi bilo razvrščanje po najmanj pogosto imetih predmetih. Baza podatkov OCLC vsebuje veliko število nepopolnih, netočnih in podvojenih zapisov, kar to nalogo otežuje. Za identifikacijo visokokakovostnih redkih knjig smo uporabili naslednje heuristike. ISBN smo uporabili kot primarni ključ v tej analizi, da omogočimo enostavne primerjave med drugimi zbirkami podatkov Aninega Arhiva."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Upoštevajte vse številke OCLC, kjer sta obe končni točki dala \"totalHoldingCount\" <em>X</em>, kjer je <em>X</em> največ deset. To filtrira višjekakovostne zapise s skladnimi informacijami o hrambi, ki verjetno dejansko obstajajo v knjižnici."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Izmed 8M številk OCLC, kjer sta obe končni točki vrnili \"totalHoldingCount\" 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% je stopnje 1<br>\n"
+"   * <strong>Samo 1.8%% zapisov stopnje 1 je vsebovanih v Aninem Arhivu!</strong><br>\n"
+"  * 6%% je stopnje 2<br>\n"
+"   * <strong>Samo 2.3%% zapisov stopnje 2 je vsebovanih v Aninem Arhivu!</strong><br>\n"
+"  * 35%% je stopnje 3 — lahko so napačno označene kot redke knjige<br>\n"
+"   * <strong>4.8%% zapisov stopnje 3 je v Aninem Arhivu, kar je več kot v drugih kategorijah.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "To lahko ponovimo za vsak obseg števila hranjenih knjig, da dobimo urejen seznam redkih knjig."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Kje so hranjene redke knjige?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Lahko si ogledamo seznam redkih knjig, da ugotovimo, kje so hranjene, ter kakšne so skupne značilnosti med njimi. Za knjige stopnje 1, ki so hranjene le v eni knjižnici, so najpogostejše knjižnice:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Na tem seznamu boste opazili veliko nacionalnih in akademskih knjižnic. Veliko \"redkih knjig\" so doktorske disertacije, ki morajo v nekaterih državah, kot je <a %(intra_kth_se)s>Švedska</a>, imeti ISBN. Čeprav je njihovo ohranitev pomembno, se nacionalne knjižnice običajno dobro potrudijo, da so doktorske disertacije prosto dostopne. Potrebujemo nadaljnje filtriranje, da najdemo najboljše knjige za prioritizirano dodajanje v Anin Arhiv."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Prihodnje smernice"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Zaključili smo težko delo zbiranja in organiziranja tega podatkovnega niza, vendar se analiza šele začenja. Potrebujemo več dela, da bi našli resnično redke knjige. Zato prenesite <a %(worldcat)s>torrent</a>, ga naložite v bazo podatkov in nam pomagajte! Za najboljše projekte bomo podarili dosmrtno članstvo. Na daljši rok si predstavljamo prizadevanje za skeniranje redkih knjig, da bi bile ohranjene za vedno (in verjetno bomo imeli denarne nagrade za to). Ostanite na tekočem."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Hvala"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Še enkrat hvala ekipi OCLC. Ustvarili ste eno največjih in najbolj dragocenih zbirk metadata. S skupnimi prizadevanji lahko zagotovimo, da bodo te knjige ohranjene za vedno. Če ima kdo z globljim znanjem o WorldCat pripombe na naše metode ali interpretacijo teh ali drugih <a %(oclc)s>Datasets</a>, naj nas kontaktira."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7401,3 +7455,238 @@ msgstr "Naslednji"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Največja svetovna odprtokodna in odprtopodatkovna knjižnica.<br>⭐️ Preslikava Scihub, Libgen, Zlib, in druge."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Varnostna kopija Spotifyja"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Dokončali smo kitajsko izdajo"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Na kratko:</strong> Končno smo zaključili kitajsko izdajo, ki smo jo začeli pred 2 leti. Oglejmo si vse delo, vključeno v to.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Z veseljem sporočamo, da je kitajska izdaja, ki smo jo <a %(blog)s>začeli</a> pred 2 leti (v tem mesecu), končno zaključena. Po veliko truda naše skupine kitajskih prostovoljcev nam je končno uspelo izdati in vključiti zbirke DuXiu in druge kitajske zbirke. Radi bi podali kratek pregled različnih podzbirk in dela, ki je bilo potrebno."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Pridobivanje <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetično <q>ai rit i-books</q>; airitibooks.com), prostovoljec <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> je zbirka starodavnih knjig. <q>bpb9v</q> pojasnjuje: “1. CADAL ima dve gradbeni stopnji, prva (en milijon digitaliziranih knjig) od 2001 do 2006 in druga (1,5 milijona digitaliziranih knjig) od 2007 do 2012. Knjižnica, katere povezavo za prenos je prej poslal \"woz9ts\", je iz prve stopnje.<br>2. Ta knjižnica je bila prenesena pred letom 2016, s strani nekoga z imenom \"h\". Izkoristili so nekaj ranljivosti za prenos. Najzgodnejša povezava, ki sem jo našel o tej knjižnici, je bila objavljena aprila 2015.<br>3. V tej knjižnici je več kot 600.000 datotek, približno polovica jih je knjig ali revij, druga polovica so dokumenti. Zdi se, da ni načina, da bi jih ločili po ID-ju.<br>4. Slišal sem, da je \"h\" delil nekaj datotek, prenesenih iz druge stopnje v letu 2021, vendar nisem našel nobenega drugega vira informacij za to. Poleg tega sem v svojem oblaku našel mapo z imenom <REDACTED>, ki vsebuje veliko knjig Duxiu, vendar ne vem, od kod prihaja.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Od našega prostovoljca <q>cgiym</q>, teksti iz različnih virov (predstavljeni kot podimeniki), vključno iz <a %(a_href)s>China Machine Press</a> (večji kitajski založnik)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Pridobivanje knjig o kitajski arhitekturi, prostovoljec <q>cm</q>: <q>Dobil sem jo z izkoriščanjem omrežne ranljivosti pri založbi, a je ta ranljivost že odpravljena.</q>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Pridobivanje <a %(dedao)s>Kitajske platforme knjižne knjižnice</a>, prostovoljec “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "Torrenti DuXiu <a %(duxiu)s>torrents</a> in <a %(member_codes)s>datotečne poti</a> vsebujejo datoteke PDF, ki so bile pretvorjene iz originalnih ZIP datotek. Del te pretvorbe je bil izveden z uporabo našega orodja <a %(annas_archive)s>pdgconvert</a>, ki je bilo prilagojeno iz kode s strani prostovoljcev. Datoteke, ki so že bile v ustreznem formatu (kot so PDF, EPUB ali DJVU), so bile vključene v različne “upload” <a %(upload)s>torrenti podzbirke</a>, <a %(upload_2)s>opise podatkovnih zbirk</a> in <a %(member_codes_2)s>datotečne poti</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epub-i, neposredno od DuXiu, zbrani s pomočjo prostovoljca <q>w</q>. Le zadnje knjige DuXiu so na voljo neposredno prek e-knjig, tako da mora biti večina teh nedavnih."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Več datotek DuXiu v formatu “TS*” (novejše datoteke), pridobljene s strani prostovoljca “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Prostovoljec »woz9ts« pojasnjuje: »国学大师资源库 je <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Ta spletna stran ima dobro zbirko starodavnih knjig. Objavili so številne različice lokalnih bralnikov knjig (s šifriranimi metadata in podatkovnimi bazami celotnega besedila). Našel sem način, kako pridobiti ključ in dešifrirati baze podatkov. Moja zbirka 'gxds' pokriva mapo 国学大师资源库/软件.«"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Scrape spletne strani <a %(huafuzhi)s>huafuzhi.com</a>, izvedeno s strani prostovoljca »w«. Glavni založnik je <a %(epub_c_textilep)s>c-textilep</a> (Kitajska tekstilna založba)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Scrape spletne strani <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Knjiga)</a>, izvedeno s strani prostovoljca »bl«. Prostovoljec »bpb9v« opaža: »Mislim, da je zasebna skupnost v Guoxuedashi to že prej čezela. Vidim zbirko na <a %(xy980)s>spletni strani prodajalca knjig</a>.«"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Izbrani sodni arhivi Longquan</a>, predloženi s strani prostovoljca <q>c</q>. Nekateri metadata so na voljo v <a %(a_meta)s>indeksu za arhive Longquan.xls</a>, več informacij pa v <a %(a_info)s>navodilo.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Scrape spletne strani <a %(ptpress_com)s>Posts & Telecom Press</a> izvedeno s strani prostovoljca »w«."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Scrape spletne strani <a %(sciencereading)s>ScienceReading</a>, izvedeno s strani prostovoljcev »qp«, »w« in »ma«. »qp« pojasnjuje: »Avgusta 2024 je prišlo do brezprecedenčne ranljivosti na spletni strani. Dogovorili smo se, da bo približno 30 ljudi zbiralo podatke z nje."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Starodavne knjige iz <a %(library_sh)s>Šanghajske knjižnice</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Scrape spletne strani <a %(zjjd)s>ZJJD.cn</a>, izvedeno s strani prostovoljca »w«. Več informacij: <a %(jcxzwsx)s>[1]</a>. Mnoge knjige so le v predogledni verziji in tako vsebujejo le metadata. »w« je dešifriral končnico \".zjjd\" v \".pdf\" z uporabo AES gesla <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Kombinirane zbirke s spletne strani <a %(a_href)s>shuge.org</a> s strani prostovoljcev <q>cgiym</q> in <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Scrape spletne strani <a %(shukui)s>Shukui.net</a>, ki je kitajska knjižnica v senci z <a %(zhuanlan_zhihu)s>posebnim načinom</a> razširjanja in šifriranja datotek. Sumimo, da je stran za dešifriranje <a %(web_jyjl)s>jyjl.org</a> upravlja ista oseba, a jo ohranjajo ločeno, da bi se izognili pravnim težavam. Uspeli smo pridobiti njihovo »sekundarno knjižnico« (CDL, Kitajska digitalna knjižnica, 中国数字图书馆, zgrajena s strani Kitajske nacionalne knjižnice). »Primarna knjižnica« ostaja nedokončana, čeprav se zdi, da ima pomembno prekrivanje z našo obstoječo zbirko »DuXiu«.<br> <br>Prostovoljec »bpb9v« pojasnjuje: »Nikoli niso omenili polnega imena te knjižnice, le '中数'. Mislim, da se nanaša na »中国数字图书馆 (Kitajska digitalna knjižnica, CDL)«. Ta knjižnica je zgrajena s strani podjetja, ki pripada nacionalni knjižnici. Včasih jo imenujejo »中数书屋 (Knjižna soba CDL)«."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Žetev metadata iz <a %(sklib)s>Kitajske Knjižnice za družbene vede</a>, s strani prostovoljca »w«. Nekdo mora še zajeti dejanske datoteke."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> je podjetje za DuXiu. <q>bpb9v</q> pojasnjuje: »SuperStar Journals (超星期刊): Te revije je mogoče brati na povezavah, kot je https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, in izvirno datoteko PDF je mogoče prenesti na https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC je okrajšava za 中国中医基础医学杂志 (v PINYIN-u). 220101 pomeni številka 1 v letu 2022.«"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Zajem sence knjižnice <a %(shuge)s>»台湾图书馆馆藏书籍（2T）«</a>, s strani prostovoljca »woz9ts«. Zdi se, da izhaja s teh uradnih spletnih mest <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Združili smo metadata iz <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> in <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. <a %(member_codes)s>Prevedli smo datoteke v PDF-e</a>, vendar smo obdržali tudi <a %(member_codes_2)s>izvirne .zip datoteke</a> (ker se nekatere niso pravilno pretvorile)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Klasična knjižnica WenQu (文曲经典图书馆).</a> <q>bpb9v</q> pojasnjuje: »Ta stran je trenutno nedostopna, ker je nekdo (verjetno prodajalci knjig) prevečkrat zajel podatke v kratkem času. Obstaja približno 80k PDF datotek in 4k epub (in nekaj mobi) datotek. Vse pdf datoteke so na uradni spletni strani, zato so zdaj nedostopne. Vendar so epub datoteke shranjene na strežniku Aliyun. Vse so naložene.«"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Zbirke prostovoljca <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (dodatne metadata in koda: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (avtor <a %(a_sikuquanshu)s>Dizhi(迪志)</a> v Tajvanu; na dveh mestih: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, moja mala knjižnica — woz9ts: <q>Ta stran se je osredotočila predvsem na deljenje visokokakovostnih ebook datotek, nekatere je lastnik sam uredil. Lastnik je bil <a %(a_arrested)s>aretiran leta 2019</a>, in nekdo je naredil zbirko datotek, ki jih je delil.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Prostovoljec »woz9ts« pojasnjuje: »万方新方志45616 je pomembna zbirka. 方志 je vrsta knjige, ki vsebuje zgodovino, gospodarstvo, kmetijstvo, geografijo, kulturo in druge komentarje o mestu/občini. Te so sestavljene vsakih nekaj desetletij s strani lokalne vlade. XFZ pomeni 新 (novo) 方志. 万方 je digitalna knjižnica.« Podatki se zdijo sestavljeni iz manjših PDF-jev (glej './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), in ustvarjalec vsebine PDF-jev je 'pdftk'. Vsi se zdijo ustvarjeni okoli 11. avgu 2020. Imena datotek v duxiu_main2/万方新方志45616 so usklajena z naslovi Wanfang."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Povezave <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Več informacij lahko najdete na straneh <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Hvala vsem prostovoljcem za njihovo trdo delo. Seveda, vedno prihaja več. To delo nikoli ni končano."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna in ekipa (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Prostovoljec »M« ekipe Annini Arhivi"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Upoštevajte, da <q>zapisi</q> vključujejo podvojitve: zapisi, ki imajo N različnih kod z isto predpono, so šteti N-krat. Trenutno ni mogoče dobiti števila edinstvenih zapisov z dano predpono. To tudi pomeni, da <q>zapisi</q> nikoli ne bodo manjši od <q>kod</q>."

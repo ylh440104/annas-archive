@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [%(websites)s]."
 
@@ -1427,11 +1442,9 @@ msgstr "アンナのアーカイブ自体も、最大規模のスクレイプを
 msgid "blog.an-update-from-the-team.text04"
 msgstr "私たちはまた、歴史上最大規模の書籍metadataコレクションをスクレイプし、公開しました：WorldCat、Google Booksなどです。これにより、まだコレクションに欠けている書籍を特定し、最も希少なものを優先して保存することが可能になります。"
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.text05"
 msgstr "これらのプロジェクトを実現するために尽力してくれたすべてのボランティアに心から感謝します。"
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.text06"
 msgstr "私たちは、素晴らしいパートナーシップを築きました。私たちは2つのLibGenフォーク、STC/Nexus、Z-ライブラリと提携しました。これらのパートナーシップを通じて、さらに数千万のファイルを確保しました。そして、彼らは私たちのファイルをミラーリングすることで使命を支援しています。"
 
@@ -2805,8 +2818,9 @@ msgstr "このウェブサイトはブログだけです。ここでは私たち
 msgid "blog.index.heading"
 msgstr "ブログ投稿"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "WorldCatのエディションおよび蔵書情報のリリース"
 
 msgid "blog.worldcat-scrape.title"
 msgstr "1.3B WorldCat スクレイピング"
@@ -2818,101 +2832,139 @@ msgstr "5,998,794冊の本をIPFSに配置"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：このブログ投稿は廃止されました。IPFSはまだ本格的に使用する準備ができていないと判断しました。可能な場合はアンナのアーカイブからIPFS上のファイルへのリンクを提供しますが、もはや自分たちでホストすることはなく、他の人がIPFSを使用してミラーリングすることも推奨しません。コレクションの保存を手伝いたい場合は、トレントページをご覧ください。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>要約:</strong> WorldCatのメタデータレコード数千万件分のエディションおよび蔵書データをリリースします。これは、WorldCatに記録されているほぼすべてのISBNを網羅しています。このリリースには、世界中の少数の機関に収蔵されていると考えられる約2000万冊の本のデータが含まれており、「アンナのアーカイブ」にはまだ含まれていません。<br> <br> 私たちは今、希少本を収蔵し、永遠に保存するためのTODOリストを手に入れました。このリリースは<a %(worldcat)s>トレント</a>として利用可能です。</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "背景"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "「アンナのアーカイブ」は、人類の書かれた言葉を保存することを使命としています。私たちのトレントを通じて世界中に5300万冊の本が配布されていますが、主要な疑問に対する答えを得始めたばかりです。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. これまでに出版された本は何冊か?<br> 2. 出版された本の何パーセントがアーカイブに保存されているか?<br> 3. どの本を優先して保存すべきか?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023年10月に、WorldCatに記録されているほぼすべての本のメタデータを含む<a %(blog)s>1.3B WorldCatスクレイピング</a>をリリースしました。このスクレイピングにより、最初の質問に対する答えを得ました。そして、その後、<a %(blog_2)s>データサイエンスおよびビジュアライゼーションコンテスト</a>を開催し、2番目の質問を理解するのに役立ちました（私たちは約10-20%%を持っています）。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCatデータセットには1.3Bのメタデータレコードが含まれていますが、エディションや蔵書に関する情報は含まれていません。蔵書データは、世界中のどれくらいの図書館が特定の本を所蔵しているか、そして最も重要なのは、本がどこにあるのかを教えてくれます。エディション情報も同様に重要で、同じ基礎資料に属するレコードを重複削除することができます。このリリースの焦点はエディションと蔵書データです。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "過去のWorldCatメタデータと新しい蔵書情報を組み合わせることで、ついに希少本をアーカイブして保存するためのTODOリストを作成することができるようになりました！"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "技術的説明"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "以前リリースされたWorldCatのスクレイピングには、何億冊もの個別の本の詳細なメタデータレコードが含まれており、「OCLC番号」でインデックスされています。2023年以降、WorldCatはバルクアクセスとスクレイピングに対して大幅に保護されるようになり、すべてのページとAPIエンドポイントにCloudFlareを使用しています。これにより私たちの作業は困難になりましたが、私たちは負けませんでした! 編集と蔵書レコードを注意深くスクレイピングする前に、OCLC番号のリストをフィルタリングして優先順位を付ける方法が必要だっただけです。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "まず、定義されたISBNを持つレコードにスクレイピングを制限しました。これにより、1970年代にISBNが採用される前に出版された本が除外されますが、1.3Bからより現実的な170Mレコードに検索範囲を縮小します。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCatの蔵書データ向けのAPIエンドポイントは、「1エディション」または「すべてのエディション」のクエリができます。私たちが主に関心を持つのは希少作品であり、個々のエディションにはあまり関心がないため、「すべてのエディション」の蔵書データを収集するだけで十分です。また、どのOCLC番号が同じ作品のエディションを表すか、または「エディションクラスター」と呼ばれるデータを使用してクエリの数をさらに減らすことができます。エディションクラスターのメンバーから蔵書データを取得するクエリを1回だけ実行し、「すべてのエディション」パラメータを設定すれば良いのです。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "私たちは<code>search_editions</code>エンドポイントをスクレイピングしてこれらのエディションクラスターを発見することから始めました。これは、https://search.worldcat.org/formats-editions/{oclc_number} の情報に相当します。エンドポイントが効率的にスクレイピングできなくなる前に、71MのOCLC番号からエディションデータを収集しました。 <code>search_editions</code>エンドポイントは一目見たことのある<code>briefRecords</code>形式で情報を返し、エディションクラスターの各メンバーに対して1つのエントリが含まれています。これらのレコードは<code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>の行が含まれるリリースにあります。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "発見されたエディションクラスターにより、蔵書クエリの数を大幅に減らすことができましたが、完全ではありませんでした。同じ作品を表すOCLC番号を重複削除する新しい方法が必要でした。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "最初にWorldCatのスクレイピングをさらに探求した後、ISBNに基づく方法を考案しました。1つのWorldCatレコードが複数のISBNをリストし、1つのISBNが異なるOCLC番号を持つ複数のWorldCatレコードにリンクされていることがあります。同じISBNを持つWorldCatレコードが明らかに異なる本（タイトル、著者などで）を表す場合もあります。この重複した情報と重複する情報を理解するために、ISBNからOCLC番号へのマップを作成し、すべてのレコードを同じISBNと類似のタイトル（Levenshtein類似度が>80%%）で折りたたむことを決定しました。これにより、各ISBN-タイトルペアの1つのOCLC番号をスクレイピングすることができました。さらに、以前に発見されたエディションクラスターに基づいて（同じエディションクラスター内のOCLC番号は折りたたまれ）、最初のWorldCatスクレイピングからいくつかのレコードに存在した「他の形式」フィールドに基づいて、スクレイピングする蔵書情報のリストを削減しました。初めは170Mあったリストを70Mのレコードで蔵書スクレイピングを開始しました。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "最初にスクレイピングしたエンドポイントは「search_holdings_summary」エンドポイントでした。「すべてのエディション」パラメータを設定してクエリを実行しました。これにより、OCLC番号の蔵書数とエディション数に関する情報が返されました。これらのレコードは<code>search_holdings_summary_all_editions</code>のタイプでリリースに含まれています。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "サマリーエンドポイントは、本を所蔵する図書館の総数を教えてくれます。この情報に基づいて、希少本の実際の蔵書エンドポイントのクエリの優先順位を付けることができました。次に、<code>search_holdings</code>エンドポイントをクエリし、それぞれの本を所蔵する図書館に関する情報を返します。これらのレコードは<code>search_holdings_all_editions_response</code>のタイプでリリースに含まれています。蔵書リストは図書館IDに対応しており、<code>\"other_meta_type\":\"library\"</code>レコードで指定されています。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "私たちは、最初に10以下の図書館に所蔵されている本に対して<code>search_holdings</code>エンドポイントをクエリすることに集中しました。蔵書エンドポイントに関する制限のため、ほとんどの応答は最初の10件の結果に制限されていましたが、希少本を特定する目標にはそれほど重要ではありませんでした。必要に応じて、クエリの場所パラメータを変更することでより多くの結果を取得できます。時折、2つの蔵書エンドポイントが「totalHoldingCount」数に関して非常に異なる情報を提供することがありました。この場合、エンドポイントのいずれかまたは両方を再スクレイピングし、大幅に異なるカウントを含むほとんどのレコードを改善することができました。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code>タイプのレコードは、<code>search_holdings</code>エンドポイント応答の質に対応しています。<code>general</code>レコードは最も完全であり、<code>syndicated</code>レコードは「フィーチャード」ライブラリのセットに制限されています。<code>null</code>はエンドポイントが制限される前に収集されたレコードに対応し、<code>general</code>と想定できます。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "合計で、このリリースには71MのOCLC番号の蔵書数情報と50MのOCLC番号の蔵書情報が含まれており、10以下の図書館で所蔵されている本の大部分を代表しています。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "珍しい本を特定する"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "OCLC番号やISBNの数は何千万件もありますが、本当に珍しい本を特定するのは、所蔵数が少ないものを並べ替えるだけでは簡単ではありません。OCLCデータベースには、多くの不完全で、正確でない、または重複した記録が含まれており、この作業を困難にしています。高品質な珍しい書籍を特定するために、我々は以下のヒューリスティックを使用しました。この分析では、他のアンナのアーカイブのmetadataコレクション間での比較を容易にするために、ISBNを主キーとして使用しました。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* 両端の所蔵数が「totalHoldingCount」<em>X</em>であり、<em>X</em>が最大10であるすべてのOCLC番号を取得します。これにより、図書館に実際に存在する可能性が高い、高品質の記録がフィルタリングされます。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "両方の端点が「totalHoldingCount」として1を返した800万のOCLC番号のうち："
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%%が1級です<br>\n"
+"      * <strong>1級の記録のうち、アンナのアーカイブに含まれているのはわずか1.8%%です！</strong><br>\n"
+"  * 6%%が2級です<br>\n"
+"      * <strong>2級の記録のうち、アンナのアーカイブに含まれているのはわずか2.3%%です！</strong><br>\n"
+"  * 35%%が3級で――これらは誤って珍しい本として判断される可能性があります<br>\n"
+"      * <strong>3級の記録の4.8%%がアンナのアーカイブに含まれており、他のカテゴリーよりも高いです。</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "これを各所蔵数の範囲に対して繰り返すことで、希少書籍のリストを整列させることができます。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "珍しい本はどこに所蔵されているのか？"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "珍しい本のリストを見て、彼らがどこに所蔵されているのか、またそれらの間に共通点があるかを特定できます。唯一の図書館でのみ所蔵されている1級の書籍において、最も一般的な図書館は次の通りです："
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "このリストでは多くの国立および学術図書館に気づくでしょう。多くの「希少書籍」は博士論文で、<a %(intra_kth_se)s>スウェーデン</a>のように、一部の国ではISBNが必要とされています。保存することが重要ですが、国立図書館は通常、博士論文を自由に利用可能にすることに非常に得意です。アンナのアーカイブに追加する最適な書籍を優先するためには、さらなるフィルタリングが必要です。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "今後の方向性"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "我々はこのデータセットを集め、整理するという困難な作業を完了しましたが、分析はまだ始まったばかりです。本当に希少な本を探し出すために、さらに多くの作業が必要です。<a %(worldcat)s>トレント</a>をダウンロードし、データベースにダンプして、私たちの手助けをしてください！ 最高のプロジェクトには、永久会員資格を授与します。長期的には、珍しい本をスキャンして永久に保存する取り組みを想像しています（そしておそらくその周りに金銭的な報酬もあるでしょう）。お楽しみに。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "ありがとうございます"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "再度、OCLCチームの皆、ありがとうございます。あなた方は最も価値のあるmetadataコレクションの一つを作成しました。私たちの共同の努力により、これらの本が永久に保存されることを保証することができます。WorldCatに詳しい方々で、この方法や<a %(oclc)s>Datasets</a>の他の解釈についてのコメントをお持ちの方は、ぜひご連絡ください。"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -6958,3 +7010,238 @@ msgstr "次へ"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 世界で最も大きなオープンソース・オープンデータの図書館。<br> ⭐️Scihub、 Libgen、 Zlib、その他多数のミラー。"
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Spotifyのバックアップ"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "中国版のリリースを完了しました"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>要約:</strong> 2年前に開始した中国版のリリースをついに完了しました。関わったすべての作業を振り返ります。</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "2年前（今月）に<a %(blog)s>開始した</a>中国版のリリースがついに完了したことをお知らせできることを嬉しく思います。中国人ボランティアグループによる多大な作業の結果、DuXiuや他の中国のコレクションのリリースと統合に成功しました。さまざまなサブコレクションとその作業の概要をご紹介します。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "ボランティアの<q>j</q>による、<a %(airitibooks)s><q>iRead eBooks</q></a>（音声的には<q>ai rit i-books</q>; airitibooks.com）のスクレイピング。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a>は古代書籍のコレクションです。<q>bpb9v</q>が説明しています: 「1. CADALには2つの構築段階があり、最初の段階は2001年から2006年までで、100万冊がデジタル化されました。第2段階は2007年から2012年までで、150万冊がデジタル化されました。前述のように「woz9ts」によって送信されたダウンロードリンクのある図書館は第1段階のものです。<br>2. この図書館は2016年より前に\"h\"という名前の人物によってダウンロードされました。彼らは何らかの抜け穴を利用してダウンロードしました。この図書館に関する最も古いリンクは2015年4月に投稿されました。<br>3. この図書館には60万以上のファイルがあり、そのうち半分程度は本や雑誌です。残りは論文ですが、IDで分ける方法はないようです。<br>4. 2021年に\"h\"が第2段階の一部のファイルを共有したと聞いていますが、その他の情報源は見つかりませんでした。さらに、私のクラウドドライブにDuxiuの本が多数含まれている<REDACTED>というフォルダーを見つけましたが、どこから来たのか分かりません。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "私たちのボランティア<q>cgiym</q>から、さまざまなソースからのテキスト（サブディレクトリとして表現される）、<a %(a_href)s>中国機械工業出版社</a>（大手中国出版社）を含む。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "中国建築に関する書籍のスクレイピング、ボランティア<q>cm</q>によるもの：<q>ネットワーク脆弱性を利用して出版社から取得しましたが、その抜け穴はすでに閉じられています</q>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "<a %(dedao)s>中国プラットフォーム図書館</a>のスクレイピング、ボランティア「qp」による。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiuの<a %(duxiu)s>トレント</a>と<a %(member_codes)s>ファイルパス</a>には、元のZIPファイルから変換されたPDFファイルが含まれています。この変換の一部は、ボランティアのコードから適応した<a %(annas_archive)s>pdgconvert</a>ツールを使用して行われました。すでに適切な形式（PDF、EPUB、またはDJVUなど）にあるファイルは、さまざまな「アップロード」<a %(upload)s>トレントサブコレクション</a>、<a %(upload_2)s>データセット説明</a>、および<a %(member_codes_2)s>ファイルパス</a>に含まれています。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiuのepub、DuXiuから直接、ボランティア<q>w</q>によって収集されたもの。最近のDuXiuの書籍のみがebooksを通じて直接利用可能であるため、ほとんどは最近のものであると考えられます。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "\"TS*\"形式のさらなるDuXiuファイル（新しいファイル）、ボランティア“w”によるスクレイピング。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "ボランティア“woz9ts”の説明：「国学大师资源库は <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a> です。このウェブサイトは古書の良いコレクションを持っています。ローカルブックリーダーの多くのバージョン（暗号化されたmetadataと全文データベース含む）をリリースしました。私はキーを抽出してデータベースを復号化する方法を見つけました。私の「gxds」コレクションは国学大师资源库/软件フォルダーをカバーしています。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "ボランティア“w”による<a %(huafuzhi)s>huafuzhi.com</a>のスクレイピング。主に<a %(epub_c_textilep)s>c-textilep</a>(中国紡織出版)によって出版されています。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "ボランティア“bl”による<a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>のスクレイピング。ボランティア“bpb9v”は「以前、国学大师のプライベートコミュニティがこれをスクレイピングしたと思います。ある<a %(xy980)s>書籍販売サイト</a>にコレクションを見かけたことがあります。」と言っています。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "ボランティア<c>c</c>提供の<a %(a_href)s>龍泉の選択された司法アーカイブ</a>。一部のmetadataは<a %(a_meta)s>index for Longquan archives.xls</a>で入手可能で、詳細情報は<a %(a_info)s>instruction.txt</a>にあります。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "ボランティア“w”による<a %(ptpress_com)s>Posts & Telecom Press</a>のスクレイピング。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "ボランティア“qp”、“w”、“ma”による<a %(sciencereading)s>ScienceReading</a>のスクレイピング。“qp”の説明：「2024年8月に、ウェブサイトに前例のない脆弱性がありました。我々は約30人でこれをクロールしました。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "<a %(library_sh)s>上海図書館</a>の古書。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "ボランティア“w”による<a %(zjjd)s>ZJJD.cn</a>のスクレイピング。詳細情報: <a %(jcxzwsx)s>[1]</a>。多くの本はプレビューバージョンのみで、metadataしかありません。“w”はAESパスワード<a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>を使用して\".zjjd\"拡張子を\".pdf\"に復号化しました。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "ボランティア<q>cgiym</q>と<q>woz9ts</q>による<a %(a_href)s>shuge.org</a>の合同コレクション。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "中国のシャドウライブラリ<a %(shukui)s>Shukui.net</a>のスクレイピング。<a %(zhuanlan_zhihu)s>独特な方法</a>でファイルを配布および暗号化しています。我々は<a %(web_jyjl)s>jyjl.org</a>が同じ人物によって運営されているが、法的問題を避けるために分けられていると推測しています。我々は彼らの「セカンダリライブラリ」(CDL, 中国電子図書館、中国国家図書館で構築)を入手しました。しかし、「プライマリライブラリ」はまだ未完了で、既存の「DuXiu」コレクションとかなりオーバーラップがあるようです。<br> <br>ボランティア“bpb9v”の説明：「彼らはこのライブラリの正式名称を一度も言及したことはありませんが、「中数」と呼びます。おそらく「中国電子図書館(CDL)」を指しています。このライブラリは国立図書館に属する企業によって構築されたものです。時々「中数書屋(CDL Book Room)」とも呼ばれます。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "<a %(sklib)s>中国社会科学図書館</a>のメタデータスクレープ、ボランティア“w”による実施です。実際のファイルをスクレープする人がまだ必要です。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> は杜秀（DuXiu）の背後にある会社です。<q>bpb9v</q>が説明します：「SuperStar Journals（超星期刊）：これらのジャーナルは、https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.htmlのようなリンクで読むことができ、元のPDFファイルはhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdfからダウンロードできます。ZYJCは中国中医基礎医学雑誌の略です。220101は2022年の第1号を意味します。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "シャドウライブラリ<a %(shuge)s>「台湾図書館館蔵書籍（2T）」</a>のスクレープ、ボランティア“woz9ts”によるものです。<a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>これらの公式サイトから来たようです。メタデータは<a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a>と<a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>から結合しました。ファイルを<a %(member_codes)s>PDFに変換しました</a>が、<a %(member_codes_2)s>元の.zipファイル</a>も保存しました（変換がうまくいかないものもあったためです）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>文曲经典図书馆</a>。 <q>bpb9v</q>が説明します：「このサイトは現在アクセスできません。なぜなら、誰かが（おそらく本の販売業者が）短時間で大量にデータをスクレープしたからです。約80KのPDFファイルと、4Kのepub（およびいくつかのmobi）ファイルがあります。すべてのPDFファイルは公式サイトにあり、現在アクセスできません。しかし、epubファイルはAliyunサーバーに保存されています。すべてアップロードされています。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "ボランティア<q>woz9ts</q>からのコレクション： <a %(a_program_think)s>program-think</a>、 <a %(a_haodoo)s>haodoo</a>（追加のメタデータとコード： <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>）、 <a %(a_skqs)s>skqs</a>（台湾の <a %(a_sikuquanshu)s>迪志（Dizhi）</a>によるもの; 二カ所： <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>）、 mebook（mebook.cc、我的小书屋、私の小さな書房 — woz9ts: <q>このサイトは主に高品質な電子書籍ファイルの共有に焦点を当てています。その中には、所有者自身が組版したものもあります。所有者は<a %(a_arrested)s>2019年に逮捕され</a>、彼が共有したファイルのコレクションが作られました。</q>）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "ボランティア“woz9ts”の説明：「万方新方志45616は重要なコレクションです。方志（ファンジー）は町や郡に関する歴史、経済、農業、地理、文化、その他の解説が含まれるタイプの書物です。これらは地方政府によって数十年おきに編纂されます。XFZは新（ニュー）方志を意味します。万方はデジタルライブラリです。」データは小さなPDFからつなぎ合わせたようです（'./江苏省/XFZ20651.《 南京市志》第一册(总述、大事専记、地理、人口、环保)/combin.bat'をご覧ください）、PDFコンテンツクリエイターは 'pdftk'とされています。すべては2020年8月11日頃に生成されたようです。ファイル名は duxiu_main2/万方新方志45616 内で万方のタイトルと一致しています。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "関連リンク <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "さらなる情報は<a %(duxiu)s>Duxiu Dataset</a>、<a %(duxiu_2)s>Duxiu Torrents</a>、<a %(upload)s>Upload Dataset</a>、<a %(upload_2)s>Upload Torrents</a>、<a %(other_metadata)s>Other Metadata Dataset</a>、<a %(other_metadata_2)s>Other Metadata Torrents</a>のページで見つけることができます。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "すべてのボランティアの皆さんの努力に心から感謝します。当然ですが、まだまだ提供され続けています。この作業は終わることがありません。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- アンナとチーム (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- アンナズアーカイブチームのボランティア“M”"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "注： <q>レコード</q> カウントには重複が含まれています。同じ接頭辞で異なるコードを持つレコードがN個ある場合、N回カウントされます。接頭辞を指定した場合にユニークなレコード数を取得することは現在できません。これはまた、<q>レコード</q> が <q>コード</q> より小さくなることはありません。"

@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "잘못된 요청입니다. %(websites)s를 방문하십시오."
 
@@ -3055,8 +3070,9 @@ msgstr "이 웹사이트는 단지 블로그일 뿐입니다. 우리는 여기�
 msgid "blog.index.heading"
 msgstr "블로그 게시물"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat 판본 및 소장품 데이터 공개"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3070,101 +3086,144 @@ msgstr "5,998,794권의 책을 IPFS에 올리기"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "경고: 이 블로그 게시물은 더 이상 사용되지 않습니다. 우리는 IPFS가 아직 주류로 사용되기에는 준비가 되지 않았다고 결정했습니다. 우리는 여전히 안나의 아카이브에서 가능한 경우 IPFS의 파일에 링크할 것이지만, 더 이상 자체적으로 호스팅하지 않으며, 다른 사람들이 IPFS를 사용하여 미러링하는 것을 권장하지 않습니다. 컬렉션 보존을 돕고 싶다면 토렌트 페이지를 참조하세요."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>요약:</strong> 전 세계 거의 모든 ISBN을 포함하는 수천만 개의 WorldCat metadata 기록에 대한 판본 및 소장품 데이터를 공개합니다. 이 공개 자료는 소수의 기관에만 소장된 약 2천만 권의 책에 대한 데이터를 포함하며, 이는 아직 '안나의 아카이브'에 포함되지 않은 자료입니다.<br> <br>\n"
+"    이제 우리는 희귀 도서를 기록하고 영원히 보존하기 위한 할 일 목록을 가지고 있습니다. 이 자료는 <a %(worldcat)s>토렌트</a>로 제공됩니다.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "배경"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "'안나의 아카이브'는 인류의 글을 보존하려는 사명을 가지고 있습니다. 전 세계적으로 유통되어 있는 토렌트에 5천3백만 권의 책이 있지만, 우리는 이제 중요한 질문들에 대한 답을 얻기 시작했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. 지금까지 출판된 책의 수는 얼마인가요?<br>\n"
+"  2. 아카이브에 보존된 출판된 책의 비율은 얼마인가요?<br>\n"
+"  3. 우선적으로 보존해야 할 책은 무엇인가요?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023년 10월, 우리는 거의 모든 WorldCat에 기록된 책에 대한 metadata를 포함하는 <a %(blog)s>13억 WorldCat 스크레이프</a>를 공개했습니다. 이 스크레이프는 첫 번째 질문에 대한 답을 제공했습니다. 이후 우리는 <a %(blog_2)s>데이터 과학 및 시각화 대회</a>를 개최하여 두 번째 질문에 대한 이해를 도왔습니다(우리는 약 10-20%%의 보존율을 보유하고 있습니다)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCat 데이터셋에는 13억 개의 metadata 기록이 있지만, 판본과 소장품에 대한 정보는 없습니다. 소장품 데이터는 전 세계 어느 도서관이 특정 책의 사본을 소장하고 있는지, 가장 중요한 위치가 어디에 있는지를 알려줍니다. 판본 정보는 동일한 작품의 중복 기록을 제거할 수 있게 하여 유용합니다. 이번 자료 공개는 판본 및 소장품 데이터에 중점을 두고 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "기존 WorldCat metadata와 새로운 소장품 정보를 결합함으로써, 우리는 드디어 희귀 도서를 기록하고 보존할 할 일 목록을 만들 수 있습니다!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "기술 설명"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "이전에 공개된 WorldCat 스크레이프에는 수억 권의 개별 책에 대한 자세한 metadata 기록이 \"OCLC 번호\"에 의해 색인되어 있습니다. 2023년 이후, WorldCat은 대량 접근 및 스크레이핑에 대해 상당히 더 보호되었으며 - 이제 모든 페이지와 API 엔드포인트에서 CloudFlare를 사용합니다. 이는 우리의 작업을 더 어렵게 만들었지만, 우리는 낙담하지 않았습니다! OCLC 번호의 목록을 필터하고 우선순위를 정하다가, 우리는 판본 및 소장품 기록을 신중히 스크레이핑할 방법이 필요했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "우선, 우리는 ISBN이 정의된 기록으로 스크레이프를 제한했습니다. 이는 1970년대에 ISBN이 채택되기 전에 출판된 책을 제외하지만, 검색 영역을 13억 개에서 보다 현실적인 1억7천만 개로 줄입니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat의 소장품 데이터 API 엔드포인트는 \"한 판본\" 또는 \"모든 판본\"에 대해 쿼리할 수 있습니다. 우리는 희귀 작품에 가장 중점을 두기 때문에, \"모든 판본\"에 대한 소장품 데이터를 수집하는 것으로 충분합니다. 또한 동일한 작품의 판본을 대표하는 OCLC 번호에 대한 데이터를 사용하거나, \"판본 클러스터\"로 쿼리 수를 줄일 수 있습니다. 우리는 판본 클러스터의 일원으로부터 하나의 소장품 데이터를 쿼리하면 되며, \"모든 판본\" 파라미터를 설정합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "처음에는 <code>search_editions</code> 엔드포인트를 스크레이핑하여 이러한 판본 클러스터를 발견하기 시작했습니다. 이는 https://search.worldcat.org/formats-editions/{oclc_number}의 정보에 해당합니다. 우리는 이 엔드포인트가 효율적으로 스크레이핑할 수 없게 되기 전에 7천1백만 개의 OCLC 번호에서 판본 데이터를 수집했습니다. <code>search_editions</code> 엔드포인트는 우리가 이전에 보았던 <code>briefRecords</code> 형식으로 정보를 반환하였으며, 판본 클러스터의 각 구성원에 대해 하나씩 항목을 포함하고 있습니다. 이러한 기록은 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>라는 행을 포함하는 릴리스에 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "우리가 발견한 판본 클러스터는 소장품 쿼리 수를 크게 줄여주었지만, 완전하지는 않았습니다. 우리는 동일한 작품을 나타내는 OCLC 번호를 중복 제거할 새로운 방법이 필요했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "초기 WorldCat 스크레이프를 더 탐색한 후, 우리는 ISBN을 기반으로 한 방법을 고안했습니다. 한 개의 WorldCat 기록이 여러 ISBN을 나열할 수 있고, 한 개의 ISBN이 서로 다른 OCLC 번호를 가진 여러 WorldCat 기록에 연결될 수 있음을 유의해야 합니다. 때로는 같은 ISBN을 가진 WorldCat 기록이 분명히 서로 다른 책을 나타내기도 합니다(제목, 저자 등으로). 이 중복되고 겹치는 정보를 이해하기 위해, 우리는 ISBN에서 OCLC 번호로의 맵을 만들었고, 그 후 Levenshtein 유사성이 80%를 넘는 동일한 ISBN과 유사한 제목을 가진 모든 기록을 병합했습니다. 이는 각각의 ISBN-제목 쌍에 대해 하나의 OCLC 번호를 스크레이핑할 수 있게 했습니다. 우리는 이전에 발견된 판본 클러스터를 기반으로 스크레이프할 소장 정보의 목록을 더 줄였고(동일한 판본 클러스터 내의 OCLC 번호는 병합됨), 초기 WorldCat 스크레이프에서 일부 기록에 존재하는 \"다른 포맷\" 필드를 기반으로 하여 1억7천만 권의 초기 기록에서 7천만 권의 기록으로 소장품 스크레이프를 시작했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "첫 번째로 스크레이프한 엔드포인트는 \"search_holdings_summary\" 엔드포인트였습니다. 우리는 이러한 쿼리를 \"모든 판본\" 파라미터를 설정하여 수행했습니다. 이 쿼리는 OCLC 번호에 대한 소장 수와 판본에 대한 정보를 반환하였습니다. 이러한 기록은 <code>search_holdings_summary_all_editions</code> 유형으로 릴리스에 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "요약 엔드포인트는 책의 사본을 소장한 도서관의 총 수를 제공했으며, 이는 희귀 도서에 대한 실제 소장품 엔드포인트의 쿼리의 우선순위를 정할 수 있도록 했습니다. 이후 우리는 각 도서를 소장한 도서관에 대한 정보를 반환하는 <code>search_holdings</code> 엔드포인트를 쿼리했습니다. 이러한 기록은 <code>search_holdings_all_editions_response</code> 유형으로 릴리스에 있습니다. 소장 목록은 도서관 ID에 해당하며, 이는 <code>\"other_meta_type\":\"library\"</code> 기록에 명시되어 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "우리는 먼저 열 개 이하의 도서관에 소장된 도서에 대해 <code>search_holdings</code> 엔드포인트를 쿼리하는 데 집중했습니다. 소장품 엔드포인트의 제약으로 인해 대부분의 응답은 처음 열 개의 결과로 제한되었지만, 희귀 도서를 식별하는 우리의 목표에는 큰 문제가 되지 않았습니다. 필요 시에는 쿼리의 위치 파라미터를 변경하여 더 많은 결과를 얻을 수 있습니다. 가끔 두 소장품 엔드포인트는 'totalHoldingCount' 숫자에 대해 크게 다른 정보를 제공하기도 했습니다. 이러한 경우, 우리는 한 쪽 혹은 양쪽 엔드포인트를 다시 스크레이핑하여 상당히 달랐던 기록을 개선할 수 있었습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code> 유형의 기록은 <code>search_holdings</code> 엔드포인트 응답의 품질에 해당합니다. <code>general</code> 기록은 가장 완전하며, <code>syndicated</code> 기록은 \"추천\" 도서관 세트로 제한되어 있습니다. <code>null</code>은 엔드포인트가 제한되기 전 수집된 기록에 해당하며, <code>general</code>으로 간주될 수 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "전체적으로, 이 릴리스에는 7천1백만 개의 OCLC 번호에 대한 소장 수 정보와, 열 개 이하의 도서관에 소장된 책의 대부분을 대표하는 5천만 개의 OCLC 번호에 대한 소장 정보가 포함되어 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "희귀 서적 식별하기"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "수천만 개의 OCLC 번호/ISBN에 대한 보유 수 및 위치를 보유하고 있지만, 진정으로 희귀한 책을 식별하는 것은 단지 가장 적게 보유된 항목을 정렬하는 것만큼 간단하지 않습니다. OCLC 데이터베이스에는 불완전하고 부정확하며 중복된 기록이 많아 이 작업이 어렵습니다. 고품질의 희귀서를 식별하기 위해 우리는 다음의 휴리스틱을 사용했습니다. 다른 Anna’s Archive 메타데이터 컬렉션 간의 간편한 비교를 가능하게 하기 위해 이 분석에서 ISBN을 주요 키로 사용했습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* <em>X</em>이라는 “totalHoldingCount”를 두 보유 종단점 모두에서 제공한 모든 OCLC 번호를 취하며, 여기서 <em>X</em>은 최대 10입니다. 이는 도서관에 실제로 존재할 가능성이 높은 더 높은 품질의 기록을 위한 필터를 제공합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "양쪽 종단점에서 “totalHoldingCount” 1을 반환한 800만 OCLC 번호 중:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* %%가 1단계<br>\n"
+"      * <strong>1단계 기록의 단 1.8%%%만이 Anna’s Archive에 포함되어 있습니다!</strong><br>\n"
+"  * %%가 2단계<br>\n"
+"      * <strong>2단계 기록의 단 2.3%%%만이 Anna’s Archive에 포함되어 있습니다!</strong><br>\n"
+"  * %%가 3단계 – 잘못된 긍정 희귀서일 수 있음<br>\n"
+"      * <strong>3단계 기록의 4.8%%%가 Anna’s Archive에 포함되어 다른 카테고리보다 더 높습니다.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "모든 보유 수 범위에 대해 이를 반복하여 희귀 서적의 정렬 목록을 얻을 수 있습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "희귀 서적은 어디에 보관되어 있을까요?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "희귀 서적이 어디에 보관되어 있는지, 그들 간의 공통점을 확인하기 위해 목록을 볼 수 있습니다. 단일 도서관에서만 보관되는 1단계 책의 경우 가장 일반적인 도서관은 다음과 같습니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "이 목록에서 많은 국립 및 학문적 도서관을 발견할 수 있습니다. 많은 \"희귀서적\"은 박사 학위 논문으로, 스웨덴과 같은 일부 국가에서는 ISBN을 필수적으로 갖추어야 합니다. 보존이 중요하지만, 국립 도서관은 보통 박사 학위 논문을 무료로 제공하는 데 있어 좋은 역할을 합니다. Anna’s Archive에 추가할 최고의 책을 우선시하기 위해 추가 필터링이 필요합니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "미래 방향"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "우리는 데이터를 수집하고 정리하는 어려운 작업을 완료했지만, 분석은 이제 막 시작되었습니다. 진정으로 희귀한 도서를 찾기 위해 더 많은 작업이 필요합니다. <a %(worldcat)s>토렌트</a>를 받아서 데이터베이스에 덤프하고 우리를 도와주세요! 최고의 프로젝트에는 평생 멤버십을 제공합니다. 더 나아가, 희귀서를 스캔하여 영원히 보존하는 노력을 상상하고 있으며, 이에 대한 금전적 보상을 제공할 수도 있습니다. 많은 관심 부탁드립니다."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "감사합니다"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "다시 한번, OCLC 팀에게 감사드립니다. 귀하는 가장 크고 가치 있는 메타데이터 수집 중 하나를 생성하셨습니다. 우리의 노력과 결합하여 이 책들이 영원히 보존될 수 있도록 확실히 할 수 있습니다. WorldCat에 대한 심도 있는 지식을 가진 사람이 우리의 방법이나 이 또는 다른 <a %(oclc)s>데이터세트</a>에 대한 해석에 대해 의견이 있으면 연락해 주세요."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -4690,6 +4749,7 @@ msgstr "개인 도서 토렌트 웹사이트 <a %(a_href)s>Bibliotik</a> (종종
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "자원봉사자 <q>bpb9v</q>가 제공했습니다. <a %(a_href)s>CADAL</a>에 대한 자세한 정보는 <a %(a_duxiu)s>DuXiu 데이터셋 페이지</a>의 노트를 참조하세요."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
 msgstr "자원봉사자 <q>bpb9v</q>가 제공한 추가 자료로, 대부분 DuXiu 파일이며 <q>WenQu</q>와 <q>SuperStar_Journals</q> 폴더도 포함되어 있습니다 (SuperStar는 DuXiu의 모회사입니다)."
 
@@ -4714,33 +4774,40 @@ msgstr "DuXiu epubs로, DuXiu에서 직접 수집되었으며 자원봉사자 <q
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "자원봉사자 <q>m</q>이 제공한 나머지 DuXiu 파일로, DuXiu 고유의 PDG 형식이 아닌 파일들입니다 (주요 <a %(a_href)s>DuXiu 데이터셋</a>). 많은 원본 소스에서 수집되었으나, 불행히도 파일 경로에 소스를 보존하지 않았습니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.french"
 msgstr "<span></span>"
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "자원봉사자 <q>do no harm</q>에 의해 수집된 성인서적들. <a %(a1)s><q>기타 메타데이터 스크랩</q></a>의 <q>hentai</q> 메타데이터에 해당합니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "자원봉사자 <q>t</q>가 일본 만화 출판사에서 스크랩한 컬렉션입니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a %(a_href)s>룽취안시(市)의 선별된 사법 기록</a>으로, 자원봉사자 <q>c</q>가 제공했습니다."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a %(a_href)s>magzdb.org</a>의 스크랩 자료로, Library Genesis의 동맹 (libgen.rs 홈페이지에 링크됨)이나 파일을 직접 제공하기를 원치 않았습니다. 자원봉사자 <q>p</q>가 2023년 말에 얻었습니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "<span></span>"
 
@@ -4762,21 +4829,26 @@ msgstr "폴란드 도서들을 원본 릴리스 (<q>scene</q>) 웹사이트에�
 msgid "page.datasets.upload.source.shuge"
 msgstr "자원봉사자 </p>cgiym</p>과 <p>woz9ts</p>가 수집한 <a %(a_href)s>shuge.org</a>의 컬렉션입니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
 msgstr "<span></span>"
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s>“트란토르 제국 도서관(Imperial Library of Trantor)”</a> (가상의 도서관에서 이름을 따옴), 2022년 자원봉사자 <q>t</q>에 의해 스크래핑됨. <a %(a1)s><q>기타 메타데이터 스크랩</q></a> 의 <q>trantor</q>에 해당됩니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll"
 msgstr "<span></span>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
 msgstr "자원봉사자 <p>woz9ts<p>의 하위-하위 컬렉션(디렉토리로 표시됨): <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (대만의 <a %(a_sikuquanshu)s>Dizhi(迪志)</a>에 의해), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <p>주로 고품질 전자책 파일을 공유하는 데 중점을 두고 있으며, 일부는 소유자가 직접 조판한 것입니다. 소유자는 2019년에 <a %(a_arrested)s>체포</a>되었고 누군가가 그가 공유한 파일을 모아 컬렉션을 만들었습니다</p>."
 
@@ -6557,3 +6629,162 @@ msgstr "다음"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 세계 최대의 오픈 소스 오픈 데이터 라이브러리. Mirrors Scihub, Libgen, Zlib 등."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "스포티파이 백업"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "중국어 출시 완료"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>요약:</strong> 드디어 2년 전 시작한 중국어 출판을 완료했습니다. 관련된 모든 작업에 대해 살펴봅니다.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "2년 전(이번 달) 시작한 중국어 출판을 드디어 완료했다고 기쁜 마음으로 알립니다. 중국 자원봉사자 그룹의 많은 노력 끝에 DuXiu 및 기타 중국 컬렉션을 출판하고 통합할 수 있게 되었습니다. 각 세부 컬렉션과 관련 작업에 대해 간략히 소개해 드리고자 합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "자원봉사자 <q>j</q>에 의해 <a %(airitibooks)s><q>iRead eBooks</q></a> (= 발음 <q>ai rit i-books</q>; airitibooks.com) 크롤링."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a>은 고서 컬렉션입니다. <q>bpb9v</q>의 설명: “1. CADAL은 두 가지 건설 단계가 있습니다. 첫 번째 단계(도서 백만 권 디지털화)는 2001년부터 2006년까지이고, 두 번째 단계(150만 권 디지털화)는 2007년부터 2012년까지입니다. 이전에 \"woz9ts\"가 다운로드 링크를 보낸 도서관은 첫 번째 단계에 속합니다.<br>2. 이 도서관은 2016년 이전에 \"h\"라는 사람이 다운로드했습니다. 이들은 몇몇 허점을 이용해 다운로드했습니다. 이 도서관에 대한 가장 오래된 링크는 2015년 4월에 게시되었습니다.<br>3. 이 도서관에는 60만 개 이상의 파일이 포함되어 있는데, 이 중 절반 정도는 도서나 잡지이고, 나머지는 논문입니다. ID로 구분할 방법은 없는 듯합니다.<br>4. 저는 2021년에 \"h\"가 두 번째 단계에서 다운로드한 몇몇 파일을 공유했다는 이야기를 들었으나, 다른 정보 출처는 찾지 못했습니다. 그 외에 제 클라우드 드라이브에서 <REDACTED>라는 폴더를 발견했는데, 많은 Duxiu 도서가 포함되어 있지만 어디서 온 것인지는 모르겠습니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "자원봉사자 <q>cgiym</q>에 의해, 다양한 출처(하위 디렉토리로 표시)에서 <a %(a_href)s>기계 산업 출판사</a>와 같은 주요 중국 출판사에서 가져온 텍스트."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "자원봉사자 <q>cm</q>에 의해 중국 건축에 관한 도서 크롤링: <q>출판사에서 네트워크 취약점을 이용해 얻은 것이지만, 그 취약점은 이제 막혔습니다</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "자원봉사자 “qp”에 의해 <a %(dedao)s>중국 플랫폼 도서관</a>의 크롤링."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>토렌트</a>와 <a %(member_codes)s>파일 경로</a>에는 원래의 ZIP 파일에서 변환된 PDF 파일이 포함되어 있습니다. 이 변환 일부는 자원봉사자들이 작성한 코드를 기반으로 수정된 <a %(annas_archive)s>pdgconvert</a> 도구를 사용하여 수행되었습니다. 적절한 형식(PDF, EPUB 또는 DJVU와 같은)으로 이미 존재하는 파일들은 다양한 \"업로드\" <a %(upload)s>토렌트 하위 컬렉션</a>, <a %(upload_2)s>데이터셋 설명</a>, 그리고 <a %(member_codes_2)s>파일 경로</a>에 포함되었습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu에서 직접 가져온 DuXiu EPUB들, 자원봉사자 <q>w</q>에 의해 수집됨. 대부분 최근의 DuXiu 도서들만 전자책으로 직접 제공되기 때문에, 이들은 대부분 최근의 것입니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "\"TS*\" 형식의 더 많은 DuXiu 파일(신규 파일), 자원봉사자 “w”에 의해 크롤링됨."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "자원봉사자 “woz9ts”가 설명합니다: “国学大师资源库는 <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>입니다. 이 웹사이트는 고서의 좋은 컬렉션을 갖추고 있습니다. 여러 버전의 로컬 도서 리더기를 출시했으며 (암호화된 metadata 및 전문 데이터베이스 포함) 이 데이터베이스에 대한 키를 추출하여 복호화하는 방법을 찾았습니다. 제 \"gxds\" 컬렉션은 国学大师资源库/软件 폴더를 포함합니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "자원봉사자 “w”가 <a %(huafuzhi)s>huafuzhi.com</a>에서 스크랩. 주로 <a %(epub_c_textilep)s>c-textilep</a> (중국 섬유 출판)에서 출판."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "자원봉사자 “bl”에 의해 <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>에서 스크랩. 자원봉사자 “bpb9v”는 “국학대사의 비공개 커뮤니티에서 이것을 스크랩했다고 생각합니다. <a %(xy980)s>책 판매 사이트</a>에서 컬렉션을 본 적이 있습니다.”라고 말합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "자원봉사자 <q>c</q>가 제공한 <a %(a_href)s>선택된 롱취안 사법 자료</a>. 일부 metadata는 <a %(a_meta)s>롱취안 자료 색인.xls</a>에서 제공되며, 자세한 정보는 <a %(a_info)s>instruction.txt</a>에서 확인할 수 있습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "자원봉사자 “w”가 <a %(ptpress_com)s>우편과 통신 출판사</a>에서 스크랩."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "자원봉사자 “qp”, “w”, “ma”에 의해 <a %(sciencereading)s>ScienceReading</a>에서 스크랩. “qp”는 설명합니다: “2024년 8월, 웹사이트에서 전례 없는 취약점이 발견되었습니다. 우리는 약 30명을 동원해 이를 크롤링했습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "<a %(library_sh)s>상하이 도서관</a>의 고서."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "자원봉사자 “w”가 <a %(zjjd)s>ZJJD.cn</a>에서 스크랩. 자세한 정보: <a %(jcxzwsx)s>[1]</a>. 많은 도서는 미리보기 버전만 제공되어 있어, metadata만 포함합니다. “w”는 AES 암호 <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>를 사용하여 \".zjjd\" 파일 확장자를 \".pdf\"로 변환했습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "자원봉사자 <q>cgiym</q> 및 <q>woz9ts</q>의 <a %(a_href)s>shuge.org</a> 결합 컬렉션."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "파일을 배포하고 암호화하는 <a %(shukui)s>Shukui.net</a>의 독특한 방법으로 인해 자원봉사자들이 스크랩한 중국 섀도우 라이브러리. 우리는 복호화 사이트 <a %(web_jyjl)s>jyjl.org</a>가 같은 사람이 운영하고 있는 것으로 추측하지만, 법적 문제를 피하기 위해 별도로 유지하는 것 같습니다. 우리는 \"보조 도서관\" (CDL, 중국 디지털 도서관, 중국국립도서관이 구축한 도서관)을 확보하는 데 성공했습니다. \"기본 도서관\"은 아직 확보되지 않았지만, 기존의 “DuXiu” 컬렉션과 상당한 중복이 있는 것 같습니다.<br> <br>자원봉사자 “bpb9v”는 설명합니다: “이 도서관의 정식 명칭은 언급되지 않았지만 \"중수\"라고 추측합니다. 이는 \"중국 디지털 도서관(Chinese DIgital Library, CDL)\"을 가리키는 것으로 보입니다. 이 도서관은 국립도서관에 속하는 회사에서 구축한 것입니다. 때때로 \"중수서옥(CDL Book Room)\"이라 불리기도 합니다.”"

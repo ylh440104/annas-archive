@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: yue\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "無效請求。請訪問 %(websites)s。"
@@ -3444,8 +3459,9 @@ msgstr "請注意呢個網站只係一個博客。我哋只喺度託管我哋自
 msgid "blog.index.heading"
 msgstr "博客文章"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat 版本同館藏發佈"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3459,101 +3475,139 @@ msgstr "將5,998,794本書放喺IPFS上"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：呢篇博客文章已經被棄用。我哋決定IPFS仲未準備好。我哋仍然會喺可能嘅情況下從Anna’s Archive鏈接到IPFS上嘅文件，但我哋唔會再自己托管，亦唔建議其他人使用IPFS進行鏡像。請查看我哋嘅Torrents頁面，如果你想幫助保存我哋嘅收藏。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>簡單嚟講：</strong>我哋釋出咗數以千萬計嘅 WorldCat metadata 記錄嘅版本同館藏數據，幾乎囊括咗所有喺 WorldCat 記錄嘅 ISBN。呢次發佈包括大約 2,000 萬本我哋相信喺全球只有少數機構持有，且仲未喺 Anna’s Archive 入面嘅書籍數據。<br> <br> 我哋而家有稀有書籍嘅待辦清單，要保存佢哋令佢哋永久流傳。呢次發佈可以作為 <a %(worldcat)s>torrent</a> 獲得。</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "背景"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna’s Archive 的使命係保存人類嘅書面語言。雖然我哋喺全球嘅 torrents 中分發咗 5,300 萬本書，但我哋啱啱開始釐清以下嘅核心問題："
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. 有幾多本書曾經出版過？<br> 2. 出版嘅書有幾多百分比已經被保存喺檔案館？<br> 3. 我哋應該首先投入時間同精力去保存邊啲書？"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "喺 2023 年 10 月，我哋發佈咗 <a %(blog)s>1.3B WorldCat 爬蟲紀錄</a>，呢啲包括幾乎所有喺 WorldCat 記錄嘅書籍 metadata。呢次爬蟲畀咗我哋第一個問題嘅答案。之後，我哋舉辦咗 <a %(blog_2)s>數據科學同視覺化比賽</a>，呢啲比賽幫助我哋理解第二個問題（我哋約有 10-20%%）。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "雖然 WorldCat 數據集有 1.3B metadata 記錄，但佢缺乏版本同館藏資訊。館藏數據話畀我哋知全球有幾多圖書館擁有某本書嘅副本，更重要係，呢啲書嘅所在地。版本資訊亦好有用，因為佢可以幫助我哋消除屬於同一底層作品嘅重複記錄。版本同館藏數據係呢次發佈嘅重點。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "通過將之前嘅 WorldCat metadata 同新嘅館藏資訊結合，我哋終於可以創建一個稀有書籍嘅待辦清單，用嚟保存同存檔！"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "技術描述"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "之前發佈嘅 WorldCat 爬蟲包含幾百萬本書嘅詳細metadata記錄，按佢哋嘅「OCLC編號」索引。自2023年起，WorldCat大幅提高對批量訪問同爬蟲嘅保護——佢哋而家喺所有頁面同API端點上使用CloudFlare。雖然呢個增加咗我哋嘅工作難度，但我哋無畏懼！我哋只係需要喺小心爬蟲版本同館藏記錄之前，搵出OCLC編號嘅篩選同優先順序方法。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "首先，我哋將爬蟲限制喺有明確ISBN嘅記錄。雖然咁樣會排除喺1970年代ISBN採納之前出版嘅書，但佢將搜索範圍由1.3B減少到較為現實嘅170M記錄。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat嘅館藏數據API端點可以查詢「一個版本」或者「所有版本」。因為我哋最關心稀有作品（而唔係作品嘅單個版本），所以收集「所有版本」嘅館藏數據就夠啦。仲可以用數據去識別代表同一作品版本嘅OCLC編號，或者「版本群集」，進一步減少查詢次數。我哋只需要查詢版本群集中一個成員嘅館藏數據，設定「所有版本」參數。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "我哋係從 <code>search_editions</code> 端點開始爬蟲，發現咗呢啲版本群集。呢啲同 https://search.worldcat.org/formats-editions/{oclc_number} 上嘅資訊相符。我哋從71M個OCLC編號收集到版本數據，之前端點變得太受保護咗，無法高效爬蟲。<code>search_editions</code> 端點返回咗曾經見過嘅 <code>briefRecords</code> 格式信息，版本群集每個成員有一條記錄。呢啲記錄係發佈時用 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 存放。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "我哋發現嘅版本群集大大減少咗館藏查詢數量，但佢唔完整。我哋需要一個新方法合併代表同一作品嘅OCLC編號。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "探索初步 WorldCat 爬蟲後，我哋制定咗基於ISBN嘅方法。需要注意單個WorldCat記錄可以列出多個ISBN，單個ISBN可以鏈接多個有不同OCLC編號嘅WorldCat記錄。有時有相同ISBN嘅WorldCat記錄實際上係完全唔同嘅書（依據書名、作者等）。要搞清楚呢啲重複同重合嘅資訊，我哋創建咗由ISBN到OCLC編號嘅映射，之後合併所有有相同ISBN同類似書名嘅記錄，意思相近度超過80%%的Levenshtein字形相似度。呢咁樣，令我哋可以為每個ISBN書名組合篩選一個OCLC編號去爬蟲。我哋根據之前發現嘅版本群集進一步減少咗館藏數據嘅爬蟲清單（同一版本群集內嘅OCLC編號被合併），並結合 WorldCat 初步爬蟲中出現嘅「其他格式」字段。我哋從 70M 條記錄開始館藏爬蟲，初始縮減自 170M。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "我哋爬蟲嘅首個端點係 \"search_holdings_summary\" 端點。進行查詢時設置「所有版本」參數。呢樣返回咗 OCLC 編號嘅館藏數萬同版本數據。呢啲記錄喺發佈時以 <code>search_holdings_summary_all_editions</code> 類型存放。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "簡要端點畀咗我哋持有該書副本嘅圖書館總數，令我哋可以優先安排稀有書籍嘅實際館藏端點查詢。之後我哋查詢咗 <code>search_holdings</code> 端點，返回每本書由邊啲圖書館持有嘅信息。呢啲記錄喺發佈時以 <code>search_holdings_all_editions_response</code> 類型存放。館藏清單同圖書館編號相符，該編號喺 <code>\"other_meta_type\":\"library\"</code> 記錄中指出。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "我哋專注首先查詢喺十間或者更少圖書館持有嘅書籍嘅 <code>search_holdings</code> 端點。由於館藏端點嘅限制，大多數回應限制喺頭十個結果，但呢個對於我哋識別稀有書籍嘅目標影響唔大。如有需要，可以通過更改查詢中嘅位置信參數獲得更多結果。偶爾，兩個館藏端點返回嘅「totalHoldingCount」數字會有非常大嘅差異。當呢啲發生時，我哋重新爬咗一個或者兩個端點，能夠改進大多數數字顯著偏差嘅記錄。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "類型為 <code>search_holdings_all_editions_response_type</code> 的記錄對應 <code>search_holdings</code> 端點回應嘅質量。<code>general</code> 記錄最完整，而 <code>syndicated</code> 記錄僅限於一組「精選」嘅圖書館。<code>null</code> 對應於喺端點限制前收集嘅記錄，可以假設為 <code>general</code>。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "總共呢次發佈包含咗71M個OCLC編號嘅館藏數據，50M個OCLC編號嘅持有信息，代表住絕大多數喺十個或者更少圖書館持有嘅書本。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "識別稀有書籍"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "雖然我哋有成千上萬嘅 OCLC 號碼/ISBN 嘅收藏數量同地點，但識別真正稀有書籍唔係簡單只係搜尋最少收藏嘅項目。OCLC 資料庫包含大量不完整、不准確同重複嘅紀錄，使呢個任務變得困難。要識別出高質素嘅稀有書籍，我哋使用咗以下嘅啟發法。我哋喺呢個分析中用ISBN做為主要鍵，令到Anna's Archive 其他 metadata 集合之間容易做比較。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* 收集所有 OCLC 號碼，咁兩端點都得到「totalHoldingCount」係 <em>X</em>，而 <em>X</em> 最多係十個。呢個篩選係針對高質量記錄， 帶有一致嘅收藏信息，可能真係存在喺圖書館中。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "喺 8M OCLC 號碼之中，兩個端點都返回嘅「totalHoldingCount」係 1："
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% 係第 1 級<br>\n"
+"      * <strong>只有 1.8%% 嘅第 1 級記錄係收錄喺Anna's Archive 入面！</strong><br>\n"
+"  * 6%% 係第 2 級<br>\n"
+"      * <strong>只有 2.3%% 嘅第 2 級記錄係收錄喺Anna's Archive 入面！</strong><br>\n"
+"  * 35%% 係第 3 級 — 可能係假陽性稀有書籍<br>\n"
+"      * <strong>4.8%% 嘅第 3 級記錄係喺Anna's Archive 入面，高過其他類別。</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "我哋可以為每個收藏數量範圍重複呢個步驟，以獲得一份排序好嘅稀有書籍清單。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "稀有書籍喺邊？"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "我哋可以睇下稀有書籍嘅清單，以識別佢哋嘅所在地，以及佢哋之間有冇共通點。對於只係收藏喺單一圖書館嘅第 1 級書籍，最常見嘅圖書館包括："
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "你會發現呢個清單上有好多國家同學術圖書館。好多「稀有書籍」係博士論文，喺某啲國家例如<a %(intra_kth_se)s>瑞典</a>需要有 ISBN。雖然保存緊要，但國家圖書館通常會做得好，令博士論文免費發佈。我哋需要進一步篩選以揾出最佳嘅書籍優先加入到Anna's Archive。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "未來方向"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "我哋已經完成咗搜集同整理呢個數據集繁重嘅工作，但分析才剛剛開始。我哋需要更多工作去搵真係稀有嘅書。所以下載<a %(worldcat)s>torrent</a>，將佢dump 去數據庫，同我哋一齊幫手！對於最佳嘅項目，我哋將會提供終身會員。長遠嚟講，我哋想像係一次努力去掃描稀有書籍以永久保存佢哋（肯定會有貨幣絕讚其間）。敬請關注。"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "多謝"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "再次感謝 OCLC 團隊。你哋創建咗其中一個最大、最具價值嘅 metadata 集合。透過我哋共同努力，我哋可以確保呢啲書籍得到永遠保存。如果有任何對 WorldCat 有更深知識嘅人對我哋嘅方法或對呢個或其他<a %(oclc)s>Datasets</a>嘅解釋有意見，請聯絡我哋。"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7578,3 +7632,238 @@ msgstr "下一頁"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 世界上最大嘅開源開數據圖書館。<br>⭐️ 鏡像 Scihub、Libgen、Zlib 等等。"
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "備份Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "我哋完成咗中文釋出"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>總結：</strong> 我哋終於完成咗兩年前開始嘅中文釋出。我哋會睇下所有涉及嘅工作。</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "我哋好高興宣佈，我哋<font color=\"blue\">兩年前</font>（呢個月）開始嘅中文釋出終於完成咗。經過我哋中文義工小組嘅努力，我哋成功釋出同整合咗讀秀同其他中國收藏。我哋想快速總覽一下唔同嘅子收藏，同涉及嘅工作。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "傾力義工<q>j</q>，抓取<iRead eBooks</i>（即語音<q>ai rit i-books</q>；airitibooks.com）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a>係一個古籍收藏。<q>bpb9v</q>解釋：「1. CADAL有兩個建設階段，第一個階段（數字化一百萬本書）係2001到2006年，第二階段（數字化150萬本書）係2007到2012年。之前\"woz9ts\"發送嘅下載連結嘅圖書館係第一階段嘅。<br>2. 呢個圖書館係2016年前由一個名叫\"h\"嘅人下載嘅。佢哋利用某啲漏洞下載。我最早發現呢個圖書館嘅連結係喺2015年4月發佈嘅。<br>3. 喺呢個圖書館入邊有超過60萬份文件，當中約一半係書本或者雜誌，另一半係論文。似乎冇辦法按ID分開佢哋。<br>4. 我聽講\"h\"喺2021年分享咗從第二階段下載嘅某啲文件，但我冇發現任何其他訊息來源。此外，我喺自己嘅雲端硬碟發現咗一個名為<REDACTED>嘅文件夾，入邊包含咗好多讀秀書籍，但我唔知呢個係邊到嚟嘅。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "來自志願者<q>cgiym</q>，來自各種來源嘅文本（用作子目錄表示），包括來自 <a %(a_href)s>中國機械工業出版社</a>（主要嘅中國出版社）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "與中國建築相關嘅書籍刮削係由義工<q>cm</q>完成：<q>我係通過利用出版社網絡漏洞取得呢啲資料，不過呢個漏洞已經俾人堵咗</q>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "義工“qp”刮削<a %(dedao)s>中國平台圖書館</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "杜秀<a %(duxiu)s>torrent</a>同<a %(member_codes)s>文件路徑</a>包含由原始ZIP文件轉換而成嘅PDF文件。一部分轉換係用我哋嘅<a %(annas_archive)s>pdgconvert</a>工具完成嘅，佢係由義工嘅代碼改編而成。已經係合適格式（例如PDF、EPUB或DJVU）的文件已經被包含喺唔同嘅“upload”<a %(upload)s>torrent子集合</a>、<a %(upload_2)s>數據集描述</a>同<a %(member_codes_2)s>文件路徑</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "直接嚟自杜秀嘅epub，由義工<q>w</q>收集。只有最近嘅杜秀書籍可以直接通過ebooks獲取，所以呢啲大多數應該係較新。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "更多“TS*”格式嘅杜秀文件（較新文件），由志願者“w”抓取。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "志願者「woz9ts」解釋：「國學大師資源庫係 <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>。呢個網站收集咗唔少古籍。佢發佈咗好多個本地讀書程式版本（帶有加密嘅metadata同全文數據庫）。我搵到咗破解嘅方法，可以解密呢啲數據庫。我嘅『gxds』收藏覆蓋咗國學大師資源庫/軟件文件夾。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "由志願者「w」對<a %(huafuzhi)s>huafuzhi.com</a>進行嘅抓取。主要由<a %(epub_c_textilep)s>中國紡織出版社</a>出版。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "臺灣華文電子書庫<a %(taiwanebook_ncl_edu_tw)s>(Taiwan e-Book)</a>的抓取，由志願者「bl」完成。志願者「bpb9v」指出：「我覺得國學大師裏嘅私人社區之前已經抓取過。我見過喺<a %(xy980)s>書商網站</a>有個集合。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>龍泉司法檔案整理選集</a>，由志願者<c>c</c>提供。部分metadata可以喺<a %(a_meta)s>龙泉档案索引.xls</a>中找到，更加資料喺<a %(a_info)s>說明.txt</a>中。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "志願者「w」對<a %(ptpress_com)s>郵電出版社</a>嘅抓取。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "對<a %(sciencereading)s>ScienceReading</a>嘅抓取，由志願者「qp」、「w」同「ma」負責。「qp」解釋：「喺2024年8月，網站出咗一個前所未有嘅漏洞。當時我哋安排咗大約30人去抓取。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "來自<a %(library_sh)s>上海圖書館</a>的古籍。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "志願者「w」對<a %(zjjd)s>ZJJD.cn</a>嘅抓取。更多資訊可參考：<a %(jcxzwsx)s>[1]</a>。好多書只係預覽版，所以只有metadata。「w」用AES密碼<a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>，將\".zjjd\"擴展名解密為\".pdf\"。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "由志願者<c>cgiym</c>同<c>woz9ts</c>共同組合嘅<a %(a_href)s>書格</a>收藏。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "對<a %(shukui)s>Shukui.net</a>嘅抓取，呢個係一個中國嘅影子圖書館，佢用<a %(zhuanlan_zhihu)s>特殊方式</a>去分發同加密文件。我哋推測解密網站<a %(web_jyjl)s>jyjl.org</a>同呢個係同一個人運行，不過為咗避免法律問題而分開運作。我哋成功搵到佢哋嘅「次圖書館」（CDL，中国数字图书馆，由國家圖書館建立）。不過「主圖書館」仍然未搞掂，不過似乎同我哋現有嘅「讀秀」收藏有顯著重疊。<br><br>志願者「bpb9v」解釋：「佢哋從未提過呢個圖書館嘅全名，淨係講『中數』。我估計係指『中國數字圖書館(Chinese Digital Library, CDL)』。呢個圖書館係一間屬於國家圖書館嘅公司所建立。有時稱為『中數書屋(CDL Book Room)』。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Metadata 來源嚟自<a %(sklib)s>中國社會科學圖書館</a>，由志願者「w」做嘅。仲需要有人攞真實文件出嚟。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a>係DuXiu背後嘅公司。<q>bpb9v</q>解釋：「SuperStar Journals(超星期刊)：呢啲期刊可以喺鏈接中閱讀，例如：https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html，原始PDF文件可以喺https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf嚟下載。ZYJC係中國中醫基礎醫學雜誌嘅縮寫。220101代表2022年1期。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "由志願者「woz9ts」做嘅<a %(shuge)s>「台灣圖書館館藏書籍（2T）」</a>影子圖書館刮掘。睇落係來源於呢啲官方網站<a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>。我哋結合咗<a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台灣特藏預覽.zip</a>同<a %(shuge_2)s>【新】台灣特藏目錄.xlsx</a>嘅metadata。我哋<a %(member_codes)s>轉換咗文件為PDF</a>，但亦保留咗<a %(member_codes_2)s>原始.zip文件</a>（因為有啲冇正確轉換）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>文曲經典圖書館</a>。<q>bpb9v</q>解釋：「呢個網站而家睇唔到，因為有人（可能係賣書啲人）喺短時間內攞咗太多數據。有大約80,000個PDF文件，4,000個epub（同少量合併）文件。所有pdf文件喺官方網站上，所以而家睇唔到。但epub文件係儲存喺阿里雲服務器上。佢哋全部都上載咗。」"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "志願者<q>woz9ts</q>嘅收藏：<a %(a_program_think)s>program-think</a>，<a %(a_haodoo)s>haodoo</a>（額外metadata同代碼：<a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>），<a %(a_skqs)s>skqs</a>（由<a %(a_sikuquanshu)s>迪志</a>喺台灣搞；喺兩個地方：<a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>），mebook (mebook.cc, 我的小書屋，woz9ts：<q>呢個網站主要係分享高質素ebook文件，有啲係由網站擁有者親自排版。網站擁有者喺2019年<a %(a_arrested)s>被捕</a>，有人整理咗佢分享嘅文件。</q>）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "萬方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "志願者「woz9ts」解釋：「万方新方志45616係個重要嘅收藏。方志係一種類型嘅書，包括對於一個鎮/縣城嘅歷史、經濟、農業、地理、文化同其他評論。呢啲係由當地政府每幾十年編輯一次。XFZ代表新方志。万方係一個數位圖書館。」數據睇落係由較細嘅PDF拼合成嘅（見 './江苏省/XFZ20651.《南京市志》第一册(總述、大事專記、地理、人口、环保)/combin.bat'），pdf內容創建者睇落係 'pdftk'。睇落全部喺2020年8月11日前後生成。duxiu_main2/万方新方志45616入面嘅文件名同万方嘅標題相配。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "國學大師資源庫/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "相關鏈接<a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "更多資訊可以喺<a %(duxiu)s>Duxiu Dataset</a>、<a %(duxiu_2)s>Duxiu Torrents</a>、<a %(upload)s>Upload Dataset</a>、<a %(upload_2)s>Upload Torrents</a>、<a %(other_metadata)s>Other Metadata Dataset</a>、<a %(other_metadata_2)s>Other Metadata Torrents</a>嘅頁面睇到。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "非常感謝所有志願者嘅辛勤工作。當然，仲有好多嚟緊嘅事情要做。呢個工作永遠唔會完結。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna同團隊 (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Anna’s Archive 團隊嘅志願者「M」"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "請注意，<q>紀錄</q>計數包括重複：有N個不同代碼而前綴相同嘅紀錄，會被計成N次。依家擺住冇辦法根據一個前綴嚟獲得獨特紀錄嘅數量。呢亦即係話，<q>紀錄</q>永遠唔會細過<q>代碼</q>。"

@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Yanlış sorğu. %(websites)s ziyarət edin."
@@ -3444,8 +3459,9 @@ msgstr "Qeyd edək ki, bu vebsayt sadəcə bir bloqdur. Burada yalnız öz sözl
 msgid "blog.index.heading"
 msgstr "Bloq yazıları"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Worldcat nəşrləri və saxlanma məlumatlarının buraxılışı"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3459,101 +3475,139 @@ msgstr "5,998,794 kitabı IPFS-ə yerləşdirmək"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Xəbərdarlıq: bu bloq yazısı köhnəlmişdir. Biz qərara gəldik ki, IPFS hələ əsas vaxt üçün hazır deyil. Anna'nın Arxivindən mümkün olduqda IPFS-dəki fayllara hələ də keçid verəcəyik, lakin artıq özümüz host etməyəcəyik və başqalarına IPFS istifadə edərək güzgü etməyi tövsiyə etmirik. Kolleksiyamızı qorumağa kömək etmək istəyirsinizsə, Torrents səhifəmizə baxın."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr ""
+msgstr "<em><strong>Qısacası:</strong> biz, WorldCat metadata qeydlərinin on milyonlarla nəşrləri və saxlanma məlumatlarını açıqlayırıq; bu, WorldCat-da qeydə alınan demək olar ki, bütün ISBN-ləri təmsil edir. Bu buraxılışda dünyanın bir neçə azsaylı müəssisəsində saxlanıldığına inandığımız və hələ Anna’nın Arxivində olmayan təxminən 20M kitab haqqında məlumatlar var.<br> <br> Biz nadir kitabları arxivləşdirib əbədi olaraq qoruyub saxlamaq üçün edə biləcəyimiz işlərin siyahısını indi əldə etdik. Bu buraxılış <a %(worldcat)s>torrent</a> şəklində mövcuddur.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Haqqında"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Anna’nın Arxivi insanlığın yazılı dilini qoruma missiyasındadır. Dünyada 53M kitab bizim torrentlərdə yayılmış olsa da, biz əsas suallara yeni cavablar almağa başlayırıq:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
+msgstr "1. Həmişə neçə kitab nəşr olunub? <br> 2. Arxivdə saxlanılan nəşr olunmuş kitabların hansı faizi? <br> 3. Hansı kitabların qorunması üçün əvvəlcə vaxt və səylər sərf etməliyik?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "2023-cü ilin oktyabr ayında biz WorldCat-da demək olar ki, bütün kitablar haqqında metadata daxil edən <a %(blog)s>1.3B WorldCat çırpını</a> təqdim etdik. Bu çırpı birinci suala cavabımızı təmin etdi. Biz sonra <a %(blog_2)s>data elm və vizualizasiya müsabiqələri</a> keçirdik ki, bu da bizə ikinci sualı anlamağa kömək etdi (bizdə təxminən 10-20%% var)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "WorldCat datasetində 1.3B metadata qeydləri olduğu halda, onda nəşr və saxlanma məlumatları yoxdur. Saxlanma məlumatları bizə, dünyadakı hansı kitabxanaların verilmiş kitabın nüsxəsini əldə etdiklərini və ən vacibi, kitabların harada yerləşdiyini göstərir. Nəşr haqqında məlumat da faydalıdır, çünki bu, eyni əsərə aid olan qeydləri təkrarlamamaq üçün bizə imkan verir. Nəşrlər və saxlanma məlumatları bu buraxılışın mərkəzindədir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Öncəki WorldCat metadata-nı yeni saxlanma məlumatları ilə birləşdirərək, nəhayət nadir kitabları arxivləşdirib qoruyacaq işlər siyahısı yarada bilərik!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Texniki təsvir"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Əvvəl buraxılan WorldCat çırpısı, \"OCLC nömrəsi\" ilə indeksləşdirilən yüz milyonlarla fərdi kitaba dair ətraflı metadata qeydləri ehtiva edirdi. 2023-cü ildən bəri WorldCat toplu daxilolma və çırpma ilə daha çox müdafiə olunmağa başladı - indi onlar bütün səhifələrdə və API uçlarında CloudFlare istifadə edirlər. Bu bizim işlərimizi daha çətinləşdirdi, amma biz mane olmadıq! Edilən və saxlanılan nəşrlərin siyahısını diqqətlə çırpmaqdan əvvəl OCLC nömrələrinin sırasını süzülər və üstünlük verilir halına gətirmək lazım idi."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Əvvəl, çırpını müəyyən edilmiş ISBN olan qeydlərə məhdudlaşdırdıq. Bu, 1970-ci illərdən əvvəl ISBN-lər qəbul edilməmiş kitabları istisna etsə də, axtarış sahəsini 1.3B-dən daha realistik 170M qeydə azaldır."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "WorldCat-da saxlanma məlumatları üçün API uçları \"bir nəşr\" və ya \"bütün nəşrlər\" üçün sorğulanabilir. Biz ən çox nadir əsərlərə əhəmiyyət verdiyimiz üçün (və o əsərin fərdi nəşrlərinə daha az) \"bütün nəşrlər\" üçün saxlanma məlumatlarını toplamaq kifayət edir. Biz həmçinin OCLC nömrələrinin eyni əsərin nəşrlərini təmsil etdiyini, ya da \"nəşr klasterləri\" üçün məlumatlardan istifadə edərək sorğuların sayını daha da azaldıra bilirik. Biz yalnız bir nəşr klasterindən olan bir üzvdən saxlanma məlumatları üçün sorğu göndərməliyik, \"bütün nəşrlər\" parametri ilə müəyyənləşdirilməklə."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Biz bu nəşr klasterlərini kəşf etmək üçün <code>search_editions</code> uç nöqtəsini çırpmaqla başladıq. Bu, https://search.worldcat.org/formats-editions/{oclc_number} ünvanındakı məlumatlara uyğun gəlir. Biz <code>search_editions</code> uç nöqtəsi <code>briefRecords</code> formatında məlumatları geri qaytardığında, bu klasterin hər üzvü üçün bir giriş olan əvvəllər gördüyümüz kimi 71M OCLC nömrəsindən nəşrlər məlumatı topladıq. Bu qeydlər <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> xəttlərində olan buraxılışda var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Kəşf etdiyimiz nəşr klasterləri saxlanma sorğularının sayını əhəmiyyətli dərəcədə azaltdı, amma bu tamamilə tamamlanmadı. OCLC nömrələrini eyni əsərə nümayəndə edənləri təkrarlamaq üçün yeni bir yola ehtiyacımız vardı."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "İlkin WorldCat çırpısını daha çox araşdırdıqca, ISBN-lərə əsaslanan bir metod hazırladıq. Bir WorldCat qeydinin bir neçə ISBN siyahıya ala biləcəyini, və tək bir ISBN-in müxtəlif OCLC nömrələri ilə fərqli WorldCat qeydlərinə bağlı ola biləcəyini qeyd etmək vacibdir. Bəzən, eyni ISBN-ə malik WorldCat qeydləri açıq-aşkar fərqli kitabları təmsil edir (başlıq, müəllif və s.). Bu təkrarlanan və üst-üstə düşən məlumatları anlamaq üçün, ISBN-dən OCLC nömrələrinə dair bir xəritə yaratdıq, daha sonra eyni ISBN və oxşar başlıqlara malik olduğunu müəyyən etdik (80%-dən yüksək Levenshtein oxşarlığı ilə). Bu, hər ISBN-başlıq cütü üçün çırpmaq üçün bir OCLC nömrəsi seçməyə imkan verdi. Daha əvvəl kəşf edilmiş nəşr klasterlərinə əsaslanaraq (eyni nəşr klasterindəki OCLC nömrələri ilə bir araya gətirildi) və ilkin WorldCat çırpısından əldə edilmiş məlumatlarda mövcud olan \"başqa formatlar\" sahəsinə əsaslanaraq saxlama məlumatlarını çırpmaq üçün siyahını daha da azaltdıq. Biz saxlanma çırpısını ilk olaraq 170M-dən 70M qeydə azaltdığımız bir siyahı ilə başladıq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Ilk çırpılan uç nöqtə \"search_holdings_summary\" uç nöqtəsi idi. Biz bu sorğuları \"bütün nəşrlər\" parametri ilə birlikdə həyata keçirdik. Bu, OCLC nömrəsi üçün saxlanma və nəşrlərin sayı haqqında məlumatları geri qaytardı. Bu qeydlər <code>search_holdings_summary_all_editions</code> tipi ilə buraxılışda var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Xülasə uç nöqtəsi, bizim nadir kitablar üçün həqiqi saxlanma uç nöqtəsi sorğularına üstünlük verməyə imkan verən kitabın bir nüsxəsini ehtiva edən kitabxanaların ümumi sayı ilə axsam bir məlumat təqdim etdi. Biz sonra hər kitabı sahibi olan kitabxanalar haqqında məlumatları qaytaran <code>search_holdings</code> uç nöqtəsinə sorğu göndərdik. Bu qeydlər <code>search_holdings_all_editions_response</code> tipi ilə buraxılışda var. Saxlamaların siyahısı, <code>\"other_meta_type\":\"library\"</code> qeydlərindəki kitabxana ID-ləri ilə müəyyənləşdirilmişdir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Biz ilk növbədə on və ya daha az kitabxanada saxlanılan kitablar üçün <code>search_holdings</code> uç nöqtəsini sorğulamağa diqqət yetirdik. Saxlama uç nöqtəsinə qoyulan məhdudiyyətlər səbəbindən çox sayda cavab ilk on nəticə ilə məhdudlaşdırıldı, amma nadir kitabları müəyyən etmək məqsədimiz üçün bu, daha az əhəmiyyətlidir. Lazım gələrsə, sorğudakı yerləşmə parametrlərini dəyişdirərək daha çox nəticə əldə edilə bilər. Bəzən, iki saxlama uç nöqtəsi \"totalHoldingCount\" rəqəmi üçün tamamilə fərqli məlumatlar verdi. Bu baş verəndə, biz uç nöqtələrdən birini və ya hər ikisini yenidən çırptıq və əhəmiyyətli dərəcədə fərqli saylar olan əksər qeydləri yaxşılaşdırmağa nail olduq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "<code>search_holdings_all_editions_response_type</code> tipi olan qeydlər, <code>search_holdings</code> uç nöqtəsi cavabının keyfiyyətinə uyğundur. <code>general</code> qeydləri ən tam, <code>syndicated</code> qeydləri isə \"fəxri\" kitabxana kolleksiyası ilə məhdudlaşdırılıb. <code>null</code>, uç nöqtə məhdudlaşdırılmadan əvvəl toplanmış qeydlərə uyğun gəlir və onlar <code>general</code> kimi nəzərdə tutulur."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Ümumilikdə, bu buraxılışda, ən çox on və ya daha az kitabxanada saxlanılan kitabların çoxunu təmsil edən 71M OCLC nömrəsi üçün saxlanma sayları və 50M OCLC nömrəsi üçün saxlanma məlumatları var."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Nadir rast gəlinən kitabların müəyyən edilməsi"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "On milyonlarla OCLC nömrələri/ISBN-lər üçün saxlanma sayını və yerlərini əldə etməmizə baxmayaraq, həqiqətən nadir kitabları müəyyən etmək ən az saxlanılan maddələri sıralamaq qədər sadə deyil. OCLC bazası bu tapşırığı çətinləşdirən çox sayda natamam, qeyri-dəqiq və təkrarlanan qeydlər ehtiva edir. Yüksək keyfiyyətli nadir kitabları müəyyən etmək üçün biz aşağıdakı heuristiklərdən istifadə etdik. Başqa metadata kolleksiyaları arasında asan müqayisələri təmin etmək üçün analizdə əsas açar olaraq ISBN-dən istifadə etdik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Hər iki saxlanma nöqtəsinin “totalHoldingCount” miqdarı <em>X</em>, burada <em>X</em> ən çox on olan bütün OCLC nömrələrini götürün. Bu, həqiqətən bir kitabxanada mövcud ola biləcək uyğun saxlanma məlumatları olan daha keyfiyyətli qeydlər üçün süzgəc təmin edir."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Hər iki nöqtənin 1 “totalHoldingCount” miqdarı qaytardığı 8M OCLC nömrələrindən:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% 1-ci səviyyəyə aiddir<br>\n"
+"      * <strong>1-ci səviyyə qeydlərin yalnız 1.8%% Anna's Archive-də mövcuddur!</strong><br>\n"
+"  * 6%% 2-ci səviyyəyə aiddir<br>\n"
+"      * <strong>2-ci səviyyə qeydlərin yalnız 2.3%% Anna's Archive-də mövcuddur!</strong><br>\n"
+"  * 35%% 3-cü səviyyəyə aiddir — yəqin ki, yalan müsbət nadir kitablardır<br>\n"
+"      * <strong>3-cü səviyyə qeydlərin 4.8%% Anna's Archive-də mövcuddur, digər kateqoriyalardan daha yüksəkdir.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Nadir kitabların sıralanmış siyahısını almaq üçün saxlama saylarının hər diapazonunu təkrar edə bilərik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Nadir kitablar harada saxlanılır?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Nadir kitabların saxlandığı yerləri və onlar arasında hər hansı bir ümumiyyətləri müəyyən etmək üçün siyahısına baxa bilərik. Yalnız bir kitabxanada saxlanılan 1-ci səviyyə kitablar üçün ən ümumi kitabxanalar bunlardır:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Bu siyahıda bir çox milli və akademik kitabxananın olduğunu görəcəksiniz. \"Nadir kitabların\" əksəriyyəti doktorluq tezisləri olub, bəzi ölkələrdə, məsələn, <a %(intra_kth_se)s>İsveç</a>də onlardan ISBN tələb olunur. Qorunması vacib olan milli kitabxanalar adətən doktorluq tezislərini sərbəst şəkildə əlçatan etməkdə yaxşı iş aparırlar. Anna's Archive-yə əlavə edilməli olan ən yaxşı kitabları tapmaq üçün daha filtrasiya lazım olacaq."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Gələcək istiqamətlər"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Biz bu dataların toplanması və təşkilində əhəmiyyətli işlər başa çatdırmışıq, lakin analiz yeni başlayıb. Həqiqətən nadir kitabları tapmaq üçün daha çox çalışmalıyıq. Beləliklə, <a %(worldcat)s>torrent</a>-i götürün, bir verilənlər bazasına atın və bizə kömək edin! Ən yaxşı layihələr üçün ömür boyu üzvülük hədsiz verəcəyik. Daha uzun müddətdə, nadir kitabların əbədi qorunması üçün skan edilməsini təsəvvür edirik (və yəqin ki, bunun ətrafında pul mükafatları olacaq). Gözləmədə qalın."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Təşəkkür edirik"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Bir daha OCLC komandasına. Siz ən böyük və ən dəyərli metadata kolleksiyalarından birini yaratmısınız. Birgə səylərimizlə bu kitabların sonsuza qədər qorunmasını təmin edə bilərik. WorldCat haqqında dərin biliklərə malik olan hər kəsin bu və ya digər <a %(oclc)s>Datasets</a> metodlarımız barədə şərhləri varsa, bizimlə əlaqə saxlasın."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7578,3 +7632,238 @@ msgstr "Növbəti"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Dünyanın ən böyük açıq mənbəli açıq məlumat kitabxanası.<br>⭐️ Scihub, Libgen, Zlib və daha çoxunu əks etdirir."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Spotify-i Yedəkləyirik"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Biz Çin nəşrini bitirdik"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>TL;DR:</strong> Nəhayət, 2 il əvvəl başladığımız Çin nəşrini bitirdik. Bütün görülən işlərə nəzər salırıq.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "2 il əvvəl (bu ay) başladığımız Çin nəşrinin nəhayət bitdiyini elan etməkdən məmnunuq. Çindən olan könüllü qrupumuz tərəfindən çox iş görüldükdən sonra DuXiu və digər Çin kolleksiyalarını nəhayət yaymağa və inteqrasiya etməyə nail olduq. Müxtəlif alt kolleksiyaların qısa məlumatını və görülən işləri təqdim etmək istərdik."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Könüllü <q>j</q> tərəfindən <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetik olaraq <q>ai rit i-books</q>; airitibooks.com) saytının scrape-i."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> qədim kitablar kolleksiyasıdır. <q>bpb9v</q> izah edir: \"1. CADAL-in iki tikinti mərhələsi var, birincisi (bir milyon kitab rəqəmləşdirilib) 2001-2006-cı illəri və ikincisi (1,5 milyon kitab rəqəmləşdirilib) 2007-2012-ci illəri əhatə edir. 'woz9ts' tərəfindən daha əvvəl göndərilən kitabxananın yükləmə linki birinci mərhələdəndir.<br>2. Bu kitabxana 2016-cı ildən əvvəl 'h' adlı biri tərəfindən yüklənmişdi. Onlar bəzi boşluqlardan istifadə edərək yüklədilər. Bu kitabxanaya aid olan ən erkən linki 2015-ci ilin aprelində tapdım.<br>3. Bu kitabxanada 600,000-dən çox fayl var, onların təxminən yarısı kitab ya da jurnal, yerdə qalan hissəsi isə məqalələrdir. Heç bir şəkildə onları id ilə ayırmaq mümkün görünmür.<br>4. Eşitmişəm ki, 'h' 2021-də ikinci mərhələdən bəzi faylları paylaşmış, amma bunun başqa məlumat mənbələrini tapmamışam. Bundan başqa, mən bulud diskimdə <REDACTED> adlı bir qovluq tapdım, orada bir çox DuXiu kitabları var, amma onların haradan gəldiyini bilmirəm.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Könüllümüz <q>cgiym</q> tərəfindən əldə edilmiş müxtəlif mənbələrdən (alt kataloqlar şəklində təmsil olunur) olan mətnlər, o cümlədən <a %(a_href)s>China Machine Press</a> (Çinin böyük bir nəşriyyatıdır)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Çin arxitekturası haqqında kitabların könüllü <q>cm</q> tərəfindən scrape-i: <q>Bu nəşriyyat evində şəbəkə boşluğundan istifadə edərək əldə etdiyim məlumat, amma bu boşluq artıq bağlanıb</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Könüllü “qp” tərəfindən <a %(dedao)s>Çin Platforması Kitab Kitabxanası</a>-nın scrape-i."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>torrents</a> və <a %(member_codes)s>fayl yolları</a> ZIP fayllarından çevrilmiş PDF fayllarını ehtiva edir. Bu çevrilmənin bir hissəsi könüllülər tərəfindən hazırlanmış koddan uyğunlaşdırdığımız <a %(annas_archive)s>pdgconvert</a> alətimizlə aparılmışdır. Artıq uyğun formatda olan fayllar (məsələn, PDF, EPUB, ya DJVU) fərqli “yükləmə” <a %(upload)s>torrents alt kolleksiyaları</a>, <a %(upload_2)s>data dəstlərinin təsviri</a> və <a %(member_codes_2)s>fayl yolları</a>na əlavə edilmişdir."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epub kitabları, DuXiu-dan birbaşa, könüllü <q>w</q> tərəfindən toplanıb. Yalnız son DuXiu kitabları birbaşa elektron kitablar vasitəsilə mövcuddur; bu səbəblə, bunların əksəriyyəti yeni olmalıdır."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Könüllü “w” tərəfindən scrape edilmiş “TS*” formatında (yeniləri olan) bir çox DuXiu faylları."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Könüllü “woz9ts” izah edir: “国学大师资源库, <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Bu sayt qədim kitabların yaxşı kolleksiyasına malikdir. O, şifrələnmiş metadata və tam mətn bazaları ilə yerli kitab oxuyucularının bir çox versiyasını buraxıb. Mən açarını çıxarmaq və bazaları deşifrə etmək üçün bir yol tapdım. Mənim \"gxds\" kolleksiyam 国学大师资源库/软件 qovluğunu əhatə edir.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "<a %(huafuzhi)s>huafuzhi.com</a> veb-saytının könüllü “w” tərəfindən qaşınması. Əsasən, <a %(epub_c_textilep)s>c-textilep</a> (Çin Tekstil Nəşriyyatı) tərəfindən nəşr edilib."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Könüllü “bl” tərəfindən, <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Tayvan Elektron Kitablar)</a>ın qaşınması. Könüllü “bpb9v” bildirir: “Məncə, Guoxuedashi-nin xüsusi icması bunu araşdırıb. Mən <a %(xy980)s>kitab satıcısı saytında</a> bir kolleksiya gördüm.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "Könüllü <q>c</q> tərəfindən təqdim edilən <a %(a_href)s>Longquan məhkəmə arxivlərinin seçilmişləri</a>. Bəzi metadata <a %(a_meta)s>index for Longquan archives.xls</a> sənədində mövcuddur və əlavə məlumat <a %(a_info)s>instruction.txt</a> sənədindədir."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Könüllü “w” tərəfindən, <a %(ptpress_com)s>Posts & Telecom Press</a>ın qaşınması."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "<a %(sciencereading)s>ScienceReading</a>, könüllülər \"qp\", \"w\", və \"ma\"nın qaşınması. “qp” izah edir: “2024-ün avqust ayında veb-saytda misilsiz bir zəiflik var idi. Biz təxminən 30 nəfər cəlb edərək, onu yığdıq."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "<a %(library_sh)s>Şanxay Kitabxanasının</a> qədim kitabları."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Könüllü “w” tərəfindən <a %(zjjd)s>ZJJD.cn</a> saytı qaşındı. Ətraflı məlumat: <a %(jcxzwsx)s>[1]</a>. Bir çox kitab yalnız baxış versiyasında olduğundan, yalnız metadatası var. “w” \".zjjd\" uzantısını AES parolu <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a> istifadə edərək \".pdf\" olaraq deşifrə etdi."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "<a %(a_href)s>shuge.org</a>un cəm kolleksiyaları könüllülər <q>cgiym</q> və <q>woz9ts</q> tərəfindən birləşdirilmişdir."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "<a %(shukui)s>Shukui.net</a>ın qaşınması, faylların paylanması və şifrələnməsi üçün <a %(zhuanlan_zhihu)s>qəribə üsul</a> ilə Çin kölgə kitabxanası. Biz \"jyjl.org\" deşifrəsini bu şəxs tərəfindən idarə olunduğunu, lakin hüquqi məsələlərdən qaçmaq üçün ayrı saxladığını düşünürük. Biz onların “ikinci dərəcəli kitabxanası”nı əldə etdik (CDL, Çin Rəqəmsal Kitabxanası, 中国数字图书馆, Çin Milli Kitabxanası tərəfindən yaradılmışdır). “Əsas kitabxana” isə hələ həyata keçirilməlidir, lakin onun mövcud “DuXiu” kolleksiyamız ilə əhəmiyyətli ölçüdə üst-üstə düşdüyü görünür.<br> <br>Könüllü “bpb9v” izah edir: “Onlar heç vaxt bu kitabxananın tam adını qeyd etmədilər, lakin \"中数\" dedilər. Məncə, bu, \"中国数字图书馆(Çin Rəqəmsal Kitabxanası, CDL)\" aiddir. Bu kitabxana milli kitabxanaya məxsus olan bir şirkət tərəfindən yaradılmışdır. Bəzən \"中数书屋(CDL Kitab Otağı)\" adlanır.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "<a %(sklib)s>Çin Sosial Elm Kitabxanası</a>nın metadata çıxarışı, \"w\" adlı könüllü tərəfindən edilib. Hələ də faktiki faylları çıxarış etmək lazımdır."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a>, DuXiu-nun arxasında duran şirkətdir. <q>bpb9v</q> açıqlayır: “SuperStar Journals(超星期刊): Bu jurnallar https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html kimi keçidlərdə oxuna bilər və orijinal PDF faylı https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf-dan yüklənə bilər. ZYJC, 中国中医基础医学杂志-in abbreviaturasıdır (Pinyin-də). 220101 2022-ci ilin 1-ci buraxılışı deməkdir.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "<a %(shuge)s>“台灣圖書館館藏書籍（2T）”</a> kölgə kitabxanasının çıxarışı, könüllü \"woz9ts\" tərəfindən edilib. Görünür ki, bunlar aşağıdakı rəsmi saytlarla <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> gəlir. <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台灣特藏預覽.zip</a> və <a %(shuge_2)s>【新】台灣特藏目录.xlsx</a> metadatasını birləşdirdik. Faylları PDF-ə <a %(member_codes)s>çevirib</a> saxladıq, amma <a %(member_codes_2)s>original .zip faylları</a> da qoruduq (bəziləri düzgün çevrilmədi)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>WenQu Klassiklər Kitabxanası(文曲经典图书馆).</a> <q>bpb9v</q> açıqlayır: “Bu sayt artıq erişilmir, çünki kimsə (ehtimal ki, kitab satıcıları) qısa müddətdə çoxlu məlumat çıxardı. Təxminən 80k PDF faylı və 4k epub (bir neçə mobi) faylı var. Bütün pdf faylları rəsmi saytda var, buna görə də artıq erişilmir. Amma epub faylları Aliyun serverində saxlanılır. Hamısı yükləndi.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Könüllü <q>woz9ts</q>-in kolleksiyaları: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (əlavə metadata və kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (Tayvandan <a %(a_sikuquanshu)s>Dizhi(迪志)</a> tərəfindən; iki yerdə: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, mənim kiçik kitab otağım — woz9ts: <q>Bu sayt əsasən yüksək keyfiyyətli elektron kitab fayllarını paylaşmağa yönəlmişdi, bəziləri sahibi tərəfindən tərtib olunub. Sahibi <a %(a_arrested)s>2019-cu ildə həbs edildi</a> və kimsə onun paylaşdığı faylların kolleksiyasını topladı.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Könüllü “woz9ts” açıqlayır: “万方新方志45616 önəmli bir kolleksiyadır. 方志 tarixi, iqtisadiyyatı, kənd təsərrüfatı, coğrafiyanı, mədəniyyəti və digər bir qəsəbə/qəza haqqında şərhləri ehtiva edən bir kitab növüdür. Bunlar yerli hökumət tərəfindən hər bir neçə onillikdə bir araya gətirilir. XFZ, 新 (yeni) 方志 deməkdir. 万方 bir rəqəmsal kitabxanadır.” Verilər kiçik PDF-lərdən tikilmiş kimi görünür (bax: './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), və pdf məzmun yaratıcısı 'pdftk' kimi görünür. Hamısı təxminən 11 Avqust 2020 ətrafında yaradılıb. duxiu_main2/万方新方志45616-dakı fayl adları Wanfang-un başlıqlarına uyğunlaşdırılıb."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Əlaqəli keçidlər <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Daha çox məlumatı <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a> səhifələrində tapmaq olar."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Bütün könüllülərə zəhmətkeşlikləri üçün çox təşəkkür edirəm. Əlbəttə ki, daha çox şey gəlir. Bu iş heç vaxt bitmir."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna və komanda (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Anna Arxivi komandasından “M” adlı könüllü"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Qeyd edin ki, <q> qeydlər </q> sayına təkrarlananlar daxildir: fərqli kodları olan qeydlər, eyni prefikslə N dəfə sayılır. Hazırda bir prefiksə uyğun unikal qeydlərin sayını almaq mümkün deyil. Bu o deməkdir ki, <q> qeydlər </q>, heç vaxt <q> kodlardan </q> kiçik olmayacaq."

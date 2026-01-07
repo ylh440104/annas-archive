@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-27 01:25+0000\n"
+"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.15.1\n"
+
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Permintaan tidak sah. Lawati %(websites)s."
@@ -3230,8 +3245,9 @@ msgstr "Perhatikan bahawa laman web ini hanyalah sebuah blog. Kami hanya menempa
 msgid "blog.index.heading"
 msgstr "Kiriman blog"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr ""
+msgstr "Penerbitan edisi dan pegangan Worldcat"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.title"
@@ -3245,101 +3261,144 @@ msgstr "Meletakkan 5,998,794 buku di IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Amaran: catatan blog ini telah dihentikan. Kami telah memutuskan bahawa IPFS belum bersedia untuk digunakan secara meluas. Kami masih akan memautkan fail pada IPFS dari Arkib Anna apabila mungkin, tetapi kami tidak akan menjadi hosnya sendiri lagi, dan kami juga tidak mengesyorkan orang lain untuk mencerminkannya menggunakan IPFS. Sila lihat halaman Torrents kami jika anda ingin membantu memelihara koleksi kami."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
+"<em><strong>TL;DR:</strong> kami sedang menerbitkan data edisi dan pegangan untuk puluhan juta rekod metadata WorldCat, mewakili hampir kesemua ISBN yang direkodkan di WorldCat. Penerbitan ini merangkumi data mengenai ~20 juta buku yang kami percaya disimpan di sejumlah kecil institusi di seluruh dunia dan belum ada dalam Arkib Anna.<br> <br>\n"
+"    Kini kami mempunyai senarai TODO buku-buku langka untuk diarkibkan dan memastikan ia dipelihara untuk selama-lamanya. Penerbitan ini boleh didapati sebagai <a %(worldcat)s>torrent</a>.</em>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
-msgstr ""
+msgstr "Latar belakang"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text1"
-msgstr ""
+msgstr "Arkib Anna bertujuan untuk memelihara bahasa bertulis manusia. Walaupun terdapat 53 juta buku yang diedarkan dalam torrent kami di seluruh dunia, kami baru mula mendapatkan jawapan kepada soalan-soalan utama:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text2"
 msgstr ""
+"1. Berapa banyak buku yang pernah diterbitkan?<br>\n"
+"  2. Berapakah peratusan buku yang diterbitkan telah dipelihara dalam arkib?<br>\n"
+"  3. Buku manakah yang patut kita laksanakan usaha untuk memelihara terlebih dahulu?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr ""
+msgstr "Pada Oktober 2023, kami menerbitkan <a %(blog)s>1.3B WorldCat scrape</a>, yang merangkumi metadata mengenai hampir kesemua buku yang direkodkan di WorldCat. Scrape ini memberikan jawapan kepada soalan pertama. Kami kemudian mengadakan <a %(blog_2)s>pertandingan sains data dan visualisasi</a>, yang membantu kami memahami yang kedua (kami mempunyai kira-kira 10-20%%)."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
-msgstr ""
+msgstr "Walaupun set data WorldCat mempunyai 1.3B rekod metadata, ia kekurangan maklumat mengenai edisi dan pegangan. Data pegangan memberitahu kita berapa banyak perpustakaan di seluruh dunia yang memiliki salinan sesebuah buku, dan yang paling penting, di mana buku itu terletak. Maklumat edisi juga berguna kerana ia membolehkan kita menduplikasikan rekod yang tergolong kepada karya asas yang sama. Data edisi dan pegangan adalah fokus penerbitan ini."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr ""
+msgstr "Dengan menggabungkan metadata WorldCat sebelumnya dengan maklumat pegangan baru, akhirnya kita boleh menghasilkan senarai TODO buku-buku langka untuk diarkib dan dipelihara!"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
-msgstr ""
+msgstr "Penerangan teknikal"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr ""
+msgstr "Scrape WorldCat yang diterbitkan sebelum ini mengandungi rekod metadata terperinci dari ratusan juta buku individu, diindeks mengikut \"nombor OCLC\" mereka. Sejak 2023, WorldCat menjadi lebih dilindungi daripada akses pukal dan pelayapan - mereka kini menggunakan CloudFlare pada semua halaman dan titik akhir API. Walaupun ini menyukarkan tugas kami, kami tidak terhalang! Kami cuma memerlukan cara untuk menapis dan memprioritaskan senarai nombor OCLC sebelum dengan hati-hati melayapi rekod edisi dan pegangan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
-msgstr ""
+msgstr "Pertama, kami mengehadkan pelayapan kepada rekod yang mempunyai ISBN yang ditetapkan. Walaupun ini mengecualikan buku yang diterbitkan sebelum ISBN diambil pada tahun 1970-an, ia mengurangkan ruang carian dari 1.3B kepada rekod 170M yang lebih realistik."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
-msgstr ""
+msgstr "Titik akhir API untuk data pegangan di WorldCat boleh diminta untuk \"satu edisi\" atau \"semua edisi.\" Oleh kerana kami lebih peduli tentang karya langka (dan kurang tentang edisi individu karya itu), mengumpulkan data pegangan untuk \"semua edisi\" sudah mencukupi. Kami juga boleh menggunakan data mengenai nombor OCLC yang mewakili edisi karya yang sama, atau \"kluster edisi,\" untuk mengurangkan bilangan permintaan dengan lebih lanjut. Kami hanya perlu membuat permintaan untuk data pegangan dari satu anggota kluster edisi, dengan parameter \"semua edisi\" yang ditetapkan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr ""
+msgstr "Kami memulakan dengan melayari titik akhir <code>search_editions</code> untuk menemui kluster edisi ini. Ini bersesuaian dengan maklumat di https://search.worldcat.org/formats-editions/{oclc_number}. Kami mengumpulkan data edisi dari 71 juta nombor OCLC sebelum titik akhir menjadi terlalu dilindungi untuk dilayari dengan cekap. Titik akhir <code>search_editions</code> memulangkan maklumat dalam format <code>briefRecords</code> yang pernah kami lihat sebelumnya, dengan satu entri untuk setiap anggota kluster edisi. Rekod-rekod ini ada dalam peluncuran dengan baris yang mengandungi <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
-msgstr ""
+msgstr "Kluster edisi yang kami temui membolehkan kami mengurangkan dengan ketara bilangan permintaan pegangan, tetapi ia tidak lengkap. Kami memerlukan cara baru untuk menduplikasi nombor OCLC yang mewakili karya yang sama."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr ""
+msgstr "Selepas meneroka pelayapan WorldCat awal lebih lanjut, kami membuat kaedah berdasarkan ISBN. Penting untuk diperhatikan bahawa satu rekod WorldCat boleh menyenaraikan pelbagai ISBN, dan satu ISBN boleh disambungkan kepada pelbagai rekod WorldCat dengan nombor OCLC yang berbeza. Kadangkala, rekod WorldCat dengan ISBN yang sama mewakili buku yang jelas berbeza (mengikut tajuk, pengarang, dsb). Untuk membuatkan maklumat yang digandakan dan bertindih ini lebih mudah difahami, kami membuat peta dari ISBN kepada nombor OCLC, kemudian menggabungkan semua rekod dengan ISBN yang sama dan tajuk yang serupa, ditentukan oleh kesamaan Levenshtein lebih 80%%. Ini membolehkan kami memilih satu nombor OCLC untuk melayari setiap pasangan ISBN-tajuk. Kami seterusnya mengurangkan senarai maklumat pegangan untuk dilayari berdasarkan kluster edisi yang ditemui sebelum ini (nombor OCLC dalam kluster edisi yang sama digabungkan) dan berdasarkan medan \"format lain\" yang hadir dalam beberapa rekod dari pelayapan WorldCat awal. Kami memulakan pelayapan pegangan dengan senarai 70 juta rekod, turun dari 170 juta pada awalnya."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text12"
-msgstr ""
+msgstr "Titik akhir pertama yang kami layari ialah titik akhir \"search_holdings_summary\". Kami melakukan permintaan ini dengan parameter \"semua edisi\" yang ditetapkan. Ini mengembalikan maklumat mengenai bilangan pegangan dan edisi untuk nombor OCLC. Rekod-rekod ini ada dalam peluncuran dengan jenis <code>search_holdings_summary_all_editions</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr ""
+msgstr "Titik akhir ringkasan memberikan kami jumlah perpustakaan yang mempunyai salinan buku itu, yang membolehkan kami memprioritaskan permintaan titik akhir pegangan sebenar untuk buku langka. Kami kemudian melakukan pertanyaan kepada titik akhir <code>search_holdings</code>, yang mengembalikan maklumat mengenai perpustakaan yang memegang setiap buku. Rekod-rekod ini ada dalam peluncuran dengan jenis <code>search_holdings_all_editions_response</code>. Senarai pegangan bersesuaian dengan id perpustakaan, yang ditentukan dalam rekod <code>\"other_meta_type\":\"library\"</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text14"
-msgstr ""
+msgstr "Kami memfokuskan untuk menanyakan titik akhir <code>search_holdings</code> untuk buku yang dipegang di sepuluh atau lebih sedikit perpustakaan dahulu. Oleh kerana sekatan pada titik akhir pegangan, kebanyakan jawapan adalah terhad kepada sepuluh hasil pertama, tetapi itu tidak terlalu penting bagi tujuan kami untuk mengenalpasti buku langka. Lebih banyak hasil boleh diperoleh dengan menukar parameter lokasi dalam pertanyaan, jika diperlukan. Kadangkala, kedua-dua titik akhir pegangan memberikan maklumat yang amat berbeza untuk nombor “totalHoldingCount”. Kami melakukan penyusunan semula satu atau kedua-dua titik akhir apabila ini terjadi dan dapat memperbaiki kebanyakan rekod dengan jumlah yang jauh berbeza."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text15"
-msgstr ""
+msgstr "Rekod dengan jenis <code>search_holdings_all_editions_response_type</code> berkaitan dengan kualiti jawapan titik akhir <code>search_holdings</code>. Rekod <code>general</code> adalah paling lengkap, sementara rekod <code>syndicated</code> adalah terhad kepada set perpustakaan \"tertampil\". <code>null</code> bersesuaian dengan rekod yang dikumpulkan sebelum titik akhir dihadkan, dan boleh dianggap sebagai <code>general</code>."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text16"
-msgstr ""
+msgstr "Secara keseluruhan, penerbitan ini mengandungi maklumat kiraan pegangan untuk 71 juta nombor OCLC, dan maklumat pegangan untuk 50 juta nombor OCLC, mewakili majoriti buku yang dipegang di sepuluh atau lebih sedikit perpustakaan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-3"
-msgstr ""
+msgstr "Mengenal pasti buku langka"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text17"
-msgstr ""
+msgstr "Walaupun kami mempunyai pengiraan pemilikan dan lokasi untuk puluhan juta nombor OCLC/ISBN, mengenal pasti buku yang benar-benar langka tidak semudah menyusun item yang paling sedikit dimiliki. Pangkalan data OCLC mengandungi sejumlah besar rekod yang tidak lengkap, tidak tepat, dan duplikat yang menjadikan tugas ini sukar. Untuk mengenal pasti buku langka yang berkualiti tinggi, kami menggunakan heuristik berikut. Kami menggunakan ISBN sebagai kunci utama dalam analisis ini untuk membolehkan perbandingan yang mudah antara koleksi metadata Arkib Anna yang lain."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text18"
-msgstr ""
+msgstr "* Ambil semua nombor OCLC di mana kedua-dua titik penghujung pemilikan memberikan \"jumlahPemilikan\" sebanyak <em>X</em>, di mana <em>X</em> adalah paling banyak sepuluh. Ini menapis untuk rekod berkualiti tinggi dengan maklumat pemilikan yang selaras yang mungkin sebenarnya wujud di perpustakaan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text19"
-msgstr ""
+msgstr "Daripada 8 juta nombor OCLC di mana kedua-dua titik penghujung mengembalikan \"jumlahPemilikan\" sebanyak 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
+"* 59%% adalah tahap 1<br>\n"
+"      * <strong>Hanya 1.8%% daripada rekod tahap 1 terdapat dalam Arkib Anna!</strong><br>\n"
+"  * 6%% adalah tahap 2<br>\n"
+"      * <strong>Hanya 2.3%% daripada rekod tahap 2 terdapat dalam Arkib Anna!</strong><br>\n"
+"  * 35%% adalah tahap 3 — mungkin kesalahan positif buku langka<br>\n"
+"      * <strong>4.8%% daripada rekod tahap 3 ada dalam Arkib Anna, lebih tinggi daripada kategori lain.</strong><br>"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
-msgstr ""
+msgstr "Kita boleh mengulangi ini untuk setiap julat kiraan pemilikan untuk mendapatkan senarai buku langka yang disusun."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
-msgstr ""
+msgstr "Di mana buku langka disimpan?"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text22"
-msgstr ""
+msgstr "Kita boleh melihat senarai buku langka untuk mengenal pasti di mana ia disimpan, serta sebarang persamaan antara mereka. Untuk buku tahap 1 yang hanya disimpan di satu perpustakaan, perpustakaan yang paling umum adalah:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text23"
-msgstr ""
+msgstr "Anda akan perhatikan banyak perpustakaan nasional dan akademik dalam senarai ini. Banyak \"buku langka\" adalah tesis kedoktoran, yang diperlukan untuk mempunyai ISBN di beberapa negara, seperti <a %(intra_kth_se)s>Sweden</a>. Walaupun penting untuk dipelihara, perpustakaan nasional biasanya melakukan kerja yang baik dalam menjadikan tesis kedoktoran tersedia secara percuma. Kita perlu melakukan penapisan lebih lanjut untuk mencari buku terbaik untuk diutamakan dimasukkan ke dalam Arkib Anna."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-5"
-msgstr ""
+msgstr "Arah masa depan"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text24"
-msgstr ""
+msgstr "Kami telah menyelesaikan kerja keras untuk mengumpul dan menyusun dataset ini, tetapi analisis baru sahaja bermula. Kami perlukan lebih banyak usaha untuk mencari buku yang benar-benar langka. Jadi dapatkan <a %(worldcat)s>torrent</a>, pindahkan ke dalam pangkalan data, dan bantu kami! Kami akan memberikan keahlian seumur hidup untuk projek terbaik. Dalam jangka panjang, kami membayangkan satu usaha untuk mengimbas buku langka supaya ia dapat dipelihara selama-lamanya (dan kami mungkin akan mempunyai ganjaran wang mengenainya). Nantikan."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-6"
-msgstr ""
+msgstr "Terima kasih"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
-msgstr ""
+msgstr "Sekali lagi, kepada pasukan OCLC. Anda telah mencipta salah satu koleksi metadata yang paling besar dan berharga. Dengan usaha gabungan kita, kita dapat memastikan bahawa buku-buku ini dipelihara selama-lamanya. Jika sesiapa dengan pengetahuan yang lebih mendalam tentang WorldCat mempunyai komen terhadap kaedah atau tafsiran kami mengenai ini atau <a %(oclc)s>datasets</a> lain, sila hubungi kami."
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -7475,3 +7534,238 @@ msgstr "Seterusnya"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Perpustakaan sumber terbuka data terbuka terbesar di dunia.<br>⭐️ Cermin Scihub, Libgen, Zlib, dan banyak lagi."
 
+#, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Membuat sandaran Spotify"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Kami telah menyelesaikan keluaran bahasa Cina"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Ringkasan:</strong> Akhirnya kami telah menyelesaikan keluaran bahasa Cina yang kami mulai 2 tahun lalu. Kami melihat semua kerja yang terlibat.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Kami gembira untuk mengumumkan bahawa keluaran bahasa Cina yang kami <a %(blog)s>mula</a> 2 tahun lalu (bulan ini) akhirnya telah selesai. Selepas usaha besar oleh kumpulan sukarelawan Cina kami, akhirnya kami berjaya mengeluarkan dan mengintegrasikan koleksi DuXiu dan koleksi Cina lain. Kami ingin memberikan gambaran ringkas tentang subkoleksi yang berbeza, dan kerja yang terlibat."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Scrape <a %(airitibooks)s><q>iRead eBooks</q></a> (= sebutan fonetik <q>ai rit i-books</q>; airitibooks.com), oleh sukarelawan <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> adalah koleksi buku-buku kuno. <q>bpb9v</q> menjelaskan: “1. CADAL mempunyai dua peringkat pembinaan, yang pertama (satu juta buku didigitalkan) dari tahun 2001 hingga 2006 dan yang kedua (1.5 juta buku didigitalkan) dari tahun 2007 hingga 2012. Perpustakaan yang pautan muat turunnya dihantar oleh \"woz9ts\" sebelum ini adalah dari peringkat pertama.<br>2. Perpustakaan ini telah dimuat turun sebelum 2016, oleh seseorang bernama \"h\". Mereka mengeksploitasi beberapa kelemahan untuk memuat turun. Pautan terawal yang saya temukan tentang perpustakaan ini diposting pada April 2015.<br>3. Dalam perpustakaan ini terdapat lebih daripada 600,000 fail, kira-kira separuh daripadanya adalah buku atau majalah, separuh yang lain adalah kertas kerja. Nampaknya tidak ada cara untuk memisahkannya melalui id.<br>4. Saya mendengar bahawa \"h\" berkongsi beberapa fail yang dimuat turun dari peringkat kedua pada 2021, tetapi saya tidak menemukan sebarang sumber maklumat lain untuk ini. Selain itu, saya menemukan folder yang dipanggil <REDACTED> dalam pemacu awan saya, yang mengandungi banyak buku Duxiu, tetapi saya tidak tahu dari mana ia berasal.\""
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Daripada sukarelawan kami <q>cgiym</q>, teks dari pelbagai sumber (diwakili sebagai subdirektori), termasuk dari <a %(a_href)s>China Machine Press</a> (penerbit utama di Cina)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "architektur_cina"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Scrape buku-buku tentang seni bina Cina, oleh sukarelawan <q>cm</q>: <q>Saya memperolehnya dengan mengeksploitasi kerentanan rangkaian di rumah penerbitan, tetapi kelemahan itu telah ditutup sejak itu</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Scrape <a %(dedao)s>Perpustakaan Buku China Platform</a>, oleh sukarelawan “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>torrents</a> dan <a %(member_codes)s>filepath</a> mengandungi fail PDF yang telah diubah daripada fail ZIP asal. Sebahagian daripada penukaran ini telah dilakukan menggunakan alat <a %(annas_archive)s>pdgconvert</a> kami, yang telah diadaptasi daripada kod oleh sukarelawan. Fail-fail yang sudah berada dalam format yang sesuai (seperti PDF, EPUB, atau DJVU) telah dimasukkan ke dalam “muat naik” <a %(upload)s>subkoleksi torrents</a>, <a %(upload_2)s>deskripsi dataset</a> dan <a %(member_codes_2)s>filepaths</a> yang berbeza."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epub, terus daripada DuXiu, dikumpul oleh sukarelawan <q>w</q>. Hanya buku DuXiu terbaru yang boleh didapati secara langsung melalui e-buku, jadi kebanyakan daripadanya mesti terkini."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Lebih banyak fail DuXiu dalam format “TS*” (fail lebih baru), di-scrape oleh sukarelawan “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Sukarelawan “woz9ts” menerangkan: “国学大师资源库 ialah <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Laman web ini mempunyai koleksi buku kuno yang baik. Ia telah melancarkan banyak versi pembaca buku tempatan (dengan metadata yang disulitkan dan pangkalan data teks penuh). Saya telah menemui cara untuk mengekstrak kunci dan menyahsulitkan pangkalan data tersebut. Koleksi \"gxds\" saya meliputi folder 国学大师资源库/软件.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Pengambilan daripada <a %(huafuzhi)s>huafuzhi.com</a>, oleh sukarelawan “w”. Kebanyakannya diterbitkan oleh <a %(epub_c_textilep)s>c-textilep</a> (Penerbitan Tekstil China)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Pengambilan daripada <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>, oleh sukarelawan “bl”. Sukarelawan “bpb9v” mencatat: “Saya rasa komuniti peribadi di Guoxuedashi telah mengambil ini sebelum. Saya melihat satu koleksi di <a %(xy980)s>laman web penjual buku</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Arkib kehakiman terpilih Longquan</a>, disediakan oleh sukarelawan <q>c</q>. Beberapa metadata tersedia dalam <a %(a_meta)s>index for Longquan archives.xls</a>, dan lebih banyak maklumat dalam <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Pengambilan daripada <a %(ptpress_com)s>Posts & Telecom Press</a> oleh sukarelawan “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Pengambilan daripada <a %(sciencereading)s>ScienceReading</a>, oleh sukarelawan “qp”, “w”, dan “ma”. “qp” menerangkan: “Pada Ogos 2024, terdapat kelemahan yang belum pernah berlaku sebelum ini di laman web itu. Kami mengatur sekitar 30 orang untuk merangkaknya."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Buku kuno dari <a %(library_sh)s>Perpustakaan Shanghai</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Pengambilan daripada <a %(zjjd)s>ZJJD.cn</a>, oleh sukarelawan “w”. Maklumat lanjut: <a %(jcxzwsx)s>[1]</a>. Banyak buku hanya versi pratonton dan oleh itu hanya mempunyai metadata. “w” menyahsulitkan sambungan \".zjjd\" kepada \".pdf\", menggunakan kata laluan AES <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Koleksi gabungan daripada <a %(a_href)s>shuge.org</a> oleh sukarelawan <q>cgiym</q> dan <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Pengambilan daripada <a %(shukui)s>Shukui.net</a>, perpustakaan bayangan Cina dengan <a %(zhuanlan_zhihu)s>cara yang pelik</a> untuk menyebarkan dan menyulitkan fail. Kami mengagak bahawa laman penyahsulitan <a %(web_jyjl)s>jyjl.org</a> dikendalikan oleh orang yang sama tetapi dipisahkan untuk mengelakkan isu undang-undang. Kami berjaya mendapatkan “perpustakaan sekunder” mereka (CDL, Perpustakaan Digital Cina, 中国数字图书馆, dibina oleh Perpustakaan Negara China). “Perpustakaan utama” masih belum diselesaikan, walau bagaimanapun ia kelihatan mempunyai pertindihan yang signifikan dengan koleksi “DuXiu” kami yang sedia ada.<br> <br>Sukarelawan “bpb9v” menerangkan: “Mereka tidak pernah menyebut nama penuh perpustakaan ini tetapi \"中数\". Saya rasa ia merujuk kepada \"中国数字图书馆(Perpustakaan Digital Cina, CDL)\". Perpustakaan ini dibina oleh sebuah syarikat yang dimiliki oleh perpustakaan negara. Kadang-kadang ia dipanggil \"中数书屋(Bilik Buku CDL)\".”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Penyelidikan metadata <a %(sklib)s>Perpustakaan Sains Sosial China</a>, oleh sukarelawan “w”. Seseorang masih perlu mendapatkan fail sebenar."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Jurnals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> adalah syarikat di sebalik DuXiu. <q>bpb9v</q> menerangkan: “SuperStar Journals(超星期刊): Jurnal-jurnal ini boleh dibaca dalam pautan seperti https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html dan fail PDF asal boleh dimuat turun di https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC adalah singkatan untuk 中国中医基础医学杂志 (dalam Pinyin). 220101 bermaksud keluaran 1 tahun 2022.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Dapatkan data daripada perpustakaan bayangan <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, oleh sukarelawan “woz9ts”. Nampaknya ia datang dari laman rasmi <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Kami menggabungkan metadata dari <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> dan <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Kami <a %(member_codes)s>menukar fail kepada PDF</a> tetapi juga menyimpan <a %(member_codes_2)s>fail .zip asal</a> (kerana ada yang tidak ditukar dengan betul)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Perpustakaan Klasik WenQu(文曲经典图书馆).</a> <q>bpb9v</q> menerangkan: “Laman ini tidak boleh diakses sekarang, kerana ada seseorang (mungkin penjual buku) yang mendapatkan terlalu banyak data dalam masa singkat. Terdapat kira-kira 80k fail PDF, dan 4k fail epub (dan beberapa mobi). Semua fail pdf ada di laman rasmi oleh itu tidak boleh diakses sekarang. Tetapi fail epub disimpan di pelayan Aliyun. Semuanya telah dimuat naik.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Koleksi dari sukarelawan <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata tambahan dan kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (oleh <a %(a_sikuquanshu)s>Dizhi(迪志)</a> di Taiwan; di dua tempat: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, bilik kecil buku saya — woz9ts: <q>Laman ini terutama berfokus untuk berkongsi fail ebook berkualiti tinggi, sebahagiannya dilayout oleh pemiliknya sendiri. Pemiliknya telah <a %(a_arrested)s>ditangkap pada 2019</a>, dan seseorang telah membuat koleksi fail yang beliau kongsikan.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Sukarelawan “woz9ts” menerangkan: “万方新方志45616 adalah koleksi penting. 方志 adalah jenis buku yang mengandungi sejarah, ekonomi, pertanian, geografi, budaya, dan ulasan lain tentang bandar/daerah. Ini disusun setiap beberapa dekad oleh kerajaan tempatan. XFZ bermaksud 新 (baru) 方志. 万方 adalah perpustakaan digital.” Data seolah-olah dijahit bersama dari fail PDF yang lebih kecil (lihat './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), dan pencipta kandungan pdf nampaknya 'pdftk'. Semua seolah-olah dijana sekitar 11 Ogos 2020. Nama fail dalam duxiu_main2/万方新方志45616 dipadankan dengan judul Wanfang."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Pautan berkaitan <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Maklumat lanjut boleh didapati di halaman untuk <a %(duxiu)s>Dataset Duxiu</a>, <a %(duxiu_2)s>Torrent Duxiu</a>, <a %(upload)s>Dataset Muat Naik</a>, <a %(upload_2)s>Torrent Muat Naik</a>, <a %(other_metadata)s>Dataset Metadata Lain</a>, <a %(other_metadata_2)s>Torrent Metadata Lain</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Terima kasih banyak kepada semua sukarelawan atas kerja keras mereka. Sudah tentu, lebih banyak lagi yang akan datang. Kerja ini tidak pernah selesai."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna dan pasukan (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Sukarelawan “M” dari pasukan Arkib Anna"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Perhatikan bahawa kiraan <q>rekod</q> termasuk pendua: rekod yang mempunyai N kod berbeza dengan awalan yang sama, dikira N kali berbeza. Pada masa ini tidak mungkin untuk mendapatkan bilangan rekod unik diberikan awalan. Ini juga bermaksud bahawa <q>rekod</q> tidak akan pernah lebih kecil daripada <q>kod</q>."

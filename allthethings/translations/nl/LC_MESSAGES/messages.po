@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-10 01:59+0000\n"
-"Last-Translator: Eva Peeters <eefpeeters123@gmail.com>\n"
+"Last-Translator: Matthijs Schrijvers <matthijsschrijvers@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
@@ -26,16 +26,16 @@ msgid "common.md5_report_type_mapping.download"
 msgstr "Downloadproblemen (zoals verbindingsproblemen, foutmeldingen, traagheid)"
 
 msgid "common.md5_report_type_mapping.broken"
-msgstr "Bestand kan niet worden geopend (zoals beschadigd bestand, DRM)"
+msgstr "Bestand kan niet worden geopend (bijvoorbeeld: beschadigd bestand, DRM)"
 
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Slechte kwaliteit (zoals formatteringsproblemen, slechte scans, ontbrekende pagina's)"
+msgstr "Slechte kwaliteit (zoals opmaakproblemen, slechte kwaliteit scans, ontbrekende pagina's)"
 
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam/bestand moet worden verwijderd (zoals advertenties, schadelijke inhoud)"
 
 msgid "common.md5_report_type_mapping.copyright"
-msgstr "Auteursrechtclaim"
+msgstr "Auteursrechtelijke claim"
 
 msgid "common.md5_report_type_mapping.other"
 msgstr "Overig"
@@ -1064,7 +1064,7 @@ msgid "page.profile.change_display_name.button"
 msgstr "Opslaan"
 
 msgid "page.profile.change_display_name.success"
-msgstr "✅ Opgeslagen. Vernieuw de pagina."
+msgstr "✅ Opgeslagen. Laad de pagina opnieuw."
 
 msgid "page.profile.change_display_name.failure"
 msgstr "❌ Er ging iets mis. Probeer het opnieuw."
@@ -1087,9 +1087,8 @@ msgstr "Hervorming van het auteursrecht is noodzakelijk voor nationale veilighei
 msgid "blog.ai-copyright.tldr"
 msgstr "TL;DR: Chinese LLM's (waaronder DeepSeek) zijn getraind op mijn illegale archief van boeken en papers — het grootste ter wereld. Het Westen moet het auteursrecht herzien als een kwestie van nationale veiligheid."
 
-#, fuzzy
 msgid "blog.ai-copyright.subtitle"
-msgstr "begeleidende artikelen door TorrentFreak: <a %(torrentfreak)s>eerste</a>, <a %(torrentfreak_2)s>tweede</a>"
+msgstr "Bijbehorende artikelen van TorrentFreak: <a %(torrentfreak)s>eerste</a>, <a %(torrentfreak_2)s>tweede</a>"
 
 msgid "blog.ai-copyright.text1"
 msgstr "Niet zo lang geleden waren “schaduw-bibliotheken” aan het uitsterven. Sci-Hub, het enorme illegale archief van academische papers, was gestopt met het opnemen van nieuwe werken, vanwege rechtszaken. “Z-Library”, de grootste illegale bibliotheek van boeken, zag zijn vermeende makers gearresteerd op strafrechtelijke aanklachten wegens auteursrecht. Ze slaagden er op wonderbaarlijke wijze in om aan hun arrestatie te ontkomen, maar hun bibliotheek is daarmee niet minder bedreigd."
@@ -1097,169 +1096,129 @@ msgstr "Niet zo lang geleden waren “schaduw-bibliotheken” aan het uitsterven
 msgid "blog.ai-copyright.text2"
 msgstr "Toen Z-Library met sluiting werd geconfronteerd, had ik  hun hele bibliotheek al geback-upt en was ik op zoek naar een platform om het te huisvesten. Dat was mijn motivatie om Anna’s Archief te starten: het voortzetten van de missie achter die eerdere initiatieven. We zijn sindsdien uitgegroeid tot de grootste schaduw bibliotheek ter wereld, met meer dan 140 miljoen auteursrechtelijk beschermde teksten in tal van formaten — boeken, academische papers, tijdschriften, kranten en meer."
 
-#, fuzzy
 msgid "blog.ai-copyright.text3"
-msgstr "Mijn team en ik zijn ideologen. Wij geloven dat het bewaren en hosten van deze bestanden moreel juist is. Bibliotheken over de hele wereld zien hun financiering gekort worden, en we kunnen het erfgoed van de mensheid ook niet aan bedrijven toevertrouwen."
+msgstr "Mijn team en ik zijn ideologen. Wij geloven dat het bewaren en hosten van deze bestanden moreel juist is. Bibliotheken over de hele wereld ervaren bezuinigingen, en we kunnen het erfgoed van de mensheid ook niet aan bedrijven toevertrouwen."
 
-#, fuzzy
 msgid "blog.ai-copyright.text4"
-msgstr "Toen kwam AI. Vrijwel alle grote bedrijven die LLM's bouwen, namen contact met ons op om op onze data te trainen. De meeste (maar niet alle!) Amerikaanse bedrijven heroverwogen dit toen ze zich realiseerden dat ons werk illegaal was. Daarentegen hebben Chinese bedrijven onze collectie enthousiast omarmd, blijkbaar niet gehinderd door de legaliteit ervan. Dit is opmerkelijk gezien de rol van China als ondertekenaar van bijna alle grote internationale auteursrechtverdragen."
+msgstr "Toen kwam AI. Vrijwel alle grote bedrijven die LLM's bouwen namen contact met ons op om met onze data te trainen. De meeste (maar niet alle!) Amerikaanse bedrijven heroverwogen dit nadat ze zich realiseerden dat ons werk illegaal was. Chinese bedrijven, daarentegen, hebben onze collectie enthousiast omarmd, blijkbaar niet gehinderd door de legaliteit ervan. Dit is opmerkelijk gezien dat China een ondertekenaar van bijna alle grote internationale auteursrechtverdragen is."
 
-#, fuzzy
 msgid "blog.ai-copyright.text5"
-msgstr "We hebben ongeveer 30 bedrijven toegang met hoge snelheid gegeven. De meeste zijn LLM-bedrijven, en sommige zijn databrokers, die onze collectie zullen doorverkopen. De meeste zijn Chinees, hoewel we ook hebben samengewerkt met bedrijven uit de VS, Europa, Rusland, Zuid-Korea en Japan. DeepSeek <a %(arxiv)s>gaf toe</a> dat een eerdere versie was getraind op een deel van onze collectie, hoewel ze zwijgzaam zijn over hun nieuwste model (waarschijnlijk ook getraind op onze data)."
+msgstr "We hebben ongeveer 30 bedrijven toegang tot hoge snelheid downloads gegeven. De meeste zijn LLM-bedrijven, en sommige zijn databrokers, die onze collectie zullen doorverkopen. De meeste zijn Chinees, hoewel we ook hebben samengewerkt met bedrijven uit de VS, Europa, Rusland, Zuid-Korea en Japan. DeepSeek <a %(arxiv)s>gaf toe</a> dat een eerdere versie was getraind op een deel van onze collectie, hoewel ze zwijgzaam zijn over hun nieuwste model (waarschijnlijk ook getraind op onze data)."
 
-#, fuzzy
 msgid "blog.ai-copyright.text6"
-msgstr "Als het Westen voorop wil blijven in de race van LLM's, en uiteindelijk AGI, moet het zijn standpunt over auteursrecht heroverwegen, en snel. Of u het nu met ons eens bent of niet over onze morele zaak, dit wordt nu een kwestie van economie, en zelfs van nationale veiligheid. Alle machtsblokken bouwen kunstmatige superwetenschappers, superhackers en superlegers. Vrijheid van informatie wordt een kwestie van overleven voor deze landen — zelfs een kwestie van nationale veiligheid."
+msgstr "Als het Westen voorop wil blijven in de race van LLM's, en uiteindelijk een kunstmatige algemene intelligentie, moet het zijn standpunt over auteursrecht heroverwegen, en snel. Of u het nu met ons eens bent of niet over deze morele zaak, dit wordt nu een kwestie van economie en zelfs van nationale veiligheid. Alle machtsblokken bouwen kunstmatige superwetenschappers, superhackers en superlegers. Vrijheid van informatie wordt een kwestie van overleven voor deze landen; een kwestie van nationale veiligheid."
 
-#, fuzzy
 msgid "blog.ai-copyright.text7"
-msgstr "Ons team komt van over de hele wereld en we hebben geen specifieke voorkeur. Maar we zouden landen met strenge auteursrechtwetten willen aanmoedigen om deze existentiële dreiging te gebruiken om ze te hervormen. Dus wat te doen?"
+msgstr "Ons team komt van over de hele wereld en we hebben geen specifieke voorkeur. Maar we zouden landen met strenge auteurswetten willen aanmoedigen om deze existentiële dreiging te gebruiken om zich te hervormen. Dus wat moet er gebeuren?"
 
-#, fuzzy
 msgid "blog.ai-copyright.text8"
 msgstr "Onze eerste aanbeveling is eenvoudig: verkort de duur van het auteursrecht. In de VS wordt auteursrecht verleend voor 70 jaar na de dood van de auteur. Dit is absurd. We kunnen dit in lijn brengen met patenten, die worden verleend voor 20 jaar na indiening. Dit zou meer dan genoeg tijd moeten zijn voor auteurs van boeken, artikelen, muziek, kunst en andere creatieve werken, om volledig gecompenseerd te worden voor hun inspanningen (inclusief langetermijnprojecten zoals filmadaptaties)."
 
-#, fuzzy
 msgid "blog.ai-copyright.text9"
-msgstr "Vervolgens zouden beleidsmakers op zijn minst uitzonderingen moeten opnemen voor de massale bewaring en verspreiding van teksten. Als verloren inkomsten van individuele klanten de grootste zorg zijn, zou distributie op persoonlijk niveau verboden kunnen blijven. Op hun beurt zouden degenen die in staat zijn om enorme verzamelingen te beheren — bedrijven die LLM's trainen, samen met bibliotheken en andere archieven — onder deze uitzonderingen vallen."
+msgstr "Vervolgens zouden beleidsmakers op zijn minst uitzonderingen moeten maken voor de massale bewaring en verspreiding van teksten. Als verloren inkomsten van individuele klanten de grootste zorg zijn, zou distributie op persoonlijk niveau verboden kunnen blijven. Op hun beurt zouden degenen die in staat zijn om enorme verzamelingen te beheren, zoals bedrijven die LLM's trainen, bibliotheken en andere archieven, onder deze uitzonderingen vallen."
 
-#, fuzzy
 msgid "blog.ai-copyright.text10"
-msgstr "Sommige landen doen al een versie hiervan. TorrentFreak <a %(torrentfreak)s>rapporteerde</a> dat China en Japan AI-uitzonderingen hebben geïntroduceerd in hun auteursrechtwetten. Het is voor ons onduidelijk hoe dit samenwerkt met internationale verdragen, maar het biedt zeker dekking aan hun binnenlandse bedrijven, wat verklaart wat we hebben gezien."
+msgstr "Sommige landen hebben hier al een versie van geimplementeerd. TorrentFreak <a %(torrentfreak)s>rapporteerde</a> dat China en Japan AI-uitzonderingen hebben geïntroduceerd in hun auteursrechtwetten. Het is voor ons onduidelijk hoe dit werkt in verband met internationale verdragen, maar het biedt zeker dekking aan hun binnenlandse bedrijven, wat onze observaties verklaart."
 
-#, fuzzy
 msgid "blog.ai-copyright.text11"
-msgstr "Wat betreft Anna’s Archief — we zullen ons ondergrondse werk voortzetten, geworteld in morele overtuiging. Toch is onze grootste wens om in het licht te treden en onze impact legaal te versterken. Hervorm alstublieft het auteursrecht."
+msgstr "Wat betreft Anna’s Archief: wij zullen ons ondergrondse werk voortzetten, geworteld in morele overtuiging. Toch is onze grootste wens om in het licht te treden en onze impact legaal te versterken. Hervorm alstublieft het auteursrecht."
 
-#, fuzzy
 msgid "blog.ai-copyright.signature"
 msgstr "- Anna en het team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
-#, fuzzy
 msgid "blog.ai-copyright.postscript"
-msgstr "Lees de begeleidende artikelen van TorrentFreak: <a %(torrentfreak)s>eerste</a>, <a %(torrentfreak_2)s>tweede</a>"
+msgstr "Lees de bijbehorende artikelen van TorrentFreak: <a %(torrentfreak)s>eerste</a>, <a %(torrentfreak_2)s>tweede</a>"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.title"
 msgstr "Winnaars van de $10.000 ISBN-visualisatiebeloning"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.tldr"
 msgstr "Kort samengevat: We hebben enkele ongelooflijke inzendingen ontvangen voor de $10.000 ISBN-visualisatiebeloning."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text1"
-msgstr "Een paar maanden geleden kondigden we een <a %(all_isbns)s>beloning van $10.000</a> aan om de best mogelijke visualisatie van onze gegevens te maken die de ISBN-ruimte toont. We benadrukten het tonen van welke bestanden we al wel/niet hebben gearchiveerd, en we voegden later een dataset toe die beschrijft hoeveel bibliotheken ISBN's bezitten (een maatstaf voor zeldzaamheid)."
+msgstr "Een paar maanden geleden kondigden we een <a %(all_isbns)s>beloning van $10.000</a> aan voor de best mogelijke visualisatie van onze ISBN gegevens. We benadrukten het tonen van welke bestanden we al wel/niet hadden gearchiveerd, en we voegden later een dataset toe die beschrijft hoeveel bibliotheken ISBN's bezitten (een maatstaf voor zeldzaamheid)."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text2"
-msgstr "We zijn overweldigd door de respons. Er is zoveel creativiteit geweest. Een grote dank aan iedereen die heeft deelgenomen: uw energie en enthousiasme zijn aanstekelijk!"
+msgstr "We zijn overweldigd door de reacties. Er is zoveel creativiteit. Een grote dank aan iedereen die heeft deelgenomen: uw energie en enthousiasme zijn aanstekelijk!"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text3"
 msgstr "Uiteindelijk wilden we de volgende vragen beantwoorden: <strong>welke boeken bestaan er in de wereld, hoeveel hebben we al gearchiveerd, en op welke boeken moeten we ons vervolgens richten?</strong> Het is geweldig om te zien dat zoveel mensen om deze vragen geven."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text4"
-msgstr "We begonnen zelf met een basisvisualisatie. In minder dan 300kb vertegenwoordigt deze afbeelding beknopt de grootste volledig open \"boekenlijst\" ooit samengesteld in de geschiedenis van de mensheid:"
+msgstr "We begonnen zelf met een basisvisualisatie. In minder dan 300kb representeert deze afbeelding beknopt de grootste volledig open \"boekenlijst\" ooit samengesteld in de geschiedenis van de mensheid:"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.all"
 msgstr "Alle ISBN's"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.md5"
 msgstr "Bestanden in Anna’s Archief"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.cadal_ssno"
 msgstr "CADAL SSNO's"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.cerlalc"
 msgstr "CERLALC datalek"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.duxiu_ssid"
 msgstr "DuXiu SSID's"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.edsebk"
 msgstr "EBSCOhost’s eBook Index"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.gbooks"
 msgstr "Google Boeken"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.goodreads"
 msgstr "Goodreads"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.ia"
 msgstr "Internet Archive"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.isbndb"
 msgstr "ISBNdb"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.isbngrp"
-msgstr "ISBN Global Register of Publishers"
+msgstr "ISBN Globaal Register van Uitgevers"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.libby"
 msgstr "Libby"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.nexusstc"
 msgstr "Nexus/STC"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.oclc"
 msgstr "OCLC/Worldcat"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.ol"
 msgstr "OpenLibrary"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.rgb"
 msgstr "Russische Staatsbibliotheek"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.trantor"
 msgstr "Keizerlijke Bibliotheek van Trantor"
 
-#, fuzzy
 msgid "common.back"
 msgstr "Terug"
 
-#, fuzzy
 msgid "common.forward"
 msgstr "Vooruit"
 
-#, fuzzy
 msgid "common.last"
 msgstr "Laatste"
 
-#, fuzzy
 msgid "blog.all-isbns-winner.text5"
 msgstr "Zie de <a %(all_isbns)s>originele blogpost</a> voor meer informatie."
 
-#, fuzzy
 msgid "blog.all-isbns-winner.text6"
-msgstr "We hebben een uitdaging uitgegeven om dit te verbeteren. We zouden een eerste plaats beloning van $6.000, een tweede plaats van $3.000 en een derde plaats van $1.000 toekennen. Vanwege de overweldigende respons en ongelooflijke inzendingen hebben we besloten de prijzenpot iets te verhogen en een gedeelde derde plaats van $500 elk toe te kennen. De winnaars staan hieronder, maar zorg ervoor dat je alle inzendingen <a %(annas_archive)s>hier</a> bekijkt, of download onze <a %(a_2025_01_isbn_visualization_files)s>gecombineerde torrent</a>."
+msgstr "We hebben een competitie georganiseerd om dit te verbeteren. We zouden een beloning van $6.000 voor de eerste plaats, een van $3.000 voor de tweede plaatse en voor de derde plaats een beloning van $1.000 toekennen. Vanwege de overweldigende hoeveelheid respondenten en ongelooflijke inzendingen hebben we besloten de prijzenpot iets te verhogen en aan een vier keer gedeelde derde plaats $500 p.p. toe te kennen. De winnaars staan hieronder, maar zorg ervoor dat je alle inzendingen <a %(annas_archive)s>hier</a> bekijkt, of download onze <a %(a_2025_01_isbn_visualization_files)s>gecombineerde torrent</a>."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first"
 msgstr "Eerste plaats $6.000: phiresky"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Deze <a %(phiresky_github)s>inzending</a> (<a %(annas_archive_note_2951)s>Gitlab-opmerking</a>) is precies wat we wilden, en meer! We waren vooral gecharmeerd van de ongelooflijk flexibele visualisatiemogelijkheden (zelfs met ondersteuning voor aangepaste shaders), maar met een uitgebreide lijst van presets. We vonden ook de snelheid en soepelheid geweldig, de eenvoudige implementatie (die zelfs geen backend heeft), de slimme minimap en de uitgebreide uitleg in hun <a %(phiresky_github)s>blogbericht</a>. Ongelooflijk werk, en de welverdiende winnaar!"
+msgstr "Deze <a %(phiresky_github)s>inzending</a> (<a %(annas_archive_note_2951)s>Gitlab-opmerking</a>) is precies wat we wilden, en meer! We waren vooral gecharmeerd door de ongelooflijk flexibele visualisatiemogelijkheden (zelfs met ondersteuning voor aangepaste shaders), maar met een uitgebreide lijst van presets. We vonden ook de snelheid en soepelheid geweldig, de eenvoudige implementatie (die zelfs geen backend heeft), de slimme minimap en de uitgebreide uitleg in hun <a %(phiresky_github)s>blogbericht</a>. Ongelooflijk werk, en de welverdiende winnaar!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1637,13 +1596,11 @@ msgstr "Heterogene identificatoren in de bronbibliotheken, of zelfs het ontbreke
 msgid "blog.annas-archive-containers.goals.goal3"
 msgstr "Gescheiden releases van metadata versus bestandsgegevens, of alleen metadata-releases (bijv. onze ISBNdb-release)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal4"
-msgstr "Distributie via torrents, hoewel met de mogelijkheid van andere distributiemethoden (bijv. IPFS)."
+msgstr "Distributie via torrents, maar met de mogelijkheid van andere distributiemethoden (bijv. IPFS)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal5"
-msgstr "Onveranderlijke records, aangezien we moeten aannemen dat onze torrents voor altijd zullen blijven bestaan."
+msgstr "Onveranderbare archieven, aangezien we moeten aannemen dat onze torrents voor altijd zullen blijven bestaan."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.goals.goal6"
@@ -1657,9 +1614,8 @@ msgstr "Machineleesbaar en -schrijfbaar, handig en snel, vooral voor onze stack 
 msgid "blog.annas-archive-containers.goals.goal8"
 msgstr "Enigszins eenvoudige menselijke inspectie, hoewel dit ondergeschikt is aan machineleesbaarheid."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal9"
-msgstr "Gemakkelijk om onze collecties te zaaien met een standaard gehuurde seedbox."
+msgstr "Gemakkelijk om onze collecties te seeden met een standaard gehuurde Seedbox."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.goals.goal10"

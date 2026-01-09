@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-01-10 01:59+0000\n"
+"Last-Translator: Iulian <iulianv737@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +20,7 @@ msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;%(book_count)s&nbsp;cărți, %(paper_count)s&nbsp;articole științifice — conservate pentru totdeauna."
 
 msgid "common.md5_report_type_mapping.metadata"
-msgstr "Metadate incorecte (de exemplu titlu, descriere, imagine de copertă)"
+msgstr "Metadata incorectă (de exemplu titlu, descriere, imagine de copertă)"
 
 msgid "common.md5_report_type_mapping.download"
 msgstr "Probleme de descărcare (de exemplu conectare eșuată, mesaj de eroare, conexiune lentă)"
@@ -29,7 +29,7 @@ msgid "common.md5_report_type_mapping.broken"
 msgstr "Fișierul nu poate fi deschis (de exemplu fișier corupt, DRM)"
 
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Calitate scăzută (de exemplu probleme de formatare, scanare necalitativă, pagini lipsă)"
+msgstr "Calitate scăzută (de exemplu probleme de formatare, scanare slab calitativă, pagini lipsă)"
 
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam / fișierul trebuie eliminat (de exemplu publicitate, conținut abuziv)"
@@ -97,9 +97,8 @@ msgstr "<a %(a_all_donations)s>Arată-mi toate donațiile mele</a>"
 msgid "page.donate.header.text1"
 msgstr "Anna’s Archive este un proiect non-profit, open-source, open data. Donând și devenind membru, ne susțineți operațiunile și dezvoltarea. Tuturor membrilor noștri: vă mulțumim că ne susțineți! ❤️"
 
-#, fuzzy
 msgid "page.donate.header.text2"
-msgstr "Pentru mai multe informații, consultați <a %(a_donate)s>Donații FAQ</a>."
+msgstr "Pentru mai multe informații, consultați <a %(a_donate)s>FAQ Donații</a>."
 
 msgid "page.donate.refer.text1"
 msgstr "Pentru și mai multe descărcări, <a %(a_refer)s>invitați-vă prietenii</a>!"
@@ -188,9 +187,8 @@ msgstr "Primim cu bucurie donații mari de la persoane sau instituții bogate. "
 msgid "page.donate.header.large_donations"
 msgstr "Pentru donații de peste 5000 USD, vă rugăm să ne contactați direct la %(email)s."
 
-#, fuzzy
 msgid "page.donate.header.recurring"
-msgstr "Fiți conștienți că, deși abonamentele de pe această pagină sunt „pe lună”, ele sunt donații unice (ne-recurente). Consultați <a %(faq)s>Donații FAQ</a>."
+msgstr "De reținut că, deși abonamentele de pe această pagină sunt „pe lună”, ele sunt donații unice (ne-recurente). Consultați <a %(faq)s>FAQ Donații</a>."
 
 #, fuzzy
 msgid "page.donate.without_membership"
@@ -1617,7 +1615,7 @@ msgstr "În mai puțin de 300kb, această imagine reprezintă succint cea mai ma
 
 #, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "De asemenea, arată: mai este mult de lucru în susținerea cărților (avem doar 16%)."
+msgstr "De asemenea: mai este mult de lucru în obținerea copiilor de rezervă a cărților (avem doar 16%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -1805,7 +1803,7 @@ msgstr "Continuați să luptați."
 
 #, fuzzy
 msgid "blog.an-update-from-the-team.footer"
-msgstr "- Anna și echipa (<a %(reddit)s>Reddit</a>)"
+msgstr "- Voluntarul \"M\" al echipei Annas's Archive"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -2229,7 +2227,7 @@ msgstr "Duplicatele semantice (scanări diferite ale aceleiași cărți) pot fi 
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Există unele duplicate doar prin MD5, ceea ce este relativ risipitor, dar eliminarea acestora ne-ar oferi doar aproximativ 1% in economii. La această scară, asta înseamnă totuși aproximativ 1TB, dar, de asemenea, la această scară 1TB nu contează cu adevărat. Preferăm să nu riscăm să distrugem accidental date în acest proces."
+msgstr "Există unele duplicate doar prin MD5, ceea ce este relativ risipitor, dar eliminarea acestora ne-ar oferi doar aproximativ 1% in economii. La această scară, asta înseamnă totuși aproximativ 1TB, dar, de asemenea, la această scară 1TB nu prea contează. Preferăm să nu riscăm să distrugem accidental date în acest proces."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -4239,17 +4237,14 @@ msgstr "<strong>🚀 Descărcări rapide</strong> Deveniți <a %(a_membership)s>
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Dacă donați în această lună, veți primi <strong>dublu</strong> numărul de descărcări rapide."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "<strong>🚀 Descărcări rapide</strong> Mai aveți %(remaining)s astăzi. Mulțumim că sunteți membru! ❤️"
+msgstr "Mai aveți %(remaining)s rămase astăzi. Mulțumim că sunteți membru! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Descărcări rapide</strong> Ați epuizat descărcările rapide pentru astăzi."
+msgstr "Ați epuizat descărcările rapide pentru astăzi."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
-msgstr "<strong>🚀 Descărcări rapide</strong> Ați descărcat acest fișier recent. Linkurile rămân valabile pentru o perioadă."
+msgstr "Ați descărcat acest fișier recent. Linkurile rămân valabile pentru o perioadă."
 
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
@@ -4503,9 +4498,8 @@ msgstr "Coduri"
 msgid "page.codes.heading"
 msgstr "Explorator de Coduri"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Explorați codurile cu care sunt etichetate înregistrările, după prefix. Coloana „înregistrări” arată numărul de înregistrări etichetate cu coduri cu prefixul dat, așa cum se vede în motorul de căutare (inclusiv înregistrările doar cu metadate). Coloana „coduri” arată câte coduri reale au un anumit prefix."
+msgstr "Explorați codurile cu care sunt etichetate înregistrările, după prefix. Coloana <q>înregistrări</q> arată numărul de înregistrări etichetate cu coduri cu prefixul dat, așa cum se vede în motorul de căutare (inclusiv înregistrările doar cu metadata). Coloana <q>coduri</q> arată câte coduri au un anumit prefix."
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
@@ -4535,9 +4529,8 @@ msgstr "Căutați Arhiva Annei"
 msgid "page.codes.bad_unicode"
 msgstr "Avertisment: codul conține caractere Unicode incorecte și poate funcționa incorect în diverse situații. Binarele brute pot fi decodificate din reprezentarea base64 în URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefix de cod cunoscut „%(key)s”"
+msgstr "Prefix de cod cunoscut <q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"

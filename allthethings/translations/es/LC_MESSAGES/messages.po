@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-10 01:59+0000\n"
-"Last-Translator: Rio Sinclair <fedebrmz.7@gmail.com>\n"
+"Last-Translator: Grace <jerzalover@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -3093,9 +3093,8 @@ msgstr "Una vez que un libro entra en una biblioteca fantasma de datos abiertos 
 msgid "blog.worldcat-scrape.text3"
 msgstr "Para responder a la pregunta de qué porcentaje de libros se ha preservado, necesitamos conocer el denominador: ¿cuántos libros existen en total? Y, idealmente, no solo tener un número, sino metadatos reales. Entonces no solo podemos compararlos con bibliotecas en la sombra, sino también <strong>crear una lista de tareas pendientes de los libros restantes por preservar!</strong> Incluso podríamos empezar a soñar con un esfuerzo colaborativo para completar esta lista de tareas pendientes."
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text4"
-msgstr "Raspamos <a %(wikipedia_isbndb_com)s>ISBNdb</a> y descargamos el <a %(openlibrary)s>conjunto de datos de Open Library</a>, pero los resultados fueron insatisfactorios. El principal problema fue que no había mucha superposición de ISBNs. Vea este diagrama de Venn de <a %(blog)s>nuestra publicación en el blog</a>:"
+msgstr "Raspamos los datos de <a %(wikipedia_isbndb_com)s>ISBNdb</a> y descargamos el <a %(openlibrary)s>conjunto de datos de Open Library</a>, pero los resultados fueron insatisfactorios. El problema principal fue que ISBNs no coincidía mucho. Vease este diagrama de Venn de <a %(blog)s>nuestra publicación</a>:"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text5"
@@ -3104,32 +3103,26 @@ msgstr "Nos sorprendió mucho lo poco que se superponían ISBNdb y Open Library,
 msgid "blog.worldcat-scrape.worldcat"
 msgstr "WorldCat"
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text6"
-msgstr "Fue entonces cuando fijamos nuestra mirada en la base de datos de libros más grande del mundo: <a %(wikipedia_worldcat)s>WorldCat</a>. Esta es una base de datos propietaria de la organización sin fines de lucro <a %(wikipedia_oclc)s>OCLC</a>, que agrega registros de metadata de bibliotecas de todo el mundo, a cambio de dar a esas bibliotecas acceso al conjunto completo de datos y hacer que aparezcan en los resultados de búsqueda de los usuarios finales."
+msgstr "Fue entonces cuando fijamos nuestra mirada en la base de datos de libros más grande del mundo: <a %(wikipedia_worldcat)s>WorldCat</a>. Esta es una base de datos de código cerrado perteneciente a <a %(wikipedia_oclc)s>OCLC</a>, una organización sin fines de lucro, la cual agrega registros de metadata de bibliotecas de todo el mundo a cambio de darles acceso al conjunto completo de datos y hacer que aparezcan en los resultados de búsqueda de los usuarios finales."
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text7"
-msgstr "Aunque OCLC es una organización sin fines de lucro, su modelo de negocio requiere proteger su base de datos. Bueno, lamentamos decirlo, amigos de OCLC, lo estamos regalando todo. :-)"
+msgstr "Aunque OCLC es una organización sin fines de lucro, su modelo de negocio requiere proteger su base de datos. Bueno, lamentamos decirles a nuestros amigos de OCLC que vamos a revelarlo todo. :-)"
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text8"
-msgstr "Durante el último año, hemos raspado meticulosamente todos los registros de WorldCat. Al principio, tuvimos un golpe de suerte. WorldCat estaba lanzando su rediseño completo del sitio web (en agosto de 2022). Esto incluyó una revisión sustancial de sus sistemas de backend, introduciendo muchas fallas de seguridad. Inmediatamente aprovechamos la oportunidad y pudimos raspar cientos de millones (!) de registros en pocos días."
+msgstr "A lo largo del último año, hemos ido  raspado meticulosamente todos los registros de WorldCat. Al principio, tuvimos un golpe de suerte. WorldCat estaba lanzando un rediseño total de su sitio web (en agosto de 2022). Esto incluyó una renovación significativa de sus sistemas backend, lo que introdujo muchas fallas en la seguridad. Inmediatamente aprovechamos la oportunidad y pudimos raspar cientos de millones (!) de registros en pocos días."
 
 msgid "blog.worldcat-scrape.alt.redesign"
 msgstr "<em>Rediseño de WorldCat</em>"
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text9"
-msgstr "Después de eso, las fallas de seguridad se fueron corrigiendo una por una, hasta que la última que encontramos fue parcheada hace aproximadamente un mes. Para ese momento ya teníamos prácticamente todos los registros, y solo buscábamos registros de calidad ligeramente superior. Así que sentimos que es hora de lanzar!"
+msgstr "Después de eso, las fallas en la seguridad se fueron corrigiendo una por una, hasta hace aproximadamente un mes que parchearon la última que habíamos encontrado. Para entonces ya teníamos prácticamente todos los registros, y solo buscábamos registros de calidad ligeramente superior. Así que sentimos que era hora de publicarlos!"
 
-#, fuzzy
 msgid "blog.worldcat-scrape.text10"
-msgstr "Veamos alguna información básica sobre los datos:"
+msgstr "Veamos algo de información fundamental sobre los datos:"
 
-#, fuzzy
 msgid "blog.worldcat-scrape.data.format"
-msgstr "<strong>¿Formato?</strong> <a %(blog)s>Contenedores de Archivo de Anna (AAC)</a>, que es esencialmente <a %(jsonlines)s>JSON Lines</a> comprimido con <a %(zstd)s>Zstandard</a>, además de algunas semánticas estandarizadas. Estos contenedores envuelven varios tipos de registros, basados en los diferentes raspados que implementamos."
+msgstr "<strong>¿Formato?</strong> <a %(blog)s>Los contenedores de Anna's Archive(AAC)</a>, que son básicamente <a %(jsonlines)s>líneas de JSON</a> comprimidas con <a %(zstd)s>Zstandard</a>, además de algo de estandarización semántica. Estos contenedores envuelven varios tipos de registros, basados en los distintos raspados de datos que implementamos."
 
 msgid "blog.worldcat-scrape.data"
 msgstr "Datos"

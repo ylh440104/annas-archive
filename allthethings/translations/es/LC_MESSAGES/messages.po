@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-10 01:59+0000\n"
-"Last-Translator: Qin <qeguia07@gmail.com>\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1342,75 +1342,59 @@ msgstr "¿Cómo puede el Archivo de Anna lograr su misión de respaldar todo el 
 msgid "blog.all-isbns.background.text2"
 msgstr "No hay una autoridad central que conozca todas las asignaciones de ISBN. En su lugar, es un sistema distribuido, donde los países obtienen rangos de números, que luego asignan rangos más pequeños a los principales editores, quienes podrían subdividir aún más los rangos a editores menores. Finalmente, se asignan números individuales a los libros."
 
-#, fuzzy
 msgid "blog.all-isbns.background.text3"
-msgstr "Comenzamos a mapear los ISBNs <a %(blog)s>hace dos años</a> con nuestro raspado de ISBNdb. Desde entonces, hemos raspado muchas más fuentes de metadata, como <a %(blog_2)s>Worldcat</a>, Google Books, Goodreads, Libby, y más. Se puede encontrar una lista completa en las páginas de “Datasets” y “Torrents” en el Archivo de Anna. Ahora tenemos, con mucho, la colección de metadata de libros (y por lo tanto ISBNs) completamente abierta y fácilmente descargable más grande del mundo."
+msgstr "Comenzamos a mapear ISBNs <a %(blog)s>hace dos años</a> con nuestro rastreo de ISBNdb. Desde entonces, hemos rastreado muchas más fuentes de metadatos, como <a %(blog_2)s>Worldcat</a>, Google Books, Goodreads, Libby y otras. Una lista completa puede encontrarse en las páginas «Datasets» y «Torrents» de Anna’s Archive. Ahora tenemos, con diferencia, la colección de metadatos de libros (y por tanto de ISBNs) totalmente abierta y fácilmente descargable más grande del mundo."
 
-#, fuzzy
 msgid "blog.all-isbns.background.text4"
-msgstr "Hemos <a %(blog)s>escrito extensamente</a> sobre por qué nos importa la preservación, y por qué actualmente estamos en una ventana crítica. Ahora debemos identificar libros raros, poco enfocados y singularmente en riesgo y preservarlos. Tener buena metadata de todos los libros del mundo ayuda con eso."
+msgstr "Hemos <a %(blog)s>escrito extensamente</a> sobre por qué nos importa la preservación, y por qué actualmente estamos en una ventana crítica. Ahora debemos identificar libros raros, poco enfocados, singularmente en riesgo y preservarlos. Tener buenos metadatos de todos los libros del mundo ayuda con eso."
 
 msgid "blog.all-isbns.visualizing"
 msgstr "Visualización"
 
-#, fuzzy
 msgid "blog.all-isbns.visualizing.text1"
-msgstr "Además de la imagen general, también podemos ver los datasets individuales que hemos adquirido. Use el menú desplegable y los botones para cambiar entre ellos."
+msgstr "Además de la imagen general, también podemos ver los datasets individuales que hemos adquirido. Usa el menú desplegable y los botones para cambiar entre ellos."
 
-#, fuzzy
 msgid "blog.all-isbns.visualizing.text2"
 msgstr "Hay muchos patrones interesantes para ver en estas imágenes. ¿Por qué hay cierta regularidad de líneas y bloques, que parece ocurrir a diferentes escalas? ¿Cuáles son las áreas vacías? ¿Por qué ciertos datasets están tan agrupados? Dejaremos estas preguntas como un ejercicio para el lector."
 
 msgid "blog.all-isbns.bounty"
 msgstr "Recompensa de $10,000"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text1"
 msgstr "Hay mucho por explorar aquí, por lo que estamos anunciando una recompensa por mejorar la visualización anterior. A diferencia de la mayoría de nuestras recompensas, esta tiene un límite de tiempo. Debes <a %(annas_archive)s>enviar</a> tu código de fuente abierta antes del 2025-01-31 (23:59 UTC)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text2"
 msgstr "La mejor presentación recibirá $6,000, el segundo lugar $3,000, y el tercer lugar $1,000. Todas las recompensas se otorgarán usando Monero (XMR)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text3"
 msgstr "A continuación se presentan los criterios mínimos. Si ninguna presentación cumple con los criterios, aún podríamos otorgar algunas recompensas, pero eso será a nuestra discreción."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req1"
 msgstr "Haz un fork de este repositorio y edita este HTML de la publicación del blog (no se permiten otros backends además de nuestro backend Flask)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req2"
-msgstr "Haz que la imagen de arriba sea suavemente ampliable, para que puedas hacer zoom hasta los ISBN individuales. Al hacer clic en los ISBNs, debería llevarte a una página de metadata o búsqueda en el Archivo de Anna."
+msgstr "Haz que la imagen de arriba sea suavemente ampliable, para que puedas hacer zoom hasta los ISBN individuales. Al hacer clic en los ISBNs, debería llevarte a una página de metadatos o búsqueda en el Archivo de Anna."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req3"
 msgstr "Debes poder seguir cambiando entre todos los diferentes datasets."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req4"
-msgstr "Los rangos de países y editores deben destacarse al pasar el cursor. Puedes usar, por ejemplo, <a %(github_xlcnd_isbnlib)s>data4info.py en isbnlib</a> para información de países, y nuestro raspado “isbngrp” para editores (<a %(annas_archive)s>dataset</a>, <a %(annas_archive_2)s>torrent</a>)."
+msgstr "Los rangos de países y editores deben destacarse al pasar el cursor. Puedes usar, por ejemplo, <a %(github_xlcnd_isbnlib)s>data4info.py en isbnlib</a> para información de países, y nuestro rastreo “isbngrp” para editores (<a %(annas_archive)s>dataset</a>, <a %(annas_archive_2)s>torrent</a>)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req5"
 msgstr "Debe funcionar bien en escritorio y móvil."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text4"
 msgstr "Para puntos extra (estas son solo ideas — deja que tu creatividad vuele):"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus1"
 msgstr "Se dará una fuerte consideración a la usabilidad y a lo bien que se vea."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus2"
-msgstr "Muestra metadata real para ISBNs individuales al hacer zoom, como título y autor."
+msgstr "Muestra metadatos reales para ISBNs individuales al hacer zoom, como título y autor."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus3"
-msgstr "Mejor curva de llenado de espacio. Por ejemplo, un zig-zag, yendo de 0 a 4 en la primera fila y luego de regreso (en reversa) de 5 a 9 en la segunda fila — aplicado recursivamente."
+msgstr "Mejor curva que rellena el espacio. Por ejemplo, un zigzag que va de 0 a 4 en la primera fila y luego de regreso (en sentido inverso) de 5 a 9 en la segunda fila, aplicado de forma recursiva."
 
 msgid "blog.all-isbns.bounty.bonus4"
 msgstr "Esquemas de color diferentes o personalizables."
@@ -1418,46 +1402,36 @@ msgstr "Esquemas de color diferentes o personalizables."
 msgid "blog.all-isbns.bounty.bonus5"
 msgstr "Vistas especiales para comparar datasets."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus6"
-msgstr "Formas de depurar problemas, como otros metadata que no concuerdan bien (por ejemplo, títulos muy diferentes)."
+msgstr "Formas de depurar problemas, como otros metadatos que no concuerdan bien (por ejemplo, títulos muy diferentes)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus7"
 msgstr "Anotar imágenes con comentarios sobre ISBNs o rangos."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus8"
 msgstr "Cualquier heurística para identificar libros raros o en riesgo."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus9"
 msgstr "¡Cualquier idea creativa que se te ocurra!"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text5"
-msgstr "Puedes desviarte completamente de los criterios mínimos y hacer una visualización completamente diferente. Si es realmente espectacular, entonces califica para la recompensa, pero a nuestra discreción."
+msgstr "Puedes desviarte completamente de los criterios mínimos y hacer una visualización completamente diferente. Si es realmente espectacular, entonces cuenta para la recompensa, pero queda a nuestra discreción."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text6"
-msgstr "Haz tus envíos publicando un comentario en <a %(annas_archive)s>este problema</a> con un enlace a tu repositorio bifurcado, solicitud de fusión o diferencia."
+msgstr "Envía tu propuesta publicando un comentario en <a %(annas_archive)s>este issue</a> con un enlace a tu repositorio bifurcado, solicitud de fusión o diff."
 
 msgid "blog.all-isbns.bounty.code"
 msgstr "Código"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.code.text1"
 msgstr "El código para generar estas imágenes, así como otros ejemplos, se puede encontrar en <a %(annas_archive)s>este directorio</a>."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.code.text2"
-msgstr "Hemos ideado un formato de datos compacto, con el cual toda la información requerida de ISBN ocupa alrededor de 75MB (comprimido). La descripción del formato de datos y el código para generarlo se pueden encontrar <a %(annas_archive_l1244_1319)s>aquí</a>. Para la recompensa no estás obligado a usar esto, pero probablemente sea el formato más conveniente para comenzar. Puedes transformar nuestro metadata como desees (aunque todo tu código debe ser de código abierto)."
+msgstr "Hemos ideado un formato de datos compacto, con el cual toda la información requerida de ISBN ocupa alrededor de 75MB (comprimido). La descripción del formato de datos y el código para generarlo se pueden encontrar <a %(annas_archive_l1244_1319)s>aquí</a>. Para la recompensa no estás obligado a usar esto, pero probablemente sea el formato más conveniente para comenzar. Puedes transformar nuestros metadatos como desees (aunque todo tu código debe ser de código abierto)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.code.text3"
 msgstr "Estamos ansiosos por ver lo que se te ocurre. ¡Buena suerte!"
 
-#, fuzzy
 msgid "blog.all-isbns.signature"
 msgstr "- Anna y el equipo (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
@@ -1500,53 +1474,42 @@ msgstr "Sigue luchando."
 msgid "blog.an-update-from-the-team.footer"
 msgstr "- Anna y el equipo (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Contenedores del Archivo de Anna (AAC): estandarizando lanzamientos de la biblioteca fantasma más grande del mundo"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.tldr"
 msgstr "El Archivo de Anna se ha convertido en la biblioteca fantasma más grande del mundo, lo que nos obliga a estandarizar nuestros lanzamientos."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text1"
 msgstr "<a %(wikipedia_annas_archive)s>El Archivo de Anna</a> se ha convertido, con diferencia, en la biblioteca fantasma más grande del mundo, y la única biblioteca fantasma de su escala que es completamente de código abierto y datos abiertos. A continuación se muestra una tabla de nuestra página de Datasets (ligeramente modificada):"
 
 msgid "blog.annas-archive-containers.text2"
 msgstr "Logramos esto de tres maneras:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text2.li1"
 msgstr "Reflejando bibliotecas en la sombra de datos abiertos existentes (como Sci-Hub y Library Genesis)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text2.li2"
 msgstr "Ayudando a bibliotecas en la sombra que quieren ser más abiertas, pero no tenían el tiempo o los recursos para hacerlo (como la colección de cómics de Libgen)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text2.li3"
-msgstr "Raspando bibliotecas que no desean compartir en masa (como Z-Library)."
+msgstr "Rastreando bibliotecas que no desean compartir en masa (como Z-Library)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text3"
 msgstr "Para (2) y (3) ahora gestionamos una considerable colección de torrents nosotros mismos (cientos de TBs). Hasta ahora hemos abordado estas colecciones como casos únicos, lo que significa infraestructura y organización de datos a medida para cada colección. Esto añade una carga significativa a cada lanzamiento y hace que sea particularmente difícil realizar lanzamientos más incrementales."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.text4"
 msgstr "Por eso decidimos estandarizar nuestros lanzamientos. Este es un post técnico en el que presentamos nuestro estándar: <strong>Contenedores de Anna’s Archive</strong>."
 
 msgid "blog.annas-archive-containers.goals.heading"
 msgstr "Objetivos de diseño"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.text1"
-msgstr "Nuestro caso de uso principal es la distribución de archivos y metadata asociada de diferentes colecciones existentes. Nuestras consideraciones más importantes son:"
+msgstr "Nuestro caso de uso principal es la distribución de archivos y metadatos asociados de diferentes colecciones existentes. Nuestras consideraciones más importantes son:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal1"
-msgstr "Archivos y metadata heterogéneos, lo más cercano posible al formato original."
+msgstr "Archivos y metadatos heterogéneos, lo más cercano posible al formato original."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal2"
 msgstr "Identificadores heterogéneos en las bibliotecas de origen, o incluso la falta de identificadores."
 
@@ -1554,11 +1517,9 @@ msgstr "Identificadores heterogéneos en las bibliotecas de origen, o incluso la
 msgid "blog.annas-archive-containers.goals.goal3"
 msgstr "Lanzamientos separados de metadata frente a datos de archivos, o lanzamientos solo de metadata (por ejemplo, nuestro lanzamiento de ISBNdb)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal4"
 msgstr "Distribución a través de torrents, aunque con la posibilidad de otros métodos de distribución (por ejemplo, IPFS)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal5"
 msgstr "Registros inmutables, ya que debemos asumir que nuestros torrents vivirán para siempre."
 
@@ -2957,10 +2918,7 @@ msgid "blog.worldcat-editions-and-holdings.text1"
 msgstr "El Archivo de Anna está en misión de preservar el lenguaje escrito de la humanidad. Aunque hay 53 millones de libros distribuidos en nuestros torrents alrededor del mundo, recién estamos comenzando a obtener respuestas a las preguntas clave:"
 
 msgid "blog.worldcat-editions-and-holdings.text2"
-msgstr ""
-"1. ¿Cuántos libros se han publicado hasta ahora?<br>\n"
-"2. ¿Qué porcentaje de libros publicados han sido preservados en el archivo?<br>\n"
-"3. ¿En qué libros deberíamos invertir tiempo y esfuerzo para preservar primero?"
+msgstr "1. ¿Cuántos libros se han publicado alguna vez?<br> 2. ¿Qué porcentaje de los libros publicados han sido preservados en el archivo?<br> 3. ¿En cuáles libros deberíamos invertir tiempo y esfuerzo para preservar primero?"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
@@ -3107,7 +3065,7 @@ msgid "blog.worldcat-scrape.text7"
 msgstr "Aunque OCLC es una organización sin fines de lucro, su modelo de negocio requiere proteger su base de datos. Bueno, lamentamos decirles a nuestros amigos de OCLC que vamos a revelarlo todo. :-)"
 
 msgid "blog.worldcat-scrape.text8"
-msgstr "A lo largo del último año, hemos ido  raspado meticulosamente todos los registros de WorldCat. Al principio, tuvimos un golpe de suerte. WorldCat estaba lanzando un rediseño total de su sitio web (en agosto de 2022). Esto incluyó una renovación significativa de sus sistemas backend, lo que introdujo muchas fallas en la seguridad. Inmediatamente aprovechamos la oportunidad y pudimos raspar cientos de millones (!) de registros en pocos días."
+msgstr "A lo largo del último año, hemos ido raspado meticulosamente todos los registros de WorldCat. Al principio, tuvimos un golpe de suerte. WorldCat estaba lanzando un rediseño total de su sitio web (en agosto de 2022). Esto incluyó una renovación significativa de sus sistemas backend, lo que introdujo muchas fallas en la seguridad. Inmediatamente aprovechamos la oportunidad y pudimos raspar cientos de millones (!) de registros en pocos días."
 
 msgid "blog.worldcat-scrape.alt.redesign"
 msgstr "<em>Rediseño de WorldCat</em>"
@@ -4788,9 +4746,8 @@ msgstr "Recopilación de <a %(shukui)s>Shukui.net</a>, una biblioteca fantasma c
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Biblioteca Imperial de Trantor</q></a> (nombrada en honor a la biblioteca ficticia), recopilada en 2022 por el voluntario <q>t</q>. Corresponde a los metadatos de <q>trantor</q> en <a %(a1)s><q>Otras recopilaciones de metadatos</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Libros turcos. El título del PDF contiene el ABNT del libro. El voluntario <q>iar</q> explica: <q>ABNT es el nombre corto de ABNT NBR 6023:2018, una norma brasileña que regula la elaboración de referencias bibliográficas y las citas en el texto para trabajos académicos y otras obras escritas. La norma es desarrollada y publicada por la Asociación Brasileña de Normas Técnicas (Associação Brasileira de Normas Técnicas).</q>"
 
 msgid "page.datasets.upload.source.twlibrary"
 msgstr "Extracción de una biblioteca fantasma <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, por el voluntario “woz9ts”. Parece que proviene de estos sitios oficiales <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Combinamos metadatos de <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> y <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. <a %(member_codes)s>Convertimos los archivos a PDF</a> pero también conservamos los <a %(member_codes_2)s>archivos .zip originales</a> (ya que algunos no se convirtieron correctamente). Corresponde a la metadata <q>twlibrary</q> en <a %(a1)s><q>Otras extracciones de metadatos</q></a>."
@@ -4798,9 +4755,8 @@ msgstr "Extracción de una biblioteca fantasma <a %(shuge)s>“台湾图书馆�
 msgid "page.datasets.upload.source.wll"
 msgstr "Otra «biblioteca completa del mundo». La biblioteca original también contiene vídeos y música, y se ha preservado en su totalidad en un <a %(aa_misc_data)s>torrent</a>, como una curiosidad histórica."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-colecciones (representadas como directorios) del voluntario “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi(迪志)</a> en Taiwán), mebook (mebook.cc, 我的小书屋, mi pequeño cuarto de libros — woz9ts: “Este sitio se centra principalmente en compartir archivos de ebooks de alta calidad, algunos de los cuales son maquetados por el propio dueño. El dueño fue <a %(a_arrested)s>arrestado</a> en 2019 y alguien hizo una colección de los archivos que compartió.”)."
+msgstr "Sub-sub-colecciones (representadas como directorios) del voluntario <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadatos y código adicionales: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi(迪志)</a> en Taiwán; en dos lugares: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Este sitio se centraba principalmente en compartir archivos de ebooks de alta calidad, algunos de los cuales fueron maquetados por el propio propietario. El propietario fue <a %(a_arrested)s>detenido en 2019</a>, y alguien hizo una colección de los archivos que compartió.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Archivos restantes de DuXiu del voluntario <q>woz9ts</q>, que no estaban en el formato propietario PDG de DuXiu (aún por convertir a PDF)."

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-10 01:59+0000\n"
+"PO-Revision-Date: 2026-01-10 02:58+0000\n"
 "Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: gl\n"
@@ -193,9 +193,8 @@ msgstr "-%(percentage)s%%"
 msgid "page.donate.payment.buttons.temporarily_unavailable"
 msgstr "(non dispoñible temporalmente)"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.amazon_cc"
-msgstr "%(amazon) tarxeta regalo"
+msgstr "%(amazon)s tarxeta regalo"
 
 msgid "page.donate.payment.buttons.bank_card_app"
 msgstr "Tarxeta bancaria (usando app)"
@@ -708,7 +707,7 @@ msgid "page.donation.revolut.step2"
 msgstr "Transfira o Bitcoin ao noso enderezo"
 
 msgid "page.donation.revolut.step2.transfer"
-msgstr "Faga clic no botón “Enviar bitcoin” para facer unha “retirada”. Cambie de euros a BTC premendo na icona %(icon)s. Introduza o importe en BTC a continuación e faga clic en “Enviar”. Vexa <a %(help_video)s>este vídeo</a> se se atopa con dificultades."
+msgstr "Faga clic no botón “Enviar bitcoin” para facer unha “retirada”. Cambie de euros a BTC premendo na icona %(icon)s. Introduza o importe en BTC a continuación e faga clic en “Enviar”. Vexa <a %(help_video)s>este vídeo</a> se te atopas con dificultades."
 
 msgid "page.donation.revolut.btc_amount_below"
 msgstr "Asegúrate de usar a cantidade de BTC a continuación, <em>NON</em> euros ou dólares, doutro xeito non recibiremos a cantidade correcta e non poderemos confirmar automaticamente a túa subscrición."
@@ -1217,9 +1216,8 @@ msgstr "Emitimos un desafío para mellorar isto. Outorgaríamos un premio de pri
 msgid "blog.all-isbns-winners.first"
 msgstr "Primeiro lugar $6,000: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Esta <a %(phiresky_github)s>presentación</a> (<a %(annas_archive_note_2951)s>comentario en Gitlab</a>) é simplemente todo o que queriamos, e máis! Gustáronnos especialmente as opcións de visualización incríbelmente flexibles (incluso admitindo sombreadores personalizados), pero cunha lista completa de predefinidos. Tamén nos gustou o rápido e fluído que é todo, a implementación sinxela (que nin sequera ten un backend), o minimapa intelixente e a extensa explicación na súa <a %(phiresky_github)s>entrada de blog</a>. Un traballo incríble, e un gañador ben merecido!"
+msgstr "Esta <a %(annas_archive)s>submisión</a> (<a %(annas_archive_note_2951)s>comentario en Gitlab</a>) é simplemente todo o que queriamos, e máis! Gustáronnos especialmente as opcións de visualización incríbeis e flexibles (ata soporta shaders personalizados), pero cunha lista completa de preaxustes. Tamén nos gustou o seu funcionamento rápido e fluído, a implementación sinxela (que nin sequera ten backend), o minimapa intelixente e a explicación extensa na súa <a %(phiresky_github)s>entrada do blog</a>. Incríbel traballo, e un merecido gañador!"
 
 msgid "blog.all-isbns-winners.second"
 msgstr "Segundo lugar $3,000: hypha"
@@ -1281,7 +1279,6 @@ msgstr "Esquema de cores predeterminado e mapa de calor."
 msgid "blog.all-isbns-winners.notable.timharding"
 msgstr "Cambio sinxelo de datasets para comparacións rápidas."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.j1618"
 msgstr "Etiquetas bonitas."
 
@@ -1294,152 +1291,116 @@ msgstr "Moitas barras deslizantes para comparar conxuntos de datos, como se fose
 msgid "blog.all-isbns-winners.notable.text2"
 msgstr "Poderiamos seguir durante un tempo, pero imos parar aquí. Consulta todas as presentacións <a %(annas_archive)s>aquí</a>, ou descarga o noso <a %(a_2025_01_isbn_visualization_files)s>torrent combinado</a>. Moitas presentacións e cada unha achega unha perspectiva única, xa sexa na UI ou na implementación."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text3"
 msgstr "Polo menos incorporaremos a presentación do primeiro lugar no noso sitio web principal, e quizais algunhas outras. Tamén comezamos a pensar en como organizar o proceso de identificar, confirmar e logo arquivar os libros máis raros. Máis novidades neste aspecto."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text4"
 msgstr "Grazas a todos os que participaron. É incrible que tanta xente se preocupe."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.gratitude"
 msgstr "Os nosos corazóns están cheos de gratitude."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.footer"
 msgstr "- Anna e o equipo (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
-#, fuzzy
 msgid "blog.all-isbns.title"
 msgstr "Visualizando Todos os ISBNs — recompensa de $10,000 para o 2025-01-31"
 
-#, fuzzy
 msgid "blog.all-isbns.tldr"
 msgstr "Esta imaxe representa a maior “lista de libros” totalmente aberta xamais ensamblada na historia da humanidade."
 
-#, fuzzy
 msgid "blog.all-isbns.text1"
 msgstr "Esta imaxe ten 1000×800 píxeles. Cada píxel representa 2,500 ISBNs. Se temos un ficheiro para un ISBN, facemos ese píxel máis verde. Se sabemos que se emitiu un ISBN, pero non temos un ficheiro correspondente, facémolo máis vermello."
 
-#, fuzzy
 msgid "blog.all-isbns.text2"
 msgstr "En menos de 300kb, esta imaxe representa sucintamente a maior “lista de libros” totalmente aberta xamais ensamblada na historia da humanidade (uns centos de GB comprimidos en total)."
 
 msgid "blog.all-isbns.text3"
 msgstr "Tamén mostra: queda moito traballo por facer para respaldar libros (só temos 16%%)."
 
-#, fuzzy
 msgid "blog.all-isbns.background"
 msgstr "Antecedentes"
 
-#, fuzzy
 msgid "blog.all-isbns.background.text1"
 msgstr "Como pode o Arquivo de Anna cumprir a súa misión de facer unha copia de seguridade de todo o coñecemento da humanidade, sen saber que libros aínda están por aí? Necesitamos unha lista de tarefas. Unha forma de mapear isto é a través dos números ISBN, que desde os anos 70 foron asignados a cada libro publicado (na maioría dos países)."
 
-#, fuzzy
 msgid "blog.all-isbns.background.text2"
 msgstr "Non hai unha autoridade central que coñeza todas as asignacións de ISBN. En cambio, é un sistema distribuído, onde os países obteñen rangos de números, que logo asignan rangos máis pequenos aos principais editores, que poden subdividir aínda máis os rangos a editores menores. Finalmente, os números individuais son asignados aos libros."
 
-#, fuzzy
 msgid "blog.all-isbns.background.text3"
-msgstr "Comezamos a mapear os ISBNs <a %(blog)s>hai dous anos</a> co noso raspado de ISBNdb. Desde entón, raspamos moitas máis fontes de metadata, como <a %(blog_2)s>Worldcat</a>, Google Books, Goodreads, Libby, e máis. Unha lista completa pódese atopar nas páxinas de “Datasets” e “Torrents” no Arquivo de Anna. Agora temos, con moito, a maior colección totalmente aberta e facilmente descargable de metadata de libros (e polo tanto ISBNs) no mundo."
+msgstr "Comezamos a mapear os ISBNs <a %(blog)s>hai dous anos</a> co noso raspado de ISBNdb. Dende entón, raspamos moitas máis fontes de metadata, como <a %(blog_2)s>Worldcat</a>, Google Books, Goodreads, Libby, e máis. Unha lista completa pódese atopar nas páxinas de “Datasets” e “Torrents” no Arquivo de Anna. Agora temos, con moito, a maior colección totalmente aberta e facilmente descargable de metadata de libros (e polo tanto ISBNs) no mundo."
 
-#, fuzzy
 msgid "blog.all-isbns.background.text4"
 msgstr "Escribimos <a %(blog)s>amplamente</a> sobre por que nos importa a preservación, e por que estamos actualmente nunha xanela crítica. Debemos agora identificar libros raros, pouco enfocados e unicamente en risco e preservalos. Ter boa metadata de todos os libros do mundo axuda con iso."
 
-#, fuzzy
 msgid "blog.all-isbns.visualizing"
 msgstr "Visualización"
 
-#, fuzzy
 msgid "blog.all-isbns.visualizing.text1"
 msgstr "Ademais da imaxe xeral, tamén podemos ver os datasets individuais que adquirimos. Use o despregable e os botóns para cambiar entre eles."
 
-#, fuzzy
 msgid "blog.all-isbns.visualizing.text2"
-msgstr "Hai moitos patróns interesantes para ver nestas imaxes. Por que hai certa regularidade de liñas e bloques, que parece ocorrer a diferentes escalas? Que son as áreas baleiras? Por que certos datasets están tan agrupados? Deixaremos estas preguntas como un exercicio para o lector."
+msgstr "Hai moitos patróns interesantes para ver nestas imaxes. Por qué hai certa regularidade de liñas e bloques, que parece ocorrer a diferentes escalas? Que son as áreas baleiras? Por que certos datasets están tan agrupados? Deixaremos estas preguntas como un exercicio para o lector."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty"
 msgstr "Recompensa de $10,000"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text1"
 msgstr "Hai moito que explorar aquí, así que estamos anunciando unha recompensa por mellorar a visualización anterior. A diferenza da maioría das nosas recompensas, esta ten un límite de tempo. Debe <a %(annas_archive)s>enviar</a> o seu código de código aberto antes do 2025-01-31 (23:59 UTC)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text2"
 msgstr "A mellor presentación recibirá $6,000, o segundo lugar $3,000, e o terceiro lugar $1,000. Todas as recompensas serán entregadas usando Monero (XMR)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text3"
 msgstr "A continuación están os criterios mínimos. Se ningunha presentación cumpre os criterios, aínda poderiamos outorgar algunhas recompensas, pero iso será á nosa discreción."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req1"
-msgstr "Faga un fork deste repositorio, e edite este post de blog en HTML (non se permiten outros backends ademais do noso backend Flask)."
+msgstr "Fai un fork deste repositorio, e edite este post de blog en HTML (non se permiten outros backends ademais do noso backend Flask)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req2"
-msgstr "Faga que a imaxe anterior sexa suavemente ampliable, para que poida ampliar ata os ISBNs individuais. Facer clic nos ISBNs debería levalo a unha páxina de metadata ou busca no Arquivo de Anna."
+msgstr "Fai que a imaxe anterior sexa suavemente ampliable, para que poida ampliar ata os ISBNs individuais. Facer clic nos ISBNs debería levalo a unha páxina de metadata ou busca no Arquivo de Anna."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req3"
 msgstr "Aínda debe poder cambiar entre todos os diferentes datasets."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req4"
 msgstr "Os rangos de países e os rangos de editores deben destacarse ao pasar o rato. Pode usar, por exemplo, <a %(github_xlcnd_isbnlib)s>data4info.py en isbnlib</a> para información de países, e o noso raspado “isbngrp” para editores (<a %(annas_archive)s>dataset</a>, <a %(annas_archive_2)s>torrent</a>)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.req5"
 msgstr "Debe funcionar ben en escritorio e móbil."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text4"
-msgstr "Para puntos extra (estas son só ideas — deixe que a súa creatividade voa):"
+msgstr "Para puntos extra (estas son só ideas — deixa que a túa creatividade voe):"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus1"
 msgstr "Darase unha forte consideración á usabilidade e ao bo aspecto."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus2"
 msgstr "Mostrar metadata real para ISBNs individuais ao ampliar, como título e autor."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus3"
-msgstr "Mellor curva de recheo de espazo. Por exemplo, un zig-zag, indo de 0 a 4 na primeira fila e logo de volta (en reverso) de 5 a 9 na segunda fila — aplicado recursivamente."
+msgstr "Mellor curva de recheo de espazo. Por exemplo, un zig-zag, indo de 0 a 4 na primeira fila e logo de volta (en sentido inverso) de 5 a 9 na segunda fila — aplicado recursivamente."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus4"
 msgstr "Esquemas de cores diferentes ou personalizables."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus5"
 msgstr "Vistas especiais para comparar datasets."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus6"
 msgstr "Formas de depurar problemas, como outros metadata que non coinciden ben (por exemplo, títulos moi diferentes)."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus7"
 msgstr "Anotar imaxes con comentarios sobre ISBNs ou intervalos."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus8"
 msgstr "Calquera heurística para identificar libros raros ou en risco."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.bonus9"
 msgstr "Calquera idea creativa que poidas ter!"
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text5"
-msgstr "PODES desviarte completamente dos criterios mínimos e facer unha visualización completamente diferente. Se é realmente espectacular, entón cualifica para a recompensa, pero a nosa discreción."
+msgstr "PODES desviarte completamente dos criterios mínimos e facer unha visualización completamente diferente. Se é realmente espectacular, entón cualifica para a recompensa, pero queda á nosa discreción."
 
 msgid "blog.all-isbns.bounty.text6"
 msgstr "Fai as túas presentacións publicando un comentario en <a %(annas_archive)s>este problema</a> cunha ligazón ao teu repositorio bifurcado, solicitude de fusión ou diff."
@@ -1612,11 +1573,9 @@ msgstr "<strong>Rango de AACID.</strong> Dado que os AACIDs conteñen marcas de 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Ficheiro de metadatos.</strong> Un ficheiro de metadatos contén os metadatos dun rango de AACs, para unha colección particular. Teñen as seguintes propiedades:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file.filename"
 msgstr "O nome do ficheiro debe ser un rango de AACID, prefixado con <code style=\"color: red\">annas_archive_meta__</code> e seguido por <code>.jsonl.zstd</code>. Por exemplo, un dos nosos lanzamentos chámase<br><code><span style=\"color: red\">annas_archive_meta__</span><span style=\"color: blue\">aacid__zlib3_records__20230808T014342Z--20230808T023702Z</span>.jsonl.zst</code>."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file.jsonlines"
 msgstr "Como indica a extensión do ficheiro, o tipo de ficheiro é <a %(jsonlines)s>JSON Lines</a> comprimido con <a %(zstd)s>Zstandard</a>."
 
@@ -1671,27 +1630,21 @@ msgstr "Esta é unha metadata AAC moito máis pequena, aínda que a maior parte 
 msgid "blog.annas-archive-containers.example.text7"
 msgstr "Teña en conta que tampouco é necesario que o campo “metadata” sexa en si mesmo JSON. Podería ser unha cadea que conteña XML ou calquera outro formato de datos. Incluso podería almacenar información de metadatos no blob binario asociado, por exemplo, se é moita información."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.conclusion.heading"
 msgstr "Conclusión"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.conclusion.text1"
 msgstr "Con este estándar, podemos facer lanzamentos de forma máis incremental e engadir novas fontes de datos máis facilmente. Xa temos algúns lanzamentos emocionantes en proceso!"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.conclusion.text2"
-msgstr "Tamén esperamos que sexa máis doado para outras bibliotecas sombra espellar as nosas coleccións. Despois de todo, o noso obxectivo é preservar o coñecemento e a cultura humana para sempre, polo que canto máis redundancia, mellor."
+msgstr "Tamén esperamos que sexa máis doado para outras bibliotecas na sombra espellar as nosas coleccións. Despois de todo, o noso obxectivo é preservar o coñecemento e a cultura humana para sempre, polo que canto máis redundancia, mellor."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.conclusion"
 msgstr "- Anna e o equipo (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
-#, fuzzy
 msgid "blog.annas-update-2022.title"
-msgstr "Actualización de Anna: arquivo totalmente de código aberto, ElasticSearch, máis de 300GB de portadas de libros"
+msgstr "Actualización de Anna: arquivo totalmente de código aberto, ElasticSearch, máis de 300XB de portadas de libros"
 
-#, fuzzy
 msgid "blog.annas-update-2022.tldr"
 msgstr "Estivemos traballando sen descanso para ofrecer unha boa alternativa co Arquivo de Anna. Aquí están algunhas das cousas que logramos recentemente."
 
@@ -2706,7 +2659,7 @@ msgid "blog.critical-window.the-window"
 msgstr "Xanela crítica"
 
 msgid "blog.critical-window.the-window.text1"
-msgstr "Se estas previsións son precisas, <strong>só necesitamos esperar un par de anos</strong> antes de que toda a nosa colección sexa amplamente espellada. Así, nas palabras de Thomas Jefferson, “colocada fóra do alcance do accidente.”"
+msgstr "Se estas previsións son precisas, <strong>só necesitamos esperar un par de anos</strong> antes de que toda a nosa colección sexa amplamente espellada. Así, nas palabras de Thomas Jefferson, \"colocada fóra do alcance do accidente.”"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -5048,7 +5001,7 @@ msgid "page.datasets.upload.source.imslp"
 msgstr "Arquivos do International Music Score Library Project (IMSLP) do voluntario <q>ya</q>. Estes son maioritariamente de dominio público, pero as leis ao redor diso son complicadas en todo o mundo, e a colección <a %(imslpforums)s>non se pode normalmente replicar en bloque</a>. <strong>2025-10:</strong> descubrimos que, debido a un erro de raspado, faltan máis de 100.000 ficheiros. Estamos a traballar para corrixilo."
 
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "Colección raspada dunha editorial xaponesa de manga polo voluntario <q>t</q>."
+msgstr "Colección raspada dun editor xaponés de manga polo voluntario <q>t</q>."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a %(a_href)s>Arquivos xudiciais seleccionados de Longquan</a>, proporcionados polo voluntario <q>c</q>. Algúns metadatos están dispoñibles en <a %(a_meta)s>index for Longquan archives.xls</a>, e máis información en <a %(a_info)s>instruction.txt</a>."

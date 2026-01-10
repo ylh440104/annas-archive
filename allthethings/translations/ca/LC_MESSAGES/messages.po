@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-10 01:59+0000\n"
+"PO-Revision-Date: 2026-01-10 02:58+0000\n"
 "Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ca\n"
@@ -1601,11 +1601,9 @@ msgstr "Mentrestant, tenim alguns projectes apassionants en marxa. Tenim centena
 msgid "blog.an-update-from-the-team.text10"
 msgstr "Segueix lluitant."
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.footer"
-msgstr "Voluntari “M” de l’equip d’Anna’s Archive"
+msgstr "- L’Anna i l’equip (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Containers de l'Arxiu d'Anna (AAC): estandarditzant les publicacions de la biblioteca a l'ombra més gran del món"
 
@@ -2025,9 +2023,8 @@ msgstr "Quan rebeu 95TB abocats al vostre clúster d'emmagatzematge, intenteu en
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Els duplicats semàntics (diferents escanejos del mateix llibre) teòricament es poden filtrar, però és complicat. Quan vam mirar manualment els còmics vam trobar massa falsos positius."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
+msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1%% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2505,9 +2502,8 @@ msgstr "Si dedupliquéssim correctament els fitxers de les biblioteques a l'ombr
 msgid "blog.isbndb-dump.text1"
 msgstr "Amb la Rèplica de la Biblioteca Pirata (EDITAT: traslladat a <a %(wikipedia_annas_archive)s>L'Arxiu d'Anna</a>), el nostre objectiu és agafar tots els llibres del món i preservar-los per sempre.<sup>1</sup> Entre els nostres torrents de Z-Library i els torrents originals de Library Genesis, tenim 11.783.153 fitxers. Però quants són realment? Si dedupliquéssim correctament aquests fitxers, quin percentatge de tots els llibres del món hem preservat? Ens agradaria tenir alguna cosa així:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of l'herència escrita de la humanitat preservada per sempre"
+msgstr "10%% of l'herència escrita de la humanitat preservada per sempre"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2869,9 +2865,8 @@ msgstr "En general, no és irrealista esperar almenys una reducció de 5-10 vega
 msgid "blog.critical-window.the-window"
 msgstr "Finestra crítica"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Si aquestes previsions són precises, només <strong>necessitem esperar un parell d'anys</strong> abans que tota la nostra col·lecció sigui àmpliament replicada. Així, en paraules de Thomas Jefferson, \"col·locada fora de l'abast de l'accident\"."
+msgstr "Si aquestes previsions són precises, només <strong>necessitem esperar un parell d'anys</strong> abans que tota la nostra col·lecció sigui àmpliament replicada. Així, en paraules de Thomas Jefferson, “col·locada fora de l'abast de l'accident.”"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -3947,9 +3942,8 @@ msgstr "Si feu un donatiu aquest mes, obtindreu <strong>el doble</strong> de des
 msgid "page.md5.box.download.header_fast_member"
 msgstr "Et queden %(remaining)s descàrregues per al dia d’avui. Gràcies per ser-ne membre! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Descàrregues ràpides</strong>Heu exhaurit la vostra quota de descàrregues ràpides per a avui."
+msgstr "Heu exhaurit la vostra quota de descàrregues ràpides per a avui."
 
 msgid "page.md5.box.download.header_fast_member_valid_for"
 msgstr "Us heu descarregat aquest fitxer recentment. L’enllaç serà vàlid durant una estona."
@@ -4191,9 +4185,8 @@ msgstr "Codis"
 msgid "page.codes.heading"
 msgstr "Explorador de Codis"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Exploreu els codis amb els quals es marquen els registres, per prefix. La columna “registres” mostra el nombre de registres marcats amb codis amb el prefix donat, tal com es veu en el motor de cerca (incloent-hi registres només de metadades). La columna “codis” mostra quants codis reals tenen un prefix donat."
+msgstr "Exploreu els codis amb els quals es marquen els registres, per prefix. La columna <q>registres</q> mostra el nombre de registres marcats amb codis amb el prefix donat, tal com es veu en el motor de cerca (incloent-hi registres només de metadades). La columna <q>codis</q> mostra quants codis reals tenen un prefix donat."
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
@@ -4223,9 +4216,8 @@ msgstr "Cerca a l'Arxiu d'Anna"
 msgid "page.codes.bad_unicode"
 msgstr "Advertència: el codi conté caràcters Unicode incorrectes i podria comportar-se de manera incorrecta en diverses situacions. El binari en brut es pot descodificar a partir de la representació base64 a l'URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefix de codi conegut “%(key)s”"
+msgstr "Prefix de codi conegut <q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4270,9 +4262,8 @@ msgstr "URL per a un codi específic: “%(url)s”"
 msgid "page.codes.more"
 msgstr "Més…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Codis que comencen amb “%(prefix_label)s”"
+msgstr "Codis que comencen amb <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"

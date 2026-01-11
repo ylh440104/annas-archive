@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-11 12:59+0000\n"
-"Last-Translator: M Surya Srichakra <srichakra65+annaarchive@gmail.com>\n"
+"Last-Translator: yes man <arnav.agrawal0051@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
@@ -86,7 +86,7 @@ msgid "common.donation.order_processing_status_labels.3"
 msgstr "समाप्त"
 
 msgid "common.donation.order_processing_status_labels.4"
-msgstr "एना  की पुष्टि की प्रतीक्षा कर रहे हैं"
+msgstr "एना की पुष्टि की प्रतीक्षा कर रहे हैं"
 
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
@@ -1422,7 +1422,7 @@ msgstr "कुछ समय पहले, \"छाया-लाइब्रे�
 
 #, fuzzy
 msgid "blog.ai-copyright.text2"
-msgstr "जब Z-Library को बंद करने का सामना करना पड़ा, तब मैंने पहले ही उसकी पूरी लाइब्रेरी का बैकअप ले लिया था और उसे रखने के लिए एक मंच की तलाश कर रहा था। यही मेरी प्रेरणा थी Anna’s Archive शुरू करने की: उन पहले की पहलों के पीछे के मिशन को जारी रखना। तब से हम दुनिया की सबसे बड़ी छाया लाइब्रेरी बन गए हैं, जो विभिन्न प्रारूपों में 140 मिलियन से अधिक कॉपीराइटेड पाठों की मेजबानी कर रही है — पुस्तकें, अकादमिक पत्रिकाएँ, पत्रिकाएँ, समाचार पत्र, और भी बहुत कुछ।"
+msgstr "जब Z-Library बंद होने की कगार पर थी, तब तक मैंने इसकी पूरी लाइब्रेरी का बैकअप ले लिया था और इसे रखने के लिए एक प्लेटफॉर्म की तलाश कर रही थी। यही मेरी Anna’s Archive शुरू करने की प्रेरणा थी: उन शुरुआती पहलों के पीछे के मिशन को आगे बढ़ाना। तब से हम दुनिया की सबसे बड़ी शैडो लाइब्रेरी बन गए हैं, जिसमें कई प्रारूपों में 14 करोड़ से अधिक कॉपीराइटेड टेक्स्ट मौजूद हैं — किताबें, विद्या-संबंधी शोध पत्र, पत्रिकाएं, समाचार पत्र और अन्य।"
 
 #, fuzzy
 msgid "blog.ai-copyright.text3"
@@ -4610,9 +4610,8 @@ msgstr "एना का संग्रह खोजें"
 msgid "page.codes.bad_unicode"
 msgstr "चेतावनी: कोड में गलत यूनिकोड कैरेक्टर्स हैं, और विभिन्न स्थितियों में गलत व्यवहार कर सकता है। कच्चे बाइनरी को URL में बेस64 प्रतिनिधित्व से डिकोड किया जा सकता है।"
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "ज्ञात कोड उपसर्ग “%(key)s”"
+msgstr "ज्ञात कोड उपसर्ग “<q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4643,10 +4642,9 @@ msgstr "सामान्य URL"
 msgid "page.codes.code_website"
 msgstr "वेबसाइट"
 
-#, fuzzy
 msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
-msgstr[0] ""
+msgstr[0] "%(count)s रिकॉर्ड् जो “%(prefix_label)s” से मेल खाता है"
 msgstr[1] "%(count)s रिकॉर्ड्स जो “%(prefix_label)s” से मेल खाते हैं"
 
 #, fuzzy
@@ -4657,9 +4655,8 @@ msgstr "विशिष्ट कोड के लिए URL: “%(url)s”"
 msgid "page.codes.more"
 msgstr "और अधिक…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "कोड्स जो “%(prefix_label)s” से शुरू होते हैं"
+msgstr "कोड जो <q>%(prefix_label)s</q> से शुरू होते हैं"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4829,10 +4826,9 @@ msgstr "अंतिम अपडेट"
 msgid "common.record_sources_mapping.lgrs.nonfiction_and_fiction"
 msgstr "गैर-काल्पनिक और काल्पनिक"
 
-#, fuzzy
 msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
-msgstr[0] ""
+msgstr[0] "%(count)s फ़ाइल"
 msgstr[1] "%(count)s फ़ाइलें"
 
 #, fuzzy
@@ -5483,9 +5479,8 @@ msgstr "विभिन्न छोटे या एक बार के स्
 msgid "page.datasets.upload.subcollections"
 msgstr "\"अपलोड\" संग्रह को छोटे उप-संग्रहों में विभाजित किया गया है, जिन्हें AACIDs और टोरेंट नामों में इंगित किया गया है। सभी उप-संग्रहों को पहले मुख्य संग्रह के खिलाफ डुप्लिकेट किया गया था, हालांकि मेटाडेटा \"upload_records\" JSON फाइलों में अभी भी मूल फाइलों के कई संदर्भ शामिल हैं। अधिकांश उप-संग्रहों से गैर-पुस्तक फाइलें भी हटा दी गईं, और आमतौर पर \"upload_records\" JSON में <em>नहीं</em> नोट की जाती हैं।"
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "कई उप-संग्रह स्वयं उप-उप-संग्रहों से बने होते हैं (जैसे विभिन्न मूल स्रोतों से), जिन्हें \"filepath\" फ़ील्ड में निर्देशिकाओं के रूप में दर्शाया गया है।"
+msgstr "कई उप-संग्रह स्वयं उप-उप-संग्रहों से बने होते हैं (जैसे विभिन्न मूल स्रोतों से), जिन्हें <q>filepath</q>फ़ील्ड में निर्देशिकाओं के रूप में दर्शाया गया है।"
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -5533,15 +5528,14 @@ msgstr "हमारे स्वयंसेवक “bpb9v” से। <a %(a
 
 #, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "हमारे स्वयंसेवक “bpb9v” से अधिक, ज्यादातर DuXiu फाइलें, साथ ही एक फोल्डर “WenQu” और “SuperStar_Journals” (SuperStar DuXiu के पीछे की कंपनी है)।"
+msgstr "हमारे स्वयंसेवक <q>bpb9v</q>से अधिक, ज्यादातर DuXiu फाइलें, साथ ही एक फोल्डर <q>WenQu</q> और<q>SuperStar_Journals</q> (SuperStar DuXiu के पीछे की कंपनी है)।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "हमारे स्वयंसेवक “cgiym” से, विभिन्न स्रोतों से चीनी ग्रंथ (उपनिर्देशिकाओं के रूप में दर्शाए गए), जिनमें <a %(a_href)s>China Machine Press</a> (एक प्रमुख चीनी प्रकाशक) से शामिल हैं।"
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "हमारे स्वयंसेवक “cgiym” से गैर-चीनी संग्रह (उपनिर्देशिकाओं के रूप में दर्शाए गए)।"
+msgstr "हमारे स्वयंसेवक <q>cgiym</q> से गैर-चीनी संग्रह (उपनिर्देशिकाओं के रूप में दर्शाए गए)।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -5555,9 +5549,8 @@ msgstr "शैक्षणिक प्रकाशन गृह <a %(a_href)s>D
 msgid "page.datasets.upload.source.docer"
 msgstr "<a %(a_href)s>docer.pl</a> का स्क्रैप, एक पोलिश फाइल शेयरिंग वेबसाइट जो पुस्तकों और अन्य लिखित कार्यों पर केंद्रित है। 2023 के अंत में स्वयंसेवक “p” द्वारा स्क्रैप किया गया। हमारे पास मूल वेबसाइट से अच्छे मेटाडेटा नहीं हैं (यहां तक कि फाइल एक्सटेंशन भी नहीं), लेकिन हमने पुस्तक जैसी फाइलों को फ़िल्टर किया और अक्सर फाइलों से मेटाडेटा निकालने में सक्षम थे।"
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "DuXiu epubs, सीधे DuXiu से, स्वयंसेवक “w” द्वारा एकत्रित। केवल हाल के DuXiu पुस्तकें सीधे ईबुक्स के माध्यम से उपलब्ध हैं, इसलिए इनमें से अधिकांश हाल की होनी चाहिए।"
+msgstr "DuXiu epubs, सीधे DuXiu से, स्वयंसेवक <q>w</q> द्वारा एकत्रित। केवल हाल के DuXiu पुस्तकें सीधे ईबुक्स के माध्यम से उपलब्ध हैं, इसलिए इनमें से अधिकांश हाल की होनी चाहिए।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
@@ -5587,9 +5580,8 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "स्वयंसेवक “t” द्वारा एक जापानी मंगा प्रकाशक से स्क्रैप किया गया संग्रह।"
+msgstr "स्वयंसेवक <q>t</q> द्वारा एक जापानी मंगा प्रकाशक से स्क्रैप किया गया संग्रह।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
@@ -5603,9 +5595,8 @@ msgstr "<a %(a_href)s>magzdb.org</a> का स्क्रैप, जो Librar
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc"
-msgstr "विभिन्न छोटे अपलोड, अपने स्वयं के उपसंग्रह के रूप में बहुत छोटे, लेकिन निर्देशिकाओं के रूप में दर्शाए गए।"
+msgstr "कई छोटे अपलोड, अपने स्वयं के उपसंग्रह के रूप में ज़्यादा छोटे, लेकिन निर्देशिकाओं के रूप में दर्शाए गए। <q>oo42hcksBxZYAOjqwGWu</q> निर्देशिका <a %(a1)s><q>अन्य मेटाडेटा स्क्रैप</q></a> में <q>czech_oo42hcks</q> मेटाडेटा से मेल खाती है।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5619,9 +5610,8 @@ msgstr "समाचार पत्रों और पत्रिकाओं
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a %(a1)s>फिलॉसफी डॉक्यूमेंटेशन सेंटर</a> का स्क्रैप।"
 
-#, fuzzy
 msgid "page.datasets.upload.source.polish"
-msgstr "स्वयंसेवक “o” का संग्रह जिन्होंने पोलिश पुस्तकें सीधे मूल रिलीज़ (“सीन”) वेबसाइटों से एकत्रित कीं।"
+msgstr "स्वयंसेवक <q>o</q> का संग्रह जिन्होंने पोलिश पुस्तकें सीधे मूल रिलीज़ (<q>scene</q>) वेबसाइटों से एकत्रित कीं।"
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
@@ -7202,7 +7192,6 @@ msgstr "सामान्य प्रश्न"
 msgid "layout.index.header.nav.account"
 msgstr "खाता"
 
-#, fuzzy
 msgid "layout.index.header.nav.login_register"
 msgstr "लॉग इन करें / पंजीकरण करें"
 
@@ -7235,7 +7224,6 @@ msgstr "रेड्डिट"
 msgid "layout.index.header.nav.improve_metadata"
 msgstr "मेटाडेटा में सुधार करें"
 
-#, fuzzy
 msgid "layout.index.header.nav.volunteering"
 msgstr "स्वयंसेवा और इनाम"
 
@@ -7268,11 +7256,9 @@ msgstr "❌इस फाइल में समस्या हो सकती 
 msgid "page.search.results.fast_download"
 msgstr "फास्ट डाउनलोड"
 
-#, fuzzy
 msgid "page.donate.copy"
 msgstr "कॉपी करें"
 
-#, fuzzy
 msgid "page.donate.copied"
 msgstr "कॉपी किया गया!"
 

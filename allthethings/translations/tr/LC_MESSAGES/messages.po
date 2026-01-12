@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-10 02:58+0000\n"
+"PO-Revision-Date: 2026-01-12 13:59+0000\n"
 "Last-Translator: polarwood <wreckfitzgerald@proton.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
@@ -1402,9 +1402,8 @@ msgstr "Aklınıza gelebilecek herhangi bir yaratıcı fikir!"
 msgid "blog.all-isbns.bounty.text5"
 msgstr "Minimum kriterlerden tamamen sapabilir ve tamamen farklı bir görselleştirme yapabilirsiniz. Eğer gerçekten muhteşemse, ödül için geçerli olur, ancak bu bizim takdirimize bağlıdır."
 
-#, fuzzy
 msgid "blog.all-isbns.bounty.text6"
-msgstr "<a %(annas_archive)s>Bu soruna</a> bir yorum göndererek, çatalladığınız depo, birleştirme isteği veya fark bağlantısı ile gönderim yapın."
+msgstr "Paylaşımda bulunmak için <a %(annas_archive)s>bu soruna,</a> forkladığınız repo, merge isteği veya diff'in bağlantısını içeren bir yorum yazın."
 
 msgid "blog.all-isbns.bounty.code"
 msgstr "Kod"
@@ -1586,9 +1585,8 @@ msgstr "Her JSON nesnesi üst düzeyde şu alanları içermelidir: <strong>aacid
 msgid "blog.annas-archive-containers.standard.metadata-file.metadata"
 msgstr "<code>metadata</code>, koleksiyonun anlamına göre keyfi üstveridir. Koleksiyon içinde anlamsal olarak tutarlı olmalıdır."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file.data_folder"
-msgstr "<code>data_folder</code> isteğe bağlıdır ve karşılık gelen ikili verileri içeren ikili veri klasörünün adıdır. O klasördeki karşılık gelen ikili verinin dosya adı kaydın AACID'sidir."
+msgstr "<code>data_folder</code> isteğe bağlıdır ve karşılık gelen binary verileri içeren binary veri klasörünün adıdır. O klasördeki karşılık gelen binary verinin dosya adı kaydın AACID'sidir."
 
 msgid "blog.annas-archive-containers.standard.metadata-file.prefix"
 msgstr "<code style=\"color: red\">annas_archive_meta__</code> öneki, kurumunuzun adına uyarlanabilir, örneğin <code style=\"color: red\">my_institute_meta__</code>."
@@ -1596,9 +1594,8 @@ msgstr "<code style=\"color: red\">annas_archive_meta__</code> öneki, kurumunuz
 msgid "blog.annas-archive-containers.standard.binary"
 msgstr "<strong>Binary veri klasörü.</strong> Belirli bir koleksiyon için bir AAC aralığının binary verilerini içeren bir klasör. Bunlar şu özelliklere sahiptir:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.binary.name"
-msgstr "Dizin adı bir AACID aralığı olmalı, <code style=\"color: green\">annas_archive_data__</code> ile başlamalı ve ek olmamalıdır. Örneğin, gerçek yayınlarımızdan biri<br><code><span style=\"color: green\">annas_archive_data__</span><span style=\"color: blue\">aacid__zlib3_files__20230808T055130Z--20230808T055131Z</span></code> adlı bir dizine sahiptir."
+msgstr "Dizin adı bir AACID aralığı olmalı, <code style=\"color: green\">annas_archive_data__</code> ile başlamalı ve ek olmamalıdır. Örneğin, yayınlarımızdan biri<br><code><span style=\"color: green\">annas_archive_data__</span><span style=\"color: blue\">aacid__zlib3_files__20230808T055130Z--20230808T055131Z</span></code> adlı bir dizine sahiptir."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.binary.contents"
@@ -1706,7 +1703,6 @@ msgstr "Bir dizi uzmanla konuştuktan sonra ElasticSearch'te karar kıldık. Mü
 msgid "blog.annas-update-2022.es.text3"
 msgstr "Şimdilik, çok daha hızlı arama, daha iyi dil desteği, daha iyi alaka sıralaması, farklı sıralama seçenekleri ve dil/kitap türü/dosya türü üzerinde filtreleme uyguladık. Nasıl çalıştığını merak ediyorsanız, <a %(annas_archive_l140)s>bir</a> <a %(annas_archive_l1115)s>göz</a> <a %(annas_archive_l1635)s>atın</a>. Oldukça erişilebilir, ancak biraz daha fazla yoruma ihtiyacı olabilir…"
 
-#, fuzzy
 msgid "blog.annas-update-2022.covers"
 msgstr "300GB+ kitap kapağı yayınlandı"
 
@@ -1722,7 +1718,6 @@ msgstr "Her zamanki gibi, bu sürümü Korsan Kütüphane Yansıtma'da bulabilir
 msgid "blog.annas-update-2022.covers.text3"
 msgstr "Umarız Z-Library'e iyi bir alternatif bulduğumuz için biraz tempomuzu yavaşlatabiliriz. Bu iş yükü pek sürdürülebilir değil. Programlama, sunucu operasyonları veya koruma çalışmalarıyla ilgileniyorsanız, kesinlikle bizimle iletişime geçin. Hâlâ yapılacak çok <a %(annas_archive)s>iş var</a>. İlginiz ve desteğiniz için teşekkürler."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.signature"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>)"
 
@@ -1734,7 +1729,6 @@ msgstr "Anna’nın Arşivi, dünyanın en büyük çizgi roman gölge kütüpha
 msgid "blog.backed-up-libgen-li.tldr"
 msgstr "Dünyanın en büyük çizgi roman gölge kütüphanesi, bugüne kadar tek bir arıza noktasına sahipti."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.links"
 msgstr "<a %(news_ycombinator)s>Hacker News'te Tartışın</a>"
 
@@ -2133,7 +2127,6 @@ msgstr "Sonuç"
 msgid "blog.how-to.conclusion.text1"
 msgstr "Umarız bu, yeni başlayan korsan arşivciler için faydalı olur. Sizi bu dünyaya davet etmekten heyecan duyuyoruz, bu yüzden bizimle iletişime geçmekten çekinmeyin. Dünyanın bilgisini ve kültürünü olabildiğince koruyalım ve geniş çapta yansıtalım."
 
-#, fuzzy
 msgid "blog.how-to.signature"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>)"
 
@@ -2177,7 +2170,6 @@ msgstr "İnsan bilgisini korumaya ve özgürleştirmeye yardımcı olmanız içi
 msgid "blog.introducing.text6"
 msgstr "Ayrıca, hangi koleksiyonların bir sonraki yansıtılacağı ve bunun nasıl yapılacağı konusunda fikirlerinizi paylaşmanızı çok isteriz. Birlikte çok şey başarabiliriz. Bu, sayısız diğer katkılar arasında sadece küçük bir katkıdır. Yaptığınız her şey için teşekkür ederiz."
 
-#, fuzzy
 msgid "blog.introducing.signature"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>)"
 
@@ -2197,9 +2189,8 @@ msgstr "Gölge kütüphanelerden dosyaları düzgün bir şekilde çoğaltmasayd
 msgid "blog.isbndb-dump.text1"
 msgstr "Korsan Kütüphane Yansıtması ile (DÜZENLEME: <a %(wikipedia_annas_archive)s>Anna’nın Arşivi</a>’ne taşındı), amacımız dünyadaki tüm kitapları alıp sonsuza kadar korumaktır.<sup>1</sup> Z-Library torrentlerimiz ve orijinal Library Genesis torrentlerimiz arasında 11.783.153 dosyamız var. Ama bu gerçekten ne kadar? Bu dosyaları düzgün bir şekilde çoğaltmasaydık, dünyadaki tüm kitapların yüzde kaçını korumuş olurduk? Gerçekten böyle bir şeye sahip olmak isteriz:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of insanlığın yazılı mirası sonsuza kadar korunmuş"
+msgstr "İnsanlığın yazılı mirasının %%10'u sonsuza dek korunuyor"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2269,7 +2260,6 @@ msgstr "Bu yazıda, önceki Z-Library sürümlerimize kıyasla küçük bir sür
 msgid "blog.isbndb-dump.text9"
 msgstr "Paylaşacağımız şey, dünyadaki kitap sayısını tahmin etmeye daha da yaklaşmak için bazı ön analizlerdir. Üç veri setine baktık: bu yeni ISBNdb veri seti, Z-Library gölge kütüphanesinden kazıdığımız metadata'nın orijinal sürümü (Library Genesis'i içerir) ve Open Library veri dökümü."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text10"
 msgstr "Bazı kaba sayılarla başlayalım:"
 
@@ -2304,11 +2294,9 @@ msgstr "Özellikle veri analiziyle ilgileniyorsanız, veri setlerimizi ve script
 msgid "blog.isbndb-dump.text18"
 msgstr "Son olarak, bu çalışmayı desteklemek istiyorsanız, lütfen bağış yapmayı düşünün. Bu tamamen gönüllüler tarafından yürütülen bir operasyon ve katkınız büyük bir fark yaratıyor. Her katkı önemlidir. Şu an için kripto ile bağış kabul ediyoruz; Anna’nın Arşivi'ndeki Bağış sayfasına bakın."
 
-#, fuzzy
 msgid "blog.isbndb-dump.signature"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.isbndb-dump.fn1"
 msgstr "1. \"Sonsuza kadar\" ifadesinin makul bir tanımı için. ;)"
 
@@ -2320,7 +2308,6 @@ msgstr "2. Elbette, insanlığın yazılı mirası günümüzde kitaplardan çok
 msgid "blog.isbndb-dump.fn3"
 msgstr "3. Aaron Swartz hakkında söylenecek çok daha fazla şey var, ancak bu hikayede önemli bir rol oynadığı için onu kısaca anmak istedik. Zaman geçtikçe, daha fazla insan onun adını ilk kez duyabilir ve ardından kendileri bu konunun derinliklerine dalabilir."
 
-#, fuzzy
 msgid "blog.critical-window.title"
 msgstr "Gölge kütüphanelerin kritik penceresi"
 
@@ -2360,7 +2347,6 @@ msgstr "DNA dizileri, bitki tohumları veya mikrobiyal örnekler gibi organik ve
 msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Kurgu dışı kitaplar"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.code"
 msgstr "Bilim ve mühendislik yazılım kodu"
 
@@ -2368,30 +2354,25 @@ msgstr "Bilim ve mühendislik yazılım kodu"
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Bilimsel ölçümler, ekonomik veriler, kurumsal raporlar gibi ölçüm verileri"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "Bilim ve mühendislik web siteleri, çevrimiçi tartışmalar"
 
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Kurgu dışı dergiler, gazeteler, kılavuzlar"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.nonfiction-transcripts"
-msgstr "Konuşmaların, belgesellerin, podcastlerin kurgu dışı transkriptleri"
+msgstr "Kurgu-dışı konuşmaların, belgesellerin, podcastlerin transkriptleri"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.leaks"
-msgstr "Şirketlerden veya hükümetlerden gelen dahili veriler (sızıntılar)"
+msgstr "Şirketlerden veya hükümetlerden gelen içsel veriler (sızıntılar)"
 
 #, fuzzy
 msgid "blog.critical-window.priorities.order.metadata"
 msgstr "Genel olarak metadata kayıtları (kurgu dışı ve kurgu; diğer medya, sanat, insanlar vb.; incelemeler dahil)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.geographic"
-msgstr "Coğrafi veriler (örneğin haritalar, jeolojik araştırmalar)"
+msgstr "Coğrafi veriler (örn. haritalar, jeolojik araştırmalar)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.transcripts"
 msgstr "Hukuki veya mahkeme işlemlerinin transkriptleri"
 
@@ -2474,9 +2455,8 @@ msgstr "Orijinal sorumuza geri dönersek: Koleksiyonlarımızı sonsuza kadar na
 msgid "blog.critical-window.copies.text2"
 msgstr "Bu veri büyümesi, koleksiyonların dünya çapında yansıtılmasını zorlaştırıyor. Veri depolama pahalıdır! Ancak, özellikle aşağıdaki üç eğilimi gözlemlediğimizde iyimseriz."
 
-#, fuzzy
 msgid "blog.critical-window.low-hanging-fruit"
-msgstr "1. Kolay ulaşılabilir meyveleri topladık"
+msgstr "1. Kolay lokmaları yuttuk"
 
 #, fuzzy
 msgid "blog.critical-window.low-hanging-fruit.text1"
@@ -2486,9 +2466,8 @@ msgstr "Bu, yukarıda tartışılan önceliklerimizden doğrudan takip eder. Ön
 msgid "blog.critical-window.low-hanging-fruit.text2"
 msgstr "Hala daha küçük koleksiyonların uzun bir kuyruğu var ve her gün yeni kitaplar taranıyor veya yayınlanıyor, ancak oran muhtemelen çok daha yavaş olacak. Hala boyut olarak iki katına veya hatta üç katına çıkabiliriz, ancak daha uzun bir zaman diliminde."
 
-#, fuzzy
 msgid "blog.critical-window.storage"
-msgstr "2. Depolama maliyetleri üstel olarak düşmeye devam ediyor"
+msgstr "2. Depolama maliyetleri katlanarak düşmeye devam ediyor"
 
 #, fuzzy
 msgid "blog.critical-window.storage.text1"
@@ -2498,9 +2477,8 @@ msgstr "Yazının yazıldığı sırada, <a %(diskprices)s>disk fiyatları</a> T
 msgid "blog.critical-window.storage.text2"
 msgstr "Bir yandan <strong>tüm insan bilgisinin toplamı için 15.000$–40.000$ bir fırsat</strong>. Öte yandan, özellikle bu kişilerin başkalarının yararına torrentlerini tohumlamaya devam etmelerini de istiyorsak, tonlarca tam kopya beklemek biraz pahalı."
 
-#, fuzzy
 msgid "blog.critical-window.storage.text3"
-msgstr "Bu bugün. Ancak ilerleme devam ediyor:"
+msgstr "Bu bugünlük. Ancak ilerleme devam ediyor:"
 
 #, fuzzy
 msgid "blog.critical-window.storage.text4"
@@ -2514,7 +2492,6 @@ msgstr "Farklı kaynaklardan HDD fiyat eğilimleri (çalışmayı görüntüleme
 msgid "blog.critical-window.storage.text5"
 msgstr "Eğer bu devam ederse, 10 yıl içinde tüm koleksiyonumuzu yansıtmak için sadece 5.000$–13.000$'a (1/3) bakıyor olabiliriz, veya boyut olarak daha az büyürsek daha da az. Hala çok para olsa da, bu birçok kişi için ulaşılabilir olacak. Ve bir sonraki noktadan dolayı daha da iyi olabilir…"
 
-#, fuzzy
 msgid "blog.critical-window.storage.density"
 msgstr "3. Bilgi yoğunluğunda iyileştirmeler"
 
@@ -2645,9 +2622,8 @@ msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 msgid "blog.zlib-on-ipfs.deprecated"
 msgstr "Uyarı: bu blog yazısı artık geçerli değildir. IPFS'nin henüz ana akım için hazır olmadığına karar verdik. Mümkün olduğunda Anna’nın Arşivi'nden IPFS üzerindeki dosyalara bağlantı vermeye devam edeceğiz, ancak artık kendimiz barındırmayacağız ve başkalarına IPFS kullanarak yansıtmayı önermiyoruz. Koleksiyonumuzu korumaya yardımcı olmak istiyorsanız, Lütfen Torrents sayfamıza bakın."
 
-#, fuzzy
 msgid "blog.zlib-on-ipfs.title"
-msgstr "Z-Library'i IPFS üzerinde tohumlamaya yardım edin"
+msgstr "Z-Library'i IPFS üzerinde tohumlamaya yardımcı olun"
 
 #, fuzzy
 msgid "blog.how-to-run.title"
@@ -2669,9 +2645,8 @@ msgstr "Bu makalede, bu web sitesini nasıl çalıştırdığımızı ve yasal d
 msgid "blog.how-to-run.text3"
 msgstr "<em>Kardeş makale <a %(blog_how_to_become_a_pirate_archivist)s>Nasıl korsan arşivci olunur</a> makalesine de göz atın.</em>"
 
-#, fuzzy
 msgid "blog.how-to-run.innovation-tokens"
-msgstr "Yenilik jetonları"
+msgstr "İnovasyon jetonları"
 
 #, fuzzy
 msgid "blog.how-to-run.innovation-tokens.text1"
@@ -2731,23 +2706,20 @@ msgstr "Araçlar"
 msgid "blog.how-to-run.tools.text1"
 msgstr "Bütün bunları başarmak için hangi araçları kullandığımıza bir bakalım. Bu, yeni sorunlarla karşılaştıkça ve yeni çözümler buldukça çok gelişiyor."
 
-#, fuzzy
 msgid "blog.how-to-run.tools.app"
 msgstr "Uygulama sunucusu: Flask, MariaDB, ElasticSearch, Docker."
 
 msgid "blog.how-to-run.tools.proxy"
 msgstr "Vekil sunucusu: Varnish."
 
-#, fuzzy
 msgid "blog.how-to-run.tools.management"
 msgstr "Sunucu yönetimi: Ansible, Checkmk, UFW."
 
 msgid "blog.how-to-run.tools.dev"
 msgstr "Geliştirme: Gitlab, Weblate, Zulip."
 
-#, fuzzy
 msgid "blog.how-to-run.tools.onion"
-msgstr "Soğan statik barındırma: Tor, Nginx."
+msgstr "Onion statik hostlama: Tor, Nginx."
 
 #, fuzzy
 msgid "blog.how-to-run.tools.text2"
@@ -2784,9 +2756,8 @@ msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 msgid "blog.index.text1"
 msgstr "Merhaba, ben Anna. Dünyanın en büyük gölge kütüphanesi olan <a %(wikipedia_annas_archive)s>Anna’nın Arşivi</a>'ni yarattım. Bu benim kişisel blogum, burada ben ve ekip arkadaşlarım korsanlık, dijital koruma ve daha fazlası hakkında yazıyoruz."
 
-#, fuzzy
 msgid "blog.index.text2"
-msgstr "<a %(reddit)s>Reddit</a> üzerinden benimle bağlantı kurun."
+msgstr "<a %(reddit)s>Reddit'ten</a> benimle bağlantı kurun."
 
 #, fuzzy
 msgid "blog.index.text3"
@@ -2795,14 +2766,12 @@ msgstr "Bu web sitesinin sadece bir blog olduğunu unutmayın. Burada sadece ken
 msgid "blog.index.heading"
 msgstr "Blog yazıları"
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.title"
-msgstr "Worldcat baskıları ve sahiplik bilgileri yayınlandı"
+msgstr "Worldcat nüshaları ve kitap koleksiyonları yayımı"
 
 msgid "blog.worldcat-scrape.title"
 msgstr "1.3B WorldCat kazıması"
 
-#, fuzzy
 msgid "blog.books-on-ipfs.title"
 msgstr "5.998.794 kitabı IPFS'ye koymak"
 
@@ -2918,7 +2887,6 @@ msgstr ""
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Her tutma sayısı aralığı için bu işlemi tekrarlayarak nadir kitapların sıralı bir listesini elde edebiliriz."
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-4"
 msgstr "Nadir kitaplar nerede tutuluyor?"
 
@@ -3539,7 +3507,7 @@ msgid "page.md5.box.download.header_fast_only"
 msgstr "🚀 Hızlı indirmeler"
 
 msgid "page.md5.box.download.header_fast_no_member"
-msgstr "<strong>🚀 Hızlı indirmeler</strong> Kitapların, makalelerin ve daha fazlasının uzun zamanlı saklanmasını desteklemek için bir <a %(a_membership)s>üye</a> olun. Desteğinizden ötürü şükranlarımızı göstermek amacıyla size hızlı indirme imkanı sağlıyoruz. ❤️"
+msgstr "<strong>🚀 Hızlı indirmeler</strong> Kitapların, makalelerin ve daha fazlasının uzun zamanlı saklanmasını desteklemek için bir <a %(a_membership)s>üye</a> olun. Desteğinize olan şükranımızı göstermek amacıyla size hızlı indirme imkanı sağlıyoruz. ❤️"
 
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Bu ay bağış yaparsanız, <strong>iki kat</strong> hızlı indirme hakkı kazanırsınız."
@@ -3575,7 +3543,7 @@ msgid "page.md5.box.download.slow_faq"
 msgstr "Daha fazla bilgi <a %(a_slow)s>SSS</a>'de."
 
 msgid "common.md5.servers.browser_verification_unlimited"
-msgstr "(<a %(a_browser)s>tarayıcı doğrulama</a> gerektirebilir — sınırsız indirme!)"
+msgstr "(<a %(a_browser)s>tarayıcı doğrulaması</a> gerektirebilir — sınırsız indirme hakkı!)"
 
 msgid "page.md5.box.download.after_downloading"
 msgstr "İndirdikten sonra:"
@@ -3996,7 +3964,6 @@ msgstr "Dosyalar"
 msgid "page.datasets.sources.libgen_rs.metadata1"
 msgstr "%(icon)s Günlük <a %(dbdumps)s>HTTP veritabanı dökümleri</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.libgen_rs.files1"
 msgstr "%(icon)s <a %(nonfiction)s>Kurgu Dışı</a> ve <a %(fiction)s>Kurgu</a> için otomatik torrentler"
 
@@ -4109,7 +4076,6 @@ msgstr "Son güncelleme"
 msgid "page.datasets.sources.openlib.metadata1"
 msgstr "%(icon)s Aylık <a %(dbdumps)s>veritabanı dökümleri</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.worldcat.metadata1"
 msgstr "%(icon)s Toplu olarak doğrudan mevcut değil, kazımaya karşı korumalı"
 
@@ -4131,7 +4097,6 @@ msgstr "Bu betikleri yerel olarak çalıştırmadan önce verilerimizi keşfetme
 msgid "page.datasets.duxiu.title"
 msgstr "DuXiu 读秀"
 
-#, fuzzy
 msgid "page.datasets.duxiu.see_blog_post"
 msgstr "<a %(a_href)s>Blog yazımızdan</a> uyarlanmıştır."
 
@@ -4156,9 +4121,8 @@ msgstr "Toplam dosya sayısı: %(count)s"
 msgid "page.datasets.common.total_filesize"
 msgstr "Toplam dosya boyutu: %(size)s"
 
-#, fuzzy
 msgid "page.datasets.common.mirrored_file_count"
-msgstr "Anna’nın Arşivi tarafından yansıtılan dosyalar: %(count)s (%(percent)s%%)"
+msgstr "Anna’nın Arşivi tarafından aynalanan dosyalar: %(count)s (%(percent)s%%)"
 
 msgid "page.datasets.common.last_updated"
 msgstr "Son güncelleme: %(date)s"
@@ -4166,13 +4130,11 @@ msgstr "Son güncelleme: %(date)s"
 msgid "page.datasets.common.aa_torrents"
 msgstr "Anna’nın Arşivi tarafından torrentler"
 
-#, fuzzy
 msgid "page.datasets.common.aa_example_record"
 msgstr "Anna’nın Arşivinde örnek kayıt"
 
-#, fuzzy
 msgid "page.datasets.duxiu.blog_post"
-msgstr "Bu veri hakkında blog yazımız"
+msgstr "Bu veri hakkındaki blog yazımız"
 
 msgid "page.datasets.common.import_scripts"
 msgstr "Üstverileri içe aktarma betikleri"
@@ -4180,7 +4142,6 @@ msgstr "Üstverileri içe aktarma betikleri"
 msgid "page.datasets.common.aac"
 msgstr "Anna’nın Arşiv Konteynerleri formatı"
 
-#, fuzzy
 msgid "page.datasets.duxiu.raw_notes.title"
 msgstr "Gönüllülerimizden daha fazla bilgi (ham notlar):"
 
@@ -4282,34 +4243,27 @@ msgstr "“libgen.is”e atıfta bulunan torrent dosyalarının açıkça <a %(a
 msgid "page.datasets.libgen_li.description6"
 msgstr "Üstveriyi kullanmada yardımcı bir kaynak <a %(a_href)s>bu sayfadır</a>."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.fiction_torrents"
-msgstr "Anna’nın Arşivi’nde kurgu torrentleri"
+msgstr "Anna’nın Arşivi’ndeki Kurgu torrentleri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.comics_torrents"
-msgstr "Anna’nın Arşivi’nde çizgi roman torrentleri"
+msgstr "Anna’nın Arşivi’ndeki Çizgi Roman torrentleri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.magazines_torrents"
-msgstr "Anna’nın Arşivi’nde dergi torrentleri"
+msgstr "Anna’nın Arşivi’ndeki Dergi torrentleri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.standarts_torrents"
-msgstr "Anna’nın Arşivi'nde standart belge torrentleri"
+msgstr "Anna’nın Arşivi'ndeki standart belge torrentleri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.fiction_rus_torrents"
-msgstr "Anna’nın Arşivi'nde Rus kurgusu torrentleri"
+msgstr "Anna’nın Arşivi'ndeki Rusça kurgu torrentleri"
 
 msgid "page.datasets.libgen_li.link_metadata"
 msgstr "Üstveri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.link_metadata_ftp"
 msgstr "FTP üzerinden üstveri"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.metadata_structure"
 msgstr "Üstveri alan bilgisi"
 
@@ -4320,9 +4274,8 @@ msgstr "Diğer torrentlerin aynası (ve benzersiz kurgu ve çizgi roman torrentl
 msgid "page.datasets.libgen_li.forum"
 msgstr "Tartışma forumu"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.comics_announcement"
-msgstr "Çizgi romanların yayınlanması hakkındaki blog yazımız"
+msgstr "Çizgi roman yayımı hakkındaki blog yazımız"
 
 msgid "page.datasets.libgen_rs.title"
 msgstr "Libgen.rs"
@@ -4366,13 +4319,11 @@ msgstr "Üstveriyi kullanmada yardımcı bir kaynak <a %(a_metadata)s>bu sayfad�
 msgid "page.datasets.libgen_rs.description.new_torrents"
 msgstr "2024-03 itibarıyla, yeni torrentler <a %(a_href)s>bu forum başlığında</a> yayınlanmaktadır (IP aralıklarını engeller, VPN gerekebilir)."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.nonfiction_torrents"
-msgstr "Anna’nın Arşivi'nde Kurgu Dışı torrentler"
+msgstr "Anna’nın Arşivi'ndeki Kurgu-Dışı torrentler"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.fiction_torrents"
-msgstr "Anna’nın Arşivi'nde Kurgu torrentler"
+msgstr "Anna’nın Arşivi'ndeki Kurgu torrentleri"
 
 msgid "page.datasets.libgen_rs.link_metadata"
 msgstr "Libgen.rs Üstverisi"
@@ -4389,13 +4340,11 @@ msgstr "Libgen.rs Kurgu torrentler"
 msgid "page.datasets.libgen_rs.link_forum"
 msgstr "Libgen.rs Tartışma forumu"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.aa_covers"
-msgstr "Anna’nın Arşivi tarafından torrentler (kitap kapakları)"
+msgstr "Anna’nın Arşivi'nden torrentler (kitap kapakları)"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.covers_announcement"
-msgstr "Kitap kapakları sürümü hakkında blogumuz"
+msgstr "Kitap kapakları yayımı hakkındaki blog yazımız"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.about"
@@ -4408,13 +4357,11 @@ msgstr "Yayım 1 (%(date)s)"
 msgid "page.datasets.libgen_rs.release1.intro"
 msgstr "Bu <a %(blog_post)s>ilk sürüm</a> oldukça küçük: Libgen.rs çatalından yaklaşık 300GB kitap kapağı, hem kurgu hem de kurgu dışı. Bunlar, libgen.rs'de göründükleri şekilde organize edilmiştir, örneğin:"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.nonfiction"
-msgstr "Kurgu dışı bir kitap için %(example)s."
+msgstr "%(example)s Kurgu-dışı bir kitap böyle."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.fiction"
-msgstr "Kurgu bir kitap için %(example)s."
+msgstr "%(example)s Bir Kurgu kitabı böyle."
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.outro"
@@ -4437,9 +4384,8 @@ msgstr "Ekim 2023'te OCLC (WorldCat) veritabanının kapsamlı bir taramasını 
 msgid "page.datasets.worldcat.torrents"
 msgstr "Anna’nın Arşivi'ndeki Torrentler"
 
-#, fuzzy
 msgid "page.datasets.worldcat.blog_announcement"
-msgstr "Bu veri hakkında blog yazımız"
+msgstr "Bu veri hakkındaki blog yazımız"
 
 msgid "page.datasets.openlib.title"
 msgstr "Open Library"
@@ -4509,9 +4455,8 @@ msgstr "Podcast röportajı"
 msgid "page.datasets.upload.title"
 msgstr "Anna’nın Arşivi'ne yüklemeler"
 
-#, fuzzy
 msgid "page.datasets.upload.overview"
-msgstr "Genel Bakış <a %(a1)s>veri setleri sayfası</a>."
+msgstr "<a %(a1)s>Veri setleri sayfasından</a> genel bir özet."
 
 #, fuzzy
 msgid "page.datasets.upload.description"
@@ -4596,9 +4541,8 @@ msgstr "DuXiu epubları, doğrudan DuXiu'dan, gönüllü “w” tarafından top
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Gönüllü “m”den kalan DuXiu dosyaları, DuXiu’nun özel PDG formatında olmayanlar (ana <a %(a_href)s>DuXiu veri seti</a>). Ne yazık ki, bu kaynakları dosya yolunda korumadan birçok orijinal kaynaktan toplanmıştır."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Gönüllü olan <q>ni</q> tarafından Elsevier makaleleri. Dosya isimleri DOI'lerdir."
 
 #, fuzzy
 msgid "page.datasets.upload.source.emo37c"
@@ -4640,17 +4584,15 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.misc"
 msgstr "Çeşitli küçük yüklemeler, kendi alt koleksiyonları olarak çok küçük, ancak dizinler olarak temsil edilmiştir."
 
-#, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
-msgstr "Rus dosya paylaşım sitesi AvaxHome'dan e-kitaplar."
+msgstr "Rusça dosya paylaşım sitesi AvaxHome'dan e-kitaplar."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Gazete ve dergi arşivi. <a %(a1)s><q>Diğer metadata taramaları</q></a> içindeki <q>newsarch_magz</q> metadata'sına karşılık gelir."
 
-#, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
-msgstr "<a %(a1)s>Felsefe Dokümantasyon Merkezi</a> taraması."
+msgstr "<a %(a1)s>Philosophy Documentation Center</a> kazıması."
 
 #, fuzzy
 msgid "page.datasets.upload.source.polish"
@@ -4698,7 +4640,6 @@ msgstr "Z-Kütüphane kazıması"
 msgid "page.datasets.zlib.description.intro"
 msgstr "Z-Kütüphane, <a %(a_href)s>Library Genesis</a> topluluğunda kök salmıştır ve başlangıçta verileriyle başlatılmıştır. O zamandan beri oldukça profesyonelleşmiş ve çok daha modern bir arayüze sahip olmuştur. Bu nedenle, hem web sitelerini geliştirmeye devam etmek için maddi olarak hem de yeni kitap bağışları alarak çok daha fazla bağış alabilmektedirler. Library Genesis’e ek olarak büyük bir koleksiyon oluşturmuşlardır."
 
-#, fuzzy
 msgid "page.datasets.zlib.description.allegations.title"
 msgstr "Şubat 2023 itibarıyla güncelleme."
 
@@ -4722,15 +4663,12 @@ msgstr "%(title)s: ikinci sürüm, bu sefer tüm dosyalar .tar dosyalarına sar�
 msgid "page.datasets.zlib.description.three_parts.third_and_incremental"
 msgstr "%(title)s: Z-Library ekibiyle işbirliği içinde şimdi yayınlanan <a %(a_href)s>Anna’nın Arşiv Konteynerleri (AAC) formatı</a> kullanılarak artımlı yeni sürümler."
 
-#, fuzzy
 msgid "page.datasets.zlib.aa_torrents"
-msgstr "Anna’nın Arşivi tarafından Torrents (üstveri + içerik)"
+msgstr "Anna’nın Arşivi'ndeki torrentler (üstveri + içerik)"
 
-#, fuzzy
 msgid "page.datasets.zlib.aa_example_record.original"
 msgstr "Anna’nın Arşivi'nde örnek kayıt (orijinal koleksiyon)"
 
-#, fuzzy
 msgid "page.datasets.zlib.aa_example_record.zlib3"
 msgstr "Anna’nın Arşivi'nde örnek kayıt (“zlib3” koleksiyonu)"
 
@@ -4740,17 +4678,14 @@ msgstr "Ana web sitesi"
 msgid "page.datasets.zlib.link.onion"
 msgstr "Tor alan adı"
 
-#, fuzzy
 msgid "page.datasets.zlib.blog.release1"
-msgstr "Sürüm 1 hakkında blog yazısı"
+msgstr "Yayım 1 hakkındaki blog yazısı"
 
-#, fuzzy
 msgid "page.datasets.zlib.blog.release2"
-msgstr "Sürüm 2 hakkında blog yazısı"
+msgstr "Yayım 2 hakkındaki blog yazısı"
 
-#, fuzzy
 msgid "page.datasets.zlib.historical.title"
-msgstr "Zlib sürümleri (orijinal açıklama sayfaları)"
+msgstr "Zlib yayımları (orijinal açıklama sayfaları)"
 
 msgid "page.datasets.zlib.historical.release1.title"
 msgstr "Yayım 1 (%(date)s)"
@@ -4794,7 +4729,6 @@ msgstr "Veriler, ilk sürüme benzer şekilde organize edilmiştir. Üstverinin 
 msgid "page.datasets.zlib.historical.release2.field.in_libgen"
 msgstr "%(key)s: Bu dosyanın, kurgusal olmayan veya kurgu koleksiyonunda (md5 ile eşleştirilmiş) Library Genesis'te zaten bulunup bulunmadığı."
 
-#, fuzzy
 msgid "page.datasets.zlib.historical.release2.field.pilimi_torrent"
 msgstr "%(key)s: bu dosyanın hangi torrentte olduğunu belirtir."
 
@@ -4836,25 +4770,22 @@ msgid "page.faq.what_is.title"
 msgstr "Anna’nın Arşivi nedir?"
 
 msgid "page.home.intro.text1"
-msgstr "<span %(span_anna)s>Anna'nın Arşivi</span> iki amacı olan kâr amacı gütmeyen bir projedir:"
+msgstr "<span %(span_anna)s>Anna'nın Arşivi</span> kâr amacı gütmeyen iki amaçlı bir projedir:"
 
 msgid "page.home.intro.text2"
 msgstr "<li><strong>Saklama:</strong> İnsanlığım tüm bilgi ve kültürünü yedekleme.</li><li><strong>Erişim:</strong> Bu bilgiyi ve kültürü dünyadaki herkese erişilebilir kılma.</li>"
 
-#, fuzzy
 msgid "page.home.intro.open_source"
-msgstr "Tüm <a %(a_code)s>kodlarımız</a> ve <a %(a_datasets)s>verilerimiz</a> tamamen açık kaynaktır."
+msgstr "Tüm <a %(a_code)s>kodumuz</a> ve <a %(a_datasets)s>verilerimiz</a> tamamen açık kaynaklıdır."
 
 msgid "page.home.preservation.header"
 msgstr "Saklama"
 
-#, fuzzy
 msgid "page.home.preservation.text1"
-msgstr "Kitapları, makaleleri, çizgi romanları, dergileri ve daha fazlasını, bu materyalleri çeşitli <a href=\"https://en.wikipedia.org/wiki/Shadow_library\">gölge kütüphanelerinden</a>, resmi kütüphanelerden ve diğer koleksiyonlardan bir araya getirerek koruyoruz. Tüm bu veriler, toplu olarak çoğaltılmasını kolaylaştırarak — torrentler kullanarak — dünya çapında birçok kopya oluşturulmasıyla sonsuza kadar korunur. Bazı gölge kütüphaneler bunu zaten kendileri yapıyor (örneğin Sci-Hub, Library Genesis), Anna’nın Arşivi ise toplu dağıtım sunmayan diğer kütüphaneleri “özgürleştiriyor” (örneğin Z-Library) veya hiç gölge kütüphane olmayanları (örneğin Internet Archive, DuXiu)."
+msgstr "Kitapları, makaleleri, çizgi romanları, dergileri ve daha fazlasını, bu materyalleri çeşitli <a href=\"https://en.wikipedia.org/wiki/Shadow_library\">gölge kütüphanelerden</a>, resmi kütüphanelerden ve diğer koleksiyonlardan bir araya getirerek koruyoruz. Tüm bu verilerin — torrentler kullanılarak— toplu olarak çoğaltılması kolaylaştırılır ve böylece dünya çapında birçok kopya oluşturulmasıyla sonsuza kadar korunur. Bazı gölge kütüphaneler bunu zaten kendileri yapıyor (örneğin Sci-Hub, Library Genesis), Anna’nın Arşivi ise toplu dağıtım sunmayan (örn. Z-Library) veya başlı başına gölge kütüphane olmayan (örn. Internet Archive, DuXiu). diğer kütüphaneleri “özgürleştirmektedir”."
 
-#, fuzzy
 msgid "page.home.preservation.text2"
-msgstr "Bu geniş dağıtım, açık kaynak kodu ile birleştiğinde, web sitemizi kapatmalara karşı dayanıklı hale getirir ve insanlığın bilgi ve kültürünün uzun vadeli korunmasını sağlar. <a href=\"/datasets\">veri setlerimiz</a> hakkında daha fazla bilgi edinin."
+msgstr "Bu geniş dağıtım, açık kaynak kodu ile birleştiğinde, web sitemizi yıkma teşebbüslerine karşı dayanıklı hale getirir ve insanlığın bilgi ve kültürünün uzun vadeli korunmasını sağlar. <a href=\"/datasets\">Veri setlerimiz</a> hakkında daha fazla bilgi edinin."
 
 msgid "page.home.preservation.label"
 msgstr "<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">Dünyadaki bütün kitapların 5%% kadarını</a> sakladığımızı tahmin ediyoruz."
@@ -4887,49 +4818,39 @@ msgstr "Artık %(matrix)s'te senkronize bir Matrix kanalımız da var."
 msgid "page.about.help.text6"
 msgstr "6. Güvenlik araştırmacısı iseniz becerilerinizi hem hücum hem de savunma amaçlı kullanabiliriz. <a %(a_security)s>Güvenlik</a> sayfamıza göz atın."
 
-#, fuzzy
 msgid "page.about.help.text7"
-msgstr "7. Anonim tüccarlar için ödeme uzmanları arıyoruz. Daha uygun bağış yolları eklememize yardımcı olabilir misiniz? PayPal, WeChat, hediye kartları. Birini tanıyorsanız, lütfen bizimle iletişime geçin."
+msgstr "7. Anonim tüccarlar için ödeme uzmanları arıyoruz. Daha uygun bağış yolları eklememize yardımcı olabilir misiniz? PayPal, WeChat, hediye kartları. Eğer tanıdığınız birileri varsa, lütfen bizimle iletişime geçin."
 
-#, fuzzy
 msgid "page.about.help.text8"
 msgstr "8. Her zaman daha fazla sunucu kapasitesi arıyoruz."
 
-#, fuzzy
 msgid "page.about.help.text9"
-msgstr "9. Dosya sorunlarını bildirerek, yorum bırakarak ve bu web sitesinde listeler oluşturarak yardımcı olabilirsiniz. Ayrıca <a %(a_upload)s>daha fazla kitap yükleyerek</a> veya mevcut kitapların dosya sorunlarını ya da formatlarını düzelterek de yardımcı olabilirsiniz."
+msgstr "9. Dosya sorunlarını bildirerek, yorum bırakarak ve bu web sitesinde listeler oluşturarak yardımcı olabilirsiniz. Ayrıca <a %(a_upload)s>daha fazla kitap yükleyerek</a> veya mevcut kitapların dosya sorunlarını ya da biçimini düzelterek de yardımcı olabilirsiniz."
 
-#, fuzzy
 msgid "page.about.help.text10"
-msgstr "10. Kendi dilinizde Anna’nın Arşivi için Wikipedia sayfası oluşturun veya bakımına yardımcı olun."
+msgstr "10. Kendi dilinizde Anna’nın Arşivi için Vikipedi sayfası oluşturun veya bakımına yardımcı olun."
 
-#, fuzzy
 msgid "page.about.help.text11"
-msgstr "11. Küçük, zevkli reklamlar yerleştirmek istiyoruz. Anna’nın Arşivi’nde reklam vermek isterseniz, lütfen bize bildirin."
+msgstr "11. Küçük, uygun reklamlar yerleştirmek istiyoruz. Anna’nın Arşivi’ne reklam vermek isterseniz, lütfen bize bildirin."
 
-#, fuzzy
 msgid "page.faq.help.mirrors"
-msgstr "<a %(a_mirrors)s>Aynalar</a> kurmalarını çok isteriz ve bunu mali olarak destekleyeceğiz."
+msgstr "İnsanların <a %(a_mirrors)s>aynalar</a> kurmalarını çok isteriz ve buna mali destek sunmaya hazırız."
 
 #, fuzzy
 msgid "page.about.help.volunteer"
 msgstr "Gönüllü olma hakkında daha kapsamlı bilgi için <a %(a_volunteering)s>Gönüllülük ve Ödüller</a> sayfamıza bakın."
 
-#, fuzzy
 msgid "page.faq.slow.title"
 msgstr "Neden yavaş indirmeler bu kadar yavaş?"
 
-#, fuzzy
 msgid "page.faq.slow.text1"
-msgstr "Dünyadaki herkese yüksek hızlı indirme sağlamak için yeterli kaynağımız gerçekten yok, ne kadar istesek de. Zengin bir hayırseverin bunu bizim için sağlaması harika olurdu, ama o zamana kadar elimizden gelenin en iyisini yapıyoruz. Bağışlarla zar zor ayakta duran kar amacı gütmeyen bir projeyiz."
+msgstr "Her ne kadar istesek de, gerçekten dünyadaki herkese yüksek indirme hızı sağlayabilmek için yeterli kaynağımız yok . Zengin bir hayırseverin çıkıp bunu bizim için sağlaması harika olurdu fakat o zamana dek elimizden gelenin en iyisini yapıyoruz. Bağışlarla zar zor ayakta duran kar amacı gütmeyen bir projeyiz."
 
-#, fuzzy
 msgid "page.faq.slow.text2"
-msgstr "Bu yüzden, ortaklarımızla birlikte iki ücretsiz indirme sistemi uyguladık: yavaş indirmeler için paylaşılan sunucular ve bekleme listesi ile biraz daha hızlı sunucular (aynı anda indiren kişi sayısını azaltmak için)."
+msgstr "Bu yüzden ücretsiz indirmeler için ortaklarımızla iki farklı sistemi hayata geçirdik: yavaş indirmeli paylaşmalı sunucular ve (aynı anda indiren kişi sayısını azaltmak için) bekleme listesi olan biraz daha hızlı sunucular."
 
-#, fuzzy
 msgid "page.faq.slow.text3"
-msgstr "Yavaş indirmelerimiz için <a %(a_verification)s>tarayıcı doğrulaması</a> da yapıyoruz, çünkü aksi takdirde botlar ve kazıyıcılar bunları kötüye kullanarak meşru kullanıcılar için işleri daha da yavaşlatır."
+msgstr "Yavaş indirmelerimiz için <a %(a_verification)s>tarayıcı doğrulaması</a> da yapıyoruz, çünkü aksi takdirde botlar ve kazıyıcılar bunları kötüye kullanarak asıl kullanıcılar için işleri daha da yavaşlatır."
 
 #, fuzzy
 msgid "page.faq.slow.text4"
@@ -4962,15 +4883,12 @@ msgstr "<div %(div_question)s>Bağışları neye harcıyorsunuz?</div> Bağışl
 msgid "page.donate.faq.text_large_donation"
 msgstr "<div %(div_question)s>Büyük miktarda bağış yapabilir miyim?</div> Harika olur! Bin doların üstündeki bağışlarınız için lütfen bize, %(email)s adresinden direkt iletişim kurunuz."
 
-#, fuzzy
 msgid "page.donate.faq.non_member_donation"
 msgstr "<div %(div_question)s>Üye olmadan bağış yapabilir miyim?</div> Tabii ki. Herhangi bir miktarda bağışı bu Monero (XMR) adresine kabul ediyoruz: %(address)s."
 
-#, fuzzy
 msgid "page.faq.upload.title"
 msgstr "Yeni kitapları nasıl yüklerim?"
 
-#, fuzzy
 msgid "page.upload.zlib.text1"
 msgstr "Alternatif olarak, onları Z-Library'e <a %(a_upload)s>buradan</a> yükleyebilirsiniz."
 
@@ -4988,31 +4906,24 @@ msgstr "Libgen.li için, önce <a %(a_forum)s>forumlarına</a> kullanıcı adı 
 msgid "common.libgen.email"
 msgstr "Eğer e-posta adresiniz Libgen forumlarında çalışmazsa, <a %(a_mail)s>Proton Mail</a> (ücretsiz) kullanmanızı öneriyoruz. Ayrıca hesabınızın aktifleştirilmesini <a %(a_manual)s>bizzat talep edebilirsiniz</a>."
 
-#, fuzzy
 msgid "page.faq.mhut_upload"
-msgstr "Mhut.org belirli IP aralıklarını engellediğini unutmayın, bu yüzden bir VPN gerekebilir."
+msgstr "mhut.org'un belli IP aralıklarını engellediğini göz önünde bulundurun, yani bir VPN gerekebilir."
 
-#, fuzzy
 msgid "page.upload.large.text"
 msgstr "Libgen veya Z-Library tarafından kabul edilmeyen büyük yüklemeler (10.000'den fazla dosya) için lütfen %(a_email)s adresinden bizimle iletişime geçin."
 
-#, fuzzy
 msgid "page.upload.zlib.text2"
-msgstr "Akademik makaleleri yüklemek için lütfen (Library Genesis'e ek olarak) <a %(a_stc_nexus)s>STC Nexus</a>'a da yükleyin. Yeni makaleler için en iyi gölge kütüphanedir. Henüz onları entegre etmedik, ama bir noktada edeceğiz. <a %(a_telegram)s>Telegram'daki yükleme botlarını</a> kullanabilir veya bu şekilde yüklemek için çok fazla dosyanız varsa sabit mesajlarında listelenen adresle iletişime geçebilirsiniz."
+msgstr "Akademik makaleleri (Library Genesis'e ek olarak) yüklemek için lütfen <a %(a_stc_nexus)s>STC Nexus</a>'a da yükleyin. Yeni makaleler için en iyi gölge kütüphane onlardır. Henüz onları entegre etmedik, ama bir noktada edeceğiz. <a %(a_telegram)s>Telegram'daki yükleme botlarını</a> kullanabilir veya bu şekilde yükleyecek çok fazla dosyanız varsa sabitlenen mesajlarında listelenen adresle iletişime geçebilirsiniz."
 
-#, fuzzy
 msgid "page.faq.request.title"
-msgstr "Kitap talebini nasıl yaparım?"
+msgstr "Nasıl kitap talep edebilirim?"
 
-#, fuzzy
 msgid "page.request.cannot_accomodate"
 msgstr "Şu anda kitap isteklerini karşılayamıyoruz."
 
-#, fuzzy
 msgid "page.request.forums"
 msgstr "Lütfen taleplerinizi Z-Library veya Libgen forumlarında yapın."
 
-#, fuzzy
 msgid "page.request.dont_email"
 msgstr "Kitap taleplerinizi bize e-posta ile göndermeyin."
 
@@ -5022,39 +4933,30 @@ msgstr "Üstveri topluyor musunuz?"
 msgid "page.faq.metadata.indeed"
 msgstr "Evet, topluyoruz."
 
-#, fuzzy
 msgid "page.faq.1984.title"
 msgstr "George Orwell'in 1984'ünü indirdim, polis kapıma gelir mi?"
 
-#, fuzzy
 msgid "page.faq.1984.text"
-msgstr "Çok fazla endişelenmeyin, bizim bağlantı verdiğimiz web sitelerinden birçok kişi indiriyor ve sorun yaşamak son derece nadirdir. Ancak, güvende kalmak için ücretli bir VPN veya ücretsiz <a %(a_tor)s>Tor</a> kullanmanızı öneririz."
+msgstr "Çok da endişelenmeyin, bizim bağlantı verdiğimiz web sitelerinden birçok kişi dosya indirmekte ve bir sorun yaşamak son derece nadirdir. Ancak, güvende kalmak için (ücretli) VPN veya (ücretsiz) <a %(a_tor)s>Tor</a> kullanmanızı öneririz."
 
-#, fuzzy
 msgid "page.faq.save_search.title"
 msgstr "Arama ayarlarımı nasıl kaydederim?"
 
-#, fuzzy
 msgid "page.faq.save_search.text1"
 msgstr "Beğendiğiniz ayarları seçin, arama kutusunu boş bırakın, “Ara”ya tıklayın ve ardından tarayıcınızın yer imi özelliğini kullanarak sayfayı yer imlerine ekleyin."
 
-#, fuzzy
 msgid "page.faq.mobile.title"
 msgstr "Mobil uygulamanız var mı?"
 
-#, fuzzy
 msgid "page.faq.mobile.text1"
 msgstr "Resmi bir mobil uygulamamız yok, ancak bu web sitesini bir uygulama olarak yükleyebilirsiniz."
 
-#, fuzzy
 msgid "page.faq.mobile.android"
 msgstr "<strong>Android:</strong> Sağ üst köşedeki üç noktalı menüye tıklayın ve “Ana Ekrana Ekle”yi seçin."
 
-#, fuzzy
 msgid "page.faq.mobile.ios"
 msgstr "<strong>iOS:</strong> Alttaki “Paylaş” düğmesine tıklayın ve “Ana Ekrana Ekle”yi seçin."
 
-#, fuzzy
 msgid "page.faq.api.title"
 msgstr "API'niz var mı?"
 
@@ -5066,30 +4968,24 @@ msgstr "Üyeler için hızlı indirme URL'si almak amacıyla tek bir sabit JSON 
 msgid "page.faq.api.text2"
 msgstr "Diğer kullanım durumları için, örneğin tüm dosyalarımızı yinelemek, özel arama oluşturmak ve benzeri, <a %(a_generate)s>oluşturmayı</a> veya <a %(a_download)s>indirmeyi</a> öneririz. Ham veriler manuel olarak <a %(a_explore)s>JSON dosyaları aracılığıyla</a> keşfedilebilir."
 
-#, fuzzy
 msgid "page.faq.api.text3"
 msgstr "Ham torrent listemiz de <a %(a_torrents)s>JSON</a> olarak indirilebilir."
 
 msgid "page.faq.torrents.title"
 msgstr "Torrentler SSS"
 
-#, fuzzy
 msgid "page.faq.torrents.q1"
-msgstr "Seed etmeye yardımcı olmak istiyorum, ancak fazla disk alanım yok."
+msgstr "Tohumlamaya yardımcı olmak istiyorum, ancak fazla disk alanım yok."
 
-#, fuzzy
 msgid "page.faq.torrents.a1"
-msgstr "Depolama alanı sınırlarınız dahilinde en çok torrent ihtiyacı olan torrentlerin listesini oluşturmak için <a %(a_list)s>torrent listesi oluşturucuyu</a> kullanın."
+msgstr "Depolama alanı sınırlarınız dahilinde olan ve torrentlenmeye en çok ihtiyaç duyan torrentlerin listesini oluşturmak için <a %(a_list)s>torrent listesi oluşturucuyu</a> kullanın."
 
-#, fuzzy
 msgid "page.faq.torrents.q2"
 msgstr "Torrentler çok yavaş; verileri doğrudan sizden indirebilir miyim?"
 
-#, fuzzy
 msgid "page.faq.torrents.a2"
 msgstr "Evet, <a %(a_llm)s>LLM verileri</a> sayfasına bakın."
 
-#, fuzzy
 msgid "page.faq.torrents.q3"
 msgstr "Sadece belirli bir dil veya konu gibi dosyaların bir alt kümesini indirebilir miyim?"
 
@@ -5099,9 +4995,8 @@ msgstr "Kısa cevap: kolay değil."
 msgid "page.faq.torrents.a3_long_answer_start"
 msgstr "Uzun cevap:"
 
-#, fuzzy
 msgid "page.faq.torrents.a3"
-msgstr "Çoğu torrent dosyaları doğrudan içerir, bu da torrent istemcilerine yalnızca gerekli dosyaları indirmelerini söyleyebileceğiniz anlamına gelir. Hangi dosyaları indireceğinizi belirlemek için üstverimizi <a %(a_generate)s>oluşturabilir</a> veya ElasticSearch ve MariaDB veritabanlarımızı <a %(a_download)s>indirebilirsiniz</a>. Ne yazık ki, bazı torrent koleksiyonları kök dizinde .zip veya .tar dosyaları içerir, bu durumda bireysel dosyaları seçmeden önce tüm torrent'i indirmeniz gerekir."
+msgstr "Çoğu torrent dosyaları doğrudan içerir, bu da torrent istemcilerine yalnızca gerekli dosyaları indirmelerini söyleyebileceğiniz anlamına gelir. Hangi dosyaları indireceğinizi belirlemek için üstverimizi <a %(a_generate)s>oluşturabilir</a> veya ElasticSearch ve MariaDB veritabanlarımızı <a %(a_download)s>indirebilirsiniz</a>. Ne yazık ki, bazı torrent koleksiyonları kök dizinde .zip veya .tar dosyaları içerir ve bu durumda bireysel dosyaları seçmeden önce tüm torrent'i indirmeniz gerekir."
 
 #, fuzzy
 msgid "page.faq.torrents.a3_long_answer_ideas"
@@ -5111,15 +5006,13 @@ msgstr "(Ancak, ikinci durum için <a %(a_ideas)s>bazı fikirlerimiz</a> var.)"
 msgid "page.faq.torrents.a3_long_answer_contributions"
 msgstr "Henüz torrentleri filtrelemek için kullanımı kolay araçlar mevcut değil, ancak katkılarınızı memnuniyetle karşılıyoruz."
 
-#, fuzzy
 msgid "page.faq.torrents.q4"
-msgstr "Torrentlerdeki kopyaları nasıl ele alıyorsunuz?"
+msgstr "Torrentlerde bulunan kopyalarla nasıl başa çıkıyorsunuz?"
 
 #, fuzzy
 msgid "page.faq.torrents.a4"
 msgstr "Bu listedeki torrentler arasında minimum kopyalama veya örtüşme olmasını sağlamaya çalışıyoruz, ancak bu her zaman mümkün olamaz ve kaynak kütüphanelerin politikalarına büyük ölçüde bağlıdır. Kendi torrentlerini yayınlayan kütüphaneler için bu bizim elimizde değil. Anna’nın Arşivi tarafından yayınlanan torrentler için, yalnızca MD5 hash'e dayalı olarak kopyaları kaldırıyoruz, bu da aynı kitabın farklı sürümlerinin kopyalanmadığı anlamına gelir."
 
-#, fuzzy
 msgid "page.faq.torrents.q5"
 msgstr "Torrent listesini JSON olarak alabilir miyim?"
 
@@ -5150,9 +5043,8 @@ msgstr "Torrent istemcim neden bazı torrent dosyalarınızı / magnet bağlant�
 msgid "page.faq.torrents.a7"
 msgstr "Bazı torrent istemcileri büyük parça boyutlarını desteklemez, ki birçok torrentimizde bu durum söz konusudur (yeni olanlarda bunu artık yapmıyoruz — spesifikasyonlara göre geçerli olmasına rağmen!). Bu durumla karşılaşırsanız farklı bir istemci deneyin veya torrent istemcinizin yapımcılarına şikayette bulunun."
 
-#, fuzzy
 msgid "page.faq.security.title"
-msgstr "Sorumlu açıklama programınız var mı?"
+msgstr "Sorumlu bir (güvenlik açıklarını) açıklama programınız var mı?"
 
 #, fuzzy
 msgid "page.faq.security.text1"
@@ -5166,7 +5058,6 @@ msgstr "Şu anda, <a %(a_link)s>anonimliğimizi tehlikeye atma potansiyeline sah
 msgid "page.faq.security.text3"
 msgstr "Saldırgan güvenlik ile ilgileniyorsanız ve dünyanın bilgi ve kültürünü arşivlemeye yardımcı olmak istiyorsanız, bizimle iletişime geçtiğinizden emin olun. Yardım edebileceğiniz birçok yol var."
 
-#, fuzzy
 msgid "page.faq.resources.title"
 msgstr "Anna’nın Arşivi hakkında daha fazla kaynak var mı?"
 
@@ -5174,19 +5065,15 @@ msgstr "Anna’nın Arşivi hakkında daha fazla kaynak var mı?"
 msgid "page.faq.resources.annas_blog"
 msgstr "<a %(a_blog)s>Anna’nın Blogu</a>, <a %(a_reddit_u)s>Reddit</a>, <a %(a_reddit_r)s>Subreddit</a> — düzenli güncellemeler"
 
-#, fuzzy
 msgid "page.faq.resources.annas_software"
 msgstr "<a %(a_software)s>Anna’nın Yazılımı</a> — açık kaynak kodumuz"
 
-#, fuzzy
 msgid "page.faq.resources.translate"
-msgstr "<a %(a_translate)s>Anna’nın Yazılımında Çeviri Yapın</a> — çeviri sistemimiz"
+msgstr "Çeviri sistemimiz olan <a %(a_translate)s>Anna’nın Yazılımında çeviri yapın</a>"
 
-#, fuzzy
 msgid "page.faq.resources.datasets"
-msgstr "<a %(a_datasets)s>Datasets</a> — veriler hakkında"
+msgstr "<a %(a_datasets)s>Veri setleri</a> — veriler hakkında"
 
-#, fuzzy
 msgid "page.faq.resources.domains"
 msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alternatif alan adları"
 
@@ -5194,7 +5081,6 @@ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alte
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>Wikipedia</a> — hakkımızda daha fazla bilgi (lütfen bu sayfayı güncel tutmaya yardımcı olun veya kendi dilinizde bir tane oluşturun!)"
 
-#, fuzzy
 msgid "page.faq.copyright.title"
 msgstr "Telif hakkı ihlalini nasıl bildiririm?"
 
@@ -5206,21 +5092,18 @@ msgstr "Burada herhangi bir telif hakkıyla korunan materyali barındırmıyoruz
 msgid "page.faq.copyright.text2"
 msgstr "Burada gördüğünüz şeylerle ilgili şikayetleriniz varsa, en iyi seçeneğiniz orijinal web sitesiyle iletişime geçmektir. Değişikliklerini düzenli olarak veritabanımıza çekiyoruz. Gerçekten geçerli bir DMCA şikayetiniz olduğunu düşünüyorsanız, lütfen <a %(a_copyright)s>DMCA / Telif hakkı talep formunu</a> doldurun. Şikayetlerinizi ciddiye alıyoruz ve en kısa sürede size geri döneceğiz."
 
-#, fuzzy
 msgid "page.faq.hate.title"
-msgstr "Bu projeyi nasıl yönettiğinizi nefret ediyorum!"
+msgstr "Bu projeyi işletme biçiminizden nefret ediyorum!"
 
 #, fuzzy
 msgid "page.faq.hate.text1"
 msgstr "Ayrıca, tüm kod ve verilerimizin tamamen açık kaynak olduğunu herkese hatırlatmak isteriz. Bu, bizim gibi projeler için benzersizdir — benzer şekilde büyük bir kataloğa sahip olup da tamamen açık kaynak olan başka bir proje bilmiyoruz. Projemizi kötü yönettiğimizi düşünen herkesi kodumuzu ve verilerimizi alıp kendi gölge kütüphanelerini kurmaya davet ediyoruz! Bunu kin veya başka bir şeyden dolayı söylemiyoruz — gerçekten bunun harika olacağını düşünüyoruz çünkü bu herkes için çıtayı yükseltecek ve insanlığın mirasını daha iyi koruyacaktır."
 
-#, fuzzy
 msgid "page.faq.uptime.title"
-msgstr "Bir çalışma süresi izleyiciniz var mı?"
+msgstr "Bir hizmet süresi izleyiciniz var mı?"
 
-#, fuzzy
 msgid "page.faq.uptime.text1"
-msgstr "Lütfen <a %(a_href)s>bu mükemmel projeye</a> bakın."
+msgstr "Lütfen <a %(a_href)s>bu enfes projeye</a> bakın."
 
 #, fuzzy
 msgid "page.faq.physical.title"
@@ -5236,17 +5119,15 @@ msgstr "Anna kimdir?"
 msgid "page.faq.anna.text1"
 msgstr "Siz Annasınız!"
 
-#, fuzzy
 msgid "page.faq.favorite.title"
-msgstr "Favori kitaplarınız nelerdir?"
+msgstr "En sevdiğiniz kitaplarınız nelerdir?"
 
 #, fuzzy
 msgid "page.faq.favorite.text1"
 msgstr "İşte gölge kütüphaneler ve dijital koruma dünyası için özel bir öneme sahip bazı kitaplar:"
 
-#, fuzzy
 msgid "page.fast_downloads.no_more_new"
-msgstr "Bugün hızlı indirme hakkınız tükendi."
+msgstr "Bugünkü hızlı indirme hakkınız tükendi."
 
 msgid "page.fast_downloads.no_member"
 msgstr "Hızlı indirmeleri kullanmak için üye olun."
@@ -5270,11 +5151,9 @@ msgstr "SciDB"
 msgid "layout.index.header.nav.beta"
 msgstr "beta"
 
-#, fuzzy
 msgid "page.home.scidb.scihub_paused"
-msgstr "Sci-Hub yeni makalelerin yüklenmesini <a %(a_paused)s>durdurdu</a>."
+msgstr "Sci-Hub yeni makaleler yüklemeyi <a %(a_paused)s>durdurdu</a>."
 
-#, fuzzy
 msgid "page.home.scidb.continuation"
 msgstr "🧬&nbsp;SciDB, Sci-Hub'ın devamıdır."
 
@@ -5287,16 +5166,14 @@ msgstr "DOI"
 msgid "page.home.scidb.open"
 msgstr "Aç"
 
-#, fuzzy
 msgid "page.home.scidb.browser_verification"
 msgstr "Eğer bir <a %(a_member)s>üye</a> iseniz, tarayıcı doğrulaması gerekmez."
 
 msgid "page.home.archive.header"
 msgstr "Uzun vadeli arşiv"
 
-#, fuzzy
 msgid "page.home.archive.body"
-msgstr "Anna’nın Arşivi'nde kullanılan verisetleri tamamen açıktır ve torrentler kullanılarak toplu olarak yansıtılabilir. <a %(a_datasets)s>Daha fazla bilgi edinin…</a>"
+msgstr "Anna’nın Arşivi'nde kullanılan veri setleri tamamen açıktır ve torrentler kullanılarak toplu olarak aynalanabilir. <a %(a_datasets)s>Daha fazla bilgi edinin…</a>"
 
 msgid "page.home.torrents.body"
 msgstr "Torrentleri tohumlayarak çok büyük yardımda bulunabilirsiniz. <a %(a_torrents)s>Daha fazla bilgi edinin…</a>"
@@ -5313,7 +5190,6 @@ msgstr ">%(count)s tohumlayıcı"
 msgid "page.home.llm.header"
 msgstr "LLM eğitim verisi"
 
-#, fuzzy
 msgid "page.home.llm.body"
 msgstr "Dünyanın en büyük yüksek kaliteli metin veri koleksiyonuna sahibiz. <a %(a_llm)s>Daha fazla bilgi edinin…</a>"
 
@@ -5336,9 +5212,8 @@ msgstr "Anna'nın Blogu ↗"
 msgid "page.ipfs_downloads.title"
 msgstr "IPFS indirmeleri"
 
-#, fuzzy
 msgid "page.partner_download.main_page"
-msgstr "🔗 Bu dosya için tüm indirme bağlantıları: <a %(a_main)s>Dosya ana sayfası</a>."
+msgstr "<a %(a_main)s>&lt; Bu dosya için tüm indirme bağlantıları</a>"
 
 msgid "page.md5.box.download.ipfs_gateway"
 msgstr "IPFS Ağ Geçidi #%(num)d"
@@ -5409,7 +5284,6 @@ msgstr "<a %(a_contact)s>Bizimle iletişime geçin</a> nasıl birlikte çalışa
 msgid "page.login.continue"
 msgstr "Devam et"
 
-#, fuzzy
 msgid "page.login.please"
 msgstr "Bu sayfayı görüntülemek için lütfen <a %(a_account)s>giriş yapın</a>.</a>"
 
@@ -5474,7 +5348,6 @@ msgstr "Open Library, 2006 yılında Aaron Swartz tarafından “yayınlanmış 
 msgid "page.metadata.openlib.body4"
 msgstr "Tekerleği yeniden icat etmek yerine, gönüllülerimizi Open Library'ye yönlendirmeye karar verdik. Yanlış üstveriye sahip bir kitap görürseniz, şu şekilde yardımcı olabilirsiniz:"
 
-#, fuzzy
 msgid "page.metadata.openlib.howto.item.1"
 msgstr " <a %(a_openlib)s>Open Library web sitesine</a> gidin."
 
@@ -5486,9 +5359,8 @@ msgstr "Doğru kitap kaydını bulun. <strong>UYARI:</strong> doğru <strong>bas
 msgid "page.metadata.openlib.howto.item.2.1"
 msgstr "Bir “eser” “Harry Potter ve Felsefe Taşı” olabilir."
 
-#, fuzzy
 msgid "page.metadata.openlib.howto.item.2.2"
-msgstr "Bir “baskı” şu olabilir:"
+msgstr "Bir “nüsha” şu olabilir:"
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.2.2.1"
@@ -5533,9 +5405,8 @@ msgstr "Aynalar: gönüllü çağrısı"
 msgid "page.mirrors.intro"
 msgstr "Anna’nın Arşivi’nin dayanıklılığını artırmak için aynaları çalıştıracak gönüllüler arıyoruz."
 
-#, fuzzy
 msgid "page.mirrors.text1"
-msgstr "Bunu arıyoruz:"
+msgstr "Şunu arıyoruz:"
 
 #, fuzzy
 msgid "page.mirrors.list.run_anna"
@@ -5598,13 +5469,11 @@ msgstr "Bu şekilde katkıda bulunmaya istekli olan herkese şimdiden teşekkür
 msgid "page.partner_download.header"
 msgstr "Ortak siteden indir"
 
-#, fuzzy
 msgid "page.partner_download.slow_downloads_official"
-msgstr "❌ Yavaş indirmeler yalnızca resmi web sitesi üzerinden mevcuttur. %(websites)s'i ziyaret edin."
+msgstr "❌ Yavaş indirmeler yalnızca resmi web sitesi üzerinden mevcuttur. %(websites)s adresini ziyaret edin."
 
-#, fuzzy
 msgid "page.partner_download.slow_downloads_cloudflare"
-msgstr "❌ Yavaş indirmeler Cloudflare VPN'leri veya Cloudflare IP adreslerinden başka yollarla mevcut değildir."
+msgstr "❌ Yavaş indirmeler Cloudflare VPN'lerinde veya Cloudflare IP adreslerinde kullanılamaz."
 
 #, fuzzy
 msgid "page.partner_download.wait_banner"
@@ -5617,11 +5486,9 @@ msgstr "<a %(a_download)s>📚 Şimdi indir</a>"
 msgid "page.partner_download.li4"
 msgstr "Beklediğiniz için teşekkürler, bu siteyi herkes için ücretsiz erişilebilir kılıyor! 😊"
 
-#, fuzzy
 msgid "page.partner_download.warning_many_downloads"
 msgstr "Uyarı: Son 24 saat içinde IP adresinizden çok sayıda indirme yapıldı. İndirmeler normalden daha yavaş olabilir."
 
-#, fuzzy
 msgid "page.partner_download.downloads_last_24_hours"
 msgstr "Son 24 saatte IP adresinizden yapılan indirmeler: %(count)s."
 
@@ -5708,11 +5575,9 @@ msgstr "İşaretlenmemiş"
 msgid "page.search.search_settings"
 msgstr "Arama ayarları"
 
-#, fuzzy
 msgid "page.search.too_long_broad_query"
-msgstr "Arama çok uzun sürdü, bu geniş sorgular için yaygındır. Filtre sayıları doğru olmayabilir."
+msgstr "Arama çok uzun sürdü, bu geniş kapsamlı olan aramalar için yaygındır. Filtre sayıları doğru olmayabilir."
 
-#, fuzzy
 msgid "page.search.too_inaccurate"
 msgstr "Arama çok uzun sürdü, bu da yanlış sonuçlar görebileceğiniz anlamına gelir. Bazen sayfayı <a %(a_reload)s>yeniden yüklemek</a> yardımcı olabilir."
 
@@ -5752,7 +5617,6 @@ msgstr "Gelişmiş"
 msgid "page.search.advanced.description_comments"
 msgstr "Açıklamaları ve üstveri yorumlarını ara"
 
-#, fuzzy
 msgid "page.search.advanced.add_specific"
 msgstr "Özel arama alanı ekle"
 
@@ -5820,89 +5684,70 @@ msgstr "Dijital Ödünç Verme"
 msgid "page.search.tabs.metadata"
 msgstr "Üstveri"
 
-#, fuzzy
 msgid "page.search.results.search_downloads"
-msgstr "%(count)s doğrudan indirilebilir dosyalar kataloğumuzu aramak için kutuya yazın, biz bu dosyaları <a %(a_preserve)s>sonsuzluğa kadar koruyoruz</a>."
+msgstr "%(a_preserve)sSonsuza dek muhafaza ettiğimiz</a> %(count)s tane doğrudan indirilebilir dosya kataloğumuzda arama yapmak için kutunun içine yazın."
 
-#, fuzzy
 msgid "page.search.results.help_preserve"
-msgstr "Aslında, herkes <a %(a_torrents)s>birleşik torrent listemizi</a> tohumlayarak bu dosyaların korunmasına yardımcı olabilir."
+msgstr "Aslında, herkes <a %(a_torrents)s>birleştirilmiş torrent listemizi</a> tohumlayarak bu dosyaların korunmasına yardımcı olabilir."
 
-#, fuzzy
 msgid "page.search.results.most_comprehensive"
-msgstr "Şu anda dünyanın en kapsamlı açık kitap, makale ve diğer yazılı eserler kataloğuna sahibiz. Sci-Hub, Library Genesis, Z-Library, <a %(a_datasets)s>ve daha fazlasını</a> yansıtıyoruz."
+msgstr "Şu anda dünyanın en kapsamlı açık kitap, makale ve diğer yazılı eserler kataloğuna sahibiz. Sci-Hub, Library Genesis, Z-Library, <a %(a_datasets)s>ve daha fazlasını</a> aynalamaktayız."
 
-#, fuzzy
 msgid "page.search.results.other_shadow_libs"
-msgstr "Başka “gölge kütüphaneler” bulursanız ve bunları yansıtmalıyız ya da herhangi bir sorunuz varsa, lütfen %(email)s adresinden bizimle iletişime geçin."
+msgstr "Aynalamamız gereken başka “gölge kütüphaneler” bulursanız veya herhangi bir sorunuz varsa, lütfen %(email)s adresinden bizimle iletişime geçin."
 
-#, fuzzy
 msgid "page.search.results.dmca"
 msgstr "DMCA / telif hakkı talepleri için <a %(a_copyright)s>buraya tıklayın</a>."
 
-#, fuzzy
 msgid "page.search.results.shortcuts"
-msgstr "İpucu: Daha hızlı gezinme için klavye kısayollarını kullanın “/” (arama odak), “enter” (arama), “j” (yukarı), “k” (aşağı), “<” (önceki sayfa), “>” (sonraki sayfa)."
+msgstr "İpucu: Daha hızlı gezinme için klavye kısayollarını kullanın “/” (aramaya odaklanma), “enter” (arama), “j” (yukarı), “k” (aşağı), “<” (önceki sayfa), “>” (sonraki sayfa)."
 
 msgid "page.search.results.looking_for_papers"
 msgstr "Makale mi arıyorsunuz?"
 
-#, fuzzy
 msgid "page.search.results.search_journals"
-msgstr "%(count)s akademik makale ve dergi makalesi kataloğumuzu aramak için kutuya yazın, biz bu makaleleri <a %(a_preserve)s>sonsuzluğa kadar koruyoruz</a>."
+msgstr "%(count)s tane akademik makale ve dergi makalesi içeren kataloğumuzda arama yapmak için kutuya yazın, biz bu makaleleri <a %(a_preserve)s>sonsuza dek muhafaza ediyoruz</a>."
 
-#, fuzzy
 msgid "page.search.results.search_digital_lending"
-msgstr "Dijital ödünç verme kütüphanelerinde dosya aramak için kutuya yazın."
+msgstr "Dijital ödünç verme kütüphanelerinde dosya aratmak için kutuya yazın."
 
-#, fuzzy
 msgid "page.search.results.digital_lending_info"
-msgstr "Bu arama dizini şu anda Internet Archive’ın Kontrollü Dijital Ödünç Verme kütüphanesinden üstveri içermektedir. <a %(a_datasets)s>Veri kümelerimiz hakkında daha fazla bilgi</a>."
+msgstr "Bu arama dizini şu anda Internet Archive’ın Kontrollü Dijital Ödünç Verme kütüphanesinden üstveri içermektedir. <a %(a_datasets)s>Veri setlerimiz hakkında dahası</a>."
 
-#, fuzzy
 msgid "page.search.results.digital_lending_info_more"
-msgstr "Daha fazla dijital ödünç verme kütüphanesi için <a %(a_wikipedia)s>Wikipedia</a> ve <a %(a_mobileread)s>MobileRead Wiki</a>'ye bakın."
+msgstr "Daha fazla dijital ödünç verme kütüphanesi için <a %(a_wikipedia)s>Vikipedi</a> ve <a %(a_mobileread)s>MobileRead Wiki</a>'ye bakın."
 
-#, fuzzy
 msgid "page.search.results.search_metadata"
-msgstr "Kütüphanelerden üstveri aramak için kutuya yazın. Bu, <a %(a_request)s>bir dosya talep ederken</a> faydalı olabilir."
+msgstr "Kütüphanelerden üstveri aramak için kutunun içine yazın. Bu, <a %(a_request)s>bir dosya talep ederken</a> faydalı olabilir."
 
-#, fuzzy
 msgid "page.search.results.metadata_info"
-msgstr "Bu arama dizini şu anda çeşitli üstveri kaynaklarından üstveri içermektedir. <a %(a_datasets)s>Datasets hakkında daha fazla bilgi</a>."
+msgstr "Bu arama dizini şu anda çeşitli üstveri kaynaklarından üstveri içermektedir. <a %(a_datasets)s>Veri setlerimiz hakkında dahası</a>."
 
-#, fuzzy
 msgid "page.search.results.metadata_no_merging"
-msgstr "Üstveri için, orijinal kayıtları gösteriyoruz. Kayıtları birleştirme yapmıyoruz."
+msgstr "Üstveri için orijinal kayıtları gösteriyoruz. Kayıtları birleştirme yapmıyoruz."
 
-#, fuzzy
 msgid "page.search.results.metadata_info_more"
-msgstr "Dünya genelinde yazılı eserler için birçok, birçok üstveri kaynağı vardır. <a %(a_wikipedia)s>Bu Wikipedia sayfası</a> iyi bir başlangıçtır, ancak başka iyi listeler biliyorsanız lütfen bize bildirin."
+msgstr "Dünya genelinde yazılı eserler için birçok, birçok üstveri kaynağı vardır. <a %(a_wikipedia)s>Bu Vikipedi sayfası</a> iyi bir başlangıçtır, ancak başka iyi listeler biliyorsanız lütfen bize bildirin."
 
-#, fuzzy
 msgid "page.search.results.search_generic"
 msgstr "Aramak için kutuya yazın."
 
-#, fuzzy
 msgid "page.search.results.these_are_records"
 msgstr "Bunlar üstveri kayıtlarıdır, <span %(classname)s>indirilebilir dosyalar</span> değildir."
 
 msgid "page.search.results.error.header"
 msgstr "Arama sırasında hata."
 
-#, fuzzy
 msgid "page.search.results.error.unknown"
 msgstr "<a %(a_reload)s>Sayfayı yeniden yüklemeyi</a> deneyin. Sorun devam ederse, lütfen bize %(email)s adresinden e-posta gönderin."
 
-#, fuzzy
 msgid "page.search.results.none"
-msgstr "<span class=\"font-bold\">Hiç kayıt bulunamadı.</span> Aradığınız kelimeleri veya filtreleri değiştirerek tekrar deneyin."
+msgstr "<span %(classname)s>Hiçbir dosya bulunamadı.</span> Aradığınız kelimeleri ve filtreleri azaltarak ya da değiştirerek tekrar deneyin."
 
 #, fuzzy
 msgid "page.search.results.incorrectly_slow"
 msgstr "➡️ Bazen arama sunucusu yavaş olduğunda bu yanlışlıkla gerçekleşir. Bu gibi durumlarda, <a %(a_attrs)s>yeniden yükleme</a> yardımcı olabilir."
 
-#, fuzzy
 msgid "page.search.found_matches.main"
 msgstr "%(in)s içinde eşleşmeler bulduk. Bir dosya <a %(a_request)s>talep ederken</a> orada bulunan URL'ye başvurabilirsiniz."
 
@@ -5975,7 +5820,6 @@ msgstr "%(links)s bağlantılar veya ekran görüntüleri."
 msgid "page.volunteering.table.spread_the_word.milestone.let_them_know"
 msgstr "Bunlar, birine Anna'nın Arşivi'nden bahsettiğinizi ve onların size teşekkür ettiğini göstermelidir."
 
-#, fuzzy
 msgid "page.volunteering.table.open_library.task"
 msgstr "Üstveriyi <a %(a_metadata)s>Open Library ile bağlantı kurarak</a> iyileştirin."
 
@@ -5987,7 +5831,6 @@ msgstr "Başlangıç noktası olarak <a %(a_list)s >rastgele metadata sorunları
 msgid "page.volunteering.table.open_library.leave_comment"
 msgstr "Düzelttiğiniz sorunlara yorum bırakmayı unutmayın, böylece başkaları işinizi tekrarlamaz."
 
-#, fuzzy
 msgid "page.volunteering.table.open_library.milestone_count"
 msgstr "%(links)s iyileştirdiğiniz kayıtların bağlantıları."
 
@@ -6002,7 +5845,6 @@ msgstr "Bir dili tamamen çevirin (eğer zaten tamamlanmaya yakın değilse)."
 msgid "page.volunteering.table.wikipedia.task"
 msgstr "Kendi dilinizde Anna’nın Arşivi için Wikipedia sayfasını iyileştirin. Diğer dillerdeki AA’nın Wikipedia sayfasından ve web sitemizden ve blogumuzdan bilgi ekleyin. AA’ya diğer ilgili sayfalarda referanslar ekleyin."
 
-#, fuzzy
 msgid "page.volunteering.table.wikipedia.milestone"
 msgstr "Önemli katkılar yaptığınızı gösteren düzenleme geçmişi bağlantısı."
 
@@ -6010,7 +5852,6 @@ msgstr "Önemli katkılar yaptığınızı gösteren düzenleme geçmişi bağla
 msgid "page.volunteering.table.fulfill_requests.task"
 msgstr "Z-Library veya Library Genesis forumlarında kitap (veya makale vb.) isteklerini yerine getirme. Kendi kitap istek sistemimiz yok, ancak bu kütüphaneleri yansıtıyoruz, bu yüzden onları daha iyi hale getirmek Anna’nın Arşivi’ni de daha iyi hale getirir."
 
-#, fuzzy
 msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s yerine getirdiğiniz isteklerin bağlantıları veya ekran görüntüleri."
 
@@ -6018,9 +5859,8 @@ msgstr "%(links)s yerine getirdiğiniz isteklerin bağlantıları veya ekran gö
 msgid "page.volunteering.table.misc.task"
 msgstr "<a %(a_telegram)s>Telegram’daki gönüllüler sohbetinde</a> yayınlanan küçük görevler. Genellikle üyelik için, bazen küçük ödüller için."
 
-#, fuzzy
 msgid "page.volunteering.table.misc.task2"
-msgstr "Gönüllü sohbet grubumuzda küçük görevler paylaşılıyor."
+msgstr "Gönüllüler sohbet grubumuzda paylaşılan küçük görevler."
 
 msgid "page.volunteering.table.misc.milestone"
 msgstr "Göreve bağlıdır."
@@ -6069,19 +5909,16 @@ msgstr "Dünyanın en büyük açık-kaynaklı açık-veri kütüphanesi. Sci-Hu
 msgid "layout.index.meta.opensearch"
 msgstr "Anna’nın Arşivi'ni Ara"
 
-#, fuzzy
 msgid "layout.index.header.banner.fundraiser.help"
-msgstr "Anna’nın Arşivi sizin yardımınıza ihtiyaç duyuyor!"
+msgstr "Anna’nın Arşivi'nin yardımınıza ihtiyacı var!"
 
-#, fuzzy
 msgid "layout.index.header.banner.fundraiser.takedown"
-msgstr "Birçok kişi bizi durdurmaya çalışıyor, ama biz karşılık veriyoruz."
+msgstr "Birçok kişi bizi yıkmaya çalışıyor, ama biz direniyoruz."
 
 #, fuzzy
 msgid "layout.index.header.banner.fundraiser.now"
 msgstr "Şimdi bağış yaparsanız, hızlı indirme sayınızı <strong>iki katına</strong> çıkarırsınız."
 
-#, fuzzy
 msgid "layout.index.header.banner.fundraiser.valid_end_of_month"
 msgstr "Bu ayın sonuna kadar geçerlidir."
 
@@ -6094,9 +5931,8 @@ msgstr "İnsan bilgisini kurtarmak: harika bir tatil hediyesi!"
 msgid "layout.index.header.banner.surprise"
 msgstr "Sevdiklerinize sürpriz yapın, ona üyelikli bir hesap verin."
 
-#, fuzzy
 msgid "layout.index.header.banner.mirrors"
-msgstr "Anna’nın Arşivi'nin dayanıklılığını artırmak için, aynaları çalıştıracak gönüllüler arıyoruz."
+msgstr "Anna’nın Arşivi'nin dayanıklılığını artırmak için, aynaları işletecek gönüllüler arıyoruz."
 
 msgid "layout.index.header.banner.valentine_gift"
 msgstr "Mükemmel Sevgililer Günü hediyesi!"
@@ -6141,7 +5977,7 @@ msgid "layout.index.header.nav.torrents"
 msgstr "Torrentler"
 
 msgid "layout.index.header.nav.llm_data"
-msgstr "LLM verisi"
+msgstr "LLM verileri"
 
 msgid "layout.index.footer.list2.header"
 msgstr "İletişim"
@@ -6834,9 +6670,8 @@ msgstr "Sonraki"
 msgid "blog.backing-up-spotify.title"
 msgstr "Spotify’ı yedeklemek"
 
-#, fuzzy
 msgid "blog.finished-chinese-release.title"
-msgstr "Çin sürümünü tamamladık"
+msgstr "Çin yayımını tamamladık"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.tldr"
@@ -6947,9 +6782,8 @@ msgstr "<a %(sciencereading)s>ScienceReading</a> sitesinden elde edilen veriler,
 msgid "blog.finished-chinese-release.header15"
 msgstr "shanghai_library_ancient"
 
-#, fuzzy
 msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "<a %(library_sh)s>Şanghay Kütüphanesi</a>'nden eski kitaplar."
+msgstr "<a %(library_sh)s>Şanghay Kütüphanesi</a>'nden gelen antik kitaplar."
 
 msgid "blog.finished-chinese-release.header16"
 msgstr "zjjd"
@@ -7029,11 +6863,9 @@ msgstr "Daha fazla bilgi için <a %(duxiu)s>Duxiu Veriseti</a>, <a %(duxiu_2)s>D
 msgid "blog.finished-chinese-release.text3"
 msgstr "Tüm gönüllülere emekleri için çok teşekkürler. Elbette, daha fazlası her zaman geliyor. Bu iş asla bitmez."
 
-#, fuzzy
 msgid "blog.finished-chinese-release.footer"
 msgstr "- Anna ve ekip (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.footer"
 msgstr "- Anna’nın Arşivi ekibinden Gönüllü “M”"
 

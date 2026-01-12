@@ -2209,15 +2209,8 @@ def add_identifier_unified(output_dict, name, value):
             value = value.replace('lccn-', '').strip()
     if len(value) == 0:
         return
-    if name == 'duxiu_dxid':
-        try:
-            value = str(int(value))
-            if value == '0':
-                raise Exception("Invalid duxiu_ssid '0'")
-        except:
-            if value not in ['rzt.sslibrary']: # Known bad values
-                print(f"Warning: malformed duxiu_dxid: {value}")
-            return
+    if value.startswith('0'):
+        add_identifier_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
         if unified_name not in output_dict['identifiers_unified']:
@@ -2235,6 +2228,8 @@ def add_classification_unified(output_dict, name, value):
     value = str(value).strip()
     if len(value) == 0:
         return
+    if value.startswith('0'):
+        add_classification_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING.get(name, name)
     if unified_name in UNIFIED_CLASSIFICATIONS:
         if unified_name not in output_dict['classifications_unified']:

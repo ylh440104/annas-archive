@@ -4878,9 +4878,6 @@ msgstr "<a %(a_translate)s>Translate on Anna’s Software</a> — our translatio
 msgid "page.faq.resources.datasets"
 msgstr "<a %(a_datasets)s>Datasets</a> — about the data"
 
-msgid "page.faq.resources.domains"
-msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alternative domains"
-
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>Wikipedia</a> — more about us (please help keep this page updated, or create one for your own language!)"
 
@@ -5538,6 +5535,9 @@ msgstr "Milestone"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Spreading the word of Anna’s Archive. For example, by recommending books on AA, linking to our blog posts, or generally directing people to our website."
 
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Use our new <a %(referrals)s>referral system (beta)</a> to earn 20%% of donations as bounties (after fees)."
+
 msgid "page.volunteering.table.spread_the_word.milestone_count"
 msgstr "%(links)s links or screenshots."
 
@@ -5574,8 +5574,8 @@ msgstr "Fulfilling book (or paper, etc) requests on the Z-Library or the Library
 msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s links or screenshots of requests you fulfilled."
 
-msgid "page.volunteering.table.misc.task"
-msgstr "Small tasks posted on our <a %(a_telegram)s>volunteers chat on Telegram</a>. Usually for membership, sometimes for small bounties."
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "IMPORTANT: books already present in Anna’s Archive do not qualify."
 
 msgid "page.volunteering.table.misc.task2"
 msgstr "Small tasks posted in our volunteer chat group."
@@ -5739,12 +5739,6 @@ msgstr "…"
 msgid "page.search.pagination.next"
 msgstr "Next"
 
-msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
-msgstr "IMPORTANT: books already present in Anna’s Archive do not qualify."
-
-msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "Use our new <a %(referrals)s>referral system (beta)</a> to earn 20%% of donations as bounties (after fees)."
-
 #~ msgid "blog.all-isbns-winners.opt.all"
 #~ msgstr "All ISBNs"
 
@@ -5849,4 +5843,10 @@ msgstr "Use our new <a %(referrals)s>referral system (beta)</a> to earn 20%% of 
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.faq.resources.domains"
+#~ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alternative domains"
+
+#~ msgid "page.volunteering.table.misc.task"
+#~ msgstr "Small tasks posted on our <a %(a_telegram)s>volunteers chat on Telegram</a>. Usually for membership, sometimes for small bounties."
 

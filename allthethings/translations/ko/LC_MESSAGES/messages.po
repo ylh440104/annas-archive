@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-13 23:42+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ko\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.1\n"
-
 msgid "layout.index.invalid_request"
 msgstr "잘못된 요청입니다. %(websites)s를 방문하십시오."
 
@@ -177,6 +162,9 @@ msgstr "부유한 개인이나 기관의 큰 기부를 환영합니다. "
 
 msgid "page.donate.header.large_donations"
 msgstr "$5,000달러 이상의 기부에 대해서는 %(email)s로 직접 연락 바랍니다."
+
+msgid "page.contact.title"
+msgstr "연락 이메일"
 
 msgid "page.donate.header.recurring"
 msgstr "이 페이지의 멤버십은 월 단위이지만, 일회성 기부(반복되지 않음)입니다. <a %(faq)s>기부FAQ(질문)</a>를 참조하세요."
@@ -960,9 +948,6 @@ msgstr "우리 그룹에 가입하려면 <a %(a_tier)s>상위 등급</a>으로 �
 
 msgid "page.account.logged_in.membership_upgrade"
 msgstr "회원 등급을 상위 등급으로 업그레이드하는 데 관심이 있다면 %(email)s의 Anna에게 연락하세요."
-
-msgid "page.contact.title"
-msgstr "연락 이메일"
 
 msgid "page.account.logged_in.membership_multiple"
 msgstr "여러 멤버십을 결합할 수 있습니다 (24시간 동안의 고속 다운로드가 합산됩니다)."
@@ -2042,6 +2027,10 @@ msgid "blog.backed-up-libgen-li.signature"
 msgstr "- 안나와 팀 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "스포티파이 백업"
+
+#, fuzzy
 msgid "blog.3x-new-books.title"
 msgstr "해적 도서관 미러에 3배의 새로운 책이 추가되었습니다 (+24TB, 380만 권의 책)"
 
@@ -2906,6 +2895,239 @@ msgid "blog.duxiu-exclusive.signoff"
 msgstr "- 안나와 팀 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "중국어 출시 완료"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>요약:</strong> 드디어 2년 전 시작한 중국어 출판을 완료했습니다. 관련된 모든 작업에 대해 살펴봅니다.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "2년 전(이번 달) 시작한 중국어 출판을 드디어 완료했다고 기쁜 마음으로 알립니다. 중국 자원봉사자 그룹의 많은 노력 끝에 DuXiu 및 기타 중국 컬렉션을 출판하고 통합할 수 있게 되었습니다. 각 세부 컬렉션과 관련 작업에 대해 간략히 소개해 드리고자 합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "자원봉사자 <q>j</q>에 의해 <a %(airitibooks)s><q>iRead eBooks</q></a> (= 발음 <q>ai rit i-books</q>; airitibooks.com) 크롤링."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a>은 고서 컬렉션입니다. <q>bpb9v</q>의 설명: “1. CADAL은 두 가지 건설 단계가 있습니다. 첫 번째 단계(도서 백만 권 디지털화)는 2001년부터 2006년까지이고, 두 번째 단계(150만 권 디지털화)는 2007년부터 2012년까지입니다. 이전에 \"woz9ts\"가 다운로드 링크를 보낸 도서관은 첫 번째 단계에 속합니다.<br>2. 이 도서관은 2016년 이전에 \"h\"라는 사람이 다운로드했습니다. 이들은 몇몇 허점을 이용해 다운로드했습니다. 이 도서관에 대한 가장 오래된 링크는 2015년 4월에 게시되었습니다.<br>3. 이 도서관에는 60만 개 이상의 파일이 포함되어 있는데, 이 중 절반 정도는 도서나 잡지이고, 나머지는 논문입니다. ID로 구분할 방법은 없는 듯합니다.<br>4. 저는 2021년에 \"h\"가 두 번째 단계에서 다운로드한 몇몇 파일을 공유했다는 이야기를 들었으나, 다른 정보 출처는 찾지 못했습니다. 그 외에 제 클라우드 드라이브에서 <REDACTED>라는 폴더를 발견했는데, 많은 Duxiu 도서가 포함되어 있지만 어디서 온 것인지는 모르겠습니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "자원봉사자 <q>cgiym</q>에 의해, 다양한 출처(하위 디렉토리로 표시)에서 <a %(a_href)s>기계 산업 출판사</a>와 같은 주요 중국 출판사에서 가져온 텍스트."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "자원봉사자 <q>cm</q>에 의해 중국 건축에 관한 도서 크롤링: <q>출판사에서 네트워크 취약점을 이용해 얻은 것이지만, 그 취약점은 이제 막혔습니다</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "자원봉사자 “qp”에 의해 <a %(dedao)s>중국 플랫폼 도서관</a>의 크롤링."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+msgid "page.datasets.duxiu.description"
+msgstr "<a %(duxiu_link)s>Duxiu</a>는 <a %(superstar_link)s>SuperStar Digital Library Group</a>에서 만든 방대한 스캔 도서 데이터베이스입니다. 대부분은 대학과 도서관에 디지털로 제공하기 위해 스캔된 학술 도서입니다. 영어를 사용하는 독자를 위해 <a %(princeton_link)s>프린스턴</a>과 <a %(uw_link)s>워싱턴 대학교</a>에서 좋은 개요를 제공하고 있습니다. 또한 배경 정보를 제공하는 훌륭한 기사도 있습니다: <a %(article_link)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>."
+
+msgid "page.datasets.duxiu.description2"
+msgstr "Duxiu의 도서들은 오랫동안 중국 인터넷에서 불법 복제되어 왔습니다. 보통 재판매자들이 1달러 이하로 판매하고 있습니다. 이들은 종종 더 많은 저장 공간을 허용하도록 해킹된 중국판 구글 드라이브같은 서비스를 사용하여 배포됩니다. 몇 가지 기술적인 세부 사항은 <a %(link1)s>여기</a>와 <a %(link2)s>여기</a>에서 찾을 수 있습니다."
+
+msgid "page.datasets.duxiu.description3"
+msgstr "비록 도서들이 반공개적으로 배포되었지만, 대량으로 얻는 것은 매우 어렵습니다. 우리는 이를 TODO 목록의 상위에 두고, 여러 달 동안 전담 작업을 할당했습니다. 그러나 2023년 말에 놀랍고, 놀라운 재능을 가진 자원봉사자가 우리에게 연락하여 이미 이 모든 작업을 큰 비용을 들여 완료했다고 알려주었습니다. 그들은 장기 보존을 약속하는 것 외에는 아무것도 기대하지 않고 전체 컬렉션을 우리와 공유했습니다. 정말로 놀라운 일입니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>토렌트</a>와 <a %(member_codes)s>파일 경로</a>에는 원래의 ZIP 파일에서 변환된 PDF 파일이 포함되어 있습니다. 이 변환 일부는 자원봉사자들이 작성한 코드를 기반으로 수정된 <a %(annas_archive)s>pdgconvert</a> 도구를 사용하여 수행되었습니다. 적절한 형식(PDF, EPUB 또는 DJVU와 같은)으로 이미 존재하는 파일들은 다양한 \"업로드\" <a %(upload)s>토렌트 하위 컬렉션</a>, <a %(upload_2)s>데이터셋 설명</a>, 그리고 <a %(member_codes_2)s>파일 경로</a>에 포함되었습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu에서 직접 가져온 DuXiu EPUB들, 자원봉사자 <q>w</q>에 의해 수집됨. 대부분 최근의 DuXiu 도서들만 전자책으로 직접 제공되기 때문에, 이들은 대부분 최근의 것입니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "\"TS*\" 형식의 더 많은 DuXiu 파일(신규 파일), 자원봉사자 “w”에 의해 크롤링됨."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "자원봉사자 “woz9ts”가 설명합니다: “国学大师资源库는 <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>입니다. 이 웹사이트는 고서의 좋은 컬렉션을 갖추고 있습니다. 여러 버전의 로컬 도서 리더기를 출시했으며 (암호화된 metadata 및 전문 데이터베이스 포함) 이 데이터베이스에 대한 키를 추출하여 복호화하는 방법을 찾았습니다. 제 \"gxds\" 컬렉션은 国学大师资源库/软件 폴더를 포함합니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "자원봉사자 “w”가 <a %(huafuzhi)s>huafuzhi.com</a>에서 스크랩. 주로 <a %(epub_c_textilep)s>c-textilep</a> (중국 섬유 출판)에서 출판."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "자원봉사자 “bl”에 의해 <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>에서 스크랩. 자원봉사자 “bpb9v”는 “국학대사의 비공개 커뮤니티에서 이것을 스크랩했다고 생각합니다. <a %(xy980)s>책 판매 사이트</a>에서 컬렉션을 본 적이 있습니다.”라고 말합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "자원봉사자 <q>c</q>가 제공한 <a %(a_href)s>선택된 롱취안 사법 자료</a>. 일부 metadata는 <a %(a_meta)s>롱취안 자료 색인.xls</a>에서 제공되며, 자세한 정보는 <a %(a_info)s>instruction.txt</a>에서 확인할 수 있습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "자원봉사자 “w”가 <a %(ptpress_com)s>우편과 통신 출판사</a>에서 스크랩."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "자원봉사자 “qp”, “w”, “ma”에 의해 <a %(sciencereading)s>ScienceReading</a>에서 스크랩. “qp”는 설명합니다: “2024년 8월, 웹사이트에서 전례 없는 취약점이 발견되었습니다. 우리는 약 30명을 동원해 이를 크롤링했습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "<a %(library_sh)s>상하이 도서관</a>의 고서."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "자원봉사자 “w”가 <a %(zjjd)s>ZJJD.cn</a>에서 스크랩. 자세한 정보: <a %(jcxzwsx)s>[1]</a>. 많은 도서는 미리보기 버전만 제공되어 있어, metadata만 포함합니다. “w”는 AES 암호 <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>를 사용하여 \".zjjd\" 파일 확장자를 \".pdf\"로 변환했습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "자원봉사자 <q>cgiym</q> 및 <q>woz9ts</q>의 <a %(a_href)s>shuge.org</a> 결합 컬렉션."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "파일을 배포하고 암호화하는 <a %(shukui)s>Shukui.net</a>의 독특한 방법으로 인해 자원봉사자들이 스크랩한 중국 섀도우 라이브러리. 우리는 복호화 사이트 <a %(web_jyjl)s>jyjl.org</a>가 같은 사람이 운영하고 있는 것으로 추측하지만, 법적 문제를 피하기 위해 별도로 유지하는 것 같습니다. 우리는 \"보조 도서관\" (CDL, 중국 디지털 도서관, 중국국립도서관이 구축한 도서관)을 확보하는 데 성공했습니다. \"기본 도서관\"은 아직 확보되지 않았지만, 기존의 “DuXiu” 컬렉션과 상당한 중복이 있는 것 같습니다.<br> <br>자원봉사자 “bpb9v”는 설명합니다: “이 도서관의 정식 명칭은 언급되지 않았지만 \"중수\"라고 추측합니다. 이는 \"중국 디지털 도서관(Chinese DIgital Library, CDL)\"을 가리키는 것으로 보입니다. 이 도서관은 국립도서관에 속하는 회사에서 구축한 것입니다. 때때로 \"중수서옥(CDL Book Room)\"이라 불리기도 합니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "스클립"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "<a %(sklib)s>중국 사회과학 도서관</a>의 metadata 스크래핑은 자원봉사자 \"w\"가 수행하였습니다. 실제 파일을 스크래핑할 사람은 아직 필요합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "슈퍼스타_저널즈"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>슈퍼스타</a>는 DuXiu를 제공하는 회사입니다. <q>bpb9v</q>는 다음과 같이 설명합니다: “슈퍼스타 저널(超星期刊): 이 저널들은 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html 링크에서 읽을 수 있으며, 원본 PDF 파일은 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf 에서 다운로드할 수 있습니다. ZYJC는 중국중의기초의학잡지(中国中医基础医学杂志)의 약자입니다. 220101은 2022년의 1호를 의미합니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "t도서관"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "섀도우 라이브러리 <a %(shuge)s>“대만 도서관 소장 도서(2T)”</a>의 스크래핑은 자원봉사자 “woz9ts”에 의해 수행되었습니다. 이는 이 공식 사이트들 <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>에서 온 것처럼 보입니다. 우리는 <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>대만 특장 미리보기.zip</a>과 <a %(shuge_2)s>【신】대만 특장 목록.xlsx</a>의 metadata를 결합했습니다. 파일을 <a %(member_codes)s>PDF로 변환하였으며</a> 또한 <a %(member_codes_2)s>원본 .zip 파일</a>도 보관했습니다 (일부는 제대로 변환되지 않았으므로)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "문학전당"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>문학전당 클래식 도서관(文曲经典图书馆)</a>. <q>bpb9v</q>는 다음과 같이 설명합니다: “이 사이트는 이제 접근이 불가능합니다. 아마도 책 판매자들이 짧은 시간에 너무 많은 데이터를 스크래핑했기 때문입니다. 약 8만 개의 PDF 파일, 4천 개의 epub 파일(그리고 소수의 mobi 파일)이 존재합니다. 모든 PDF 파일은 공식 사이트에 있으며, 따라서 현재 접근할 수 없습니다. 그러나 epub 파일은 Aliyun 서버에 저장되어 있습니다. 이들은 모두 업로드되었습니다.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "자원봉사자 <q>woz9ts</q>의 컬렉션: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (추가 metadata 및 코드: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (타이완의 <a %(a_sikuquanshu)s>디지(迪志)</a>에 의해; 두 곳에: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 나의 작은 서재, my little bookroom — woz9ts: <q>이 사이트는 주로 고품질의 전자책 파일을 공유하는 데 중점을 두었으며, 일부는 소유자의 손으로 조판되었습니다. 그 소유자는 <a %(a_arrested)s>2019년에 체포되었습니다</a>, 그리고 누군가가 그가 공유한 파일 모음을 만들었습니다.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "완방신방지45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "자원봉사자 “woz9ts”가 설명합니다: “완방신방지45616은 중요한 컬렉션입니다. 방지(方志)는 지역의 역사, 경제, 농업, 지리, 문화 및 기타 해설을 포함하는 유형의 책입니다. 이는 지역 정부에 의해 몇 십 년마다 편찬됩니다. XFZ는 신(新) 방지(方志)를 의미합니다. 완방은 디지털 도서관입니다.” 데이터는 작은 PDF들로부터 결합되어 있는 것으로 보입니다 (‘./장쑤성/XFZ20651.《 난징 시지》 제1책(총서, 대사전기, 지리, 인구, 환경)/combin.bat’ 참조), 그리고 pdf 콘텐츠 생성자는 'pdftk'로 보입니다. 모두 2020년 8월 11일경에 생성된 것으로 보입니다. duxiu_main2/완방신방지45616에 있는 파일명은 완방의 제목과 일치합니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "국학 대가 자원고/고서"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "관련 링크 <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "<a %(duxiu)s>Duxiu 데이터세트</a>, <a %(duxiu_2)s>Duxiu 토렌트</a>, <a %(upload)s>업로드 데이터세트</a>, <a %(upload_2)s>업로드 토렌트</a>, <a %(other_metadata)s>기타 메타데이터 데이터세트</a>, <a %(other_metadata_2)s>기타 메타데이터 토렌트</a>의 페이지에서 더 많은 정보를 찾을 수 있습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "모든 자원봉사자들의 노력에 큰 감사드립니다. 물론, 추가 작업은 항상 대기 중입니다. 이 작업은 결코 끝나지 않습니다."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- 안나와 팀 (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
 msgid "blog.zlib-on-ipfs.deprecated"
 msgstr "경고: 이 블로그 게시물은 더 이상 사용되지 않습니다. 우리는 IPFS가 아직 주류로 사용되기에는 준비가 되지 않았다고 결정했습니다. 우리는 여전히 안나의 아카이브에서 가능한 경우 IPFS의 파일에 링크할 것이지만, 더 이상 자체적으로 호스팅하지 않으며, 다른 사람들이 IPFS를 사용하여 미러링하는 것을 권장하지 않습니다. 컬렉션 보존을 돕고 싶다면 토렌트 페이지를 참조하세요."
 
@@ -3219,6 +3441,10 @@ msgstr "감사합니다"
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
 msgstr "다시 한번, OCLC 팀에게 감사드립니다. 귀하는 가장 크고 가치 있는 메타데이터 수집 중 하나를 생성하셨습니다. 우리의 노력과 결합하여 이 책들이 영원히 보존될 수 있도록 확실히 할 수 있습니다. WorldCat에 대한 심도 있는 지식을 가진 사람이 우리의 방법이나 이 또는 다른 <a %(oclc)s>데이터세트</a>에 대한 해석에 대해 의견이 있으면 연락해 주세요."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- 안나 아카이브 팀의 자원봉사자 \"M\""
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -4021,6 +4247,9 @@ msgstr "광고 차단기 및 기타 브라우저 확장 기능을 끄는 것도 
 msgid "page.codes.title"
 msgstr "코드"
 
+msgid "page.codes.records_prefix"
+msgstr "기록"
+
 msgid "page.codes.heading"
 msgstr "코드 탐색기"
 
@@ -4033,6 +4262,10 @@ msgstr "이 페이지는 생성하는 데 적지않은 시간이 걸리므로, C
 
 msgid "page.codes.dont_scrape"
 msgstr "이 페이지를 스크랩하지 마세요. ElasticSearch 및 MariaDB 데이터베이스를 <a %(a_import)s>생성</a>하거나 <a %(a_download)s>다운로드</a>하여 사용하고, 우리의 <a %(a_software)s>오픈 소스 코드</a>를 실행하는 것을 대신 권장합니다. 원시 데이터(Raw data)는 <a %(a_json_file)s>이 파일</a>과 같은 JSON 파일을 통해 수동으로 탐색할 수 있습니다."
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "<q>레코드</q> 수에는 중복이 포함되어 있음을 주의하세요. 동일한 접두사를 가진 N개의 다른 코드와 함께 있는 레코드는 N회 계산됩니다. 접두사를 기준으로 고유 레코드의 수를 얻는 것은 현재 불가능합니다. 이는 또한 <q>레코드</q> 수가 <q>코드</q>보다 작아지지 않음을 의미합니다."
 
 msgid "page.codes.prefix"
 msgstr "접두사"
@@ -4093,9 +4326,6 @@ msgstr "“%(prefix_label)s”로 시작하는 코드"
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
 msgstr "색인"
-
-msgid "page.codes.records_prefix"
-msgstr "기록"
 
 msgid "page.codes.records_codes"
 msgstr "코드"
@@ -4385,15 +4615,6 @@ msgstr "DuXiu 读秀"
 
 msgid "page.datasets.duxiu.see_blog_post"
 msgstr "저희의 <a %(a_href)s>블로그 게시물</a>에서 발췌했습니다."
-
-msgid "page.datasets.duxiu.description"
-msgstr "<a %(duxiu_link)s>Duxiu</a>는 <a %(superstar_link)s>SuperStar Digital Library Group</a>에서 만든 방대한 스캔 도서 데이터베이스입니다. 대부분은 대학과 도서관에 디지털로 제공하기 위해 스캔된 학술 도서입니다. 영어를 사용하는 독자를 위해 <a %(princeton_link)s>프린스턴</a>과 <a %(uw_link)s>워싱턴 대학교</a>에서 좋은 개요를 제공하고 있습니다. 또한 배경 정보를 제공하는 훌륭한 기사도 있습니다: <a %(article_link)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>."
-
-msgid "page.datasets.duxiu.description2"
-msgstr "Duxiu의 도서들은 오랫동안 중국 인터넷에서 불법 복제되어 왔습니다. 보통 재판매자들이 1달러 이하로 판매하고 있습니다. 이들은 종종 더 많은 저장 공간을 허용하도록 해킹된 중국판 구글 드라이브같은 서비스를 사용하여 배포됩니다. 몇 가지 기술적인 세부 사항은 <a %(link1)s>여기</a>와 <a %(link2)s>여기</a>에서 찾을 수 있습니다."
-
-msgid "page.datasets.duxiu.description3"
-msgstr "비록 도서들이 반공개적으로 배포되었지만, 대량으로 얻는 것은 매우 어렵습니다. 우리는 이를 TODO 목록의 상위에 두고, 여러 달 동안 전담 작업을 할당했습니다. 그러나 2023년 말에 놀랍고, 놀라운 재능을 가진 자원봉사자가 우리에게 연락하여 이미 이 모든 작업을 큰 비용을 들여 완료했다고 알려주었습니다. 그들은 장기 보존을 약속하는 것 외에는 아무것도 기대하지 않고 전체 컬렉션을 우리와 공유했습니다. 정말로 놀라운 일입니다."
 
 msgid "page.datasets.common.resources"
 msgstr "자원"
@@ -5249,9 +5470,6 @@ msgstr "<a %(a_translate)s>안나의 소프트웨어에서 번역하기</a> — 
 msgid "page.faq.resources.datasets"
 msgstr "<a %(a_datasets)s>데이터셋</a> — 데이터에 대해"
 
-msgid "page.faq.resources.domains"
-msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — 대체 도메인"
-
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>위키백과</a> — 우리에 대해 더 알아보기 (이 페이지를 업데이트하거나 자신의 언어로 새로 만들어 주세요!)"
 
@@ -5912,6 +6130,10 @@ msgstr "이정표"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "안나의 아카이브를 알리기. 예를 들어, AA에서 책을 추천하거나, 블로그 게시물에 링크를 걸거나, 일반적으로 사람들을 우리 웹사이트로 안내하는 것입니다."
 
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "우리의 새로운 <a %(referrals)s>추천 시스템(베타)</a>을 사용하여 기부의 20%%를 포상으로 획득하세요 (수수료 후)."
+
 msgid "page.volunteering.table.spread_the_word.milestone_count"
 msgstr "%(links)s개의 링크 또는 스크린샷."
 
@@ -5949,8 +6171,9 @@ msgstr "Z-Library 또는 Library Genesis 포럼에서 책(또는 논문 등) 요
 msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s개의 요청을 완료한 링크 또는 스크린샷."
 
-msgid "page.volunteering.table.misc.task"
-msgstr "<a %(a_telegram)s>Telegram의 자원봉사자 채팅</a>에 게시된 작은 작업들. 보통 멤버십을 보상으로 제공하지만, 가끔은 작은 현상금을 제공합니다."
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "중요: 이미 안나 아카이브에 있는 책은 자격이 없습니다."
 
 msgid "page.volunteering.table.misc.task2"
 msgstr "자원봉사자 채팅 그룹에 게시된 작은 작업들."
@@ -6091,9 +6314,6 @@ msgstr "DMCA / 저작권 청구"
 
 msgid "layout.index.footer.list3.header"
 msgstr "대안"
-
-msgid "layout.index.footer.list3.link.slum"
-msgstr "SLUM (%(unaffiliated)s)"
 
 msgid "layout.index.footer.list3.link.unaffiliated"
 msgstr "비제휴"
@@ -6629,246 +6849,12 @@ msgstr "다음"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 세계 최대의 오픈 소스 오픈 데이터 라이브러리. Mirrors Scihub, Libgen, Zlib 등."
 
-#, fuzzy
-msgid "blog.backing-up-spotify.title"
-msgstr "스포티파이 백업"
+#~ msgid "page.faq.resources.domains"
+#~ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — 대체 도메인"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.title"
-msgstr "중국어 출시 완료"
+#~ msgid "page.volunteering.table.misc.task"
+#~ msgstr "<a %(a_telegram)s>Telegram의 자원봉사자 채팅</a>에 게시된 작은 작업들. 보통 멤버십을 보상으로 제공하지만, 가끔은 작은 현상금을 제공합니다."
 
-#, fuzzy
-msgid "blog.finished-chinese-release.tldr"
-msgstr "<em><strong>요약:</strong> 드디어 2년 전 시작한 중국어 출판을 완료했습니다. 관련된 모든 작업에 대해 살펴봅니다.</em>"
+#~ msgid "layout.index.footer.list3.link.slum"
+#~ msgstr "SLUM (%(unaffiliated)s)"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.text1"
-msgstr "2년 전(이번 달) 시작한 중국어 출판을 드디어 완료했다고 기쁜 마음으로 알립니다. 중국 자원봉사자 그룹의 많은 노력 끝에 DuXiu 및 기타 중국 컬렉션을 출판하고 통합할 수 있게 되었습니다. 각 세부 컬렉션과 관련 작업에 대해 간략히 소개해 드리고자 합니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header1"
-msgstr "airitibooks"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem1"
-msgstr "자원봉사자 <q>j</q>에 의해 <a %(airitibooks)s><q>iRead eBooks</q></a> (= 발음 <q>ai rit i-books</q>; airitibooks.com) 크롤링."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header2"
-msgstr "cadal"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a %(cadal_edu)s>CADAL</a>은 고서 컬렉션입니다. <q>bpb9v</q>의 설명: “1. CADAL은 두 가지 건설 단계가 있습니다. 첫 번째 단계(도서 백만 권 디지털화)는 2001년부터 2006년까지이고, 두 번째 단계(150만 권 디지털화)는 2007년부터 2012년까지입니다. 이전에 \"woz9ts\"가 다운로드 링크를 보낸 도서관은 첫 번째 단계에 속합니다.<br>2. 이 도서관은 2016년 이전에 \"h\"라는 사람이 다운로드했습니다. 이들은 몇몇 허점을 이용해 다운로드했습니다. 이 도서관에 대한 가장 오래된 링크는 2015년 4월에 게시되었습니다.<br>3. 이 도서관에는 60만 개 이상의 파일이 포함되어 있는데, 이 중 절반 정도는 도서나 잡지이고, 나머지는 논문입니다. ID로 구분할 방법은 없는 듯합니다.<br>4. 저는 2021년에 \"h\"가 두 번째 단계에서 다운로드한 몇몇 파일을 공유했다는 이야기를 들었으나, 다른 정보 출처는 찾지 못했습니다. 그 외에 제 클라우드 드라이브에서 <REDACTED>라는 폴더를 발견했는데, 많은 Duxiu 도서가 포함되어 있지만 어디서 온 것인지는 모르겠습니다.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header3"
-msgstr "cgiym"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem3"
-msgstr "자원봉사자 <q>cgiym</q>에 의해, 다양한 출처(하위 디렉토리로 표시)에서 <a %(a_href)s>기계 산업 출판사</a>와 같은 주요 중국 출판사에서 가져온 텍스트."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header4"
-msgstr "chinese_architecture"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem4"
-msgstr "자원봉사자 <q>cm</q>에 의해 중국 건축에 관한 도서 크롤링: <q>출판사에서 네트워크 취약점을 이용해 얻은 것이지만, 그 취약점은 이제 막혔습니다</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header5"
-msgstr "dedao"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem5"
-msgstr "자원봉사자 “qp”에 의해 <a %(dedao)s>중국 플랫폼 도서관</a>의 크롤링."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header6"
-msgstr "duxiu"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "DuXiu <a %(duxiu)s>토렌트</a>와 <a %(member_codes)s>파일 경로</a>에는 원래의 ZIP 파일에서 변환된 PDF 파일이 포함되어 있습니다. 이 변환 일부는 자원봉사자들이 작성한 코드를 기반으로 수정된 <a %(annas_archive)s>pdgconvert</a> 도구를 사용하여 수행되었습니다. 적절한 형식(PDF, EPUB 또는 DJVU와 같은)으로 이미 존재하는 파일들은 다양한 \"업로드\" <a %(upload)s>토렌트 하위 컬렉션</a>, <a %(upload_2)s>데이터셋 설명</a>, 그리고 <a %(member_codes_2)s>파일 경로</a>에 포함되었습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header7"
-msgstr "duxiu_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem7"
-msgstr "DuXiu에서 직접 가져온 DuXiu EPUB들, 자원봉사자 <q>w</q>에 의해 수집됨. 대부분 최근의 DuXiu 도서들만 전자책으로 직접 제공되기 때문에, 이들은 대부분 최근의 것입니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header8"
-msgstr "duxiu_ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem8"
-msgstr "\"TS*\" 형식의 더 많은 DuXiu 파일(신규 파일), 자원봉사자 “w”에 의해 크롤링됨."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header9"
-msgstr "gxds_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem9"
-msgstr "자원봉사자 “woz9ts”가 설명합니다: “国学大师资源库는 <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>입니다. 이 웹사이트는 고서의 좋은 컬렉션을 갖추고 있습니다. 여러 버전의 로컬 도서 리더기를 출시했으며 (암호화된 metadata 및 전문 데이터베이스 포함) 이 데이터베이스에 대한 키를 추출하여 복호화하는 방법을 찾았습니다. 제 \"gxds\" 컬렉션은 国学大师资源库/软件 폴더를 포함합니다.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header10"
-msgstr "huafuzhi"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem10"
-msgstr "자원봉사자 “w”가 <a %(huafuzhi)s>huafuzhi.com</a>에서 스크랩. 주로 <a %(epub_c_textilep)s>c-textilep</a> (중국 섬유 출판)에서 출판."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header11"
-msgstr "huawen_library"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "자원봉사자 “bl”에 의해 <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>에서 스크랩. 자원봉사자 “bpb9v”는 “국학대사의 비공개 커뮤니티에서 이것을 스크랩했다고 생각합니다. <a %(xy980)s>책 판매 사이트</a>에서 컬렉션을 본 적이 있습니다.”라고 말합니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header12"
-msgstr "longquan_archives"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem12"
-msgstr "자원봉사자 <q>c</q>가 제공한 <a %(a_href)s>선택된 롱취안 사법 자료</a>. 일부 metadata는 <a %(a_meta)s>롱취안 자료 색인.xls</a>에서 제공되며, 자세한 정보는 <a %(a_info)s>instruction.txt</a>에서 확인할 수 있습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header13"
-msgstr "ptpress"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "자원봉사자 “w”가 <a %(ptpress_com)s>우편과 통신 출판사</a>에서 스크랩."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header14"
-msgstr "sciencereading"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "자원봉사자 “qp”, “w”, “ma”에 의해 <a %(sciencereading)s>ScienceReading</a>에서 스크랩. “qp”는 설명합니다: “2024년 8월, 웹사이트에서 전례 없는 취약점이 발견되었습니다. 우리는 약 30명을 동원해 이를 크롤링했습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header15"
-msgstr "shanghai_library_ancient"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "<a %(library_sh)s>상하이 도서관</a>의 고서."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header16"
-msgstr "zjjd"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem16"
-msgstr "자원봉사자 “w”가 <a %(zjjd)s>ZJJD.cn</a>에서 스크랩. 자세한 정보: <a %(jcxzwsx)s>[1]</a>. 많은 도서는 미리보기 버전만 제공되어 있어, metadata만 포함합니다. “w”는 AES 암호 <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>를 사용하여 \".zjjd\" 파일 확장자를 \".pdf\"로 변환했습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header17"
-msgstr "shuge"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem17"
-msgstr "자원봉사자 <q>cgiym</q> 및 <q>woz9ts</q>의 <a %(a_href)s>shuge.org</a> 결합 컬렉션."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header18"
-msgstr "shukui_net_cdl"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem18"
-msgstr "파일을 배포하고 암호화하는 <a %(shukui)s>Shukui.net</a>의 독특한 방법으로 인해 자원봉사자들이 스크랩한 중국 섀도우 라이브러리. 우리는 복호화 사이트 <a %(web_jyjl)s>jyjl.org</a>가 같은 사람이 운영하고 있는 것으로 추측하지만, 법적 문제를 피하기 위해 별도로 유지하는 것 같습니다. 우리는 \"보조 도서관\" (CDL, 중국 디지털 도서관, 중국국립도서관이 구축한 도서관)을 확보하는 데 성공했습니다. \"기본 도서관\"은 아직 확보되지 않았지만, 기존의 “DuXiu” 컬렉션과 상당한 중복이 있는 것 같습니다.<br> <br>자원봉사자 “bpb9v”는 설명합니다: “이 도서관의 정식 명칭은 언급되지 않았지만 \"중수\"라고 추측합니다. 이는 \"중국 디지털 도서관(Chinese DIgital Library, CDL)\"을 가리키는 것으로 보입니다. 이 도서관은 국립도서관에 속하는 회사에서 구축한 것입니다. 때때로 \"중수서옥(CDL Book Room)\"이라 불리기도 합니다.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header19"
-msgstr "스클립"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header20"
-msgstr "슈퍼스타_저널즈"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem19"
-msgstr "<a %(sklib)s>중국 사회과학 도서관</a>의 metadata 스크래핑은 자원봉사자 \"w\"가 수행하였습니다. 실제 파일을 스크래핑할 사람은 아직 필요합니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem20"
-msgstr "<a %(chaoxing)s>슈퍼스타</a>는 DuXiu를 제공하는 회사입니다. <q>bpb9v</q>는 다음과 같이 설명합니다: “슈퍼스타 저널(超星期刊): 이 저널들은 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html 링크에서 읽을 수 있으며, 원본 PDF 파일은 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf 에서 다운로드할 수 있습니다. ZYJC는 중국중의기초의학잡지(中国中医基础医学杂志)의 약자입니다. 220101은 2022년의 1호를 의미합니다.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header21"
-msgstr "t도서관"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem21"
-msgstr "섀도우 라이브러리 <a %(shuge)s>“대만 도서관 소장 도서(2T)”</a>의 스크래핑은 자원봉사자 “woz9ts”에 의해 수행되었습니다. 이는 이 공식 사이트들 <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>에서 온 것처럼 보입니다. 우리는 <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>대만 특장 미리보기.zip</a>과 <a %(shuge_2)s>【신】대만 특장 목록.xlsx</a>의 metadata를 결합했습니다. 파일을 <a %(member_codes)s>PDF로 변환하였으며</a> 또한 <a %(member_codes_2)s>원본 .zip 파일</a>도 보관했습니다 (일부는 제대로 변환되지 않았으므로)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header22"
-msgstr "문학전당"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem22"
-msgstr "<a %(m_wenqujingdian)s>문학전당 클래식 도서관(文曲经典图书馆)</a>. <q>bpb9v</q>는 다음과 같이 설명합니다: “이 사이트는 이제 접근이 불가능합니다. 아마도 책 판매자들이 짧은 시간에 너무 많은 데이터를 스크래핑했기 때문입니다. 약 8만 개의 PDF 파일, 4천 개의 epub 파일(그리고 소수의 mobi 파일)이 존재합니다. 모든 PDF 파일은 공식 사이트에 있으며, 따라서 현재 접근할 수 없습니다. 그러나 epub 파일은 Aliyun 서버에 저장되어 있습니다. 이들은 모두 업로드되었습니다.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header23"
-msgstr "woz9ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem23"
-msgstr "자원봉사자 <q>woz9ts</q>의 컬렉션: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (추가 metadata 및 코드: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (타이완의 <a %(a_sikuquanshu)s>디지(迪志)</a>에 의해; 두 곳에: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 나의 작은 서재, my little bookroom — woz9ts: <q>이 사이트는 주로 고품질의 전자책 파일을 공유하는 데 중점을 두었으며, 일부는 소유자의 손으로 조판되었습니다. 그 소유자는 <a %(a_arrested)s>2019년에 체포되었습니다</a>, 그리고 누군가가 그가 공유한 파일 모음을 만들었습니다.</q>)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header24"
-msgstr "완방신방지45616"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem24"
-msgstr "자원봉사자 “woz9ts”가 설명합니다: “완방신방지45616은 중요한 컬렉션입니다. 방지(方志)는 지역의 역사, 경제, 농업, 지리, 문화 및 기타 해설을 포함하는 유형의 책입니다. 이는 지역 정부에 의해 몇 십 년마다 편찬됩니다. XFZ는 신(新) 방지(方志)를 의미합니다. 완방은 디지털 도서관입니다.” 데이터는 작은 PDF들로부터 결합되어 있는 것으로 보입니다 (‘./장쑤성/XFZ20651.《 난징 시지》 제1책(총서, 대사전기, 지리, 인구, 환경)/combin.bat’ 참조), 그리고 pdf 콘텐츠 생성자는 'pdftk'로 보입니다. 모두 2020년 8월 11일경에 생성된 것으로 보입니다. duxiu_main2/완방신방지45616에 있는 파일명은 완방의 제목과 일치합니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header25"
-msgstr "국학 대가 자원고/고서"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem25"
-msgstr "관련 링크 <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text2"
-msgstr "<a %(duxiu)s>Duxiu 데이터세트</a>, <a %(duxiu_2)s>Duxiu 토렌트</a>, <a %(upload)s>업로드 데이터세트</a>, <a %(upload_2)s>업로드 토렌트</a>, <a %(other_metadata)s>기타 메타데이터 데이터세트</a>, <a %(other_metadata_2)s>기타 메타데이터 토렌트</a>의 페이지에서 더 많은 정보를 찾을 수 있습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text3"
-msgstr "모든 자원봉사자들의 노력에 큰 감사드립니다. 물론, 추가 작업은 항상 대기 중입니다. 이 작업은 결코 끝나지 않습니다."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.footer"
-msgstr "- 안나와 팀 (<a %(reddit)s>Reddit</a>)"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.footer"
-msgstr "- 안나 아카이브 팀의 자원봉사자 \"M\""
-
-#, fuzzy
-msgid "page.codes.note_duplicates"
-msgstr "<q>레코드</q> 수에는 중복이 포함되어 있음을 주의하세요. 동일한 접두사를 가진 N개의 다른 코드와 함께 있는 레코드는 N회 계산됩니다. 접두사를 기준으로 고유 레코드의 수를 얻는 것은 현재 불가능합니다. 이는 또한 <q>레코드</q> 수가 <q>코드</q>보다 작아지지 않음을 의미합니다."
-
-#, fuzzy
-msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
-msgstr "중요: 이미 안나 아카이브에 있는 책은 자격이 없습니다."
-
-#, fuzzy
-msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "우리의 새로운 <a %(referrals)s>추천 시스템(베타)</a>을 사용하여 기부의 20%%를 포상으로 획득하세요 (수수료 후)."

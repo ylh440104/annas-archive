@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-13 23:42+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: hr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.15.1\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Nevaljan zahtjev. Posjetite %(websites)s."
 
@@ -177,6 +162,10 @@ msgstr "Pozdravljamo velike donacije od bogatih pojedinaca ili institucija. "
 
 msgid "page.donate.header.large_donations"
 msgstr "Za donacije veće od 5000 USD molimo kontaktirajte nas izravno na %(email)s."
+
+#, fuzzy
+msgid "page.contact.title"
+msgstr "Kontakt e-pošta"
 
 msgid "page.donate.header.recurring"
 msgstr "Imajte na umu da, iako su članstva na ovoj stranici \"mjesečna\", radi se o jednokratnim donacijama (ne ponavljaju se). Pogledajte <a %(faq)s>Često postavljana pitanja o donacijama</a>."
@@ -1129,10 +1118,6 @@ msgstr "Nadogradite na <a %(a_tier)s>viši nivo</a> kako biste se pridružili na
 #, fuzzy
 msgid "page.account.logged_in.membership_upgrade"
 msgstr "Kontaktirajte Annu na %(email)s ako ste zainteresirani za nadogradnju članstva na višu razinu."
-
-#, fuzzy
-msgid "page.contact.title"
-msgstr "Kontakt e-pošta"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_multiple"
@@ -2291,6 +2276,10 @@ msgid "blog.backed-up-libgen-li.signature"
 msgstr "- Anna i tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Izrada sigurnosnih kopija Spotifyja"
+
+#, fuzzy
 msgid "blog.3x-new-books.title"
 msgstr "3x nove knjige dodane u Pirate Library Mirror (+24TB, 3,8 milijuna knjiga)"
 
@@ -3155,6 +3144,242 @@ msgid "blog.duxiu-exclusive.signoff"
 msgstr "- Anna i tim (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Završili smo kinesko izdanje"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Ukratko:</strong> Konačno smo završili kinesko izdanje koje smo započeli prije 2 godine. Pogledajmo sav posao koji je bio uključen.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Sretni smo što možemo objaviti da je kinesko izdanje koje smo <a %(blog)s>započeli</a> prije 2 godine (ovaj mjesec) konačno završeno. Nakon mnogo rada naše grupe kineskih volontera, konačno smo uspjeli izdati i integrirati DuXiu i druge kineske zbirke. Želimo dati kratki pregled različitih podzbirki i posla koji je bio uključen."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Skrejp <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetički <q>ai rit i-books</q>; airitibooks.com), od strane volontera <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> je zbirka drevnih knjiga. <q>bpb9v</q> objašnjava: “1. CADAL ima dvije faze izgradnje, prva (milijun digitaliziranih knjiga) od 2001. do 2006. i druga (1,5 milijuna digitaliziranih knjiga) od 2007. do 2012. Knjižnica čija je poveznica za preuzimanje poslana od strane \"woz9ts\" prije je iz prve faze.<br>2. Ova knjižnica je preuzeta prije 2016., od strane nekoga imena \"h\". Iskoristili su neke propuste za preuzimanje. Najranija poveznica koju sam pronašao o ovoj knjižnici objavljena je u travnju 2015.<br>3. U ovoj knjižnici ima više od 600.000 datoteka, otprilike polovica su knjige ili časopisi, druga polovica su radovi. Čini se da nema načina da ih se razdvoji prema id-u.<br>4. Čuo sam da je \"h\" dijelio neke datoteke preuzete iz druge faze 2021., ali nisam pronašao drugi izvor informacija o tome. Osim toga, pronašao sam mapu nazvanu <REDACTED> u svom oblaku, koja sadrži mnoge Duxiu knjige, ali ne znam odakle dolazi.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "Od našeg volontera <q>cgiym</q>, tekstovi iz raznih izvora (predstavljeni kao poddirektoriji), uključujući iz <a %(a_href)s>China Machine Press</a> (velikog kineskog izdavača)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Skrejp knjiga o kineskoj arhitekturi, od strane volontera <q>cm</q>: <q>Dobio sam ih iskorištavanjem mrežnog propusta u izdavačkoj kući, ali taj je propust u međuvremenu zatvoren</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Skrejp <a %(dedao)s>Platforme Knjiga Kine</a>, od strane volontera “qp”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+#, fuzzy
+msgid "page.datasets.duxiu.description"
+msgstr "<a %(duxiu_link)s>Duxiu</a> je ogromna baza podataka skeniranih knjiga, koju je stvorila <a %(superstar_link)s>SuperStar Digital Library Group</a>. Većina su akademske knjige, skenirane kako bi bile dostupne digitalno sveučilištima i knjižnicama. Za našu publiku koja govori engleski, <a %(princeton_link)s>Princeton</a> i <a %(uw_link)s>University of Washington</a> imaju dobre preglede. Također postoji izvrstan članak koji daje više pozadine: <a %(article_link)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>."
+
+#, fuzzy
+msgid "page.datasets.duxiu.description2"
+msgstr "Knjige iz Duxiua dugo su piratizirane na kineskom internetu. Obično ih preprodavači prodaju za manje od dolara. Obično se distribuiraju koristeći kineski ekvivalent Google Drivea, koji je često hakiran kako bi omogućio više prostora za pohranu. Neki tehnički detalji mogu se pronaći <a %(link1)s>ovdje</a> i <a %(link2)s>ovdje</a>."
+
+#, fuzzy
+msgid "page.datasets.duxiu.description3"
+msgstr "Iako su knjige bile polujavno distribuirane, prilično ih je teško dobiti u velikim količinama. Imali smo to visoko na našem popisu zadataka, i dodijelili smo više mjeseci punog radnog vremena za to. Međutim, krajem 2023. nevjerojatan, izvanredan i talentiran volonter stupio je u kontakt s nama, rekavši da su već obavili sav taj posao — uz velike troškove. Podijelili su s nama cijelu zbirku, ne očekujući ništa zauzvrat, osim jamstva dugoročnog očuvanja. Zaista izvanredno."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>torenti</a> i <a %(member_codes)s>putanje datoteka</a> sadrže PDF datoteke koje su pretvorene iz izvornih ZIP datoteka. Dio ove konverzije napravljen je pomoću našeg alata <a %(annas_archive)s>pdgconvert</a>, koji je prilagođen iz koda volontera. Datoteke koje su već bile u odgovarajućem formatu (kao što su PDF, EPUB ili DJVU) uključene su u različite “upload” <a %(upload)s>podzbirke torenata</a>, <a %(upload_2)s>opis skupova podataka</a> i <a %(member_codes_2)s>putanje datoteka</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu epubovi, izravno iz DuXiu, prikupljeni od strane volontera <q>w</q>. Samo su nedavne DuXiu knjige dostupne izravno putem e-knjiga, pa većina njih mora biti nedavna."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Više DuXiu datoteka u “TS*” formatu (novije datoteke), skrejpani od strane volontera “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Volonter „woz9ts” objašnjava: „国学大师资源库 je <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Ova web stranica ima dobru zbirku drevnih knjiga. Objavila je mnoge verzije lokalnih čitača knjiga (s kriptiranim metadata i bazama punog teksta). Pronašao sam način za izdvajanje ključa i dešifriranje baza podataka. Moja 'gxds' kolekcija pokriva 国学大师资源库/软件 mapu.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Prikupljanje podataka s <a %(huafuzhi)s>huafuzhi.com</a>, od strane volontera „w”. Uglavnom objavljeno od strane <a %(epub_c_textilep)s>c-textilep</a> (Kinesko tekstilno izdavaštvo)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Prikupljanje podataka s <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>, od strane volontera „bl”. Volonter „bpb9v” navodi: „Mislim da je privatna zajednica na Guoxuedashi to već prikupila. Vidio sam kolekciju na <a %(xy980)s>web stranici prodavača knjiga</a>.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Odabrane sudske arhive Longquana</a>, osigurane od strane volontera <q>c</q>. Neki metapodaci dostupni su u <a %(a_meta)s>index za Longquan archives.xls</a>, a više informacija u <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Prikupljanje podataka s <a %(ptpress_com)s>Posts & Telecom Press</a> od strane volontera „w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Prikupljanje podataka s <a %(sciencereading)s>ScienceReading</a>, od strane volontera „qp”, „w” i „ma”. „qp” objašnjava: „U kolovozu 2024., došlo je do neviđene ranjivosti na web stranici. Organizirali smo oko 30 ljudi da je pretraži."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Drevne knjige iz <a %(library_sh)s>Šangajske knjižnice</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Prikupljanje podataka s <a %(zjjd)s>ZJJD.cn</a>, od strane volontera „w”. Više informacija: <a %(jcxzwsx)s>[1]</a>. Mnoge knjige su samo verzija za pregled i stoga imaju samo metapodatke. „w” je dešifrirao nastavak \".zjjd\" u \".pdf\" koristeći AES lozinku <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Kombinirane zbirke s <a %(a_href)s>shuge.org</a> od strane volontera <q>cgiym</q> i <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Prikupljanje podataka s <a %(shukui)s>Shukui.net</a>, kineske sjene knjižnice s <a %(zhuanlan_zhihu)s>posebnim načinom</a> raspodjele i šifriranja datoteka. Pretpostavljamo da je stranica za dešifriranje <a %(web_jyjl)s>jyjl.org</a> vođena od strane iste osobe, no držana je odvojeno kako bi se izbjegli pravni problemi. Uspjeli smo pribaviti njihovu “sekundarnu knjižnicu” (CDL, Kineska digitalna biblioteka, 中国数字图书馆, izgrađena od strane Nacionalne knjižnice Kine). “Primarna knjižnica” još uvijek nije obrađena, iako se čini da ima značajno preklapanje s našom postojećom kolekcijom „DuXiu”.<br> <br>Volonter „bpb9v” objašnjava: “Nikada nisu spomenuli puno ime ove knjižnice, već samo '中数'. Pretpostavljam da se to odnosi na '中国数字图书馆 (Kineska Digitalna Knjižnica, CDL)'. Ovu knjižnicu izgradila je tvrtka koja pripada nacionalnoj knjižnici. Ponekad se naziva '中数书屋 (CDL Knjižni Prostor)'.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Metapodaci s weba <a %(sklib)s>Kineska biblioteka društvenih znanosti</a>, od strane volontera „w”. Još uvijek je potrebno preuzeti stvarne datoteke."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> je tvrtka iza DuXiu-a. <q>bpb9v</q> objašnjava: „SuperStar Journals (超星期刊): Ovi časopisi mogu se čitati na poveznicama poput https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html i originalna PDF datoteka može se preuzeti na https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC je kratica za 中国中医基础医学杂志 (na pinyinu). 220101 znači izdanje 1 u 2022.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Preuzimanje sjene knjižnice <a %(shuge)s>„台湾图书馆馆藏书籍（2T）”</a>, od strane volontera „woz9ts”. Izgleda da dolazi s ovih službenih web stranica <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Kombinirali smo metapodatke iz <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> i <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Mi smo <a %(member_codes)s>konvertirali datoteke u PDF-ove</a>, ali smo također zadržali <a %(member_codes_2)s>originalne .zip datoteke</a> (budući da se neke nisu pravilno konvertirale)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>WenQu Klasična biblioteka (文曲经典图书馆).</a> <q>bpb9v</q> objašnjava: „Ova stranica je trenutno nedostupna jer je netko (vjerojatno prodavači knjiga) preuzeo previše podataka u kratkom vremenu. Postoji oko 80.000 PDF datoteka i 4.000 epub (i nekoliko mobi) datoteka. Sve pdf datoteke su na službenoj stranici, stoga su sada nedostupne. No, epub datoteke su pohranjene na Aliyun serveru. Sve su prenesene.”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Kolekcije od volontera <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (dodatni metapodaci i kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (od <a %(a_sikuquanshu)s>Dizhi(迪志)</a> u Tajvanu; na dva mjesta: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, moja mala knjižnica — woz9ts: <q>Ova stranica uglavnom se fokusirala na dijeljenje visokokvalitetnih e-knjiga, koje su ponekad oblikovane od strane vlasnika. Vlasnik je bio <a %(a_arrested)s>uhićen 2019.</a>, a netko je napravio kolekciju datoteka koje je dijelio.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Volonter „woz9ts” objašnjava: „万方新方志45616 je važna zbirka. 方志 je vrsta knjige koja sadrži povijest, ekonomiju, poljoprivredu, geografiju, kulturu i druge komentare o gradu/okrugu. One se sastavljaju svakih nekoliko desetljeća od strane lokalne vlasti. XFZ znači 新 (novi) 方志. 万方 je digitalna knjižnica.” Čini se da su podaci spojeni iz manjih PDF-ova (vidi './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), a kreator pdf sadržaja čini se da je 'pdftk'. Čini se da su svi generirani oko 11. kolovoza 2020. Imena datoteka u duxiu_main2/万方新方志45616 su usklađena s Wanfangovim naslovima."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Povezani linkovi <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Više informacija može se pronaći na stranicama za <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Veliko hvala svim volonterima na njihovom trudu. Naravno, uvijek dolazi još posla. Ovaj posao nikada nije završen."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna i tim (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
 msgid "blog.zlib-on-ipfs.deprecated"
 msgstr "Upozorenje: ovaj blog post je zastario. Odlučili smo da IPFS još nije spreman za široku upotrebu. I dalje ćemo povezivati datoteke na IPFS iz Annine Arhive kad god je to moguće, ali ih više nećemo sami hostirati, niti preporučujemo drugima da koriste IPFS za zrcaljenje. Molimo pogledajte našu stranicu Torrents ako želite pomoći u očuvanju naše kolekcije."
 
@@ -3463,6 +3688,10 @@ msgstr "Hvala vam"
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
 msgstr "Još jednom, timu OCLC-a. Stvorili ste jednu od najvećih i najvrjednijih zbirki metapodataka. S našim zajedničkim naporima možemo osigurati da ove knjige budu zauvijek očuvane. Ako iko s dubljim znanjem o WorldCat-u ima komentare na naše metode ili tumačenje ovoga ili drugih <a %(oclc)s>Datasets</a>, molimo da nas kontaktira."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Volonter „M” iz tima Annine knjige"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -4513,6 +4742,10 @@ msgid "page.codes.title"
 msgstr "Kodovi"
 
 #, fuzzy
+msgid "page.codes.records_prefix"
+msgstr "datoteke ili skupovi datoteka u arhiviranoj bazi podataka"
+
+#, fuzzy
 msgid "page.codes.heading"
 msgstr "Istraživač kodova"
 
@@ -4527,6 +4760,10 @@ msgstr "Ova stranica može potrajati neko vrijeme za generiranje, zbog čega zah
 #, fuzzy
 msgid "page.codes.dont_scrape"
 msgstr "Molimo nemojte strugati ove stranice. Umjesto toga preporučujemo <a %(a_import)s>generiranje</a> ili <a %(a_download)s>preuzimanje</a> naših ElasticSearch i MariaDB baza podataka te pokretanje našeg <a %(a_software)s>open source koda</a>. Sirovi podaci mogu se ručno istražiti kroz JSON datoteke kao što je <a %(a_json_file)s>ova</a>."
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Imajte na umu da <q>zapisi</q> uključuju duplikate: zapisi koji imaju N različitih kodova s istim prefiksom broje se N puta. Trenutno nije moguće dobiti broj jedinstvenih zapisa s danim prefiksom. To također znači da <q>zapisi</q> nikada neće biti manji od <q>kodova</q>."
 
 #, fuzzy
 msgid "page.codes.prefix"
@@ -4602,10 +4839,6 @@ msgstr "Kodovi koji počinju s “%(prefix_label)s”"
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
 msgstr "Indeks"
-
-#, fuzzy
-msgid "page.codes.records_prefix"
-msgstr "datoteke ili skupovi datoteka u arhiviranoj bazi podataka"
 
 #, fuzzy
 msgid "page.codes.records_codes"
@@ -4991,18 +5224,6 @@ msgstr "DuXiu 读秀"
 #, fuzzy
 msgid "page.datasets.duxiu.see_blog_post"
 msgstr "Prilagođeno iz našeg <a %(a_href)s>blog posta</a>."
-
-#, fuzzy
-msgid "page.datasets.duxiu.description"
-msgstr "<a %(duxiu_link)s>Duxiu</a> je ogromna baza podataka skeniranih knjiga, koju je stvorila <a %(superstar_link)s>SuperStar Digital Library Group</a>. Većina su akademske knjige, skenirane kako bi bile dostupne digitalno sveučilištima i knjižnicama. Za našu publiku koja govori engleski, <a %(princeton_link)s>Princeton</a> i <a %(uw_link)s>University of Washington</a> imaju dobre preglede. Također postoji izvrstan članak koji daje više pozadine: <a %(article_link)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>."
-
-#, fuzzy
-msgid "page.datasets.duxiu.description2"
-msgstr "Knjige iz Duxiua dugo su piratizirane na kineskom internetu. Obično ih preprodavači prodaju za manje od dolara. Obično se distribuiraju koristeći kineski ekvivalent Google Drivea, koji je često hakiran kako bi omogućio više prostora za pohranu. Neki tehnički detalji mogu se pronaći <a %(link1)s>ovdje</a> i <a %(link2)s>ovdje</a>."
-
-#, fuzzy
-msgid "page.datasets.duxiu.description3"
-msgstr "Iako su knjige bile polujavno distribuirane, prilično ih je teško dobiti u velikim količinama. Imali smo to visoko na našem popisu zadataka, i dodijelili smo više mjeseci punog radnog vremena za to. Međutim, krajem 2023. nevjerojatan, izvanredan i talentiran volonter stupio je u kontakt s nama, rekavši da su već obavili sav taj posao — uz velike troškove. Podijelili su s nama cijelu zbirku, ne očekujući ništa zauzvrat, osim jamstva dugoročnog očuvanja. Zaista izvanredno."
 
 #, fuzzy
 msgid "page.datasets.common.resources"
@@ -6125,10 +6346,6 @@ msgid "page.faq.resources.datasets"
 msgstr "<a %(a_datasets)s>Datasets</a> — o podacima"
 
 #, fuzzy
-msgid "page.faq.resources.domains"
-msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alternativne domene"
-
-#, fuzzy
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>Wikipedia</a> — više o nama (molimo pomozite održavati ovu stranicu ažuriranom ili stvorite jednu za svoj jezik!)"
 
@@ -7005,6 +7222,10 @@ msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Širenje vijesti o Anninoj Arhivi. Na primjer, preporučivanjem knjiga na AA, povezivanjem na naše blog objave ili općenito usmjeravanjem ljudi na našu web stranicu."
 
 #, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Koristite naš novi <a %(referrals)s>sustav preporuka (beta)</a> kako biste zaradili 20%% donacija kao nagrade (nakon naknada)."
+
+#, fuzzy
 msgid "page.volunteering.table.spread_the_word.milestone_count"
 msgstr "%(links)s poveznice ili snimke zaslona."
 
@@ -7052,8 +7273,8 @@ msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s poveznice ili snimke zaslona zahtjeva koje ste ispunili."
 
 #, fuzzy
-msgid "page.volunteering.table.misc.task"
-msgstr "Mali zadaci objavljeni u našem <a %(a_telegram)s>volonterskom chatu na Telegramu</a>. Obično za članstvo, ponekad za male nagrade."
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "VAŽNO: knjige već prisutne u Anninoj arhivi se ne kvalificiraju."
 
 #, fuzzy
 msgid "page.volunteering.table.misc.task2"
@@ -7239,10 +7460,6 @@ msgid "layout.index.footer.list3.header"
 msgstr "Alternative"
 
 #, fuzzy
-msgid "layout.index.footer.list3.link.slum"
-msgstr "SLUM (%(unaffiliated)s)"
-
-#, fuzzy
 msgid "layout.index.footer.list3.link.unaffiliated"
 msgstr "nepovezan"
 
@@ -7397,246 +7614,12 @@ msgstr "Sljedeće"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Najveća svjetska otvorena knjižnica s otvorenim podacima.<br>⭐️ Zrcalimo Scihub, Libgen, Zlib i još mnogo toga."
 
-#, fuzzy
-msgid "blog.backing-up-spotify.title"
-msgstr "Izrada sigurnosnih kopija Spotifyja"
+#~ msgid "page.faq.resources.domains"
+#~ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — alternativne domene"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.title"
-msgstr "Završili smo kinesko izdanje"
+#~ msgid "page.volunteering.table.misc.task"
+#~ msgstr "Mali zadaci objavljeni u našem <a %(a_telegram)s>volonterskom chatu na Telegramu</a>. Obično za članstvo, ponekad za male nagrade."
 
-#, fuzzy
-msgid "blog.finished-chinese-release.tldr"
-msgstr "<em><strong>Ukratko:</strong> Konačno smo završili kinesko izdanje koje smo započeli prije 2 godine. Pogledajmo sav posao koji je bio uključen.</em>"
+#~ msgid "layout.index.footer.list3.link.slum"
+#~ msgstr "SLUM (%(unaffiliated)s)"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.text1"
-msgstr "Sretni smo što možemo objaviti da je kinesko izdanje koje smo <a %(blog)s>započeli</a> prije 2 godine (ovaj mjesec) konačno završeno. Nakon mnogo rada naše grupe kineskih volontera, konačno smo uspjeli izdati i integrirati DuXiu i druge kineske zbirke. Želimo dati kratki pregled različitih podzbirki i posla koji je bio uključen."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header1"
-msgstr "airitibooks"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem1"
-msgstr "Skrejp <a %(airitibooks)s><q>iRead eBooks</q></a> (= fonetički <q>ai rit i-books</q>; airitibooks.com), od strane volontera <q>j</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header2"
-msgstr "cadal"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a %(cadal_edu)s>CADAL</a> je zbirka drevnih knjiga. <q>bpb9v</q> objašnjava: “1. CADAL ima dvije faze izgradnje, prva (milijun digitaliziranih knjiga) od 2001. do 2006. i druga (1,5 milijuna digitaliziranih knjiga) od 2007. do 2012. Knjižnica čija je poveznica za preuzimanje poslana od strane \"woz9ts\" prije je iz prve faze.<br>2. Ova knjižnica je preuzeta prije 2016., od strane nekoga imena \"h\". Iskoristili su neke propuste za preuzimanje. Najranija poveznica koju sam pronašao o ovoj knjižnici objavljena je u travnju 2015.<br>3. U ovoj knjižnici ima više od 600.000 datoteka, otprilike polovica su knjige ili časopisi, druga polovica su radovi. Čini se da nema načina da ih se razdvoji prema id-u.<br>4. Čuo sam da je \"h\" dijelio neke datoteke preuzete iz druge faze 2021., ali nisam pronašao drugi izvor informacija o tome. Osim toga, pronašao sam mapu nazvanu <REDACTED> u svom oblaku, koja sadrži mnoge Duxiu knjige, ali ne znam odakle dolazi.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header3"
-msgstr "cgiym"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem3"
-msgstr "Od našeg volontera <q>cgiym</q>, tekstovi iz raznih izvora (predstavljeni kao poddirektoriji), uključujući iz <a %(a_href)s>China Machine Press</a> (velikog kineskog izdavača)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header4"
-msgstr "chinese_architecture"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem4"
-msgstr "Skrejp knjiga o kineskoj arhitekturi, od strane volontera <q>cm</q>: <q>Dobio sam ih iskorištavanjem mrežnog propusta u izdavačkoj kući, ali taj je propust u međuvremenu zatvoren</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header5"
-msgstr "dedao"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem5"
-msgstr "Skrejp <a %(dedao)s>Platforme Knjiga Kine</a>, od strane volontera “qp”."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header6"
-msgstr "duxiu"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "DuXiu <a %(duxiu)s>torenti</a> i <a %(member_codes)s>putanje datoteka</a> sadrže PDF datoteke koje su pretvorene iz izvornih ZIP datoteka. Dio ove konverzije napravljen je pomoću našeg alata <a %(annas_archive)s>pdgconvert</a>, koji je prilagođen iz koda volontera. Datoteke koje su već bile u odgovarajućem formatu (kao što su PDF, EPUB ili DJVU) uključene su u različite “upload” <a %(upload)s>podzbirke torenata</a>, <a %(upload_2)s>opis skupova podataka</a> i <a %(member_codes_2)s>putanje datoteka</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header7"
-msgstr "duxiu_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem7"
-msgstr "DuXiu epubovi, izravno iz DuXiu, prikupljeni od strane volontera <q>w</q>. Samo su nedavne DuXiu knjige dostupne izravno putem e-knjiga, pa većina njih mora biti nedavna."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header8"
-msgstr "duxiu_ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem8"
-msgstr "Više DuXiu datoteka u “TS*” formatu (novije datoteke), skrejpani od strane volontera “w”."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header9"
-msgstr "gxds_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem9"
-msgstr "Volonter „woz9ts” objašnjava: „国学大师资源库 je <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. Ova web stranica ima dobru zbirku drevnih knjiga. Objavila je mnoge verzije lokalnih čitača knjiga (s kriptiranim metadata i bazama punog teksta). Pronašao sam način za izdvajanje ključa i dešifriranje baza podataka. Moja 'gxds' kolekcija pokriva 国学大师资源库/软件 mapu.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header10"
-msgstr "huafuzhi"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem10"
-msgstr "Prikupljanje podataka s <a %(huafuzhi)s>huafuzhi.com</a>, od strane volontera „w”. Uglavnom objavljeno od strane <a %(epub_c_textilep)s>c-textilep</a> (Kinesko tekstilno izdavaštvo)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header11"
-msgstr "huawen_library"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "Prikupljanje podataka s <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Taiwan e-Book)</a>, od strane volontera „bl”. Volonter „bpb9v” navodi: „Mislim da je privatna zajednica na Guoxuedashi to već prikupila. Vidio sam kolekciju na <a %(xy980)s>web stranici prodavača knjiga</a>.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header12"
-msgstr "longquan_archives"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem12"
-msgstr "<a %(a_href)s>Odabrane sudske arhive Longquana</a>, osigurane od strane volontera <q>c</q>. Neki metapodaci dostupni su u <a %(a_meta)s>index za Longquan archives.xls</a>, a više informacija u <a %(a_info)s>instruction.txt</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header13"
-msgstr "ptpress"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Prikupljanje podataka s <a %(ptpress_com)s>Posts & Telecom Press</a> od strane volontera „w”."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header14"
-msgstr "sciencereading"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "Prikupljanje podataka s <a %(sciencereading)s>ScienceReading</a>, od strane volontera „qp”, „w” i „ma”. „qp” objašnjava: „U kolovozu 2024., došlo je do neviđene ranjivosti na web stranici. Organizirali smo oko 30 ljudi da je pretraži."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header15"
-msgstr "shanghai_library_ancient"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "Drevne knjige iz <a %(library_sh)s>Šangajske knjižnice</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header16"
-msgstr "zjjd"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem16"
-msgstr "Prikupljanje podataka s <a %(zjjd)s>ZJJD.cn</a>, od strane volontera „w”. Više informacija: <a %(jcxzwsx)s>[1]</a>. Mnoge knjige su samo verzija za pregled i stoga imaju samo metapodatke. „w” je dešifrirao nastavak \".zjjd\" u \".pdf\" koristeći AES lozinku <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header17"
-msgstr "shuge"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem17"
-msgstr "Kombinirane zbirke s <a %(a_href)s>shuge.org</a> od strane volontera <q>cgiym</q> i <q>woz9ts</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header18"
-msgstr "shukui_net_cdl"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem18"
-msgstr "Prikupljanje podataka s <a %(shukui)s>Shukui.net</a>, kineske sjene knjižnice s <a %(zhuanlan_zhihu)s>posebnim načinom</a> raspodjele i šifriranja datoteka. Pretpostavljamo da je stranica za dešifriranje <a %(web_jyjl)s>jyjl.org</a> vođena od strane iste osobe, no držana je odvojeno kako bi se izbjegli pravni problemi. Uspjeli smo pribaviti njihovu “sekundarnu knjižnicu” (CDL, Kineska digitalna biblioteka, 中国数字图书馆, izgrađena od strane Nacionalne knjižnice Kine). “Primarna knjižnica” još uvijek nije obrađena, iako se čini da ima značajno preklapanje s našom postojećom kolekcijom „DuXiu”.<br> <br>Volonter „bpb9v” objašnjava: “Nikada nisu spomenuli puno ime ove knjižnice, već samo '中数'. Pretpostavljam da se to odnosi na '中国数字图书馆 (Kineska Digitalna Knjižnica, CDL)'. Ovu knjižnicu izgradila je tvrtka koja pripada nacionalnoj knjižnici. Ponekad se naziva '中数书屋 (CDL Knjižni Prostor)'.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header19"
-msgstr "sklib"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem19"
-msgstr "Metapodaci s weba <a %(sklib)s>Kineska biblioteka društvenih znanosti</a>, od strane volontera „w”. Još uvijek je potrebno preuzeti stvarne datoteke."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header20"
-msgstr "SuperStar_Journals"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem20"
-msgstr "<a %(chaoxing)s>SuperStar</a> je tvrtka iza DuXiu-a. <q>bpb9v</q> objašnjava: „SuperStar Journals (超星期刊): Ovi časopisi mogu se čitati na poveznicama poput https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html i originalna PDF datoteka može se preuzeti na https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC je kratica za 中国中医基础医学杂志 (na pinyinu). 220101 znači izdanje 1 u 2022.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header21"
-msgstr "twlibrary"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem21"
-msgstr "Preuzimanje sjene knjižnice <a %(shuge)s>„台湾图书馆馆藏书籍（2T）”</a>, od strane volontera „woz9ts”. Izgleda da dolazi s ovih službenih web stranica <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Kombinirali smo metapodatke iz <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> i <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Mi smo <a %(member_codes)s>konvertirali datoteke u PDF-ove</a>, ali smo također zadržali <a %(member_codes_2)s>originalne .zip datoteke</a> (budući da se neke nisu pravilno konvertirale)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header22"
-msgstr "WenQu"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem22"
-msgstr "<a %(m_wenqujingdian)s>WenQu Klasična biblioteka (文曲经典图书馆).</a> <q>bpb9v</q> objašnjava: „Ova stranica je trenutno nedostupna jer je netko (vjerojatno prodavači knjiga) preuzeo previše podataka u kratkom vremenu. Postoji oko 80.000 PDF datoteka i 4.000 epub (i nekoliko mobi) datoteka. Sve pdf datoteke su na službenoj stranici, stoga su sada nedostupne. No, epub datoteke su pohranjene na Aliyun serveru. Sve su prenesene.”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header23"
-msgstr "woz9ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem23"
-msgstr "Kolekcije od volontera <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (dodatni metapodaci i kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (od <a %(a_sikuquanshu)s>Dizhi(迪志)</a> u Tajvanu; na dva mjesta: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, moja mala knjižnica — woz9ts: <q>Ova stranica uglavnom se fokusirala na dijeljenje visokokvalitetnih e-knjiga, koje su ponekad oblikovane od strane vlasnika. Vlasnik je bio <a %(a_arrested)s>uhićen 2019.</a>, a netko je napravio kolekciju datoteka koje je dijelio.</q>)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header24"
-msgstr "万方新方志45616"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem24"
-msgstr "Volonter „woz9ts” objašnjava: „万方新方志45616 je važna zbirka. 方志 je vrsta knjige koja sadrži povijest, ekonomiju, poljoprivredu, geografiju, kulturu i druge komentare o gradu/okrugu. One se sastavljaju svakih nekoliko desetljeća od strane lokalne vlasti. XFZ znači 新 (novi) 方志. 万方 je digitalna knjižnica.” Čini se da su podaci spojeni iz manjih PDF-ova (vidi './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), a kreator pdf sadržaja čini se da je 'pdftk'. Čini se da su svi generirani oko 11. kolovoza 2020. Imena datoteka u duxiu_main2/万方新方志45616 su usklađena s Wanfangovim naslovima."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header25"
-msgstr "国学大师资源库/guji"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem25"
-msgstr "Povezani linkovi <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text2"
-msgstr "Više informacija može se pronaći na stranicama za <a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text3"
-msgstr "Veliko hvala svim volonterima na njihovom trudu. Naravno, uvijek dolazi još posla. Ovaj posao nikada nije završen."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.footer"
-msgstr "- Anna i tim (<a %(reddit)s>Reddit</a>)"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.footer"
-msgstr "- Volonter „M” iz tima Annine knjige"
-
-#, fuzzy
-msgid "page.codes.note_duplicates"
-msgstr "Imajte na umu da <q>zapisi</q> uključuju duplikate: zapisi koji imaju N različitih kodova s istim prefiksom broje se N puta. Trenutno nije moguće dobiti broj jedinstvenih zapisa s danim prefiksom. To također znači da <q>zapisi</q> nikada neće biti manji od <q>kodova</q>."
-
-#, fuzzy
-msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
-msgstr "VAŽNO: knjige već prisutne u Anninoj arhivi se ne kvalificiraju."
-
-#, fuzzy
-msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "Koristite naš novi <a %(referrals)s>sustav preporuka (beta)</a> kako biste zaradili 20%% donacija kao nagrade (nakon naknada)."

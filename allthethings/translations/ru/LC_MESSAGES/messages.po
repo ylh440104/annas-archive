@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-13 23:42+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ru\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.15.1\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Неверный запрос. Посетите %(websites)s."
 
@@ -177,6 +162,9 @@ msgstr "Мы приветствуем крупные пожертвования 
 
 msgid "page.donate.header.large_donations"
 msgstr "Для пожертвований больше $5000 свяжитесь, пожалуйста, с нами напрямую: %(email)s."
+
+msgid "page.contact.title"
+msgstr "Контактная электронная почта"
 
 msgid "page.donate.header.recurring"
 msgstr "Имейте в виду, что хотя членства на этой странице указаны как «в месяц», они являются разовыми пожертвованиями (не повторяющимися). См. <a %(faq)s>Часто задаваемые вопросы о пожертвованиях</a>."
@@ -966,9 +954,6 @@ msgstr "Увеличьте свой <a %(a_tier)s>уровень членств�
 
 msgid "page.account.logged_in.membership_upgrade"
 msgstr "Свяжитесь с Анной по %(email)s в случае если хотите поднять свой уровень участника."
-
-msgid "page.contact.title"
-msgstr "Контактная электронная почта"
 
 msgid "page.account.logged_in.membership_multiple"
 msgstr "Вы можете комбинировать разные членства (быстрые загрузки за 24 часа будут суммироваться)."
@@ -2085,6 +2070,10 @@ msgid "blog.backed-up-libgen-li.signature"
 msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "Резервное копирование Spotify"
+
+#, fuzzy
 msgid "blog.3x-new-books.title"
 msgstr "3x новых книги добавлены в Зеркало Пиратской Библиотеки (+24TB, 3,8 миллиона книг)"
 
@@ -2949,6 +2938,240 @@ msgid "blog.duxiu-exclusive.signoff"
 msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "Мы завершили выпуск на китайском языке"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>Коротко:</strong> Мы наконец-то завершили выпуск на китайском языке, который начали 2 года назад. Мы рассматриваем всю проделанную работу.</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "Мы рады сообщить, что выпуск на китайском языке, который мы <a %(blog)s>начали</a> 2 года назад (в этом месяце), наконец-то завершен. После большой работы нашей группы китайских волонтеров, мы наконец-то смогли выпустить и интегрировать DuXiu и другие китайские коллекции. Мы хотели бы быстро представить обзор различных подколлекций и проделанной работы."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "airitibooks"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "Снимок <a %(airitibooks)s><q>iRead eBooks</q></a> (= фонетически <q>ai rit i-books</q>; airitibooks.com), выполненный волонтером <q>j</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "cadal"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> — это коллекция древних книг. <q>bpb9v</q> объясняет: «1. CADAL имеет два этапа строительства, первый (один миллион оцифрованных книг) с 2001 по 2006 год и второй (1,5 миллиона оцифрованных книг) с 2007 по 2012 год. Библиотека, ссылка на скачивание которой была отправлена \"woz9ts\", относится к первому этапу.<br>2. Эта библиотека была загружена до 2016 года, кем-то по имени \"h\". Они использовали некоторые уязвимости, чтобы скачать. Самая ранняя ссылка, которую я нашел на эту библиотеку, была размещена в апреле 2015 года.<br>3. В этой библиотеке более 600,000 файлов, примерно половина из них — это книги или журналы, другая половина — это статьи. Не похоже, чтобы было возможно разделять их по id.<br>4. Я слышал, что \"h\" поделился некоторыми файлами, загруженными со второго этапа в 2021 году, но я не нашел никакого другого источника информации об этом. Кроме того, я нашел папку под названием <REDACTED> на своем облачном диске, содержащую много книг Duxiu, но я не знаю, откуда она взялась»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "От нашего волонтера <q>cgiym</q>, тексты из различных источников (представленные как поддиректории), включая <a %(a_href)s>China Machine Press</a> (крупного китайского издателя)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "chinese_architecture"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "Снимок книг о китайской архитектуре, выполненный волонтером <q>cm</q>: <q>Я получил его, используя уязвимость сети в издательстве, но эту уязвимость с тех пор закрыли</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "dedao"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "Снимок <a %(dedao)s>Библиотеки книг Китайской платформы</a>, выполненный волонтером \"qp\"."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "duxiu"
+
+msgid "page.datasets.duxiu.description"
+msgstr "<a %(duxiu_link)s>DuXiu</a> — это огромная база данных отсканированных книг, созданная <a %(superstar_link)s>SuperStar Digital Library Group</a>. Большинство из них — академические книги, отсканированные для цифрового доступа университетам и библиотекам. Для нашей англоязычной аудитории – хорошие обзоры от<a %(princeton_link)s>Принстон</a> и <a %(uw_link)s>Вашингтонского университета</a>. Также есть отличная статья, содержащая больше информации: <a %(article_link)s>«Оцифровка китайских книг: пример поисковой системы SuperStar DuXiu Scholar»</a>."
+
+msgid "page.datasets.duxiu.description2"
+msgstr "Книги из DuXiu давно пиратятся в китайском интернете. Обычно их продают за менее чем доллар перекупщики. Они, как правило, распространяются с использованием китайского аналога Google Drive, который часто взламывают для увеличения объема хранилища. Некоторые технические детали можно найти <a %(link1)s>здесь</a> и <a %(link2)s>здесь</a>."
+
+#, fuzzy
+msgid "page.datasets.duxiu.description3"
+msgstr "Хотя книги были полупублично распространены, их довольно сложно получить в больших объемах. Это было в верхней части нашего списка дел, и мы выделили на это несколько месяцев полной занятости. Однако в конце 2023 года к нам обратился невероятный, удивительный и талантливый волонтер, сообщивший, что он уже проделал всю эту работу — за большие деньги. Он поделился с нами всей коллекцией, не ожидая ничего взамен, кроме гарантии долгосрочного сохранения. Поистине замечательно."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "DuXiu <a %(duxiu)s>торренты</a> и <a %(member_codes)s>пути файлов</a> содержат PDF файлы, которые были преобразованы из оригинальных ZIP файлов. Часть этого преобразования была выполнена с использованием нашего инструмента <a %(annas_archive)s>pdgconvert</a>, который был адаптирован из кода волонтеров. Файлы, которые уже находились в соответствующем формате (например, PDF, EPUB или DJVU), были включены в различные подколлекции <a %(upload)s>торрентов для загрузки</a>, <a %(upload_2)s>описания наборов данных</a> и <a %(member_codes_2)s>пути файлов</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "duxiu_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "DuXiu EPUB, собранные непосредственно из DuXiu, волонтером <q>w</q>. Только последние книги DuXiu доступны непосредственно через электронные книги, поэтому большинство из них должно быть недавними."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "duxiu_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "Больше файлов DuXiu в формате “TS*” (новые файлы), собранных волонтером “w”."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "Волонтёр «woz9ts» объясняет: «国学大师资源库 – это <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. На этом сайте представлено хорошее собрание древних книг. Он выпустил много версий локальных программ для чтения книг (с зашифрованными metadata и полными текстовыми базами данных). Я нашёл способ извлечь ключ и расшифровать базы данных. Моя коллекция \"gxds\" охватывает папку 国学大师资源库/软件»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "Копия данных с <a %(huafuzhi)s>huafuzhi.com</a>, выполненная волонтёром «w». В основном публикуется <a %(epub_c_textilep)s>c-textilep</a> (Китайское текстильное издательство)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "Копия данных с <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Электронная библиотека Тайваня)</a>, выполненная волонтёром «bl». Волонтёр «bpb9v» отмечает: «Я думаю, что частное сообщество в Guoxuedashi получило это ранее. Я видел эту коллекцию на <a %(xy980)s>сайте продавца книг</a>»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>Избранные судебные архивы Лунцюань</a>, предоставленные волонтёром <q>c</q>. Некоторые metadata доступны в <a %(a_meta)s>index for Longquan archives.xls</a>, и больше информации в <a %(a_info)s>instruction.txt</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "Копия данных с <a %(ptpress_com)s>Posts & Telecom Press</a> выполнена волонтёром «w»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "Копия данных с <a %(sciencereading)s>ScienceReading</a>, выполненная волонтёрами «qp», «w» и «ma». «qp» объясняет: «В августе 2024 года была обнаружена беспрецедентная уязвимость на сайте. Мы привлекли около 30 человек для сбора данных."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "Древние книги из <a %(library_sh)s>Шанхайской библиотеки</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "Копия данных с <a %(zjjd)s>ZJJD.cn</a>, выполненная волонтёром «w». Дополнительная информация: <a %(jcxzwsx)s>[1]</a>. Многие книги предоставлены только в версии для просмотра, поэтому содержат только metadata. «w» расшифровал расширение \".zjjd\" в \".pdf\", используя AES-пароль <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "Объединённые коллекции с <a %(a_href)s>shuge.org</a> волонтёрами <q>cgiym</q> и <q>woz9ts</q>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "Копия данных с <a %(shukui)s>Shukui.net</a>, китайской теневой библиотеки с <a %(zhuanlan_zhihu)s>своеобразным способом</a> распространения и шифрования файлов. Мы предполагаем, что сайт дешифрования <a %(web_jyjl)s>jyjl.org</a> управляется тем же человеком, но остаётся отдельным для избежания юридических проблем. Нам удалось получить их «вторичную библиотеку» (CDL, Китайская цифровая библиотека, 中国数字图书馆, построенная Национальной библиотекой Китая). «Основная библиотека» всё ещё требует работы, хотя кажется, что она значительно пересекается с нашей существующей коллекцией «DuXiu».<br> <br>Волонтёр «bpb9v» объясняет: «Они никогда не упоминали полное название этой библиотеки, а только \"中数\". Я предполагаю, что это относится к \"中国数字图书馆 (Китайская цифровая библиотека, CDL)\". Эта библиотека построена компанией, принадлежащей национальной библиотеке. Иногда её называют \"中数书屋 (Книжная мастерская CDL)\"»."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "склиб"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "Метаданные о <a %(sklib)s>Китайской библиотеке общественных наук</a>, собранные волонтером «w». Все еще требуется собрать сами файлы."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>SuperStar</a> — это компания, стоящая за DuXiu. <q>bpb9v</q> объясняет: «SuperStar Journals(超星期刊): Эти журналы можно читать по ссылкам, таким как https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, а оригинальный PDF-файл можно загрузить с https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC — это аббревиатура от 中国中医基础医学杂志 (на пиньинь). 220101 означает выпуск 1 в 2022 году.»"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "Скопировано из теневой библиотеки <a %(shuge)s>«Тайваньская библиотека: книги в коллекции (2T)»</a>, волонтером «woz9ts». Кажется, это исходит с этих официальных сайтов <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Мы объединили метаданные из <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>Тайваньский специальный каталог — предварительный обзор.zip</a> и <a %(shuge_2)s>【Новое】Тайваньский специальный каталог.xlsx</a>. Мы <a %(member_codes)s>конвертировали файлы в форматы PDF</a>, но также сохранили <a %(member_codes_2)s>оригинальные .zip файлы</a> (поскольку не все файлы конвертировались корректно)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "WenQu"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>Классическая библиотека WenQu (文曲经典图书馆).</a> <q>bpb9v</q> объясняет: «Этот сайт сейчас недоступен, потому что кто-то (возможно, продавцы книг) собрал слишком много данных за короткое время. Здесь около 80 тыс. PDF-файлов и 4 тыс. epub (и несколько mobi) файлов. Все pdf-файлы находятся на официальном сайте, следовательно, сейчас они недоступны. Но файлы epub хранятся на сервере Aliyun. Все они загружены.»"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "Коллекции от волонтера <q>woz9ts</q>: <a %(a_program_think)s>программное мышление</a>, <a %(a_haodoo)s>haodoo</a> (дополнительные метаданные и код: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (от <a %(a_sikuquanshu)s>Dizhi(迪志)</a> на Тайване; в двух местах: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, Моя маленькая книжная лавка, my little bookroom — woz9ts: <q>Этот сайт в основном сосредоточен на распространении высококачественных файлов электронных книг, некоторые из которых верстаются самим владельцем. Владельца <a %(a_arrested)s>арестовали в 2019 году</a>, и кто-то собрал файлы, которые он делился.</q>)."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "Волонтер «woz9ts» объясняет: «万方新方志45616 — это важная коллекция. 方志 — это тип книги, содержащей историю, экономику, сельское хозяйство, географию, культуру и другие комментарии о городе или уезде. Эти книги составляются местным правительством каждые несколько десятилетий. XFZ означает 新 (новый) 方志. 万方 — это цифровая библиотека.» Данные кажутся собранными вместе из меньших PDF-файлов (см. './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), и создатель контента pdf кажется 'pdftk'. Все, похоже, было сгенерировано около 11 августа 2020 года. Имена файлов в duxiu_main2/万方新方志45616 сопоставлены с названиями Ванфан."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "Связанные ссылки <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "Более подробную информацию можно найти на страницах по <a %(duxiu)s>Набор данных Duxiu</a>, <a %(duxiu_2)s>Торренты Duxiu</a>, <a %(upload)s>Набор данных загрузки</a>, <a %(upload_2)s>Загрузка торрентов</a>, <a %(other_metadata)s>Прочие метаданные Набор данных</a>, <a %(other_metadata_2)s>Прочие метаданные Торренты</a>."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "Огромное спасибо всем волонтерам за их нелегкий труд. Конечно, поступления всегда продолжаются. Эта работа никогда не заканчивается."
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>)"
+
+#, fuzzy
 msgid "blog.zlib-on-ipfs.deprecated"
 msgstr "Внимание: этот блог-пост устарел. Мы решили, что IPFS еще не готов для массового использования. Мы все еще будем ссылаться на файлы в IPFS из Архива Анны, когда это возможно, но больше не будем размещать их у себя и не рекомендуем другим зеркалировать с использованием IPFS. Пожалуйста, посетите нашу страницу Торрентов, если вы хотите помочь сохранить нашу коллекцию."
 
@@ -3262,6 +3485,10 @@ msgstr "Спасибо"
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
 msgstr "Еще раз, команде OCLC. Вы создали одну из самых крупных и ценных коллекций метаданных. Благодаря нашим совместным усилиям, мы можем обеспечить сохранность этих книг навсегда. Если кто-то с более глубокими знаниями о WorldCat имеет комментарии по нашим методам или интерпретации этого или других <a %(oclc)s>наборов данных</a>, пожалуйста, свяжитесь с нами."
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Волонтер «М» из команды Архива Анны"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -4086,6 +4313,10 @@ msgid "page.codes.title"
 msgstr "Коды"
 
 #, fuzzy
+msgid "page.codes.records_prefix"
+msgstr "записи"
+
+#, fuzzy
 msgid "page.codes.heading"
 msgstr "Исследователь кодов"
 
@@ -4100,6 +4331,10 @@ msgstr "Эта страница может генерироваться неко
 #, fuzzy
 msgid "page.codes.dont_scrape"
 msgstr "Пожалуйста, не сканируйте эти страницы. Вместо этого мы рекомендуем <a %(a_import)s>генерировать</a> или <a %(a_download)s>скачивать</a> наши базы данных ElasticSearch и MariaDB и запускать наш <a %(a_software)s>открытый исходный код</a>. Сырые данные можно вручную исследовать через JSON файлы, такие как <a %(a_json_file)s>этот</a>."
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "Обратите внимание, что подсчеты <q>записей</q> включают дубликаты: записи, которые имеют N различных кодов с тем же префиксом, подсчитываются N раз. В настоящее время невозможно получить число уникальных записей с заданным префиксом. Это также означает, что <q>записи</q> никогда не будут меньше <q>кодов</q>."
 
 #, fuzzy
 msgid "page.codes.prefix"
@@ -4172,10 +4407,6 @@ msgstr "Коды, начинающиеся с «%(prefix_label)s»"
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
 msgstr "Индекс"
-
-#, fuzzy
-msgid "page.codes.records_prefix"
-msgstr "записи"
 
 msgid "page.codes.records_codes"
 msgstr "коды"
@@ -4520,16 +4751,6 @@ msgstr "DuXiu 读秀"
 #, fuzzy
 msgid "page.datasets.duxiu.see_blog_post"
 msgstr "Адаптировано из нашего <a %(a_href)s>поста в блоге</a>."
-
-msgid "page.datasets.duxiu.description"
-msgstr "<a %(duxiu_link)s>DuXiu</a> — это огромная база данных отсканированных книг, созданная <a %(superstar_link)s>SuperStar Digital Library Group</a>. Большинство из них — академические книги, отсканированные для цифрового доступа университетам и библиотекам. Для нашей англоязычной аудитории – хорошие обзоры от<a %(princeton_link)s>Принстон</a> и <a %(uw_link)s>Вашингтонского университета</a>. Также есть отличная статья, содержащая больше информации: <a %(article_link)s>«Оцифровка китайских книг: пример поисковой системы SuperStar DuXiu Scholar»</a>."
-
-msgid "page.datasets.duxiu.description2"
-msgstr "Книги из DuXiu давно пиратятся в китайском интернете. Обычно их продают за менее чем доллар перекупщики. Они, как правило, распространяются с использованием китайского аналога Google Drive, который часто взламывают для увеличения объема хранилища. Некоторые технические детали можно найти <a %(link1)s>здесь</a> и <a %(link2)s>здесь</a>."
-
-#, fuzzy
-msgid "page.datasets.duxiu.description3"
-msgstr "Хотя книги были полупублично распространены, их довольно сложно получить в больших объемах. Это было в верхней части нашего списка дел, и мы выделили на это несколько месяцев полной занятости. Однако в конце 2023 года к нам обратился невероятный, удивительный и талантливый волонтер, сообщивший, что он уже проделал всю эту работу — за большие деньги. Он поделился с нами всей коллекцией, не ожидая ничего взамен, кроме гарантии долгосрочного сохранения. Поистине замечательно."
 
 #, fuzzy
 msgid "page.datasets.common.resources"
@@ -5554,9 +5775,6 @@ msgstr "<a %(a_translate)s>Перевод на Программном обесп
 msgid "page.faq.resources.datasets"
 msgstr "<a %(a_datasets)s>Наборы данных</a> — о данных"
 
-msgid "page.faq.resources.domains"
-msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — альтернативные домены"
-
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>Википедия</a> — больше о нас (пожалуйста, помогите поддерживать эту страницу в актуальном состоянии или создайте её для вашего языка!)"
 
@@ -6299,6 +6517,10 @@ msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Распространение информации об Архиве Анны. Например, рекомендуя книги на AA, ссылаясь на наши блоги или просто направляя людей на наш сайт."
 
 #, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Используйте нашу новую <a %(referrals)s>систему рекомендаций (бета)</a>, чтобы зарабатывать 20%% от пожертвований в качестве награды (после вычета сборов)."
+
+#, fuzzy
 msgid "page.volunteering.table.spread_the_word.milestone_count"
 msgstr "%(links)s ссылки или скриншоты."
 
@@ -6346,8 +6568,8 @@ msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s ссылки или скриншоты запросов, которые вы выполнили."
 
 #, fuzzy
-msgid "page.volunteering.table.misc.task"
-msgstr "Маленькие задачи, размещенные в нашем <a %(a_telegram)s>чате волонтеров в Telegram</a>. Обычно за членство, иногда за небольшие вознаграждения."
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "ВАЖНО: книги, уже присутствующие в Архиве Анны, не квалифицируются."
 
 #, fuzzy
 msgid "page.volunteering.table.misc.task2"
@@ -6505,10 +6727,6 @@ msgstr "DMCA / претензии по авторским правам"
 
 msgid "layout.index.footer.list3.header"
 msgstr "Альтернативы"
-
-#, fuzzy
-msgid "layout.index.footer.list3.link.slum"
-msgstr "SLUM (%(unaffiliated)s)"
 
 #, fuzzy
 msgid "layout.index.footer.list3.link.unaffiliated"
@@ -7168,246 +7386,12 @@ msgstr "Следующая"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 Крупнейшая в мире библиотека с открытыми кодом и наборами данных.<br>⭐️ Зеркала Scihub, Libgen, ZLib и других."
 
-#, fuzzy
-msgid "blog.backing-up-spotify.title"
-msgstr "Резервное копирование Spotify"
+#~ msgid "page.faq.resources.domains"
+#~ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — альтернативные домены"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.title"
-msgstr "Мы завершили выпуск на китайском языке"
+#~ msgid "page.volunteering.table.misc.task"
+#~ msgstr "Маленькие задачи, размещенные в нашем <a %(a_telegram)s>чате волонтеров в Telegram</a>. Обычно за членство, иногда за небольшие вознаграждения."
 
-#, fuzzy
-msgid "blog.finished-chinese-release.tldr"
-msgstr "<em><strong>Коротко:</strong> Мы наконец-то завершили выпуск на китайском языке, который начали 2 года назад. Мы рассматриваем всю проделанную работу.</em>"
+#~ msgid "layout.index.footer.list3.link.slum"
+#~ msgstr "SLUM (%(unaffiliated)s)"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.text1"
-msgstr "Мы рады сообщить, что выпуск на китайском языке, который мы <a %(blog)s>начали</a> 2 года назад (в этом месяце), наконец-то завершен. После большой работы нашей группы китайских волонтеров, мы наконец-то смогли выпустить и интегрировать DuXiu и другие китайские коллекции. Мы хотели бы быстро представить обзор различных подколлекций и проделанной работы."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header1"
-msgstr "airitibooks"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem1"
-msgstr "Снимок <a %(airitibooks)s><q>iRead eBooks</q></a> (= фонетически <q>ai rit i-books</q>; airitibooks.com), выполненный волонтером <q>j</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header2"
-msgstr "cadal"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a %(cadal_edu)s>CADAL</a> — это коллекция древних книг. <q>bpb9v</q> объясняет: «1. CADAL имеет два этапа строительства, первый (один миллион оцифрованных книг) с 2001 по 2006 год и второй (1,5 миллиона оцифрованных книг) с 2007 по 2012 год. Библиотека, ссылка на скачивание которой была отправлена \"woz9ts\", относится к первому этапу.<br>2. Эта библиотека была загружена до 2016 года, кем-то по имени \"h\". Они использовали некоторые уязвимости, чтобы скачать. Самая ранняя ссылка, которую я нашел на эту библиотеку, была размещена в апреле 2015 года.<br>3. В этой библиотеке более 600,000 файлов, примерно половина из них — это книги или журналы, другая половина — это статьи. Не похоже, чтобы было возможно разделять их по id.<br>4. Я слышал, что \"h\" поделился некоторыми файлами, загруженными со второго этапа в 2021 году, но я не нашел никакого другого источника информации об этом. Кроме того, я нашел папку под названием <REDACTED> на своем облачном диске, содержащую много книг Duxiu, но я не знаю, откуда она взялась»."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header3"
-msgstr "cgiym"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem3"
-msgstr "От нашего волонтера <q>cgiym</q>, тексты из различных источников (представленные как поддиректории), включая <a %(a_href)s>China Machine Press</a> (крупного китайского издателя)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header4"
-msgstr "chinese_architecture"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem4"
-msgstr "Снимок книг о китайской архитектуре, выполненный волонтером <q>cm</q>: <q>Я получил его, используя уязвимость сети в издательстве, но эту уязвимость с тех пор закрыли</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header5"
-msgstr "dedao"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem5"
-msgstr "Снимок <a %(dedao)s>Библиотеки книг Китайской платформы</a>, выполненный волонтером \"qp\"."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header6"
-msgstr "duxiu"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "DuXiu <a %(duxiu)s>торренты</a> и <a %(member_codes)s>пути файлов</a> содержат PDF файлы, которые были преобразованы из оригинальных ZIP файлов. Часть этого преобразования была выполнена с использованием нашего инструмента <a %(annas_archive)s>pdgconvert</a>, который был адаптирован из кода волонтеров. Файлы, которые уже находились в соответствующем формате (например, PDF, EPUB или DJVU), были включены в различные подколлекции <a %(upload)s>торрентов для загрузки</a>, <a %(upload_2)s>описания наборов данных</a> и <a %(member_codes_2)s>пути файлов</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header7"
-msgstr "duxiu_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem7"
-msgstr "DuXiu EPUB, собранные непосредственно из DuXiu, волонтером <q>w</q>. Только последние книги DuXiu доступны непосредственно через электронные книги, поэтому большинство из них должно быть недавними."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header8"
-msgstr "duxiu_ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem8"
-msgstr "Больше файлов DuXiu в формате “TS*” (новые файлы), собранных волонтером “w”."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header9"
-msgstr "gxds_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem9"
-msgstr "Волонтёр «woz9ts» объясняет: «国学大师资源库 – это <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>. На этом сайте представлено хорошее собрание древних книг. Он выпустил много версий локальных программ для чтения книг (с зашифрованными metadata и полными текстовыми базами данных). Я нашёл способ извлечь ключ и расшифровать базы данных. Моя коллекция \"gxds\" охватывает папку 国学大师资源库/软件»."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header10"
-msgstr "huafuzhi"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem10"
-msgstr "Копия данных с <a %(huafuzhi)s>huafuzhi.com</a>, выполненная волонтёром «w». В основном публикуется <a %(epub_c_textilep)s>c-textilep</a> (Китайское текстильное издательство)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header11"
-msgstr "huawen_library"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "Копия данных с <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (Электронная библиотека Тайваня)</a>, выполненная волонтёром «bl». Волонтёр «bpb9v» отмечает: «Я думаю, что частное сообщество в Guoxuedashi получило это ранее. Я видел эту коллекцию на <a %(xy980)s>сайте продавца книг</a>»."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header12"
-msgstr "longquan_archives"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem12"
-msgstr "<a %(a_href)s>Избранные судебные архивы Лунцюань</a>, предоставленные волонтёром <q>c</q>. Некоторые metadata доступны в <a %(a_meta)s>index for Longquan archives.xls</a>, и больше информации в <a %(a_info)s>instruction.txt</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header13"
-msgstr "ptpress"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Копия данных с <a %(ptpress_com)s>Posts & Telecom Press</a> выполнена волонтёром «w»."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header14"
-msgstr "sciencereading"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "Копия данных с <a %(sciencereading)s>ScienceReading</a>, выполненная волонтёрами «qp», «w» и «ma». «qp» объясняет: «В августе 2024 года была обнаружена беспрецедентная уязвимость на сайте. Мы привлекли около 30 человек для сбора данных."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header15"
-msgstr "shanghai_library_ancient"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "Древние книги из <a %(library_sh)s>Шанхайской библиотеки</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header16"
-msgstr "zjjd"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem16"
-msgstr "Копия данных с <a %(zjjd)s>ZJJD.cn</a>, выполненная волонтёром «w». Дополнительная информация: <a %(jcxzwsx)s>[1]</a>. Многие книги предоставлены только в версии для просмотра, поэтому содержат только metadata. «w» расшифровал расширение \".zjjd\" в \".pdf\", используя AES-пароль <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header17"
-msgstr "shuge"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem17"
-msgstr "Объединённые коллекции с <a %(a_href)s>shuge.org</a> волонтёрами <q>cgiym</q> и <q>woz9ts</q>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header18"
-msgstr "shukui_net_cdl"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem18"
-msgstr "Копия данных с <a %(shukui)s>Shukui.net</a>, китайской теневой библиотеки с <a %(zhuanlan_zhihu)s>своеобразным способом</a> распространения и шифрования файлов. Мы предполагаем, что сайт дешифрования <a %(web_jyjl)s>jyjl.org</a> управляется тем же человеком, но остаётся отдельным для избежания юридических проблем. Нам удалось получить их «вторичную библиотеку» (CDL, Китайская цифровая библиотека, 中国数字图书馆, построенная Национальной библиотекой Китая). «Основная библиотека» всё ещё требует работы, хотя кажется, что она значительно пересекается с нашей существующей коллекцией «DuXiu».<br> <br>Волонтёр «bpb9v» объясняет: «Они никогда не упоминали полное название этой библиотеки, а только \"中数\". Я предполагаю, что это относится к \"中国数字图书馆 (Китайская цифровая библиотека, CDL)\". Эта библиотека построена компанией, принадлежащей национальной библиотеке. Иногда её называют \"中数书屋 (Книжная мастерская CDL)\"»."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header19"
-msgstr "склиб"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem19"
-msgstr "Метаданные о <a %(sklib)s>Китайской библиотеке общественных наук</a>, собранные волонтером «w». Все еще требуется собрать сами файлы."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header20"
-msgstr "SuperStar_Journals"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem20"
-msgstr "<a %(chaoxing)s>SuperStar</a> — это компания, стоящая за DuXiu. <q>bpb9v</q> объясняет: «SuperStar Journals(超星期刊): Эти журналы можно читать по ссылкам, таким как https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, а оригинальный PDF-файл можно загрузить с https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC — это аббревиатура от 中国中医基础医学杂志 (на пиньинь). 220101 означает выпуск 1 в 2022 году.»"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header21"
-msgstr "twlibrary"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem21"
-msgstr "Скопировано из теневой библиотеки <a %(shuge)s>«Тайваньская библиотека: книги в коллекции (2T)»</a>, волонтером «woz9ts». Кажется, это исходит с этих официальных сайтов <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Мы объединили метаданные из <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>Тайваньский специальный каталог — предварительный обзор.zip</a> и <a %(shuge_2)s>【Новое】Тайваньский специальный каталог.xlsx</a>. Мы <a %(member_codes)s>конвертировали файлы в форматы PDF</a>, но также сохранили <a %(member_codes_2)s>оригинальные .zip файлы</a> (поскольку не все файлы конвертировались корректно)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header22"
-msgstr "WenQu"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem22"
-msgstr "<a %(m_wenqujingdian)s>Классическая библиотека WenQu (文曲经典图书馆).</a> <q>bpb9v</q> объясняет: «Этот сайт сейчас недоступен, потому что кто-то (возможно, продавцы книг) собрал слишком много данных за короткое время. Здесь около 80 тыс. PDF-файлов и 4 тыс. epub (и несколько mobi) файлов. Все pdf-файлы находятся на официальном сайте, следовательно, сейчас они недоступны. Но файлы epub хранятся на сервере Aliyun. Все они загружены.»"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header23"
-msgstr "woz9ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem23"
-msgstr "Коллекции от волонтера <q>woz9ts</q>: <a %(a_program_think)s>программное мышление</a>, <a %(a_haodoo)s>haodoo</a> (дополнительные метаданные и код: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (от <a %(a_sikuquanshu)s>Dizhi(迪志)</a> на Тайване; в двух местах: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, Моя маленькая книжная лавка, my little bookroom — woz9ts: <q>Этот сайт в основном сосредоточен на распространении высококачественных файлов электронных книг, некоторые из которых верстаются самим владельцем. Владельца <a %(a_arrested)s>арестовали в 2019 году</a>, и кто-то собрал файлы, которые он делился.</q>)."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header24"
-msgstr "万方新方志45616"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem24"
-msgstr "Волонтер «woz9ts» объясняет: «万方新方志45616 — это важная коллекция. 方志 — это тип книги, содержащей историю, экономику, сельское хозяйство, географию, культуру и другие комментарии о городе или уезде. Эти книги составляются местным правительством каждые несколько десятилетий. XFZ означает 新 (новый) 方志. 万方 — это цифровая библиотека.» Данные кажутся собранными вместе из меньших PDF-файлов (см. './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), и создатель контента pdf кажется 'pdftk'. Все, похоже, было сгенерировано около 11 августа 2020 года. Имена файлов в duxiu_main2/万方新方志45616 сопоставлены с названиями Ванфан."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header25"
-msgstr "国学大师资源库/guji"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem25"
-msgstr "Связанные ссылки <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text2"
-msgstr "Более подробную информацию можно найти на страницах по <a %(duxiu)s>Набор данных Duxiu</a>, <a %(duxiu_2)s>Торренты Duxiu</a>, <a %(upload)s>Набор данных загрузки</a>, <a %(upload_2)s>Загрузка торрентов</a>, <a %(other_metadata)s>Прочие метаданные Набор данных</a>, <a %(other_metadata_2)s>Прочие метаданные Торренты</a>."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text3"
-msgstr "Огромное спасибо всем волонтерам за их нелегкий труд. Конечно, поступления всегда продолжаются. Эта работа никогда не заканчивается."
-
-#, fuzzy
-msgid "blog.finished-chinese-release.footer"
-msgstr "- Анна и команда (<a %(reddit)s>Reddit</a>)"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.footer"
-msgstr "- Волонтер «М» из команды Архива Анны"
-
-#, fuzzy
-msgid "page.codes.note_duplicates"
-msgstr "Обратите внимание, что подсчеты <q>записей</q> включают дубликаты: записи, которые имеют N различных кодов с тем же префиксом, подсчитываются N раз. В настоящее время невозможно получить число уникальных записей с заданным префиксом. Это также означает, что <q>записи</q> никогда не будут меньше <q>кодов</q>."
-
-#, fuzzy
-msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
-msgstr "ВАЖНО: книги, уже присутствующие в Архиве Анны, не квалифицируются."
-
-#, fuzzy
-msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "Используйте нашу новую <a %(referrals)s>систему рекомендаций (бета)</a>, чтобы зарабатывать 20%% от пожертвований в качестве награды (после вычета сборов)."

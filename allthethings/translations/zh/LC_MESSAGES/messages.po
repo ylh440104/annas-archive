@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-13 23:41+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: zh\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.1\n"
-
 msgid "layout.index.invalid_request"
 msgstr "无效的请求。请访问 %(websites)s。"
 
@@ -177,6 +162,9 @@ msgstr "我们欢迎富裕的个人或机构提供大额捐赠。 "
 
 msgid "page.donate.header.large_donations"
 msgstr "超过$5000的捐赠请直接通过%(email)s联系我们。"
+
+msgid "page.contact.title"
+msgstr "联系邮箱"
 
 msgid "page.donate.header.recurring"
 msgstr "请注意，虽然此页面上的会员资格是“按月”计算，但它们是一次性捐赠（不会自动续费）。请参阅<a %(faq)s>捐赠常见问题解答</a>。"
@@ -961,9 +949,6 @@ msgstr "升级到<a %(a_tier)s>更高档次</a>，可以加入我们的群组。
 
 msgid "page.account.logged_in.membership_upgrade"
 msgstr "如欲提升会员级别，请联系安娜：%(email)s。"
-
-msgid "page.contact.title"
-msgstr "联系邮箱"
 
 msgid "page.account.logged_in.membership_multiple"
 msgstr "您可以合并多个会员资格 (每 24 小时的快速下载将被累加在一起)。"
@@ -2055,6 +2040,10 @@ msgid "blog.backed-up-libgen-li.signature"
 msgstr "- 安娜和团队 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.backing-up-spotify.title"
+msgstr "备份 Spotify"
+
+#, fuzzy
 msgid "blog.3x-new-books.title"
 msgstr "海盗图书馆镜像新增3倍新书（+24TB，380万本书）"
 
@@ -2917,6 +2906,239 @@ msgid "blog.duxiu-exclusive.signoff"
 msgstr "- 安娜和团队 (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 #, fuzzy
+msgid "blog.finished-chinese-release.title"
+msgstr "我们完成了中文版发布"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.tldr"
+msgstr "<em><strong>总结：</strong> 我们终于完成了两年前开始的中文版发布。我们回顾了所有涉及的工作。</em>"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text1"
+msgstr "我们非常高兴地宣布，我们在两年前（本月）<a %(blog)s>开始的</a>中文版发布终于完成了。在我们的中国志愿者团队的努力下，我们终于成功发布并整合了读秀和其他中文收藏。我们想简单概述一下不同的子收藏，及其涉及的工作。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header1"
+msgstr "爱阅书"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem1"
+msgstr "由志愿者<q>j</q>抓取的 <a %(airitibooks)s><q>爱阅电子书</q></a>（发音为<q>ai rit i-books</q>; airitibooks.com）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header2"
+msgstr "CADAL"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem2"
+msgstr "<a %(cadal_edu)s>CADAL</a> 是一个古籍收藏。<q>bpb9v</q>解释道：“1. CADAL有两个建设阶段，第一个阶段（数字化一百万本书籍）从2001年到2006年，第二个阶段（数字化150万本书籍）从2007年到2012年。之前由“woz9ts”发送下载链接的图书馆来自第一阶段。<br>2. 这个图书馆是由一个名为“h”的人在2016年之前下载的。他们利用一些漏洞进行下载。我找到的关于这个图书馆的最早链接是发表于2015年4月。<br>3. 在这个图书馆中，有超过60万份文件，其中大约一半是书籍或杂志，另一半是论文。似乎没有办法通过ID分离这些文件。<br>4. 我听说“h”在2021年分享了一些来自第二阶段下载的文件，但我没有找到其他的信息来源。此外，我在我的云盘中找到了一个名为<REDACTED>的文件夹，里面有许多读秀书籍，但我不知道它的来源。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header3"
+msgstr "cgiym"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem3"
+msgstr "由我们的志愿者<q>cgiym</q>提供，来自各种来源的文本（以子目录表示），包括来自<a %(a_href)s>中国工信出版社</a>（一家主要的中国出版商）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header4"
+msgstr "中国建筑"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem4"
+msgstr "由志愿者<q>cm</q>抓取的关于中国建筑的书籍：<q>我通过利用出版社的网络漏洞获取了它，但该漏洞现已被修复</q>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header5"
+msgstr "得到"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem5"
+msgstr "由志愿者“qp”抓取的<a %(dedao)s>中国平台书库</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header6"
+msgstr "读秀"
+
+msgid "page.datasets.duxiu.description"
+msgstr "<a %(duxiu_link)s>读秀</a>是一个庞大的扫描书籍数据库，由<a %(superstar_link)s>超星数字图书馆集团</a>创建。大多数是学术书籍，扫描后以数字形式提供给大学和图书馆。对于我们的英语读者，<a %(princeton_link)s>普林斯顿大学</a>和<a %(uw_link)s>华盛顿大学</a>有很好的概述。还有一篇优秀的文章提供了更多背景信息：<a %(article_link)s>“数字化中国书籍：超星读秀学者搜索引擎案例研究”</a>。"
+
+msgid "page.datasets.duxiu.description2"
+msgstr "读秀的书籍长期以来在中国互联网上被盗版。通常它们被转售商以不到一美元的价格出售。它们通常通过中国版的Google Drive分发，这些平台经常被黑客攻击以增加存储空间。一些技术细节可以在<a %(link1)s>这里</a>和<a %(link2)s>这里</a>找到。"
+
+msgid "page.datasets.duxiu.description3"
+msgstr "尽管这些书籍已经半公开分发，但要批量获取它们还是相当困难的。我们将此列为待办事项的高优先级，并分配了数月的全职工作时间。然而，在2023年末，一位令人难以置信、惊人且才华横溢的志愿者联系了我们，告诉我们他们已经完成了所有这些工作——并为此付出了巨大的代价。他们与我们分享了完整的收藏，不求任何回报，只希望能长期保存。真是令人钦佩。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem6"
+msgstr "读秀的<a %(duxiu)s>种子</a>和<a %(member_codes)s>文件路径</a>包含从原始ZIP文件转换而来的PDF文件。部分转换使用了我们采用志愿者代码的<a %(annas_archive)s>pdgconvert</a>工具。那些已经处于适当格式（如PDF、EPUB或DJVU）的文件被包括在不同的“上传”<a %(upload)s>种子子集合</a>、<a %(upload_2)s>数据集描述</a>和<a %(member_codes_2)s>文件路径</a>中。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header7"
+msgstr "读秀_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem7"
+msgstr "由志愿者<q>w</q>直接从读秀收集的读秀epub。只有最近的读秀书籍可以直接通过电子书获取，因此这些书籍大多数都是近期的。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header8"
+msgstr "读秀_ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem8"
+msgstr "更多格式为“TS*”（较新文件）的读秀文件，由志愿者“w”抓取。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header9"
+msgstr "gxds_epub"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem9"
+msgstr "志愿者“woz9ts”解释说：“国学大师资源库是<a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>。这个网站有一个不错的古籍收藏。它发布了多个版本的本地图书阅读器（带加密的metadata和全文数据库）。我找到了提取密钥和解密数据库的方法。我的‘gxds’收藏涵盖了国学大师资源库/软件文件夹。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header10"
+msgstr "huafuzhi"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem10"
+msgstr "由志愿者“w”抓取的<a %(huafuzhi)s>huafuzhi.com</a>。主要由<a %(epub_c_textilep)s>c-textilep</a>（中国纺织出版社）出版。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header11"
+msgstr "huawen_library"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem11"
+msgstr "由志愿者“bl”抓取的<a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库</a>。志愿者“bpb9v”指出：“我认为国学大师的私密社区以前抓取过这个。我在<a %(xy980)s>书商网站</a>上看到过一个收藏。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header12"
+msgstr "longquan_archives"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem12"
+msgstr "<a %(a_href)s>龙泉司法档案精选</a>，由志愿者<c>c</c>提供。部分metadata可在<a %(a_meta)s>index for Longquan archives.xls</a>中找到，更多信息在<a %(a_info)s>instruction.txt</a>中。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header13"
+msgstr "ptpress"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem13"
+msgstr "志愿者“w”抓取的<a %(ptpress_com)s>人邮社</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header14"
+msgstr "sciencereading"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem14"
+msgstr "由志愿者“qp”、“w”和“ma”抓取的<a %(sciencereading)s>科学阅读</a>。“qp”解释：“在2024年8月，网站出现了前所未有的漏洞。我们安排了大约30人来抓取。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header15"
+msgstr "shanghai_library_ancient"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem15"
+msgstr "<a %(library_sh)s>上海图书馆</a>的古籍。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header16"
+msgstr "zjjd"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem16"
+msgstr "志愿者“w”抓取的<a %(zjjd)s>ZJJD.cn</a>。更多信息：<a %(jcxzwsx)s>[1]</a>。许多图书仅为预览版，因此只包含metadata。“w”将“.zjjd”扩展名解密为“.pdf”，使用AES密码<a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header17"
+msgstr "shuge"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem17"
+msgstr "由志愿者<cgiym>和<woz9ts>联合收藏的<a %(a_href)s>蜀阁</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header18"
+msgstr "shukui_net_cdl"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem18"
+msgstr "志愿者“w”抓取的<a %(shukui)s>书魁网</a>，一个中国影子库，它以<a %(zhuanlan_zhihu)s>独特方式</a>分发和加密文件。我们推测解密网址<a %(web_jyjl)s>jyjl.org</a>由同一人运营，但被分开以避免法律问题。我们设法获取了他们的“二级图书馆”（CDL，中国数字图书馆，由国家图书馆建设）。“主图书馆”仍需完成，不过它似乎与我们现有的“读秀”收藏有显著重叠。<br> <br>志愿者“bpb9v”解释：“他们从未提到这个图书馆的全名，只说‘中数’。我猜这指的是‘中国数字图书馆（Chinese Digital Library, CDL）’。这个图书馆由国家图书馆下属的一家公司建设。有时它被称为‘中数书屋（CDL Book Room）’。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header19"
+msgstr "sklib"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem19"
+msgstr "来自志愿者“w”的<a %(sklib)s>中国社会科学图书馆</a>的metadata抓取。还需要有人来抓取实际的文件。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header20"
+msgstr "SuperStar_Journals"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem20"
+msgstr "<a %(chaoxing)s>超星</a>是读秀背后的公司。<q>bpb9v</q>解释：“超星期刊：这些期刊可以在https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html这样的链接中阅读，原始PDF文件可以从https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf下载。ZYJC是《中国中医基础医学杂志》的缩写。220101表示2022年第1期。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header21"
+msgstr "twlibrary"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem21"
+msgstr "由志愿者“woz9ts”抓取的影子库<a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>。看起来它来自这些官方网站<a %(rbook_ncl_edu_tw)s>[1]</a><a %(catalog_digitalarchives_tw)s>[2]</a>。我们结合了来自<a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a>和<a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>的metadata。我们<a %(member_codes)s>将文件转换为PDF</a>，但也保留了<a %(member_codes_2)s>原始.zip文件</a>（因为有些无法正确转换）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header22"
+msgstr "文曲"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem22"
+msgstr "<a %(m_wenqujingdian)s>文曲经典图书馆</a>。<q>bpb9v</q>解释：“这个网站现在无法访问，因为有人（可能是书商）在短时间内抓取了过多的数据。约有8万份PDF文件和4千份epub文件（还有一些mobi文件）。所有pdf文件都在官网上，因此现在无法访问。但是epub文件存储在阿里云服务器上。它们都已上传。”"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header23"
+msgstr "woz9ts"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem23"
+msgstr "来自志愿者<q>woz9ts</q>的收藏：<a %(a_program_think)s>program-think</a>，<a %(a_haodoo)s>haodoo</a>（附加metadata和代码：<a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a><a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a><a %(member_codes)s>[3]</a>），<a %(a_skqs)s>skqs</a>（由<a %(a_sikuquanshu)s>迪志（Dizhi）</a>在台湾创建；有两个地方：<a %(member_codes_2)s>[1]</a><a %(member_codes_3)s>[2]</a>），mebook (mebook.cc, 我的小书屋，我的小书房 — woz9ts: <q>此网站主要专注于分享高质量的电子书文件，其中一些是由站长本人排版的。站长于2019年<a %(a_arrested)s>被捕</a>，后来有人整理了他分享的文件集。</q>）。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header24"
+msgstr "万方新方志45616"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem24"
+msgstr "志愿者“woz9ts”解释：“万方新方志45616是一个重要的收藏。方志是一种书籍，包含一个镇/县的历史、经济、农业、地理、文化及其他评论。这些书籍由地方政府每隔几十年编纂一次。XFZ表示新方志。万方是一个数字图书馆。”数据似乎是从较小的PDF中拼接而来的（见 './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'），而pdf内容的创建者似乎是'pdftk'。所有文件似乎都是在2020年8月11日左右生成的。duxiu_main2/万方新方志45616中的文件名与万方的标题相匹配。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.header25"
+msgstr "国学大师资源库/guji"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.timelineitem25"
+msgstr "相关链接<a %(guoxuedashi)s>[1]</a><a %(guoxuedashi_2)s>[2]</a><a %(buyutu)s>[3]</a><a %(blog_ittutorial_top)s>[4]</a><a %(baike_baidu)s>[5]</a>。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text2"
+msgstr "可以在<a %(duxiu)s>读秀数据集</a>、<a %(duxiu_2)s>读秀种子</a>、<a %(upload)s>上传数据集</a>、<a %(upload_2)s>上传种子</a>、<a %(other_metadata)s>其他metadata数据集</a>、<a %(other_metadata_2)s>其他metadata种子</a>的页面上找到更多信息。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.text3"
+msgstr "非常感谢所有志愿者的辛勤工作。当然，还有更多的工作在进行中。这项工作永远不会结束。"
+
+#, fuzzy
+msgid "blog.finished-chinese-release.footer"
+msgstr "- Anna和团队（<a %(reddit)s>Reddit</a>）"
+
+#, fuzzy
 msgid "blog.zlib-on-ipfs.deprecated"
 msgstr "警告：这篇博客文章已被弃用。我们决定IPFS尚未准备好用于主流。我们仍将在可能的情况下从安娜的档案链接到IPFS上的文件，但我们不再自己托管，也不建议其他人使用IPFS进行镜像。如果您想帮助保存我们的收藏，请查看我们的种子页面。"
 
@@ -3230,6 +3452,10 @@ msgstr "感谢"
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text25"
 msgstr "再次感谢OCLC团队。你们创建了一个最大、最有价值的metadata集合。通过我们的共同努力，我们可以确保这些书籍永远被保存下来。如果任何对“WorldCat”有深入了解的人对我们的方法或对本或其他<a %(oclc)s>Datasets</a>的解读有意见，请联系我们。"
+
+#, fuzzy
+msgid "blog.worldcat-editions-and-holdings.footer"
+msgstr "- Anna's Archive团队的志愿者“M”"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
@@ -4034,6 +4260,9 @@ msgstr "它还可能有助于关闭广告拦截器和其他浏览器扩展。"
 msgid "page.codes.title"
 msgstr "代码"
 
+msgid "page.codes.records_prefix"
+msgstr "记录"
+
 msgid "page.codes.heading"
 msgstr "代码浏览器"
 
@@ -4046,6 +4275,10 @@ msgstr "此页面生成可能需要一些时间，因此需要通过Cloudflare�
 
 msgid "page.codes.dont_scrape"
 msgstr "请不要爬取这些页面。我们建议<a %(a_import)s>生成</a>或<a %(a_download)s>下载</a>我们的ElasticSearch和MariaDB数据库，并运行我们的<a %(a_software)s>开源代码</a>。原始数据可以通过<a %(a_json_file)s>这个</a>等JSON文件手动检索。"
+
+#, fuzzy
+msgid "page.codes.note_duplicates"
+msgstr "请注意， <q>记录</q>计数包含重复项：拥有N个不同代码但具有相同前缀的记录将被计算N次。当前无法根据前缀获得唯一记录数。这也意味着 <q>记录</q>永远不会比 <q>代码</q>少。"
 
 msgid "page.codes.prefix"
 msgstr "前缀"
@@ -4106,9 +4339,6 @@ msgstr "以“%(prefix_label)s”开头的代码"
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
 msgstr "索引"
-
-msgid "page.codes.records_prefix"
-msgstr "记录"
 
 msgid "page.codes.records_codes"
 msgstr "代码"
@@ -4400,15 +4630,6 @@ msgstr "读秀"
 
 msgid "page.datasets.duxiu.see_blog_post"
 msgstr "改编自我们的 <a %(a_href)s>博客文章</a>。"
-
-msgid "page.datasets.duxiu.description"
-msgstr "<a %(duxiu_link)s>读秀</a>是一个庞大的扫描书籍数据库，由<a %(superstar_link)s>超星数字图书馆集团</a>创建。大多数是学术书籍，扫描后以数字形式提供给大学和图书馆。对于我们的英语读者，<a %(princeton_link)s>普林斯顿大学</a>和<a %(uw_link)s>华盛顿大学</a>有很好的概述。还有一篇优秀的文章提供了更多背景信息：<a %(article_link)s>“数字化中国书籍：超星读秀学者搜索引擎案例研究”</a>。"
-
-msgid "page.datasets.duxiu.description2"
-msgstr "读秀的书籍长期以来在中国互联网上被盗版。通常它们被转售商以不到一美元的价格出售。它们通常通过中国版的Google Drive分发，这些平台经常被黑客攻击以增加存储空间。一些技术细节可以在<a %(link1)s>这里</a>和<a %(link2)s>这里</a>找到。"
-
-msgid "page.datasets.duxiu.description3"
-msgstr "尽管这些书籍已经半公开分发，但要批量获取它们还是相当困难的。我们将此列为待办事项的高优先级，并分配了数月的全职工作时间。然而，在2023年末，一位令人难以置信、惊人且才华横溢的志愿者联系了我们，告诉我们他们已经完成了所有这些工作——并为此付出了巨大的代价。他们与我们分享了完整的收藏，不求任何回报，只希望能长期保存。真是令人钦佩。"
 
 msgid "page.datasets.common.resources"
 msgstr "资源"
@@ -5292,9 +5513,6 @@ msgstr "<a %(a_translate)s>在安娜的软件上翻译</a> — 我们的翻译�
 msgid "page.faq.resources.datasets"
 msgstr "<a %(a_datasets)s>Datasets</a> — 关于数据"
 
-msgid "page.faq.resources.domains"
-msgstr "<a %(a_li)s>.li</a>，<a %(a_se)s>.se</a>，<a %(a_org)s>.org</a>——备用域名"
-
 msgid "page.faq.resources.wikipedia"
 msgstr "<a %(a_wikipedia)s>维基百科</a> — 了解更多关于我们的信息（请帮助保持此页面更新，或为您的语言创建一个页面！）"
 
@@ -5955,6 +6173,10 @@ msgstr "里程碑"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "传播安娜档案的消息。例如，推荐AA上的书籍，链接到我们的博客文章，或一般性地引导人们访问我们的网站。"
 
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "使用我们新的<a %(referrals)s>推荐系统（测试版）</a>，赚取20%%的捐款赏金（扣除费用后）。"
+
 msgid "page.volunteering.table.spread_the_word.milestone_count"
 msgstr "%(links)s 条链接或截图。"
 
@@ -5992,8 +6214,9 @@ msgstr "在Z-Library或Library Genesis论坛上满足书籍（或论文等）的
 msgid "page.volunteering.table.fulfill_requests.milestone_count"
 msgstr "%(links)s 链接或已完成请求的截图。"
 
-msgid "page.volunteering.table.misc.task"
-msgstr "在我们的<a %(a_telegram)s>Telegram志愿者聊天</a>中发布的小任务。通常是为了会员资格，有时是为了小额赏金。"
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "重要提示：已在安娜的档案馆中的书籍不符合条件。"
 
 msgid "page.volunteering.table.misc.task2"
 msgstr "在我们的志愿者聊天群中发布的小任务。"
@@ -6134,9 +6357,6 @@ msgstr "数字千年版权法(DCMA)/ 版权声明"
 
 msgid "layout.index.footer.list3.header"
 msgstr "镜像"
-
-msgid "layout.index.footer.list3.link.slum"
-msgstr "SLUM (%(unaffiliated)s)"
 
 msgid "layout.index.footer.list3.link.unaffiliated"
 msgstr "无关联"
@@ -6795,246 +7015,12 @@ msgstr "下一页"
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 世界上最大的开源、开放数据图书馆。<br>⭐️ 不仅是 Scihub、Libgen、Zlib 等站的镜像。"
 
-#, fuzzy
-msgid "blog.backing-up-spotify.title"
-msgstr "备份 Spotify"
+#~ msgid "page.faq.resources.domains"
+#~ msgstr "<a %(a_li)s>.li</a>，<a %(a_se)s>.se</a>，<a %(a_org)s>.org</a>——备用域名"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.title"
-msgstr "我们完成了中文版发布"
+#~ msgid "page.volunteering.table.misc.task"
+#~ msgstr "在我们的<a %(a_telegram)s>Telegram志愿者聊天</a>中发布的小任务。通常是为了会员资格，有时是为了小额赏金。"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.tldr"
-msgstr "<em><strong>总结：</strong> 我们终于完成了两年前开始的中文版发布。我们回顾了所有涉及的工作。</em>"
+#~ msgid "layout.index.footer.list3.link.slum"
+#~ msgstr "SLUM (%(unaffiliated)s)"
 
-#, fuzzy
-msgid "blog.finished-chinese-release.text1"
-msgstr "我们非常高兴地宣布，我们在两年前（本月）<a %(blog)s>开始的</a>中文版发布终于完成了。在我们的中国志愿者团队的努力下，我们终于成功发布并整合了读秀和其他中文收藏。我们想简单概述一下不同的子收藏，及其涉及的工作。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header1"
-msgstr "爱阅书"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem1"
-msgstr "由志愿者<q>j</q>抓取的 <a %(airitibooks)s><q>爱阅电子书</q></a>（发音为<q>ai rit i-books</q>; airitibooks.com）。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header2"
-msgstr "CADAL"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a %(cadal_edu)s>CADAL</a> 是一个古籍收藏。<q>bpb9v</q>解释道：“1. CADAL有两个建设阶段，第一个阶段（数字化一百万本书籍）从2001年到2006年，第二个阶段（数字化150万本书籍）从2007年到2012年。之前由“woz9ts”发送下载链接的图书馆来自第一阶段。<br>2. 这个图书馆是由一个名为“h”的人在2016年之前下载的。他们利用一些漏洞进行下载。我找到的关于这个图书馆的最早链接是发表于2015年4月。<br>3. 在这个图书馆中，有超过60万份文件，其中大约一半是书籍或杂志，另一半是论文。似乎没有办法通过ID分离这些文件。<br>4. 我听说“h”在2021年分享了一些来自第二阶段下载的文件，但我没有找到其他的信息来源。此外，我在我的云盘中找到了一个名为<REDACTED>的文件夹，里面有许多读秀书籍，但我不知道它的来源。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header3"
-msgstr "cgiym"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem3"
-msgstr "由我们的志愿者<q>cgiym</q>提供，来自各种来源的文本（以子目录表示），包括来自<a %(a_href)s>中国工信出版社</a>（一家主要的中国出版商）。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header4"
-msgstr "中国建筑"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem4"
-msgstr "由志愿者<q>cm</q>抓取的关于中国建筑的书籍：<q>我通过利用出版社的网络漏洞获取了它，但该漏洞现已被修复</q>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header5"
-msgstr "得到"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem5"
-msgstr "由志愿者“qp”抓取的<a %(dedao)s>中国平台书库</a>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header6"
-msgstr "读秀"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "读秀的<a %(duxiu)s>种子</a>和<a %(member_codes)s>文件路径</a>包含从原始ZIP文件转换而来的PDF文件。部分转换使用了我们采用志愿者代码的<a %(annas_archive)s>pdgconvert</a>工具。那些已经处于适当格式（如PDF、EPUB或DJVU）的文件被包括在不同的“上传”<a %(upload)s>种子子集合</a>、<a %(upload_2)s>数据集描述</a>和<a %(member_codes_2)s>文件路径</a>中。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header7"
-msgstr "读秀_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem7"
-msgstr "由志愿者<q>w</q>直接从读秀收集的读秀epub。只有最近的读秀书籍可以直接通过电子书获取，因此这些书籍大多数都是近期的。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header8"
-msgstr "读秀_ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem8"
-msgstr "更多格式为“TS*”（较新文件）的读秀文件，由志愿者“w”抓取。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header9"
-msgstr "gxds_epub"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem9"
-msgstr "志愿者“woz9ts”解释说：“国学大师资源库是<a %(guoxuedashi)s>https://www.guoxuedashi.net/</a>。这个网站有一个不错的古籍收藏。它发布了多个版本的本地图书阅读器（带加密的metadata和全文数据库）。我找到了提取密钥和解密数据库的方法。我的‘gxds’收藏涵盖了国学大师资源库/软件文件夹。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header10"
-msgstr "huafuzhi"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem10"
-msgstr "由志愿者“w”抓取的<a %(huafuzhi)s>huafuzhi.com</a>。主要由<a %(epub_c_textilep)s>c-textilep</a>（中国纺织出版社）出版。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header11"
-msgstr "huawen_library"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "由志愿者“bl”抓取的<a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库</a>。志愿者“bpb9v”指出：“我认为国学大师的私密社区以前抓取过这个。我在<a %(xy980)s>书商网站</a>上看到过一个收藏。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header12"
-msgstr "longquan_archives"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem12"
-msgstr "<a %(a_href)s>龙泉司法档案精选</a>，由志愿者<c>c</c>提供。部分metadata可在<a %(a_meta)s>index for Longquan archives.xls</a>中找到，更多信息在<a %(a_info)s>instruction.txt</a>中。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header13"
-msgstr "ptpress"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "志愿者“w”抓取的<a %(ptpress_com)s>人邮社</a>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header14"
-msgstr "sciencereading"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "由志愿者“qp”、“w”和“ma”抓取的<a %(sciencereading)s>科学阅读</a>。“qp”解释：“在2024年8月，网站出现了前所未有的漏洞。我们安排了大约30人来抓取。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header15"
-msgstr "shanghai_library_ancient"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "<a %(library_sh)s>上海图书馆</a>的古籍。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header16"
-msgstr "zjjd"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem16"
-msgstr "志愿者“w”抓取的<a %(zjjd)s>ZJJD.cn</a>。更多信息：<a %(jcxzwsx)s>[1]</a>。许多图书仅为预览版，因此只包含metadata。“w”将“.zjjd”扩展名解密为“.pdf”，使用AES密码<a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header17"
-msgstr "shuge"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem17"
-msgstr "由志愿者<cgiym>和<woz9ts>联合收藏的<a %(a_href)s>蜀阁</a>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header18"
-msgstr "shukui_net_cdl"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem18"
-msgstr "志愿者“w”抓取的<a %(shukui)s>书魁网</a>，一个中国影子库，它以<a %(zhuanlan_zhihu)s>独特方式</a>分发和加密文件。我们推测解密网址<a %(web_jyjl)s>jyjl.org</a>由同一人运营，但被分开以避免法律问题。我们设法获取了他们的“二级图书馆”（CDL，中国数字图书馆，由国家图书馆建设）。“主图书馆”仍需完成，不过它似乎与我们现有的“读秀”收藏有显著重叠。<br> <br>志愿者“bpb9v”解释：“他们从未提到这个图书馆的全名，只说‘中数’。我猜这指的是‘中国数字图书馆（Chinese Digital Library, CDL）’。这个图书馆由国家图书馆下属的一家公司建设。有时它被称为‘中数书屋（CDL Book Room）’。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header19"
-msgstr "sklib"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem19"
-msgstr "来自志愿者“w”的<a %(sklib)s>中国社会科学图书馆</a>的metadata抓取。还需要有人来抓取实际的文件。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header20"
-msgstr "SuperStar_Journals"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem20"
-msgstr "<a %(chaoxing)s>超星</a>是读秀背后的公司。<q>bpb9v</q>解释：“超星期刊：这些期刊可以在https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html这样的链接中阅读，原始PDF文件可以从https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf下载。ZYJC是《中国中医基础医学杂志》的缩写。220101表示2022年第1期。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header21"
-msgstr "twlibrary"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem21"
-msgstr "由志愿者“woz9ts”抓取的影子库<a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>。看起来它来自这些官方网站<a %(rbook_ncl_edu_tw)s>[1]</a><a %(catalog_digitalarchives_tw)s>[2]</a>。我们结合了来自<a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a>和<a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>的metadata。我们<a %(member_codes)s>将文件转换为PDF</a>，但也保留了<a %(member_codes_2)s>原始.zip文件</a>（因为有些无法正确转换）。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header22"
-msgstr "文曲"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem22"
-msgstr "<a %(m_wenqujingdian)s>文曲经典图书馆</a>。<q>bpb9v</q>解释：“这个网站现在无法访问，因为有人（可能是书商）在短时间内抓取了过多的数据。约有8万份PDF文件和4千份epub文件（还有一些mobi文件）。所有pdf文件都在官网上，因此现在无法访问。但是epub文件存储在阿里云服务器上。它们都已上传。”"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header23"
-msgstr "woz9ts"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem23"
-msgstr "来自志愿者<q>woz9ts</q>的收藏：<a %(a_program_think)s>program-think</a>，<a %(a_haodoo)s>haodoo</a>（附加metadata和代码：<a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a><a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a><a %(member_codes)s>[3]</a>），<a %(a_skqs)s>skqs</a>（由<a %(a_sikuquanshu)s>迪志（Dizhi）</a>在台湾创建；有两个地方：<a %(member_codes_2)s>[1]</a><a %(member_codes_3)s>[2]</a>），mebook (mebook.cc, 我的小书屋，我的小书房 — woz9ts: <q>此网站主要专注于分享高质量的电子书文件，其中一些是由站长本人排版的。站长于2019年<a %(a_arrested)s>被捕</a>，后来有人整理了他分享的文件集。</q>）。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header24"
-msgstr "万方新方志45616"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem24"
-msgstr "志愿者“woz9ts”解释：“万方新方志45616是一个重要的收藏。方志是一种书籍，包含一个镇/县的历史、经济、农业、地理、文化及其他评论。这些书籍由地方政府每隔几十年编纂一次。XFZ表示新方志。万方是一个数字图书馆。”数据似乎是从较小的PDF中拼接而来的（见 './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'），而pdf内容的创建者似乎是'pdftk'。所有文件似乎都是在2020年8月11日左右生成的。duxiu_main2/万方新方志45616中的文件名与万方的标题相匹配。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.header25"
-msgstr "国学大师资源库/guji"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.timelineitem25"
-msgstr "相关链接<a %(guoxuedashi)s>[1]</a><a %(guoxuedashi_2)s>[2]</a><a %(buyutu)s>[3]</a><a %(blog_ittutorial_top)s>[4]</a><a %(baike_baidu)s>[5]</a>。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text2"
-msgstr "可以在<a %(duxiu)s>读秀数据集</a>、<a %(duxiu_2)s>读秀种子</a>、<a %(upload)s>上传数据集</a>、<a %(upload_2)s>上传种子</a>、<a %(other_metadata)s>其他metadata数据集</a>、<a %(other_metadata_2)s>其他metadata种子</a>的页面上找到更多信息。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.text3"
-msgstr "非常感谢所有志愿者的辛勤工作。当然，还有更多的工作在进行中。这项工作永远不会结束。"
-
-#, fuzzy
-msgid "blog.finished-chinese-release.footer"
-msgstr "- Anna和团队（<a %(reddit)s>Reddit</a>）"
-
-#, fuzzy
-msgid "blog.worldcat-editions-and-holdings.footer"
-msgstr "- Anna's Archive团队的志愿者“M”"
-
-#, fuzzy
-msgid "page.codes.note_duplicates"
-msgstr "请注意， <q>记录</q>计数包含重复项：拥有N个不同代码但具有相同前缀的记录将被计算N次。当前无法根据前缀获得唯一记录数。这也意味着 <q>记录</q>永远不会比 <q>代码</q>少。"
-
-#, fuzzy
-msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
-msgstr "重要提示：已在安娜的档案馆中的书籍不符合条件。"
-
-#, fuzzy
-msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "使用我们新的<a %(referrals)s>推荐系统（测试版）</a>，赚取20%%的捐款赏金（扣除费用后）。"

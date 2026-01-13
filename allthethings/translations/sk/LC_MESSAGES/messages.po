@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-13 14:59+0000\n"
-"Last-Translator: Tony Milano <ascasella@pm.me>\n"
+"Last-Translator: Lucas Iovdij <lucasiovdij@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
@@ -13,58 +13,47 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 5.15.1\n"
 
-#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Neplatná požiadavka. Navštívte %(websites)s."
 
-#, fuzzy
 msgid "layout.index.header.tagline_new3"
-msgstr "📈&nbsp;%(book_count)s&nbsp;knihy, %(paper_count)s&nbsp;práce — zachované navždy."
+msgstr "📈&nbsp;%(book_count)s&nbsp;knihy, %(paper_count)s&nbsp;články — zachované navždy."
 
 msgid "common.md5_report_type_mapping.metadata"
-msgstr "Nesprávne metadáta (napr. názov, popis, obal knihy)a"
+msgstr "Nesprávne metadáta (napr. názov, popis, obal knihy)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.download"
-msgstr "Problémy so sťahovaním (napr. nemožno sa pripojiť, chybová správa, veľmi pomalé)"
+msgstr "Problémy so sťahovaním (napr. nemožno sa pripojiť, nastala chyba, pomalé sťahovanie)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.broken"
 msgstr "Súbor sa nedá otvoriť (napr. poškodený súbor, DRM)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Nízka kvalita (napr. problémy s formátovaním, zlá kvalita skenovania, chýbajúce stránky)"
+msgstr "Zlá kvalita (napr. problémy s formátovaním, zlá kvalita skenovania, chýbajúce stránky)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam / súbor by mal byť odstránený (napr. reklama, urážlivý obsah)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.copyright"
 msgstr "Nárok na autorské práva"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.other"
 msgstr "Iné"
 
-#, fuzzy
 msgid "common.membership.tier_name.bonus"
-msgstr "Bonusové sťahovania"
+msgstr "Bonusové stiahnutia"
 
 msgid "common.membership.tier_name.2"
 msgstr "Dokonalý knihomoľ"
 
-#, fuzzy
 msgid "common.membership.tier_name.3"
-msgstr "Šťastný Knihovník"
+msgstr "Blažený Bibliotekár"
 
 msgid "common.membership.tier_name.4"
 msgstr "Oslnivý nahrabávač dát"
 
-#, fuzzy
 msgid "common.membership.tier_name.5"
-msgstr "Úžasný Archivár"
+msgstr "Statočný Správca"
 
 #, fuzzy
 msgid "common.membership.format_currency.total"
@@ -77,7 +66,6 @@ msgstr "%(amount)s (%(amount_usd)s) celkom"
 msgid "common.membership.format_currency.amount_with_usd"
 msgstr "%(amount)s (%(amount_usd)s)"
 
-#, fuzzy
 msgid "common.donation.membership_bonus_parens"
 msgstr " (+%(num)s bonus)"
 
@@ -97,21 +85,18 @@ msgstr "zrušené"
 msgid "common.donation.order_processing_status_labels.3"
 msgstr "vypršalo"
 
-#, fuzzy
 msgid "common.donation.order_processing_status_labels.4"
-msgstr "čaká na potvrdenie od Anny"
+msgstr "čaká sa na potvrdenie od Anny"
 
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "neplatné"
 
-#, fuzzy
 msgid "page.donate.title"
-msgstr "Darovať"
+msgstr "Prispieť"
 
-#, fuzzy
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "Máte <a %(a_donation)s>existujúci dar</a> v procese. Dokončite alebo zrušte tento dar pred vytvorením nového daru."
+msgstr "Máte <a %(a_donation)s>nedokončený </a> príspevok. Dokončite alebo zrušte tento príspevok pred vytvorením nového príspevku."
 
 msgid "page.donate.header.existing_unpaid_donation_view_all"
 msgstr "<a %(a_all_donations)s>Zobraziť všetky mojae dary</a>"

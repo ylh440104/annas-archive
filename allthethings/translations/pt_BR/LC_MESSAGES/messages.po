@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-13 14:59+0000\n"
-"Last-Translator: Raquel Ribeiro <quelribea@gmail.com>\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -709,9 +709,8 @@ msgstr "Transfira o Bitcoin para o nosso endereço"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Clique no botão “Enviar bitcoin” para fazer uma “retirada”. Mude de euros para BTC pressionando o ícone %(icon)s. Insira o valor em BTC abaixo e clique em “Enviar”. Veja <a %(help_video)s>este vídeo</a> se você ficar com dúvidas."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
-msgstr "Certifique-se de usar o valor em BTC abaixo, e NÃO em euros ou dólares; caso contrário, não receberemos a quantia correta e não conseguiremos confirmar sua assinatura automaticamente"
+msgstr "Certifique-se de usar o valor em BTC abaixo, <em>NÃO</em> euros ou dólares, caso contrário, não receberemos o valor correto e não poderemos confirmar automaticamente sua assinatura."
 
 msgid "page.donation.revolut.step2.rush_priority"
 msgstr "Para pequenas doações (menos de $25), você pode precisar usar Rush ou Priority."
@@ -1092,7 +1091,7 @@ msgid "blog.ai-copyright.subtitle"
 msgstr "artigos complementares do TorrentFreak: <a %(torrentfreak)s>primeiro</a>, <a %(torrentfreak_2)s>segundo</a>"
 
 msgid "blog.ai-copyright.text1"
-msgstr "Não faz  muito tempo, as “bibliotecas-fantasmas” estavam desaparecendo. O Sci-Hub, o enorme arquivo ilegal de artigos acadêmicos, havia parado de receber novas obras, devido a processos judiciais. A “Z-Library”, a maior biblioteca ilegal de livros, viu seus supostos criadores serem presos por acusações criminais de direitos autorais. Eles conseguiram, incrivelmente, escapar da prisão, mas sua biblioteca não está menos ameaçada."
+msgstr "Não faz muito tempo, as “bibliotecas-fantasmas” estavam desaparecendo. O Sci-Hub, o enorme arquivo ilegal de artigos acadêmicos, havia parado de receber novas obras, devido a processos judiciais. A “Z-Library”, a maior biblioteca ilegal de livros, viu seus supostos criadores serem presos por acusações criminais de direitos autorais. Eles conseguiram, incrivelmente, escapar da prisão, mas sua biblioteca não está menos ameaçada."
 
 msgid "blog.ai-copyright.text2"
 msgstr "Quando a Z-Library enfrentou o fechamento, eu já havia feito backup de toda a sua biblioteca e estava procurando uma plataforma para abrigá-la. Essa foi minha motivação para iniciar o Acervo da Anna: uma continuação da missão por trás dessas iniciativas anteriores. Desde então, crescemos para ser a maior biblioteca-fantasma do mundo, hospedando mais de 140 milhões de textos protegidos por direitos autorais em vários formatos: livros, artigos acadêmicos, revistas, jornais e muito mais."
@@ -1248,9 +1247,8 @@ msgstr "Lançamos um desafio para melhorar isso. Ofereceríamos uma recompensa d
 msgid "blog.all-isbns-winners.first"
 msgstr "Primeiro lugar $6.000: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Esta <a %(phiresky_github)s>submissão</a> (<a %(annas_archive_note_2951)s>comentário no Gitlab</a>) é simplesmente tudo o que queríamos, e mais! Gostamos especialmente das opções de visualização incrivelmente flexíveis (até mesmo suportando shaders personalizados), mas com uma lista abrangente de predefinições. Também gostamos de como tudo é rápido e suave, da implementação simples (que nem sequer tem um backend), do minimapa inteligente e da explicação extensa em seu <a %(phiresky_github)s>post no blog</a>. Trabalho incrível, e o vencedor merecido!"
+msgstr "Esta <a %(annas_archive)s>submissão</a> (<a %(annas_archive_note_2951)s>comentário no GitLab</a>) é simplesmente tudo o que queríamos, e mais! Gostamos especialmente das opções de visualização incrivelmente flexíveis (até com suporte a shaders personalizados), além de uma lista abrangente de presets. Também gostamos de como tudo é rápido e suave, da implementação simples (que nem sequer tem backend), do minimapa inteligente e da explicação detalhada no <a %(phiresky_github)s>post do blog</a>. Trabalho incrível, e o vencedor mais do que merecido!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1990,9 +1988,8 @@ msgstr "Quando você recebe 95TB despejados em seu cluster de armazenamento, ten
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Duplicatas semânticas (diferentes digitalizações do mesmo livro) podem teoricamente ser filtradas, mas é complicado. Ao olhar manualmente através dos quadrinhos, encontramos muitos falsos positivos."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Existem algumas duplicatas apenas por MD5, o que é relativamente desperdiçador, mas filtrá-las nos daria apenas cerca de 1% in de economia. Nesta escala, isso ainda é cerca de 1TB, mas também, nesta escala, 1TB não importa muito. Preferimos não arriscar destruir dados acidentalmente nesse processo."
+msgstr "Existem algumas duplicatas apenas por MD5, o que é relativamente desperdiçador, mas filtrá-las nos daria apenas cerca de 1%% in de economia. Nesta escala, isso ainda é cerca de 1TB, mas também, nesta escala, 1TB não importa muito. Preferimos não arriscar destruir dados acidentalmente nesse processo."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2470,9 +2467,8 @@ msgstr "Se fôssemos deduplicar adequadamente os arquivos das bibliotecas-sombra
 msgid "blog.isbndb-dump.text1"
 msgstr "Com o Espelho da Biblioteca Pirata (EDIT: movido para <a %(wikipedia_annas_archive)s>Acervo da Anna</a>), nosso objetivo é pegar todos os livros do mundo e preservá-los para sempre.<sup>1</sup> Entre nossos torrents do Z-Library e os torrents originais do Library Genesis, temos 11.783.153 arquivos. Mas quantos são realmente? Se deduplicássemos adequadamente esses arquivos, que porcentagem de todos os livros do mundo teríamos preservado? Gostaríamos muito de ter algo assim:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of do patrimônio escrito da humanidade preservado para sempre"
+msgstr "10%% of do patrimônio escrito da humanidade preservado para sempre"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2835,7 +2831,7 @@ msgid "blog.critical-window.the-window"
 msgstr "Janela crítica"
 
 msgid "blog.critical-window.the-window.text1"
-msgstr "Se essas previsões forem precisas, nós <strong>só precisamos esperar alguns anos</strong> antes que toda a nossa coleção seja amplamente espelhada. Assim, nas palavras de Thomas Jefferson, \"colocada além do alcance do acidente\"."
+msgstr "Se essas previsões forem precisas, nós <strong>só precisamos esperar alguns anos</strong> antes que toda a nossa coleção seja amplamente espelhada. Assim, nas palavras de Thomas Jefferson, \"colocada além do alcance do acidente.”"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -3105,9 +3101,10 @@ msgstr "Colocando 5.998.794 livros no IPFS"
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Aviso: este post no blog foi descontinuado. Decidimos que o IPFS ainda não está pronto para o horário nobre. Ainda vamos linkar para arquivos no IPFS a partir do Acervo da Anna quando possível, mas não vamos mais hospedá-los nós mesmos, nem recomendamos que outros espelhem usando IPFS. Por favor, veja nossa página de Torrents se você quiser ajudar a preservar nossa coleção."
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.tldr"
-msgstr "<em><strong>Em resumo:</strong> estamos lançando dados de edições e acervos para dezenas de milhões de registros de metadata WorldCat, representando quase todos os ISBNs registrados no WorldCat. Este lançamento inclui dados sobre ~20 milhões de livros que acreditamos estar em um pequeno número de instituições ao redor do mundo e que ainda não estão no Acervo da Anna.<br> <br> Agora temos nossa lista de tarefas de livros raros a serem arquivados e garantidos para preservação eterna. Este lançamento está disponível como um <a %(worldcat)s>torrent</a>.</em>"
+msgstr ""
+"<em><strong>TL;DR:</strong> estamos divulgando dados de edições e acervos de dezenas de milhões de registros de metadados do WorldCat, representando quase todos os ISBNs registrados no WorldCat. Esta publicação inclui dados de ~20M de livros que acreditamos estar em um pequeno número de instituições ao redor do mundo e que ainda não estão no Anna’s Archive.<br><br>\n"
+"Agora temos nossa lista de tarefas de livros raros para arquivar e garantir que sejam preservados para a eternidade. Esta publicação está disponível como um <a %(worldcat)s>torrent</a>.</em>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
@@ -4050,9 +4047,8 @@ msgstr "Códigos"
 msgid "page.codes.heading"
 msgstr "Explorador de Códigos"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Explore os códigos com os quais os registros são etiquetados, por prefixo. A coluna “registros” mostra o número de registros etiquetados com códigos com o prefixo dado, conforme visto no mecanismo de busca (incluindo registros apenas de metadados). A coluna “códigos” mostra quantos códigos reais têm um determinado prefixo."
+msgstr "Explore os códigos com os quais os registros são marcados, por prefixo. A coluna <q>records</q> mostra o número de registros marcados com códigos com o prefixo dado, conforme visto no mecanismo de busca (incluindo registros apenas de metadados). A coluna <q>codes</q> mostra quantos códigos reais têm um determinado prefixo."
 
 msgid "page.codes.why_cloudflare"
 msgstr "Esta página pode demorar um pouco para ser gerada, por isso requer um captcha do Cloudflare. <a %(a_donate)s>Membros</a> podem pular o captcha."
@@ -4075,9 +4071,8 @@ msgstr "Buscar no Acervo da Anna"
 msgid "page.codes.bad_unicode"
 msgstr "Aviso: o código contém caracteres Unicode incorretos e pode se comportar de maneira inadequada em várias situações. O binário bruto pode ser decodificado a partir da representação base64 no URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefixo de código conhecido “%(key)s”"
+msgstr "Prefixo de código conhecido <q>%(key)s</q>"
 
 msgid "page.codes.code_prefix"
 msgstr "Prefixo"
@@ -4113,9 +4108,8 @@ msgstr "URL para código específico: “%(url)s”"
 msgid "page.codes.more"
 msgstr "Mais…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Códigos começando com “%(prefix_label)s”"
+msgstr "Códigos começando com <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4739,9 +4733,8 @@ msgstr "Diversas fontes menores ou pontuais. Incentivamos as pessoas a fazerem u
 msgid "page.datasets.upload.subcollections"
 msgstr "A coleção de “uploads” é dividida em subcoleções menores, que são indicadas nos AACIDs e nos nomes dos torrents. Todas as subcoleções foram primeiro desduplicadas em relação à coleção principal, embora os arquivos JSON de metadados “upload_records” ainda contenham muitas referências aos arquivos originais. Arquivos que não são livros também foram removidos da maioria das subcoleções e, geralmente, <em>não</em> são mencionados no JSON “upload_records”."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Muitas subcoleções são compostas por sub-sub-coleções (por exemplo, de diferentes fontes originais), que são representadas como diretórios nos campos “filepath”."
+msgstr "Muitas subcoleções são compostas por sub-sub-coleções (por exemplo, de diferentes fontes originais), que são representadas como diretórios nos campos <q>filepath</q>."
 
 msgid "page.datasets.upload.subs.heading"
 msgstr "As subcoleções são:"
@@ -4778,17 +4771,15 @@ msgstr "De um site privado de torrents de livros, <a %(a_href)s>Bibliotik</a> (f
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Do nosso voluntário “bpb9v”. Para mais informações sobre <a %(a_href)s>CADAL</a>, veja as anotações na nossa <a %(a_duxiu)s>página do conjunto de dados DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Mais do nosso voluntário “bpb9v”, principalmente arquivos DuXiu, bem como uma pasta “WenQu” e “SuperStar_Journals” (SuperStar é a empresa por trás do DuXiu)."
+msgstr "Mais do nosso voluntário <q>bpb9v</q>, principalmente arquivos DuXiu, além de uma pasta <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar é a empresa por trás do DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Este site está inacessível agora, porque alguém (provavelmente vendedores de livros) raspou muitos dados em pouco tempo. Há cerca de 80k arquivos PDF e 4k arquivos epub (e alguns mobi). Todos os arquivos PDF estão no site oficial e, portanto, inacessíveis agora. Mas os arquivos epub estão armazenados no servidor Aliyun. Todos foram enviados.” “SuperStar Journals(超星期刊): Essas revistas podem ser lidas em links como https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e o arquivo PDF original pode ser baixado em https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. . ZYJC é a abreviação de 中国中医基础医学杂志 (em pinyin). 220101 significa edição 1 de 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Do nosso voluntário “cgiym”, textos chineses de várias fontes (representados como subdiretórios), incluindo da <a %(a_href)s>China Machine Press</a> (uma grande editora chinesa)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Coleções não chinesas (representadas como subdiretórios) do nosso voluntário “cgiym”."
+msgstr "Coleções não chinesas (representadas como subdiretórios) do nosso voluntário <q>cgiym</q>."
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Scrapes de livros sobre arquitetura chinesa, pelo voluntário <q>cm</q>: <q>Consegui explorando uma vulnerabilidade de rede na editora, mas essa brecha já foi fechada</q>. Corresponde aos metadados de <q>chinese_architecture</q> em <a %(a1)s><q>Outros scrapes de metadados</q></a>."
@@ -4800,50 +4791,42 @@ msgstr "Livros da editora acadêmica <a %(a_href)s>De Gruyter</a>, coletados de 
 msgid "page.datasets.upload.source.docer"
 msgstr "Scrape de <a %(a_href)s>docer.pl</a>, um site polonês de compartilhamento de arquivos focado em livros e outras obras escritas. Scrape realizado no final de 2023 pelo voluntário “p”. Não temos bons metadados do site original (nem mesmo extensões de arquivo), mas filtramos arquivos semelhantes a livros e muitas vezes conseguimos extrair metadados dos próprios arquivos."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "Epubs do DuXiu, diretamente do DuXiu, coletados pelo voluntário “w”. Apenas livros recentes do DuXiu estão disponíveis diretamente através de ebooks, então a maioria desses deve ser recente."
+msgstr "Epubs do DuXiu, diretamente do DuXiu, coletados pelo voluntário <q>w</q>. Apenas livros recentes do DuXiu estão disponíveis diretamente através de ebooks, então a maioria desses deve ser recente."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Arquivos restantes do DuXiu do voluntário “m”, que não estavam no formato proprietário PDG do DuXiu (o principal <a %(a_href)s>conjunto de dados do DuXiu</a>). Coletados de muitas fontes originais, infelizmente sem preservar essas fontes no caminho do arquivo."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Artigos da Elsevier pelo voluntário <q>ni</q>. Os nomes dos arquivos são DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Livros, principalmente de trackers privados de torrent e Usenet, pelo voluntário <q>em</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Coleção de livros e revistas francesas, pelo voluntário <q>jo</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Raspagem de livros eróticos, pelo voluntário <q>do no harm</q>. Corresponde aos metadados de <q>hentai</q> em <a %(a1)s><q>Outros scrapes de metadados</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Pequena coleção de arquivos <q>multipart</q> do Internet Archive."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Arquivos do International Music Score Library Project (IMSLP) pelo voluntário <q>ya</q>. A maioria está em domínio público, mas as leis sobre isso são complicadas ao redor do mundo, e a coleção <a %(imslpforums)s>normalmente não pode ser espelhada em massa</a>. <strong>2025-10:</strong> descobrimos que, devido a um erro de scraping, mais de 100.000 arquivos estão faltando. Estamos trabalhando para corrigir isso."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Coleção raspada de um editor japonês de Mangá pelo voluntário <q>t</q>.."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Arquivos judiciais selecionados de Longquan</a>, fornecidos pelo voluntário “c”."
+msgstr "<a %(a_href)s>Arquivos judiciais selecionados de Longquan</a>, fornecidos pelo voluntário <q>c</q>. Alguns metadados estão disponíveis em <a %(a_meta)s>index for Longquan archives.xls</a>, e mais informações em <a %(a_info)s>instruction.txt</a>."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape de <a %(a_href)s>magzdb.org</a>, um aliado da Library Genesis (está vinculado na página inicial do libgen.rs) mas que não quis fornecer seus arquivos diretamente. Obtido pelo voluntário <q>p</q> no final de 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Mangás japoneses do Manga Library Z (mangaz.com), a partir deste <a %(nyaa_land)s>torrent</a>, que foi lançado quando o site foi fechado. A partir de 2025, o site voltou ao ar."
 
 msgid "page.datasets.upload.source.misc"
 msgstr "Diversos pequenos uploads, pequenos demais para serem uma subcoleção própria, mas representados como diretórios. O diretório <q>oo42hcksBxZYAOjqwGWu</q> corresponde aos metadados <q>czech_oo42hcks</q> em <a %(a1)s><q> outros scrapes de metadados</q></a>."
@@ -4865,29 +4848,23 @@ msgstr "Coleção do voluntário <q>o</q> que coletou livros poloneses diretamen
 msgid "page.datasets.upload.source.shuge"
 msgstr "Coleções combinadas de <a %(a_href)s>shuge.org</a> pelos voluntários “cgiym” e “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Raspagem de <a %(shukui)s>Shukui.net</a>, uma biblioteca sombra chinesa com uma <a %(zhuanlan_zhihu)s>maneira peculiar</a> de distribuir e criptografar arquivos. Supomos que o site de descriptografia <a %(web_jyjl)s>jyjl.org</a> seja administrado pela mesma pessoa, mas mantido separado para evitar problemas legais. Conseguimos obter a “biblioteca secundária” deles (CDL, Chinese Digital Library, 中国数字图书馆, construída pela Biblioteca Nacional da China). A “biblioteca primária” ainda precisa ser obtida, embora pareça ter uma sobreposição significativa com nossa coleção existente “DuXiu”.<br><br>O voluntário “bpb9v” explica: “Eles nunca mencionaram o nome completo desta biblioteca, apenas '中数'. Acho que se refere a '中国数字图书馆 (Chinese Digital Library, CDL)'. Esta biblioteca foi construída por uma empresa que pertence à biblioteca nacional. Às vezes é chamada de '中数书屋 (CDL Book Room)'.”<br><br>Código adicional pode ser encontrado em nosso arquivo <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Corresponde aos metadados <q>shukui</q> em <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>“Biblioteca Imperial de Trantor”</a> (nomeada em homenagem à biblioteca fictícia), raspada em 2022 pelo voluntário “t”."
+msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (nomeada em homenagem à biblioteca fictícia), raspada em 2022 pelo voluntário <q>t</q>. Corresponde aos metadados <q>trantor</q> em <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Livros turcos. O título do PDF contém o ABNT do livro. O voluntário <q>iar</q> explica: <q>ABNT é o nome curto para ABNT NBR 6023:2018, uma norma brasileira que regula a elaboração de referências bibliográficas e citações no texto para trabalhos acadêmicos e outras obras escritas. A norma é desenvolvida e publicada pela Associação Brasileira de Normas Técnicas (ABNT).</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Raspagem de uma biblioteca sombra <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, pelo voluntário “woz9ts”. Parece que provém destes sites oficiais <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Combinamos metadados de <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> e <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Nós <a %(member_codes)s>convertimos os arquivos para PDFs</a> mas também mantivemos os <a %(member_codes_2)s>arquivos .zip originais</a> (já que alguns não foram convertidos corretamente). Corresponde aos metadados <q>twlibrary</q> em <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Mais uma <q>complete library of the world</q>. A biblioteca original também contém vídeos e música, e foi preservada em sua totalidade em um <a %(aa_misc_data)s>torrent</a>, como curiosidade histórica."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-coleções (representadas como diretórios) do voluntário “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi(迪志)</a> em Taiwan), mebook (mebook.cc, 我的小书屋, meu pequeno quarto de livros — woz9ts: “Este site foca principalmente em compartilhar arquivos de ebooks de alta qualidade, alguns dos quais são diagramados pelo próprio dono. O dono foi <a %(a_arrested)s>preso</a> em 2019 e alguém fez uma coleção dos arquivos que ele compartilhou.”)."
+msgstr "Sub-subcoleções (representadas como diretórios) do voluntário <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadados e código adicionais: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi(迪志)</a> em Taiwan; em dois locais: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Este site focava principalmente em compartilhar arquivos de ebooks de alta qualidade, alguns dos quais foram diagramados pelo próprio proprietário. O proprietário foi <a %(a_arrested)s>preso em 2019</a>, e alguém fez uma coleção dos arquivos que ele compartilhou.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Arquivos restantes do DuXiu do voluntário <q>woz9ts</q>, que não estavam no formato proprietário PDG do DuXiu (ainda a serem convertidos para PDF)."
@@ -6056,7 +6033,7 @@ msgid "layout.index.header.banner.fundraiser.valid_end_of_month"
 msgstr "Válido até o final deste mês."
 
 msgid "layout.index.header.nav.donate"
-msgstr "Doação"
+msgstr "Doar"
 
 msgid "layout.index.header.banner.holiday_gift"
 msgstr "Preservando o conhecimento humano: um excelente presente de feriado!"

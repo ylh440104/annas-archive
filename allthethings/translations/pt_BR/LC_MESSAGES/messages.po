@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
 "PO-Revision-Date: 2026-01-13 14:59+0000\n"
-"Last-Translator: João da Silva <doxane5690@fftube.com>\n"
+"Last-Translator: Raquel Ribeiro <quelribea@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -3130,21 +3130,17 @@ msgid "blog.worldcat-editions-and-holdings.text4"
 msgstr "Embora o conjunto de dados WorldCat tenha 1,3B de registros de metadados, ele não possui informações sobre edições e acervos. Os dados de acervos nos dizem quantas bibliotecas ao redor do mundo possuem uma cópia de um determinado livro e, mais importante, onde os livros estão localizados. A informação sobre edições também é útil porque nos permite remover duplicações de registros pertencentes à mesma obra subjacente. Dados de edições e acervos são o foco deste lançamento."
 
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr "Ao combinar os metadados anteriores do WorladCat com as novas informações de acervos, finalmente podemos criar uma lista de tarefas de livros raros para arquivar e preservar!aaaa"
+msgstr "Ao combinar os metadados anteriores do WorldCat com as novas informações de acervos, finalmente podemos criar uma lista de tarefas de livros raros para arquivar e preservar!"
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-2"
 msgstr "Descrição técnica"
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text6"
-msgstr "O scrape WorldCat previamente lançado contém registros detalhados de metadata de centenas de milhões de livros individuais, indexados por seu \"número OCLC\". Desde 2023, o WorldCat tornou-se significativamente mais protegido contra acesso em massa e scraping - eles agora usam CloudFlare em todas as páginas e endpoints API. Embora isso tenha tornado nossas tarefas mais difíceis, não nos desanimou! Precisávamos apenas de uma maneira de filtrar e priorizar a lista de números OCLC antes de cuidadosamente fazer o scrape dos registros de edições e acervos."
+msgstr "O scrape WorldCat previamente lançado contém registros detalhados de metadados de centenas de milhões de livros individuais, indexados por seu \"número OCLC\". Desde 2023, o WorldCat tornou-se significativamente mais protegido contra acesso em massa e scraping - eles agora usam CloudFlare em todas as páginas e endpoints API. Embora isso tenha tornado nossas tarefas mais difíceis, não nos desanimou! Precisávamos apenas de uma maneira de filtrar e priorizar a lista de números OCLC antes de cuidadosamente fazer o scrape dos registros de edições e acervos."
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text7"
 msgstr "Primeiro, limitamos o scrape a registros com um ISBN definido. Embora isso exclua livros publicados antes da adoção dos ISBNs na década de 1970, reduz o espaço de busca de 1,3B para um mais realista de 170 milhões de registros."
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "Os endpoints API para dados de acervos no WorldCat podem ser consultados para “uma edição” ou “todas as edições”. Como nos importamos mais com obras raras (e menos com edições individuais dessa obra), reunir dados de acervos para “todas as edições” é suficiente. Podemos também usar dados sobre quais números OCLC representam edições da mesma obra, ou “clusters de edições”, para reduzir ainda mais o número de consultas. Só precisamos fazer uma consulta por dados de acervos de um membro de um cluster de edições, com o parâmetro \"todas as edições\" definido."
 
@@ -3156,7 +3152,6 @@ msgstr "Começamos fazendo o scrape do endpoint <code>search_editions</code> par
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Os clusters de edições que descobrimos nos permitiram diminuir significativamente o número de consultas de acervos, mas estavam incompletos. Precisávamos de uma nova maneira de deduplicar números OCLC que representavam a mesma obra."
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
 msgstr "Após explorar mais o scrape inicial do WorldCat, elaboramos um método baseado em ISBNs. É importante notar que um único registro WorldCat pode listar múltiplos ISBNs, e um único ISBN pode estar vinculado a múltiplos registros WorldCat com diferentes números OCLC. Às vezes, registros WorldCat com o mesmo ISBN representam obviamente livros diferentes (por título, autor, etc.). Para fazer sentido dessas informações duplicadas e sobrepostas, criamos um mapa de ISBN para números OCLC, então colapsamos todos os registros com o mesmo ISBN e títulos similares, determinados por similaridade Levenshtein de >80%%. Isso nos permitiu escolher um número OCLC para fazer o scrape para cada par ISBN-título. Reduzimos ainda mais a lista de informações de acervos para fazer o scrape com base nos clusters de edições descobertos anteriormente (números OCLC dentro do mesmo cluster de edições foram colapsados) e com base no campo \"outras versões\" que estava presente em alguns registros do scrape inicial do WorldCat. Começamos o scrape de acervos com uma lista de 70 milhões de registros, abaixo dos 170 milhões iniciais."
 
@@ -6082,7 +6077,7 @@ msgid "layout.index.banners.comics_fundraiser.text"
 msgstr "Estamos fazendo uma campanha para <a href=\"https://annas-blog.org/backed-up-the-worlds-largest-comics-shadow-lib.html\">fazer o backup</a> da maior shadow library de quadrinhos do mundo Obrigado pelo seu apoio! <a href=\"/donate\">Doar.</a> Se você não puder doar, considere nos apoiar falando para seus amigos e nos seguindo no <a href=\"https://www.reddit.com/r/Annas_Archive\">Reddit</a>, ou <a href=\"https://t.me/annasarchiveorg\">Telegram</a>."
 
 msgid "layout.index.header.tagline_new1"
-msgstr "📚&nbsp;A maior biblioteca verdadeiramente aberta da história da humanidade.s"
+msgstr "📚&nbsp;A maior biblioteca verdadeiramente aberta na história da humanidade."
 
 msgid "layout.index.header.recent_downloads"
 msgstr "Downloads recentes:"

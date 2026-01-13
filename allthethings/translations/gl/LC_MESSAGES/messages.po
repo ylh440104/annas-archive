@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-12 13:59+0000\n"
+"PO-Revision-Date: 2026-01-13 14:59+0000\n"
 "Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: gl\n"
@@ -3794,22 +3794,18 @@ msgstr "%(icon)s O Arquivo de Anna e Z-Library xestionan colaborativamente unha 
 msgid "page.datasets.sources.ia.metadata1"
 msgstr "%(icon)s Algúns metadatos dispoñibles a través de <a %(openlib)s>Open Library database dumps</a>, pero non cobren toda a colección de IA"
 
-#, fuzzy
 msgid "page.datasets.sources.ia.metadata2"
 msgstr "%(icon)s Non hai volcados de metadatos facilmente accesibles dispoñibles para toda a súa colección"
 
-#, fuzzy
 msgid "page.datasets.sources.ia.metadata3"
 msgstr "%(icon)s O Arquivo de Anna xestiona unha colección de <a %(ia)s>metadatos de IA</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.ia.files1"
 msgstr "%(icon)s Ficheiros só dispoñibles para préstamo de forma limitada, con varias restricións de acceso"
 
 msgid "page.datasets.sources.ia.files2"
 msgstr "%(icon)s O Arquivo de Anna xestiona unha colección de <a %(ia)s>ficheiros de IA</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.duxiu.metadata1"
 msgstr "%(icon)s Varias bases de datos de metadatos espalladas pola internet chinesa; aínda que a miúdo son bases de datos de pago"
 
@@ -3834,18 +3830,15 @@ msgstr "%(icon)s Varias fontes máis pequenas ou únicas. Animamos ás persoas a
 msgid "page.datasets.metadata_only_sources.title"
 msgstr "Fontes só de metadatos"
 
-#, fuzzy
 msgid "page.datasets.metadata_only_sources.text1"
 msgstr "Tamén enriquecemos a nosa colección con fontes só de metadatos, que podemos emparellar con ficheiros, por exemplo, usando números ISBN ou outros campos. A continuación, preséntase unha visión xeral desas fontes. De novo, algunhas destas fontes son completamente abertas, mentres que outras temos que raspalas."
 
 msgid "page.faq.metadata.inspiration"
 msgstr "A nosa inspiración para recoller metadatos é o obxectivo de Aaron Swartz de “unha páxina web para cada libro publicado”, para o cal creou <a %(a_openlib)s>Open Library</a>. Ese proxecto foi ben, pero a nosa posición única permítenos obter metadatos que eles non poden. Outra inspiración foi o noso desexo de saber <a %(a_blog)s>cantos libros hai no mundo</a>, para poder calcular cantos libros aínda temos que salvar."
 
-#, fuzzy
 msgid "page.datasets.metadata_only_sources.text2"
 msgstr "Teña en conta que na busca de metadatos, mostramos os rexistros orixinais. Non facemos ningunha fusión de rexistros."
 
-#, fuzzy
 msgid "page.datasets.sources.last_updated.header"
 msgstr "Última actualización"
 
@@ -3864,7 +3857,6 @@ msgstr "Base de datos unificada"
 msgid "page.datasets.unified_database.text1"
 msgstr "Combinamos todas as fontes anteriores nunha base de datos unificada que usamos para servir este sitio web. Esta base de datos unificada non está dispoñible directamente, pero como Anna’s Archive é totalmente de código aberto, pode ser bastante facilmente <a %(a_generated)s>xerada</a> ou <a %(a_downloaded)s>descargada</a> como bases de datos ElasticSearch e MariaDB. Os scripts desa páxina descargarán automaticamente todos os metadatos necesarios das fontes mencionadas anteriormente."
 
-#, fuzzy
 msgid "page.datasets.unified_database.text2"
 msgstr "Se desexa explorar os nosos datos antes de executar eses scripts localmente, pode consultar os nosos ficheiros JSON, que enlazan con outros ficheiros JSON. <a %(a_json)s>Este ficheiro</a> é un bo punto de partida."
 
@@ -3928,41 +3920,33 @@ msgstr "Estes rexistros están sendo referidos directamente do conxunto de datos
 msgid "page.datasets.ia.description3"
 msgstr "A colección consta de dúas partes. Necesitas ambas partes para obter todos os datos (excepto os torrents substituídos, que están tachados na páxina de torrents)."
 
-#, fuzzy
 msgid "page.datasets.ia.part1"
 msgstr "a nosa primeira versión, antes de estandarizarnos no formato <a %(a_aac)s>Contedores do Arquivo de Anna (AAC)</a>. Contén metadatos (como json e xml), pdfs (dos sistemas de préstamo dixital acsm e lcpdf) e miniaturas de portadas."
 
-#, fuzzy
 msgid "page.datasets.ia.part2"
 msgstr "novas versións incrementais, usando AAC. Só contén metadatos con marcas de tempo despois de 2023-01-01, xa que o resto xa está cuberto por \"ia\". Tamén todos os ficheiros pdf, esta vez dos sistemas de préstamo acsm e \"bookreader\" (o lector web de IA). A pesar de que o nome non é exactamente correcto, seguimos poboando ficheiros de bookreader na colección ia2_acsmpdf_files, xa que son mutuamente excluíntes."
 
-#, fuzzy
 msgid "page.datasets.common.main_website"
 msgstr "Sitio web principal %(source)s"
 
-#, fuzzy
 msgid "page.datasets.ia.ia_lending"
 msgstr "Biblioteca de Préstamo Dixital"
 
-#, fuzzy
 msgid "page.datasets.common.metadata_docs"
 msgstr "Documentación de metadatos (a maioría dos campos)"
 
 msgid "page.datasets.isbn_ranges.title"
 msgstr "Información do país do ISBN"
 
-#, fuzzy
 msgid "page.datasets.isbn_ranges.text1"
 msgstr "A Axencia Internacional do ISBN publica regularmente os rangos que asignou ás axencias nacionais do ISBN. A partir disto, podemos determinar a que país, rexión ou grupo de linguas pertence este ISBN. Actualmente usamos estes datos indirectamente, a través da biblioteca de Python <a %(a_isbnlib)s>isbnlib</a>."
 
 msgid "page.datasets.isbn_ranges.resources"
 msgstr "Recursos"
 
-#, fuzzy
 msgid "page.datasets.isbn_ranges.last_updated"
 msgstr "Última actualización: %(isbn_country_date)s (%(link)s)"
 
-#, fuzzy
 msgid "page.datasets.isbn_ranges.isbn_website"
 msgstr "Sitio web do ISBN"
 
@@ -3972,46 +3956,36 @@ msgstr "Metadatos"
 msgid "page.datasets.libgen_li.title"
 msgstr "Libgen.li"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description1"
 msgstr "Para a historia dos diferentes forks de Library Genesis, vexa a páxina de <a %(a_libgen_rs)s>Libgen.rs</a>."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description2"
 msgstr "O Libgen.li contén a maior parte do mesmo contido e metadatos que o Libgen.rs, pero ten algunhas coleccións adicionais, a saber, cómics, revistas e documentos estándar. Tamén integrou <a %(a_scihub)s>Sci-Hub</a> nos seus metadatos e motor de busca, que é o que usamos para a nosa base de datos."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description3"
 msgstr "Os metadatos desta biblioteca están dispoñibles gratuitamente <a %(a_libgen_li)s>en libgen.li</a>. Non obstante, este servidor é lento e non admite a reanudación de conexións interrompidas. Os mesmos ficheiros tamén están dispoñibles nun <a %(a_ftp)s>servidor FTP</a>, que funciona mellor."
 
 msgid "page.datasets.libgen_li.description4.torrents"
 msgstr "Os torrents están dispoñibles para a maioría do contido adicional, especialmente os torrents para cómics, revistas e documentos estándar foron lanzados en colaboración co Arquivo de Anna."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description4.fiction_torrents"
 msgstr "A colección de ficción ten os seus propios torrents (divergentes de <a %(a_href)s>Libgen.rs</a>) a partir de %(start)s."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description4.fiction_rus"
 msgstr "Segundo o administrador de Libgen.li, a colección “fiction_rus” (ficción rusa) debería estar cuberta por torrents lanzados regularmente desde <a %(a_booktracker)s>booktracker.org</a>, especialmente os torrents de <a %(a_flibusta)s>flibusta</a> e <a %(a_librusec)s>lib.rus.ec</a> (que espellamos <a %(a_torrents)s>aquí</a>, aínda que aínda non establecemos que torrents corresponden a que arquivos)."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description4.stats"
 msgstr "As estatísticas de todas as coleccións pódense atopar <a %(a_href)s>no sitio web de libgen</a>."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description4.1"
 msgstr "A non ficción tamén parece terse desviado, pero sen novos torrents. Parece que isto sucedeu desde principios de 2022, aínda que non o verificamos."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description4.omissions"
 msgstr "Certos rangos sen torrents (como os rangos de ficción f_3463000 a f_4260000) probablemente sexan arquivos de Z-Library (ou outros duplicados), aínda que quizais queiramos facer algunha deduplicación e crear torrents para arquivos únicos de lgli nestes rangos."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description5"
 msgstr "Teña en conta que os arquivos torrent que se refiren a “libgen.is” son explicitamente espellos de <a %(a_libgen)s>Libgen.rs</a> (“.is” é un dominio diferente usado por Libgen.rs)."
 
-#, fuzzy
 msgid "page.datasets.libgen_li.description6"
 msgstr "Un recurso útil para usar os metadatos é <a %(a_href)s>esta páxina</a>."
 
@@ -4024,7 +3998,6 @@ msgstr "Torrents de cómics no Arquivo de Anna"
 msgid "page.datasets.libgen_li.magazines_torrents"
 msgstr "Torrents de revistas no Arquivo de Anna"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.standarts_torrents"
 msgstr "Torrents de documentos estándar no Arquivo de Anna"
 
@@ -4037,270 +4010,204 @@ msgstr "Metadatos"
 msgid "page.datasets.libgen_li.link_metadata_ftp"
 msgstr "Metadatos vía FTP"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.metadata_structure"
 msgstr "Información do campo de metadatos"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.mirrors"
 msgstr "Espello doutros torrents (e torrents únicos de ficción e cómics)"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.forum"
 msgstr "Foro de discusión"
 
-#, fuzzy
 msgid "page.datasets.libgen_li.comics_announcement"
 msgstr "A nosa publicación no blog sobre o lanzamento dos cómics"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.title"
 msgstr "Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story"
 msgstr "A breve historia das diferentes bifurcacións de Library Genesis (ou “Libgen”) é que co paso do tempo, as diferentes persoas involucradas en Library Genesis tiveron desacordos e seguiron camiños separados."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.dot_fun"
 msgstr "A versión “.fun” foi creada polo fundador orixinal. Está sendo renovada a favor dunha nova versión máis distribuída."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.dot_rs"
 msgstr "A versión “.rs” ten datos moi similares e publica a súa colección en torrents masivos de forma consistente. Está aproximadamente dividida nunha sección de “ficción” e outra de “non ficción”."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.rus_dot_ec"
 msgstr "Orixinalmente en “http://gen.lib.rus.ec”."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.dot_li"
 msgstr "A <a %(a_li)s>versión “.li”</a> ten unha colección masiva de cómics, así como doutro contido, que aínda non está dispoñible para descarga masiva a través de torrents. Ten unha colección de torrents separada de libros de ficción, e contén os metadatos de <a %(a_scihub)s>Sci-Hub</a> na súa base de datos."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.dontexist"
 msgstr "Segundo esta <a %(a_mhut)s>publicación no foro</a>, Libgen.li foi orixinalmente aloxado en “http://free-books.dontexist.com”."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.story.zlib"
 msgstr "<a %(a_zlib)s>Z-Library</a> nalgún sentido tamén é unha bifurcación de Library Genesis, aínda que usaron un nome diferente para o seu proxecto."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.description.about"
 msgstr "Esta páxina trata sobre a versión “.rs”. É coñecida por publicar consistentemente tanto os seus metadatos como o contido completo do seu catálogo de libros. A súa colección de libros está dividida entre unha parte de ficción e outra de non ficción."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.description.metadata"
 msgstr "Un recurso útil para usar os metadatos é <a %(a_metadata)s>esta páxina</a> (bloquea rangos de IP, pode ser necesario un VPN)."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.description.new_torrents"
 msgstr "A partir de 2024-03, novos torrents están a ser publicados neste <a %(a_href)s>fío do foro</a> (bloquea rangos de IP, pode ser necesario un VPN)."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.nonfiction_torrents"
 msgstr "Torrents de non ficción en Anna’s Archive"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.fiction_torrents"
 msgstr "Torrents de ficción en Anna’s Archive"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_metadata"
 msgstr "Metadatos de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_metadata_fields"
 msgstr "Información dos campos de metadatos de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_nonfiction"
 msgstr "Torrents de non ficción de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_fiction"
 msgstr "Torrents de ficción de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.link_forum"
 msgstr "Foro de discusión de Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.aa_covers"
 msgstr "Torrents de Anna’s Archive (portadas de libros)"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.covers_announcement"
 msgstr "O noso blog sobre o lanzamento das portadas de libros"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.about"
 msgstr "Library Genesis é coñecido por xa facer xenerosamente os seus datos dispoñibles en masa a través de torrents. A nosa colección de Libgen consiste en datos auxiliares que non liberan directamente, en colaboración con eles. Moitas grazas a todos os implicados en Library Genesis por traballar connosco!"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.title"
 msgstr "Lanzamento 1 (%(date)s)"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.intro"
 msgstr "Este <a %(blog_post)s>primeiro lanzamento</a> é bastante pequeno: uns 300GB de portadas de libros do fork de Libgen.rs, tanto de ficción como de non ficción. Están organizados do mesmo xeito que aparecen en libgen.rs, por exemplo:"
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.nonfiction"
 msgstr "%(example)s para un libro de non ficción."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.fiction"
 msgstr "%(example)s para un libro de ficción."
 
-#, fuzzy
 msgid "page.datasets.libgen_rs.release1.outro"
 msgstr "Igual que coa colección de Z-Library, puxémolos todos nun gran ficheiro .tar, que se pode montar usando <a %(a_ratarmount)s>ratarmount</a> se queres servir os ficheiros directamente."
 
-#, fuzzy
 msgid "page.datasets.worldcat.title"
 msgstr "OCLC (WorldCat)"
 
-#, fuzzy
 msgid "page.datasets.worldcat.description"
 msgstr "<a %(a_worldcat)s>WorldCat</a> é unha base de datos propietaria da organización sen ánimo de lucro <a %(a_oclc)s>OCLC</a>, que agrega rexistros de metadatos de bibliotecas de todo o mundo. Probablemente sexa a maior colección de metadatos de bibliotecas do mundo."
 
-#, fuzzy
 msgid "page.datasets.worldcat.description2.label"
 msgstr "Outubro de 2023, lanzamento inicial:"
 
-#, fuzzy
 msgid "page.datasets.worldcat.description2"
 msgstr "En outubro de 2023 <a %(a_scrape)s>publicamos</a> unha extracción completa da base de datos de OCLC (WorldCat), no <a %(a_aac)s>formato de Contedores de Anna’s Archive</a>."
 
-#, fuzzy
 msgid "page.datasets.worldcat.torrents"
 msgstr "Torrents por Anna’s Archive"
 
-#, fuzzy
 msgid "page.datasets.worldcat.blog_announcement"
 msgstr "A nosa publicación no blog sobre estes datos"
 
-#, fuzzy
 msgid "page.datasets.openlib.title"
 msgstr "Open Library"
 
-#, fuzzy
 msgid "page.datasets.openlib.description"
 msgstr "Open Library é un proxecto de código aberto do Internet Archive para catalogar todos os libros do mundo. Ten unha das maiores operacións de escaneo de libros do mundo, e ten moitos libros dispoñibles para préstamo dixital. O seu catálogo de metadatos de libros está dispoñible para descarga gratuíta, e está incluído en Anna’s Archive (aínda que actualmente non está na busca, excepto se buscas explicitamente un ID de Open Library)."
 
-#, fuzzy
 msgid "page.datesets.openlib.link_metadata"
 msgstr "Metadatos"
 
-#, fuzzy
 msgid "page.datasets.isbndb.release1.title"
 msgstr "Lanzamento 1 (2022-10-31)"
 
-#, fuzzy
 msgid "page.datasets.isbndb.release1.text1"
 msgstr "Este é un volcado de moitas chamadas a isbndb.com durante setembro de 2022. Tentamos cubrir todos os rangos de ISBN. Son aproximadamente 30,9 millóns de rexistros. No seu sitio web afirman que realmente teñen 32,6 millóns de rexistros, polo que poderiamos ter perdido algúns, ou <em>eles</em> poderían estar facendo algo mal."
 
-#, fuzzy
 msgid "page.datasets.isbndb.release1.text2"
 msgstr "As respostas JSON son practicamente crúas do seu servidor. Un problema de calidade de datos que notamos é que para os números ISBN-13 que comezan cun prefixo diferente a “978-”, aínda inclúen un campo “isbn” que simplemente é o número ISBN-13 cos tres primeiros números cortados (e o díxito de verificación recalculado). Isto obviamente está mal, pero así parece que o fan, polo que non o alteramos."
 
-#, fuzzy
 msgid "page.datasets.isbndb.release1.text3"
 msgstr "Outro problema potencial que pode atopar é o feito de que o campo “isbn13” ten duplicados, polo que non pode usalo como clave primaria nunha base de datos. Os campos combinados “isbn13”+“isbn” parecen ser únicos."
 
-#, fuzzy
 msgid "page.datasets.scihub.title"
 msgstr "Sci-Hub"
 
-#, fuzzy
 msgid "page.datasets.scihub.description1"
 msgstr "Para obter información sobre Sci-Hub, consulte o seu <a %(a_scihub)s>sitio web oficial</a>, a súa <a %(a_wikipedia)s>páxina de Wikipedia</a> e esta <a %(a_radiolab)s>entrevista en podcast</a>."
 
-#, fuzzy
 msgid "page.datasets.scihub.description2"
 msgstr "Teña en conta que Sci-Hub foi <a %(a_reddit)s>conxelado desde 2021</a>. Xa fora conxelado antes, pero en 2021 engadíronse uns poucos millóns de artigos. Aínda así, engádense algúns artigos limitados ás coleccións “scimag” de Libgen, aínda que non o suficiente como para xustificar novos torrents masivos."
 
-#, fuzzy
 msgid "page.datasets.scihub.description3"
 msgstr "Usamos os metadatos de Sci-Hub proporcionados por <a %(a_libgen_li)s>Libgen.li</a> na súa colección “scimag”. Tamén usamos o conxunto de datos <a %(a_dois)s>dois-2022-02-12.7z</a>."
 
-#, fuzzy
 msgid "page.datasets.scihub.description4"
 msgstr "Teña en conta que os torrents “smarch” están <a %(a_smarch)s>obsoletos</a> e, polo tanto, non están incluídos na nosa lista de torrents."
 
-#, fuzzy
 msgid "page.datasets.scihub.aa_torrents"
 msgstr "Torrents en Anna’s Archive"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_metadata"
 msgstr "Metadatos e torrents"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_libgen_rs_torrents"
 msgstr "Torrents en Libgen.rs"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_libgen_li_torrents"
 msgstr "Torrents en Libgen.li"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_paused"
 msgstr "Actualizacións en Reddit"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_wikipedia"
 msgstr "Páxina de Wikipedia"
 
-#, fuzzy
 msgid "page.datasets.scihub.link_podcast"
 msgstr "Entrevista en podcast"
 
-#, fuzzy
 msgid "page.datasets.upload.title"
 msgstr "Subidas ao Arquivo de Anna"
 
-#, fuzzy
 msgid "page.datasets.upload.overview"
 msgstr "Visión xeral da <a %(a1)s>páxina de datasets</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.description"
 msgstr "Varias fontes máis pequenas ou únicas. Animamos ás persoas a subir primeiro a outras bibliotecas sombra, pero ás veces as persoas teñen coleccións que son demasiado grandes para que outros as clasifiquen, aínda que non o suficientemente grandes como para merecer a súa propia categoría."
 
-#, fuzzy
 msgid "page.datasets.upload.subcollections"
 msgstr "A colección de \"subidas\" está dividida en subcoleccións máis pequenas, que están indicadas nos AACIDs e nos nomes dos torrents. Todas as subcoleccións foron primeiro deduplicadas contra a colección principal, aínda que os ficheiros JSON de metadatos \"upload_records\" aínda conteñen moitas referencias aos ficheiros orixinais. Os ficheiros non relacionados con libros tamén foron eliminados da maioría das subcoleccións, e normalmente <em>non</em> están anotados no JSON de \"upload_records\"."
 
 msgid "page.datasets.upload.subsubcollections"
 msgstr "Moitas subcoleccións están compostas elas mesmas por sub-subcoleccións (por exemplo, procedentes de diferentes fontes orixinais), que se representan como directorios nos campos <q>filepath</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.subs.heading"
-msgstr "As subcoleccións son:"
+msgstr "As sub-coleccións son:"
 
-#, fuzzy
 msgid "page.datasets.upload.subs.subcollection"
 msgstr "Subcolección"
 
-#, fuzzy
 msgid "page.datasets.upload.subs.notes"
 msgstr "Notas"
 
-#, fuzzy
 msgid "page.datasets.upload.action.browse"
 msgstr "navegar"
 
-#, fuzzy
 msgid "page.datasets.upload.action.search"
 msgstr "buscar"
 
-#, fuzzy
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "De <a %(a_href)s>aaaaarg.fail</a>. Parece estar bastante completo. Do noso voluntario “cgiym”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.acm"
 msgstr "Dun <a %(a_href)s><q>ACM Digital Library 2020</q></a> torrent. Ten unha alta superposición coas coleccións de artigos existentes, pero moi poucos coincidencias de MD5, polo que decidimos mantelo completamente."
 
@@ -4312,33 +4219,27 @@ msgstr "Raspado de <q>iRead eBooks</q> (= foneticamente <q>ai rit i-books</q>; a
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Dunha colección <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Parte da fonte orixinal, parte de the-eye.eu, parte doutros espellos."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Dun sitio web privado de torrents de libros, <a %(a_href)s>Bibliotik</a> (a miúdo referido como “Bib”), dos cales os libros foron agrupados en torrents por nome (A.torrent, B.torrent) e distribuídos a través de the-eye.eu."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Do noso voluntario \"bpb9v\". Para máis información sobre <a %(a_href)s>CADAL</a>, vexa as notas na nosa <a %(a_duxiu)s>páxina de datos de DuXiu</a>."
 
 msgid "page.datasets.upload.source.bpb9v_direct"
 msgstr "Máis do noso voluntario <q>bpb9v</q>, principalmente ficheiros de DuXiu, así como unha carpeta <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar é a empresa detrás de DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Este sitio non é accesible agora, porque alguén (probablemente vendedores de libros) raspou demasiados datos nun curto espazo de tempo. Hai uns 80.000 ficheiros PDF e 4.000 epub (e algúns mobi). Todos os ficheiros PDF están no sitio oficial e por iso non son accesibles agora. Pero os ficheiros epub están almacenados no servidor de Aliyun. Están todos subidos.” “SuperStar Journals(超星期刊): Estes xornais pódense ler en ligazóns como https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e o ficheiro PDF orixinal pódese descargar en https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. . ZYJC é a abreviatura de 中国中医基础医学杂志 (en pinyin). 220101 significa o número 1 de 2022.”"
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Do noso voluntario \"cgiym\", textos chineses de varias fontes (representados como subdirectorios), incluíndo de <a %(a_href)s>China Machine Press</a> (un importante editor chinés)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Coleccións non chinesas (representadas como subdirectorios) do noso voluntario <q>cgiym</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Raspado de libros sobre arquitectura chinesa, por voluntario <q>cm</q>: <q>Conseguino explotando unha vulnerabilidade de rede na editorial, pero esa fenda xa foi pechada</q>. Corresponde ao metadata de <q>chinese_architecture</q> en <a %(a1)s><q>Outros raspados de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Libros da editorial académica <a %(a_href)s>De Gruyter</a>, recollidos de algúns grandes torrents."
 
-#, fuzzy
 msgid "page.datasets.upload.source.docer"
 msgstr "Raspado de <a %(a_href)s>docer.pl</a>, un sitio web polaco de intercambio de arquivos centrado en libros e outros traballos escritos. Raspado a finais de 2023 polo voluntario “p”. Non temos bos metadatos do sitio web orixinal (nin sequera extensións de arquivo), pero filtramos arquivos semellantes a libros e a miúdo puidemos extraer metadatos dos propios arquivos."
 
@@ -4436,7 +4337,6 @@ msgstr "Raspado de Z-Library"
 msgid "page.datasets.zlib.description.intro"
 msgstr "Z-Library ten as súas raíces na comunidade de <a %(a_href)s>Library Genesis</a>, e orixinalmente comezou coas súas datos. Desde entón, profesionalizouse considerablemente, e ten unha interface moito máis moderna. Por iso, son capaces de obter moitas máis doazóns, tanto monetarias para seguir mellorando o seu sitio web, como doazóns de novos libros. Acumularon unha gran colección ademais de Library Genesis."
 
-#, fuzzy
 msgid "page.datasets.zlib.description.allegations.title"
 msgstr "Actualización de febreiro de 2023."
 
@@ -4508,7 +4408,6 @@ msgstr "Dado que Library Genesis xa está preservada con torrents públicos e es
 msgid "page.datasets.zlib.historical.release1.description3"
 msgstr "A colección consta de dúas partes: un volcado MySQL “.sql.gz” dos metadatos, e os 72 ficheiros torrent de arredor de 50-100GB cada un. Os metadatos conteñen os datos informados polo sitio web de Z-Library (título, autor, descrición, tipo de ficheiro), así como o tamaño real do ficheiro e o md5sum que observamos, xa que ás veces estes non coinciden. Parece haber rangos de ficheiros para os que a propia Z-Library ten metadatos incorrectos. Tamén poderiamos ter descargado ficheiros incorrectamente nalgúns casos illados, que intentaremos detectar e corrixir no futuro."
 
-#, fuzzy
 msgid "page.datasets.zlib.historical.release1.description4"
 msgstr "Os grandes ficheiros torrent conteñen os datos reais dos libros, co ID de Z-Library como nome do ficheiro. As extensións dos ficheiros pódense reconstruír usando o volcado de metadatos."
 
@@ -4516,7 +4415,6 @@ msgstr "Os grandes ficheiros torrent conteñen os datos reais dos libros, co ID 
 msgid "page.datasets.zlib.historical.release1.description5"
 msgstr "A colección é unha mestura de contido de non ficción e ficción (non separado como en Library Genesis). A calidade tamén varía moito."
 
-#, fuzzy
 msgid "page.datasets.zlib.historical.release1.description6"
 msgstr "Esta primeira versión xa está completamente dispoñible. Teña en conta que os ficheiros torrent só están dispoñibles a través do noso espello Tor."
 

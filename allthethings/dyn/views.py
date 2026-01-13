@@ -35,7 +35,7 @@ dyn = Blueprint("dyn", __name__, template_folder="templates")
 @dyn.get("/dyn/translations/")
 @allthethings.utils.no_cache()
 def language_codes():
-    return orjson.dumps({ "translations": sorted(str(t) for t in allthethings.utils.list_translations()) })
+    return orjson.dumps({ "translations": sorted(set(allthethings.utils.get_domain_lang_code(locale) for locale in allthethings.utils.list_translations().values())) })
 
 
 @dyn.get("/dyn/up/")

@@ -1,20 +1,41 @@
 #!/usr/bin/env python3
 
 import argparse
-import pathlib
 import time
-import urllib.parse
+from dataclasses import dataclass
+from pathlib import Path
 
-import requests
+import httpx
 from tqdm import tqdm
 
-def main():
+client = httpx.Client(timeout=10)
 
+
+@dataclass(slots=True, frozen=True)
+class Target:
+    locale: str
+    pathname: str
+    follow_redirects: bool = False
+    root: Path = Path(".")
+
+    @property
+    def url(self) -> str:
+        if self.locale == "en":
+            return f"http://localtest.me:8000{self.pathname}"
+        else:
+            return f"http://{self.locale}.localtest.me:8000{self.pathname}"
+
+    @property
+    def filepath(self) -> Path:
+        return self.root / f"{self.locale}{self.pathname.replace('/', '⫻').replace(':', '¦')}"
+
+
+def main():
     print("waiting for the server to start")
     count = 0
 
     while True:
-        response = requests.get('http://localtest.me:8000/dyn/up/databases/')
+        response = client.get("http://localtest.me:8000/dyn/up/databases/")
         try:
             response.raise_for_status()
             break
@@ -26,7 +47,7 @@ def main():
 
     print("running the smoke test")
 
-    pages=[
+    pages = [
         # homepage
         "/",
         # search tabs
@@ -47,7 +68,7 @@ def main():
         "/md5/74f3b80bbb292475043d13f21e5f5059",
         "/slow_download/74f3b80bbb292475043d13f21e5f5059/0/0",
         "/nexusstc_download/1040wjyuo9pwa31p5uquwt0wx",
-        "/scidb/10.1145/1543135.1542528", # test pdf doi
+        "/scidb/10.1145/1543135.1542528/",  # test pdf doi
         # the donation pages
         "/donate",
         "/donate?tier=2&method=amazon",
@@ -70,15 +91,17 @@ def main():
         # the data set pages
         "/datasets",
         "/datasets/duxiu",
+        "/datasets/gbooks",
+        "/datasets/hathi",
         "/datasets/ia",
-        "/datasets/isbndb",
+        # "/datasets/isbn_ranges",  # disabled in site logic
         "/datasets/lgli",
         "/datasets/lgrs",
         "/datasets/magzdb",
-        "/datasets/edsebk",
         "/datasets/nexusstc",
         "/datasets/oclc",
         "/datasets/ol",
+        "/datasets/other_metadata",
         "/datasets/scihub",
         "/datasets/upload",
         "/datasets/zlib",
@@ -86,7 +109,7 @@ def main():
         "/codes?prefix_b64=",
         "/codes?prefix_b64=YWFjaWQ6",
         # the blog
-        "/blog",
+        "/blog/",
         "/blog/critical-window.html",
         # the api
         # "/dyn/api/fast_download.json", # TODO
@@ -102,6 +125,9 @@ def main():
     # take the translations from the command line arguments
     parser = argparse.ArgumentParser()
     parser.add_argument("translation", nargs="*")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="print the URLs to be tested without actually testing them"
+    )
     args = parser.parse_args()
 
     translations = args.translation
@@ -109,31 +135,37 @@ def main():
     # if no translations were provided, get them from the server
     if not translations:
         print("no translations provided; reading from server")
-        response = requests.get("http://localtest.me:8000/dyn/translations/")
+        response = client.get("http://localtest.me:8000/dyn/translations/")
         response.raise_for_status()
-        translations = response.json()['translations']
+        translations = response.json()["translations"]
 
     print(f"testing {len(translations)} translations: {', '.join(translations)}")
 
-    to_test = [
-        (f"http://{translation}.localtest.me:8000{page}", urllib.parse.quote_plus(f"{translation}--{page}.html"))
-        for translation in translations
-        for page in pages
+    root = Path("./check-translations-output")
+
+    to_test: list[Target] = [
+        Target(locale=translation, pathname=page, root=root) for translation in translations for page in pages
     ]
 
-    for url, filename in tqdm(to_test, bar_format='{l_bar}{bar}{r_bar} {eta}'):
-        filepath = pathlib.Path(filename)
-        response = requests.get(url)
+    if args.dry_run:
+        print("dry run; the following URLs would be tested:")
+        for target in to_test:
+            print(f"{target.url} -> ./{target.filepath}")
+        return
+
+    for target in tqdm(to_test, bar_format="{l_bar}{bar}{r_bar} {eta}"):
+        response = client.get(target.url, follow_redirects=target.follow_redirects)
         try:
             response.raise_for_status()
-            filepath.unlink(missing_ok=True)
+            target.filepath.unlink(missing_ok=True)
         except Exception:
-            print(f"! failed to load {url}")
-            filepath.write_bytes(response.content)
-            print(f"! output was saved to ./{filepath}")
+            print(f"! failed to load {target.url}")
+            target.filepath.parent.mkdir(parents=True, exist_ok=True)
+            target.filepath.write_bytes(response.content)
+            print(f"! output was saved to ./{target.filepath}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:

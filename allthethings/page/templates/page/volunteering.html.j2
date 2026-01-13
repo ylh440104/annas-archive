@@ -1,0 +1,104 @@
+{% import "macros/shared_links.j2" as a %}
+{% extends "layouts/index.html" %}
+
+{% block title %}{{ gettext('page.volunteering.title') }}{% endblock %}
+
+{% block body %}
+  <h2 class="mt-4 mb-4 text-3xl font-bold" t-msgid="page.volunteering.title">Volunteering & Bounties</h2>
+
+  <p class="mb-4" t-msgid="page.volunteering.intro.text1">
+    Anna’s Archive relies on volunteers like you. We welcome all commitment levels, and have two main categories of help we’re looking for:
+  </p>
+
+  <ul class="list-inside mb-4">
+    <li class="list-disc" t-msgid="page.volunteering.intro.light"><strong>Light volunteering work:</strong> if you can only spare a few hours here and there, there are still plenty of ways you can help out. We reward consistent volunteers with <strong>🤝 memberships to Anna’s Archive</strong>.<t-placeholder t-key="label"></t-placeholder><t-placeholder t-key="bold"></t-placeholder></li>
+    <li class="list-disc" t-msgid="page.volunteering.intro.heavy"><strong>Heavy volunteering work (USD$50-USD$5,000 bounties):</strong> if you’re able to dedicate lots of time and/or resources to our mission, we’d love to work more closely with you. Eventually you can join the inner team. Though we have a tight budget, we’re able to award <strong>💰 monetary bounties</strong> for the most intense work.<t-placeholder t-key="label"></t-placeholder><t-placeholder t-key="bold"></t-placeholder></li>
+  </ul>
+
+  <p class="mb-4" t-msgid="page.volunteering.intro.text2">
+    If you’re unable to volunteer your time, you can still help us a lot by <a href="/donate" t-key="a_donate">donating money</a>, <a href="/torrents" t-key="a_torrents">seeding our torrents</a>, <a href="/faq#upload" t-key="a_uploading">uploading books</a>, or <a href="/faq#help" t-key="a_help">telling your friends about Anna’s Archive</a>.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.intro.text3">
+    <strong>Companies:</strong> we offer high-speed direct access to our collections in exchange for enterprise-level donation or exchange for new collections (e.g. new scans, OCR’ed datasets, enriching our data). <a href="/contact" t-key="a_contact">Contact us</a> if this is you. See also our <a href="/llm" t-key="a_llm">LLM page</a>.
+    <t-placeholder t-key="bold"></t-placeholder>
+  </p>
+
+  <h3 class="group mt-8 mb-1 text-xl font-bold" id="light"><span t-msgid="page.volunteering.section.light.heading">Light volunteering</span> <a href="#light" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.light.matrix">
+    <!-- {{ gettext('page.volunteering.section.light.text1', a_telegram=(a.telegram_volunteers|xmlattr)) }} -->
+    We now also have a synced Matrix channel at <t-expr t-key="matrix">{{ a.matrix_link }}</t-expr>.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.light.text2">
+    As a token of appreciation, we typically give out 6 months of “Lucky Librarian” for basic milestones, and more for continued volunteering work. All milestones require high quality work — sloppy work hurts us more than it helps and we’ll reject it. Please <a href="/contact" t-key="a_contact">email us</a> when you reach a milestone.
+  </p>
+
+  <table class="mb-4 w-full">
+    <tr class="even:bg-[#f2f2f2]">
+      <th class="align-bottom px-4 py-1 w-[60%]" t-msgid="page.volunteering.table.header.task">Task</th>
+      <th class="align-bottom px-4 py-1 " t-msgid="page.volunteering.table.header.milestone">Milestone</th>
+    </tr>
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4" t-msgid="page.volunteering.table.spread_the_word.task.alt1">Spreading the word of Anna’s Archive. For example, by recommending books on AA, linking to our blog posts, or generally directing people to our website.</td>
+      <td class="p-4" t-msgid="page.volunteering.table.spread_the_word.task.referral">Use our new <a href="/account/referrals">referral system (beta)</a> to earn 20% of donations as bounties (after fees). <span class="hidden" translatable><span t-msgid="page.volunteering.table.spread_the_word.milestone_count"><t-expr t-key="links">30</t-expr> links or screenshots.</span> <span t-msgid="page.volunteering.table.spread_the_word.milestone.let_them_know">These should show you letting someone know about Anna’s Archive, and them thanking you.</span></span></td>
+    </tr>
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4" t-msgid="page.volunteering.table.open_library.task">Improve metadata by <a href="/metadata" t-key="a_metadata">linking</a> with Open Library. <span t-msgid="page.volunteering.table.open_library.random_metadata">You can use the <a href="/activity?filter=metadata&randomize=true" t-key="a_list">list of random metadata issues</a> as a starting point.</span> <span t-msgid="page.volunteering.table.open_library.leave_comment">Make sure to leave a comment on issues you fix, so others won’t duplicate your work.</span></td>
+      <td class="p-4" t-msgid="page.volunteering.table.open_library.milestone_count"><t-expr t-key="links">30</t-expr> links of records you improved.</td>
+    </tr>
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4" t-msgid="page.volunteering.table.translate.task"><a href="https://translate.annas-archive.li/" t-key="a_translate">Translating</a> the website.</td>
+      <td class="p-4" t-msgid="page.volunteering.table.translate.milestone">Fully translate a language (if it wasn’t close to completion already.)</td>
+    </tr>
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4"><a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/250" rel="noopener noreferrer" target="_blank" t-msgid="page.volunteering.table.wikipedia.task">Improve the Wikipedia page for Anna’s Archive in your language. Include information from AA’s Wikipedia page in other languages, and from our website and blog. Add references to AA on other relevant pages.</a></td>
+      <td class="p-4" t-msgid="page.volunteering.table.wikipedia.milestone">Link to edit history showing you made significant contributions.</td>
+    </tr>
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4" t-msgid="page.volunteering.table.fulfill_requests.task">Fulfilling book (or paper, etc) requests on the Z-Library or the Library Genesis forums. We don’t have our own book request system, but we mirror those libraries, so making them better makes Anna’s Archive better too.</td>
+      <td class="p-4"><span t-msgid="page.volunteering.table.fulfill_requests.milestone_count"><t-expr t-key="links">10</t-expr> links or screenshots of requests you fulfilled.</span> <!--TODO:TRANSLATE--><strong t-msgid="page.volunteering.table.fulfill_requests.milestone_count.note">IMPORTANT: books already present in Anna’s Archive do not qualify.</strong></td>
+    </tr>
+    <!-- TODO: fixing file or formatting issues? -->
+    <tr class="even:bg-[#f2f2f2]">
+      <td class="p-4" t-msgid="page.volunteering.table.misc.task2">Small tasks posted in our volunteer chat group.</td>
+      <td class="p-4" t-msgid="page.volunteering.table.misc.milestone">Depends on the task.</td>
+    </tr>
+  </table>
+
+  <h3 class="group mt-8 mb-1 text-xl font-bold" id="bounties"><span t-msgid="page.volunteering.section.bounties.heading">Bounties</span> <a href="#bounties" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text1">
+    We’re always looking for people with solid programming or offensive security skills to get involved. You can make a serious dent in preserving humanity’s legacy.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text2">
+    As a thank you, we give away membership for solid contributions. As a huge thank you, we give away monetary bounties for particularly important and difficult tasks. This shouldn’t be viewed as a replacement for a job, but it is an extra incentive and can help with incurred costs.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text3">
+    Most of our code is open source, and we’ll ask that of your code as well when awarding the bounty. There are some exceptions which we can discuss on an individual basis.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text4">
+    Bounties are awarded to the first person to complete a task. Feel free to comment on a bounty ticket to let others know you’re working on something, so others can hold off or contact you to team up. But be aware that others are still free to work on it also and try to beat you to it. However, we do not award bounties for sloppy work. If two high quality submissions are made close to each other (within a day or two), we might choose to award bounties to both, at our discretion, for example 100% for the fist submission and 50% for the second submission (so 150% total).
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text5">
+    For the larger bounties (especially scraping bounties), please contact us when you’ve completed ~5% of it, and you’re confident that your method will scale to the full milestone. You will have to share your method with us so we can give feedback. Also, this way we can decide what to do if there are multiple people getting close to a bounty, such as potentially awarding it to multiple people, encouraging people to team up, etc.
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text6">
+    WARNING: the high-bounty tasks are <strong>difficult</strong> — it might be wise to start with easier ones.
+    <t-placeholder t-key="bold"></t-placeholder>
+  </p>
+
+  <p class="mb-4" t-msgid="page.volunteering.section.bounties.text7">
+    Go to our <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/" t-key="a_gitlab">Gitlab issues list</a> and sort by “Label priority”. This shows roughly the order of tasks we care about. Tasks without explicit bounties are still eligible for membership, especially those marked “Accepted” and “Anna’s favorite”. You might want to start with a “Starter project”.
+  </p>
+
+  <div class="overflow-hidden h-[2500px]">
+    <iframe credentialless scrolling="no" allow="vertical-scroll 'none'" sandbox="allow-scripts allow-same-origin" class="mt-[-150px] h-[calc(2500px+150px)] w-full overflow-hidden pointer-events-none" src="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/?sort=label_priority&state=opened&label_name%5B%5D=2-Bounty&first_page_size=100"></iframe>
+  </div>
+{% endblock %}

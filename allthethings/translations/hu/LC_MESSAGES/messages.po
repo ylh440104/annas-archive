@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"PO-Revision-Date: 2026-01-13 23:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: hu\n"
@@ -40,7 +40,6 @@ msgstr "Szerzői jogi igény"
 msgid "common.md5_report_type_mapping.other"
 msgstr "Más"
 
-#, fuzzy
 msgid "common.membership.tier_name.bonus"
 msgstr "Bónusz letöltések"
 
@@ -65,7 +64,6 @@ msgstr "%(amount)s (%(amount_usd)s) összesen"
 msgid "common.membership.format_currency.amount_with_usd"
 msgstr "%(amount)s (%(amount_usd)s)"
 
-#, fuzzy
 msgid "common.donation.membership_bonus_parens"
 msgstr " (+%(num)s bónusz)"
 
@@ -84,7 +82,6 @@ msgstr "lejárt"
 msgid "common.donation.order_processing_status_labels.4"
 msgstr "várakozás Anna jóváhagyására"
 
-#, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "érvénytelen"
 
@@ -99,11 +96,10 @@ msgid "page.donate.header.existing_unpaid_donation_view_all"
 msgstr "<a %(a_all_donations)s>Az összes adományom megtekintése</a>"
 
 msgid "page.donate.header.text1"
-msgstr "Anna Archívuma egy nonprofit, nyílt forrású, nyílt adatú projekt. Adományozással és taggá válással támogathatod működésünket és fejlesztésünket. Minden tagunknak: köszönjük, hogy fenntartatok minket! ❤️"
+msgstr "Anna Archívuma egy nonprofit, nyílt forráskódú, nyílt hozzáférésű adatokkal operáló projekt. Adományozással és taggá válással támogathatod működésünket és fejlődésünket. Minden tagunknak köszönjük, hogy fenntartatok minket! ❤️"
 
-#, fuzzy
 msgid "page.donate.header.text2"
-msgstr "További információkért tekintse meg az <a %(a_donate)s>Adományozás GYIK</a> oldalt."
+msgstr "További információkért tekintse meg a <a %(a_donate)s>Támogatás GYIK</a> oldalt."
 
 #, fuzzy
 msgid "page.donate.refer.text1"
@@ -113,9 +109,8 @@ msgstr "További letöltésekhez <a %(a_refer)s>ajánlja barátait</a>!"
 msgid "page.donate.bonus_downloads.main"
 msgstr "Ön %(percentage)s%% bónusz gyors letöltést kap, mert a %(profile_link)s felhasználó ajánlotta."
 
-#, fuzzy
 msgid "page.donate.bonus_downloads.period"
-msgstr "Ez az egész tagsági időszakra vonatkozik."
+msgstr "Ez a tagsági időszak teljes időtartamára vonatkozik."
 
 msgid "page.donate.perks.fast_downloads"
 msgstr "%(number)s gyors letöltés naponta"
@@ -7863,3 +7858,11 @@ msgstr "- Önkéntes „M” az Anna Archívuma csapatából"
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Megjegyzendő, hogy a <q>rekordok</q> számai tartalmazzák a duplikátumokat: azon rekordok, amelyek N különböző kódokkal rendelkeznek ugyanazon előtaggal, N különböző alkalommal számítanak. Jelenleg nem lehetséges megszerezni az egyedi rekordok számát egy előtaggal. Ez azt is jelenti, hogy <q>rekordok</q> sohasem lehetnek kisebbek mint <q>kódok</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "FONTOS: a már Anna Archívumában lévő könyvek nem számítanak bele."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Használja új <a %(referrals)s>ajánlórendszerünket (béta)</a>, hogy a támogatások 20%%-át prémiumként megkereshesse (levonások után)."

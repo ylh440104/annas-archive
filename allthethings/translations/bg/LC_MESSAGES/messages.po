@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-26 00:26+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"PO-Revision-Date: 2026-01-13 23:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: bg\n"
@@ -1571,9 +1571,8 @@ msgstr "Междувременно, имаме някои вълнуващи п�
 msgid "blog.an-update-from-the-team.text10"
 msgstr "Продължавайте да се борите."
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.footer"
-msgstr "- Доброволец “M” от екипа на архива на Анна"
+msgstr "- Анна и екипът (<a %(reddit)s>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -4780,9 +4779,8 @@ msgstr "От частен торент сайт за книги, <a %(a_href)s>B
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "От нашия доброволец “bpb9v”. За повече информация относно <a %(a_href)s>CADAL</a>, вижте бележките на нашата <a %(a_duxiu)s>страница с данни за DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Още от нашия доброволец <q>bpb9v</q>, предимно файлове от DuXiu, както и папка <q>WenQu</q> и <q>SuperStar_Journals</q> (SuperStar е компанията, стояща зад DuXiu)."
+msgstr "Още от нашия доброволец <q>bpb9v</q>, предимно файлове от DuXiu, както и папка <q>WenQu</q> и <q>SuperStar_Journals</q> (SuperStar е компанията, стояща зад DuXiu). “<a %(m_wenqujingdian)s>Библиотека с класически произведения на WenQu (文曲经典图书馆):</a> Този сайт е недостъпен в момента, защото някой (вероятно книжар) е изтрил твърде много данни за кратко време. Има около 80 хиляди PDF файла и 4 хиляди epub (и няколко mobi) файла. Всички PDF файлове са на официалния сайт, следователно са недостъпни в момента. Но epub файловете се съхраняват на сървъра на Aliyun. Всички те са качени.” “SuperStar Journals(超星期刊): Тези журнали могат да бъдат прочетени във връзки като https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html и оригиналният PDF файл може да бъде изтеглен в https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC е съкращението на 中国中医基础医学杂志 (на пинин). 220101 означава номер 1 за 2022 г.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
@@ -4809,44 +4807,37 @@ msgstr "DuXiu epubs, директно от DuXiu, събрани от добро
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Останалите файлове от DuXiu от доброволец “m”, които не бяха във формат PDG на DuXiu (основният <a %(a_href)s>набор от данни на DuXiu</a>). Събрани от много оригинални източници, за съжаление без запазване на тези източници в пътя на файла."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Статии в Elsevier от доброволец <q>ni</q>. Имената на файловете са DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Книги, предимно от частни торент тракери и Usenet, от <q>доброволеца</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Колекция от френски книги и списания, от доброволеца <q>jo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
 msgstr "Скрап на еротични книги, от доброволец <q>do no harm</q>. Съответства на <q>hentai</q> metadata в <a %(a1)s><q>Други metadata скрапове</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Малка колекция от файлове с <q>много части</q> от Интернет архива."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Файлове на Международния проект за библиотека с музикални партитури (IMSLP) от доброволеца <q>ya</q>. Те са предимно обществено достояние, но законите за това са сложни по целия свят и колекцията <a %(imslpforums)s>обикновено не може да бъде дублирана групово</a>. <strong>2025-10:</strong> открихме, че поради грешка при извличане на данни липсват над 100 000 файла. Търсим начини да поправим това."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Колекция, \"изстъргана\" от японски издател на манга от доброволец <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Избрани съдебни архиви на Лонгкуан</a>, предоставени от доброволец “c”."
+msgstr "<a %(a_href)s>Избрани съдебни архиви на Лонгкуан</a>, предоставени от доброволец<q>c</q>. Някои метаданни са налични в <a %(a_meta)s>index for Longquan archives.xls</a>, а повече информация в <a %(a_info)s>instruction.txt</a> ."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "\"Изстърган\" от <a %(a_href)s>magzdb.org</a>, съюзник на Library Genesis (свързан е с началната страница на libgen.rs ), но който не искаше да предостави файловете си директно. Получен от доброволец “p” в края на 2023 г."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Японска манга от Manga Library Z (mangaz.com), от този <a %(nyaa_land)s>торент</a>, който беше пуснат, когато сайтът беше затворен. От 2025 г. сайтът е отново активен."
 
 msgid "page.datasets.upload.source.misc"
 msgstr "Различни малки качвания, твърде малки за собствена подколекция, но представени като директории. Директорията <q>oo42hcksBxZYAOjqwGWu</q> съответства на метаданните <q>czech_oo42hcks</q> в <a %(a1)s><q>Други извлечения на метаданни</q></a>."
@@ -4870,28 +4861,23 @@ msgstr "Колекция на доброволец <q>o</q>, който събр
 msgid "page.datasets.upload.source.shuge"
 msgstr "Комбинирани колекции на <a %(a_href)s>shuge.org</a> от доброволци “cgiym” и “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Извадка от <a %(shukui)s>Shukui.net</a>, китайска скрита библиотека с <a %(zhuanlan_zhihu)s>особен начин</a> за разпространение и криптиране на файлове. Предполагаме, че сайтът за декриптиране <a %(web_jyjl)s>jyjl.org</a> се управлява от едно и също лице, но е държан отделно, за да се избегнат правни проблеми. Успяхме да се сдобием с тяхната “вторична библиотека” (CDL, Китайска дигитална библиотека, 中国数字图书馆, изградена от Националната библиотека на Китай). “Първоначалната библиотека” все още предстои да бъде довършена, въпреки че изглежда има значително припокриване със съществуващата ни колекция “DuXiu”.<br> <br>Доброволецът “bpb9v” обяснява: “Те никога не споменаваха пълното име на тази библиотека, а само \"中数\". Предполагам, че се отнася до \"中国数字图书馆 (Китайска дигитална библиотека, CDL)\". Тази библиотека е изградена от компания, която принадлежи на националната библиотека. Понякога се нарича \"中数书屋 (Книжна зала CDL)\".”<br> <br>Допълнителен код може да бъде намерен в нашия архив <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Съответства на метаданните <q>shukui</q> в <a %(a1)s><q>Други извлечения от метаданни</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Императорска библиотека на Трантор</q></a> (кръстена на измислената библиотека), извлечена през 2022 от доброволец <q>t</q>. Съответства на метаданните на <q>trantor</q> в <a %(a1)s><q>Други извлечени метаданни</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Турски книги. Заглавието на PDF файла съдържа ABNT на книгата. Доброволецът <q>iar</q> обяснява: <q>ABNT е съкратеното наименование на ABNT NBR 6023:2018, бразилски стандарт, регулиращ създаването на библиографски препратки и цитати в текста за научни статии и други писмени произведения. Стандартът е разработен и публикуван от Бразилската асоциация по технически стандарти (Associação Brasileira de Normas Técnicas).</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Автоматично извличане на съдържание от сенчестатаа<a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, от доброволеца “woz9ts”. Изглежда, че идва от тези официални сайтове <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Комбинирахме метаданни от <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> и <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Конвертирахме <a %(member_codes)s>файловете в PDF файлове</a>, но също така запазихме <a %(member_codes_2)s>оригиналните .zip файлове</a> (тъй като някои не се конвертираха правилно). Съответства на метаданните на <q>twlibrary</q> в <a %(a1)s><q>Други извлечени метаданни</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Още една <q>пълна световна библиотека</q>. Оригиналната библиотека съдържа също видеоклипове и музика и е запазена изцяло в <a %(aa_misc_data)s>торент</a>, като любопитен исторически факт."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Под-под-колекции (представени като директории) от доброволец “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (от <a %(a_sikuquanshu)s>Dizhi(迪志)</a> в Тайван), mebook (mebook.cc, 我的小书屋, моята малка книжарница — woz9ts: “Този сайт основно се фокусира върху споделянето на висококачествени електронни книги, някои от които са форматирани от самия собственик. Собственикът беше <a %(a_arrested)s>арестуван</a> през 2019 г. и някой направи колекция от файловете, които той сподели.”)."
+msgstr "Под-под-колекции (представени като директории) от доброволец <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (additional metadata and code: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (by <a %(a_sikuquanshu)s>Dizhi(迪志)</a> в Тайван; на две места: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Този сайт основно се фокусира върху споделянето на висококачествени електронни книги, някои от които са форматирани от самия собственик. Собственикът беше <a %(a_arrested)s>арестуван</a> през 2019 г. и някой направи колекция от файловете, които той сподели.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Останали файлове от DuXiu от доброволеца <q>woz9ts</q>, които не бяха във формат PDG на DuXiu (все още трябва да бъдат конвертирани в PDF)."
@@ -5925,15 +5911,18 @@ msgstr "Доброволчество & награди"
 msgid "page.volunteering.intro.text1"
 msgstr "Архивът на Анна разчита на доброволци като вас. Приветстваме всички нива на ангажираност и имаме две основни категории помощ, които търсим:"
 
+#, fuzzy
 msgid "page.volunteering.intro.light"
 msgstr "<span %(label)s>Лека доброволческа работа:</span> ако можете да отделите само няколко часа тук и там, все още има много начини, по които можете да помогнете. Награждаваме последователните доброволци с <span %(bold)s>🤝 членства в Архивът на Анна</span>."
 
+#, fuzzy
 msgid "page.volunteering.intro.heavy"
 msgstr "<span %(label)s>Тежка доброволческа работа (награди от 50 до 5,000 USD):</span> ако можете да отделите много време и/или ресурси за нашата мисия, ще се радваме да работим по-тясно с вас. В крайна сметка можете да се присъедините към вътрешния екип. Въпреки че имаме ограничен бюджет, можем да присъждаме <span %(bold)s>💰 парични награди</span> за най-интензивната работа."
 
 msgid "page.volunteering.intro.text2"
 msgstr "Ако не можете да отделите време за доброволчество, все пак можете да ни помогнете много, като <a %(a_donate)s>дарите пари</a>, <a %(a_torrents)s>споделите нашите торенти</a>, <a %(a_uploading)s>качите книги</a> или <a %(a_help)s>разкажете на приятелите си за Архивът на Анна</a>."
 
+#, fuzzy
 msgid "page.volunteering.intro.text3"
 msgstr "<span %(bold)s>Компании:</span> предлагаме високоскоростен директен достъп до нашите колекции в замяна на дарение на корпоративно ниво или в замяна на нови колекции (например нови сканирания, OCR’ed datasets, обогатяване на нашите данни). <a %(a_contact)s>Свържете се с нас</a>, ако това сте вие. Вижте също нашата <a %(a_llm)s>страница за LLM</a>."
 
@@ -5964,6 +5953,7 @@ msgstr "Тези трябва да показват как уведомяват�
 msgid "page.volunteering.table.open_library.task"
 msgstr "Подобряване на метаданни чрез <a %(a_metadata)s>свързване</a> с Open Library."
 
+#, fuzzy
 msgid "page.volunteering.table.open_library.random_metadata"
 msgstr "Можете да използвате <a %(a_list)s>списъка със случайни проблеми с metadata</a> като отправна точка."
 
@@ -6018,6 +6008,7 @@ msgstr "Наградите се присъждат на първия човек,
 msgid "page.volunteering.section.bounties.text5"
 msgstr "За по-големите награди (особено за наградите за скрапинг), моля свържете се с нас, когато сте завършили ~5%% от нея и сте уверени, че вашият метод ще се мащабира до пълния етап. Ще трябва да споделите метода си с нас, за да можем да дадем обратна връзка. Също така, по този начин можем да решим какво да правим, ако има няколко души, които се доближават до наградата, като например потенциално да я присъдим на няколко души, да насърчим хората да се обединят и т.н."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text6"
 msgstr "ПРЕДУПРЕЖДЕНИЕ: задачите с висока награда са <span %(bold)s>трудни</span> — може би е разумно да започнете с по-лесни."
 
@@ -6801,9 +6792,8 @@ msgstr "Архивиране на Spotify"
 msgid "blog.finished-chinese-release.title"
 msgstr "Завършихме китайското издание"
 
-#, fuzzy
 msgid "blog.finished-chinese-release.tldr"
-msgstr "<em><strong>Кратко: Най-после завършихме китайското издание, което започнахме преди 2 години. Обсъждаме цялата извършена работа.</em>"
+msgstr "<em><strong>TL;DR:</strong>Най-после завършихме китайското издание, което започнахме преди 2 години. Обсъждаме цялата извършена работа.</em>"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.text1"
@@ -6853,9 +6843,8 @@ msgstr "Извличане на данни от <a %(dedao)s>Китайска п
 msgid "blog.finished-chinese-release.header6"
 msgstr "duxiu"
 
-#, fuzzy
 msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "Торентите и файловите пътеки на DuXiu съдържат PDF файлове, които са конвертирани от оригиналните ZIP файлове. Част от конверсията е извършена с нашия <a %(annas_archive)s>pdgconvert</a> инструмент, който е адаптиран от код, предоставен от доброволци. Файловете, които вече са в подходящ формат (като PDF, EPUB или DJVU), са включени в различни “upload” <a %(upload)s>раздели на торенти</a>, <a %(upload_2)s>описания на набори от данни</a> и <a %(member_codes_2)s>файлови пътеки</a>."
+msgstr "Файловете <a %(duxiu)s>торенти</a> и <a %(member_codes)s>filepath</a> на DuXiu съдържат PDF файловете, които са конвертирани от оригиналните ZIP файлове. За част от преобразуването е използван инструментът ни <a%(annas_archive)s>pdgconvert</a>, базиран на код от доброволци. Файловете, които вече са били в подходящ формат (като PDF, EPUB или DJVU), са били включени в различни “upload” <a %(upload)s>подколекции на торенти</a>, <a %(upload_2)s>описания на набори от данни</a> и <a %(member_codes_2)s>пътища на файлове</a>."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header7"
@@ -7028,3 +7017,11 @@ msgstr "- Доброволец „M” от екипа на Архива на А
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Обърнете внимание, че <q>записите</q> включват дубликати: записи, които имат N различни кода с един и същ префикс, се броят N различни пъти. Понастоящем не е възможно да се получи броят на уникалните записи при даден префикс. Това също означава, че <q>записите</q> никога няма да са по-малки от <q>кодовете</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "ВАЖНО: книгите, които вече са налични в Архивът на Анна, не квалифицират."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Използвайте нашата нова <a %(referrals)s>система за препоръки (бета)</a>, за да печелите 20%% от даренията като възнаграждения (след приспадане на таксите)."

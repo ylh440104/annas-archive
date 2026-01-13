@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"PO-Revision-Date: 2026-01-13 23:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pt_PT\n"
@@ -26,7 +26,7 @@ msgid "common.md5_report_type_mapping.download"
 msgstr "Problemas no download (p. ex. a ligação não pode ser estabelecida, mensagem de erro, velocidade de download muito lenta)"
 
 msgid "common.md5_report_type_mapping.broken"
-msgstr "Ficheiro não abre (p. ex. ficheiro corrompido, DRM)"
+msgstr "Ficheiro não pode ser aberto(p. ex. ficheiro corrompido, DRM)"
 
 msgid "common.md5_report_type_mapping.pages"
 msgstr "Qualidade fraca (p. ex. problemas na formatação, fraca qualidade de digitalização, páginas em falta)"
@@ -35,7 +35,7 @@ msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam/ficheiro deve ser removido (p. ex. publicidade, conteúdo abusivo)"
 
 msgid "common.md5_report_type_mapping.copyright"
-msgstr "Reclamação de Direitos de Autor"
+msgstr "Reclamação dos Direitos de Autor"
 
 msgid "common.md5_report_type_mapping.other"
 msgstr "Outros"
@@ -1497,9 +1497,8 @@ msgstr "Esta imagem tem 1000×800 pixels. Cada pixel representa 2.500 ISBNs. Se 
 msgid "blog.all-isbns.text2"
 msgstr "Em menos de 300kb, esta imagem representa sucintamente a maior “lista de livros” totalmente aberta já montada na história da humanidade (algumas centenas de GB comprimidos na íntegra)."
 
-#, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "Também mostra: há muito trabalho a ser feito no backup de livros (temos apenas 16%)."
+msgstr "Também mostra: há muito trabalho a ser feito no backup de livros (temos apenas 16%%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -2109,9 +2108,8 @@ msgstr "Quando recebe 95TB despejados no seu cluster de armazenamento, tenta per
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Duplicados semânticos (diferentes digitalizações do mesmo livro) podem teoricamente ser filtrados, mas é complicado. Ao olhar manualmente através dos quadradinhos, encontramos muitos falsos positivos."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Existem alguns duplicados apenas por MD5, o que é relativamente desperdício, mas filtrar esses daria apenas cerca de 1% in de economia. Nesta escala, isso ainda é cerca de 1TB, mas também, nesta escala, 1TB não importa realmente. Preferimos não arriscar destruir dados acidentalmente neste processo."
+msgstr "Existem alguns duplicados apenas por MD5, o que é relativamente desperdício, mas filtrar esses daria apenas cerca de 1%% in de economia. Nesta escala, isso ainda é cerca de 1TB, mas também, nesta escala, 1TB não importa realmente. Preferimos não arriscar destruir dados acidentalmente neste processo."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2589,9 +2587,8 @@ msgstr "Se fôssemos deduplicar corretamente os ficheiros das bibliotecas sombra
 msgid "blog.isbndb-dump.text1"
 msgstr "Com o Pirate Library Mirror (EDIT: movido para <a %(wikipedia_annas_archive)s>Arquivo da Anna</a>), o nosso objetivo é pegar em todos os livros do mundo e preservá-los para sempre.<sup>1</sup> Entre os nossos torrents da Z-Library e os torrents originais da Library Genesis, temos 11.783.153 ficheiros. Mas quantos são realmente? Se deduplicássemos corretamente esses ficheiros, que percentagem de todos os livros do mundo teríamos preservado? Gostaríamos muito de ter algo assim:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of do património escrito da humanidade preservado para sempre"
+msgstr "10%% of do património escrito da humanidade preservado para sempre"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2953,9 +2950,8 @@ msgstr "No geral, não é irrealista esperar pelo menos uma redução de 5-10x n
 msgid "blog.critical-window.the-window"
 msgstr "Janela crítica"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Se essas previsões forem precisas, nós <strong>só precisamos esperar alguns anos</strong> antes que toda a nossa coleção seja amplamente espelhada. Assim, nas palavras de Thomas Jefferson, \"colocada além do alcance do acidente\"."
+msgstr "Se essas previsões forem precisas, nós <strong>só precisamos esperar alguns anos</strong> antes que toda a nossa coleção seja amplamente espelhada. Assim, nas palavras de Thomas Jefferson, \"colocada além do alcance do acidente.\""
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -4057,13 +4053,11 @@ msgstr "<strong>🚀 Transferências rápidas</strong> Torna-te um <a %(a_member
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Se você doar este mês, receberá <strong>o dobro</strong> do número de downloads rápidos."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "<strong>🚀 Transferências rápidas</strong> Tens %(remaining)s restantes hoje. Obrigado por seres um membro! ❤️"
+msgstr "Tens %(remaining)s restantes hoje. Obrigado por seres um membro! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Transferências rápidas</strong>Gastaste todas as transferências rápidas de hoje."
+msgstr "Gastaste todas as transferências rápidas de hoje."
 
 #, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
@@ -7363,3 +7357,11 @@ msgstr "- Voluntário “M” da equipa de Arquivo da Anna"
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Observe que contagens de <q>registros</q> incluem duplicatas: registros que têm N códigos diferentes com o mesmo prefixo são contados N vezes. Atualmente, não é possível obter o número de registros únicos dado um prefixo. Isso também significa que <q>registros</q> nunca serão menores que <q>códigos</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "IMPORTANTE: os livros já presentes no Arquivo da Anna não se qualificam."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Use o nosso novo <a %(referrals)s>sistema de referência (beta)</a> para ganhar 20%% de doações como recompensas (após taxas)."

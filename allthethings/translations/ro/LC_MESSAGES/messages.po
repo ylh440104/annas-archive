@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"PO-Revision-Date: 2026-01-13 23:41+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ro\n"
@@ -20,7 +20,7 @@ msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;%(book_count)s&nbsp;cărți, %(paper_count)s&nbsp;articole științifice — conservate pentru totdeauna."
 
 msgid "common.md5_report_type_mapping.metadata"
-msgstr "Metadate incorecte (de exemplu titlu, descriere, imagine de copertă)"
+msgstr "Metadata incorectă (de exemplu titlu, descriere, imagine de copertă)"
 
 msgid "common.md5_report_type_mapping.download"
 msgstr "Probleme de descărcare (de exemplu conectare eșuată, mesaj de eroare, conexiune lentă)"
@@ -29,7 +29,7 @@ msgid "common.md5_report_type_mapping.broken"
 msgstr "Fișierul nu poate fi deschis (de exemplu fișier corupt, DRM)"
 
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Calitate scăzută (de exemplu probleme de formatare, scanare necalitativă, pagini lipsă)"
+msgstr "Calitate scăzută (de exemplu probleme de formatare, scanare slab calitativă, pagini lipsă)"
 
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam / fișierul trebuie eliminat (de exemplu publicitate, conținut abuziv)"
@@ -97,9 +97,8 @@ msgstr "<a %(a_all_donations)s>Arată-mi toate donațiile mele</a>"
 msgid "page.donate.header.text1"
 msgstr "Anna’s Archive este un proiect non-profit, open-source, open data. Donând și devenind membru, ne susțineți operațiunile și dezvoltarea. Tuturor membrilor noștri: vă mulțumim că ne susțineți! ❤️"
 
-#, fuzzy
 msgid "page.donate.header.text2"
-msgstr "Pentru mai multe informații, consultați <a %(a_donate)s>Donații FAQ</a>."
+msgstr "Pentru mai multe informații, consultați <a %(a_donate)s>FAQ Donații</a>."
 
 msgid "page.donate.refer.text1"
 msgstr "Pentru și mai multe descărcări, <a %(a_refer)s>invitați-vă prietenii</a>!"
@@ -107,18 +106,15 @@ msgstr "Pentru și mai multe descărcări, <a %(a_refer)s>invitați-vă prieteni
 msgid "page.donate.bonus_downloads.main"
 msgstr "Primiți un bonus de %(percentage)s%% descărcări rapide, pentru că ați fost invitat de utilizatorul %(profile_link)s."
 
-#, fuzzy
 msgid "page.donate.bonus_downloads.period"
 msgstr "Aceasta se aplică pe întreaga perioadă de membru."
 
 msgid "page.donate.perks.fast_downloads"
 msgstr "%(number)s descărcări rapide pe zi"
 
-#, fuzzy
 msgid "page.donate.perks.if_you_donate_this_month"
 msgstr "dacă donați luna aceasta!"
 
-#, fuzzy
 msgid "page.donate.membership_per_month"
 msgstr "$%(cost)s / lună"
 
@@ -134,11 +130,9 @@ msgstr "până la %(percentage)s%% reducere"
 msgid "page.donate.perks.scidb"
 msgstr "Articole SciDB<strong>nelimitate</strong> fără verificare"
 
-#, fuzzy
 msgid "page.donate.perks.jsonapi"
-msgstr "<a %(a_api)s>Acces API JSON</a>"
+msgstr "Acces <a %(a_api)s>API JSON</a>"
 
-#, fuzzy
 msgid "page.donate.perks.refer"
 msgstr "Câștigă <strong>%(percentage)s%% descărcări bonus</strong> prin <a %(a_refer)s>recomandarea prietenilor</a>."
 
@@ -157,14 +151,12 @@ msgstr "Acces exclusiv Telegram cu actualizări din culise"
 msgid "page.donate.perks.adopt"
 msgstr "„Adoptă un torrent”: numele tău de utilizator sau mesajul tău într-un nume de fișier torrent <div %(div_months)s>o dată la 12 luni de membru</div>"
 
-#, fuzzy
 msgid "page.donate.perks.legendary"
 msgstr "Statut legendar în conservarea cunoștințelor și culturii umanității"
 
 msgid "page.donate.expert.title"
 msgstr "Acces pentru experți"
 
-#, fuzzy
 msgid "page.donate.expert.contact_us"
 msgstr "contactați-ne"
 
@@ -180,23 +172,18 @@ msgstr "Servere <strong>SFTP</strong> directe"
 msgid "page.donate.expert.enterprise_donation"
 msgstr "Donații la nivel de antrepriză sau schimb pentru colecții noi (de exemplu scanări noi, seturi de date scanate cu OCR)."
 
-#, fuzzy
 msgid "page.donate.header.large_donations_wealthy"
-msgstr "Primim cu bucurie donații mari de la persoane sau instituții bogate. "
+msgstr "Primim cu bucurie donații mari de la persoane sau instituții înstărite. "
 
-#, fuzzy
 msgid "page.donate.header.large_donations"
 msgstr "Pentru donații de peste 5000 USD, vă rugăm să ne contactați direct la %(email)s."
 
-#, fuzzy
 msgid "page.donate.header.recurring"
-msgstr "Fiți conștienți că, deși abonamentele de pe această pagină sunt „pe lună”, ele sunt donații unice (ne-recurente). Consultați <a %(faq)s>Donații FAQ</a>."
+msgstr "De reținut că, deși abonamentele de pe această pagină sunt „pe lună”, ele sunt donații unice (nerecurente). Consultați <a %(faq)s>FAQ Donații</a>."
 
-#, fuzzy
 msgid "page.donate.without_membership"
 msgstr "Dacă doriți să faceți o donație (orice sumă) fără a deveni membru, folosiți această adresă Monero (XMR): %(address)s."
 
-#, fuzzy
 msgid "page.donate.payment.select_method"
 msgstr "Vă rugăm să selectați o metodă de plată."
 
@@ -206,11 +193,9 @@ msgstr "-%(percentage)s%%"
 msgid "page.donate.payment.buttons.temporarily_unavailable"
 msgstr "(momentan indisponibil)"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.amazon_cc"
-msgstr "%(amazon)s card cadou"
+msgstr "card cadou %(amazon)s"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.bank_card_app"
 msgstr "Card bancar (folosind aplicația)"
 
@@ -220,7 +205,6 @@ msgstr "Cripto %(bitcoin_icon)s"
 msgid "page.donate.payment.buttons.cashapp"
 msgstr "Cash App"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.revolut"
 msgstr "Revolut"
 
@@ -230,15 +214,12 @@ msgstr "Card de credit/debit"
 msgid "page.donate.payment.buttons.paypal"
 msgstr "PayPal %(bitcoin_icon)s"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.paypalreg"
-msgstr "PayPal (regulat)"
+msgstr "PayPal (normal)"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.givebutter"
 msgstr "Card / PayPal / Venmo"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.bmc"
 msgstr "Credit/debit/Apple/Google (BMC)"
 
@@ -251,18 +232,15 @@ msgstr "Pix (Brazil)"
 msgid "page.donate.payment.buttons.paypal_plain"
 msgstr "PayPal"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.bank_card"
 msgstr "Card bancar"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.credit_debit_backup"
 msgstr "Card de credit/debit (rezervă)"
 
 msgid "page.donate.payment.buttons.credit_debit2"
 msgstr "Card de credit/debit 2"
 
-#, fuzzy
 msgid "page.donate.payment.buttons.binance"
 msgstr "Binance"
 
@@ -278,19 +256,15 @@ msgstr "Cu crypto puteți dona folosind BTC, ETH, XMR și SOL. Utilizați aceast
 msgid "page.donate.payment.desc.crypto2"
 msgstr "Cu criptomonede poți dona folosind BTC, ETH, XMR și altele."
 
-#, fuzzy
 msgid "page.donate.payment.desc.crypto_suggestion_dynamic"
 msgstr "Dacă folosiți criptomonede pentru prima dată, vă sugerăm să folosiți %(options)s pentru a cumpăra și dona Bitcoin (criptomoneda originală și cea mai utilizată)."
 
-#, fuzzy
 msgid "page.donate.payment.processor.binance"
 msgstr "Binance"
 
-#, fuzzy
 msgid "page.donate.payment.processor.coinbase"
 msgstr "Coinbase"
 
-#, fuzzy
 msgid "page.donate.payment.processor.kraken"
 msgstr "Kraken"
 
@@ -309,11 +283,9 @@ msgstr "Dacă ai Cash App, aceasta este cea mai ușoară modalitate de a dona!"
 msgid "page.donate.payment.desc.cashapp_fee"
 msgstr "Ține cont de faptul că pentru tranzacțiile mai mici de %(amount)s, Cash App poate percepe un comision de %(fee)s. Pentru %(amount)s sau mai mult, e gratis!"
 
-#, fuzzy
 msgid "page.donate.payment.desc.revolut"
 msgstr "Donează folosind Revolut."
 
-#, fuzzy
 msgid "page.donate.payment.desc.revolut_easy"
 msgstr "Dacă ai Revolut, aceasta este cea mai simplă modalitate de a dona!"
 
@@ -329,19 +301,15 @@ msgstr "Ține cont de faptul că pentru donații mici comisioanele cardului de c
 msgid "page.donate.payment.desc.longer_subs"
 msgstr "Ține cont de faptul că pentru donații mici comisioanele sunt ridicate, așa că recomandăm abonamente mai lungi."
 
-#, fuzzy
 msgid "page.donate.payment.desc.binance_p1"
 msgstr "Cu Binance, cumpărați Bitcoin cu un card de credit/debit sau cont bancar, și apoi donați acel Bitcoin către noi. În acest fel, putem rămâne siguri și anonimi când acceptăm donația dumneavoastră."
 
-#, fuzzy
 msgid "page.donate.payment.desc.binance_p2"
 msgstr "Binance este disponibil în aproape toate țările și suportă majoritatea băncilor și cardurilor de credit/debit. Aceasta este în prezent recomandarea noastră principală. Apreciem că vă luați timpul să învățați cum să donați folosind această metodă, deoarece ne ajută foarte mult."
 
-#, fuzzy
 msgid "page.donate.payment.desc.paypalreg"
-msgstr "Donează folosind contul tău PayPal regulat."
+msgstr "Donează folosind contul tău normal de PayPal."
 
-#, fuzzy
 msgid "page.donate.payment.desc.givebutter"
 msgstr "Donați folosind card de credit/debit, PayPal sau Venmo. Puteți alege între acestea pe pagina următoare."
 
@@ -354,118 +322,90 @@ msgstr "Ține cont de faptul că suntem nevoiți să rotunjim la valori acceptat
 msgid "page.donate.payment.desc.amazon_com"
 msgstr "<strong>IMPORTANT:</strong> Acceptăm doar Amazon.com, nu alte site-uri Amazon. De exemplu, .de, .co.uk, .ca NU sunt acceptate."
 
-#, fuzzy
 msgid "page.donate.payment.desc.amazon_cc"
 msgstr "<strong>IMPORTANT:</strong> Această opțiune este pentru %(amazon)s. Dacă doriți să utilizați un alt site Amazon, selectați-l mai sus."
 
-#, fuzzy
 msgid "page.donate.payment.desc.credit_debit_backup"
-msgstr "Această metodă folosește un furnizor de criptomonede ca intermediar de conversie. Acest lucru poate fi puțin confuz, așa că vă rugăm să folosiți această metodă doar dacă celelalte metode de plată nu funcționează. De asemenea, nu funcționează în toate țările."
+msgstr "Această metodă folosește un furnizor de criptomonede ca intermediar de conversie. Acest lucru poate crea confuzii, așa că vă rugăm să folosiți această metodă doar dacă celelalte metode de plată nu funcționează. De asemenea, nu funcționează în toate țările."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app"
 msgstr "Donați folosind un card de credit/debit, prin aplicația Alipay (foarte ușor de configurat)."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.header"
 msgstr "<span %(style)s>1</span>Instalați aplicația Alipay"
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.desc1"
 msgstr "Instalați aplicația Alipay din <a %(a_app_store)s>Apple App Store</a> sau <a %(a_play_store)s>Google Play Store</a>."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.desc2"
 msgstr "Înregistrați-vă folosind numărul de telefon."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.desc3"
 msgstr "Nu sunt necesare alte detalii personale."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.header"
 msgstr "<span %(style)s>2</span>Adăugați card bancar"
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.desc1"
 msgstr "Suportate: Visa, MasterCard, JCB, Diners Club și Discover."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.desc2"
 msgstr "Consultați <a %(a_alipay)s>acest ghid</a> pentru mai multe informații."
 
-#, fuzzy
 msgid "page.donate.payment.desc.credit_debit_explained"
 msgstr "Nu putem accepta carduri de credit/debit direct, deoarece băncile nu vor să colaboreze cu noi. ☹ Totuși, există mai multe modalități de a folosi carduri de credit/debit, utilizând alte metode de plată:"
 
 msgid "page.donate.payment.buttons.amazon"
 msgstr "Card cadou Amazon"
 
-#, fuzzy
 msgid "page.donate.ccexp.amazon_com"
 msgstr "Trimiteți-ne carduri cadou Amazon.com folosind cardul dvs. de credit/debit."
 
-#, fuzzy
 msgid "page.donate.ccexp.alipay"
 msgstr "Alipay acceptă carduri internaționale de credit/debit. Vezi <a %(a_alipay)s>acest ghid</a> pentru mai multe informații."
 
-#, fuzzy
 msgid "page.donate.ccexp.wechat"
-msgstr "WeChat (Weixin Pay) suportă carduri de credit/debit internaționale. În aplicația WeChat, mergeți la „Eu => Servicii => Portofel => Adăugați un card”. Dacă nu vedeți asta, activați-l folosind „Eu => Setări => General => Instrumente => Weixin Pay => Activare”."
+msgstr "WeChat (Weixin Pay) suportă carduri de credit/debit internaționale. În aplicația WeChat, mergeți la „Me => Services => Wallet => Add a Card”. Dacă nu vedeți asta, activați-l folosind „Me → Settings → General → Tools → Weixin Pay → Enable”."
 
-#, fuzzy
 msgid "page.donate.ccexp.crypto"
 msgstr "Puteți cumpăra criptomonede folosind carduri de credit/debit."
 
-#, fuzzy
 msgid "page.donate.payment.desc.crypto_express_services"
 msgstr "Servicii expres crypto"
 
-#, fuzzy
 msgid "page.donation.ccexp.crypto_express_services.1"
 msgstr "Serviciile expres sunt convenabile, dar percep taxe mai mari."
 
-#, fuzzy
 msgid "page.donation.ccexp.crypto_express_services.2"
 msgstr "Puteți folosi acest serviciu în locul unui schimb crypto dacă doriți să faceți rapid o donație mai mare și nu vă deranjează o taxă de $5-10."
 
-#, fuzzy
 msgid "page.donation.ccexp.crypto_express_services.3"
-msgstr "Asigurați-vă că trimiteți exact suma crypto afișată pe pagina de donații, nu suma în $USD."
+msgstr "Asigurați-vă că trimiteți exact suma crypto afișată pe pagina de donații, nu suma în USD."
 
-#, fuzzy
 msgid "page.donation.ccexp.crypto_express_services.4"
 msgstr "În caz contrar, taxa va fi scăzută și nu putem procesa automat abonamentul dumneavoastră."
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.paybis"
-msgstr "(minim: %(minimum)s)"
+msgstr "(minimum: %(minimum)s)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.switchere"
-msgstr "(minim: %(minimum)s în funcție de țară, fără verificare pentru prima tranzacție)"
+msgstr "(minimum: %(minimum)s în funcție de țară, fără verificare pentru prima tranzacție)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.munzen"
-msgstr "(minim: %(minimum)s, fără verificare pentru prima tranzacție)"
+msgstr "(minimum: %(minimum)s, fără verificare pentru prima tranzacție)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.mercuryo"
-msgstr "(minim: %(minimum)s)"
+msgstr "(minimum: %(minimum)s)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.moonpay"
-msgstr "(minim: %(minimum)s)"
+msgstr "(minimum: %(minimum)s)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.method.coingate"
-msgstr "(minim: %(minimum)s, fără verificare pentru prima tranzacție)"
+msgstr "(minimum: %(minimum)s)"
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.outdated"
 msgstr "Dacă oricare dintre aceste informații este depășită, vă rugăm să ne trimiteți un email pentru a ne anunța."
 
-#, fuzzy
 msgid "page.donate.payment.desc.bmc"
 msgstr "Pentru carduri de credit, carduri de debit, Apple Pay și Google Pay, folosim „Buy Me a Coffee” (BMC <span class=\"icon-[ph--coffee-fill] text-lg align-text-bottom\"></span>). În sistemul lor, o „cafea” este egală cu 5$, astfel încât donația dumneavoastră va fi rotunjită la cel mai apropiat multiplu de 5."
 
@@ -487,11 +427,9 @@ msgstr "12 luni"
 msgid "page.donate.duration.24_mo"
 msgstr "24 de luni"
 
-#, fuzzy
 msgid "page.donate.duration.48_mo"
-msgstr "48 luni"
+msgstr "48 de luni"
 
-#, fuzzy
 msgid "page.donate.duration.96_mo"
 msgstr "96 luni"
 
@@ -501,38 +439,30 @@ msgstr "<div %(div_monthly_cost)s></div><div %(div_after)s>după <span %(span_di
 msgid "page.donate.payment.minimum_method"
 msgstr "Această modalitate de plată necesită un minim de %(amount)s. Te rugăm alege o durată sau modalitate de plată diferită."
 
-#, fuzzy
 msgid "page.donate.buttons.donate"
 msgstr "Donează"
 
-#, fuzzy
 msgid "page.donate.payment.maximum_method"
 msgstr "Această metodă de plată permite doar un maxim de %(amount)s. Vă rugăm să selectați o durată sau o metodă de plată diferită."
 
-#, fuzzy
 msgid "page.donate.login2"
 msgstr "Pentru a deveni membru, vă rugăm să <a %(a_login)s>vă autentificați sau să vă înregistrați</a>. Vă mulțumim pentru sprijin!"
 
-#, fuzzy
 msgid "page.donate.payment.crypto_select"
 msgstr "Selectați moneda cripto preferată:"
 
-#, fuzzy
 msgid "page.donate.currency_lowest_minimum"
-msgstr "(cel mai mic cuantum minim)"
+msgstr "(cea mai mică cantitate minima)"
 
-#, fuzzy
 msgid "page.donate.coinbase_eth"
 msgstr "(folosiți când trimiteți Ethereum de la Coinbase)"
 
-#, fuzzy
 msgid "page.donate.currency_warning_high_minimum"
 msgstr "(avertisment: sumă minimă mare)"
 
 msgid "page.donate.submit.confirm"
 msgstr "Faceți clic pe butonul Donați pentru a confirma această donație."
 
-#, fuzzy
 msgid "page.donate.submit.button"
 msgstr "Donați <span %(span_cost)s></span> <span %(span_label)s></span>"
 
@@ -545,7 +475,6 @@ msgstr "✅ Redirecționare către pagina de donații…"
 msgid "page.donate.submit.failure"
 msgstr "❌ Ceva a mers prost. Vă rugăm să reîncărcați pagina și să încercați din nou."
 
-#, fuzzy
 msgid "page.donate.duration.summary.discount"
 msgstr "%(percentage)s%%"
 
@@ -564,15 +493,12 @@ msgstr "pentru 6 luni"
 msgid "page.donate.duration.summary.duration.12_mo"
 msgstr "pentru 12 luni"
 
-#, fuzzy
 msgid "page.donate.duration.summary.duration.24_mo"
 msgstr "pentru 24 de luni"
 
-#, fuzzy
 msgid "page.donate.duration.summary.duration.48_mo"
 msgstr "pentru 48 de luni"
 
-#, fuzzy
 msgid "page.donate.duration.summary.duration.96_mo"
 msgstr "pentru 96 de luni"
 
@@ -588,15 +514,12 @@ msgstr "pentru 6 luni “%(tier_name)s”"
 msgid "page.donate.submit.button.label.12_mo"
 msgstr "pentru 12 luni “%(tier_name)s”"
 
-#, fuzzy
 msgid "page.donate.submit.button.label.24_mo"
 msgstr "pentru 24 de luni „%(tier_name)s”"
 
-#, fuzzy
 msgid "page.donate.submit.button.label.48_mo"
 msgstr "pentru 48 de luni „%(tier_name)s”"
 
-#, fuzzy
 msgid "page.donate.submit.button.label.96_mo"
 msgstr "pentru 96 de luni „%(tier_name)s”"
 
@@ -612,7 +535,6 @@ msgstr "Total: %(total)s <span %(span_details)s>(%(monthly_amount_usd)s/lună pe
 msgid "page.donation.header.total_without_discount"
 msgstr "Total: %(total)s <span %(span_details)s>(%(monthly_amount_usd)s/lună pentru %(duration)s luni)</span>"
 
-#, fuzzy
 msgid "page.donation.header.status"
 msgstr "Status: <span %(span_label)s>%(label)s</span>"
 
@@ -646,15 +568,12 @@ msgstr "Ai plătit deja. Dacă oricum doriți să consultați instrucțiunile de
 msgid "page.donation.old_instructions.show_button"
 msgstr "Afișați instrucțiunile de plată vechi"
 
-#, fuzzy
 msgid "page.donation.thank_you_donation"
-msgstr "Vă mulțumim pentru donația dumneavoastră!"
+msgstr "Vă mulțumim pentru donație!"
 
-#, fuzzy
 msgid "page.donation.thank_you.secret_key"
 msgstr "Dacă nu ați făcut-o deja, notați-vă cheia secretă pentru a vă conecta:"
 
-#, fuzzy
 msgid "page.donation.thank_you.locked_out"
 msgstr "Altfel, s-ar putea să fiți blocat din acest cont!"
 
@@ -664,7 +583,6 @@ msgstr "Instrucțiunile de plată sunt acum depășite. Dacă doriți să faceț
 msgid "page.donate.submit.crypto_note"
 msgstr "<strong>Notă importantă:</strong> prețurile cripto pot fluctua puternic, uneori chiar și cu 20%% în câteva minute. Această fluctuație este totuși mai mică decât taxele pe care le suportăm cu mulți furnizori de plăți, care percep adesea 50-60%% pentru lucrul cu o „organizație caritabilă din umbră” ca noi. <u>Dacă ne trimiteți chitanța cu prețul inițial pe care l-ați plătit, vă vom credita în continuare contul pentru calitatea de membru aleasă</u> (atâta timp cât chitanța nu este mai veche de câteva ore). Apreciem foarte mult că sunteți dispus să suportați astfel de lucruri pentru a ne susține! ❤️"
 
-#, fuzzy
 msgid "page.donation.expired"
 msgstr "Această donație a expirat. Vă rugăm să anulați și să creați una nouă."
 
@@ -677,7 +595,6 @@ msgstr "<span %(span_circle)s>1</span>Transfer într-unul dintre conturile noast
 msgid "page.donation.payment.crypto.text1"
 msgstr "Donați suma totală de %(total)s la una dintre aceste adrese:"
 
-#, fuzzy
 msgid "page.donate.submit.header1"
 msgstr "<span %(span_circle)s>1</span>Cumpărați Bitcoin pe Paypal"
 
@@ -696,127 +613,96 @@ msgstr "Accesați pagina „Bitcoin” din aplicația sau site-ul dvs. PayPal. A
 msgid "page.donation.payment.paypal.text5"
 msgstr "Introduceți adresa noastră Bitcoin (BTC) ca destinatar și urmați instrucțiunile pentru a trimite donația dvs. de %(total)s:"
 
-#, fuzzy
 msgid "page.donation.credit_debit_card_instructions"
 msgstr "Instrucțiuni pentru card de credit / debit"
 
-#, fuzzy
 msgid "page.donation.credit_debit_card_our_page"
 msgstr "Donează prin pagina noastră de card de credit / debit"
 
-#, fuzzy
 msgid "page.donation.donate_on_this_page"
 msgstr "Donează %(amount)s pe <a %(a_page)s>această pagină</a>."
 
-#, fuzzy
 msgid "page.donation.stepbystep_below"
 msgstr "Consultați ghidul pas cu pas de mai jos."
 
-#, fuzzy
 msgid "page.donation.status_header"
 msgstr "Stare:"
 
-#, fuzzy
 msgid "page.donation.waiting_for_confirmation_refresh"
 msgstr "Așteptând confirmarea (reîmprospătați pagina pentru a verifica)…"
 
-#, fuzzy
 msgid "page.donation.waiting_for_transfer_refresh"
 msgstr "Așteptați transferul (reîmprospătați pagina pentru a verifica)…"
 
-#, fuzzy
 msgid "page.donation.time_left_header"
 msgstr "Timp rămas:"
 
-#, fuzzy
 msgid "page.donation.might_want_to_cancel"
 msgstr "(este posibil să doriți să anulați și să creați o nouă donație)"
 
-#, fuzzy
 msgid "page.donation.reset_timer"
 msgstr "Pentru a reseta cronometrul, pur și simplu creați o nouă donație."
 
-#, fuzzy
 msgid "page.donation.refresh_status"
-msgstr "Actualizează starea"
+msgstr "Actualizează status"
 
-#, fuzzy
 msgid "page.donation.footer.issues_contact"
 msgstr "Dacă întâmpinați probleme, vă rugăm să ne contactați la %(email)s și să includeți cât mai multe informații posibil (cum ar fi capturi de ecran)."
 
-#, fuzzy
 msgid "page.donation.expired_already_paid"
 msgstr "Dacă ați plătit deja:"
 
-#, fuzzy
 msgid "page.donation.confirmation_can_take_a_while"
 msgstr "Uneori confirmarea poate dura până la 24 de ore, așa că asigurați-vă că reîmprospătați această pagină (chiar dacă a expirat)."
 
-#, fuzzy
 msgid "page.donation.step1"
 msgstr "1"
 
-#, fuzzy
 msgid "page.donation.buy_pyusd"
 msgstr "Cumpărați monedă PYUSD pe PayPal"
 
-#, fuzzy
 msgid "page.donation.pyusd.instructions"
 msgstr "Urmați instrucțiunile pentru a cumpăra monedă PYUSD (PayPal USD)."
 
-#, fuzzy
 msgid "page.donation.pyusd.more"
 msgstr "Cumpărați puțin mai mult (recomandăm %(more)s mai mult) decât suma pe care o donați (%(amount)s), pentru a acoperi taxele de tranzacție. Veți păstra orice rămâne."
 
-#, fuzzy
 msgid "page.donation.step2"
 msgstr "2"
 
-#, fuzzy
 msgid "page.donation.pyusd.transfer"
 msgstr "Accesați pagina „PYUSD” din aplicația sau site-ul PayPal. Apăsați butonul „Transfer” %(icon)s, apoi „Trimite”."
 
-#, fuzzy
 msgid "page.donation.transfer_amount_to"
 msgstr "Transferați %(amount)s către %(account)s"
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step1"
 msgstr "Cumpărați Bitcoin (BTC) pe Cash App"
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step1.text1"
 msgstr "Accesați pagina „Bitcoin” (BTC) din Cash App."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step1.more"
 msgstr "Cumpărați puțin mai mult (recomandăm %(more)s mai mult) decât suma pe care o donați (%(amount)s), pentru a acoperi taxele de tranzacție. Veți păstra orice rămâne."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2"
 msgstr "Transferați Bitcoin la adresa noastră"
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.transfer"
 msgstr "Faceți clic pe butonul „Trimite bitcoin” pentru a face o „retragere”. Schimbați din dolari în BTC apăsând pe pictograma %(icon)s. Introduceți suma BTC de mai jos și faceți clic pe „Trimite”. Consultați <a %(help_video)s>acest video</a> dacă întâmpinați dificultăți."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.rush_priority"
 msgstr "Pentru donații mici (sub $25), este posibil să fie nevoie să folosiți Rush sau Priority."
 
-#, fuzzy
 msgid "page.donation.revolut.step1"
 msgstr "Cumpărați Bitcoin (BTC) pe Revolut"
 
-#, fuzzy
 msgid "page.donation.revolut.step1.text1"
 msgstr "Accesați pagina „Crypto” din Revolut pentru a cumpăra Bitcoin (BTC)."
 
-#, fuzzy
 msgid "page.donation.revolut.step1.more"
 msgstr "Cumpărați puțin mai mult (recomandăm %(more)s mai mult) decât suma pe care o donați (%(amount)s), pentru a acoperi taxele de tranzacție. Veți păstra orice rămâne."
 
-#, fuzzy
 msgid "page.donation.revolut.step2"
 msgstr "Transferați Bitcoin la adresa noastră"
 
@@ -824,39 +710,30 @@ msgstr "Transferați Bitcoin la adresa noastră"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Faceți clic pe butonul „Trimite bitcoin” pentru a face o „retragere”. Schimbați din euro în BTC apăsând pe pictograma %(icon)s. Introduceți suma BTC de mai jos și faceți clic pe „Trimite”. Consultați <a %(help_video)s>acest video</a> dacă întâmpinați dificultăți."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
 msgstr "Asigurați-vă că folosiți suma în BTC de mai jos, <em>NU</em> euro sau dolari, altfel nu vom primi suma corectă și nu putem confirma automat calitatea de membru."
 
-#, fuzzy
 msgid "page.donation.revolut.step2.rush_priority"
 msgstr "Pentru donații mici (sub $25) este posibil să fie nevoie să folosiți Rush sau Priority."
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc"
 msgstr "Folosiți oricare dintre următoarele servicii „card de credit către Bitcoin” express, care durează doar câteva minute:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.form"
 msgstr "Completați următoarele detalii în formular:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.btc_amount"
 msgstr "Suma BTC / Bitcoin:"
 
-#, fuzzy
 msgid "page.donation.payment2cc.exact_amount"
 msgstr "Vă rugăm să folosiți această <span %(underline)s>sumă exactă</span>. Costul total ar putea fi mai mare din cauza taxelor de pe cardul de credit. Pentru sume mici, acest lucru poate depăși reducerea noastră, din păcate."
 
-#, fuzzy
 msgid "page.donation.payment2cc.cc2btc.btc_address"
 msgstr "Adresa BTC / Bitcoin (portofel extern):"
 
-#, fuzzy
 msgid "page.donation.crypto_instructions"
 msgstr "Instrucțiuni %(coin_name)s"
 
-#, fuzzy
 msgid "page.donation.crypto_standard"
 msgstr "Suportăm doar versiunea standard a monedelor cripto, fără rețele sau versiuni exotice ale monedelor. Poate dura până la o oră pentru a confirma tranzacția, în funcție de monedă."
 
@@ -866,51 +743,39 @@ msgstr "Scanați codul QR pentru a plăti"
 msgid "page.donation.crypto_qr_code_instructions"
 msgstr "Scanați acest cod QR cu aplicația dvs. de portofel cripto pentru a completa rapid detaliile de plată"
 
-#, fuzzy
 msgid "page.donation.amazon.header"
 msgstr "Card cadou Amazon"
 
-#, fuzzy
 msgid "page.donation.amazon.form_instructions"
 msgstr "Vă rugăm să folosiți <a %(a_form)s>formularul oficial Amazon.com</a> pentru a ne trimite un card cadou de %(amount)s la adresa de email de mai jos."
 
-#, fuzzy
 msgid "page.donation.amazon.only_official"
 msgstr "Nu putem accepta alte metode de carduri cadou, <strong>doar trimise direct din formularul oficial de pe Amazon.com</strong>. Nu putem returna cardul cadou dacă nu folosiți acest formular."
 
-#, fuzzy
 msgid "page.donate.payment.desc.amazon_message_1"
 msgstr "Introduceți suma exactă: %(amount)s"
 
-#, fuzzy
 msgid "page.donate.payment.desc.amazon_message"
 msgstr "Vă rugăm să NU scrieți propriul mesaj."
 
-#, fuzzy
 msgid "page.donation.amazon.form_to"
 msgstr "Emailul destinatarului „Către” în formular:"
 
-#, fuzzy
 msgid "page.donation.amazon.unique"
 msgstr "Unic pentru contul dvs., nu împărtășiți."
 
-#, fuzzy
 msgid "page.donation.amazon.only_use_once"
 msgstr "Utilizați o singură dată."
 
-#, fuzzy
 msgid "page.donation.amazon.waiting_gift_card"
 msgstr "Așteptând cardul cadou… (reîmprospătați pagina pentru a verifica)"
 
-#, fuzzy
 msgid "page.donation.amazon.confirm_automated"
 msgstr "După trimiterea cardului cadou, sistemul nostru automatizat îl va confirma în câteva minute. Dacă acest lucru nu funcționează, încercați să retrimiteți cardul cadou (<a %(a_instr)s>instrucțiuni</a>)."
 
-#, fuzzy
 msgid "page.donation.amazon.doesnt_work"
 msgstr "Dacă nici asta nu funcționează, vă rugăm să ne trimiteți un email și Anna va revizui manual (acest lucru poate dura câteva zile), și asigurați-vă că menționați dacă ați încercat să retrimiteți deja."
 
-#, fuzzy
 msgid "page.donation.amazon.example"
 msgstr "Exemplu:"
 
@@ -923,23 +788,18 @@ msgstr "Instrucțiuni Alipay"
 msgid "page.donation.payment.alipay.header1"
 msgstr "<span %(span_circle)s>1</span>Donează pe Alipay"
 
-#, fuzzy
 msgid "page.donation.payment.alipay.text1_new"
 msgstr "Donați suma totală de %(total)s folosind <a %(a_account)s>acest cont Alipay</a>"
 
-#, fuzzy
 msgid "page.donation.page_blocked"
 msgstr "Dacă pagina de donații este blocată, încercați o altă conexiune la internet (de exemplu, VPN sau internet de pe telefon)."
 
-#, fuzzy
 msgid "page.donation.payment.alipay.error"
 msgstr "Din păcate, pagina Alipay este adesea accesibilă doar din <strong>China continentală</strong>. Este posibil să fie necesar să dezactivați temporar VPN-ul sau să utilizați un VPN către China continentală (sau Hong Kong funcționează uneori)."
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.header"
 msgstr "<span %(style)s>3</span>Faceți donația (scanați codul QR sau apăsați butonul)"
 
-#, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.1"
 msgstr "Deschideți <a %(a_href)s>pagina de donații cu cod QR</a>."
 
@@ -1103,15 +963,12 @@ msgstr "ID cont: %(account_id)s"
 msgid "page.account.logged_in.public_profile"
 msgstr "Profil public: %(profile_link)s"
 
-#, fuzzy
 msgid "page.account.logged_in.secret_key_dont_share"
 msgstr "Cheie secretă (nu o împărtăși!): %(secret_key)s"
 
-#, fuzzy
 msgid "page.account.logged_in.secret_key_show"
 msgstr "afișează"
 
-#, fuzzy
 msgid "page.account.logged_in.membership_has_some"
 msgstr "Calitatea de membru: <strong>%(tier_name)s</strong> până la %(until_date)s <a %(a_extend)s>(prelungește)</a>"
 
@@ -1143,9 +1000,8 @@ msgstr "Upgradează la un <a %(a_tier)s>nivel superior</a> pentru a te alătura 
 msgid "page.account.logged_in.membership_upgrade"
 msgstr "Contactează Anna la %(email)s dacă ești interesat să-ți upgradezi calitatea de membru la un nivel superior."
 
-#, fuzzy
 msgid "page.contact.title"
-msgstr "Email de contact"
+msgstr "Contact email"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_multiple"
@@ -1483,9 +1339,8 @@ msgstr "Am lansat o provocare pentru a îmbunătăți acest lucru. Am acorda o r
 msgid "blog.all-isbns-winners.first"
 msgstr "Locul întâi 6.000 de dolari: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Această <a %(phiresky_github)s>trimitere</a> (<a %(annas_archive_note_2951)s>comentariu Gitlab</a>) este pur și simplu tot ce ne-am dorit și mai mult! Ne-au plăcut în mod special opțiunile de vizualizare incredibil de flexibile (chiar și suportând shadere personalizate), dar cu o listă cuprinzătoare de presetări. De asemenea, ne-a plăcut cât de rapid și lin este totul, implementarea simplă (care nici măcar nu are un backend), minimapa ingenioasă și explicația extinsă în <a %(phiresky_github)s>postarea lor pe blog</a>. O muncă incredibilă și un câștigător bine meritat!"
+msgstr "Această <a %(annas_archive)s>depunere</a> (<a %(annas_archive_note_2951)s>comentariu Gitlab</a>) este pur și simplu tot ce ne-am dorit și mai mult! Ne-au plăcut în mod special opțiunile de vizualizare incredibil de flexibile (chiar și suportând shadere personalizate), dar cu o listă cuprinzătoare de presetări. De asemenea, ne-a plăcut cât de rapid și lin este totul, implementarea simplă (care nici măcar nu are un backend), minimapa ingenioasă și explicația extinsă în <a %(phiresky_github)s>postarea lor pe blog</a>. O muncă incredibilă și un câștigător bine meritat!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1615,9 +1470,8 @@ msgstr "Această imagine are 1000×800 pixeli. Fiecare pixel reprezintă 2.500 d
 msgid "blog.all-isbns.text2"
 msgstr "În mai puțin de 300kb, această imagine reprezintă succint cea mai mare „listă de cărți” complet deschisă, creată vreodată în istoria umanității (câteva sute de GB comprimate în totalitate)."
 
-#, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "De asemenea, arată: mai este mult de lucru în susținerea cărților (avem doar 16%)."
+msgstr "De asemenea: mai este mult de lucru în obținerea copiilor de rezervă a cărților (avem doar 16%%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -2229,7 +2083,7 @@ msgstr "Duplicatele semantice (scanări diferite ale aceleiași cărți) pot fi 
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Există unele duplicate doar prin MD5, ceea ce este relativ risipitor, dar eliminarea acestora ne-ar oferi doar aproximativ 1% in economii. La această scară, asta înseamnă totuși aproximativ 1TB, dar, de asemenea, la această scară 1TB nu contează cu adevărat. Preferăm să nu riscăm să distrugem accidental date în acest proces."
+msgstr "Există unele duplicate doar prin MD5, ceea ce este relativ risipitor, dar eliminarea acestora ne-ar oferi doar aproximativ 1%% in economii. La această scară, asta înseamnă totuși aproximativ 1TB, dar, de asemenea, la această scară 1TB nu prea contează. Preferăm să nu riscăm să distrugem accidental date în acest proces."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2709,7 +2563,7 @@ msgstr "Cu Pirate Library Mirror (EDIT: mutat la <a %(wikipedia_annas_archive)s>
 
 #, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of din patrimoniul scris al umanității conservat pentru totdeauna"
+msgstr "10%% of din patrimoniul scris al umanității conservat pentru totdeauna"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -3071,9 +2925,8 @@ msgstr "În general, nu este nerealist să ne așteptăm la o reducere de cel pu
 msgid "blog.critical-window.the-window"
 msgstr "Fereastră critică"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Dacă aceste previziuni sunt corecte, <strong>trebuie doar să așteptăm câțiva ani</strong> până când întreaga noastră colecție va fi oglindită pe scară largă. Astfel, în cuvintele lui Thomas Jefferson, „plasată dincolo de atingerea accidentului”."
+msgstr "Dacă aceste previziuni sunt corecte, <strong>trebuie doar să așteptăm câțiva ani</strong> până când întreaga noastră colecție va fi oglindită pe scară largă. Astfel, în cuvintele lui Thomas Jefferson, „plasată departe de orice accident”."
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -4239,17 +4092,14 @@ msgstr "<strong>🚀 Descărcări rapide</strong> Deveniți <a %(a_membership)s>
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Dacă donați în această lună, veți primi <strong>dublu</strong> numărul de descărcări rapide."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "<strong>🚀 Descărcări rapide</strong> Mai aveți %(remaining)s astăzi. Mulțumim că sunteți membru! ❤️"
+msgstr "Mai aveți %(remaining)s rămase astăzi. Mulțumim că sunteți membru! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Descărcări rapide</strong> Ați epuizat descărcările rapide pentru astăzi."
+msgstr "Ați epuizat descărcările rapide pentru astăzi."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
-msgstr "<strong>🚀 Descărcări rapide</strong> Ați descărcat acest fișier recent. Linkurile rămân valabile pentru o perioadă."
+msgstr "Ați descărcat acest fișier recent. Linkurile rămân valabile pentru o perioadă."
 
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
@@ -4503,9 +4353,8 @@ msgstr "Coduri"
 msgid "page.codes.heading"
 msgstr "Explorator de Coduri"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Explorați codurile cu care sunt etichetate înregistrările, după prefix. Coloana „înregistrări” arată numărul de înregistrări etichetate cu coduri cu prefixul dat, așa cum se vede în motorul de căutare (inclusiv înregistrările doar cu metadate). Coloana „coduri” arată câte coduri reale au un anumit prefix."
+msgstr "Explorați codurile cu care sunt etichetate înregistrările, după prefix. Coloana <q>înregistrări</q> arată numărul de înregistrări etichetate cu coduri cu prefixul dat, așa cum se vede în motorul de căutare (inclusiv înregistrările doar cu metadata). Coloana <q>coduri</q> arată câte coduri au un anumit prefix."
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
@@ -4535,9 +4384,8 @@ msgstr "Căutați Arhiva Annei"
 msgid "page.codes.bad_unicode"
 msgstr "Avertisment: codul conține caractere Unicode incorecte și poate funcționa incorect în diverse situații. Binarele brute pot fi decodificate din reprezentarea base64 în URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefix de cod cunoscut „%(key)s”"
+msgstr "Prefix de cod cunoscut <q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4568,11 +4416,10 @@ msgstr "URL generic"
 msgid "page.codes.code_website"
 msgstr "Website"
 
-#, fuzzy
 msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
-msgstr[0] "%(count)s înregistrare care se potrivește cu „%(prefix_label)s”"
-msgstr[1] ""
+msgstr[0] "O înregistrare care se potrivește cu „%(prefix_label)s”"
+msgstr[1] "%(count)s înregistrări care se potrivesc cu „%(prefix_label)s”"
 msgstr[2] "%(count)s înregistrări care se potrivesc cu „%(prefix_label)s”"
 
 #, fuzzy
@@ -4583,9 +4430,8 @@ msgstr "URL pentru codul specific: „%(url)s”"
 msgid "page.codes.more"
 msgstr "Mai mult…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Coduri care încep cu „%(prefix_label)s”"
+msgstr "Coduri care încep cu <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4755,12 +4601,11 @@ msgstr "Ultima actualizare"
 msgid "common.record_sources_mapping.lgrs.nonfiction_and_fiction"
 msgstr "Non-ficțiune și Ficțiune"
 
-#, fuzzy
 msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
-msgstr[0] "Fișier %(count)s"
-msgstr[1] ""
-msgstr[2] "Fișiere %(count)s"
+msgstr[0] "1 Fișier"
+msgstr[1] "%(count)s fișiere"
+msgstr[2] "%(count)s fișiere"
 
 #, fuzzy
 msgid "common.record_sources_mapping.scihub.via_lgli_scimag"
@@ -4860,7 +4705,7 @@ msgstr "%(icon)s Torente de date disponibile <a %(scihub1)s>aici</a>, <a %(scihu
 
 #, fuzzy
 msgid "page.datasets.sources.scihub.files2"
-msgstr "%(icon)s Unele fișiere noi sunt <a %(libgenrs)s>adăugate</a> la „scimag” de pe Libgen, dar nu suficient pentru a justifica noi torrente."
+msgstr "%(icon)s Unele fișiere noi <a %(icon)s>sunt</a> <a %(libgenli)s>adăugate</a> la „scimag” de pe Libgen, dar nu suficient pentru a justifica noi torrente."
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.metadata1"
@@ -5410,9 +5255,8 @@ msgstr "Diverse surse mai mici sau ocazionale. Încurajăm oamenii să încarce 
 msgid "page.datasets.upload.subcollections"
 msgstr "Colecția „upload” este împărțită în subcolecții mai mici, care sunt indicate în AACID-uri și numele torentelor. Toate subcolecțiile au fost deduplicate mai întâi față de colecția principală, deși fișierele JSON „upload_records” conțin încă multe referințe la fișierele originale. Fișierele non-carte au fost, de asemenea, eliminate din majoritatea subcolecțiilor și sunt de obicei <em>nu</em> notate în „upload_records” JSON."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Multe subcolecții în sine sunt compuse din sub-sub-colecții (de exemplu, din surse originale diferite), care sunt reprezentate ca directoare în câmpurile „filepath”."
+msgstr "Multe subcolecții sunt compuse din sub-sub-colecții (de exemplu, din surse originale diferite), care sunt reprezentate ca directoare în câmpurile <q>filepath</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -5458,17 +5302,15 @@ msgstr "De pe un site privat de torrente de cărți, <a %(a_href)s>Bibliotik</a>
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "De la voluntarul nostru „bpb9v”. Pentru mai multe informații despre <a %(a_href)s>CADAL</a>, consultați notele din <a %(a_duxiu)s>pagina setului de date DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Mai multe de la voluntarul nostru „bpb9v”, în principal fișiere DuXiu, precum și un folder „WenQu” și „SuperStar_Journals” (SuperStar este compania din spatele DuXiu)."
+msgstr "Mai multe de la voluntarul nostru <q>bpb9v</q>, în principal fișiere DuXiu, precum și un director <q>WenQu</q> și <q>SuperStar_Journals</q> (SuperStar este compania din spatele DuXiu). Acest site \"<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> este inaccesibil acum, pentru că cineva (cel mai probabil vânzătorii de cărți) au extras prea multe date într-un timp scurt. Sunt aproximativ 80k fişiere PDF, şi 4k fişiere epub (şi câteva mobi). Toate fişierele PDF se regăsesc pe site-ul oficial, deci sunt inaccesibile acum. Dar, fişierele epub sunt stocate pe servere Aliyun. https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC este abrevierea 中国中医基础医学杂志 (în Pinyin). 220101 înseamnă numărul 1 din 2022."
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "De la voluntarul nostru „cgiym”, texte chinezești din diverse surse (reprezentate ca subdirectoare), inclusiv de la <a %(a_href)s>China Machine Press</a> (un important editor chinez)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Colecții non-chinezești (reprezentate ca subdirectoare) de la voluntarul nostru „cgiym”."
+msgstr "Colecții non-chinezești (reprezentate ca subdirectoare) de la voluntarul nostru <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -5482,9 +5324,8 @@ msgstr "Cărți de la editura academică <a %(a_href)s>De Gruyter</a>, colectate
 msgid "page.datasets.upload.source.docer"
 msgstr "Scrape de pe <a %(a_href)s>docer.pl</a>, un site polonez de partajare de fișiere axat pe cărți și alte lucrări scrise. Scrape realizat la sfârșitul anului 2023 de voluntarul „p”. Nu avem metadate bune de pe site-ul original (nici măcar extensii de fișiere), dar am filtrat fișierele asemănătoare cărților și am reușit adesea să extragem metadate din fișierele în sine."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "DuXiu epubs, direct de la DuXiu, colectate de voluntarul „w”. Doar cărțile recente DuXiu sunt disponibile direct prin ebooks, așa că majoritatea acestora trebuie să fie recente."
+msgstr "DuXiu epubs, direct de la DuXiu, colectate de voluntarul <q>w</q>. Doar cărțile DuXiu recente sunt disponibile direct prin ebooks, așa că majoritatea acestora trebuie să fie recente."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
@@ -5510,29 +5351,24 @@ msgstr "Scrape de cărți erotice, realizat de voluntarul <q>do no harm</q>. Cor
 msgid "page.datasets.upload.source.ia_multipart"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Fișierele International Music Score Library Project (IMSLP) ale voluntarului <q>ya</q>. Majoritatea sunt domeniu public, dar legislația acestui fapt este complicată, și colecția <a %(imslpforums)s>nu poate fi oglindită în volume mari</a>. În <strong>2025-10:</strong> am descoperit că din cauza unei erori de scraping peste 100k fișiere lipsesc. Investigăm să corectăm această problemă."
 
-#, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "Colecție scrape de la un editor japonez de Manga de către voluntarul „t”."
+msgstr "Colecție extrasă de la o publicație japoneză de Manga de către voluntarul <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Arhive judiciare selectate din Longquan</a>, furnizate de voluntarul „c”."
+msgstr "<a %(a_href)s>Arhive judiciare selectate din Longquan</a>, furnizate de voluntarul <q>c</q>. Niște metadata sunt disponibile în <a %(a_meta)s>indexul pentru arhivele Longquan.xls</a>, și mai multe informaţii în <a %(a_info)s>instrucţiuni.txt</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape de pe <a %(a_href)s>magzdb.org</a>, un aliat al Library Genesis (este legat pe pagina principală libgen.rs) dar care nu a dorit să furnizeze fișierele direct. Obținut de voluntarul „p” la sfârșitul anului 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Manga Japoneză de la Manga Library Z (mangaz.com), din acest <a %(nyaa_land)s>torrent</a>, care a fost lansat când website-ul a fost închis. Din 2025, website-ul este funcțional."
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc"
-msgstr "Diverse încărcări mici, prea mici pentru a fi subcolecții proprii, dar reprezentate ca directoare."
+msgstr "Diverse încărcări mici, prea mici pentru a fi subcolecții proprii, dar reprezentate ca directoare. Directorul <q>oo42hcksBxZYAOjqwGWu</q> corespunde <q>czech_oo42hcks</q> in <a %(a1)s><q>Alte surse de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5546,9 +5382,8 @@ msgstr "Arhivă de ziare și reviste. Corespunde cu metadata <q>newsarch_magz</q
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape de la <a %(a1)s>Philosophy Documentation Center</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.polish"
-msgstr "Colecția voluntarului „o” care a colectat cărți poloneze direct de pe site-urile de lansare originale („scene”)."
+msgstr "Colecția voluntarului <q>o</q> care a colectat cărți poloneze direct de pe site-urile de lansare originale (<q>scene</q>)."
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
@@ -5558,29 +5393,24 @@ msgstr "Colecții combinate de la <a %(a_href)s>shuge.org</a> de către voluntar
 msgid "page.datasets.upload.source.shukui_net_cdl"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>„Biblioteca Imperială din Trantor”</a> (numită după biblioteca fictivă), extrasă în 2022 de voluntarul „t”."
+msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (numită după biblioteca fictivă), extrasă în 2022 de voluntarul <q>t<q>. Corespunde <q>trantor</q> in <a %(a1)s><q>Alte surse de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "<span></span>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Extracţie a librăriei fantomă <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, de voluntarul \"wozz9ts\". Se pare ca provine de la aceste site-uri oficiale <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Noi am combinat metadata de la <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> şi <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Am <a %(member_codes)s> convertit fişiere în PDF-uri</a> dar am păstrat şi <a %(member_codes_2)s>fişierele original.zip</a> (având în vedere că unele nu s-au converitit corespunzător). Corespunde cu metadata <q>twlibrary</q> din <a %(a1)s><q>alte extracţii de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Încă o <q>librărie completă a lumii</q>. Librăria originala conţine, de asemenea, videoclip-uri şi muzică, şi a fost conservată în întregime într-un <a %(aa_misc_data)s>torrent</a>, drept curiozitate istorică."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul „woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> în Taiwan), mebook (mebook.cc, 我的小书屋, camera mea mică de cărți — woz9ts: „Acest site se concentrează în principal pe partajarea fișierelor ebook de înaltă calitate, unele dintre ele fiind tipărite de proprietar însuși. Proprietarul a fost <a %(a_arrested)s>arestat</a> în 2019 și cineva a făcut o colecție de fișiere pe care le-a partajat.”)."
+msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul „woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, (metadata adiționale şi cod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>) <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> în Taiwan; în două locuri: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, camera mea mică de cărți — woz9ts: <q>Acest site se concentrează în principal pe partajarea fișierelor ebook de înaltă calitate, unele dintre ele fiind tipărite de proprietar însuși. Proprietarul a fost <a %(a_arrested)s>arestat</a> în 2019 și cineva a făcut o colecție de fișiere pe care le-a partajat.</q>)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
-msgstr "Restul fișierelor DuXiu de la voluntarul „woz9ts”, care nu erau în formatul proprietar PDG DuXiu (încă de convertit în PDF)."
+msgstr "Restul fișierelor DuXiu de la voluntarul <q>woz9ts</q>, care nu erau în formatul PDG, proprietar DuXiu (rămânând să fie convertit în PDF)."
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -6886,9 +6716,8 @@ msgstr "Eroare la căutare."
 msgid "page.search.results.error.unknown"
 msgstr "Încercați să <a %(a_reload)s>reîncărcați pagina</a>. Dacă problema persistă, vă rugăm să ne trimiteți un email la %(email)s."
 
-#, fuzzy
 msgid "page.search.results.none"
-msgstr "<span class=\"font-bold\">Nu au fost găsite fișiere.</span> Încearcă termeni și filtre mai puține sau diferite."
+msgstr "<span %(classname)s>Nu au fost găsite fișiere.</span> Încearcă termeni și filtre mai puține sau diferite."
 
 #, fuzzy
 msgid "page.search.results.incorrectly_slow"
@@ -7218,7 +7047,6 @@ msgstr "Anterior"
 msgid "page.search.pagination.numbers_spacing"
 msgstr "…"
 
-#, fuzzy
 msgid "page.search.pagination.next"
 msgstr "Următorul"
 
@@ -8087,3 +7915,11 @@ msgstr "- Voluntarul „M” al echipei Arhiva Annei"
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Rețineți că <q>înregistrările</q> includ duplicate: înregistrări care au N coduri diferite cu același prefix, sunt numărate de N ori. În prezent, nu este posibil să obțineți numărul de înregistrări unice dat un prefix. Aceasta înseamnă, de asemenea, că <q>înregistrările</q> nu vor fi niciodată mai puține decât <q>codurile</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "IMPORTANT: cărțile deja prezente în Arhiva Annei nu se califică."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Utilizați noul nostru <a %(referrals)s>sistem de recomandări (beta)</a> pentru a câștiga 20%% din donații ca recompense (după taxe)."

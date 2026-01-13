@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 23:00+0000\n"
+"PO-Revision-Date: 2026-01-13 23:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: sk\n"
@@ -13,59 +13,47 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 5.15.1\n"
 
-#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Neplatná požiadavka. Navštívte %(websites)s."
 
-#, fuzzy
 msgid "layout.index.header.tagline_new3"
-msgstr "📈&nbsp;%(book_count)s&nbsp;knihy, %(paper_count)s&nbsp;práce — zachované navždy."
+msgstr "📈&nbsp;%(book_count)s&nbsp;knihy, %(paper_count)s&nbsp;články — zachované navždy."
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.metadata"
 msgstr "Nesprávne metadáta (napr. názov, popis, obal knihy)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.download"
-msgstr "Problémy so sťahovaním (napr. nemožno sa pripojiť, chybová správa, veľmi pomalé)"
+msgstr "Problémy so sťahovaním (napr. nemožno sa pripojiť, nastala chyba, pomalé sťahovanie)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.broken"
 msgstr "Súbor sa nedá otvoriť (napr. poškodený súbor, DRM)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Nízka kvalita (napr. problémy s formátovaním, zlá kvalita skenovania, chýbajúce stránky)"
+msgstr "Zlá kvalita (napr. problémy s formátovaním, zlá kvalita skenovania, chýbajúce stránky)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Spam / súbor by mal byť odstránený (napr. reklama, urážlivý obsah)"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.copyright"
 msgstr "Nárok na autorské práva"
 
-#, fuzzy
 msgid "common.md5_report_type_mapping.other"
 msgstr "Iné"
 
-#, fuzzy
 msgid "common.membership.tier_name.bonus"
-msgstr "Bonusové sťahovania"
+msgstr "Bonusové stiahnutia"
 
 msgid "common.membership.tier_name.2"
 msgstr "Dokonalý knihomoľ"
 
-#, fuzzy
 msgid "common.membership.tier_name.3"
-msgstr "Šťastný Knihovník"
+msgstr "Blažený Bibliotekár"
 
 msgid "common.membership.tier_name.4"
 msgstr "Oslnivý nahrabávač dát"
 
-#, fuzzy
 msgid "common.membership.tier_name.5"
-msgstr "Úžasný Archivár"
+msgstr "Statočný Správca"
 
 #, fuzzy
 msgid "common.membership.format_currency.total"
@@ -78,7 +66,6 @@ msgstr "%(amount)s (%(amount_usd)s) celkom"
 msgid "common.membership.format_currency.amount_with_usd"
 msgstr "%(amount)s (%(amount_usd)s)"
 
-#, fuzzy
 msgid "common.donation.membership_bonus_parens"
 msgstr " (+%(num)s bonus)"
 
@@ -98,41 +85,33 @@ msgstr "zrušené"
 msgid "common.donation.order_processing_status_labels.3"
 msgstr "vypršalo"
 
-#, fuzzy
 msgid "common.donation.order_processing_status_labels.4"
-msgstr "čaká na potvrdenie od Anny"
+msgstr "čaká sa na potvrdenie od Anny"
 
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "neplatné"
 
-#, fuzzy
 msgid "page.donate.title"
-msgstr "Darovať"
+msgstr "Darovaťa"
 
-#, fuzzy
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "Máte <a %(a_donation)s>existujúci dar</a> v procese. Dokončite alebo zrušte tento dar pred vytvorením nového daru."
+msgstr "Máte <a %(a_donation)s>nedokončený </a> príspevok. Dokončite alebo zrušte tento príspevok pred vytvorením nového príspevku."
 
-#, fuzzy
 msgid "page.donate.header.existing_unpaid_donation_view_all"
-msgstr "<a %(a_all_donations)s>Zobraziť všetky moje dary</a>"
+msgstr "<a %(a_all_donations)s>Zobraziť všetky moje príspevky</a>"
 
-#, fuzzy
 msgid "page.donate.header.text1"
-msgstr "Anna’s Archive je neziskový, open-source, open-data projekt. Darovaním a členstvom podporujete naše operácie a vývoj. Všetkým našim členom: ďakujeme, že nás udržujete v chode! ❤️"
+msgstr "Anna’s Archive je neziskový, open-source, open-data projekt. Príspevkom alebo členstvom podporujete naše služby a vývoj. Všetkým našim členom: ďakujeme, že nás udržujete v chode! ❤️"
 
-#, fuzzy
 msgid "page.donate.header.text2"
-msgstr "Pre viac informácií si pozrite <a %(a_donate)s>FAQ o darovaní</a>."
+msgstr "Pre viac informácií si pozrite <a %(a_donate)s> často pýtané otázky k prispievaniu</a>."
 
-#, fuzzy
 msgid "page.donate.refer.text1"
-msgstr "Ak chcete získať ešte viac sťahovaní, <a %(a_refer)s>odporučte svojich priateľov</a>!"
+msgstr "Ak chcete získať ešte viac sťahovaní, <a %(a_refer)s>pozvite svojich priateľov</a>!"
 
-#, fuzzy
 msgid "page.donate.bonus_downloads.main"
-msgstr "Získavate %(percentage)s%% bonusových rýchlych sťahovaní, pretože vás odporučil používateľ %(profile_link)s."
+msgstr "Získavate %(percentage)s%% bonusových rýchlych sťahovaní, pretože vás pozval %(profile_link)s."
 
 #, fuzzy
 msgid "page.donate.bonus_downloads.period"
@@ -142,9 +121,8 @@ msgstr "Toto platí pre celé obdobie členstva."
 msgid "page.donate.perks.fast_downloads"
 msgstr "%(number)s rýchlych stiahnutí za deň"
 
-#, fuzzy
 msgid "page.donate.perks.if_you_donate_this_month"
-msgstr "ak darujete tento mesiac!"
+msgstr "ak prispejete tento mesiac!"
 
 #, fuzzy
 msgid "page.donate.membership_per_month"
@@ -162,25 +140,21 @@ msgstr "Vybrané"
 msgid "page.donate.buttons.up_to_discounts"
 msgstr "zľavy až do %(percentage)s%%"
 
-#, fuzzy
 msgid "page.donate.perks.scidb"
-msgstr "SciDB články <strong>neobmedzené</strong> bez overenia"
+msgstr "SciDB články <strong>neobmedzené</strong>, bez overenia"
 
-#, fuzzy
 msgid "page.donate.perks.jsonapi"
-msgstr "<a %(a_api)s>Prístup k JSON API</a>"
+msgstr "Prístup k <a %(a_api)s>JSON API</a>"
 
 #, fuzzy
 msgid "page.donate.perks.refer"
 msgstr "Získajte <strong>%(percentage)s%% bonusových sťahovaní</strong> tým, že <a %(a_refer)s>odporučíte priateľov</a>."
 
-#, fuzzy
 msgid "page.donate.perks.credits"
-msgstr "Vaše používateľské meno alebo anonymná zmienka v kreditoch"
+msgstr "Vaše používateľské meno alebo anonymná zmienka v poďakovaniach"
 
-#, fuzzy
 msgid "page.donate.perks.previous_plus"
-msgstr "Predchádzajúce výhody, plus:"
+msgstr "Predchádzajúce výhody, vrátane:"
 
 #, fuzzy
 msgid "page.donate.perks.early_access"
@@ -190,9 +164,8 @@ msgstr "Skorý prístup k novým funkciám"
 msgid "page.donate.perks.exclusive_telegram"
 msgstr "Exkluzívny Telegram s aktualizáciami zo zákulisia"
 
-#, fuzzy
 msgid "page.donate.perks.adopt"
-msgstr "“Adoptuj torrent”: vaše používateľské meno alebo správa v názve torrentu <div %(div_months)s>raz za 12 mesiacov členstva</div>"
+msgstr "“Adoptuj si torrent”: vaše používateľské meno alebo správa v názve torrentu <div %(div_months)s>raz každých 12 mesiacov členstva</div>"
 
 #, fuzzy
 msgid "page.donate.perks.legendary"
@@ -218,9 +191,8 @@ msgstr "<strong>Neobmedzený</strong> vysokorýchlostný prístup"
 msgid "page.donate.expert.direct_sftp"
 msgstr "Priame <strong>SFTP</strong> servery"
 
-#, fuzzy
 msgid "page.donate.expert.enterprise_donation"
-msgstr "Darovanie na úrovni podniku alebo výmena za nové zbierky (napr. nové skeny, OCR datasets)."
+msgstr "Darovanie na podnikovej úrovni alebo výmena za nové kolekcie (napr. nové skeny, OCR datasety)."
 
 #, fuzzy
 msgid "page.donate.header.large_donations_wealthy"
@@ -8237,3 +8209,11 @@ msgstr "- Dobrovoľník „M“ z tímu Archívu Anny"
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Všimnite si, že počet <q>záznamov</q> zahŕňa duplicitné záznamy: záznamy, ktoré majú N rôznych kódov s rovnakým predponou, sa počítajú N-krát. Momentálne nie je možné získať počet unikátnych záznamov podľa predpony. To tiež znamená, že <q>záznamy</q> nikdy nebudú menšie ako <q>kódy</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "DÔLEŽITÉ: knihy už prítomné v Archíve Anny sa nekvalifikujú."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Použite náš nový <a %(referrals)s>odporúčací systém (beta)</a> a získajte 20%% z darov ako odmeny (po poplatkoch)."

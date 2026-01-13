@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
+"PO-Revision-Date: 2026-01-13 23:42+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pl\n"
@@ -788,7 +788,7 @@ msgid "page.donation.payment.alipay.header1"
 msgstr "<span %(span_circle)s> 1 </span> Darowizna poprzez Alipay"
 
 msgid "page.donation.payment.alipay.text1_new"
-msgstr "Przekaż łącznie  %(total)s, za pomocą <a %(a_account)s>tego konta Alipay</a>"
+msgstr "Przekaż łącznie %(total)s, za pomocą <a %(a_account)s>tego konta Alipay</a>"
 
 msgid "page.donation.page_blocked"
 msgstr "Jeśli strona darowizn zostanie zablokowana przez dostawcę Internetu, spróbuj innego połączenia internetowego (np. VPN lub internet w telefonie)."
@@ -3966,17 +3966,14 @@ msgstr "<strong> 🚀 Szybkie pobieranie</strong> Zostań <a %(a_membership)s>cz
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Jeśli wpłacisz darowiznę w tym miesiącu, otrzymasz <strong>podwójną</strong> liczbę szybkich pobrań."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "<strong> 🚀 Szybkie pobieranie</strong> Pozostało Ci %(remaining)s w dniu dzisiejszym. Dziękujemy za Twoje członkostwo! ❤️"
+msgstr "Masz dziś jeszcze %(remaining)s. Dziękujemy, że jesteś członkiem! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Szybkie pobieranie</strong> Wyczerpałeś limit szybkich pobrań na dziś."
+msgstr "Wyczerpałeś dzisiaj limit szybkich pobrań."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
-msgstr "<strong> 🚀 Szybkie pobierania</strong> Plik został pobrany niedawno. Odnośnik pozostanie aktywny przez chwilę."
+msgstr "Plik został pobrany niedawno. Odnośnik pozostanie aktywny przez chwilę."
 
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
@@ -7720,3 +7717,11 @@ msgstr "- Wolontariusz „M” zespołu Archiwum Anny"
 #, fuzzy
 msgid "page.codes.note_duplicates"
 msgstr "Należy pamiętać, że liczniki <q>rekordów</q> obejmują duplikaty: rekordy mające N różnych kodów z tym samym prefiksem, są liczone N razy. Aktualnie nie jest możliwe uzyskanie liczby unikalnych rekordów z podanym prefiksem. To także oznacza, że liczba <q>rekordów</q> nigdy nie będzie mniejsza niż liczba <q>kodów</q>."
+
+#, fuzzy
+msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
+msgstr "WAŻNE: książki już obecne w Archiwum Anny nie kwalifikują się."
+
+#, fuzzy
+msgid "page.volunteering.table.spread_the_word.task.referral"
+msgstr "Skorzystaj z naszego nowego <a %(referrals)s>systemu poleceń (beta)</a>, aby zarabiać 20%% darowizn jako premie (po odliczeniu opłat)."

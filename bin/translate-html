@@ -308,6 +308,9 @@ class HTMLTranslator:
       element's attributes (e.g., an <a> tag's href).
     - `<t-expr>`: Creates a placeholder for a dynamic Jinja2 expression.
     - `<t-include>`: Includes and escapes content from another file.
+    - `<t-placeholder t-key="key">`: Creates a placeholder with an empty value
+      in the gettext() call without adding anything to the translation string.
+      Useful for placeholders that exist only in the generated code.
     """
 
     # A list to hold the stream of processed tokens.
@@ -318,6 +321,8 @@ class HTMLTranslator:
     context_stack: list[ContextEntry] = dataclasses.field(default_factory=list)
     # A temporary state for processing a <t-expr> tag.
     current_t_expr_info: TranslationExprInfo | None = None
+    # Track when we're inside a <t-placeholder> tag (to ignore content)
+    inside_t_placeholder: bool = False
     jinja_expr_map: dict[str, str] = dataclasses.field(default_factory=dict)
     # The file path being processed, for <t-include> tags.
     file_path: Path | None = None
@@ -511,6 +516,16 @@ class HTMLTranslator:
                 self.current_t_expr_info = TranslationExprInfo(key=key, value="")
                 return
 
+            elif tag == "t-placeholder":
+                # t-placeholder creates a placeholder with an empty value, without adding anything
+                # to the translation string. This is useful for placeholders that are only used
+                # in the gettext() call but not in the actual translation.
+                if not (key := attrs_dict.get("t-key")):
+                    raise ValueError("<t-placeholder> tag is missing 't-key' attribute.")
+                placeholders[key] = '""'
+                self.inside_t_placeholder = True
+                return
+
             elif "t-key" in attrs_dict:
                 # Manual placeholder key specified with t-key attribute
                 placeholder_key = str(attrs_dict.pop("t-key"))
@@ -576,6 +591,10 @@ class HTMLTranslator:
             self.current_t_expr_info.value += data
             return
 
+        # Ignore content inside <t-placeholder> tags
+        if self.inside_t_placeholder:
+            return
+
         parent_context_info = self.context_stack[-1] if self.context_stack else None
         if isinstance(parent_context_info, TranslationContext):
             # Escape % signs for Python string formatting (used in gettext placeholders)
@@ -638,6 +657,10 @@ class HTMLTranslator:
             return
 
         if tag == "t-include":
+            return
+
+        if tag == "t-placeholder":
+            self.inside_t_placeholder = False
             return
 
         if not self.context_stack:

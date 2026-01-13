@@ -414,6 +414,60 @@ class TestOptionTagSpecialHandling:
         assert "opt2" in msg_ids
 
 
+class TestPlaceholderTags:
+    """Tests for t-placeholder tags that create empty placeholders."""
+
+    def test_simple_placeholder(self):
+        """Test a simple t-placeholder creates an empty placeholder."""
+        html = '<p t-msgid="msg">Hello world<t-placeholder t-key="label"></t-placeholder></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # The placeholder should appear in the gettext call with empty value
+        assert 'label=""' in result
+        # The translation string should NOT contain the placeholder
+        assert messages[0].string == "Hello world"
+
+    def test_multiple_placeholders(self):
+        """Test multiple t-placeholder tags in the same block."""
+        html = '''<li t-msgid="page.volunteering.intro.light"><strong>Light volunteering work:</strong> if you can only spare a few hours here and there, there are still plenty of ways you can help out.<t-placeholder t-key="label"></t-placeholder><t-placeholder t-key="bold"></t-placeholder></li>'''
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Both placeholders should appear in the gettext call
+        assert 'label=""' in result
+        assert 'bold=""' in result
+        # The translation string should NOT contain the placeholders
+        assert messages[0].string == "<strong>Light volunteering work:</strong> if you can only spare a few hours here and there, there are still plenty of ways you can help out."
+
+    def test_placeholder_missing_key(self):
+        """Test that t-placeholder without t-key raises an error."""
+        html = '<p t-msgid="msg"><t-placeholder></t-placeholder></p>'
+
+        with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_placeholder_with_content_ignored(self):
+        """Test that content inside t-placeholder is ignored."""
+        html = '<p t-msgid="msg">Hello<t-placeholder t-key="foo">this content is ignored</t-placeholder></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # The placeholder should appear in the gettext call
+        assert 'foo=""' in result
+        # The translation string should NOT contain the placeholder or its content
+        assert messages[0].string == "Hello"
+        assert "ignored" not in messages[0].string
+
+    def test_placeholder_combined_with_other_elements(self):
+        """Test t-placeholder alongside regular elements with t-key."""
+        html = '<p t-msgid="msg">Visit <a href="/blog" t-key="link">our blog</a><t-placeholder t-key="suffix"></t-placeholder></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Both the link and placeholder should appear in the gettext call
+        assert 'link=' in result
+        assert 'suffix=""' in result
+        # The translation string should have the link but not the placeholder
+        assert messages[0].string == "Visit <a %(link)s>our blog</a>"
+
+
 class TestSlugifyUrl:
     """Tests for the slugify_url function."""
 

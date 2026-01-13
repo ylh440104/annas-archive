@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-10 02:58+0000\n"
+"PO-Revision-Date: 2026-01-13 22:23+0000\n"
 "Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ca\n"
@@ -691,19 +691,15 @@ msgstr "Transferiu el bitcoin a la nostra adreça"
 msgid "page.donation.cash_app_btc.step2.transfer"
 msgstr "Feu clic al botó “Envia bitcoin” per “treure diners”. Canvieu de dòlars a BTC prement la icona %(icon)s. Introduïu la quantitat de BTC a continuació i feu clic a “Envia”. Vegeu <a %(help_video)s>aquest vídeo</a> si teniu problemes."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.rush_priority"
 msgstr "Per a petites donacions (menys de $25), potser haureu d'utilitzar Rush o Priority."
 
-#, fuzzy
 msgid "page.donation.revolut.step1"
 msgstr "Compra Bitcoin (BTC) a Revolut"
 
-#, fuzzy
 msgid "page.donation.revolut.step1.text1"
 msgstr "Aneu a la pàgina de “Crypto” a Revolut per comprar Bitcoin (BTC)."
 
-#, fuzzy
 msgid "page.donation.revolut.step1.more"
 msgstr "Compra una mica més (recomanem %(more)s més) de la quantitat que estàs donant (%(amount)s), per cobrir les comissions de transacció. Et quedaràs amb el que sobri."
 
@@ -713,7 +709,6 @@ msgstr "Transferiu el bitcoin a la nostra adreça"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Feu clic al botó “Envia bitcoin” per “treure diners”. Canvieu d'euros a BTC prement la icona %(icon)s. Introduïu la quantitat de BTC a continuació i feu clic a “Envia”. Vegeu <a %(help_video)s>aquest vídeo</a> si teniu dificultats."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
 msgstr "Assegura't d'utilitzar la quantitat de BTC a continuació, <em>NO</em> euros o dòlars, en cas contrari no rebrem la quantitat correcta i no podrem confirmar automàticament la teva subscripció."
 
@@ -3895,7 +3890,7 @@ msgid "page.md5.codes.code_search"
 msgstr "Mostra «%(name)s» a l'Explorador de codis"
 
 msgid "page.md5.box.descr_read_more"
-msgstr "Més informació…"
+msgstr "Llegeix més…"
 
 msgid "page.md5.tabs.downloads"
 msgstr "Descàrregues (%(count)s)"
@@ -4528,9 +4523,8 @@ msgstr "%(icon)s Volcats de metadades disponibles <a %(scihub1)s>aquí</a> i <a 
 msgid "page.datasets.sources.scihub.files1"
 msgstr "%(icon)s Torrents de dades disponibles <a %(scihub1)s>aquí</a>, <a %(scihub2)s>aquí</a> i <a %(libgenli)s>aquí</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.scihub.files2"
-msgstr "%(icon)s Alguns nous fitxers s'estan <a %(libgenrs)s>afegint</a> a “scimag” de Libgen, però no n'hi ha prou per justificar nous torrents"
+msgstr "%(icon)s Alguns fitxers nous estan <a %(libgenrs)s>sent</a> <a %(libgenli)s>afegits</a> al “scimag” de Libgen, però no n’hi ha prou per justificar nous torrents"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.metadata1"
@@ -4623,7 +4617,7 @@ msgid "page.datasets.sources.openlib.metadata1"
 msgstr "%(icon)s Volcats de bases de dades mensuals <a %(dbdumps)s>mensuals</a>"
 
 msgid "page.datasets.sources.worldcat.metadata1"
-msgstr "%(icon)s No disponible directament en massa, protegit contra l'scrapin."
+msgstr "%(icon)s No disponible directament en massa, protegit contra l'scrapin"
 
 #, fuzzy
 msgid "page.datasets.sources.worldcat.metadata2"
@@ -5077,9 +5071,8 @@ msgstr "Diverses fonts més petites o puntuals. Animem a la gent a pujar primer 
 msgid "page.datasets.upload.subcollections"
 msgstr "La col·lecció de “pujades” està dividida en subcol·leccions més petites, que s’indiquen en els AACIDs i els noms dels torrents. Totes les subcol·leccions es van deduplicar primer contra la col·lecció principal, tot i que els fitxers JSON de metadades “upload_records” encara contenen moltes referències als fitxers originals. Els fitxers no relacionats amb llibres també es van eliminar de la majoria de subcol·leccions, i normalment <em>no</em> s’indiquen en els JSON de “upload_records”."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Moltes subcol·leccions en si mateixes estan compostes per sub-sub-col·leccions (per exemple, de diferents fonts originals), que es representen com a directoris en els camps de “filepath”."
+msgstr "Moltes subcol·leccions en si mateixes estan compostes per sub-sub-col·leccions (per exemple, de diferents fonts originals), que es representen com a directoris en els camps de <q>filepath</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -5125,17 +5118,15 @@ msgstr "D'un lloc web privat de torrents de llibres, <a %(a_href)s>Bibliotik</a>
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Del nostre voluntari “bpb9v”. Per a més informació sobre <a %(a_href)s>CADAL</a>, vegeu les notes a la nostra <a %(a_duxiu)s>pàgina de dades de DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Més del nostre voluntari “bpb9v”, majoritàriament arxius de DuXiu, així com una carpeta “WenQu” i “SuperStar_Journals” (SuperStar és l'empresa darrere de DuXiu)."
+msgstr "Més del nostre voluntari <q>bpb9v</q>, principalment fitxers DuXiu, així com una carpeta <q>WenQu</q> i <q>SuperStar_Journals</q> (SuperStar és l’empresa darrere de DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Aquest lloc és inaccesible ara, perquè algú (probablement venedors de llibres) va rastrejar massa dades en poc temps. Hi ha aproximadament 80.000 fitxers PDF i 4.000 fitxers epub (i alguns mobi). Tots els fitxers PDF estan al lloc oficial i, per tant, són inaccesibles ara. Però els fitxers epub estan emmagatzemats en un servidor d’Aliyun. S’han penjat tots.” “SuperStar Journals(超星期刊): Aquestes revistes es poden llegir en enllaços com https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html i el PDF original es pot descarregar a https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. . ZYJC és l’abreviatura de 中国中医基础医学杂志 (en pinyin). 220101 significa el número 1 del 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Del nostre voluntari “cgiym”, textos xinesos de diverses fonts (representats com a subdirectoris), incloent-hi de <a %(a_href)s>China Machine Press</a> (un important editor xinès)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre voluntari “cgiym”."
+msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre voluntari <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -5149,57 +5140,47 @@ msgstr "Llibres de l'editorial acadèmica <a %(a_href)s>De Gruyter</a>, recollit
 msgid "page.datasets.upload.source.docer"
 msgstr "Raspallat de <a %(a_href)s>docer.pl</a>, un lloc web polonès de compartició d'arxius centrat en llibres i altres obres escrites. Raspallat a finals de 2023 pel voluntari “p”. No tenim bones metadades del lloc web original (ni tan sols extensions d'arxiu), però vam filtrar arxius semblants a llibres i sovint vam poder extreure metadades dels arxius mateixos."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "Epubs de DuXiu, directament de DuXiu, recollits pel voluntari “w”. Només els llibres recents de DuXiu estan disponibles directament a través d'ebooks, així que la majoria d'aquests han de ser recents."
+msgstr "Epubs de DuXiu, directament de DuXiu, recollits pel voluntari <q>w</q>. Només els llibres recents de DuXiu estan disponibles directament a través d'ebooks, així que la majoria d'aquests han de ser recents."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Arxius restants de DuXiu del voluntari “m”, que no estaven en el format propietari PDG de DuXiu (el principal <a %(a_href)s>conjunt de dades de DuXiu</a>). Recollits de moltes fonts originals, malauradament sense preservar aquestes fonts en el camí d'arxiu."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Documents d'Elsevier aportats pel voluntari <q>ni</q>. Els noms d'arxiu són DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Llibres, principalment procedents de trackers privats de torrents i d'Usenet, del voluntari <q>em</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Col·lecció de llibres i revistes en francès, del voluntari <q>jo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
 msgstr "Extracció de llibres eròtics, per voluntari <q>do no harm</q>. Correspon a la metadata de <q>hentai</q> en <a %(a1)s><q>Altres extraccions de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Petita col·lecció de fitxers <q>multipart</q> de l’Internet Archive."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Fitxers de l’International Music Score Library Project (IMSLP) aportats pel voluntari <q>ya</q>. Són majoritàriament de domini públic, però les lleis al respecte són complexes arreu del món, i la col·lecció <a %(imslpforums)s>normalment no es pot replicar en bloc</a>. <strong>2025-10:</strong> hem descobert que, a causa d’un error de raspada (scraping), falten més de 100.000 fitxers. Estem treballant per corregir-ho."
 
-#, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "Col·lecció extreta d'un editor de Manga japonès pel voluntari “t”."
+msgstr "Col·lecció extreta d'un editor de Manga japonès pel voluntari <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Arxius judicials seleccionats de Longquan</a>, proporcionats pel voluntari “c”."
+msgstr "<a %(a_href)s>Arxius judicials seleccionats de Longquan</a>, proporcionats pel voluntari <q>c</q>. Algunes metadades estan disponibles a <a %(a_meta)s>index for Longquan archives.xls</a>, i més informació a <a %(a_info)s>instruction.txt</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raspallat de <a %(a_href)s>magzdb.org</a>, un aliat de Library Genesis (està enllaçat a la pàgina principal de libgen.rs) però que no volia proporcionar els seus arxius directament. Obtingut pel voluntari “p” a finals de 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Manga japonès de Manga Library Z (mangaz.com), d’aquest <a %(nyaa_land)s>torrent</a>, que es va publicar quan el lloc web va ser tancat. Al 2025, el lloc web ha tornat a estar en línia."
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc"
-msgstr "Diverses petites pujades, massa petites per ser una subcol·lecció pròpia, però representades com a directoris."
+msgstr "Diverses petites pujades, massa petites per constituir la seva pròpia subcol·lecció, però representades com a directoris. El directori <q>oo42hcksBxZYAOjqwGWu</q> correspon a les metadades <q>czech_oo42hcks</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5213,41 +5194,33 @@ msgstr "Arxiu de diaris i revistes. Correspon a la metadata de <q>newsarch_magz<
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Extracció del <a %(a1)s>Philosophy Documentation Center</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.polish"
-msgstr "Col·lecció del voluntari “o” que va recollir llibres polonesos directament dels llocs web de llançament originals (“escena”)."
+msgstr "Col·lecció del voluntari <q>o</q> que va recollir llibres polonesos directament dels llocs web de llançament originals (<q>escena</q>)."
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
 msgstr "Col·leccions combinades de <a %(a_href)s>shuge.org</a> pels voluntaris “cgiym” i “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Raspada de <a %(shukui)s>Shukui.net</a>, una biblioteca fantasma xinesa amb una <a %(zhuanlan_zhihu)s>manera peculiar</a> de distribuir i xifrar fitxers. Especulem que el lloc de desxifrat <a %(web_jyjl)s>jyjl.org</a> està gestionat per la mateixa persona però mantingut separat per evitar problemes legals. Hem aconseguit obtenir la seva “biblioteca secundària” (CDL, Chinese Digital Library, 中国数字图书馆, construïda per la Biblioteca Nacional de la Xina). La “biblioteca primària” encara queda per fer, tot i que sembla que té una superposició significativa amb la nostra col·lecció existent “DuXiu”.<br> <br>El voluntari “bpb9v” explica: “Mai no van esmentar el nom complet d’aquesta biblioteca, només '中数'. Suposo que es refereix a '中国数字图书馆 (Chinese Digital Library, CDL)'. Aquesta biblioteca l’ha construïda una empresa que pertany a la biblioteca nacional. De vegades se l’anomena '中数书屋 (CDL Book Room)'.”<br> <br>Es pot trobar codi addicional al nostre arxiu <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Correspon a les metadades <q>shukui</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>“Biblioteca Imperial de Trantor”</a> (anomenada així per la biblioteca fictícia), raspallada el 2022 pel voluntari “t”."
+msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (anomenada així per la biblioteca de ficció), raspada el 2022 pel voluntari <q>t</q>. Correspon a les metadades <q>trantor</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Llibres turcs. El títol del PDF conté l’ABNT del llibre. El voluntari <q>iar</q> explica: <q>ABNT és el nom curt d’ABNT NBR 6023:2018, una norma brasilera que regula la creació de referències bibliogràfiques i les cites dins del text per a treballs acadèmics i altres obres escrites. La norma és desenvolupada i publicada per l’Associação Brasileira de Normas Técnicas (Associació Brasilera de Normes Tècniques).</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Raspada d'una biblioteca fantasma <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, pel voluntari “woz9ts”. Sembla que prové d’aquests llocs oficials <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Hem combinat les metadades de <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> i <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Hem <a %(member_codes)s>convertit els fitxers a PDF</a> però també hem conservat els <a %(member_codes_2)s>fitxers .zip originals</a> (ja que alguns no es van convertir correctament). Correspon a les metadades <q>twlibrary</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Una altra <q>biblioteca completa del món</q>. La biblioteca original també conté vídeos i música, i s’ha preservat íntegrament en un <a %(aa_misc_data)s>torrent</a>, com a curiositat històrica."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-col·leccions (representades com a directoris) del voluntari “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (per <a %(a_sikuquanshu)s>Dizhi(迪志)</a> a Taiwan), mebook (mebook.cc, 我的小书屋, la meva petita llibreria — woz9ts: “Aquest lloc se centra principalment en compartir arxius d'ebooks d'alta qualitat, alguns dels quals estan maquetats pel mateix propietari. El propietari va ser <a %(a_arrested)s>arrestat</a> el 2019 i algú va fer una col·lecció dels arxius que va compartir.”)."
+msgstr "Sub-subcol·leccions (representades com a directoris) del voluntari <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadades i codi addicionals: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (per <a %(a_sikuquanshu)s>Dizhi(迪志)</a> a Taiwan; en dos llocs: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Aquest lloc es centrava principalment en compartir fitxers d’ebooks d’alta qualitat, alguns dels quals estaven maquetats pel mateix propietari. El propietari va ser <a %(a_arrested)s>detingut el 2019</a>, i algú va fer una col·lecció dels fitxers que va compartir.</q>)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
-msgstr "Restants d'arxius DuXiu del voluntari “woz9ts”, que no estaven en el format PDG propietari de DuXiu (encara per convertir a PDF)."
+msgstr "Restants d'arxius DuXiu del voluntari <q>woz9ts</q>, que no estaven en el format PDG propietari de DuXiu (encara per convertir a PDF)."
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -6377,9 +6350,8 @@ msgstr "Error durant la cerca."
 msgid "page.search.results.error.unknown"
 msgstr "Proveu de <a %(a_reload)s>tornar a carregar la pàgina</a>. Si el problema persisteix, envieu-nos un correu electrònic a %(email)s."
 
-#, fuzzy
 msgid "page.search.results.none"
-msgstr "<span class=\"font-bold\">No s’ha trobat cap fitxer.</span> Proveu-ho amb uns altres termes de cerca i canviant els filtres."
+msgstr "<span%(classname)sNo s’ha trobat cap fitxer.</span> Proveu-ho amb uns altres termes de cerca i canviant els filtres."
 
 #, fuzzy
 msgid "page.search.results.incorrectly_slow"

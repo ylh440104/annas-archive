@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-01-13 14:59+0000\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -23,37 +23,37 @@ msgid "common.md5_report_type_mapping.metadata"
 msgstr "Нетачни мета подаци (нпр. наслов, опис, насловна слика)"
 
 msgid "common.md5_report_type_mapping.download"
-msgstr "Проблеми са преузимањем (нпр. неможе да се повеже, порука грешке, веома споро)"
+msgstr "Проблеми са преузимањем (нпр. онемогућено повезивање, порука грешке, веома спора веза)"
 
 msgid "common.md5_report_type_mapping.broken"
-msgstr "Датотека се не може отворити (нпр. оштећена датотека, управљање дигиталним правима)"
+msgstr "Датотека се не може отворити (нпр. оштећена датотека, DRM)"
 
 msgid "common.md5_report_type_mapping.pages"
-msgstr "Лош квалитет (нпр. проблеми форматирања, лош квалитет скенирања, недостатак страна)"
+msgstr "Лош квалитет (нпр. проблеми са форматирањем, низак квалитет скенирања, недостајуће странице)"
 
 msgid "common.md5_report_type_mapping.spam"
 msgstr "Спам / датотеку треба уклонити (нпр. рекламе, злонамеран садржај)"
 
 msgid "common.md5_report_type_mapping.copyright"
-msgstr "Потраживање ауторских права"
+msgstr "Захтев за заштиту ауторских права"
 
 msgid "common.md5_report_type_mapping.other"
-msgstr "Друго"
+msgstr "Остало"
 
 msgid "common.membership.tier_name.bonus"
-msgstr "Бонус преузимања"
+msgstr "Додатни материјали за преузимање"
 
 msgid "common.membership.tier_name.2"
-msgstr "Бриљантни књишки мољац"
+msgstr "Бриљантни библиофил"
 
 msgid "common.membership.tier_name.3"
-msgstr "Срећни библиотекар"
+msgstr "Блажени библиотекар"
 
 msgid "common.membership.tier_name.4"
-msgstr "Шармантни чувар података"
+msgstr "Галантни гомилач података"
 
 msgid "common.membership.tier_name.5"
-msgstr "Главни архиватор"
+msgstr "Анђеоски архиватор"
 
 msgid "common.membership.format_currency.total"
 msgstr "%(amount)s укупно"
@@ -65,16 +65,16 @@ msgid "common.membership.format_currency.amount_with_usd"
 msgstr "%(amount)s (%(amount_usd)s)"
 
 msgid "common.donation.membership_bonus_parens"
-msgstr " (+%(num)s бонус)"
+msgstr " (+%(num)s додатно)"
 
 msgid "common.donation.order_processing_status_labels.0"
-msgstr "није плаћен"
+msgstr "неплаћено"
 
 msgid "common.donation.order_processing_status_labels.1"
 msgstr "плаћено"
 
 msgid "common.donation.order_processing_status_labels.2"
-msgstr "отказан"
+msgstr "отказано"
 
 msgid "common.donation.order_processing_status_labels.3"
 msgstr "истекло"
@@ -83,31 +83,31 @@ msgid "common.donation.order_processing_status_labels.4"
 msgstr "чека се да Ана потврди"
 
 msgid "common.donation.order_processing_status_labels.5"
-msgstr "неважећи"
+msgstr "неважеће"
 
 msgid "page.donate.title"
 msgstr "Донирај"
 
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "Имаш <a %(a_donation)s>постојећу донацију</a> у току. Молимо да завршиш или откажеш ту донацију пре него што направиш нову."
+msgstr "Имаш <a %(a_donation)s>постојећу донацију</a> у току. Молимо да завршиш или откажеш ту донацију пре него што започнеш нову."
 
 msgid "page.donate.header.existing_unpaid_donation_view_all"
-msgstr "<a %(a_all_donations)s>Прегледајте све моје донације</a>"
+msgstr "<a %(a_all_donations)s>Прикажи све моје донације</a>"
 
 msgid "page.donate.header.text1"
-msgstr "Анина архива је непрофитни пројекат отвореног кода са отвореним подацима. Донирањем и чланством подржавате наше пословање и развој. Свим нашим члановима: хвала вам што нас одржавате! ❤️"
+msgstr "Анина архива је непрофитни пројекат отвореног кода и отворених података. Донирањем и учлањивањем подржавате наш рад и развој. Свим нашим члановима: хвала вам што нас одржавате! ❤️"
 
 msgid "page.donate.header.text2"
-msgstr "За више информација, погледајте <a %(a_donate)s>ЧПП о донацијама</a>."
+msgstr "За више информација, погледајте <a %(a_donate)s>Често постављана питања о донацијама</a>."
 
 msgid "page.donate.refer.text1"
-msgstr "Да би добио/ла још више преузимања, <a %(a_refer)s>препоручи нас својим пријатељима</a>!"
+msgstr "Да бисте добили још више преузимања, <a %(a_refer)s>препоручите нас пријатељима</a>!"
 
 msgid "page.donate.bonus_downloads.main"
 msgstr "Добијате %(percentage)s%% бонус брзих преузимања, јер вас је препоручио корисник %(profile_link)s."
 
 msgid "page.donate.bonus_downloads.period"
-msgstr "Ово важи за читав период чланства."
+msgstr "Ово се односи на читав период чланства."
 
 msgid "page.donate.perks.fast_downloads"
 msgstr "%(number)s брзих преузимања дневно"
@@ -116,7 +116,7 @@ msgid "page.donate.perks.if_you_donate_this_month"
 msgstr "ако донирате овог месеца!"
 
 msgid "page.donate.membership_per_month"
-msgstr "$%(cost)s / месец"
+msgstr "$%(cost)s / месечно"
 
 msgid "page.donate.buttons.join"
 msgstr "Прикључи се"
@@ -128,25 +128,25 @@ msgid "page.donate.buttons.up_to_discounts"
 msgstr "до %(percentage)s%% попуста"
 
 msgid "page.donate.perks.scidb"
-msgstr "SciDB научни радови <strong>неограничени</strong> без верификације"
+msgstr "SciDB научни радови <strong>неограничено</strong> без верификације"
 
 msgid "page.donate.perks.jsonapi"
-msgstr "<a %(a_api)s>JSON API</a> приступ"
+msgstr "<a %(a_api)s>приступ JSON API-ју</a>"
 
 msgid "page.donate.perks.refer"
-msgstr "Заради <strong>%(percentage)s%% бонус преузимања</strong> тако што ћеш <a %(a_refer)s>позвати пријатеље</a>."
+msgstr "Зарадите <strong>%(percentage)s%% бонус преузимања</strong> путем <a %(a_refer)s>препорука пријатељима</a>."
 
 msgid "page.donate.perks.credits"
-msgstr "Твоје корисничко име или анонимно помињање у заслугама"
+msgstr "Твоје корисничко име или анонимно помињање у списку заслужних"
 
 msgid "page.donate.perks.previous_plus"
 msgstr "Претходне погодности, плус:"
 
 msgid "page.donate.perks.early_access"
-msgstr "Рани приступ новим функцијама"
+msgstr "Ранији приступ новим функцијама"
 
 msgid "page.donate.perks.exclusive_telegram"
-msgstr "Ексклузивни Телеграм са ажурирањима „иза сцене“"
+msgstr "Ексклузивни Телеграм са новостима „иза сцене“"
 
 msgid "page.donate.perks.adopt"
 msgstr "„Усвоји торент“: Твоје корисничко име или порука у називу торент датотеке <div %(div_months)s>једном сваких 12 месеци чланства</div>"
@@ -161,7 +161,7 @@ msgid "page.donate.expert.contact_us"
 msgstr "контактирајте нас"
 
 msgid "page.donate.small_team"
-msgstr "Ми смо мали тим волонтера. Можда ће нам требати 1-2 недеље да одговоримо."
+msgstr "Ми смо мали тим волонтера. Можда ће нам требати једна до две недеље да одговоримо."
 
 msgid "page.donate.expert.unlimited_access"
 msgstr "<strong>Неограничен</strong> приступ великом брзином"
@@ -170,16 +170,16 @@ msgid "page.donate.expert.direct_sftp"
 msgstr "Директни <strong>SFTP</strong> сервери"
 
 msgid "page.donate.expert.enterprise_donation"
-msgstr "Донација или размена на нивоу предузећа за нове колекције (нпр. нова скенирања, OCR скупови података)."
+msgstr "Донација на нивоу предузећа или размена за нове колекције (нпр. нова скенирања, OCR скупови података)."
 
 msgid "page.donate.header.large_donations_wealthy"
-msgstr "Велике донације богатих појединаца или институција су добродошле. "
+msgstr "Велике донације имућних појединаца или институција су добродошле. "
 
 msgid "page.donate.header.large_donations"
-msgstr "За донације преко 5.000 долара, молимо вас да нас контактирате директно на %(email)s."
+msgstr "За донације изнад 5.000 долара, молимо вас да нас контактирате директно путем %(email)s."
 
 msgid "page.donate.header.recurring"
-msgstr "Имајте на уму да, иако су чланства на овој страници „месечна“, она су једнократне донације (не понављају се). Погледајте <a %(faq)s>ЧПП о донацијама</a>."
+msgstr "Имајте у виду да, иако су режими чланства на овој страници „месечни“, ради се о једнократним донацијама (не обнављају се аутоматски). Погледајте <a %(faq)s>Често постављана питања о донацијама</a>."
 
 msgid "page.donate.without_membership"
 msgstr "Ако желите да донирате (било који износ) без чланства, слободно користите ову Монеро (XMR) адресу: %(address)s."
@@ -1262,9 +1262,8 @@ msgstr "Поставили смо изазов да ово побољшамо. �
 msgid "blog.all-isbns-winners.first"
 msgstr "Прво место 6.000 долара: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Ова <a %(phiresky_github)s>пријава</a> (<a %(annas_archive_note_2951)s>Gitlab коментар</a>) је једноставно све што смо желели, и више од тога! Посебно нам се допала невероватно флексибилна опција визуализације (чак подржава и прилагођене шадере), али са свеобухватном листом унапред подешених опција. Такође нам се допало колико је све брзо и глатко, једноставна имплементација (која чак нема ни позадински систем), паметна мини мапа и детаљно објашњење у њиховом <a %(phiresky_github)s>блог посту</a>. Невероватан рад и заслужени победник!"
+msgstr "Ова <a %(annas_archive)s>пријава</a> (<a %(annas_archive_note_2951)s>GitLab коментар</a>) је једноставно све што смо желели, и још више! Посебно су нам се допале невероватно флексибилне опције визуализације (чак подржава и прилагођене шејдере), уз свеобухватну листу преднаподешених опција. Такође нам се допало колико је све брзо и глатко, једноставна имплементација (која чак нема ни позадински систем), паметна мини мапа и опсежно објашњење у њиховом <a %(phiresky_github)s>блог посту</a>. Невероватан рад и заслужени победник!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1394,9 +1393,8 @@ msgstr "Ова слика је 1000×800 пиксела. Сваки пиксел
 msgid "blog.all-isbns.text2"
 msgstr "У мање од 300kb, ова слика сажето представља највећу потпуно отворену „листу књига“ икада састављену у историји човечанства (неколико стотина GB компримовано у целости)."
 
-#, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "Такође показује: има још много посла у резервном копирању књига (имамо само 16%)."
+msgstr "Такође показује: има још много посла у резервном копирању књига (имамо само 16%%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -2006,9 +2004,8 @@ msgstr "Када добијете 95ТБ у вашем складишном кл
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Семантички дупликати (различити скенови исте књиге) теоретски се могу филтрирати, али је то незгодно. Када смо ручно прегледали стрипове, пронашли смо превише лажних позитивних резултата."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Постоје неки дупликати само по MD5, што је релативно расипно, али њихово филтрирање би нам дало само око 1% in уштеде. На овој скали то је и даље око 1ТБ, али такође, на овој скали 1ТБ заиста није битан. Радије не бисмо ризиковали да случајно уништимо податке у овом процесу."
+msgstr "Постоје неки дупликати само по MD5, што је релативно расипно, али њихово филтрирање би нам дало само око 1%% in уштеде. На овој скали то је и даље око 1ТБ, али такође, на овој скали 1ТБ заиста није битан. Радије не бисмо ризиковали да случајно уништимо податке у овом процесу."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2486,9 +2483,8 @@ msgstr "Ako bismo pravilno deduplikovali datoteke iz biblioteka u senci, koliki 
 msgid "blog.isbndb-dump.text1"
 msgstr "Sa Piratskim ogledalom biblioteke (IZMENA: premešteno na <a %(wikipedia_annas_archive)s>Anin Arhiv</a>), naš cilj je da uzmemo sve knjige na svetu i sačuvamo ih zauvek.<sup>1</sup> Između naših Z-Library torenta i originalnih Library Genesis torenta, imamo 11,783,153 datoteka. Ali koliko je to zaista? Ako bismo pravilno deduplikovali te datoteke, koliki procenat svih knjiga na svetu smo sačuvali? Zaista bismo voleli da imamo nešto ovako:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of ljudskog pisanog nasleđa sačuvano zauvek"
+msgstr "10%% of ljudskog pisanog nasleđa sačuvano zauvek"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2850,9 +2846,8 @@ msgstr "Укупно није нереално очекивати барем 5-1
 msgid "blog.critical-window.the-window"
 msgstr "Критични прозор"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Ако су ове прогнозе тачне, ми <strong>само треба да сачекамо пар година</strong> пре него што ће наша цела колекција бити широко пресликана. Тако ће, речима Томаса Џеферсона, бити „постављена ван домашаја несреће“."
+msgstr "Ако су ове прогнозе тачне, ми <strong>само треба да сачекамо пар година</strong> пре него што ће наша цела колекција бити широко пресликана. Тако ће, речима Томаса Џеферсона, бити „постављена ван домашаја несреће.“"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -4065,9 +4060,8 @@ msgstr "Кодови"
 msgid "page.codes.heading"
 msgstr "Истраживач кодова"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Истражите кодове чији су записи означени са префиксом. Колона „Записи“ приказује број записа означених кодовима са датим префиксом, као што се види у претраживачу (укључујући записе само са мета-подацима). Колона „Кодови“ приказује колико заправо кодова има додељен префикс."
+msgstr "Explora los códigos con los que están etiquetados los registros, por prefijo. La columna <q>records</q> muestra el número de registros etiquetados con códigos que tienen el prefijo indicado, tal como aparecen en el motor de búsqueda (incluye registros solo con metadatos). La columna <q>codes</q> muestra cuántos códigos reales tienen ese prefijo."
 
 msgid "page.codes.why_cloudflare"
 msgstr "Може потрајати док се ова страница генерише, због чега захтева Cloudflare капча тест. <a %(a_donate)s>Чланови</a> могу прескочити капча тест."
@@ -4090,9 +4084,8 @@ msgstr "Претражи Анину Архиву"
 msgid "page.codes.bad_unicode"
 msgstr "Упозорење: код садржи нетачне Unicode карактере и може се понашати неправилно у различитим ситуацијама. Сирови бинарни подаци могу се декодирати из представљене base64 у URL-у."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Познати префикс кода „%(key)s”"
+msgstr "Познати префикс кода <q>%(key)s</q>"
 
 msgid "page.codes.code_prefix"
 msgstr "Префикс"
@@ -4129,9 +4122,8 @@ msgstr "URL за одређени код: „%(url)s”"
 msgid "page.codes.more"
 msgstr "Više…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Кодови који почињу са „%(prefix_label)s”"
+msgstr "Кодови који почињу са <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4765,9 +4757,8 @@ msgstr "Различити мањи или једнократни извори. 
 msgid "page.datasets.upload.subcollections"
 msgstr "Колекција „отпремања“ је подељена на мање подколекције, које су означене у AACID-овима и именима торента. Све подколекције су прво дуплиране у односу на главну колекцију, иако мета-подаци „upload_records“ JSON фајлова још увек садрже много референци на оригиналне фајлове. Не-књижни фајлови су такође уклоњени из већине подколекција, и обично <em>нису</em> наведени у „upload_records“ JSON-у."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Многе подколекције саме по себи се састоје од под-подколекција (нпр. из различитих оригиналних извора), које су представљене као директоријуми у пољима „filepath“."
+msgstr "Многе подколекције саме по себи се састоје од под-подколекција (нпр. из различитих оригиналних извора), које су представљене као директоријуми у пољима <q>filepath</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -4813,17 +4804,15 @@ msgstr "Sa privatnog sajta za torente knjiga, <a %(a_href)s>Bibliotik</a> (čest
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Od našeg volontera „bpb9v”. Za više informacija o <a %(a_href)s>CADAL</a>, pogledajte beleške na našoj <a %(a_duxiu)s>DuXiu dataset stranici</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Više od našeg volontera „bpb9v”, uglavnom DuXiu fajlovi, kao i folder „WenQu” i „SuperStar_Journals” (SuperStar je kompanija iza DuXiu-a)."
+msgstr "Više od našeg volontera <q>bpb9v</q>, uglavnom DuXiu fajlovi, kao i fascikla <q>WenQu</q> i <q>SuperStar_Journals</q> (SuperStar je kompanija iza DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Ovaj sajt je trenutno nedostupan, jer je neko (verovatno prodavci knjiga) previše podataka iskopirao u kratkom vremenu. Ima oko 80.000 PDF fajlova i 4.000 epub (i nekoliko mobi) fajlova. Svi PDF fajlovi su na zvaničnom sajtu i stoga su sada nedostupni. Ali epub fajlovi su uskladišteni na Aliyun serveru. Svi su otpremljeni.” “SuperStar Journals(超星期刊): Ovi časopisi se mogu čitati na linkovima kao што је https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html,  a originalni PDF fajl se može preuzeti на https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. . ZYJC је skraćenica za 中国中医基础医学杂志 (u pinyinu). 220101 znači broj 1 из 2022."
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Od našeg volontera „cgiym”, kineski tekstovi iz raznih izvora (predstavljeni kao poddirektorijumi), uključujući iz <a %(a_href)s>China Machine Press</a> (veliki kineski izdavač)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Nekineske kolekcije (predstavljene kao poddirektorijumi) od našeg volontera „cgiym”."
+msgstr "Nekineske kolekcije (predstavljene kao poddirektorijumi) od našeg volontera <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -4837,9 +4826,8 @@ msgstr "Knjige iz akademske izdavačke kuće <a %(a_href)s>De Gruyter</a>, priku
 msgid "page.datasets.upload.source.docer"
 msgstr "Scrape sa <a %(a_href)s>docer.pl</a>, poljskog sajta za deljenje fajlova fokusiranog na knjige i druge pisane radove. Scrape-ovano krajem 2023. od strane volontera „p”. Nemamo dobre meta-podatke sa originalnog sajta (čak ni ekstenzije fajlova), ali smo filtrirali fajlove koji liče na knjige i često smo mogli da izvučemo meta-podatke iz samih fajlova."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "DuXiu epubovi, direktno sa DuXiu-a, prikupljeni od strane volontera „w”. Samo su najnovije DuXiu knjige dostupne direktno kroz e-knjige, tako da većina ovih mora biti novija."
+msgstr "DuXiu epubovi, direktno sa DuXiu-a, prikupljeni od strane volontera <q>w</q>. Samo su najnovije DuXiu knjige dostupne direktno kroz e-knjige, tako da većina ovih mora biti novija."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
@@ -4933,9 +4921,8 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.woz9ts_direct"
 msgstr "Pod-pod-kolekcije (predstavljene kao direktorijumi) od volontera „woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (od <a %(a_sikuquanshu)s>Dizhi(迪志)</a> na Tajvanu), mebook (mebook.cc, 我的小书屋, moja mala knjižara — woz9ts: „Ovaj sajt se uglavnom fokusira na deljenje visokokvalitetnih e-knjiga, od kojih su neke samostalno formatirane od strane vlasnika. Vlasnik je <a %(a_arrested)s>uhapšen</a> 2019. i neko je napravio kolekciju fajlova koje je delio.”)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
-msgstr "Preostale DuXiu datoteke od volontera „woz9ts“, koje nisu bile u vlasničkom PDG formatu DuXiu (još uvek treba da se konvertuju u PDF)."
+msgstr "Preostale DuXiu datoteke od volontera <q>woz9ts</q>, koje nisu bile u vlasničkom PDG formatu DuXiu (još uvek treba da se konvertuju u PDF)."
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"

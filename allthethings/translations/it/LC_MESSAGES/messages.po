@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 23:00+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-01-13 22:23+0000\n"
+"Last-Translator: John Travolta <gimabo8456@cucadas.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -23,7 +23,7 @@ msgid "common.md5_report_type_mapping.metadata"
 msgstr "Metadati errati (ad esempio: titolo, descrizione, immagine di copertina)"
 
 msgid "common.md5_report_type_mapping.download"
-msgstr "Problemi di download (es. problemi di connessione, messaggio di errore, connessione lenta)"
+msgstr "Problemi di download (es. problemi di connessione, messaggi di errore, connessione lenta)"
 
 msgid "common.md5_report_type_mapping.broken"
 msgstr "Impossibile aprire il file (es. file corrotto, DRM)"
@@ -44,16 +44,16 @@ msgid "common.membership.tier_name.bonus"
 msgstr "Download bonus"
 
 msgid "common.membership.tier_name.2"
-msgstr "Topo di biblioteca geniale"
+msgstr "Bibliofilo Brillante"
 
 msgid "common.membership.tier_name.3"
-msgstr "Bibliotecario fortunato"
+msgstr "Bibliotecario Beato"
 
 msgid "common.membership.tier_name.4"
-msgstr "Datahoarder stupefacente"
+msgstr "Accumulatore Astronomico"
 
 msgid "common.membership.tier_name.5"
-msgstr "Archivista straordinario"
+msgstr "Ammirevole Archivista"
 
 msgid "common.membership.format_currency.total"
 msgstr "%(amount)s totale"
@@ -95,13 +95,13 @@ msgid "page.donate.header.existing_unpaid_donation_view_all"
 msgstr "<a %(a_all_donations)s>Visualizza tutte le mie donazioni</a>"
 
 msgid "page.donate.header.text1"
-msgstr "L'Archivio di Anna è un progetto non-profit, open-source e open-data. Effettuando una donazione, entrerai a far parte della nostra community e sosterrai il nostro lavoro. A tutti i nostri membri, grazie per il vostro aiuto! ❤️"
+msgstr "L'Archivio di Anna è un progetto non-profit, open-source e open-data. Effettuando una donazione, entrerai a far parte della nostra community e sosterrai il nostro lavoro e futuri sviluppi. A tutti i nostri membri, grazie per il vostro aiuto! ❤️"
 
 msgid "page.donate.header.text2"
 msgstr "Per maggiori informazioni, consulta le <a %(a_donate)s>FAQ Donazioni</a>."
 
 msgid "page.donate.refer.text1"
-msgstr "Per ottenere ancora più download, <a %(a_refer)s>invita chi conosci</a>!"
+msgstr "Per ottenere ancora più download, <a %(a_refer)s>invita degli amici</a>!"
 
 msgid "page.donate.bonus_downloads.main"
 msgstr "Hai ottenuto il %(percentage)s%% bonus di download rapidi perché l'utente %(profile_link)s ha utilizzato il tuo codice referral."
@@ -131,10 +131,10 @@ msgid "page.donate.perks.scidb"
 msgstr "Paper di SciDB <strong>illimitati</strong> senza verifica"
 
 msgid "page.donate.perks.jsonapi"
-msgstr "<a %(a_api)s>Accesso API JSON</a>"
+msgstr "Accesso <a %(a_api)s>API JSON</a>"
 
 msgid "page.donate.perks.refer"
-msgstr "Guadagna <strong>%(percentage)s%% download aggiuntivi</strong> <a %(a_refer)s>invitando degli amici</a>."
+msgstr "Guadagna il <strong>%(percentage)s%% di download aggiuntivi</strong> <a %(a_refer)s>invitando degli amici</a>."
 
 msgid "page.donate.perks.credits"
 msgstr "Il tuo nome utente o una menzione anonima nei ringraziamenti"
@@ -709,9 +709,8 @@ msgstr "Trasferisci i Bitcoin al nostro indirizzo"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Clicca sul pulsante “Invia bitcoin” per effettuare un “prelievo”. Passa dagli euro ai BTC premendo l'icona %(icon)s. Inserisci l'importo in BTC qui sotto e clicca su “Invia”. Guarda <a %(help_video)s>questo video</a> se hai difficoltà."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
-msgstr "Assicurati di utilizzare l’importo in BTC indicato qui sotto, <em>NON</em> l'importo in euro o dollari; diversamente, non riceveremo l’importo corretto e non potremo confermare automaticamente la tua iscrizione."
+msgstr "Assicurati di utilizzare l’importo in BTC indicato qui sotto, <em>NON</em> l'importo in euro o dollari; diversamente non riceveremo l’importo corretto e non potremo confermare automaticamente la tua iscrizione."
 
 msgid "page.donation.revolut.step2.rush_priority"
 msgstr "Per piccole donazioni (meno di $25) potrebbe essere necessario utilizzare Rush o Priority."
@@ -1082,119 +1081,92 @@ msgstr "Ancora nessuna lista"
 msgid "page.profile.lists.new_list"
 msgstr "Crea un nuovo elenco cercando un file e aprendo la scheda \"Liste\"."
 
-#, fuzzy
 msgid "blog.ai-copyright.title"
-msgstr "La riforma del copyright è necessaria per la sicurezza nazionale"
+msgstr "Le direttive sul copyright sono necessarie per la sicurezza nazionale"
 
-#, fuzzy
 msgid "blog.ai-copyright.tldr"
-msgstr "In breve: gli LLM cinesi (incluso DeepSeek) sono addestrati sul mio archivio illegale di libri e articoli — il più grande al mondo. L'Occidente deve rivedere la legge sul copyright per motivi di sicurezza nazionale."
+msgstr "In breve: gli LLM cinesi (incluso DeepSeek) vengono formati sul mio archivio illegale di libri e articoli — il più grande al mondo. L'Occidente dovrebbe rivedere la legge sul copyright per motivi di sicurezza nazionale."
 
-#, fuzzy
 msgid "blog.ai-copyright.subtitle"
 msgstr "articoli correlati di TorrentFreak: <a %(torrentfreak)s>primo</a>, <a %(torrentfreak_2)s>secondo</a>"
 
-#, fuzzy
 msgid "blog.ai-copyright.text1"
-msgstr "Non molto tempo fa, le “biblioteche ombra” stavano scomparendo. Sci-Hub, il grande archivio illegale di articoli accademici, aveva smesso di accettare nuove opere a causa di cause legali. “Z-Library”, la più grande biblioteca illegale di libri, ha visto i suoi presunti creatori arrestati per accuse di violazione del copyright. Sono incredibilmente riusciti a sfuggire all'arresto, ma la loro biblioteca è comunque minacciata."
+msgstr "Non molto tempo fa, le “biblioteche ombra” stavano scomparendo. Sci-Hub, il grande archivio illegale di articoli accademici, aveva smesso di accettare nuove opere in seguito a cause legali. “Z-Library”, la più grande biblioteca illegale di libri, ha visto i suoi presunti creatori arrestati per accuse di violazione del copyright. Sono incredibilmente riusciti a sfuggire all'arresto, ma la loro biblioteca rimane comunque sotto minaccia."
 
-#, fuzzy
 msgid "blog.ai-copyright.text2"
-msgstr "Quando Z-Library ha rischiato la chiusura, avevo già fatto il backup dell'intera biblioteca e stavo cercando una piattaforma per ospitarla. Questa è stata la mia motivazione per avviare l'Archivio di Anna: una continuazione della missione dietro quelle iniziative precedenti. Da allora siamo cresciuti fino a diventare la più grande biblioteca ombra al mondo, ospitando oltre 140 milioni di testi protetti da copyright in numerosi formati — libri, articoli accademici, riviste, giornali e altro ancora."
+msgstr "Quando Z-Library rischiò la chiusura, avevo già fatto il backup dell'intera biblioteca e stavo cercando una piattaforma per ospitarla. Questa è stata la mia motivazione per avviare Anna's Archive: una continuazione della missione dietro quelle iniziative precedenti. Da allora siamo cresciuti fino a diventare la più grande biblioteca ombra al mondo, ospitando oltre 140 milioni di testi protetti da copyright in numerosi formati — libri, articoli accademici, riviste, giornali e altro ancora."
 
-#, fuzzy
 msgid "blog.ai-copyright.text3"
-msgstr "Il mio team ed io siamo idealisti. Crediamo che preservare e ospitare questi file sia moralmente giusto. Le biblioteche di tutto il mondo stanno subendo tagli ai finanziamenti, e non possiamo nemmeno fidarci del patrimonio dell'umanità alle corporazioni."
+msgstr "Il mio team ed io siamo idealisti. Crediamo che preservare e ospitare questi file sia moralmente giusto. Le biblioteche di tutto il mondo stanno subendo tagli ai finanziamenti, e non possiamo permettere che il patrimonio dell’umanità finisca nelle mani delle grandi aziende."
 
-#, fuzzy
 msgid "blog.ai-copyright.text4"
-msgstr "Poi è arrivata l'IA. Praticamente tutte le principali aziende che costruiscono LLM ci hanno contattato per addestrarsi sui nostri dati. La maggior parte delle aziende statunitensi (ma non tutte!) ha cambiato idea una volta realizzata la natura illegale del nostro lavoro. Al contrario, le aziende cinesi hanno accolto con entusiasmo la nostra collezione, apparentemente non preoccupate della sua legalità. Questo è notevole dato il ruolo della Cina come firmataria di quasi tutti i principali trattati internazionali sul copyright."
+msgstr "Poi arrivò l'IA. Quasi tutte le principali aziende che costruiscono LLM ci contattarono per addestrarli sui nostri dati. La maggior parte delle aziende statunitensi (ma non tutte!) cambiò idea una volta realizzata la natura illegale del nostro lavoro. Al contrario, le aziende cinesi accolsero con entusiasmo la nostra collezione, apparentemente non preoccupate della sua legalità. Questo è notevole, dato il ruolo della Cina come firmataria di quasi tutti i principali trattati internazionali sul copyright."
 
-#, fuzzy
 msgid "blog.ai-copyright.text5"
-msgstr "Abbiamo dato accesso ad alta velocità a circa 30 aziende. La maggior parte di esse sono aziende LLM, e alcune sono broker di dati, che rivenderanno la nostra collezione. La maggior parte sono cinesi, anche se abbiamo lavorato anche con aziende degli Stati Uniti, Europa, Russia, Corea del Sud e Giappone. DeepSeek <a %(arxiv)s>ha ammesso</a> che una versione precedente è stata addestrata su parte della nostra collezione, anche se sono riservati riguardo al loro ultimo modello (probabilmente anch'esso addestrato sui nostri dati)."
+msgstr "Abbiamo dato accesso ad alta velocità a circa 30 aziende. La maggior parte di esse sono aziende LLM, e alcune sono broker di dati, che rivenderanno la nostra collezione. La maggior parte sono cinesi, anche se abbiamo lavorato anche con aziende provenienti dagli Stati Uniti, Europa, Russia, Corea del Sud e Giappone. DeepSeek <a %(arxiv)s>ha ammesso</a> che una versione precedente è stata addestrata su parte della nostra collezione, anche se sono reticenti sul loro ultimo modello (probabilmente anch'esso addestrato sui nostri dati)."
 
-#, fuzzy
 msgid "blog.ai-copyright.text6"
-msgstr "Se l'Occidente vuole rimanere avanti nella corsa agli LLM, e in ultima analisi, all'AGI, deve riconsiderare la sua posizione sul copyright, e presto. Che siate d'accordo o meno con noi sul nostro caso morale, questo sta diventando un caso di economia, e persino di sicurezza nazionale. Tutti i blocchi di potere stanno costruendo super-scienziati artificiali, super-hacker e super-militari. La libertà di informazione sta diventando una questione di sopravvivenza per questi paesi — persino una questione di sicurezza nazionale."
+msgstr "Se l'Occidente vuole rimanere avanti nella corsa agli LLM, e in ultima analisi, all'AGI, deve riconsiderare la sua posizione sul copyright, e presto. Che siate d'accordo o meno con noi sul nostro caso morale, questo sta diventando un caso di economia, e persino di sicurezza nazionale. Tutti i blocchi di potere stanno costruendo super-scienziati artificiali, super-hacker e super-militari. La libertà di informazione sta diventando una questione di sopravvivenza per questi paesi, persino una questione di sicurezza nazionale."
 
-#, fuzzy
 msgid "blog.ai-copyright.text7"
-msgstr "Il nostro team proviene da tutto il mondo, e non abbiamo un allineamento particolare. Ma incoraggeremmo i paesi con leggi sul copyright rigide a usare questa minaccia esistenziale per riformarle. Quindi cosa fare?"
+msgstr "Il nostro team proviene da tutto il mondo, e non abbiamo un allineamento particolare. Ma incoraggeremmo i paesi con leggi sul copyright rigide a usare questa minaccia esistenziale per riformarle. Quindi che fare?"
 
-#, fuzzy
 msgid "blog.ai-copyright.text8"
-msgstr "La nostra prima raccomandazione è semplice: accorciare il termine del copyright. Negli Stati Uniti, il copyright è concesso per 70 anni dopo la morte dell'autore. Questo è assurdo. Possiamo allinearlo ai brevetti, che sono concessi per 20 anni dopo il deposito. Questo dovrebbe essere più che sufficiente per gli autori di libri, articoli, musica, arte e altre opere creative, per essere completamente compensati per i loro sforzi (inclusi progetti a lungo termine come gli adattamenti cinematografici)."
+msgstr "La nostra prima raccomandazione è semplice: accorciare il termine del diritto d'autore. Negli Stati Uniti, il copyright è accordato per 70 anni dopo la morte dell'autore. Ciò è assurdo. Potremmo allinearlo ai brevetti, garantiti per 20 anni dopo il deposito. Questo dovrebbe essere più che sufficiente per gli autori di libri, articoli, musica, arte e altre opere creative, ad essere completamente compensati per i loro sforzi (inclusi progetti a lungo termine come gli adattamenti cinematografici)."
 
-#, fuzzy
 msgid "blog.ai-copyright.text9"
-msgstr "Poi, come minimo, i responsabili politici dovrebbero includere eccezioni per la conservazione e la diffusione di massa dei testi. Se la perdita di entrate dai clienti individuali è la principale preoccupazione, la distribuzione a livello personale potrebbe rimanere vietata. A loro volta, coloro che sono in grado di gestire vasti archivi — aziende che addestrano LLM, insieme a biblioteche e altri archivi — sarebbero coperti da queste eccezioni."
+msgstr "Poi, come minimo, i policy maker dovrebbero includere eccezioni per la conservazione e la diffusione di massa dei testi. Se la perdita di entrate dai clienti individuali è la principale preoccupazione, la distribuzione a livello personale potrebbe rimanere vietata. A loro volta, coloro che sono in grado di gestire vasti archivi — aziende che addestrano LLM, insieme a biblioteche e altri archivi — sarebbero coperti da queste eccezioni."
 
-#, fuzzy
 msgid "blog.ai-copyright.text10"
-msgstr "Alcuni paesi stanno già facendo una versione di questo. TorrentFreak <a %(torrentfreak)s>ha riportato</a> che Cina e Giappone hanno introdotto eccezioni per l'IA nelle loro leggi sul copyright. Non ci è chiaro come questo interagisca con i trattati internazionali, ma certamente offre copertura alle loro aziende domestiche, il che spiega ciò che abbiamo osservato."
+msgstr "Alcuni paesi stanno già facendo qualcosa del genere. TorrentFreak <a %(torrentfreak)s>ha riportato</a> che Cina e Giappone hanno introdotto eccezioni per l'IA nelle loro leggi sul copyright. Non ci è chiaro come questo interagisca con i trattati internazionali, ma offre certamente copertura alle loro aziende domestiche, che spiega ciò che abbiamo osservato."
 
-#, fuzzy
 msgid "blog.ai-copyright.text11"
-msgstr "Per quanto riguarda l'Archivio di Anna — continueremo il nostro lavoro sotterraneo radicato nella convinzione morale. Tuttavia, il nostro più grande desiderio è di entrare alla luce e amplificare il nostro impatto legalmente. Per favore, riformate il copyright."
+msgstr "Per quanto riguarda Anna's Archive — continueremo il nostro lavoro nell'ombra radicati nelle nostre convinzioni morali. Tuttavia, il nostro più grande desiderio è uscire allo scoperto e amplificare il nostro impatto in modo legale. Per favore, riformate il copyright."
 
-#, fuzzy
 msgid "blog.ai-copyright.signature"
 msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
-#, fuzzy
 msgid "blog.ai-copyright.postscript"
 msgstr "Leggi gli articoli correlati di TorrentFreak: <a %(torrentfreak)s>primo</a>, <a %(torrentfreak_2)s>secondo</a>"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.title"
-msgstr "Vincitori della ricompensa di $10,000 per la visualizzazione degli ISBN"
+msgstr "Vincitori del bounty da $10,000 per la visualizzazione degli ISBN"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.tldr"
-msgstr "In breve: Abbiamo ricevuto alcune incredibili proposte per la ricompensa di $10,000 per la visualizzazione degli ISBN."
+msgstr "TL;DR: Abbiamo ricevuto dei contributi incredibili per il bounty da $10,000 per la visualizzazione degli ISBN."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text1"
-msgstr "Qualche mese fa abbiamo annunciato una <a %(all_isbns)s>ricompensa di $10,000</a> per realizzare la migliore visualizzazione possibile dei nostri dati mostrando lo spazio degli ISBN. Abbiamo sottolineato l'importanza di mostrare quali file abbiamo/abbiamo già archiviato, e successivamente un dataset che descrive quante biblioteche possiedono ISBN (una misura di rarità)."
+msgstr "Qualche mese fa abbiamo annunciato un <a %(all_isbns)s>bounty da $10,000</a> per la realizzazzione della migliore visualizzazione possibile dei nostri dati mostrando lo spazio degli ISBN. Abbiamo sottolineato l'importanza di mostrare quali file abbiamo/non abbiamo già archiviato, e abbiamo successivamente fornito un dataset che indica in quante biblioteche è conservato ogni ISBN (un indicatore di rarità)."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text2"
-msgstr "Siamo stati sopraffatti dalla risposta. C'è stata così tanta creatività. Un grande grazie a tutti coloro che hanno partecipato: la vostra energia ed entusiasmo sono contagiosi!"
+msgstr "Siamo stati sopraffatti dalle risposte intrise di così tanta creatività. Un grande grazie a tutti coloro che hanno partecipato: la vostra energia ed entusiasmo sono contagiosi!"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text3"
-msgstr "Alla fine volevamo rispondere alle seguenti domande: <strong>quali libri esistono nel mondo, quanti ne abbiamo già archiviati e su quali libri dovremmo concentrarci in seguito?</strong> È fantastico vedere che così tante persone si interessano a queste domande."
+msgstr "Fondalmentalmente volevamo rispondere alle seguenti domande: <strong>quali libri esistono al mondo, quanti ne abbiamo già archiviati e su quali libri dovremmo concentrarci in seguito?</strong> È meraviglioso vedere che così tante persone si interessino a queste domande."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.text4"
-msgstr "Abbiamo iniziato con una visualizzazione di base. In meno di 300kb, questa immagine rappresenta sinteticamente la più grande “lista di libri” completamente aperta mai assemblata nella storia dell'umanità:"
+msgstr "Abbiamo iniziato noi stessi con una visualizzazione di base. In meno di 300kb, questa immagine rappresenta sinteticamente la più grande “lista di libri” completamente aperta mai assemblata nella storia dell'umanità:"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.opt.all"
 msgstr "Tutti gli ISBN"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.md5"
-msgstr "File nell'Archivio di Anna"
+msgstr "File in Anna's Archive"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.opt.cadal_ssno"
 msgstr "SSNO di CADAL"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.cerlalc"
-msgstr "Fuga di dati CERLALC"
+msgstr "Data leak di CERLALC"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.duxiu_ssid"
 msgstr "SSID di DuXiu"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.edsebk"
 msgstr "Indice eBook di EBSCOhost"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.gbooks"
 msgstr "Google Libri"
 
@@ -1206,43 +1178,33 @@ msgstr "Goodreads"
 msgid "blog.all-isbns-winners.opt.ia"
 msgstr "Internet Archive"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.isbndb"
 msgstr "ISBNdb"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.isbngrp"
 msgstr "Registro Globale degli Editori ISBN"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.libby"
 msgstr "Libby"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.nexusstc"
 msgstr "Nexus/STC"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.oclc"
 msgstr "OCLC/Worldcat"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.ol"
 msgstr "OpenLibrary"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.rgb"
-msgstr "Biblioteca Statale Russa"
+msgstr "Biblioteca di Stato russa"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.opt.trantor"
 msgstr "Biblioteca Imperiale di Trantor"
 
-#, fuzzy
 msgid "common.back"
 msgstr "Indietro"
 
-#, fuzzy
 msgid "common.forward"
 msgstr "Avanti"
 
@@ -1250,131 +1212,100 @@ msgstr "Avanti"
 msgid "common.last"
 msgstr "Ultimo"
 
-#, fuzzy
 msgid "blog.all-isbns-winner.text5"
-msgstr "Si prega di consultare il <a %(all_isbns)s>post originale del blog</a> per ulteriori informazioni."
+msgstr "Si prega di consultare il <a %(all_isbns)s>post del blog originale</a> per ulteriori informazioni."
 
-#, fuzzy
 msgid "blog.all-isbns-winner.text6"
-msgstr "Abbiamo lanciato una sfida per migliorare questo. Avremmo assegnato un premio di $6.000 per il primo posto, $3.000 per il secondo posto e $1.000 per il terzo posto. A causa della risposta travolgente e delle incredibili proposte, abbiamo deciso di aumentare leggermente il montepremi e assegnare un terzo posto a quattro partecipanti, ciascuno con $500. I vincitori sono elencati di seguito, ma assicuratevi di guardare tutte le proposte <a %(annas_archive)s>qui</a>, o scaricare il nostro <a %(a_2025_01_isbn_visualization_files)s>torrent combinato</a>."
+msgstr "Abbiamo lanciato una sfida per migliorarlo, assegnando un premio di $6.000 per il primo posto, $3.000 per il secondo posto e $1.000 per il terzo posto. A causa del numero travolgente di risposte e delle incredibili proposte, abbiamo deciso di aumentare leggermente il montepremi e assegnare il terzo posto a quattro partecipanti, ciascuno ricevendo $500. I vincitori sono elencati di seguito, ma assicuratevi di dare un'occhiata a tutte le proposte <a %(annas_archive)s>qui</a>, o scaricare il nostro <a %(a_2025_01_isbn_visualization_files)s>torrent combinato</a>."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first"
 msgstr "Primo posto $6.000: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Questa <a %(phiresky_github)s>proposta</a> (<a %(annas_archive_note_2951)s>commento su Gitlab</a>) è semplicemente tutto ciò che volevamo, e anche di più! Ci sono piaciute particolarmente le opzioni di visualizzazione incredibilmente flessibili (anche supportando shader personalizzati), ma con un elenco completo di preset. Ci è piaciuta anche la velocità e la fluidità di tutto, la semplice implementazione (che non ha nemmeno un backend), la mappa intelligente e l'ampia spiegazione nel loro <a %(phiresky_github)s>post sul blog</a>. Un lavoro incredibile, e un vincitore meritatissimo!"
+msgstr "Questa <a %(annas_archive)s>proposta</a> (<a %(annas_archive_note_2951)s>commento Gitlab</a>) è semplicemente tutto ciò che volevamo, e anche di più! Ci sono piaciute in particolare le opzioni di visualizzazione incredibilmente flessibili (che supportano anche shader personalizzati), pur offrendo un elenco completo di preset. Ci è piaciuta anche la velocità e la fluidità di tutto, l'implementazione semplice (che non ha nemmeno un backend), la minimappa ingegnosa e la spiegazione dettagliata nel loro <a %(phiresky_github)s>articolo del blog</a>. Lavoro incredibile, e un vincitore meritato!"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.second"
 msgstr "Secondo posto $3.000: hypha"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.second.text1"
-msgstr "Un'altra incredibile <a %(annas_archive_note_2913)s>proposta</a>. Non così flessibile come il primo posto, ma in realtà abbiamo preferito la sua visualizzazione a livello macro rispetto al primo posto (curva riempitiva dello spazio, bordi, etichettatura, evidenziazione, panoramica e zoom). Un <a %(annas_archive_note_2971)s>commento</a> di Joe Davis ha risuonato con noi:"
+msgstr "Un'altra incredibile <a %(annas_archive_note_2913)s>proposta</a>. Non è flessibile come il primo posto, ma lo abbiamo preferito a livello macroscopico (curva riempitiva dello spazio, bordi, funzioni di etichettatura, evidenziazione, panoramica e zoom). Ci siamo trovati d'accordo con il <a %(annas_archive_note_2971)s>commento</a> di Joe Davis:"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second.quote"
 msgstr "“Anche se i quadrati e i rettangoli perfetti sono matematicamente piacevoli, non forniscono una superiorità di località in un contesto di mappatura. Credo che l'asimmetria insita in questi Hilbert o Morton classici non sia un difetto ma una caratteristica. Proprio come il famoso contorno a forma di stivale dell'Italia lo rende immediatamente riconoscibile su una mappa, le \"stranezze\" uniche di queste curve possono servire come punti di riferimento cognitivi. Questa distintività può migliorare la memoria spaziale e aiutare gli utenti a orientarsi, potenzialmente rendendo più facile localizzare regioni specifiche o notare schemi.”"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.second.text2"
-msgstr "E ancora molte opzioni per la visualizzazione e il rendering, oltre a un'interfaccia utente incredibilmente fluida e intuitiva. Un solido secondo posto!"
+msgstr "E ci sono anche molte opzioni per la visualizzazione e il rendering, oltre a un'interfaccia utente incredibilmente fluida e intuitiva. Un solido secondo posto!"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third1"
 msgstr "Terzo posto $500 #1: maxlion"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third1.text1"
-msgstr "In questa <a %(annas_archive_note_2940)s>proposta</a> ci sono piaciuti davvero i diversi tipi di visualizzazioni, in particolare le visualizzazioni di confronto e quelle dell'editore."
+msgstr "In questa <a %(annas_archive_note_2940)s>proposta</a> ci sono piaciuti molto i diversi tipi di visualizzazione, in particolare la vista di confronto e per editore."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third2"
 msgstr "Terzo posto $500 #2: abetusk"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third2.text1"
-msgstr "Anche se non è l'interfaccia utente più raffinata, questa <a %(annas_archive_note_2917)s>proposta</a> soddisfa molti dei criteri. Ci è piaciuta particolarmente la sua funzione di confronto."
+msgstr "Anche se non è l'interfaccia utente più raffinata, questa <a %(annas_archive_note_2917)s>proposta</a> soddisfa molti criteri. Ci è piaciuta particolarmente la sua funzione di confronto."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third3"
 msgstr "Terzo posto $500 #3: conundrumer0"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third3.text1"
-msgstr "Come il primo posto, questa <a %(annas_archive_note_2975)s>proposta</a> ci ha impressionato per la sua flessibilità. In definitiva, questo è ciò che rende uno strumento di visualizzazione eccezionale: massima flessibilità per gli utenti esperti, mantenendo le cose semplici per gli utenti medi."
+msgstr "Come il primo posto, questa <a %(annas_archive_note_2975)s>proposta</a> ci ha impressionati per la sua flessibilità. In sostanza, questo è ciò che rende uno strumento di visualizzazione eccezionale: massima flessibilità per gli utenti esperti, mantenendo le cose semplici per gli utenti medi."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third4"
 msgstr "Terzo posto $500 #4: charelf"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.third4.text1"
-msgstr "L'ultima <a %(annas_archive_note_2947)s>proposta</a> a ricevere un premio è piuttosto basilare, ma ha alcune caratteristiche uniche che ci sono piaciute molto. Ci è piaciuto come mostrano quanti datasets coprono un particolare ISBN come misura di popolarità/affidabilità. Ci è piaciuta anche la semplicità ma l'efficacia dell'uso di un cursore di opacità per i confronti."
+msgstr "L'ultima <a %(annas_archive_note_2947)s>proposta</a> a ricevere un premio è piuttosto basilare, ma ha alcune caratteristiche uniche che ci sono piaciute molto. Ci è piaciuto come vengono mostrati quanti dataset coprono un particolare ISBN come indicatore di popolarità/affidabilità. Abbiamo apprezzato anche la semplicità e l'efficacia dell'uso di una barra di opacità per i confronti."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable"
-msgstr "Idee notevoli"
+msgstr "Idee degne di nota"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text1"
 msgstr "Alcune altre idee e implementazioni che ci sono piaciute particolarmente:"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.BWV_1011"
 msgstr "Grattacieli per rarità"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.robingchan"
 msgstr "Statistiche in tempo reale"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.reguster"
-msgstr "Annotazioni e anche statistiche in tempo reale"
+msgstr "Annotazioni e statistiche in tempo reale"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.orangereporter"
 msgstr "Vista mappa unica e filtri"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.joe.davis"
-msgstr "Schema di colori predefinito e mappa di calore."
+msgstr "Schema di colori predefinito accattivante e mappa di calore."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.timharding"
-msgstr "Facile attivazione dei datasets per confronti rapidi."
+msgstr "Facile attivazione dei dataset per confronti rapidi."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.j1618"
 msgstr "Etichette carine."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.immartian"
 msgstr "Barra di scala con numero di libri."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.backrndsource"
-msgstr "Tanti cursori per confrontare datasets, come se fossi un DJ."
+msgstr "Tante barre per confrontare dataset, come se fossi un DJ."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text2"
-msgstr "Potremmo continuare ancora per un po', ma fermiamoci qui. Assicurati di guardare tutte le proposte <a %(annas_archive)s>qui</a>, o scarica il nostro <a %(a_2025_01_isbn_visualization_files)s>torrent combinato</a>. Tante proposte, e ognuna porta una prospettiva unica, sia nell'interfaccia utente che nell'implementazione."
+msgstr "Potremmo continuare ancora per un po', ma ci fermeremo qui. Assicuratevi di dare un'occhiata a tutte le proposte <a %(annas_archive)s>qui</a>, o scaricate il nostro <a %(a_2025_01_isbn_visualization_files)s>torrent combinato</a>. Tante proposte, e ognuna con una prospettiva unica, sia nell'interfaccia utente che nell'implementazione."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text3"
-msgstr "Incorporeremo almeno la proposta vincente nel nostro sito principale, e forse anche altre. Abbiamo anche iniziato a pensare a come organizzare il processo di identificazione, conferma e poi archiviazione dei libri più rari. Altre novità in arrivo su questo fronte."
+msgstr "Incorporeremo, come minimo, la proposta vincente sul nostro sito principale, e forse anche delle altre. Abbiamo anche iniziato a pensare a come organizzare il processo di identificazione, conferma e poi archiviazione dei libri più rari. Altre novità in arrivo su questo fronte."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.notable.text4"
 msgstr "Grazie a tutti coloro che hanno partecipato. È incredibile che così tante persone ci tengano."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.gratitude"
 msgstr "I nostri cuori sono pieni di gratitudine."
 
-#, fuzzy
 msgid "blog.all-isbns-winners.footer"
 msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
@@ -1394,9 +1325,8 @@ msgstr "Questa immagine è di 1000×800 pixel. Ogni pixel rappresenta 2.500 ISBN
 msgid "blog.all-isbns.text2"
 msgstr "In meno di 300kb, questa immagine rappresenta sinteticamente la più grande “lista di libri” completamente aperta mai assemblata nella storia dell'umanità (alcune centinaia di GB compressi in totale)."
 
-#, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "Mostra anche: c'è ancora molto lavoro da fare per il backup dei libri (ne abbiamo solo 16%)."
+msgstr "Mostra anche: c'è ancora molto lavoro da fare per il backup dei libri (ne abbiamo solo 16%%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -2006,9 +1936,8 @@ msgstr "Quando ricevi 95TB scaricati nel tuo cluster di archiviazione, cerchi di
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "I duplicati semantici (scansioni diverse dello stesso libro) possono teoricamente essere filtrati, ma è complicato. Quando abbiamo esaminato manualmente i fumetti abbiamo trovato troppi falsi positivi."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Ci sono alcuni duplicati puramente per MD5, che è relativamente dispendioso, ma filtrarli ci darebbe solo circa 1% in di risparmio. A questa scala è comunque circa 1TB, ma anche, a questa scala 1TB non importa davvero. Preferiremmo non rischiare di distruggere accidentalmente i dati in questo processo."
+msgstr "Ci sono alcuni duplicati puramente per MD5, che è relativamente dispendioso, ma filtrarli ci darebbe solo circa 1%% in di risparmio. A questa scala è comunque circa 1TB, ma anche, a questa scala 1TB non importa davvero. Preferiremmo non rischiare di distruggere accidentalmente i dati in questo processo."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2138,17 +2067,15 @@ msgstr "Abbiamo ricevuto alcune donazioni estremamente generose. La prima è sta
 msgid "blog.how-to.updates.item2"
 msgstr "Abbiamo avuto alcune difficoltà tecniche con la dimensione della nostra seconda pubblicazione, ma i nostri torrent sono ora attivi e in seeding. Abbiamo anche ricevuto un'offerta generosa da un individuo anonimo per fare seeding della nostra collezione sui loro server ad altissima velocità, quindi stiamo facendo un caricamento speciale sui loro macchinari, dopodiché tutti gli altri che stanno scaricando la collezione dovrebbero vedere un grande miglioramento nella velocità."
 
-#, fuzzy
 msgid "blog.how-to.text1"
-msgstr "Interi libri possono essere scritti sul perché della conservazione digitale in generale, e dell'archivismo pirata in particolare, ma lasciateci dare un breve riassunto per coloro che non sono troppo familiari. Il mondo sta producendo più conoscenza e cultura che mai, ma anche più di essa viene persa che mai. L'umanità affida in gran parte questo patrimonio a società come editori accademici, servizi di streaming e aziende di social media, e spesso non si sono dimostrate grandi custodi. Date un'occhiata al documentario Digital Amnesia, o a qualsiasi discorso di Jason Scott."
+msgstr "Interi libri possono essere scritti sul <em>perché</em> della conservazione digitale in generale, e dell'archivismo pirata in particolare, ma lasciateci dare un breve riassunto per coloro che non sono troppo familiari. Il mondo sta producendo più conoscenza e cultura che mai, ma anche più di essa viene persa che mai. L'umanità affida in gran parte questo patrimonio a società come editori accademici, servizi di streaming e aziende di social media, e spesso non si sono dimostrate grandi custodi. Date un'occhiata al documentario Digital Amnesia, o a qualsiasi discorso di Jason Scott."
 
 #, fuzzy
 msgid "blog.how-to.text2"
 msgstr "Ci sono alcune istituzioni che fanno un buon lavoro nell'archiviare il più possibile, ma sono vincolate dalla legge. Come pirati, siamo in una posizione unica per archiviare collezioni che non possono toccare, a causa dell'applicazione del copyright o di altre restrizioni. Possiamo anche fare il mirror delle collezioni molte volte, in tutto il mondo, aumentando così le possibilità di una corretta conservazione."
 
-#, fuzzy
 msgid "blog.how-to.text3"
-msgstr "Per ora, non entreremo in discussioni sui pro e contro della proprietà intellettuale, la moralità di infrangere la legge, riflessioni sulla censura o la questione dell'accesso alla conoscenza e alla cultura. Con tutto ciò fuori dai piedi, immergiamoci nel come. Condivideremo come il nostro team è diventato archivisti pirati e le lezioni che abbiamo imparato lungo il percorso. Ci sono molte sfide quando si intraprende questo viaggio, e speriamo di potervi aiutare a superarne alcune."
+msgstr "Per ora, non entreremo in discussioni sui pro e contro della proprietà intellettuale, la moralità di infrangere la legge, riflessioni sulla censura o la questione dell'accesso alla conoscenza e alla cultura. Con tutto ciò fuori dai piedi, immergiamoci nel <em>come</em>. Condivideremo come il nostro team è diventato archivisti pirati e le lezioni che abbiamo imparato lungo il percorso. Ci sono molte sfide quando si intraprende questo viaggio, e speriamo di potervi aiutare a superarne alcune."
 
 #, fuzzy
 msgid "blog.how-to.community"
@@ -2486,9 +2413,8 @@ msgstr "Se dovessimo deduplicare correttamente i file delle biblioteche ombra, q
 msgid "blog.isbndb-dump.text1"
 msgstr "Con il Pirate Library Mirror (MODIFICA: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>), il nostro obiettivo è prendere tutti i libri del mondo e conservarli per sempre.<sup>1</sup> Tra i nostri torrent di Z-Library e i torrent originali di Library Genesis, abbiamo 11.783.153 file. Ma quanti sono davvero? Se deduplicassimo correttamente quei file, quale percentuale di tutti i libri del mondo abbiamo conservato? Ci piacerebbe davvero avere qualcosa del genere:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of del patrimonio scritto dell'umanità conservato per sempre"
+msgstr "10%% of del patrimonio scritto dell'umanità conservato per sempre"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2850,9 +2776,8 @@ msgstr "In generale, non è irrealistico aspettarsi almeno una riduzione di 5-10
 msgid "blog.critical-window.the-window"
 msgstr "Finestra critica"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Se queste previsioni sono accurate, <strong>basta aspettare un paio d'anni</strong> prima che l'intera nostra collezione venga ampiamente mirrorata. Così, nelle parole di Thomas Jefferson, \"posta al di là della portata degli incidenti\"."
+msgstr "Se queste previsioni sono accurate, <strong>basta aspettare un paio d'anni</strong> prima che l'intera nostra collezione venga ampiamente mirrorata. Così, nelle parole di Thomas Jefferson, “posta al di là della portata degli incidenti.”"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -5077,7 +5002,7 @@ msgid "page.faq.help.title"
 msgstr "Come posso contribuire?"
 
 msgid "page.about.help.text"
-msgstr "<li>1. Seguici su <a href=\"https://www.reddit.com/r/Annas_Archive/\">Reddit</a> o <a href=\"https://t.me/annasarchiveorg\">Telegram</a>.</li><li>2. Diffondi il verbo riguardo all'Archivio di Anna su Twitter/X, Reddit, TikTok, Instagram, nella tua università, a lavoro o in biblioteca. Sentiti libero/a di farlo ovunque tu vada! Non crediamo nel gatekeeping: se il nostro sito venisse oscurato, torneremmo online altrove, dal momento che il nostro codice sorgente è totalmente open source.</li><li>3. Se puoi, prendi in considerazione di supportarci tramite <a href=\"/donate\">una donazione</a>.</li><li>4. Aiutaci a <a href=\"https://translate.annas-software.org/\">tradurre</a> il nostro sito in varie lingue (sì, l'abbiamo tradotto anche in italiano!).</li><li>5. Se sei un ingegnere/a informatico/a, sarebbe fantastico se potessi contribuire al nostro codice sorgente <a href=\"https://annas-software.org/\">open source</a>, o eseguire il seeding dei nostri <a href=\"/datasets\">torrent</a>.</li>"
+msgstr "<li>1. Seguici su <a href=\"https://www.reddit.com/r/Annas_Archive/\">Reddit</a> o <a href=\"https://t.me/annasarchiveorg\">Telegram</a>.</li><li>2. Diffondi il verbo di Anna's Archive su Twitter/X, Reddit, TikTok, Instagram, nella tua università, a lavoro o in biblioteca. Sentiti libero/a di farlo ovunque tu vada! Non crediamo nel gatekeeping: se il nostro sito venisse oscurato, torneremmo online altrove, dal momento che il nostro codice sorgente è totalmente open source.</li><li>3. Se puoi, considera di supportarci tramite <a href=\"/donate\">una donazione</a>.</li><li>4. Aiutaci a <a href=\"https://translate.annas-software.org/\">tradurre</a> il nostro sito in varie lingue (sì, l'abbiamo tradotto anche in italiano!).</li><li>5. Se sei un ingegnere/a informatico/a, sarebbe fantastico se potessi contribuire al nostro codice sorgente <a href=\"https://annas-software.org/\">open source</a>, o eseguire il seeding dei nostri <a href=\"/datasets\">torrent</a>.</li>"
 
 msgid "page.volunteering.section.light.matrix"
 msgstr "Ora abbiamo anche un canale Matrix sincronizzato su %(matrix)s."

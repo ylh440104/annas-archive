@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-09-27 01:25+0000\n"
-"PO-Revision-Date: 2026-01-06 22:59+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-01-13 22:23+0000\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
@@ -575,7 +575,7 @@ msgid "page.donation.thank_you.secret_key"
 msgstr "Si encara no ho heu fet, apunteu-vos la vostra clau secreta per a la identificació:"
 
 msgid "page.donation.thank_you.locked_out"
-msgstr "Altrament, podríeu perdre l'accés al compte."
+msgstr "Altrament, podríeu perdre l'accés al compte!"
 
 msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Les instruccions de pagament estan obsoletes. Si voleu fer un altre donatiu, utilitzeu el botó de dalt «Torna a començar»."
@@ -691,19 +691,15 @@ msgstr "Transferiu el bitcoin a la nostra adreça"
 msgid "page.donation.cash_app_btc.step2.transfer"
 msgstr "Feu clic al botó “Envia bitcoin” per “treure diners”. Canvieu de dòlars a BTC prement la icona %(icon)s. Introduïu la quantitat de BTC a continuació i feu clic a “Envia”. Vegeu <a %(help_video)s>aquest vídeo</a> si teniu problemes."
 
-#, fuzzy
 msgid "page.donation.cash_app_btc.step2.rush_priority"
 msgstr "Per a petites donacions (menys de $25), potser haureu d'utilitzar Rush o Priority."
 
-#, fuzzy
 msgid "page.donation.revolut.step1"
 msgstr "Compra Bitcoin (BTC) a Revolut"
 
-#, fuzzy
 msgid "page.donation.revolut.step1.text1"
 msgstr "Aneu a la pàgina de “Crypto” a Revolut per comprar Bitcoin (BTC)."
 
-#, fuzzy
 msgid "page.donation.revolut.step1.more"
 msgstr "Compra una mica més (recomanem %(more)s més) de la quantitat que estàs donant (%(amount)s), per cobrir les comissions de transacció. Et quedaràs amb el que sobri."
 
@@ -713,7 +709,6 @@ msgstr "Transferiu el bitcoin a la nostra adreça"
 msgid "page.donation.revolut.step2.transfer"
 msgstr "Feu clic al botó “Envia bitcoin” per “treure diners”. Canvieu d'euros a BTC prement la icona %(icon)s. Introduïu la quantitat de BTC a continuació i feu clic a “Envia”. Vegeu <a %(help_video)s>aquest vídeo</a> si teniu dificultats."
 
-#, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
 msgstr "Assegura't d'utilitzar la quantitat de BTC a continuació, <em>NO</em> euros o dòlars, en cas contrari no rebrem la quantitat correcta i no podrem confirmar automàticament la teva subscripció."
 
@@ -1283,9 +1278,8 @@ msgstr "Vam llançar un repte per millorar això. Atorgaríem una recompensa de 
 msgid "blog.all-isbns-winners.first"
 msgstr "Primer lloc 6.000 $: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Aquesta <a %(phiresky_github)s>presentació</a> (<a %(annas_archive_note_2951)s>comentari a Gitlab</a>) és simplement tot el que volíem, i més! Ens van agradar especialment les opcions de visualització increïblement flexibles (fins i tot donant suport a shaders personalitzats), però amb una llista completa de presets. També ens va agradar com de ràpid i suau és tot, la implementació senzilla (que ni tan sols té un backend), el mapa intel·ligent i l'explicació extensa en el seu <a %(phiresky_github)s>article al blog</a>. Un treball increïble, i el guanyador ben merescut!"
+msgstr "Aquesta <a %(annas_archive)s>proposta</a> (<a %(annas_archive_note_2951)s>comentari a Gitlab</a>) és exactament tot el que volíem, i encara més! Ens van agradar especialment les opcions de visualització increïblement flexibles (fins i tot amb suport per a shaders personalitzats), però amb una llista completa de preconfiguracions. També ens va agradar com de ràpid i fluid és tot, la implementació senzilla (que ni tan sols té backend), el minimapa enginyós i l’explicació detallada al seu <a %(phiresky_github)s>article al blog</a>. Una feina increïble, i un guanyador ben merescut!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1415,9 +1409,8 @@ msgstr "Aquesta imatge té 1000×800 píxels. Cada píxel representa 2,500 ISBNs
 msgid "blog.all-isbns.text2"
 msgstr "En menys de 300kb, aquesta imatge representa de manera concisa la \"llista de llibres\" més gran i completament oberta mai reunida en la història de la humanitat (uns quants centenars de GB comprimits en total)."
 
-#, fuzzy
 msgid "blog.all-isbns.text3"
-msgstr "També mostra: queda molta feina per fer en la còpia de seguretat de llibres (només tenim 16%)."
+msgstr "També mostra: queda molta feina per fer en la còpia de seguretat de llibres (només tenim 16%%)."
 
 #, fuzzy
 msgid "blog.all-isbns.background"
@@ -1603,11 +1596,9 @@ msgstr "Mentrestant, tenim alguns projectes apassionants en marxa. Tenim centena
 msgid "blog.an-update-from-the-team.text10"
 msgstr "Segueix lluitant."
 
-#, fuzzy
 msgid "blog.an-update-from-the-team.footer"
 msgstr "- L’Anna i l’equip (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.title"
 msgstr "Containers de l'Arxiu d'Anna (AAC): estandarditzant les publicacions de la biblioteca a l'ombra més gran del món"
 
@@ -2027,9 +2018,8 @@ msgstr "Quan rebeu 95TB abocats al vostre clúster d'emmagatzematge, intenteu en
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Els duplicats semàntics (diferents escanejos del mateix llibre) teòricament es poden filtrar, però és complicat. Quan vam mirar manualment els còmics vam trobar massa falsos positius."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
+msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1%% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item3"
@@ -2507,9 +2497,8 @@ msgstr "Si dedupliquéssim correctament els fitxers de les biblioteques a l'ombr
 msgid "blog.isbndb-dump.text1"
 msgstr "Amb la Rèplica de la Biblioteca Pirata (EDITAT: traslladat a <a %(wikipedia_annas_archive)s>L'Arxiu d'Anna</a>), el nostre objectiu és agafar tots els llibres del món i preservar-los per sempre.<sup>1</sup> Entre els nostres torrents de Z-Library i els torrents originals de Library Genesis, tenim 11.783.153 fitxers. Però quants són realment? Si dedupliquéssim correctament aquests fitxers, quin percentatge de tots els llibres del món hem preservat? Ens agradaria tenir alguna cosa així:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% of l'herència escrita de la humanitat preservada per sempre"
+msgstr "10%% of l'herència escrita de la humanitat preservada per sempre"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text2"
@@ -2871,9 +2860,8 @@ msgstr "En general, no és irrealista esperar almenys una reducció de 5-10 vega
 msgid "blog.critical-window.the-window"
 msgstr "Finestra crítica"
 
-#, fuzzy
 msgid "blog.critical-window.the-window.text1"
-msgstr "Si aquestes previsions són precises, només <strong>necessitem esperar un parell d'anys</strong> abans que tota la nostra col·lecció sigui àmpliament replicada. Així, en paraules de Thomas Jefferson, \"col·locada fora de l'abast de l'accident\"."
+msgstr "Si aquestes previsions són precises, només <strong>necessitem esperar un parell d'anys</strong> abans que tota la nostra col·lecció sigui àmpliament replicada. Així, en paraules de Thomas Jefferson, “col·locada fora de l'abast de l'accident.”"
 
 #, fuzzy
 msgid "blog.critical-window.the-window.text2"
@@ -3695,7 +3683,7 @@ msgid "page.md5.box.download.original_openlib"
 msgstr "Troba el registre original en Open Library"
 
 msgid "page.md5.box.download.aa_oclc"
-msgstr "Cerca a l'Arxiu d'Anna Número OCLC (WorldCat)."
+msgstr "Cerca a l'Arxiu d'Anna Número OCLC (WorldCat)"
 
 msgid "page.md5.box.download.original_oclc"
 msgstr "Trobeu el registre original a WorldCat"
@@ -3902,7 +3890,7 @@ msgid "page.md5.codes.code_search"
 msgstr "Mostra «%(name)s» a l'Explorador de codis"
 
 msgid "page.md5.box.descr_read_more"
-msgstr "Més informació…"
+msgstr "Llegeix més…"
 
 msgid "page.md5.tabs.downloads"
 msgstr "Descàrregues (%(count)s)"
@@ -3946,17 +3934,14 @@ msgstr "<strong>🚀 Descàrregues ràpides</strong> Feu-vos <a %(a_membership)s
 msgid "layout.index.header.banner.fundraiser.this_month"
 msgstr "Si feu un donatiu aquest mes, obtindreu <strong>el doble</strong> de descàrregues ràpides."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "<strong>🚀 Descàrregues ràpides</strong> Us queden %(remaining)s descàrregues per al dia d’avui. Gràcies per ser-ne membre! ❤️"
+msgstr "Et queden %(remaining)s descàrregues per al dia d’avui. Gràcies per ser-ne membre! ❤️"
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
-msgstr "<strong>🚀 Descàrregues ràpides</strong>Heu exhaurit la vostra quota de descàrregues ràpides per a avui."
+msgstr "Heu exhaurit la vostra quota de descàrregues ràpides per a avui."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
-msgstr "<strong>🚀 Descàrregues ràpides</strong> Us heu descarregat aquest fitxer recentment. L’enllaç serà vàlid durant una estona."
+msgstr "Us heu descarregat aquest fitxer recentment. L’enllaç serà vàlid durant una estona."
 
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
@@ -4195,9 +4180,8 @@ msgstr "Codis"
 msgid "page.codes.heading"
 msgstr "Explorador de Codis"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Exploreu els codis amb els quals es marquen els registres, per prefix. La columna “registres” mostra el nombre de registres marcats amb codis amb el prefix donat, tal com es veu en el motor de cerca (incloent-hi registres només de metadades). La columna “codis” mostra quants codis reals tenen un prefix donat."
+msgstr "Exploreu els codis amb els quals es marquen els registres, per prefix. La columna <q>registres</q> mostra el nombre de registres marcats amb codis amb el prefix donat, tal com es veu en el motor de cerca (incloent-hi registres només de metadades). La columna <q>codis</q> mostra quants codis reals tenen un prefix donat."
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
@@ -4227,9 +4211,8 @@ msgstr "Cerca a l'Arxiu d'Anna"
 msgid "page.codes.bad_unicode"
 msgstr "Advertència: el codi conté caràcters Unicode incorrectes i podria comportar-se de manera incorrecta en diverses situacions. El binari en brut es pot descodificar a partir de la representació base64 a l'URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefix de codi conegut “%(key)s”"
+msgstr "Prefix de codi conegut <q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4274,9 +4257,8 @@ msgstr "URL per a un codi específic: “%(url)s”"
 msgid "page.codes.more"
 msgstr "Més…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Codis que comencen amb “%(prefix_label)s”"
+msgstr "Codis que comencen amb <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4301,7 +4283,7 @@ msgid "page.contact.dmca.delete"
 msgstr "Qualsevol altre mètode de contacte utilitzat per a reclamacions de drets d'autoria serà esborrat automàticament."
 
 msgid "page.contact.checkboxes.text1"
-msgstr "Gràcies pels vostres comentaris i suggeriments."
+msgstr "Gràcies pels vostres comentaris i suggeriments!"
 
 msgid "page.contact.checkboxes.text2"
 msgstr "Amb tot, arran de la quantitat de correu brossa que rebem, marqueu si us plau les caselles per confirmar que enteneu aquestes condicions sobre el formulari de contacte."
@@ -4541,9 +4523,8 @@ msgstr "%(icon)s Volcats de metadades disponibles <a %(scihub1)s>aquí</a> i <a 
 msgid "page.datasets.sources.scihub.files1"
 msgstr "%(icon)s Torrents de dades disponibles <a %(scihub1)s>aquí</a>, <a %(scihub2)s>aquí</a> i <a %(libgenli)s>aquí</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.scihub.files2"
-msgstr "%(icon)s Alguns nous fitxers s'estan <a %(libgenrs)s>afegint</a> a “scimag” de Libgen, però no n'hi ha prou per justificar nous torrents"
+msgstr "%(icon)s Alguns fitxers nous estan <a %(libgenrs)s>sent</a> <a %(libgenli)s>afegits</a> al “scimag” de Libgen, però no n’hi ha prou per justificar nous torrents"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.metadata1"
@@ -4597,9 +4578,8 @@ msgstr "%(icon)s No hi ha volcats de metadades fàcilment accessibles per a tota
 msgid "page.datasets.sources.duxiu.metadata3"
 msgstr "%(icon)s L’Arxiu d’Anna gestiona una col·lecció de <a %(duxiu)s>metadades de DuXiu</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.duxiu.files1"
-msgstr "%(icon)s Diverses bases de dades de fitxers disperses per internet xinès; tot i que sovint són bases de dades de pagament."
+msgstr "%(icon)s Diverses bases de dades de fitxers disperses per internet xinès; tot i que sovint són bases de dades de pagament"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.files2"
@@ -4625,7 +4605,6 @@ msgstr "També enriquim la nostra col·lecció amb fonts només de metadades, qu
 msgid "page.faq.metadata.inspiration"
 msgstr "La nostra inspiració per recollir metadades és l'objectiu d'Aaron Swartz de “una pàgina web per a cada llibre publicat”, per a la qual va crear <a %(a_openlib)s>Open Library</a>. Aquest projecte ha anat bé, però la nostra posició única ens permet obtenir metadades que ells no poden. Una altra inspiració va ser el nostre desig de saber <a %(a_blog)s>quants llibres hi ha al món</a>, per poder calcular quants llibres ens queden per salvar."
 
-#, fuzzy
 msgid "page.datasets.metadata_only_sources.text2"
 msgstr "Tingueu en compte que en la cerca de metadades, mostrem els registres originals. No fem cap fusió de registres."
 
@@ -4637,9 +4616,8 @@ msgstr "Última actualització"
 msgid "page.datasets.sources.openlib.metadata1"
 msgstr "%(icon)s Volcats de bases de dades mensuals <a %(dbdumps)s>mensuals</a>"
 
-#, fuzzy
 msgid "page.datasets.sources.worldcat.metadata1"
-msgstr "%(icon)s No disponible directament en massa, protegit contra l'scraping."
+msgstr "%(icon)s No disponible directament en massa, protegit contra l'scrapin"
 
 #, fuzzy
 msgid "page.datasets.sources.worldcat.metadata2"
@@ -5093,9 +5071,8 @@ msgstr "Diverses fonts més petites o puntuals. Animem a la gent a pujar primer 
 msgid "page.datasets.upload.subcollections"
 msgstr "La col·lecció de “pujades” està dividida en subcol·leccions més petites, que s’indiquen en els AACIDs i els noms dels torrents. Totes les subcol·leccions es van deduplicar primer contra la col·lecció principal, tot i que els fitxers JSON de metadades “upload_records” encara contenen moltes referències als fitxers originals. Els fitxers no relacionats amb llibres també es van eliminar de la majoria de subcol·leccions, i normalment <em>no</em> s’indiquen en els JSON de “upload_records”."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Moltes subcol·leccions en si mateixes estan compostes per sub-sub-col·leccions (per exemple, de diferents fonts originals), que es representen com a directoris en els camps de “filepath”."
+msgstr "Moltes subcol·leccions en si mateixes estan compostes per sub-sub-col·leccions (per exemple, de diferents fonts originals), que es representen com a directoris en els camps de <q>filepath</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -5141,17 +5118,15 @@ msgstr "D'un lloc web privat de torrents de llibres, <a %(a_href)s>Bibliotik</a>
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Del nostre voluntari “bpb9v”. Per a més informació sobre <a %(a_href)s>CADAL</a>, vegeu les notes a la nostra <a %(a_duxiu)s>pàgina de dades de DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Més del nostre voluntari “bpb9v”, majoritàriament arxius de DuXiu, així com una carpeta “WenQu” i “SuperStar_Journals” (SuperStar és l'empresa darrere de DuXiu)."
+msgstr "Més del nostre voluntari <q>bpb9v</q>, principalment fitxers DuXiu, així com una carpeta <q>WenQu</q> i <q>SuperStar_Journals</q> (SuperStar és l’empresa darrere de DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Aquest lloc és inaccesible ara, perquè algú (probablement venedors de llibres) va rastrejar massa dades en poc temps. Hi ha aproximadament 80.000 fitxers PDF i 4.000 fitxers epub (i alguns mobi). Tots els fitxers PDF estan al lloc oficial i, per tant, són inaccesibles ara. Però els fitxers epub estan emmagatzemats en un servidor d’Aliyun. S’han penjat tots.” “SuperStar Journals(超星期刊): Aquestes revistes es poden llegir en enllaços com https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html i el PDF original es pot descarregar a https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. . ZYJC és l’abreviatura de 中国中医基础医学杂志 (en pinyin). 220101 significa el número 1 del 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Del nostre voluntari “cgiym”, textos xinesos de diverses fonts (representats com a subdirectoris), incloent-hi de <a %(a_href)s>China Machine Press</a> (un important editor xinès)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre voluntari “cgiym”."
+msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre voluntari <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -5165,57 +5140,47 @@ msgstr "Llibres de l'editorial acadèmica <a %(a_href)s>De Gruyter</a>, recollit
 msgid "page.datasets.upload.source.docer"
 msgstr "Raspallat de <a %(a_href)s>docer.pl</a>, un lloc web polonès de compartició d'arxius centrat en llibres i altres obres escrites. Raspallat a finals de 2023 pel voluntari “p”. No tenim bones metadades del lloc web original (ni tan sols extensions d'arxiu), però vam filtrar arxius semblants a llibres i sovint vam poder extreure metadades dels arxius mateixos."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "Epubs de DuXiu, directament de DuXiu, recollits pel voluntari “w”. Només els llibres recents de DuXiu estan disponibles directament a través d'ebooks, així que la majoria d'aquests han de ser recents."
+msgstr "Epubs de DuXiu, directament de DuXiu, recollits pel voluntari <q>w</q>. Només els llibres recents de DuXiu estan disponibles directament a través d'ebooks, així que la majoria d'aquests han de ser recents."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Arxius restants de DuXiu del voluntari “m”, que no estaven en el format propietari PDG de DuXiu (el principal <a %(a_href)s>conjunt de dades de DuXiu</a>). Recollits de moltes fonts originals, malauradament sense preservar aquestes fonts en el camí d'arxiu."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Documents d'Elsevier aportats pel voluntari <q>ni</q>. Els noms d'arxiu són DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Llibres, principalment procedents de trackers privats de torrents i d'Usenet, del voluntari <q>em</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Col·lecció de llibres i revistes en francès, del voluntari <q>jo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
 msgstr "Extracció de llibres eròtics, per voluntari <q>do no harm</q>. Correspon a la metadata de <q>hentai</q> en <a %(a1)s><q>Altres extraccions de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Petita col·lecció de fitxers <q>multipart</q> de l’Internet Archive."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Fitxers de l’International Music Score Library Project (IMSLP) aportats pel voluntari <q>ya</q>. Són majoritàriament de domini públic, però les lleis al respecte són complexes arreu del món, i la col·lecció <a %(imslpforums)s>normalment no es pot replicar en bloc</a>. <strong>2025-10:</strong> hem descobert que, a causa d’un error de raspada (scraping), falten més de 100.000 fitxers. Estem treballant per corregir-ho."
 
-#, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "Col·lecció extreta d'un editor de Manga japonès pel voluntari “t”."
+msgstr "Col·lecció extreta d'un editor de Manga japonès pel voluntari <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Arxius judicials seleccionats de Longquan</a>, proporcionats pel voluntari “c”."
+msgstr "<a %(a_href)s>Arxius judicials seleccionats de Longquan</a>, proporcionats pel voluntari <q>c</q>. Algunes metadades estan disponibles a <a %(a_meta)s>index for Longquan archives.xls</a>, i més informació a <a %(a_info)s>instruction.txt</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raspallat de <a %(a_href)s>magzdb.org</a>, un aliat de Library Genesis (està enllaçat a la pàgina principal de libgen.rs) però que no volia proporcionar els seus arxius directament. Obtingut pel voluntari “p” a finals de 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Manga japonès de Manga Library Z (mangaz.com), d’aquest <a %(nyaa_land)s>torrent</a>, que es va publicar quan el lloc web va ser tancat. Al 2025, el lloc web ha tornat a estar en línia."
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc"
-msgstr "Diverses petites pujades, massa petites per ser una subcol·lecció pròpia, però representades com a directoris."
+msgstr "Diverses petites pujades, massa petites per constituir la seva pròpia subcol·lecció, però representades com a directoris. El directori <q>oo42hcksBxZYAOjqwGWu</q> correspon a les metadades <q>czech_oo42hcks</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5229,41 +5194,33 @@ msgstr "Arxiu de diaris i revistes. Correspon a la metadata de <q>newsarch_magz<
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Extracció del <a %(a1)s>Philosophy Documentation Center</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.polish"
-msgstr "Col·lecció del voluntari “o” que va recollir llibres polonesos directament dels llocs web de llançament originals (“escena”)."
+msgstr "Col·lecció del voluntari <q>o</q> que va recollir llibres polonesos directament dels llocs web de llançament originals (<q>escena</q>)."
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
 msgstr "Col·leccions combinades de <a %(a_href)s>shuge.org</a> pels voluntaris “cgiym” i “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Raspada de <a %(shukui)s>Shukui.net</a>, una biblioteca fantasma xinesa amb una <a %(zhuanlan_zhihu)s>manera peculiar</a> de distribuir i xifrar fitxers. Especulem que el lloc de desxifrat <a %(web_jyjl)s>jyjl.org</a> està gestionat per la mateixa persona però mantingut separat per evitar problemes legals. Hem aconseguit obtenir la seva “biblioteca secundària” (CDL, Chinese Digital Library, 中国数字图书馆, construïda per la Biblioteca Nacional de la Xina). La “biblioteca primària” encara queda per fer, tot i que sembla que té una superposició significativa amb la nostra col·lecció existent “DuXiu”.<br> <br>El voluntari “bpb9v” explica: “Mai no van esmentar el nom complet d’aquesta biblioteca, només '中数'. Suposo que es refereix a '中国数字图书馆 (Chinese Digital Library, CDL)'. Aquesta biblioteca l’ha construïda una empresa que pertany a la biblioteca nacional. De vegades se l’anomena '中数书屋 (CDL Book Room)'.”<br> <br>Es pot trobar codi addicional al nostre arxiu <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Correspon a les metadades <q>shukui</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>“Biblioteca Imperial de Trantor”</a> (anomenada així per la biblioteca fictícia), raspallada el 2022 pel voluntari “t”."
+msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (anomenada així per la biblioteca de ficció), raspada el 2022 pel voluntari <q>t</q>. Correspon a les metadades <q>trantor</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Llibres turcs. El títol del PDF conté l’ABNT del llibre. El voluntari <q>iar</q> explica: <q>ABNT és el nom curt d’ABNT NBR 6023:2018, una norma brasilera que regula la creació de referències bibliogràfiques i les cites dins del text per a treballs acadèmics i altres obres escrites. La norma és desenvolupada i publicada per l’Associação Brasileira de Normas Técnicas (Associació Brasilera de Normes Tècniques).</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Raspada d'una biblioteca fantasma <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, pel voluntari “woz9ts”. Sembla que prové d’aquests llocs oficials <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Hem combinat les metadades de <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> i <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Hem <a %(member_codes)s>convertit els fitxers a PDF</a> però també hem conservat els <a %(member_codes_2)s>fitxers .zip originals</a> (ja que alguns no es van convertir correctament). Correspon a les metadades <q>twlibrary</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Una altra <q>biblioteca completa del món</q>. La biblioteca original també conté vídeos i música, i s’ha preservat íntegrament en un <a %(aa_misc_data)s>torrent</a>, com a curiositat històrica."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-col·leccions (representades com a directoris) del voluntari “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (per <a %(a_sikuquanshu)s>Dizhi(迪志)</a> a Taiwan), mebook (mebook.cc, 我的小书屋, la meva petita llibreria — woz9ts: “Aquest lloc se centra principalment en compartir arxius d'ebooks d'alta qualitat, alguns dels quals estan maquetats pel mateix propietari. El propietari va ser <a %(a_arrested)s>arrestat</a> el 2019 i algú va fer una col·lecció dels arxius que va compartir.”)."
+msgstr "Sub-subcol·leccions (representades com a directoris) del voluntari <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadades i codi addicionals: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (per <a %(a_sikuquanshu)s>Dizhi(迪志)</a> a Taiwan; en dos llocs: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Aquest lloc es centrava principalment en compartir fitxers d’ebooks d’alta qualitat, alguns dels quals estaven maquetats pel mateix propietari. El propietari va ser <a %(a_arrested)s>detingut el 2019</a>, i algú va fer una col·lecció dels fitxers que va compartir.</q>)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
-msgstr "Restants d'arxius DuXiu del voluntari “woz9ts”, que no estaven en el format PDG propietari de DuXiu (encara per convertir a PDF)."
+msgstr "Restants d'arxius DuXiu del voluntari <q>woz9ts</q>, que no estaven en el format PDG propietari de DuXiu (encara per convertir a PDF)."
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -5853,9 +5810,8 @@ msgstr "Bloc de l’Anna ↗"
 msgid "page.ipfs_downloads.title"
 msgstr "Descàrregues IPFS"
 
-#, fuzzy
 msgid "page.partner_download.main_page"
-msgstr "🔗 Tots els enllaços de descàrrega d'aquest fitxer: <a %(a_main)s>Pàgina principal del fitxer</a>."
+msgstr "<a %(a_main)s>Pàgina principal del fitxer</a>"
 
 msgid "page.md5.box.download.ipfs_gateway"
 msgstr "Passarel·la IPFS #%(num)d"
@@ -6135,15 +6091,14 @@ msgstr "❌ Les descàrregues lentes no estan disponibles mitjançant les VPN Cl
 msgid "page.partner_download.wait_banner"
 msgstr "Si us plau, espereu <span %(span_countdown)s>%(wait_seconds)s</span> segons per descarregar aquest fitxer."
 
-#, fuzzy
 msgid "page.partner_download.url"
-msgstr "📚 Feu servir l’URL següent per a descarregar: <a %(a_download)s>Descarrega ara</a>."
+msgstr "<a %(a_download)s>Descarrega ara</a>"
 
 msgid "page.partner_download.li4"
 msgstr "Gràcies per esperar, això manté el lloc web accessible gratuïtament per a tothom! 😊"
 
 msgid "page.partner_download.warning_many_downloads"
-msgstr "Предупреждение: през последните 24 часа имаше много изтегляния от вашия IP адрес. Изтеглянията може да са по-бавни от обикновено."
+msgstr "Avís: hi ha hagut moltes descàrregues des de la teva adreça IP en les darreres 24 hores. Les descàrregues poden ser més lentes del que és habitual."
 
 msgid "page.partner_download.downloads_last_24_hours"
 msgstr "Descàrregues des de la teva adreça IP en les darreres 24 hores: %(count)s."
@@ -6151,7 +6106,6 @@ msgstr "Descàrregues des de la teva adreça IP en les darreres 24 hores: %(coun
 msgid "page.partner_download.warning_many_downloads2"
 msgstr "Si esteu utilitzant una VPN, una connexió a internet compartida o el vostre ISP comparteix les IP, això podria ser la causa d'aquest avís."
 
-#, fuzzy
 msgid "page.partner_download.wait"
 msgstr "Per tal de donar a tothom l'oportunitat de descarregar fitxers gratuïtament, heu d'esperar abans de poder descarregar aquest fitxer."
 
@@ -6165,7 +6119,7 @@ msgid "page.partner_download.li3"
 msgstr "Un cop obtingueu un enllaç de descàrrega, és vàlid durant diverses hores."
 
 msgid "layout.index.header.title"
-msgstr "Arxiu de l'Anna"
+msgstr "Anna’s Archive"
 
 msgid "page.scidb.header"
 msgstr "SciDB"
@@ -6396,9 +6350,8 @@ msgstr "Error durant la cerca."
 msgid "page.search.results.error.unknown"
 msgstr "Proveu de <a %(a_reload)s>tornar a carregar la pàgina</a>. Si el problema persisteix, envieu-nos un correu electrònic a %(email)s."
 
-#, fuzzy
 msgid "page.search.results.none"
-msgstr "<span class=\"font-bold\">No s’ha trobat cap fitxer.</span> Proveu-ho amb uns altres termes de cerca i canviant els filtres."
+msgstr "<span%(classname)sNo s’ha trobat cap fitxer.</span> Proveu-ho amb uns altres termes de cerca i canviant els filtres."
 
 #, fuzzy
 msgid "page.search.results.incorrectly_slow"
@@ -6501,9 +6454,8 @@ msgstr "%(links)s enllaços de registres que heu millorat."
 msgid "page.volunteering.table.translate.task"
 msgstr "<a %(a_translate)s>Traduir</a> el lloc web."
 
-#, fuzzy
 msgid "page.volunteering.table.translate.milestone"
-msgstr "Traduir completament un idioma (si no estava gaire completat ja)."
+msgstr "Traduir completament un idioma (si no estava gaire completat ja.)"
 
 #, fuzzy
 msgid "page.volunteering.table.wikipedia.task"

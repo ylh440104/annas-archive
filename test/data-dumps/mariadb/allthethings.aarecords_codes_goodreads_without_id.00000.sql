@@ -13,6 +13,7 @@ INSERT INTO `aarecords_codes_goodreads_without_id` VALUES("aacid:aacid__goodread
 ,("aarecord_id:goodreads:28223767","goodreads:28223767")
 ,("aarecord_id:goodreads:3929483","goodreads:3929483")
 ,("asin:038506120X","goodreads:3929483")
+,("asin:38506120X","goodreads:3929483")
 ,("collection:goodreads","goodreads:10762586")
 ,("collection:goodreads","goodreads:1115623")
 ,("collection:goodreads","goodreads:203981051")

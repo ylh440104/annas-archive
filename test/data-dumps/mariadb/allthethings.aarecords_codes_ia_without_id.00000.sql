@@ -98,6 +98,7 @@ INSERT INTO `aarecords_codes_ia_without_id` VALUES("aacid:aacid__cerlalc_records
 ,("isbn13:9788862085465","ia:1000carsofnycsol0000kore")
 ,("isbn13:9789990500110","ia:vocabularioaymar0000arno")
 ,("issn:00044121","ia:sim_artweek_2002-09_33_7")
+,("issn:44121","ia:sim_artweek_2002-09_33_7")
 ,("lang:af","ia:isbn_9787539190235")
 ,("lang:ay","ia:vocabularioaymar0000arno")
 ,("lang:en","ia:1000carsofnycsol0000kore")

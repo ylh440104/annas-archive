@@ -108,6 +108,8 @@ INSERT INTO `aarecords_codes_magzdb_without_id` VALUES("aacid:aacid__magzdb_reco
 ,("filesize_bytes:9831495","magzdb:1623")
 ,("issn:01306634","magzdb:1609")
 ,("issn:01306634","magzdb:1623")
+,("issn:1306634","magzdb:1609")
+,("issn:1306634","magzdb:1623")
 ,("lang:en","magzdb:2537301")
 ,("lang:en","magzdb:3810611")
 ,("lang:en","magzdb:3810612")

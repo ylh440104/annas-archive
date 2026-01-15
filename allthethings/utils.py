@@ -2195,6 +2195,8 @@ def init_identifiers_and_classification_unified(output_dict):
     if 'classifications_unified' not in output_dict:
         output_dict['classifications_unified'] = {}
 
+DONT_STRIP_LEADING_ZEROS = ['isbn10', 'isbn13', 'md5', 'header_md5', 'sha1', 'sha256', 'crc32', 'isbn13_prefix']
+
 def add_identifier_unified(output_dict, name, value):
     if value is None:
         print(f"Warning: 'None' found for add_identifier_unified {name}.. {traceback.format_exc()}")
@@ -2209,7 +2211,7 @@ def add_identifier_unified(output_dict, name, value):
             value = value.replace('lccn-', '').strip()
     if len(value) == 0:
         return
-    if value.startswith('0'):
+    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
         add_identifier_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
@@ -2228,7 +2230,7 @@ def add_classification_unified(output_dict, name, value):
     value = str(value).strip()
     if len(value) == 0:
         return
-    if value.startswith('0'):
+    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
         add_classification_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING.get(name, name)
     if unified_name in UNIFIED_CLASSIFICATIONS:

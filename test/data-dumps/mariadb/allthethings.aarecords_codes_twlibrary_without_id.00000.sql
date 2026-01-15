@@ -10,6 +10,7 @@ INSERT INTO `aarecords_codes_twlibrary_without_id` VALUES("aacid:aacid__twlibrar
 ,("filepath:twlibrary/16806·周易參同契_(元)黃瑞節附錄_傳鈔道藏本.zip","twlibrary:16806")
 ,("lang:zh-Hant","twlibrary:16806")
 ,("twlib_book_id:09245-0001","twlibrary:16806")
+,("twlib_book_id:9245-0001","twlibrary:16806")
 ,("twlib_class:子部-道家類","twlibrary:16806")
 ,("twlib_index_id:261 09245-0001","twlibrary:16806")
 ,("twlib_mlid:36215","twlibrary:16806")

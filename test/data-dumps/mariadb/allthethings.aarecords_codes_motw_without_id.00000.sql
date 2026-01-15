@@ -7,6 +7,7 @@ INSERT INTO `aarecords_codes_motw_without_id` VALUES("aacid:aacid__motw_records_
 ,("aarecord_id:motw:c28a724d-8c0f-4eac-938c-230f1777fb3e","motw:c28a724d-8c0f-4eac-938c-230f1777fb3e")
 ,("aarecord_id:motw:dcd5ecb7-bd1f-430c-9fcb-716529d5ea1e","motw:dcd5ecb7-bd1f-430c-9fcb-716529d5ea1e")
 ,("asin:0199211280","motw:c28a724d-8c0f-4eac-938c-230f1777fb3e")
+,("asin:199211280","motw:c28a724d-8c0f-4eac-938c-230f1777fb3e")
 ,("collection:motw","motw:c28a724d-8c0f-4eac-938c-230f1777fb3e")
 ,("collection:motw","motw:dcd5ecb7-bd1f-430c-9fcb-716529d5ea1e")
 ,("content_type:book_unknown","motw:c28a724d-8c0f-4eac-938c-230f1777fb3e")

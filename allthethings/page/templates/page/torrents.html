@@ -258,18 +258,22 @@
                 <div class="mb-1 text-sm">Raw files from the <a href="https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/research-datasets/#available-research-datasets" rel="noopener noreferrer nofollow" target="_blank">“ht_text_pd” public domain dataset from HathiTrust</a>, and ~7% of the <a href="https://github.com/hathitrust/datasets?tab=readme-ov-file#superset-ht_text" rel="noopener noreferrer nofollow" target="_blank">“ht_text” private dataset</a>. We will award a <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/276">$30k bounty</a> if you can get the full collection. <a href="/torrents/hathitrust">full list</a> / </span><a href="/datasets/hathi">dataset</a></div>
               {% elif group == 'gbooks' %}
                 <div class="mb-1 text-sm">Metadata scraped from Google Books. Metadata is good to have, but the real goal is to get their actual scans. We will award a <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/234">$200k bounty</a> if you can get the full collection. <a href="/torrents/gbooks">full list</a> / </span><a href="/datasets/gbooks">dataset</a></div>
+              {% elif group == 'spotify' %}
+                <div class="mb-1 text-sm">Unavailable until further notice.</div>
               {% endif %}
             </td></tr>
 
-            {% if detailview %}
-              {% for small_file in small_files %}
-                {{ small_file_row(small_file, 'regular') }}
-              {% endfor %}
-            {% else %}
-              {% for small_file in (small_files | reverse | list)[0:4] %}
-                {{ small_file_row(small_file, 'regular') }}
-              {% endfor %}
-              <td colspan="100" class=""><a class="text-sm" href="/torrents/{{ group }}">full list for “{{ group }}” ({{ small_files | length }} {{ 'torrent' if (small_files | length == 1) else 'torrents' }})</a>
+            {% if group != 'spotify' %}
+              {% if detailview %}
+                {% for small_file in small_files %}
+                  {{ small_file_row(small_file, 'regular') }}
+                {% endfor %}
+              {% else %}
+                {% for small_file in (small_files | reverse | list)[0:4] %}
+                  {{ small_file_row(small_file, 'regular') }}
+                {% endfor %}
+                <td colspan="100" class=""><a class="text-sm" href="/torrents/{{ group }}">full list for “{{ group }}” ({{ small_files | length }} {{ 'torrent' if (small_files | length == 1) else 'torrents' }})</a>
+              {% endif %}
             {% endif %}
           {% endfor %}
         </table>

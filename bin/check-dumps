@@ -12,20 +12,15 @@ import orjsonl
 import json
 import pathlib
 import argparse
-
-def comp(ele):
-    try:
-        return 0, int(ele), str(type(ele)), id(ele)
-    except BaseException:
-        return 1, str(ele), str(type(ele)), id(ele)
+import natsort
 
 
 def deep_sorted(obj):
     """Sort nested dicts and lists"""
     if isinstance(obj, dict):
-        return {k: deep_sorted(v) for k, v in sorted(obj.items(), key=comp)}
+        return {k: deep_sorted(v) for k, v in natsort.natsorted(obj.items())}
     elif isinstance(obj, (list, tuple)):
-        return obj.__class__(sorted((deep_sorted(e) for e in obj), key=comp))
+        return obj.__class__(natsort.natsorted((deep_sorted(e) for e in obj)))
     else:
         return obj
 

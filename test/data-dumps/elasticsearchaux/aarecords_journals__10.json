@@ -7,6 +7,10 @@
 			"additional_SLOW_DATA_IMPORTS_FOR_DUMPS": {
 				"codes": [
 					{
+						"key": "doi",
+						"value": "10.1135/cccc19530151"
+					},
+					{
 						"key": "aacid",
 						"value": "aacid__czech_oo42hcks_records__20240917T175820Z__L8awzAxEARfxubdXrok3QL"
 					},
@@ -49,10 +53,6 @@
 					{
 						"key": "date_upload_record",
 						"value": "2024-06-27"
-					},
-					{
-						"key": "doi",
-						"value": "10.1135/cccc19530151"
 					},
 					{
 						"key": "filepath",
@@ -99,11 +99,6 @@
 					],
 					[
 						"",
-						"/fast_download/ee0bc3f412a8a782c9c15f1076481814/0/10",
-						"Fast Partner Server #11"
-					],
-					[
-						"",
 						"/fast_download/ee0bc3f412a8a782c9c15f1076481814/0/2",
 						"Fast Partner Server #3 (recommended)"
 					],
@@ -141,6 +136,11 @@
 						"",
 						"/fast_download/ee0bc3f412a8a782c9c15f1076481814/0/9",
 						"Fast Partner Server #10"
+					],
+					[
+						"",
+						"/fast_download/ee0bc3f412a8a782c9c15f1076481814/0/10",
+						"Fast Partner Server #11"
 					],
 					[
 						"(no browser verification or waitlists)",
@@ -266,6 +266,10 @@
 					"cover_url": "",
 					"filepath_from_codes_parts": [
 						[
+							"19530151.pdf",
+							"/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL21pc2Mvb280Mmhja3NCeFpZQU9qcXdHV3UvQ0NDQy8xOTUzMDE1MS5wZGY="
+						],
+						[
 							"/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL21pc2Mv",
 							"misc/"
 						],
@@ -276,10 +280,6 @@
 						[
 							"/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL21pc2Mvb280Mmhja3NCeFpZQU9qcXdHV3UvQ0NDQy8=",
 							"CCCC/"
-						],
-						[
-							"/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL21pc2Mvb280Mmhja3NCeFpZQU9qcXdHV3UvQ0NDQy8xOTUzMDE1MS5wZGY=",
-							"19530151.pdf"
 						],
 						[
 							"/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkLw==",
@@ -470,16 +470,6 @@
 			"source_records": [
 				{
 					"source_record": {
-						"czech_oo42hcks_id": "archive_cccc_5",
-						"requested_func": "get_aac_czech_oo42hcks_book_dicts",
-						"requested_key": "czech_oo42hcks_id",
-						"requested_value": "archive_cccc_5"
-					},
-					"source_type": "aac_czech_oo42hcks",
-					"source_why": "get_transitive_lookup_dicts('aarecords_codes_czech_oo42hcks_for_lookup') -- transitive_codes[('czech_oo42hcks_filename', 'CCCC/19530151.pdf')] -- from /db/source_record/get_aac_upload_book_dicts/md5/ee0bc3f412a8a782c9c15f1076481814.json.html"
-				},
-				{
-					"source_record": {
 						"files": [
 							{
 								"aacid": "aacid__upload_files_misc__20240510T071833Z__dPRWcRoeyyNcRmVVAzmVfw",
@@ -498,6 +488,16 @@
 					},
 					"source_type": "aac_upload",
 					"source_why": "aac_upload_md5_dicts"
+				},
+				{
+					"source_record": {
+						"czech_oo42hcks_id": "archive_cccc_5",
+						"requested_func": "get_aac_czech_oo42hcks_book_dicts",
+						"requested_key": "czech_oo42hcks_id",
+						"requested_value": "archive_cccc_5"
+					},
+					"source_type": "aac_czech_oo42hcks",
+					"source_why": "get_transitive_lookup_dicts('aarecords_codes_czech_oo42hcks_for_lookup') -- transitive_codes[('czech_oo42hcks_filename', 'CCCC/19530151.pdf')] -- from /db/source_record/get_aac_upload_book_dicts/md5/ee0bc3f412a8a782c9c15f1076481814.json.html"
 				}
 			]
 		}

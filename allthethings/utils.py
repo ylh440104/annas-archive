@@ -2211,8 +2211,6 @@ def add_identifier_unified(output_dict, name, value):
             value = value.replace('lccn-', '').strip()
     if len(value) == 0:
         return
-    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
-        add_identifier_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
         if unified_name not in output_dict['identifiers_unified']:
@@ -2221,6 +2219,8 @@ def add_identifier_unified(output_dict, name, value):
             output_dict['identifiers_unified'][unified_name].append(value)
     else:
         print(f"Warning: Unknown identifier in add_identifier_unified: {name}")
+    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
+        add_identifier_unified(output_dict, name, value.lstrip('0'))
 
 def add_classification_unified(output_dict, name, value):
     if value is None:
@@ -2230,8 +2230,6 @@ def add_classification_unified(output_dict, name, value):
     value = str(value).strip()
     if len(value) == 0:
         return
-    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
-        add_classification_unified(output_dict, name, value.lstrip('0'))
     unified_name = OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING.get(name, name)
     if unified_name in UNIFIED_CLASSIFICATIONS:
         if unified_name not in output_dict['classifications_unified']:
@@ -2240,6 +2238,8 @@ def add_classification_unified(output_dict, name, value):
             output_dict['classifications_unified'][unified_name].append(value)
     else:
         print(f"Warning: Unknown classification in add_classification_unified: {name}")
+    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
+        add_classification_unified(output_dict, name, value.lstrip('0'))
 
 def normalize_isbn(string):
     canonical_isbn13 = isbnlib.get_canonical_isbn(string, output='isbn13')

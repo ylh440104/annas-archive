@@ -249,7 +249,8 @@ def extensions(app):
             host_is_ip = True
         except Exception:
             pass
-        if (not host_is_ip) and (request.headers['Host'] != full_hostname):
+
+        if (not g.known_mirror_mode) and (not host_is_ip) and (request.headers['Host'] != full_hostname):
             redir_path = f"{g.full_domain}{request.full_path}"
             print(f"Warning: redirecting {request.headers['Host']=} {request.full_path=} to {redir_path=} because {full_hostname=} {g.base_domain=}")
             if request.headers['Host'] == f"www.{g.base_domain}":

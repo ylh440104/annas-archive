@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
-"PO-Revision-Date: 2026-01-15 19:59+0000\n"
+"PO-Revision-Date: 2026-01-17 13:59+0000\n"
 "Last-Translator: Tony Milano <ascasella@pm.me>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
@@ -1498,9 +1498,8 @@ msgstr "Archivos y metadatos heterogéneos, lo más cercano posible al formato o
 msgid "blog.annas-archive-containers.goals.goal2"
 msgstr "Identificadores heterogéneos en las bibliotecas de origen, o incluso la falta de identificadores."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal3"
-msgstr "Lanzamientos separados de metadata frente a datos de archivos, o lanzamientos solo de metadata (por ejemplo, nuestro lanzamiento de ISBNdb)."
+msgstr "Lanzamientos separados de metadatos frente a datos de archivos, o lanzamientos solo de metadatos (por ejemplo, nuestro lanzamiento de ISBNdb)."
 
 msgid "blog.annas-archive-containers.goals.goal4"
 msgstr "Distribución a través de torrents, aunque con la posibilidad de otros métodos de distribución (por ejemplo, IPFS)."
@@ -1515,9 +1514,8 @@ msgstr "Lanzamientos incrementales / lanzamientos ampliables."
 msgid "blog.annas-archive-containers.goals.goal7"
 msgstr "Legible y escribible por máquinas, de manera conveniente y rápida, especialmente para nuestra pila (Python, MySQL, ElasticSearch, Transmission, Debian, ext4)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.goal8"
-msgstr "Inspección humana algo fácil, aunque esto es secundario a la legibilidad por máquinas."
+msgstr "Alguna manera fácil de inspección humana, aunque esto es secundario frente a la legibilidad por máquinas."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.goals.goal9"
@@ -1530,21 +1528,17 @@ msgstr "Los datos binarios pueden ser servidos directamente por servidores web c
 msgid "blog.annas-archive-containers.goals.text2"
 msgstr "Algunos objetivos no prioritarios:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.nongoal1"
-msgstr "No nos importa que los archivos sean fáciles de navegar manualmente en disco, o que sean buscables sin preprocesamiento."
+msgstr "No nos importa que los archivos sean fáciles de navegar manualmente en disco, o que se puedan buscar sin preprocesamiento."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.nongoal2"
-msgstr "No nos importa ser directamente compatibles con el software de biblioteca existente."
+msgstr "No nos importa ser compatibles con el software de biblioteca existente."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.nongoal3"
-msgstr "Aunque debería ser fácil para cualquiera sembrar nuestra colección usando torrents, no esperamos que los archivos sean utilizables sin un conocimiento técnico significativo y compromiso."
+msgstr "Aunque debería ser fácil para cualquiera sembrar nuestra colección usando torrents, no esperamos que los archivos sean utilizables sin un conocimiento técnico significativo."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.goals.text3"
-msgstr "Dado que Anna’s Archive es de código abierto, queremos probar nuestro formato directamente. Cuando actualizamos nuestro índice de búsqueda, solo accedemos a rutas disponibles públicamente, para que cualquiera que bifurque nuestra biblioteca pueda comenzar rápidamente."
+msgstr "Dado que el Archivo de Anna es de código abierto, queremos probar nuestro formato directamente. Cuando actualizamos nuestro índice de búsqueda, solo accedemos a rutas disponibles públicamente, para que cualquiera que bifurque nuestra biblioteca pueda comenzar rápidamente."
 
 msgid "blog.annas-archive-containers.standard.heading"
 msgstr "El estándar"
@@ -1553,9 +1547,8 @@ msgstr "El estándar"
 msgid "blog.annas-archive-containers.standard.text1"
 msgstr "Finalmente, nos decidimos por un estándar relativamente simple. Es bastante flexible, no normativo y un trabajo en progreso."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.aac"
-msgstr "<strong>AAC.</strong> AAC (Contenedor del Archivo de Anna) es un único elemento que consiste en <strong>metadata</strong>, y opcionalmente <strong>datos binarios</strong>, ambos inmutables. Tiene un identificador único global, llamado <strong>AACID</strong>."
+msgstr "<strong>AAC.</strong> AAC (Contenedor del Archivo de Anna) es un único elemento que consiste en <strong>metadatos</strong>, y opcionalmente <strong>datos binarios</strong>, ambos inmutables. Tiene un identificador único global, llamado <strong>AACID</strong>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.collection"

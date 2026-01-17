@@ -11637,7 +11637,7 @@ def search_page():
     if search_index_short not in allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING:
         search_index_short = ""
 
-    if g.known_mirror_mode and (search_index_short not in allthethings.utils.SEARCH_INDEXES_FOR_KNOWN_MIRRORS):
+    if g.known_mirror_mode and (allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING[search_index_short] not in allthethings.utils.SEARCH_INDEXES_FOR_KNOWN_MIRRORS):
         # TODO:TRANSLATE
         return "Only available on the primary websites " + ', '.join(g.official_domains), 404
 

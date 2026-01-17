@@ -38,6 +38,7 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_elsevier__20241215T175535Z__iatyC8h6sQ5XuFUKFuynjG","b6f4c51860b089ad4d39e1a0a7ba0347",NULL,14271,454)
 ,("aacid__upload_files_emo37c__20241216T032402Z__BXqZbSbfbYiJ4fyepvggf5","edb9cb00b053ab502bac711173d42a1d",NULL,15219,535)
 ,("aacid__upload_files_emo37c__20241216T032402Z__Tj39dYhjjba4765iQza6Nf","9d9723c4980926175df4eb7147030795",NULL,14725,494)
+,("aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp","a2eae39e86f303ec8857f22caab32404",NULL,20854,332)
 ,("aacid__upload_files_hentai__20241215T150316Z__33ztpUaQnG22ryJ8njPAt5","d75006978793a7766d23f9f648095a6b",NULL,13582,689)
 ,("aacid__upload_files_hentai__20241215T150316Z__mZUciN2d3r6e2L7nfN6Rmn","af0e58993799080df41e3260e2fac509",NULL,12891,691)
 ,("aacid__upload_files_japanese_manga__20240510T013257Z__eV38Nf22FcZgcxfhbcPfNV","a493d10913ad5943c5066ed4e32f5be2",NULL,6813,351)

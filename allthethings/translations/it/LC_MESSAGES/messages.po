@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-17 13:59+0000\n"
+"PO-Revision-Date: 2026-01-17 13:59+0000\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.15.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Richiesta non valida. Collegati all'indirizzo %(websites)s."
 
@@ -4215,9 +4231,8 @@ msgstr "record"
 msgid "page.codes.heading"
 msgstr "Utilità di esplorazione codici"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Esplora i codici con cui sono contrassegnati i record, per prefisso. La colonna 'record' mostra il numero di record contrassegnati con codici che hanno il prefisso dato, come visibile nel motore di ricerca (inclusi i record solo con metadati). La colonna 'codici' mostra quanti codici effettivi hanno un determinato prefisso."
+msgstr "Esplora i codici con cui sono contrassegnati i record, per prefisso. La colonna <q>record</q> mostra il numero di record contrassegnati con codici che hanno il prefisso dato, come visibile nel motore di ricerca (inclusi i record solo con metadati). La colonna <q>codici</q> mostra quanti codici effettivi hanno un determinato prefisso."
 
 msgid "page.codes.why_cloudflare"
 msgstr "Questa pagina potrebbe metterci un po' a caricare, questo é perché richiede un CAPTCHA di Cloudflare. I <a %(a_donate)s>Membri</a> possono saltare il captcha."
@@ -4244,9 +4259,8 @@ msgstr "Cerca nell'Archivio di Anna"
 msgid "page.codes.bad_unicode"
 msgstr "Avviso: il codice contiene dei caratteri Unicode invalidi, e potrebbe comportarsi in maniera errata in varie situazioni. Il binario grezzo può essere decifrato dalla rappresentazione in base64 nell'URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefisso del codice noto “%(key)s”"
+msgstr "Prefisso del codice noto <q>%(key)s</q>"
 
 msgid "page.codes.code_prefix"
 msgstr "Prefisso"
@@ -4282,9 +4296,8 @@ msgstr "URL per codice specifico: “%(url)s”"
 msgid "page.codes.more"
 msgstr "Altro…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Codici che iniziano con “%(prefix_label)s”"
+msgstr "Codici che iniziano con <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4898,9 +4911,8 @@ msgstr "Varie fonti minori o occasionali. Incoraggiamo le persone a caricare pri
 msgid "page.datasets.upload.subcollections"
 msgstr "La raccolta “upload” è suddivisa in raccolte secondarie più piccole, che sono indicate negli AACID e nei nomi dei torrent. Tutte le raccolte secondarie sono state prima deduplicate rispetto a quella principale, anche se i file JSON dei metadati “upload_records” contengono ancora molti riferimenti ai file originali. I file non di libri sono stati anche rimossi dalla maggior parte delle raccolte secondarie e tipicamente <em>non</em> sono indicati negli “upload_records” JSON."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Molte raccolte secondarie sono a loro volta composte da ulteriori raccolte secondarie (ad esempio da diverse fonti originali), che sono rappresentate come directory nei campi “filepath”."
+msgstr "Molte sottoraccolte sono a loro volta composte da sotto-sotto-raccolte (ad esempio, provenienti da diverse fonti originali), rappresentate come directory nei campi <q>filepath</q>."
 
 msgid "page.datasets.upload.subs.heading"
 msgstr "Le raccolte secondarie sono:"
@@ -4942,17 +4954,15 @@ msgstr "Da un sito web privato di torrent di libri, <a %(a_href)s>Bibliotik</a> 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Dal nostro volontario “bpb9v”. Per ulteriori informazioni su <a %(a_href)s>CADAL</a>, vedi le note nella nostra <a %(a_duxiu)s>pagina del dataset DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Altro dal nostro volontario “bpb9v”, principalmente file DuXiu, oltre a una cartella “WenQu” e “SuperStar_Journals” (SuperStar è la società dietro DuXiu)."
+msgstr "Altro materiale dal nostro volontario <q>bpb9v</q>, prevalentemente file DuXiu, insieme a una cartella <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar è l'azienda dietro DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library (文曲经典图书馆):</a> Questo sito ora è inaccessibile, perché qualcuno (probabilmente venditori di libri) ha prelevato troppi dati in poco tempo. Ci sono circa 80mila file PDF e 4mila file epub (e alcuni mobi). Tutti i file pdf sono sul sito ufficiale, quindi ora inaccessibili. Ma i file epub sono archiviati su server Aliyun. Sono stati tutti caricati.” “SuperStar Journals (超星期刊): Questi periodici possono essere letti tramite link come https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e il file PDF originale può essere scaricato da https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC è l'abbreviazione di 中国中医基础医学杂志 (in Pinyin). 220101 significa numero 1 del 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Dal nostro volontario “cgiym”, testi cinesi da varie fonti (rappresentati come sottodirectory), inclusi quelli di <a %(a_href)s>China Machine Press</a> (un importante editore cinese)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Raccolte non cinesi (rappresentate come sottodirectory) dal nostro volontario “cgiym”."
+msgstr "Raccolte non cinesi (rappresentate come sottodirectory) dal nostro volontario <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -4965,17 +4975,15 @@ msgstr "Libri della casa editrice accademica <a %(a_href)s>De Gruyter</a>, racco
 msgid "page.datasets.upload.source.docer"
 msgstr "Dallo scraping di <a %(a_href)s>docer.pl</a>, un sito web polacco di condivisione di file focalizzato su libri e altre opere scritte. Raccolto alla fine del 2023 dal volontario “p”. Non abbiamo buoni metadati dal sito originale (nemmeno le estensioni dei file), ma abbiamo filtrato i file simili a libri e spesso siamo riusciti a estrarre i metadati dai file stessi."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "Epub DuXiu, direttamente da DuXiu, raccolti dal volontario “w”. Solo i libri recenti di DuXiu sono disponibili direttamente tramite ebook, quindi la maggior parte di questi titoli deve essere recente."
+msgstr "Epub DuXiu, direttamente da DuXiu, raccolti dal volontario <q>w</q>. Solo i libri recenti di DuXiu sono disponibili direttamente tramite ebook, quindi la maggior parte di questi titoli deve essere recente."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "File DuXiu rimanenti dal volontario “m”, che non erano nel formato proprietario PDG di DuXiu (il principale <a %(a_href)s>dataset DuXiu</a>). Raccolti da molte fonti originali, purtroppo senza preservarle nel percorso del file."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Articoli Elsevier dal volontario <q>ni</q>. I nomi dei file sono DOI."
 
 #, fuzzy
 msgid "page.datasets.upload.source.emo37c"
@@ -6974,4 +6982,3 @@ msgstr "Successivo"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
-

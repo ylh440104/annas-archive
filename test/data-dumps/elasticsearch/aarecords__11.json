@@ -13560,6 +13560,10 @@
         "codes": [
           {
             "key": "aacid",
+            "value": "aacid__hathitrust_records__20100625T193029Z__h8JbjXuvpZDXReaGSz7i6h"
+          },
+          {
+            "key": "aacid",
             "value": "aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp"
           },
           {
@@ -13579,6 +13583,10 @@
             "value": "2024-01-25"
           },
           {
+            "key": "date_hathi_source",
+            "value": "2010-06-25"
+          },
+          {
             "key": "date_upload_file",
             "value": "2024-12-16"
           },
@@ -13595,8 +13603,88 @@
             "value": "169850245"
           },
           {
+            "key": "hathi",
+            "value": "mdp.39015041247456"
+          },
+          {
+            "key": "hathi_access",
+            "value": "deny"
+          },
+          {
+            "key": "hathi_access_profile_code",
+            "value": "google"
+          },
+          {
+            "key": "hathi_bib_fmt",
+            "value": "BK"
+          },
+          {
+            "key": "hathi_collection_code",
+            "value": "MIU"
+          },
+          {
+            "key": "hathi_content_provider_code",
+            "value": "umich"
+          },
+          {
+            "key": "hathi_digitization_agent_code",
+            "value": "google"
+          },
+          {
+            "key": "hathi_ht_bib_key",
+            "value": "003962065"
+          },
+          {
+            "key": "hathi_ht_bib_key",
+            "value": "3962065"
+          },
+          {
+            "key": "hathi_pub_place",
+            "value": "it"
+          },
+          {
+            "key": "hathi_responsible_entity_code",
+            "value": "umich"
+          },
+          {
+            "key": "hathi_rights",
+            "value": "ic"
+          },
+          {
+            "key": "hathi_rights_reason_code",
+            "value": "bib"
+          },
+          {
+            "key": "hathi_source",
+            "value": "MIU"
+          },
+          {
+            "key": "hathi_source_bib_num",
+            "value": "990039620650106381"
+          },
+          {
+            "key": "hathi_us_gov_doc_flag",
+            "value": "0"
+          },
+          {
+            "key": "isbn10",
+            "value": "8843553496"
+          },
+          {
+            "key": "isbn13",
+            "value": "9788843553495"
+          },
+          {
+            "key": "lang",
+            "value": "it"
+          },
+          {
             "key": "md5",
             "value": "a2eae39e86f303ec8857f22caab32404"
+          },
+          {
+            "key": "oclc",
+            "value": "44973799"
           },
           {
             "key": "sha1",
@@ -13605,9 +13693,18 @@
           {
             "key": "sha256",
             "value": "aa6748c8360679d013d53937f19e19ec6a637f712f98d93ef65deee1a10adff8"
+          },
+          {
+            "key": "year",
+            "value": "1997"
           }
         ],
         "download_urls": [
+          [
+            "",
+            "View on HathiTrust website",
+            "http://hdl.handle.net/2027/mdp.39015041247456"
+          ],
           [
             "(experts only) <div style=\"margin-left: 24px\" class=\"text-sm text-gray-500\">collection <a href=\"/torrents#upload\">“upload”</a> → torrent <a href=\"/dyn/small_file/torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent\">“annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent”</a> →&nbsp;file&nbsp;“aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp”</em></div>",
             "/torrents#upload",
@@ -13671,15 +13768,17 @@
             "Fast Partner Server #1 (recommended)"
           ]
         ],
-        "filename": "1600_700_mdp_pdf%20--%20a2eae39e86f303ec8857f22caab32404%20--%20Anna%E2%80%99s%20Archive.pdf",
+        "filename": "I%20primi%20imperi%20e%20i%20principati%20del%20ferro%20%3A%201600-700%20a_C%20%2F%20--%20Matthiae%2C%20Paolo_%20--%20Italy%2C%201997%20--%20Electa%2C%201997_%20--%209788843553495%20--%20a2eae39e86f303ec8857f22caab32404%20--%20Anna%E2%80%99s%20Archive.pdf",
         "filename_short": "annas-arch-a2eae39e86f3.pdf",
-        "filename_without_annas_archive": "1600_700_mdp_pdf%20--%20a2eae39e86f303ec8857f22caab32404.pdf",
+        "filename_without_annas_archive": "I%20primi%20imperi%20e%20i%20principati%20del%20ferro%20%3A%201600-700%20a_C%20%2F%20--%20Matthiae%2C%20Paolo_%20--%20Italy%2C%201997%20--%20Electa%2C%201997_%20--%209788843553495%20--%20a2eae39e86f303ec8857f22caab32404.pdf",
         "has_aa_downloads": 1,
         "has_aa_exclusive_downloads": 1,
         "has_scidb": 0,
         "ipfs_urls": [],
         "is_metadata": false,
-        "most_likely_language_names": [],
+        "most_likely_language_names": [
+          "Italian [it]"
+        ],
         "ol_is_primary_linked": false,
         "ol_primary_linked_source_records": [],
         "original_filename_additional": [],
@@ -13741,7 +13840,7 @@
           ]
         ],
         "table_row": {
-          "author": "",
+          "author": "Matthiae, Paolo.",
           "author_additional": [],
           "content_type": "📗 Book (unknown)",
           "edition_varia_additional": [],
@@ -13750,21 +13849,21 @@
           "filename": "upload/hathi/1600_700_mdp.pdf",
           "filesize": "169.9MB",
           "id_name": "",
-          "languages": "",
+          "languages": "it",
           "original_filename_additional": [],
           "publisher_additional": [],
-          "publisher_and_edition": "",
-          "sources": "🚀/upload",
-          "title": "1600_700_mdp.pdf",
+          "publisher_and_edition": "Electa, 1997., Italy, 1997",
+          "sources": "🚀/upload/hathi",
+          "title": "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.",
           "title_additional": [],
-          "year": "",
+          "year": "1997",
           "year_additional": []
         },
         "top_box": {
-          "author": "",
+          "author": "Matthiae, Paolo.",
           "cover_missing_hue_deg": 119,
           "cover_missing_pastel_color": "hsl(290, 30%, 90%)",
-          "cover_url": "",
+          "cover_url": "https://babel.hathitrust.org/cgi/imgsrv/cover?id=mdp.39015041247456;width=250",
           "filepath_from_codes_parts": [
             [
               "/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL2hhdGhpLw==",
@@ -13786,12 +13885,16 @@
             ]
           ],
           "meta_information": [
+            "Electa, 1997.",
+            "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.",
+            "Italy, 1997",
+            "Matthiae, Paolo.",
             "upload/hathi/1600_700_mdp.pdf"
           ],
-          "new_bottom_row": "PDF · 169.9MB · 📗 Book (unknown) · 🚀/upload",
-          "publisher_and_edition": "",
-          "title": "1600_700_mdp.pdf",
-          "top_row": ".pdf, 🚀/upload, 169.9MB, 📗 Book (unknown), upload/hathi/1600_700_mdp.pdf"
+          "new_bottom_row": "Italian [it] · PDF · 169.9MB · 1997 · 📗 Book (unknown) · 🚀/upload/hathi",
+          "publisher_and_edition": "Electa, 1997., Italy, 1997",
+          "title": "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.",
+          "top_row": "Italian [it], .pdf, 🚀/upload/hathi, 169.9MB, 📗 Book (unknown), upload/hathi/1600_700_mdp.pdf"
         },
         "torrent_paths": [
           {
@@ -13806,13 +13909,15 @@
         "added_date_best": "2024-12-16",
         "added_date_unified": {
           "date_file_created": "2024-01-25",
+          "date_hathi_source": "2010-06-25",
           "date_upload_file": "2024-12-16",
           "date_upload_record": "2024-12-16"
         },
         "author_additional": [],
-        "author_best": "",
+        "author_best": "Matthiae, Paolo.",
         "classifications_unified": {
           "collection": [
+            "hathi",
             "upload"
           ],
           "content_type": [
@@ -13820,6 +13925,9 @@
           ],
           "date_file_created": [
             "2024-01-25"
+          ],
+          "date_hathi_source": [
+            "2010-06-25"
           ],
           "date_upload_file": [
             "2024-12-16"
@@ -13830,16 +13938,65 @@
           "filesize_bytes": [
             "169850245"
           ],
+          "hathi_access": [
+            "deny"
+          ],
+          "hathi_access_profile_code": [
+            "google"
+          ],
+          "hathi_bib_fmt": [
+            "BK"
+          ],
+          "hathi_collection_code": [
+            "MIU"
+          ],
+          "hathi_content_provider_code": [
+            "umich"
+          ],
+          "hathi_digitization_agent_code": [
+            "google"
+          ],
+          "hathi_ht_bib_key": [
+            "003962065",
+            "3962065"
+          ],
+          "hathi_pub_place": [
+            "it"
+          ],
+          "hathi_responsible_entity_code": [
+            "umich"
+          ],
+          "hathi_rights": [
+            "ic"
+          ],
+          "hathi_rights_reason_code": [
+            "bib"
+          ],
+          "hathi_source": [
+            "MIU"
+          ],
+          "hathi_source_bib_num": [
+            "990039620650106381"
+          ],
+          "hathi_us_gov_doc_flag": [
+            "0"
+          ],
+          "lang": [
+            "it"
+          ],
           "torrent": [
             "managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent"
+          ],
+          "year": [
+            "1997"
           ]
         },
         "comments_multiple": [],
         "content_type_best": "book_unknown",
         "cover_url_additional": [],
-        "cover_url_best": "",
+        "cover_url_best": "https://babel.hathitrust.org/cgi/imgsrv/cover?id=mdp.39015041247456;width=250",
         "edition_varia_additional": [],
-        "edition_varia_best": "",
+        "edition_varia_best": "Italy, 1997",
         "extension_additional": [],
         "extension_best": "pdf",
         "filesize_additional": [],
@@ -13851,6 +14008,7 @@
         "has_torrent_paths": 1,
         "identifiers_unified": {
           "aacid": [
+            "aacid__hathitrust_records__20100625T193029Z__h8JbjXuvpZDXReaGSz7i6h",
             "aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp",
             "aacid__upload_records_hathi__20241216T115134Z__403623__c4r8ipkwGVwrr3syLJS3xd"
           ],
@@ -13860,8 +14018,20 @@
           "filepath": [
             "upload/hathi/1600_700_mdp.pdf"
           ],
+          "hathi": [
+            "mdp.39015041247456"
+          ],
+          "isbn10": [
+            "8843553496"
+          ],
+          "isbn13": [
+            "9788843553495"
+          ],
           "md5": [
             "a2eae39e86f303ec8857f22caab32404"
+          ],
+          "oclc": [
+            "44973799"
           ],
           "server_path": [
             "g5/upload_files/upload_files_hathi_20241216/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z/aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp"
@@ -13874,20 +14044,24 @@
           ]
         },
         "ipfs_infos": [],
-        "language_codes": [],
+        "language_codes": [
+          "it"
+        ],
         "language_codes_detected": [],
-        "most_likely_language_codes": [],
+        "most_likely_language_codes": [
+          "it"
+        ],
         "ol_is_primary_linked": false,
         "original_filename_best": "upload/hathi/1600_700_mdp.pdf",
         "problems": [],
         "publisher_additional": [],
-        "publisher_best": "",
+        "publisher_best": "Electa, 1997.",
         "stripped_description_additional": [],
         "stripped_description_best": "",
         "title_additional": [],
-        "title_best": "",
+        "title_best": "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.",
         "year_additional": [],
-        "year_best": ""
+        "year_best": "1997"
       },
       "id": "md5:a2eae39e86f303ec8857f22caab32404",
       "indexes": [
@@ -13899,28 +14073,44 @@
           "torrents_available"
         ],
         "search_added_date": "2024-12-16",
-        "search_author": "",
+        "search_author": "Matthiae, Paolo.",
         "search_bulk_torrents": "has_bulk_torrents",
         "search_content_type": "book_unknown",
         "search_description_comments": "",
         "search_doi": [],
-        "search_edition_varia": "",
+        "search_edition_varia": "Italy, 1997",
         "search_extension": "pdf",
         "search_filesize": 169850245,
-        "search_isbn13": [],
-        "search_most_likely_language_code": [],
+        "search_isbn13": [
+          "9788843553495"
+        ],
+        "search_most_likely_language_code": [
+          "it"
+        ],
         "search_original_filename": "upload/hathi/1600_700_mdp.pdf",
-        "search_publisher": "",
-        "search_record_primary_source": "upload",
+        "search_publisher": "Electa, 1997.",
+        "search_record_primary_source": "hathi",
         "search_record_sources": [
+          "hathi",
           "upload"
         ],
-        "search_score_base_rank": 10939,
-        "search_text": "\n\n\n\nmd5:a2eae39e86f303ec8857f22caab32404\npdf\naacid:aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp aacid aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp\naacid:aacid__upload_records_hathi__20241216T115134Z__403623__c4r8ipkwGVwrr3syLJS3xd aacid aacid__upload_records_hathi__20241216T115134Z__403623__c4r8ipkwGVwrr3syLJS3xd\naarecord_id:md5:a2eae39e86f303ec8857f22caab32404 aarecord_id md5:a2eae39e86f303ec8857f22caab32404\nfilepath:upload/hathi/1600_700_mdp.pdf filepath upload/hathi/1600_700_mdp.pdf\nmd5:a2eae39e86f303ec8857f22caab32404\nserver_path:g5/upload_files/upload_files_hathi_20241216/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z/aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp server_path g5/upload_files/upload_files_hathi_20241216/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z/aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp\nsha1:e09cc032787eec9db2671f018228efb19ef7eec2\nsha256:aa6748c8360679d013d53937f19e19ec6a637f712f98d93ef65deee1a10adff8\ncollection:upload\ncontent_type:book_unknown content_type book_unknown\ndate_file_created:2024-01-25 date_file_created 2024-01-25\ndate_upload_file:2024-12-16 date_upload_file 2024-12-16\ndate_upload_record:2024-12-16 date_upload_record 2024-12-16\nfilesize_bytes:169850245 filesize_bytes 169850245\ntorrent:managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent torrent managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent\n\nmd5 a2eae39e86f303ec8857f22caab32404 upload files hathi 20241216T021103Z RTA3taH6hKNM5iov3dcncp upload files hathi 20241216T021103Z RTA3taH6hKNM5iov3dcncp upload records hathi 20241216T115134Z 403623 c4r8ipkwGVwrr3syLJS3xd upload records hathi 20241216T115134Z 403623 c4r8ipkwGVwrr3syLJS3xd aarecord id md5 a2eae39e86f303ec8857f22caab32404 aarecord id md5 a2eae39e86f303ec8857f22caab32404 upload hathi 1600 700 mdp upload hathi 1600 700 mdp md5 a2eae39e86f303ec8857f22caab32404 server path g5 upload files upload files hathi 20241216 annas archive data upload files hathi 20241216T021103Z 20241216T021104Z upload files hathi 20241216T021103Z RTA3taH6hKNM5iov3dcncp server path g5 upload files upload files hathi 20241216 annas archive data upload files hathi 20241216T021103Z 20241216T021104Z upload files hathi 20241216T021103Z RTA3taH6hKNM5iov3dcncp sha1 e09cc032787eec9db2671f018228efb19ef7eec2 sha256 aa6748c8360679d013d53937f19e19ec6a637f712f98d93ef65deee1a10adff8 collection upload content type book unknown content type book unknown date file created 2024 01 25 date file created 2024 01 25 date upload file 2024 12 16 date upload file 2024 12 16 date upload record 2024 12 16 date upload record 2024 12 16 filesize bytes filesize bytes managed by aa annas archive data annas archive data upload files hathi 20241216T021103Z 20241216T021104Z managed by aa annas archive data annas archive data upload files hathi 20241216T021103Z 20241216T021104Z",
-        "search_title": "",
-        "search_year": ""
+        "search_score_base_rank": 11060,
+        "search_text": "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.\nMatthiae, Paolo.\nItaly, 1997\nElecta, 1997.\nmd5:a2eae39e86f303ec8857f22caab32404\npdf\naacid:aacid__hathitrust_records__20100625T193029Z__h8JbjXuvpZDXReaGSz7i6h aacid aacid__hathitrust_records__20100625T193029Z__h8JbjXuvpZDXReaGSz7i6h\naacid:aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp aacid aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp\naacid:aacid__upload_records_hathi__20241216T115134Z__403623__c4r8ipkwGVwrr3syLJS3xd aacid aacid__upload_records_hathi__20241216T115134Z__403623__c4r8ipkwGVwrr3syLJS3xd\naarecord_id:md5:a2eae39e86f303ec8857f22caab32404 aarecord_id md5:a2eae39e86f303ec8857f22caab32404\nfilepath:upload/hathi/1600_700_mdp.pdf filepath upload/hathi/1600_700_mdp.pdf\nhathi:mdp.39015041247456 hathi mdp.39015041247456\nisbn10:8843553496\nisbn13:9788843553495\nmd5:a2eae39e86f303ec8857f22caab32404\noclc:44973799\nserver_path:g5/upload_files/upload_files_hathi_20241216/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z/aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp server_path g5/upload_files/upload_files_hathi_20241216/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z/aacid__upload_files_hathi__20241216T021103Z__RTA3taH6hKNM5iov3dcncp\nsha1:e09cc032787eec9db2671f018228efb19ef7eec2\nsha256:aa6748c8360679d013d53937f19e19ec6a637f712f98d93ef65deee1a10adff8\ncollection:hathi\ncollection:upload\ncontent_type:book_unknown content_type book_unknown\ndate_file_created:2024-01-25 date_file_created 2024-01-25\ndate_hathi_source:2010-06-25 date_hathi_source 2010-06-25\ndate_upload_file:2024-12-16 date_upload_file 2024-12-16\ndate_upload_record:2024-12-16 date_upload_record 2024-12-16\nfilesize_bytes:169850245 filesize_bytes 169850245\nhathi_access:deny hathi_access deny\nhathi_access_profile_code:google hathi_access_profile_code google\nhathi_bib_fmt:BK hathi_bib_fmt BK\nhathi_collection_code:MIU hathi_collection_code MIU\nhathi_content_provider_code:umich hathi_content_provider_code umich\nhathi_digitization_agent_code:google hathi_digitization_agent_code google\nhathi_ht_bib_key:003962065 hathi_ht_bib_key 003962065\nhathi_ht_bib_key:3962065 hathi_ht_bib_key 3962065\nhathi_pub_place:it hathi_pub_place it\nhathi_responsible_entity_code:umich hathi_responsible_entity_code umich\nhathi_rights:ic hathi_rights ic\nhathi_rights_reason_code:bib hathi_rights_reason_code bib\nhathi_source:MIU hathi_source MIU\nhathi_source_bib_num:990039620650106381 hathi_source_bib_num 990039620650106381\nhathi_us_gov_doc_flag:0 hathi_us_gov_doc_flag 0\nlang:it\ntorrent:managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent torrent managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_hathi__20241216T021103Z--20241216T021104Z.torrent\nyear:1997\n\n1600 700 a C Matthiae md5 a2eae39e86f303ec8857f22caab32404 hathitrust records 20100625T193029Z h8JbjXuvpZDXReaGSz7i6h hathitrust records 20100625T193029Z h8JbjXuvpZDXReaGSz7i6h upload files 20241216T021103Z RTA3taH6hKNM5iov3dcncp upload files 20241216T021103Z RTA3taH6hKNM5iov3dcncp upload records 20241216T115134Z 403623 c4r8ipkwGVwrr3syLJS3xd upload records 20241216T115134Z 403623 c4r8ipkwGVwrr3syLJS3xd aarecord id md5 a2eae39e86f303ec8857f22caab32404 aarecord id md5 a2eae39e86f303ec8857f22caab32404 upload 1600 700 mdp upload 1600 700 mdp mdp 39015041247456 mdp 39015041247456 isbn10 8843553496 isbn13 9788843553495 md5 a2eae39e86f303ec8857f22caab32404 oclc 44973799 server path g5 upload files upload files 20241216 annas archive data upload files 20241216T021103Z 20241216T021104Z upload files 20241216T021103Z RTA3taH6hKNM5iov3dcncp server path g5 upload files upload files 20241216 annas archive data upload files 20241216T021103Z 20241216T021104Z upload files 20241216T021103Z RTA3taH6hKNM5iov3dcncp sha1 e09cc032787eec9db2671f018228efb19ef7eec2 sha256 aa6748c8360679d013d53937f19e19ec6a637f712f98d93ef65deee1a10adff8 collection collection upload content type book unknown content type book unknown date file created 2024 01 25 date file created 2024 01 25 date source 2010 06 25 date source 2010 06 25 date upload file 2024 12 16 date upload file 2024 12 16 date upload record 2024 12 16 date upload record 2024 12 16 filesize bytes filesize bytes access access access profile code access profile code fmt fmt collection code collection code content provider code content provider code digitization agent code digitization agent code ht key ht key ht key ht key pub place pub place responsible entity code responsible entity code rights rights rights reason code rights reason code source source source num source num us gov doc flag us gov doc flag lang managed by aa annas archive data annas archive data upload files 20241216T021103Z 20241216T021104Z managed by aa annas archive data annas archive data upload files 20241216T021103Z 20241216T021104Z year",
+        "search_title": "I primi imperi e i principati del ferro : 1600-700 a.C / Paolo Matthiae.",
+        "search_year": "1997"
       },
       "source_records": [
+        {
+          "source_record": {
+            "aac_file": null,
+            "hathi_id": "mdp.39015041247456",
+            "requested_func": "get_aac_hathi_book_dicts",
+            "requested_key": "hathi_id",
+            "requested_value": "mdp.39015041247456"
+          },
+          "source_type": "aac_hathi",
+          "source_why": "get_aac_hathi_book_dicts('hathi_id') -- transitive_codes[('hathi', 'mdp.39015041247456')] -- from /db/source_record/get_aac_upload_book_dicts/md5/a2eae39e86f303ec8857f22caab32404.json.html"
+        },
         {
           "source_record": {
             "files": [

@@ -4545,6 +4545,8 @@ def get_aac_upload_book_dicts(session, key, values):
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'shukui', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
             if subcollection == 'twlibrary' and ('·' in filepath_raw_str):
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'twlibrary', filepath_raw_str.rsplit('/', 1)[-1].split('·', 1)[0])
+            if subcollection == 'hathi' and (filepath_raw_bytes in allthethings.utils.HATHI_UPLOAD_INDEX):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'hathi', allthethings.utils.HATHI_UPLOAD_INDEX[filepath_raw_bytes])
 
             upload_record_date = datetime.datetime.strptime(record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
             aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_record'] = min(upload_record_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_record') or upload_record_date)
@@ -8251,7 +8253,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_oclc_library_book_dicts = {('oclc_library:' + item['oclc_library']): item for item in get_aac_oclc_library_book_dicts(session, 'oclc_library', split_ids['oclc_library'])}
 
 
-    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary', 'oclc_library']
+    TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary', 'oclc_library', 'hathi']
     TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ['oclc_library']
 
     transitive_codes = collections.defaultdict(list)
@@ -8452,6 +8454,14 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if any([source_record['source_record']['oclc_library'] == oclc_library_book_dict['oclc_library'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_oclc_library']):
                 continue
             source_record = {'source_type': 'aac_oclc_library', 'source_record': oclc_library_book_dict, 'source_why': f"get_aac_oclc_library_book_dicts('oclc_library') -- transitive_codes[{('oclc_library', oclc_library_book_dict['oclc_library'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('oclc_library', oclc_library_book_dict['oclc_library']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
+
+    for hathi_book_dict in get_aac_hathi_book_dicts(session, 'hathi_id', [code[1] for code in transitive_codes.keys() if code[0] == 'hathi']):
+        for aarecord_id in transitive_codes[('hathi', hathi_book_dict['hathi_id'])]:
+            if any([source_record['source_record']['hathi_id'] == hathi_book_dict['hathi_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_hathi']):
+                continue
+            source_record = {'source_type': 'aac_hathi', 'source_record': hathi_book_dict, 'source_why': f"get_aac_hathi_book_dicts('hathi_id') -- transitive_codes[{('hathi', hathi_book_dict['hathi_id'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('hathi', hathi_book_dict['hathi_id']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
             _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 

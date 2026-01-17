@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-17 13:59+0000\n"
+"PO-Revision-Date: 2026-01-17 13:59+0000\n"
+"Last-Translator: Tony Milano <ascasella@pm.me>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.15.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Pedido inválido. Visita %(websites)s."
 
@@ -1350,9 +1366,8 @@ msgstr "Lançámos um desafio para melhorar isto. Ofereceríamos um prémio de $
 msgid "blog.all-isbns-winners.first"
 msgstr "Primeiro lugar $6,000: phiresky"
 
-#, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "Esta <a %(phiresky_github)s>submissão</a> (<a %(annas_archive_note_2951)s>comentário no Gitlab</a>) é simplesmente tudo o que queríamos, e mais! Gostámos especialmente das opções de visualização incrivelmente flexíveis (até suportando shaders personalizados), mas com uma lista abrangente de predefinições. Também apreciámos a rapidez e fluidez de tudo, a implementação simples (que nem sequer tem um backend), o minimapa inteligente e a explicação extensa no seu <a %(phiresky_github)s>post no blog</a>. Trabalho incrível, e um vencedor bem merecido!"
+msgstr "Esta <a %(annas_archive)s>submissão</a> (<a %(annas_archive_note_2951)s>comentário no Gitlab</a>) é simplesmente tudo o que queríamos, e mais! Gostamos especialmente das opções de visualização incrivelmente flexíveis (que chegam a suportar shaders personalizados), mas que também têm uma lista abrangente de predefinições. Também gostamos da velocidade e fluidez de tudo, da implementação simples (que nem sequer tem um backend), do minimap inteligente e da explicação extensa na sua <a %(phiresky_github)s>blog post</a>. Um trabalho incrível, e o merecidíssimo vencedor!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -4288,9 +4303,8 @@ msgstr "Tens %(remaining)s restantes hoje. Obrigado por seres um membro! ❤️"
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
 msgstr "Gastaste todas as transferências rápidas de hoje."
 
-#, fuzzy
 msgid "page.md5.box.download.header_fast_member_valid_for"
-msgstr "<strong>🚀 Transferências rápidas</strong> Transferiste este ficheiro recentemente. Os links continuam válidos por algum tempo."
+msgstr "Você baixou este arquivo recentemente. Os links permanecem válidos por algum tempo."
 
 #, fuzzy
 msgid "page.md5.box.download.open_in_viewer"
@@ -4538,9 +4552,8 @@ msgstr "registos"
 msgid "page.codes.heading"
 msgstr "Explorador de Códigos"
 
-#, fuzzy
 msgid "page.codes.intro"
-msgstr "Explore os códigos com os quais os registos são etiquetados, por prefixo. A coluna “registos” mostra o número de registos etiquetados com códigos com o prefixo dado, conforme visto no motor de busca (incluindo registos apenas de metadados). A coluna “códigos” mostra quantos códigos reais têm um determinado prefixo."
+msgstr "Explore os códigos com os quais os registros são marcados, organizados por prefixo. A coluna \"<q>records</q>\" mostra o número de registros marcados com códigos que possuem o prefixo indicado, conforme visto no mecanismo de busca (incluindo registros apenas de metadados). A coluna \"<q>codes</q>\" mostra quantos códigos reais possuem determinado prefixo."
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
@@ -4574,9 +4587,8 @@ msgstr "Pesquisar Arquivo da Anna"
 msgid "page.codes.bad_unicode"
 msgstr "Aviso: o código contém caracteres Unicode incorretos e pode comportar-se de forma incorreta em várias situações. O binário bruto pode ser decodificado a partir da representação base64 no URL."
 
-#, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "Prefixo de código conhecido “%(key)s”"
+msgstr "Prefixo de código conhecido <q>%(key)s</q>"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4620,9 +4632,8 @@ msgstr "URL para código específico: “%(url)s”"
 msgid "page.codes.more"
 msgstr "Mais…"
 
-#, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "Códigos começando com “%(prefix_label)s”"
+msgstr "Códigos começando com <q>%(prefix_label)s</q>"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -5423,9 +5434,8 @@ msgstr "Várias fontes menores ou pontuais. Encorajamos as pessoas a fazerem upl
 msgid "page.datasets.upload.subcollections"
 msgstr "A coleção “upload” é dividida em subcoleções menores, que são indicadas nos AACIDs e nos nomes dos torrents. Todas as subcoleções foram primeiro desduplicadas em relação à coleção principal, embora os ficheiros JSON de metadados “upload_records” ainda contenham muitas referências aos ficheiros originais. Ficheiros não relacionados a livros também foram removidos da maioria das subcoleções e geralmente <em>não</em> são mencionados nos JSON “upload_records”."
 
-#, fuzzy
 msgid "page.datasets.upload.subsubcollections"
-msgstr "Muitas subcoleções são compostas por sub-sub-coleções (por exemplo, de diferentes fontes originais), que são representadas como diretórios nos campos “filepath”."
+msgstr "Muitas subcoleções são, por sua vez, compostas por sub-subcoleções (por exemplo, provenientes de fontes originais diferentes), que são representadas como diretórios nos campos de <q>caminho do arquivo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.subs.heading"
@@ -5471,17 +5481,17 @@ msgstr "De um site privado de torrents de livros, <a %(a_href)s>Bibliotik</a> (f
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Do nosso voluntário “bpb9v”. Para mais informações sobre <a %(a_href)s>CADAL</a>, veja as notas na nossa <a %(a_duxiu)s>página de dados DuXiu</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Mais do nosso voluntário “bpb9v”, principalmente ficheiros DuXiu, bem como uma pasta “WenQu” e “SuperStar_Journals” (SuperStar é a empresa por trás do DuXiu)."
+msgstr ""
+"Mais do nosso voluntário <q>bpb9v</q>, principalmente arquivos DuXiu, além de uma pasta <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar é a empresa por trás do DuXiu).\n"
+"“<a %(m_wenqujingdian)s>WenQu Classics Library (文曲经典图书馆):</a> Este site está inacessível agora, porque alguém (provavelmente vendedores de livros) coletou dados demais em um curto espaço de tempo. Há cerca de 80 mil arquivos PDF e 4 mil arquivos epub (e alguns mobi). Todos os arquivos PDF estão no site oficial, portanto inacessíveis agora. Mas os arquivos epub estão armazenados no servidor Aliyun. Todos foram enviados.” “SuperStar Journals (超星期刊): Esses periódicos podem ser lidos em links como https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e o arquivo PDF original pode ser baixado em https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC é a abreviação de 中国中医基础医学杂志 (em Pinyin). 220101 significa edição 1 de 2022.”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese"
 msgstr "Do nosso voluntário “cgiym”, textos chineses de várias fontes (representados como subdiretórios), incluindo da <a %(a_href)s>China Machine Press</a> (um grande editor chinês)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
-msgstr "Coleções não chinesas (representadas como subdiretórios) do nosso voluntário “cgiym”."
+msgstr "Coleções não chinesas (representadas como subdiretórios) do nosso voluntário <q>cgiym</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
@@ -5495,57 +5505,47 @@ msgstr "Livros da editora acadêmica <a %(a_href)s>De Gruyter</a>, coletados de 
 msgid "page.datasets.upload.source.docer"
 msgstr "Raspagem de <a %(a_href)s>docer.pl</a>, um site polonês de compartilhamento de arquivos focado em livros e outras obras escritas. Raspado no final de 2023 pelo voluntário “p”. Não temos bons metadados do site original (nem mesmo extensões de arquivo), mas filtramos arquivos semelhantes a livros e muitas vezes conseguimos extrair metadados dos próprios arquivos."
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
-msgstr "Epubs do DuXiu, diretamente do DuXiu, coletados pelo voluntário “w”. Apenas livros recentes do DuXiu estão disponíveis diretamente através de ebooks, então a maioria destes deve ser recente."
+msgstr "EPUBs do DuXiu, obtidos diretamente do DuXiu, coletados pelo voluntário <q>w</q>. Apenas os livros recentes do DuXiu estão disponíveis diretamente como ebooks, então a maioria destes deve ser recente."
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Arquivos restantes do DuXiu do voluntário “m”, que não estavam no formato proprietário PDG do DuXiu (o principal <a %(a_href)s>conjunto de dados DuXiu</a>). Coletados de muitas fontes originais, infelizmente sem preservar essas fontes no caminho do arquivo."
 
-#, fuzzy
 msgid "page.datasets.upload.source.elsevier"
-msgstr "<span></span>"
+msgstr "Artigos da Elsevier, pelo voluntário <q>ni</q>. Os nomes dos arquivos são DOIs."
 
-#, fuzzy
 msgid "page.datasets.upload.source.emo37c"
-msgstr "<span></span>"
+msgstr "Livros, principalmente de rastreadores de torrent privados e Usenet, pelo voluntário <q>em</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.french"
-msgstr "<span></span>"
+msgstr "Coleção de livros e revistas franceses, pelo voluntário <q>jo</q>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
 msgstr "Raspagem de livros eróticos, por voluntário <q>do no harm</q>. Corresponde à metadata de <q>hentai</q> em <a %(a1)s><q>Outras raspagens de metadata</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
-msgstr "<span></span>"
+msgstr "Pequena coleção de arquivos <q>multipart</q> do Internet Archive."
 
-#, fuzzy
 msgid "page.datasets.upload.source.imslp"
-msgstr "<span></span>"
+msgstr "Arquivos do International Music Score Library Project (IMSLP), pelo voluntário <q>ya</q>. Estes são principalmente de domínio público, mas as leis sobre isso são complicadas em todo o mundo, e a coleção <a %(imslpforums)s>não pode normalmente ser espelhada em massa</a>. <strong>2025-10:</strong> descobrimos que, devido a um erro de coleta de dados, mais de 100 mil arquivos estão faltando. Estamos procurando corrigir isso."
 
-#, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
-msgstr "Coleção raspada de uma editora japonesa de mangá pelo voluntário “t”."
+msgstr "Coleção raspada de uma editora japonesa de mangá pelo voluntário <q>t</q>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>Arquivos judiciais selecionados de Longquan</a>, fornecidos pelo voluntário “c”."
+msgstr "<a %(a_href)s>Arquivos judiciais selecionados de Longquan</a>, fornecidos pelo voluntário <q>c</q>. Alguns metadados estão disponíveis no <a %(a_meta)s>índice para arquivos de Longquan.xls</a>, e mais informações no <a %(a_info)s>instruction.txt</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raspagem de <a %(a_href)s>magzdb.org</a>, um aliado da Library Genesis (está ligado na página inicial do libgen.rs) mas que não quis fornecer seus arquivos diretamente. Obtido pelo voluntário “p” no final de 2023."
 
-#, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
-msgstr "<span></span>"
+msgstr "Mangá japonês do Manga Library Z (mangaz.com), a partir deste <a %(nyaa_land)s>torrent</a>, que foi lançado quando o site foi encerrado. Em 2025, o site está de volta ao ar."
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc"
-msgstr "Vários pequenos uploads, demasiado pequenos para serem uma subcoleção própria, mas representados como diretórios."
+msgstr "Diversos envios pequenos, pequenos demais para formarem uma subcoleção própria, mas representados como diretórios. O diretório <q>oo42hcksBxZYAOjqwGWu</q> corresponde ao metadado <q>czech_oo42hcks</q> em <a %(a1)s><q>Outras extrações de metadados</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5559,41 +5559,33 @@ msgstr "Arquivo de jornais e revistas. Corresponde à metadata de <q>newsarch_ma
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Raspagem do <a %(a1)s>Philosophy Documentation Center</a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.polish"
-msgstr "Coleção do voluntário “o” que recolheu livros polacos diretamente de sites de lançamento originais (“scene”)."
+msgstr "Coleção do voluntário <q>o</q> que recolheu livros polacos diretamente de sites de lançamento originais (<q>scene</q>)."
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
 msgstr "Coleções combinadas de <a %(a_href)s>shuge.org</a> pelos voluntários “cgiym” e “woz9ts”."
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<span></span>"
+msgstr "Extração de dados do <a %(shukui)s>Shukui.net</a>, uma shadow library chinesa com uma <a %(zhuanlan_zhihu)s>maneira peculiar</a> de distribuir e criptografar arquivos. Especulamos que o site de descriptografia <a %(web_jyjl)s>jyjl.org</a> é operado pela mesma pessoa, mas mantido separado para evitar problemas legais. Conseguimos obter sua \"biblioteca secundária\" (CDL, Chinese Digital Library, 中国数字图书馆, construída pela Biblioteca Nacional da China). A \"biblioteca primária\" ainda precisa ser feita, embora pareça ter uma sobreposição significativa com nossa coleção existente \"DuXiu\". O voluntário \"bpb9v\" explica: “Eles nunca mencionaram o nome completo desta biblioteca, apenas ‘中数’. Acredito que se refira a ‘中国数字图书馆 (Chinese Digital Library, CDL)’. Esta biblioteca é construída por uma empresa que pertence à biblioteca nacional. Às vezes é chamada de ‘中数书屋 (CDL Book Room)’.” Código adicional pode ser encontrado em nosso arquivo <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Corresponde ao metadado <q>shukui</q> em <a %(a1)s><q>Outras extrações de metadados</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>“Biblioteca Imperial de Trantor”</a> (nomeada em homenagem à biblioteca fictícia), extraída em 2022 pelo voluntário “t”."
+msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (batizada em homenagem à biblioteca fictícia), extraída em 2022 pelo voluntário <q>t</q>. Corresponde ao metadata <q>trantor</q> em <a %(a1)s><q>Outros metadata scrapes</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
-msgstr "<span></span>"
+msgstr "Livros turcos. O título do PDF contém o ABNT do livro. O voluntário <q>iar</q> explica: <q>ABNT é o nome abreviado para ABNT NBR 6023:2018, uma norma brasileira que rege a criação de referências bibliográficas e citações no texto para trabalhos acadêmicos e outras obras escritas. A norma é desenvolvida e publicada pela Associação Brasileira de Normas Técnicas.</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary"
-msgstr "<span></span>"
+msgstr "Extração de dados de uma shadow library <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, pelo voluntário “woz9ts”. Parece vir destes sites oficiais <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Combinámos metadados do <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> e do <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. <a %(member_codes)s>Convertemos os ficheiros para PDF</a> mas também mantivemos os <a %(member_codes_2)s>ficheiros .zip originais</a> (uma vez que alguns não converteram corretamente). Corresponde ao metadado <q>twlibrary</q> em <a %(a1)s><q>Outras extrações de metadados</q></a>."
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll"
-msgstr "<span></span>"
+msgstr "Mais uma <q>biblioteca completa do mundo</q>. A biblioteca original também contém vídeos e músicas, e foi preservada na sua totalidade num <a %(aa_misc_data)s>torrent</a>, como uma curiosidade histórica."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-coleções (representadas como diretórios) do voluntário “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi(迪志)</a> em Taiwan), mebook (mebook.cc, 我的小书屋, meu pequeno quarto de livros — woz9ts: “Este site foca principalmente em compartilhar arquivos de ebooks de alta qualidade, alguns dos quais são formatados pelo próprio proprietário. O proprietário foi <a %(a_arrested)s>preso</a> em 2019 e alguém fez uma coleção dos arquivos que ele compartilhou.”)."
+msgstr "Sub-subcoleções (representadas como diretórios) do voluntário <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadados e código adicionais: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (por <a %(a_sikuquanshu)s>Dizhi (迪志)</a> em Taiwan; em dois locais: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, minha pequena sala de livros — woz9ts: <q>Este site focava-se principalmente em partilhar ficheiros de livros digitais de alta qualidade, alguns dos quais foram compostos pelo próprio proprietário. O proprietário foi <a %(a_arrested)s>detido em 2019</a>, e alguém fez uma coleção dos ficheiros que ele partilhou.</q>)."
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
-msgstr "Arquivos restantes do DuXiu do voluntário “woz9ts”, que não estavam no formato proprietário PDG do DuXiu (ainda a serem convertidos para PDF)."
+msgstr "Arquivos restantes do DuXiu do voluntário <q>woz9ts</q>, que não estavam no formato proprietário PDG do DuXiu (ainda a serem convertidos para PDF)."
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -6832,21 +6824,18 @@ msgstr "Voluntariado & Recompensas"
 msgid "page.volunteering.intro.text1"
 msgstr "O Arquivo da Anna depende de voluntários como você. Acolhemos todos os níveis de compromisso e temos duas principais categorias de ajuda que procuramos:"
 
-#, fuzzy
 msgid "page.volunteering.intro.light"
-msgstr "<span %(label)s>Trabalho leve de voluntariado:</span> se só pode disponibilizar algumas horas aqui e ali, ainda há muitas maneiras de ajudar. Recompensamos voluntários consistentes com <span %(bold)s>🤝 adesões ao Arquivo da Anna</span>."
+msgstr "<strong>Trabalho voluntário leve:</strong> se só puder dispensar algumas horas de vez em quando, ainda há muitas formas de ajudar. Recompensamos voluntários consistentes com <strong>🤝 acessos como membros ao Anna’s Archive</strong>."
 
-#, fuzzy
 msgid "page.volunteering.intro.heavy"
-msgstr "<span %(label)s>Trabalho voluntário intenso (recompensas de USD$50-USD$5,000):</span> se puder dedicar muito tempo e/ou recursos à nossa missão, adoraríamos trabalhar mais de perto consigo. Eventualmente, poderá juntar-se à equipa interna. Embora tenhamos um orçamento apertado, conseguimos atribuir <span %(bold)s>💰 recompensas monetárias</span> para o trabalho mais intenso."
+msgstr "<strong>Trabalho voluntário intensivo (recompensas de USD$50 a USD$5.000):</strong> se for capaz de dedicar muito tempo e/ou recursos à nossa missão, gostaríamos de trabalhar mais de perto consigo. Eventualmente, poderá juntar-se à equipe central. Apesar de termos um orçamento limitado, conseguimos oferecer <strong>💰 recompensas monetárias</strong> pelo trabalho mais intenso."
 
 #, fuzzy
 msgid "page.volunteering.intro.text2"
 msgstr "Se não puder oferecer o seu tempo como voluntário, ainda pode ajudar-nos muito ao <a %(a_donate)s>doar dinheiro</a>, <a %(a_torrents)s>semear os nossos torrents</a>, <a %(a_uploading)s>carregar livros</a> ou <a %(a_help)s>contar aos seus amigos sobre o Arquivo da Anna</a>."
 
-#, fuzzy
 msgid "page.volunteering.intro.text3"
-msgstr "<span %(bold)s>Empresas:</span> oferecemos acesso direto e de alta velocidade às nossas coleções em troca de uma doação a nível empresarial ou em troca de novas coleções (por exemplo, novos scans, datasets OCR, enriquecimento dos nossos dados). <a %(a_contact)s>Contacte-nos</a> se for o seu caso. Veja também a nossa <a %(a_llm)s>página de LLM</a>."
+msgstr "<strong>Empresas:</strong> oferecemos acesso direto de alta velocidade às nossas coleções, em troca de uma doação a nível corporativo ou em permuta por novas coleções (por exemplo, novas digitalizações, conjuntos de dados com OCR, enriquecer os nossos dados). <a %(a_contact)s>Entre em contacto</a> se for o seu caso. Consulte também a nossa <a %(a_llm)s>página sobre LLMs</a>."
 
 #, fuzzy
 msgid "page.volunteering.section.light.heading"
@@ -6959,9 +6948,8 @@ msgstr "As recompensas são atribuídas à primeira pessoa que completar uma tar
 msgid "page.volunteering.section.bounties.text5"
 msgstr "Para as recompensas maiores (especialmente recompensas de scraping), por favor contacte-nos quando tiver completado ~5%% dela, e estiver confiante de que o seu método será escalável para o marco completo. Terá de partilhar o seu método connosco para que possamos dar feedback. Além disso, desta forma podemos decidir o que fazer se houver várias pessoas a aproximarem-se de uma recompensa, como potencialmente atribuí-la a várias pessoas, encorajar as pessoas a formarem equipas, etc."
 
-#, fuzzy
 msgid "page.volunteering.section.bounties.text6"
-msgstr "AVISO: as tarefas de alta recompensa são <span %(bold)s>difíceis</span> — pode ser sensato começar com as mais fáceis."
+msgstr "AVISO: as tarefas com recompensa alta são <strong>difíceis</strong> — pode ser sensato começar com tarefas mais fáceis."
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text7"
@@ -7347,4 +7335,3 @@ msgstr "Seguinte"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
-

@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-17 13:59+0000\n"
-"PO-Revision-Date: 2026-01-21 12:59+0000\n"
-"Last-Translator: Laura Dossena <elledi@gmail.com>\n"
+"PO-Revision-Date: 2026-01-22 13:59+0000\n"
+"Last-Translator: Laura Dossena <elledi@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -1304,13 +1304,13 @@ msgid "blog.all-isbns-winners.footer"
 msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
 msgid "blog.all-isbns.title"
-msgstr "Visualizzazione di tutti gli ISBN — Bounty di $10.000 entro il 31/01/2025"
+msgstr "Visualizzazione di tutti gli ISBN; bounty di $10.000 entro il 31/01/2025"
 
 msgid "blog.all-isbns.tldr"
 msgstr "Questa immagine rappresenta la più grande \"lista di libri\" completamente aperta mai assemblata nella storia dell'umanità."
 
 msgid "blog.all-isbns.text1"
-msgstr "Questa immagine è di 1000×800 pixel. Ogni pixel rappresenta 2.500 ISBN. Se abbiamo un file per un ISBN, visualizziamo il pixel in verde. Se sappiamo che un ISBN è stato rilasciato, ma non abbiamo un file corrispondente, lo visualizziamo in rosso."
+msgstr "Questa immagine è 1000×800 pixel. Ogni pixel rappresenta 2.500 ISBN. Se abbiamo un file per un ISBN, visualizziamo il pixel in verde. Se sappiamo che un ISBN è stato assegnato, ma non abbiamo un file corrispondente, lo visualizziamo in rosso."
 
 msgid "blog.all-isbns.text2"
 msgstr "In meno di 300kb, questa immagine rappresenta sinteticamente la più grande \"lista di libri\" completamente aperta mai assemblata nella storia dell'umanità (alcune centinaia di GB compressi in totale)."
@@ -1322,16 +1322,16 @@ msgid "blog.all-isbns.background"
 msgstr "Sfondo"
 
 msgid "blog.all-isbns.background.text1"
-msgstr "Come può l'Archivio di Anna realizzare la sua missione, ovvero costituire un backup di tutta la conoscenza dell'umanità, senza sapere quali libri esistono? Abbiamo bisogno di una lista delle attività da svolgere, e un modo per ottenerla è utilizzare i codici ISBN, che dagli anni '70 sono stati assegnati a ogni libro pubblicato (nella maggior parte dei paesi)."
+msgstr "Come può l'Archivio di Anna realizzare la sua missione, ovvero costituire un backup di tutta la conoscenza dell'umanità, senza sapere quali e quanti libri esistono? Abbiamo bisogno di una lista precisa, e un modo per ottenerla è utilizzare i codici ISBN, che dagli anni '70 sono stati assegnati a ogni libro pubblicato (nella maggior parte dei paesi)."
 
 msgid "blog.all-isbns.background.text2"
 msgstr "Non esiste un'autorità centrale che conosca tutte le assegnazioni ISBN. Si tratta invece di un sistema distribuito, dove i paesi ottengono intervalli di numeri, che poi assegnano in intervalli più piccoli ai grandi editori, che possono ulteriormente suddividere gli intervalli assegnandoli ai piccoli editori. Infine, i numeri individuali sono assegnati ai libri."
 
 msgid "blog.all-isbns.background.text3"
-msgstr "Abbiamo iniziato a mappare gli ISBN <a %(blog)s>due anni fa</a> con il nostro scraping di ISBNdb. Da allora, abbiamo estratto molte altre fonti di metadati, come <a %(blog_2)s>Worldcat</a>, Google Books, Goodreads, Libby e altri. Un elenco completo è reperibile nelle pagine \"Set di dati\" e \"Torrent\" dell'Archivio di Anna. Ora abbiamo di gran lunga la più grande collezione completamente aperta e facilmente scaricabile di metadati di libri (e quindi di ISBN) al mondo."
+msgstr "Abbiamo iniziato a mappare gli ISBN <a %(blog)s>due anni fa</a> con il nostro scraping di ISBNdb. Da allora, abbiamo eseguito lo scraping di molte altre fonti di metadati, come <a %(blog_2)s>Worldcat</a>, Google Libri, Goodreads, Libby e altri. Un elenco completo è reperibile nelle pagine \"Dataset\" e \"Torrent\" dell'Archivio di Anna. Ora abbiamo di gran lunga la più grande collezione completamente aperta e facilmente scaricabile di metadati di libri (e quindi di ISBN) al mondo."
 
 msgid "blog.all-isbns.background.text4"
-msgstr "Abbiamo <a %(blog)s>scritto spesso</a> del motivo per cui siamo interessati alla conservazione e del perché il momento attuale sia così critico. Ora dobbiamo identificare libri rari, poco focalizzati e a rischio per qualsiasi motivo, e preservarli. A questo scopo, aiuta avere metadati di qualità su tutti i libri del mondo."
+msgstr "Abbiamo <a %(blog)s>scritto spesso</a> del motivo per cui siamo interessati alla conservazione e del perché il momento attuale sia così critico. Ora dobbiamo identificare libri rari, poco considerati e a rischio per qualsiasi motivo, e preservarli. A questo scopo, aiuta avere metadati di qualità su tutti i libri del mondo."
 
 msgid "blog.all-isbns.visualizing"
 msgstr "Visualizzazione"
@@ -1792,710 +1792,536 @@ msgstr "Raccolta fondi"
 msgid "blog.backed-up-libgen-li.fundraiser.text1"
 msgstr "Stiamo rilasciando questi dati in blocchi di grandi dimensioni. Il primo torrent è di <code>/comics0</code>, che abbiamo messo in un enorme file .tar da 12TB. È meglio per il tuo hard disk e per il software torrent rispetto a una miriade di file più piccoli."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text2"
-msgstr "Come parte di questo rilascio, stiamo facendo una raccolta fondi. Stiamo cercando di raccogliere $20,000 per coprire i costi operativi e di contrattazione per questa collezione, oltre a consentire progetti in corso e futuri. Abbiamo alcuni <em>enormi</em> in lavorazione."
+msgstr "Come parte di questo rilascio, stiamo facendo una raccolta fondi, con l'obiettivo di raccogliere $20.000 per coprire i costi operativi e di contrattazione per questa collezione, oltre che per rendere possibili progetti in corso e futuri. Ne abbiamo alcuni <em>enormi</em> in programma."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text3"
-msgstr "<em>Chi sto supportando con la mia donazione?</em> In breve: stiamo facendo il backup di tutta la conoscenza e la cultura dell'umanità, rendendola facilmente accessibile. Tutto il nostro codice e i dati sono open source, siamo un progetto gestito completamente da volontari, e finora abbiamo salvato 125TB di libri (oltre ai torrent esistenti di Libgen e Scihub). In definitiva, stiamo costruendo un volano che consente e incentiva le persone a trovare, scansionare e fare il backup di tutti i libri del mondo. Scriveremo del nostro piano maestro in un post futuro. :)"
+msgstr "<em>Chi sto supportando con la mia donazione?</em> In breve: stiamo facendo il backup di tutta la conoscenza e la cultura dell'umanità, per renderla facilmente accessibile. Tutto il nostro codice e i i nostri dati sono open source, siamo un progetto gestito completamente da volontari, e finora abbiamo salvato 125TB di libri (oltre ai torrent esistenti di Libgen e Scihub). In definitiva, stiamo costruendo un volano che consenta e incentivi le persone a trovare, scansionare e fare il backup di tutti i libri del mondo. Scriveremo del nostro piano principale in un post futuro. :)"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text4"
-msgstr "Se doni per un abbonamento di 12 mesi \"Ammirevole archivista\" ($780), puoi <strong>“adottare un torrent”</strong>, il che significa che metteremo il tuo nome utente o messaggio nel nome di uno dei torrent!"
+msgstr "Se esegui una donazione per assicurarti un abbonamento \"Ammirevole Archivista\" ($780) di 12 mesi, puoi <strong>“adottare un torrent”</strong>, il che significa che metteremo il tuo nome utente o un tuo messaggio nel nome di uno dei torrent!"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text5"
-msgstr "Puoi donare andando su <a %(wikipedia_annas_archive)s>Archivio di Anna</a> e cliccando sul pulsante “Dona”. Stiamo anche cercando più volontari: ingegneri software, ricercatori di sicurezza, esperti di commercio anonimo e traduttori. Puoi anche supportarci fornendo servizi di hosting. E naturalmente, per favore condividi i nostri torrent!"
+msgstr "Puoi donare andando su <a %(wikipedia_annas_archive)s>Archivio di Anna</a> e facendo clic sul pulsante “Dona”. Stiamo anche cercando altri volontari: tecnici del software, ricercatori di sicurezza, esperti di merchant anonimi e traduttori. Puoi supportarci anche fornendo servizi di hosting. E naturalmente, condividendo i nostri torrent!"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text6"
-msgstr "Grazie a tutti coloro che ci hanno già supportato così generosamente! State davvero facendo la differenza."
+msgstr "Grazie a tutti coloro che ci hanno già supportato con tanta generosità! State davvero facendo la differenza."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text7"
 msgstr "Ecco i torrent rilasciati finora (stiamo ancora elaborando il resto):"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.fundraiser.text8"
-msgstr "Tutti i torrent possono essere trovati su <a %(wikipedia_annas_archive)s>Archivio di Anna</a> sotto “Datasets” (non colleghiamo direttamente lì, quindi i link a questo blog non vengono rimossi da Reddit, Twitter, ecc.). Da lì, segui il link al sito web di Tor."
+msgstr "Tutti i torrent sono reperibili nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a> sotto “Dataset” (non mettiamo un link diretto in modo che i link a questo blog non vengano rimossi da Reddit, Twitter, ecc.). Da lì, segui il link al sito web Tor."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.next"
-msgstr "Cosa c'è dopo?"
+msgstr "Cosa viene dopo?"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.next.text1"
-msgstr "Un gruppo di torrent è ottimo per la conservazione a lungo termine, ma non tanto per l'accesso quotidiano. Lavoreremo con partner di hosting per mettere tutti questi dati sul web (poiché l'Archivio di Anna non ospita nulla direttamente). Naturalmente, potrai trovare questi link di download sull'Archivio di Anna."
+msgstr "I torrent sono ideali per la conservazione a lungo termine, ma non tanto per l'accesso quotidiano. Lavoreremo con partner di hosting per mettere tutti questi dati sul web (visto che l'Archivio di Anna non ospita nulla direttamente). Naturalmente, potrai trovare questi link di download nell'Archivio di Anna."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.next.text2"
-msgstr "Invitiamo anche tutti a fare qualcosa con questi dati! Aiutaci ad analizzarli meglio, deduplicarli, metterli su IPFS, remixarli, addestrare i tuoi modelli di IA con essi, e così via. Sono tutti tuoi, e non vediamo l'ora di vedere cosa farai con essi."
+msgstr "Invitiamo anche tutti i nostri utenti a fare qualcosa con questi dati! Aiutarci ad analizzarli meglio, deduplicarli, metterli su IPFS, ricombinarli, usarli per addestrare i tuoi modelli di IA, e così via. Sono tutti tuoi, e non vediamo l'ora di vedere come li userai."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.next.text3"
-msgstr "Infine, come detto prima, abbiamo ancora alcuni rilasci enormi in arrivo (se <em>qualcuno</em> potesse <em>accidentalmente</em> inviarci un dump di un <em>certo</em> database ACS4, sapete dove trovarci...), oltre a costruire il volano per fare il backup di tutti i libri del mondo."
+msgstr "Infine, come già detto, abbiamo alcuni enormi rilasci in arrivo (se <em>qualcuno</em> potesse <em>magari</em> inviarci un dump di un <em>certo</em> database ACS4, sapete dove trovarci...), oltre a costruire il volano per fare il backup di tutti i libri del mondo."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.next.text4"
-msgstr "Quindi restate sintonizzati, abbiamo appena iniziato."
+msgstr "Quindi, continua a seguirci: siamo appena all'inizio."
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.signature"
-msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- Anna e il suo team (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
 
-#, fuzzy
 msgid "blog.backing-up-spotify.title"
 msgstr "Backup di Spotify"
 
-#, fuzzy
 msgid "blog.3x-new-books.title"
-msgstr "3x nuovi libri aggiunti al Pirate Library Mirror (+24TB, 3,8 milioni di libri)"
+msgstr "3x nuovi libri aggiunti al mirror di Pirate Library (+24TB, 3,8 milioni di libri)"
 
-#, fuzzy
 msgid "blog.3x-new-books.text1"
-msgstr "Nel rilascio originale del Pirate Library Mirror (EDIT: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>), abbiamo fatto un mirror di Z-Library, una grande collezione di libri illegale. Come promemoria, ecco cosa abbiamo scritto in quel post originale del blog:"
+msgstr "Nel rilascio originale del mirror di Pirate Library (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>), abbiamo fatto un mirror di Z-Library, una grande collezione di libri illegale. Come promemoria, ecco cosa abbiamo scritto nel post originale del blog:"
 
-#, fuzzy
 msgid "blog.3x-new-books.q1.text1"
-msgstr "Z-Library è una biblioteca popolare (e illegale). Hanno preso la collezione di Library Genesis e l'hanno resa facilmente ricercabile. Inoltre, sono diventati molto efficaci nel sollecitare nuovi contributi di libri, incentivando gli utenti che contribuiscono con vari vantaggi. Attualmente non contribuiscono questi nuovi libri a Library Genesis. E a differenza di Library Genesis, non rendono la loro collezione facilmente replicabile, il che impedisce una vasta conservazione. Questo è importante per il loro modello di business, poiché addebitano denaro per accedere alla loro collezione in blocco (più di 10 libri al giorno)."
+msgstr "Z-Library è una biblioteca molto utilizzata (e illegale). Hanno preso la collezione di Library Genesis e l'hanno resa facilmente ricercabile. Inoltre, sono diventati molto efficaci nel sollecitare nuovi contributi di libri, incentivando gli utenti che contribuiscono attraverso vari vantaggi. Attualmente, non contribuiscono con questi nuovi libri a Library Genesis. E a differenza di Library Genesis, non rendono la loro collezione facilmente replicabile, il che impedisce la conservazione a un livello più ampio. Questo è importante per il loro modello di business, poiché l'accesso alla loro collezione in batch (più di 10 libri al giorno) è a pagamento."
 
-#, fuzzy
 msgid "blog.3x-new-books.q1.text2"
-msgstr "Non facciamo giudizi morali sul far pagare denaro per l'accesso in massa a una collezione di libri illegali. È indubbio che la Z-Library abbia avuto successo nell'espandere l'accesso alla conoscenza e nel procurare più libri. Siamo semplicemente qui per fare la nostra parte: garantire la conservazione a lungo termine di questa collezione privata."
+msgstr "Non esprimiamo giudizi sul far pagare l'accesso in batch a una collezione di libri illegale. È indubbio che Z-Library abbia avuto successo nell'espandere l'accesso alla conoscenza e nel procurarsi più libri. Noi siamo semplicemente qui per fare la nostra parte: garantire la conservazione a lungo termine di questa collezione privata."
 
-#, fuzzy
 msgid "blog.3x-new-books.text2"
-msgstr "Quella collezione risale alla metà del 2021. Nel frattempo, la Z-Library è cresciuta a un ritmo sorprendente: hanno aggiunto circa 3,8 milioni di nuovi libri. Ci sono alcuni duplicati, certo, ma la maggior parte sembra essere libri veramente nuovi o scansioni di qualità superiore di libri precedentemente inviati. Questo è in gran parte dovuto all'aumento del numero di moderatori volontari alla Z-Library e al loro sistema di caricamento in massa con deduplicazione. Vorremmo congratularci con loro per questi successi."
+msgstr "Quella collezione risale alla metà del 2021. Nel frattempo, Z-Library è cresciuta a ritmo sorprendenti: hanno aggiunto circa 3,8 milioni di nuovi libri. Anche se ci sono alcuni duplicati, per la maggior parte sembrerebbero libri nuovi o scansioni di qualità superiore di libri già presenti. Questo è in gran parte dovuto all'aumento del numero di moderatori volontari sulla piattaforma e al loro sistema di caricamento in batch con deduplicazione. Vogliamo congratularci con loro per questi risultati."
 
-#, fuzzy
 msgid "blog.3x-new-books.text3"
-msgstr "Siamo felici di annunciare che abbiamo ottenuto tutti i libri aggiunti alla Z-Library tra il nostro ultimo mirror e agosto 2022. Siamo anche tornati indietro e abbiamo recuperato alcuni libri che ci erano sfuggiti la prima volta. In totale, questa nuova collezione è di circa 24TB, che è molto più grande della precedente (7TB). Il nostro mirror è ora di 31TB in totale. Ancora una volta, abbiamo deduplicato rispetto a Library Genesis, poiché ci sono già torrent disponibili per quella collezione."
+msgstr "Siamo felici di annunciare che abbiamo ottenuto tutti i libri aggiunti a Z-Library tra il nostro ultimo mirror e agosto 2022. Siamo anche tornati sui nostri passi e abbiamo eseguito lo scraping di alcuni libri che ci erano sfuggiti la prima volta. In totale, questa nuova collezione è di circa 24TB, quindi molto più grande della precedente (7TB). Il nostro mirror ora è di 31TB in totale. Ancora una volta, abbiamo eseguito la deduplica rispetto a Library Genesis, poiché ci sono già torrent disponibili per quella collezione."
 
-#, fuzzy
 msgid "blog.3x-new-books.text4"
-msgstr "Per favore, vai al Pirate Library Mirror per dare un'occhiata alla nuova collezione (MODIFICA: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>). Lì ci sono ulteriori informazioni su come sono strutturati i file e cosa è cambiato dall'ultima volta. Non collegheremo da qui, poiché questo è solo un sito web di blog che non ospita materiali illegali."
+msgstr "Visita il mirror di Pirate Library per dare un'occhiata alla nuova collezione (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>). Lì ci sono ulteriori informazioni su come sono strutturati i file e cosa è cambiato dall'ultima modifica. Non mettiamo un link diretto, poiché questo è solo un sito di blog che non ospita materiali illegali."
 
-#, fuzzy
 msgid "blog.3x-new-books.text5"
-msgstr "Naturalmente, fare seeding è anche un ottimo modo per aiutarci. Grazie a tutti coloro che stanno facendo seeding del nostro set precedente di torrent. Siamo grati per la risposta positiva e felici che ci siano così tante persone che si prendono cura della conservazione della conoscenza e della cultura in questo modo insolito."
+msgstr "Naturalmente, anche fare seeding è un ottimo modo per aiutarci. Grazie a tutti coloro che stanno facendo seeding del nostro set precedente di torrent. Siamo grati per la risposta positiva e felici che ci siano così tante persone che prendono a cuore la conservazione della conoscenza e della cultura in questo modo alternativo."
 
-#, fuzzy
 msgid "blog.3x-new-books.signature"
-msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>)"
+msgstr "- Anna e il suo team (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.how-to.title"
 msgstr "Come diventare un archivista pirata"
 
-#, fuzzy
 msgid "blog.how-to.tldr"
-msgstr "La prima sfida potrebbe essere sorprendente. Non è un problema tecnico, né un problema legale. È un problema psicologico."
+msgstr "Il primo ostacolo potrebbe essere sorprendente: non è tecnico, né legale, ma di tipo psicologico."
 
-#, fuzzy
 msgid "blog.how-to.updates"
-msgstr "Prima di immergerci, due aggiornamenti sul Pirate Library Mirror (MODIFICA: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>):"
+msgstr "Prima di entrare nel dettaglio, due aggiornamenti sul mirror di Pirate Library (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>):"
 
-#, fuzzy
 msgid "blog.how-to.updates.item1"
-msgstr "Abbiamo ricevuto alcune donazioni estremamente generose. La prima è stata di $10k da un individuo anonimo che ha anche supportato \"bookwarrior\", il fondatore originale di Library Genesis. Un ringraziamento speciale a bookwarrior per aver facilitato questa donazione. La seconda è stata un'altra donazione di $10k da un donatore anonimo, che ci ha contattato dopo la nostra ultima pubblicazione ed è stato ispirato ad aiutare. Abbiamo anche ricevuto un numero di donazioni più piccole. Grazie mille per tutto il vostro generoso supporto. Abbiamo alcuni nuovi progetti entusiasmanti in cantiere che questo sosterrà, quindi rimanete sintonizzati."
+msgstr "Abbiamo ricevuto alcune donazioni estremamente generose. La prima è stata di $10.000, da un individuo anonimo che ha anche supportato \"bookwarrior\", il fondatore originale di Library Genesis. Un ringraziamento speciale a bookwarrior per aver facilitato questa donazione. La seconda è stata un'altra donazione anonima di $10.000 da un donatore che si è sentito ispirato ad aiutarci dopo la nostra ultima pubblicazione. Abbiamo anche ricevuto un certo numero di donazioni più piccole. Grazie mille a tutti per il vostro generoso supporto. Abbiamo alcuni nuovi ed entusiasmanti progetti in cantiere che queste donazioni andranno a sostenere, quindi continuate a seguirci."
 
-#, fuzzy
 msgid "blog.how-to.updates.item2"
-msgstr "Abbiamo avuto alcune difficoltà tecniche con la dimensione della nostra seconda pubblicazione, ma i nostri torrent sono ora attivi e in seeding. Abbiamo anche ricevuto un'offerta generosa da un individuo anonimo per fare seeding della nostra collezione sui loro server ad altissima velocità, quindi stiamo facendo un caricamento speciale sui loro macchinari, dopodiché tutti gli altri che stanno scaricando la collezione dovrebbero vedere un grande miglioramento nella velocità."
+msgstr "Abbiamo avuto alcune difficoltà tecniche con le dimensioni della nostra seconda pubblicazione, ma i nostri torrent sono ora attivi e in seeding. Abbiamo anche ricevuto un'offerta generosa da un individuo anonimo per fare seeding della nostra collezione sui suoi server ad altissima velocità, quindi stiamo procedendo a un upload speciale sulle sue macchine, dopodiché tutti coloro che stanno scaricando la collezione dovrebbero vedere un notevole miglioramento della velocità."
 
 msgid "blog.how-to.text1"
 msgstr "Interi libri possono essere scritti sul <em>perché</em> della conservazione digitale in generale, e dell'archivismo pirata in particolare, ma lasciateci dare un breve riassunto per coloro che non sono troppo familiari. Il mondo sta producendo più conoscenza e cultura che mai, ma anche più di essa viene persa che mai. L'umanità affida in gran parte questo patrimonio a società come editori accademici, servizi di streaming e aziende di social media, e spesso non si sono dimostrate grandi custodi. Date un'occhiata al documentario Digital Amnesia, o a qualsiasi discorso di Jason Scott."
 
-#, fuzzy
 msgid "blog.how-to.text2"
-msgstr "Ci sono alcune istituzioni che fanno un buon lavoro nell'archiviare il più possibile, ma sono vincolate dalla legge. Come pirati, siamo in una posizione unica per archiviare collezioni che non possono toccare, a causa dell'applicazione del copyright o di altre restrizioni. Possiamo anche fare il mirror delle collezioni molte volte, in tutto il mondo, aumentando così le possibilità di una corretta conservazione."
+msgstr "Ci sono alcune istituzioni che fanno un buon lavoro nell'archiviare il più possibile, ma sono vincolate dalla legge. Come pirati, siamo in una posizione unica per archiviare collezioni di cui loro non possono occuparsi, a causa delle normative sul copyright o di altre limitazioni. Possiamo anche fare un mirror delle collezioni molte volte, in tutto il mondo, aumentando così le possibilità di una corretta conservazione."
 
 msgid "blog.how-to.text3"
 msgstr "Per ora, non entreremo in discussioni sui pro e contro della proprietà intellettuale, la moralità di infrangere la legge, riflessioni sulla censura o la questione dell'accesso alla conoscenza e alla cultura. Con tutto ciò fuori dai piedi, immergiamoci nel <em>come</em>. Condivideremo come il nostro team è diventato archivisti pirati e le lezioni che abbiamo imparato lungo il percorso. Ci sono molte sfide quando si intraprende questo viaggio, e speriamo di potervi aiutare a superarne alcune."
 
-#, fuzzy
 msgid "blog.how-to.community"
 msgstr "Comunità"
 
-#, fuzzy
 msgid "blog.how-to.community.text1"
-msgstr "La prima sfida potrebbe essere sorprendente. Non è un problema tecnico, né un problema legale. È un problema psicologico: fare questo lavoro nell'ombra può essere incredibilmente solitario. A seconda di ciò che stai pianificando di fare e del tuo modello di minaccia, potresti dover essere molto attento. All'estremità dello spettro abbiamo persone come Alexandra Elbakyan*, la fondatrice di Sci-Hub, che è molto aperta sulle sue attività. Ma è ad alto rischio di essere arrestata se dovesse visitare un paese occidentale in questo momento, e potrebbe affrontare decenni di carcere. È un rischio che saresti disposto a correre? Noi siamo all'altra estremità dello spettro; stiamo molto attenti a non lasciare alcuna traccia e ad avere una forte sicurezza operativa."
+msgstr "Il primo ostacolo potrebbe essere sorprendente: non è tecnico, né legale, ma di tipo psicologico. Fare questo lavoro nell'ombra può essere incredibilmente solitario. A seconda di ciò che stai pianificando di fare e del tuo modello di minaccia, potresti dover stare molto attento. All'estremità dello spettro abbiamo persone come Alexandra Elbakyan*, la fondatrice di Sci-Hub, che è molto aperta sulle sue attività. Ma corre un rischio molto alto di essere arrestata se dovesse visitare un paese occidentale in questo momento, e di trascorrere decenni in carcere. È un rischio che saresti disposto a correre? Noi siamo all'altra estremità dello spettro; stiamo molto attenti a non lasciare alcuna traccia e a operare in sicurezza."
 
-#, fuzzy
 msgid "blog.how-to.community.text2"
-msgstr "* Come menzionato su HN da \"ynno\", inizialmente Alexandra non voleva essere conosciuta: \"I suoi server erano configurati per emettere messaggi di errore dettagliati da PHP, incluso il percorso completo del file sorgente difettoso, che era sotto la directory /home/ringo-ring, che poteva essere tracciato a un nome utente che aveva online su un sito non correlato, collegato al suo vero nome. Prima di questa rivelazione, era anonima.\" Quindi, usa nomi utente casuali sui computer che usi per queste cose, nel caso in cui configuri qualcosa in modo errato."
+msgstr "* Come menzionato su HN da \"ynno\", inizialmente Alexandra non voleva essere nota: \"I suoi server erano configurati per emettere messaggi di errore dettagliati da PHP, incluso il percorso completo del file sorgente difettoso, che era sotto la directory /home/ringo-ring, che poteva essere tracciato a un nome utente che lei usava online su un altro sito, collegato al suo vero nome. Prima di questa rivelazione, era anonima.\" Quindi, usa nomi utente casuali sui computer che usi per queste attività, nel caso in cui configuri qualcosa in modo errato."
 
-#, fuzzy
 msgid "blog.how-to.community.text3"
-msgstr "Questa segretezza, tuttavia, comporta un costo psicologico. La maggior parte delle persone ama essere riconosciuta per il lavoro che svolge, eppure non puoi prenderti alcun merito per questo nella vita reale. Anche le cose semplici possono essere difficili, come gli amici che ti chiedono cosa hai fatto di recente (a un certo punto \"smanettare con il mio NAS / homelab\" diventa vecchio)."
+msgstr "Questa segretezza, tuttavia, comporta un costo a livello psicologico. Alla maggior parte delle persone piace ottenere un riconoscimento per il lavoro che svolge, ma in questo caso non puoi prenderti alcun merito nella vita reale. Anche le cose semplici possono essere difficili, come gli amici che ti chiedono cosa hai fatto di recente (a un certo punto \"smanettare con il mio NAS / homelab\" non basta più)."
 
-#, fuzzy
 msgid "blog.how-to.community.text4"
-msgstr "Ecco perché è così importante trovare una comunità. Puoi rinunciare a un po' di sicurezza operativa confidandoti con alcuni amici molto stretti, di cui sai di poterti fidare profondamente. Anche allora, fai attenzione a non mettere nulla per iscritto, nel caso in cui debbano consegnare le loro email alle autorità, o se i loro dispositivi sono compromessi in qualche altro modo."
+msgstr "Ecco perché è così importante trovare una comunità. Puoi rinunciare a un po' di sicurezza operativa confidandoti con alcuni amici molto stretti, di cui sai di poterti fidare. Anche in quel caso, fai attenzione a non mettere nulla per iscritto, nel caso in cui siano costretti a consegnare le loro email alle autorità, o qualora i loro dispositivi vengano compromessi in qualche altro modo."
 
-#, fuzzy
 msgid "blog.how-to.community.text5"
-msgstr "Meglio ancora è trovare alcuni compagni pirati. Se i tuoi amici stretti sono interessati a unirsi a te, fantastico! Altrimenti, potresti essere in grado di trovare altri online. Purtroppo questa è ancora una comunità di nicchia. Finora abbiamo trovato solo una manciata di altri che sono attivi in questo spazio. Buoni punti di partenza sembrano essere i forum di Library Genesis e r/DataHoarder. Anche l'Archive Team ha individui affini, sebbene operino entro i limiti della legge (anche se in alcune aree grigie della legge). Le tradizionali scene \"warez\" e di pirateria hanno anche persone che pensano in modi simili."
+msgstr "Meglio ancora è trovare alcuni colleghi pirati. Se i tuoi amici stretti sono interessati a unirsi a noi, fantastico! Altrimenti, potresti essere in grado di trovare altre persone online. Purtroppo questa è ancora una comunità di nicchia. Finora abbiamo trovato solo una manciata di altre persone che sono attive in questo spazio. Buoni punti di partenza sembrano essere i forum di Library Genesis e r/DataHoarder. Anche nell'Archive Team ci sono persone affini, sebbene operino entro i limiti della legge (o in alcune aree grigie). Anche negli ambienti \"warez\" e di pirati tradizionali sono presenti persone affini."
 
-#, fuzzy
 msgid "blog.how-to.community.text6"
-msgstr "Siamo aperti a idee su come promuovere la comunità ed esplorare nuove idee. Sentitevi liberi di contattarci su Twitter o Reddit. Forse potremmo ospitare una sorta di forum o gruppo di chat. Una sfida è che questo può facilmente essere censurato quando si utilizzano piattaforme comuni, quindi dovremmo ospitarlo noi stessi. C'è anche un compromesso tra avere queste discussioni completamente pubbliche (più potenziale di coinvolgimento) e renderle private (non far sapere ai potenziali \"bersagli\" che stiamo per raccoglierli). Dovremo rifletterci su. Fateci sapere se siete interessati a questo!"
+msgstr "Siamo aperti a suggerimenti su come promuovere la comunità ed esplorare nuove idee. Sentitevi liberi di contattarci su Twitter o Reddit. Forse potremmo ospitare una sorta di forum o gruppo chat. Un problema di questi strumenti è il forte rischio di censura quando si utilizzano piattaforme diffuse, quindi dovremmo ospitarlo direttamente. Sarebbe anche necessario valutare se rendere queste discussioni completamente pubbliche (più potenziale di coinvolgimento) o renderle private (per non far sapere ai potenziali \"bersagli\" che stiamo per procedere allo scraping dei loro contenuti). Ci rifletteremo. Fateci sapere se siete interessati!"
 
-#, fuzzy
 msgid "blog.how-to.projects"
 msgstr "Progetti"
 
-#, fuzzy
 msgid "blog.how-to.projects.text1"
-msgstr "Quando realizziamo un progetto, ci sono un paio di fasi:"
+msgstr "La realizzazione di un nostro progetto prevede un paio di fasi:"
 
-#, fuzzy
 msgid "blog.how-to.projects.phase1"
-msgstr "Selezione del dominio / filosofia: Dove vuoi concentrarti approssimativamente e perché? Quali sono le tue passioni, abilità e circostanze uniche che puoi utilizzare a tuo vantaggio?"
+msgstr "Selezione dell'ambito / filosofia: su cosa vuoi concentrarti indicativamente e perché? Quali sono le passioni, competenze e circostanze uniche che puoi utilizzare a tuo vantaggio?"
 
-#, fuzzy
 msgid "blog.how-to.projects.phase2"
-msgstr "Selezione del target: Quale collezione specifica mirerai?"
+msgstr "Selezione dell'obiettivo: di quale collezione specifica farai il mirroring?"
 
-#, fuzzy
 msgid "blog.how-to.projects.phase3"
-msgstr "Raccolta dei metadata: Catalogare le informazioni sui file, senza effettivamente scaricare i file stessi (spesso molto più grandi)."
+msgstr "Scraping dei metadati: catalogare le informazioni sui file, senza effettivamente scaricare i file stessi (spesso molto più grandi)."
 
-#, fuzzy
 msgid "blog.how-to.projects.phase4"
-msgstr "Selezione dei dati: Basandosi sui metadata, restringere quali dati sono più rilevanti da archiviare in questo momento. Potrebbe essere tutto, ma spesso c'è un modo ragionevole per risparmiare spazio e larghezza di banda."
+msgstr "Selezione dei dati: basandosi sui metadati, individuare i dati più rilevanti per l'archiviazione. Potrebbero anche essere tutti, ma spesso c'è un modo ragionevole per risparmiare spazio e larghezza di banda."
 
-#, fuzzy
 msgid "blog.how-to.projects.phase5"
-msgstr "Raccolta dei dati: Ottenere effettivamente i dati."
+msgstr "Raccolta dei dati: ottenere effettivamente i dati."
 
-#, fuzzy
 msgid "blog.how-to.projects.phase6"
-msgstr "Distribuzione: Impacchettare il tutto in torrent, annunciarlo da qualche parte, farlo diffondere dalle persone."
+msgstr "Distribuzione: Impacchettare il tutto in torrent, annunciarlo da qualche parte, farlo diffondere."
 
-#, fuzzy
 msgid "blog.how-to.projects.text2"
-msgstr "Queste non sono fasi completamente indipendenti, e spesso le intuizioni di una fase successiva ti riportano a una fase precedente. Ad esempio, durante la raccolta dei metadata potresti renderti conto che il target che hai selezionato ha meccanismi difensivi oltre il tuo livello di abilità (come i blocchi IP), quindi torni indietro e trovi un target diverso."
+msgstr "Queste fasi non sono completamente indipendenti, e spesso le informazioni raccolte durante una fase successiva ti riportano a una precedente. Ad esempio, durante la raccolta dei metadati potresti renderti conto che l'obiettivo che hai selezionato ha meccanismi di difesa che vanno oltre le tue capacità (come i blocchi IP), e quindi tornare indietro e individuare un obiettivo diverso."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain"
-msgstr "1. Selezione del dominio / filosofia"
+msgstr "1. Selezione dell'ambito / filosofia"
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.text1"
-msgstr "Non manca la conoscenza e il patrimonio culturale da salvare, il che può essere travolgente. Ecco perché è spesso utile prendersi un momento e pensare a quale può essere il tuo contributo."
+msgstr "Le conoscenze e il patrimonio culturale da salvare non mancano, e il tutto può sembrare un'impresa titanica. Ecco perché è spesso utile fermarsi un momento a riflettere su quale può essere il tuo contributo."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.text2"
-msgstr "Ognuno ha un modo diverso di pensare a questo, ma ecco alcune domande che potresti porti:"
+msgstr "Ognuno ha un modo diverso di vedere la questione, ma ecco alcune domande che potresti porti:"
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.why.why"
-msgstr "Perché sei interessato a questo? Di cosa sei appassionato? Se riusciamo a ottenere un gruppo di persone che archiviano tutti i tipi di cose a cui tengono specificamente, copriremmo molto! Saprai molto di più della persona media sulla tua passione, come quali sono i dati importanti da salvare, quali sono le migliori collezioni e comunità online, e così via."
+msgstr "Perché sei interessato? Cosa ti appassiona? Se riuscissimo a riunire un gruppo di persone che archiviano tutti i tipi di contenuti a cui tengono in modo specifico, potremmo fare moltissimo, perché la tua conoscenza di quello che ti appassiona, di quali sono i dati importanti da salvare, le collezioni e le comunità online migliori, e così via, sarà sicuramente superiore alla media."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.why.skills"
-msgstr "Quali abilità possiedi che puoi utilizzare a tuo vantaggio? Ad esempio, se sei un esperto di sicurezza online, puoi trovare modi per superare i blocchi IP per target sicuri. Se sei bravo a organizzare comunità, allora forse puoi radunare alcune persone attorno a un obiettivo. È utile conoscere un po' di programmazione, anche solo per mantenere una buona sicurezza operativa durante questo processo."
+msgstr "Quali capacità possiedi che puoi utilizzare a tuo vantaggio? Ad esempio, se sei un esperto di sicurezza online, puoi trovare modi per superare i blocchi IP per determinati obiettivi. Se sei bravo a organizzare comunità, allora forse puoi riuscire a riunire più persone attorno a un obiettivo. È utile conoscere un po' di programmazione, anche solo per mantenere una buona sicurezza operativa durante questo processo."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.why.time"
-msgstr "Quanto tempo hai a disposizione per questo? Il nostro consiglio sarebbe di iniziare in piccolo e fare progetti più grandi man mano che ci prendi la mano, ma può diventare totalizzante."
+msgstr "Quanto tempo hai a disposizione? Il nostro consiglio sarebbe di iniziare in piccolo e dedicarti a progetti più grandi man mano che ci prendi la mano. Ma è un'attività che può diventare totalizzante."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.why.target"
-msgstr "Quale sarebbe un'area ad alto rendimento su cui concentrarsi? Se hai intenzione di spendere X ore nell'archiviazione pirata, come puoi ottenere il massimo \"ritorno sull'investimento\"?"
+msgstr "Quale sarebbe un'area ad alto rendimento su cui concentrarsi? Se hai intenzione di dedicare X ore all'archiviazione pirata, come puoi ottenere il massimo \"ritorno sull'investimento\"?"
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.why.thinking"
-msgstr "Quali sono i modi unici in cui stai pensando a questo? Potresti avere alcune idee o approcci interessanti che altri potrebbero aver trascurato."
+msgstr "Quali sono le modalità specifiche a cui stai pensando? Magari hai idee o approcci interessanti che altri potrebbero aver trascurato."
 
-#, fuzzy
 msgid "blog.how-to.projects.domain.text3"
-msgstr "Nel nostro caso, ci interessava in particolare la conservazione a lungo termine della scienza. Conoscevamo Library Genesis e come fosse completamente mirroring molte volte tramite torrent. Ci piaceva quell'idea. Poi un giorno, uno di noi ha provato a trovare alcuni libri di testo scientifici su Library Genesis, ma non è riuscito a trovarli, mettendo in dubbio quanto fosse davvero completo. Abbiamo quindi cercato quei libri di testo online e li abbiamo trovati in altri luoghi, il che ha piantato il seme per il nostro progetto. Anche prima di conoscere Z-Library, avevamo l'idea di non cercare di raccogliere tutti quei libri manualmente, ma di concentrarci sul mirroring delle collezioni esistenti e di contribuire a Library Genesis."
+msgstr "Nel nostro caso, ci interessava in particolare la conservazione a lungo termine della scienza. Conoscevamo Library Genesis e come ne fosse stato eseguito il mirroring completo molte volte tramite torrent. Ci piaceva quell'idea. Poi, un giorno, uno di noi ha provato a trovare alcuni libri di testo scientifici su Library Genesis, ma non c'è riuscito, il che ha seminato il dubbio sull'effettiva completezza della loro collezione. Abbiamo quindi cercato quei testi online e li abbiamo trovati altrove: questo ha gettato i semi per il nostro progetto. Anche prima di conoscere Z-Library, la nostra idea era di non cercare di raccogliere tutti i libri manualmente, ma di concentrarci sul mirroring delle collezioni esistenti e di contribuire a Library Genesis con i libri che avremmo trovato."
 
-#, fuzzy
 msgid "blog.how-to.projects.target"
-msgstr "2. Selezione del target"
+msgstr "2. Selezione dell'obiettivo"
 
-#, fuzzy
 msgid "blog.how-to.projects.target.text1"
-msgstr "Quindi, abbiamo la nostra area di interesse, ora quale collezione specifica vogliamo mirrorare? Ci sono un paio di cose che rendono un obiettivo valido:"
+msgstr "Quindi, ora abbiamo la nostra area di interesse, di quale collezione specifica vogliamo fare il mirroring? Ci sono un paio di caratteristiche che rendono un obiettivo interessante:"
 
-#, fuzzy
 msgid "blog.how-to.projects.target.large"
-msgstr "Grande"
+msgstr "Dimensioni"
 
-#, fuzzy
 msgid "blog.how-to.projects.target.unique"
-msgstr "Unica: non già ben coperta da altri progetti."
+msgstr "Unico: non ancora coperto in buona parte da altri progetti."
 
-#, fuzzy
 msgid "blog.how-to.projects.target.accessible"
-msgstr "Accessibile: non utilizza tonnellate di livelli di protezione per impedirti di estrarre i loro metadata e dati."
+msgstr "Accessibile: non utilizza tonnellate di misure di protezione per impedirti di eseguire lo scraping dei suoi dati e metadati."
 
-#, fuzzy
 msgid "blog.how-to.projects.target.insight"
-msgstr "Intuizione speciale: hai qualche informazione speciale su questo obiettivo, come un accesso speciale a questa collezione, o hai capito come superare le loro difese. Questo non è richiesto (il nostro progetto in arrivo non fa nulla di speciale), ma certamente aiuta!"
+msgstr "Informazioni da insider: disponi di informazioni specifiche su questo obiettivo, come un accesso speciale alla collezione, o hai capito come superarne le difese. Questo non è obbligatorio (il nostro progetto in arrivo non è nulla di speciale da questo punto di vista), ma certamente aiuta!"
 
-#, fuzzy
 msgid "blog.how-to.projects.target.text2"
-msgstr "Quando abbiamo trovato i nostri libri di testo scientifici su siti web diversi da Library Genesis, abbiamo cercato di capire come fossero arrivati su internet. Abbiamo poi trovato Z-Library e ci siamo resi conto che, sebbene la maggior parte dei libri non appaia lì per la prima volta, alla fine ci finiscono. Abbiamo appreso della sua relazione con Library Genesis e della struttura di incentivi (finanziari) e dell'interfaccia utente superiore, entrambe le quali lo rendevano una collezione molto più completa. Abbiamo quindi effettuato alcune estrazioni preliminari di metadata e dati, e ci siamo resi conto che potevamo aggirare i loro limiti di download IP, sfruttando l'accesso speciale di uno dei nostri membri a molti server proxy."
+msgstr "Quando abbiamo trovato i nostri libri di testo scientifici su siti web diversi da Library Genesis, abbiamo cercato di capire come fossero arrivati su Internet. Abbiamo poi trovato Z-Library e ci siamo resi conto che, sebbene la maggior parte dei libri non appaia lì per la prima volta, finisce per arrivarci. Abbiamo appreso della sua relazione con Library Genesis e della struttura di incentivi (finanziari) e dell'interfaccia utente di livello superiore, entrambi elementi che rendevano la collezione molto più completa. Abbiamo quindi effettuato alcuni scraping preliminari di metadati e dati, e ci siamo resi conto che potevamo aggirare i loro limiti di download tramite IP, sfruttando l'accesso speciale di uno dei nostri membri a una serie di server proxy."
 
-#, fuzzy
 msgid "blog.how-to.projects.target.text3"
-msgstr "Mentre esplori diversi obiettivi, è già importante nascondere le tue tracce utilizzando VPN e indirizzi email usa e getta, di cui parleremo più avanti."
+msgstr "Mentre consideri diversi obiettivi, è importante iniziare a nascondere le tue tracce utilizzando VPN e indirizzi email usa e getta, di cui parleremo più avanti."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata"
-msgstr "3. Estrazione di metadata"
+msgstr "3. Estrazione dei metadati"
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text1"
-msgstr "Diventiamo un po' più tecnici qui. Per estrarre effettivamente i metadata dai siti web, abbiamo mantenuto le cose piuttosto semplici. Utilizziamo script Python, a volte curl, e un database MySQL per memorizzare i risultati. Non abbiamo utilizzato alcun software di estrazione sofisticato che possa mappare siti web complessi, poiché finora abbiamo solo avuto bisogno di estrarre uno o due tipi di pagine semplicemente enumerando gli id e analizzando l'HTML. Se non ci sono pagine facilmente enumerabili, allora potresti aver bisogno di un vero e proprio crawler che cerchi di trovare tutte le pagine."
+msgstr "Passiamo a questioni un po' più tecniche. Per eseguire effettivamente lo scraping dei metadati dai siti web, abbiamo optato per un processo piuttosto semplice. Utilizziamo script Python, a volte curl, e un database MySQL per memorizzare i risultati. Non abbiamo utilizzato alcun software di scraping avanzato in grado di mappare siti web complessi, perché finora abbiamo solo avuto bisogno di estrarre uno o due tipi di pagine semplicemente enumerando gli id e analizzando l'HTML. Se non ci sono pagine facilmente enumerabili, allora potresti aver bisogno di un vero e proprio crawler che cerchi di trovare tutte le pagine."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text2"
-msgstr "Prima di iniziare a estrarre un intero sito web, prova a farlo manualmente per un po'. Passa attraverso alcune decine di pagine da solo, per avere un'idea di come funziona. A volte incontrerai già blocchi IP o altri comportamenti interessanti in questo modo. Lo stesso vale per l'estrazione dei dati: prima di approfondire troppo questo obiettivo, assicurati di poter effettivamente scaricare i suoi dati in modo efficace."
+msgstr "Prima di iniziare lo scraping di un intero sito web, prova a farlo manualmente per un po'. Fai passare qualche decina di pagine, per farti un'idea di come funziona. A volte incontrerai già blocchi IP o altri comportamenti interessanti in questo modo. Lo stesso vale per lo scraping dei dati: prima di scendere troppo in profondità, assicurati di poter effettivamente scaricare i dati dell'obiettivo in modo efficace."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text3"
-msgstr "Per aggirare le restrizioni, ci sono alcune cose che puoi provare. Ci sono altri indirizzi IP o server che ospitano gli stessi dati ma non hanno le stesse restrizioni? Ci sono endpoint API che non hanno restrizioni, mentre altri sì? A quale velocità di download il tuo IP viene bloccato, e per quanto tempo? Oppure non sei bloccato ma rallentato? Cosa succede se crei un account utente, come cambiano le cose allora? Puoi usare HTTP/2 per mantenere aperte le connessioni, e questo aumenta la velocità con cui puoi richiedere le pagine? Ci sono pagine che elencano più file contemporaneamente, e le informazioni elencate lì sono sufficienti?"
+msgstr "Per aggirare le restrizioni, ci sono alcune cose che puoi provare. Ci sono altri indirizzi IP o server che ospitano gli stessi dati ma non hanno le stesse restrizioni? Ci sono endpoint API che non hanno restrizioni, mentre altri sì? A quale velocità di download il tuo IP viene bloccato, e per quanto tempo? Oppure, non viene bloccato ma rallentato? Cosa succede se crei un account utente, come cambiano le cose? Puoi usare HTTP/2 per mantenere aperte le connessioni, e questo aumenta la velocità con cui puoi richiedere le pagine? Ci sono pagine che elencano più file contemporaneamente, e le informazioni elencate lì sono sufficienti?"
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text4"
-msgstr "Le cose che probabilmente vuoi salvare includono:"
+msgstr "Tra i contenuti da salvare:"
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.title"
 msgstr "Titolo"
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.location"
 msgstr "Nome file / posizione"
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.id"
 msgstr "ID: può essere un ID interno, ma anche ID come ISBN o DOI sono utili."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.size"
 msgstr "Dimensione: per calcolare quanto spazio su disco ti serve."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.hash"
 msgstr "Hash (md5, sha1): per confermare che hai scaricato correttamente il file."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.dates"
-msgstr "Data aggiunta/modificata: così puoi tornare più tardi e scaricare file che non hai scaricato prima (anche se spesso puoi usare anche l'ID o l'hash per questo)."
+msgstr "Data di aggiunta/modifica: così puoi tornare in un secondo momento e scaricare file che non hai scaricato prima (anche se, spesso, a questo scopo puoi usare anche l'ID o l'hash)."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.notes"
 msgstr "Descrizione, categoria, tag, autori, lingua, ecc."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text5"
-msgstr "Di solito facciamo questo in due fasi. Prima scarichiamo i file HTML grezzi, di solito direttamente in MySQL (per evitare molti piccoli file, di cui parliamo più avanti). Poi, in un passaggio separato, esaminiamo quei file HTML e li analizziamo in tabelle MySQL effettive. In questo modo non devi riscaricare tutto da zero se scopri un errore nel tuo codice di analisi, poiché puoi semplicemente riprocessare i file HTML con il nuovo codice. È anche spesso più facile parallelizzare il passaggio di elaborazione, risparmiando così del tempo (e puoi scrivere il codice di elaborazione mentre l'estrazione è in esecuzione, invece di dover scrivere entrambi i passaggi contemporaneamente)."
+msgstr "Di solito procediamo in due fasi. Prima scarichiamo i file HTML grezzi, di solito direttamente in MySQL (per evitare molti piccoli file, di cui parliamo più avanti). Poi, in un passaggio separato, esaminiamo quei file HTML e li analizziamo in tabelle MySQL effettive. In questo modo non dobbiamo riscaricare tutto da zero se scopriamo un errore nel codice di parsing, poiché possiamo semplicemente rielaborare i file HTML con il nuovo codice. Inoltre, spesso è più facile eseguire in parallelo il passaggio di elaborazione, risparmiando così del tempo (inoltre, puoi scrivere il codice di elaborazione mentre è in esecuzione lo scraping, invece di dover scrivere entrambi i passaggi contemporaneamente)."
 
-#, fuzzy
 msgid "blog.how-to.projects.metadata.text6"
-msgstr "Infine, nota che per alcuni obiettivi il scraping dei metadata è tutto ciò che c'è. Ci sono alcune enormi collezioni di metadata là fuori che non sono adeguatamente preservate."
+msgstr "Infine, nota che per alcuni obiettivi lo scraping dei metadati è tutto quello che si può fare. Esistono alcune enormi collezioni di metadata che non sono adeguatamente conservate."
 
-#, fuzzy
 msgid "blog.how-to.projects.data"
 msgstr "4. Selezione dei dati"
 
-#, fuzzy
 msgid "blog.how-to.projects.data.text1"
-msgstr "Spesso puoi utilizzare i metadata per determinare un sottoinsieme ragionevole di dati da scaricare. Anche se alla fine vuoi scaricare tutti i dati, può essere utile dare priorità agli elementi più importanti per primi, nel caso in cui tu venga rilevato e le difese vengano migliorate, o perché avresti bisogno di acquistare più dischi, o semplicemente perché qualcosa d'altro si presenta nella tua vita prima che tu possa scaricare tutto."
+msgstr "Spesso puoi utilizzare i metadati per definire un sottoinsieme ragionevole di dati da scaricare. Anche se in definitiva vorrai scaricare tutti i dati, può essere utile dare priorità agli elementi più importanti, nel caso in cui tu venga scoperto e le difese vengano migliorate, o perché potresti aver bisogno di acquistare più dischi, o semplicemente perché succede qualcosa d'altro nella tua vita prima che tu possa scaricare tutto."
 
-#, fuzzy
 msgid "blog.how-to.projects.data.text2"
-msgstr "Ad esempio, una collezione potrebbe avere più edizioni della stessa risorsa di base (come un libro o un film), dove una è contrassegnata come di migliore qualità. Salvare prima quelle edizioni avrebbe molto senso. Potresti alla fine voler salvare tutte le edizioni, poiché in alcuni casi i metadata potrebbero essere etichettati in modo errato, o potrebbero esserci compromessi sconosciuti tra le edizioni (ad esempio, la \"migliore edizione\" potrebbe essere la migliore in molti modi ma peggiore in altri, come un film con una risoluzione più alta ma senza sottotitoli)."
+msgstr "Ad esempio, una collezione potrebbe avere più edizioni della stessa risorsa sottostante (come un libro o un film), dove una è contrassegnata come di migliore qualità. Salvare prima quelle edizioni ha molto senso. Potresti volerle salvare tutte, poiché in alcuni casi i metadati potrebbero essere etichettati in modo errato, o potrebbero esserci tradeoff non noti tra le diverse edizioni (ad esempio, la \"migliore edizione\" potrebbe essere la migliore per certi versi, ma essere peggiore per altri, come un film con una risoluzione più alta ma senza sottotitoli)."
 
-#, fuzzy
 msgid "blog.how-to.projects.data.text3"
-msgstr "Puoi anche cercare nel tuo database di metadata per trovare cose interessanti. Qual è il file più grande che è ospitato, e perché è così grande? Qual è il file più piccolo? Ci sono schemi interessanti o inaspettati quando si tratta di certe categorie, lingue, e così via? Ci sono titoli duplicati o molto simili? Ci sono schemi su quando i dati sono stati aggiunti, come un giorno in cui molti file sono stati aggiunti contemporaneamente? Spesso puoi imparare molto osservando il dataset in modi diversi."
+msgstr "Puoi anche cercare nel tuo database di metadati per trovare cose interessanti. Qual è il file più grande che è ospitato, e perché è così grande? Qual è il file più piccolo? Ci sono pattern interessanti o inaspettati in relazione a certe categorie, lingue, e così via? Ci sono titoli duplicati o molto simili? Ci sono pattern relativi al momento in cui sono stati aggiunti certi dati, come un giorno in cui molti file sono stati aggiunti contemporaneamente? Spesso puoi imparare molto osservando il dataset da prospettive diverse."
 
-#, fuzzy
 msgid "blog.how-to.projects.data.text4"
-msgstr "Nel nostro caso, abbiamo deduplicato i libri di Z-Library rispetto agli hash md5 in Library Genesis, risparmiando così molto tempo di download e spazio su disco. Questa è una situazione piuttosto unica però. Nella maggior parte dei casi non ci sono database completi di quali file sono già adeguatamente preservati da altri pirati. Questo di per sé è una grande opportunità per qualcuno là fuori. Sarebbe fantastico avere una panoramica regolarmente aggiornata di cose come musica e film che sono già ampiamente condivisi su siti torrent, e sono quindi a bassa priorità da includere nei mirror pirata."
+msgstr "Nel nostro caso, abbiamo deduplicato i libri di Z-Library rispetto agli hash md5 in Library Genesis, risparmiando così molto tempo di download e spazio su disco. Si tratta, però, di un caso piuttosto unico. Nella maggior parte dei casi non esistono database completi di quali file sono già adeguatamente preservati da altri pirati. Questo, di per sé, rappresenta una grande opportunità: sarebbe fantastico avere una panoramica regolarmente aggiornata di contenuti come musica e film che sono già ampiamente condivisi su siti torrent, e sono quindi a bassa priorità in termini di inclusione nei mirror pirata."
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping"
 msgstr "5. Scraping dei dati"
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping.text1"
-msgstr "Ora sei pronto per scaricare effettivamente i dati in massa. Come menzionato prima, a questo punto dovresti già aver scaricato manualmente un bel po' di file, per comprendere meglio il comportamento e le restrizioni dell'obiettivo. Tuttavia, ci saranno ancora sorprese in serbo per te una volta che effettivamente inizi a scaricare molti file contemporaneamente."
+msgstr "Ora sei pronto per scaricare effettivamente i dati in batch. Come già detto, a questo punto dovresti già aver scaricato manualmente un bel po' di file, per comprendere meglio il comportamento e le restrizioni dell'obiettivo. Tuttavia, ci saranno ancora sorprese in serbo per te una volta che effettivamente inizierai a scaricare molti file contemporaneamente."
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping.text2"
-msgstr "Il nostro consiglio qui è principalmente di mantenerlo semplice. Inizia semplicemente scaricando un bel po' di file. Puoi usare Python, e poi espandere a più thread. Ma a volte è ancora più semplice generare file Bash direttamente dal database, e poi eseguirne più in più finestre di terminale per aumentare la scala. Un rapido trucco tecnico che vale la pena menzionare qui è l'uso di OUTFILE in MySQL, che puoi scrivere ovunque se disabiliti \"secure_file_priv\" in mysqld.cnf (e assicurati di disabilitare/sovrascrivere anche AppArmor se sei su Linux)."
+msgstr "Il nostro consiglio è prima di tutto non complicare inutilmente le cose. Inizia scaricando un bel po' di file. Puoi usare Python, e poi espandere a più thread. Ma a volte la strada ancora più semplice è generare file Bash direttamente dal database, e poi eseguirne più di uno in più finestre di terminale per scalare. Un rapido trucco tecnico che vale la pena menzionare qui è l'uso di OUTFILE in MySQL, che puoi scrivere ovunque se disabiliti \"secure_file_priv\" in mysqld.cnf (assicurati di disabilitare/sovrascrivere anche AppArmor se sei su Linux)."
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping.text3"
-msgstr "Conserviamo i dati su semplici dischi rigidi. Inizia con quello che hai, ed espandi lentamente. Può essere opprimente pensare di dover conservare centinaia di TB di dati. Se questa è la situazione che stai affrontando, metti fuori un buon sottoinsieme per primo, e nel tuo annuncio chiedi aiuto per conservare il resto. Se vuoi ottenere più dischi rigidi da solo, allora r/DataHoarder ha alcune buone risorse per ottenere buoni affari."
+msgstr "Conserviamo i dati su semplici dischi rigidi. Inizia con quello che hai, ed espandi lentamente. Può essere opprimente pensare di dover conservare centinaia di TB di dati. Se questa è la tua situazione, crea prima di tutto un buon sottoinsieme, e nel tuo annuncio chiedi aiuto per conservare il resto. Se vuoi procurarti più dischi rigidi, in r/DataHoarder troverai risorse valide per fare buoni affari."
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping.text4"
-msgstr "Cerca di non preoccuparti troppo di filesystem sofisticati. È facile cadere nella trappola di configurare cose come ZFS. Un dettaglio tecnico di cui essere consapevoli, però, è che molti filesystem non gestiscono bene molti file. Abbiamo scoperto che una semplice soluzione è creare più directory, ad esempio per diversi intervalli di ID o prefissi di hash."
+msgstr "Cerca di non preoccuparti troppo di filesystem sofisticati. È facile cadere nella tentazione di configurare cose come ZFS. Un dettaglio tecnico di cui essere consapevoli, però, è che molti filesystem non gestiscono bene un numero elevato di file. Abbiamo scoperto che una soluzione semplice è creare più directory, ad esempio per diversi intervalli di ID o prefissi di hash."
 
-#, fuzzy
 msgid "blog.how-to.projects.scraping.text5"
-msgstr "Dopo aver scaricato i dati, assicurati di controllare l'integrità dei file utilizzando gli hash nei metadata, se disponibili."
+msgstr "Dopo aver scaricato i dati, assicurati di controllare l'integrità dei file utilizzando gli hash nei metadati, se disponibili."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution"
 msgstr "6. Distribuzione"
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text1"
-msgstr "Hai i dati, dandoti così il possesso del primo mirror pirata al mondo del tuo obiettivo (molto probabilmente). In molti modi la parte più difficile è finita, ma la parte più rischiosa è ancora davanti a te. Dopotutto, finora sei stato furtivo; volando sotto il radar. Tutto quello che dovevi fare era usare una buona VPN per tutto il tempo, non inserire i tuoi dati personali in nessun modulo (ovviamente), e forse usare una sessione del browser speciale (o anche un computer diverso)."
+msgstr "Ora hai i dati, e quindi sei in possesso del primo mirror pirata al mondo del tuo obiettivo (molto probabilmente). Per molti versi, il difficile è fatto, ma la parte più rischiosa non ancora. Dopotutto, finora sei rimasto nascosto. Tutto quello che dovevi fare era usare una buona VPN per tutto il tempo, non inserire i tuoi dati personali in nessun modulo (ovviamente), e magari usare una sessione del browser speciale (o un computer diverso)."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text2"
-msgstr "Ora devi distribuire i dati. Nel nostro caso volevamo prima contribuire i libri a Library Genesis, ma poi abbiamo rapidamente scoperto le difficoltà in questo (ordinamento fiction vs non-fiction). Quindi abbiamo deciso di distribuire utilizzando torrent in stile Library Genesis. Se hai l'opportunità di contribuire a un progetto esistente, allora questo potrebbe farti risparmiare molto tempo. Tuttavia, attualmente non ci sono molti mirror pirata ben organizzati là fuori."
+msgstr "Ora devi distribuire i dati. Nel nostro caso volevamo prima contribuire a Library Genesis, ma poi abbiamo rapidamente scoperto le difficoltà che questo comportava (la divisione tra narrativa e saggistica). Quindi abbiamo deciso di eseguire la distribuzione utilizzando torrent in stile Library Genesis. Se hai l'opportunità di contribuire a un progetto esistente, questo potrebbe farti risparmiare molto tempo. Tuttavia, attualmente i mirror pirata ben organizzati non sono molti."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text3"
-msgstr "Quindi diciamo che decidi di distribuire i torrent da solo. Cerca di mantenere quei file piccoli, in modo che siano facili da mirroring su altri siti web. Dovrai quindi seminare i torrent da solo, rimanendo comunque anonimo. Puoi usare una VPN (con o senza port forwarding), o pagare con Bitcoin mescolati per un Seedbox. Se non sai cosa significano alcuni di questi termini, avrai un bel po' di letture da fare, poiché è importante che tu comprenda i compromessi di rischio qui."
+msgstr "Diciamo quindi che decidi di distribuire i torrent da solo. Cerca di mantenere i file piccoli, in modo che sia facile eseguirne il mirroring su altri siti web. Dovrai quindi eseguire il seeding dei torrent in autonomia, rimanendo comunque anonimo. Puoi usare una VPN (con o senza port forwarding), o procurarti una Seedbox pagandola con Bitcoin \"tumbled\" (ripulito con un tumbler). Se non sai cosa significano alcuni di questi termini, dovrai informarti, poiché è importante che tu comprenda cosa rischi."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text4"
-msgstr "Puoi ospitare i file torrent stessi su siti torrent esistenti. Nel nostro caso, abbiamo scelto di ospitare effettivamente un sito web, poiché volevamo anche diffondere la nostra filosofia in modo chiaro. Puoi farlo da solo in modo simile (usiamo Njalla per i nostri domini e hosting, pagati con Bitcoin mescolati), ma sentiti libero di contattarci per farci ospitare i tuoi torrent. Stiamo cercando di costruire un indice completo di mirror pirata nel tempo, se questa idea prende piede."
+msgstr "Puoi ospitare i file torrent su siti torrent esistenti. Nel nostro caso, abbiamo optato per l'hosting effetti di un sito web, poiché volevamo anche diffondere la nostra filosofia in modo chiaro. Puoi farlo da solo in modo analogo (usiamo Njalla per i nostri domini e hosting, pagati con Bitcoin \"tumbled\"), ma sentiti libero di contattarci per l'hosting dei tuoi torrent. Stiamo cercando di costruire un indice completo di mirror pirata nel tempo, se questa idea prende piede."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text5"
-msgstr "Per quanto riguarda la selezione della VPN, molto è stato scritto su questo già, quindi ripeteremo solo il consiglio generale di scegliere in base alla reputazione. Politiche di no-log testate in tribunale con lunghe storie di protezione della privacy sono l'opzione a minor rischio, a nostro avviso. Nota che anche quando fai tutto bene, non puoi mai arrivare a rischio zero. Ad esempio, quando semini i tuoi torrent, un attore statale altamente motivato può probabilmente osservare i flussi di dati in entrata e in uscita per i server VPN, e dedurre chi sei. Oppure puoi semplicemente sbagliare in qualche modo. Probabilmente lo abbiamo già fatto, e lo faremo di nuovo. Fortunatamente, gli stati nazionali non si preoccupano <em>così</em> tanto della pirateria."
+msgstr "Per quanto riguarda la selezione della VPN, molto è già stato scritto sull'argomento, quindi ripeteremo solo il consiglio generale di sceglierla in base alla reputazione. Politiche di no-log collaudate a fronte di cause legali e una lunga storia di protezione della privacy sono l'opzione a minor rischio, a nostro avviso. Nota che, anche quando fai tutto come si deve, non arriverai mai al rischio zero. Ad esempio, quando fai il seeding dei tuoi torrent, un attore nazionale altamente motivato può probabilmente osservare i flussi di dati in entrata e in uscita da e verso i server VPN, e dedurre chi sei. Oppure puoi semplicemente commettere un errore. Probabilmente ci è già successo, e risuccederà. Fortunatamente, gli stati non si preoccupano <em>così</em> tanto della pirateria."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text6"
-msgstr "Una decisione da prendere per ogni progetto è se pubblicarlo utilizzando la stessa identità di prima, o no. Se continui a usare lo stesso nome, allora errori nella sicurezza operativa di progetti precedenti potrebbero tornare a morderti. Ma pubblicare sotto nomi diversi significa che non costruisci una reputazione duratura. Abbiamo scelto di avere una forte sicurezza operativa fin dall'inizio in modo da poter continuare a usare la stessa identità, ma non esiteremo a pubblicare sotto un nome diverso se sbagliamo o se le circostanze lo richiedono."
+msgstr "Una decisione da prendere per ogni progetto è se pubblicarlo utilizzando la stessa identità del precedente. Se continui a usare lo stesso nome, potresti subire le conseguenze di eventuali problemi di sicurezza operativa dei progetti precedenti. Ma pubblicare sotto nomi diversi significa non costruirsi una reputazione duratura. Abbiamo scelto di avere una sicurezza operativa salda fin dall'inizio in modo da poter continuare a usare la stessa identità, ma non esiteremo a pubblicare sotto un nome diverso in caso di problemi o se le circostanze lo richiederanno."
 
-#, fuzzy
 msgid "blog.how-to.projects.distribution.text7"
-msgstr "Far conoscere il progetto può essere complicato. Come abbiamo detto, questa è ancora una comunità di nicchia. Inizialmente abbiamo postato su Reddit, ma abbiamo davvero ottenuto trazione su Hacker News. Per ora la nostra raccomandazione è di postarlo in alcuni posti e vedere cosa succede. E ancora, contattaci. Ci piacerebbe diffondere la parola di più sforzi di archivismo pirata."
+msgstr "Far conoscere il progetto può essere complicato. Come abbiamo detto, questa è ancora una comunità di nicchia. Inizialmente abbiamo postato su Reddit, ma è su Hacker News che abbiamo davvero ottenuto risultati. Per ora il nostro consiglio è postare qua e là e vedere cosa succede. E, di nuovo, contattaci. Ci piacerebbe diffondere la notizia dei vari progetti di archiviazione pirata."
 
-#, fuzzy
 msgid "blog.how-to.conclusion"
 msgstr "Conclusione"
 
-#, fuzzy
 msgid "blog.how-to.conclusion.text1"
-msgstr "Speriamo che questo sia utile per i nuovi archivisti pirata. Siamo entusiasti di darvi il benvenuto in questo mondo, quindi non esitate a contattarci. Conserviamo quanta più conoscenza e cultura del mondo possibile e facciamone il mirror ovunque."
+msgstr "Speriamo che questo sia utile per gli archivisti pirata alle prime armi. Siamo entusiasti di darti il benvenuto in questo mondo, quindi non esitare a contattarci. Cerchiamo di preservare quanta più conoscenza e cultura possibile e facciamone il mirroring ovunque!"
 
-#, fuzzy
 msgid "blog.how-to.signature"
-msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>)"
+msgstr "- Anna e il suo team (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.introducing.title"
-msgstr "Presentazione del Pirate Library Mirror: Conservare 7TB di libri (che non sono in Libgen)"
+msgstr "Presentazione del mirror Pirate Library: preservare 7TB di libri (non inclusi in Libgen)"
 
-#, fuzzy
 msgid "blog.introducing.text1"
-msgstr "Questo progetto (MODIFICA: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>) mira a contribuire alla conservazione e liberazione della conoscenza umana. Facciamo il nostro piccolo e umile contributo, seguendo le orme dei grandi che ci hanno preceduto."
+msgstr "Questo progetto (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>) mira a contribuire alla conservazione e alla liberazione della conoscenza umana. Diamoil nostro piccolo e umile contributo, seguendo le orme dei grandi che ci hanno preceduto."
 
-#, fuzzy
 msgid "blog.introducing.text2"
-msgstr "L'obiettivo di questo progetto è illustrato dal suo nome:"
+msgstr "Il nome del progetto la dice lunga sul suo obiettivo:"
 
-#, fuzzy
 msgid "blog.introducing.focus.pirate"
-msgstr "<strong>Pirata</strong> - Violiamo deliberatamente la legge sul copyright nella maggior parte dei paesi. Questo ci permette di fare qualcosa che le entità legali non possono fare: assicurarci che i libri siano replicati ovunque."
+msgstr "<strong>Pirata</strong>: violiamo deliberatamente la legge sul copyright nella maggior parte dei paesi. Questo ci permette di fare qualcosa che organizzazioni legali non possono fare: assicurarci che i libri siano replicati ovunque."
 
-#, fuzzy
 msgid "blog.introducing.focus.library"
-msgstr "<strong>Biblioteca</strong> - Come la maggior parte delle biblioteche, ci concentriamo principalmente su materiali scritti come i libri. Potremmo espanderci in altri tipi di media in futuro."
+msgstr "<strong>Biblioteca</strong>: come la maggior parte delle biblioteche, ci concentriamo principalmente su materiali scritti, come i libri. In futuro, potremmo espanderci ad altri tipi di media."
 
-#, fuzzy
 msgid "blog.introducing.focus.mirror"
-msgstr "<strong>Mirror</strong> - Siamo strettamente un mirror di biblioteche esistenti. Ci concentriamo sulla conservazione, non sulla facilità di ricerca e download dei libri (accesso) o sulla creazione di una grande comunità di persone che contribuiscono con nuovi libri (approvvigionamento)."
+msgstr "<strong>Mirror</strong> : siamo solo e soltanto un mirror di biblioteche esistenti. Ci concentriamo sulla conservazione, non sulla facilità di ricerca e del download dei libri (accesso) o sulla creazione di una comunità di persone che contribuiscano con nuovi libri (approvvigionamento)."
 
-#, fuzzy
 msgid "blog.introducing.text3"
-msgstr "La prima biblioteca che abbiamo replicato è Z-Library. Questa è una biblioteca popolare (e illegale). Hanno preso la collezione di Library Genesis e l'hanno resa facilmente ricercabile. Inoltre, sono diventati molto efficaci nel sollecitare nuovi contributi di libri, incentivando gli utenti che contribuiscono con vari vantaggi. Attualmente non restituiscono questi nuovi libri a Library Genesis. E a differenza di Library Genesis, non rendono facilmente replicabile la loro collezione, il che impedisce una vasta conservazione. Questo è importante per il loro modello di business, poiché addebitano denaro per accedere alla loro collezione in blocco (più di 10 libri al giorno)."
+msgstr "La prima biblioteca che abbiamo replicato è Z-Library. Si tratta di una biblioteca molto nota (e illegale), che ha acquisito la collezione di Library Genesis e l'ha resa facilmente ricercabile. Inoltre, sono stati molto bravi nel sollecitare i contributi di nuovi libri, incentivando gli utenti che contribuiscono con vari vantaggi. Attualmente, questi nuovi libri non vengono riversati in Library Genesis. E a differenza di Library Genesis, non Z-Library non rende facilmente replicabile la sua collezione, il che impedisce una conservazione a livello più ampio. Questo è importante per il loro modello di business, poiché l'accesso alla collezione in blocco (più di 10 libri al giorno) è a pagamento."
 
-#, fuzzy
 msgid "blog.introducing.text4"
-msgstr "Non facciamo giudizi morali sul far pagare denaro per l'accesso in massa a una collezione di libri illegali. È indubbio che la Z-Library abbia avuto successo nell'espandere l'accesso alla conoscenza e nel procurare più libri. Siamo semplicemente qui per fare la nostra parte: garantire la conservazione a lungo termine di questa collezione privata."
+msgstr "Non esprimiamo giudizi sul far pagare l'accesso in batch a una collezione di libri illegale. È indubbio che Z-Library abbia avuto successo nell'espandere l'accesso alla conoscenza e nel procurarsi più libri. Noi siamo semplicemente qui per fare la nostra parte: garantire la conservazione a lungo termine di questa collezione privata."
 
-#, fuzzy
 msgid "blog.introducing.text5"
-msgstr "Vorremmo invitarvi ad aiutare a preservare e liberare la conoscenza umana scaricando e seminando i nostri torrent. Consultate la pagina del progetto per ulteriori informazioni su come sono organizzati i dati."
+msgstr "Vorremmo invitarti ad aiutare a preservare e liberare la conoscenza umana scaricando ed eseguendo il seeding dei nostri torrent. Consulta la pagina del progetto per ulteriori informazioni su come sono organizzati i dati."
 
-#, fuzzy
 msgid "blog.introducing.text6"
-msgstr "Invitiamo anche molto volentieri a contribuire con le vostre idee su quali collezioni replicare successivamente e su come procedere. Insieme possiamo ottenere molto. Questo è solo un piccolo contributo tra innumerevoli altri. Grazie, per tutto ciò che fate."
+msgstr "Ti invitiamo anche a contribuire con idee su quali collezioni replicare e su come procedere. Insieme possiamo ottenere grandi risultati. Questo è solo un piccolo contributo tra innumerevoli altri. Grazie, per tutto ciò che fai."
 
-#, fuzzy
 msgid "blog.introducing.signature"
-msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>)"
+msgstr "- Anna e il suo team (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.introducing.footnote"
-msgstr "<em>Non colleghiamo i file da questo blog. Trovateli da soli.</em>"
+msgstr "<em>Non inseriamo link ai file in questo blog. Cercali in autonomia.</em>"
 
-#, fuzzy
 msgid "blog.isbndb-dump.title"
-msgstr "Dump di ISBNdb, o Quanti Libri Sono Conservati per Sempre?"
+msgstr "Dump di ISBNdb, ovvero \"Quanti libri sono salvi per sempre?\""
 
-#, fuzzy
 msgid "blog.isbndb-dump.tldr"
-msgstr "Se dovessimo deduplicare correttamente i file delle biblioteche ombra, quale percentuale di tutti i libri del mondo abbiamo conservato?"
+msgstr "Supponendo di deduplicare correttamente i file delle biblioteche ombra, quale percentuale di tutti i libri del mondo avremmo conservato?"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text1"
-msgstr "Con il Pirate Library Mirror (MODIFICA: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>), il nostro obiettivo è prendere tutti i libri del mondo e conservarli per sempre.<sup>1</sup> Tra i nostri torrent di Z-Library e i torrent originali di Library Genesis, abbiamo 11.783.153 file. Ma quanti sono davvero? Se deduplicassimo correttamente quei file, quale percentuale di tutti i libri del mondo abbiamo conservato? Ci piacerebbe davvero avere qualcosa del genere:"
+msgstr "Con il mirror di Pirate Library (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>), il nostro obiettivo è acquisire tutti i libri del mondo e conservarli per sempre.<sup>1</sup> Tra i nostri torrent di Z-Library e i torrent originali di Library Genesis, abbiamo 11.783.153 file. Ma quanti sono davvero? Supponendo di riuscire a deduplicare correttamente quei file, quale percentuale di tutti i libri del mondo avremmo conservato? Ci piacerebbe avere qualcosa di questo genere:"
 
 msgid "blog.isbndb-dump.10%"
 msgstr "10%% of del patrimonio scritto dell'umanità conservato per sempre"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text2"
-msgstr "Per una percentuale, abbiamo bisogno di un denominatore: il numero totale di libri mai pubblicati.<sup>2</sup> Prima della fine di Google Books, un ingegnere del progetto, Leonid Taycher, <a %(booksearch_blogspot)s>ha cercato di stimare</a> questo numero. Ha proposto — con ironia — 129.864.880 (“almeno fino a domenica”). Ha stimato questo numero costruendo un database unificato di tutti i libri del mondo. Per questo, ha riunito diversi Datasets e poi li ha fusi in vari modi."
+msgstr "Per ottenere una percentuale, abbiamo bisogno di un denominatore: il numero totale di libri mai pubblicati.<sup>2</sup> Prima della dismissione di Google Libri, un ingegnere del progetto, Leonid Taycher, <a %(booksearch_blogspot)s>ha cercato di stimare</a> questo numero. Il risultato: 129.864.880 (“almeno fino a domenica”). Ha stimato questo numero costruendo un database unificato di tutti i libri del mondo. Per questo, ha estratto diversi dataset e poi li ha uniti in vari modi."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text3"
-msgstr "Come breve parentesi, c'è un'altra persona che ha tentato di catalogare tutti i libri del mondo: Aaron Swartz, il defunto attivista digitale e co-fondatore di Reddit.<sup>3</sup> Ha <a %(youtube)s>iniziato Open Library</a> con l'obiettivo di “una pagina web per ogni libro mai pubblicato”, combinando dati da molte fonti diverse. Finì per pagare il prezzo più alto per il suo lavoro di preservazione digitale quando fu perseguito per il download massivo di articoli accademici, portandolo al suicidio. Inutile dire che questa è una delle ragioni per cui il nostro gruppo è pseudonimo e perché stiamo facendo molta attenzione. Open Library è ancora gestita eroicamente da persone dell'Internet Archive, continuando l'eredità di Aaron. Torneremo su questo più avanti in questo post."
+msgstr "Tra parentesi, c'è un'altra persona che ha tentato di catalogare tutti i libri del mondo: Aaron Swartz, il defunto attivista digitale e co-fondatore di Reddit.<sup>3</sup> Ha <a %(youtube)s>avviato Open Library</a> con l'obiettivo di ottenere “una pagina web per ogni libro mai pubblicato”, combinando dati da molte fonti diverse. Finì per pagare un prezzo altissimo per il suo lavoro di preservazione digitale, quando fu perseguito per il download massivo di articoli accademici, che lo portò al suicidio. Inutile dire che questa è una delle ragioni per cui il nostro gruppo è anonimo e perché facciamo grandissima attenzione. Open Library è ancora eroicamente gestita da volontari di Internet Archive, che portano avanti l'eredità di Aaron. Torneremo su questo più avanti nel post."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text4"
-msgstr "Nel post sul blog di Google, Taycher descrive alcune delle sfide nel stimare questo numero. Innanzitutto, cosa costituisce un libro? Ci sono alcune possibili definizioni:"
+msgstr "Nel post sul blog di Google, Taycher descrive alcune delle sfide che ha dovuto affrontare per arrivare a questo numero. Innanzitutto, cosa costituisce un libro? Ci sono diverse possibili definizioni:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.maybe.copies"
-msgstr "<strong>Copie fisiche.</strong> Ovviamente questo non è molto utile, poiché sono solo duplicati dello stesso materiale. Sarebbe fantastico se potessimo preservare tutte le annotazioni che le persone fanno nei libri, come i famosi “scarabocchi nei margini” di Fermat. Ma ahimè, questo rimarrà un sogno per gli archivisti."
+msgstr "<strong>Copie fisiche.</strong> Ovviamente non è un criterio molto utile, poiché si tratta di duplicati dello stesso materiale. Sarebbe fantastico se potessimo preservare tutte le annotazioni che le persone fanno sui libri, come i famosi “scarabocchi ai margini” di Fermat. Ma ahimè, questo rimarrà un sogno per gli archivisti."
 
-#, fuzzy
 msgid "blog.isbndb-dump.maybe.works"
-msgstr "<strong>“Opere”.</strong> Ad esempio “Harry Potter e la Camera dei Segreti” come concetto logico, che comprende tutte le versioni, come diverse traduzioni e ristampe. Questa è una definizione piuttosto utile, ma può essere difficile tracciare il confine di ciò che conta. Ad esempio, probabilmente vogliamo preservare diverse traduzioni, anche se le ristampe con solo lievi differenze potrebbero non essere così importanti."
+msgstr "<strong>“Opere”.</strong> Ad esempio “Harry Potter e la Camera dei Segreti” come concetto logico, che comprende tutte le sue versioni, come le diverse traduzioni e le ristampe. Questa è una definizione piuttosto utile, ma può essere difficile tracciarne correttamente i confini. Ad esempio, probabilmente vorremo preservare le diverse traduzioni, anche se le ristampe che presentino solo lievi differenze potrebbero non essere così importanti."
 
-#, fuzzy
 msgid "blog.isbndb-dump.maybe.editions"
-msgstr "<strong>“Edizioni”.</strong> Qui si conta ogni versione unica di un libro. Se qualcosa è diverso, come una copertina diversa o una prefazione diversa, conta come un'edizione diversa."
+msgstr "<strong>“Edizioni”.</strong> Qui si conta ogni versione univoca di un libro. Se qualcosa cambia, inclusa una copertina o una prefazione, il libro rappresenta un'edizione diversa."
 
-#, fuzzy
 msgid "blog.isbndb-dump.maybe.files"
-msgstr "<strong>File.</strong> Quando si lavora con biblioteche ombra come Library Genesis, Sci-Hub o Z-Library, c'è un'ulteriore considerazione. Ci possono essere più scansioni della stessa edizione. E le persone possono creare versioni migliori dei file esistenti, scansionando il testo usando l'OCR o rettificando le pagine che sono state scansionate ad un angolo. Vogliamo contare questi file come una sola edizione, il che richiederebbe buoni metadata o deduplicazione usando misure di somiglianza dei documenti."
+msgstr "<strong>File.</strong> Quando si lavora con biblioteche ombra come Library Genesis, Sci-Hub o Z-Library, c'è un'ulteriore considerazione da fare. Possono esistere più scansioni della stessa edizione. E le persone possono creare versioni migliori dei file esistenti, scansionando il testo con l'OCR o correggendo le pagine che sono state scansionate con un'angolazione sbagliata. L'idea è di conteggiare questi file come un'edizione unica, il che richiede metadati di buona qualità o la deduplicazione usando criteri di somiglianza tra i documenti."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text5"
-msgstr "Le “Edizioni” sembrano la definizione più pratica di cosa siano i “libri”. Comodamente, questa definizione è anche usata per assegnare numeri ISBN unici. Un ISBN, o International Standard Book Number, è comunemente usato per il commercio internazionale, poiché è integrato con il sistema internazionale di codici a barre (“International Article Number”). Se vuoi vendere un libro nei negozi, ha bisogno di un codice a barre, quindi ottieni un ISBN."
+msgstr "Le “edizioni” sembrano la definizione più pratica di cosa siano i “libri”. Inoltre, questa definizione è anche usata per assegnare codici ISBN univoci. Un ISBN, o International Standard Book Number, è comunemente usato per il commercio internazionale, poiché è integrato con il sistema internazionale di codici a barre (“International Article Number”). Se vuoi vendere un libro in negozio, hai bisogno di un codice a barre, e quindi di ottenere un ISBN."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text6"
-msgstr "Il post sul blog di Taycher menziona che mentre gli ISBN sono utili, non sono universali, poiché sono stati adottati solo a metà degli anni settanta, e non ovunque nel mondo. Tuttavia, l'ISBN è probabilmente l'identificatore più ampiamente usato delle edizioni dei libri, quindi è il nostro miglior punto di partenza. Se possiamo trovare tutti gli ISBN nel mondo, otteniamo una lista utile di quali libri devono ancora essere preservati."
+msgstr "Il post sul blog di Taycher cita il fatto che, anche se gli ISBN sono utili, non sono universali, poiché sono stati adottati solo a metà degli anni Settanta, e non ovunque nel mondo. Tuttavia, l'ISBN è probabilmente l'identificatore più ampiamente usato per le edizioni dei libri, quindi è il nostro miglior punto di partenza. Se fossimo in grado trovare tutti gli ISBN nel mondo, otterremmo una lista utile di quali libri devono ancora essere preservati."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text7"
-msgstr "Quindi, dove otteniamo i dati? Ci sono diversi sforzi esistenti che stanno cercando di compilare una lista di tutti i libri del mondo:"
+msgstr "Quindi, dove ottenere i dati? Ci sono diverse iniziative in corso finalizzate a compilare una lista di tutti i libri del mondo:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.effort.google"
-msgstr "<strong>Google.</strong> Dopotutto, hanno fatto questa ricerca per Google Books. Tuttavia, i loro metadata non sono accessibili in massa e piuttosto difficili da estrarre."
+msgstr "<strong>Google.</strong> Dopotutto, hanno fatto questa ricerca per Google Books. Tuttavia, i loro metadati non sono accessibili in massa e lo scraping è piuttosto difficile."
 
-#, fuzzy
 msgid "blog.isbndb-dump.effort.openlib"
-msgstr "<strong>Open Library.</strong> Come menzionato prima, questa è la loro intera missione. Hanno raccolto enormi quantità di dati bibliotecari da biblioteche cooperative e archivi nazionali, e continuano a farlo. Hanno anche bibliotecari volontari e un team tecnico che stanno cercando di deduplicare i record e taggarli con tutti i tipi di metadata. La cosa migliore è che il loro dataset è completamente aperto. Puoi semplicemente <a %(openlibrary)s>scaricarlo</a>."
+msgstr "<strong>Open Library.</strong> Come già detto, questa è la loro missione principale. Hanno raccolto enormi quantità di dati bibliotecari da biblioteche cooperative e archivi nazionali, e continuano a farlo tuttora. Hanno anche bibliotecari volontari e un team tecnico che sta cercando di deduplicare i record e taggarli con tutti i tipi di metadati. La cosa migliore è che il loro dataset è completamente aperto e si può semplicemente <a %(openlibrary)s>scaricare</a>."
 
-#, fuzzy
 msgid "blog.isbndb-dump.effort.worldcat"
-msgstr "<strong>WorldCat.</strong> Questo è un sito web gestito dalla non-profit OCLC, che vende sistemi di gestione bibliotecaria. Aggregano metadata di libri da molte biblioteche e li rendono disponibili attraverso il sito web WorldCat. Tuttavia, fanno anche soldi vendendo questi dati, quindi non sono disponibili per il download in massa. Hanno alcuni dataset più limitati disponibili per il download, in collaborazione con biblioteche specifiche."
+msgstr "<strong>WorldCat.</strong> Questo è un sito web gestito dalla non-profit OCLC, che vende sistemi di gestione bibliotecaria. Aggregano metadati di libri da più biblioteche e li rendono disponibili attraverso il sito web WorldCat. Tuttavia, questi dati sono in vendita, quindi non disponibili per il download di massa. Alcuni dataset più limitati sono disponibili per il download, in collaborazione con biblioteche specifiche."
 
-#, fuzzy
 msgid "blog.isbndb-dump.effort.isbndb"
-msgstr "<strong>ISBNdb.</strong> Questo è l'argomento di questo post sul blog. ISBNdb estrae vari siti web per i metadata dei libri, in particolare i dati sui prezzi, che poi vendono ai librai, in modo che possano prezzare i loro libri in accordo con il resto del mercato. Poiché gli ISBN sono abbastanza universali al giorno d'oggi, hanno effettivamente costruito una “pagina web per ogni libro”."
+msgstr "<strong>ISBNdb.</strong> Questo è l'argomento di questo post: ISBNdb esegue lo scraping di vari siti web per acquisire metadati dei libri, in particolare dati sui prezzi, che poi vendono ai librai, in modo che possano prezzare i loro libri in conformità con il resto del mercato. Poiché gli ISBN oggi sono abbastanza universali, hanno effettivamente creato \"una pagina web per ogni libro\"."
 
-#, fuzzy
 msgid "blog.isbndb-dump.effort.ils"
-msgstr "<strong>Vari sistemi bibliotecari e archivi individuali.</strong> Ci sono biblioteche e archivi che non sono stati indicizzati e aggregati da nessuno di quelli sopra, spesso perché sono sottofinanziati, o per altre ragioni non vogliono condividere i loro dati con Open Library, OCLC, Google, e così via. Molti di questi hanno registri digitali accessibili tramite internet, e spesso non sono molto ben protetti, quindi se vuoi aiutare e divertirti imparando sui sistemi bibliotecari strani, questi sono ottimi punti di partenza."
+msgstr "<strong>Vari sistemi bibliotecari e archivi individuali.</strong> Ci sono biblioteche e archivi che non sono stati indicizzati e aggregati da nessuno dei soggetti citati sopra, spesso perché non hanno fondi a sufficienza, o perché, per altre ragioni, non vogliono condividere i loro dati con Open Library, OCLC, Google, e così via. Molti di questi hanno registri digitali accessibili tramite Internet, e spesso non sono molto ben protetti, quindi se vuoi dare una mano e divertirti imparando a conoscere sistemi bibliotecari alternativi, questi sono ottimi punti di partenza."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text8"
-msgstr "In questo post, siamo felici di annunciare un piccolo rilascio (rispetto ai nostri precedenti rilasci di Z-Library). Abbiamo estratto la maggior parte di ISBNdb e reso i dati disponibili per il torrenting sul sito web del Pirate Library Mirror (EDIT: spostato su <a %(wikipedia_annas_archive)s>Archivio di Anna</a>; non lo collegheremo qui direttamente, basta cercarlo). Si tratta di circa 30,9 milioni di record (20GB come <a %(jsonlines)s>JSON Lines</a>; 4,4GB compressi). Sul loro sito web affermano di avere effettivamente 32,6 milioni di record, quindi potremmo averne persi alcuni, o <em>loro</em> potrebbero aver commesso qualche errore. In ogni caso, per ora non condivideremo esattamente come abbiamo fatto — lasceremo questo come esercizio per il lettore. ;-)"
+msgstr "In questo post, siamo felici di annunciare un piccolo rilascio (rispetto ai nostri precedenti rilasci di Z-Library). Abbiamo eseguito lo scraping della maggior parte di ISBNdb e reso i dati disponibili per il torrenting sul sito web del mirror di Pirate Library (EDIT: spostato nell'<a %(wikipedia_annas_archive)s>Archivio di Anna</a>; non inseriremo qui il link diretto, basta cercarlo). Si tratta di circa 30,9 milioni di record (20GB sotto forma di <a %(jsonlines)s>righe JSON</a>; 4,4GB compressi). Sul loro sito web affermano di avere effettivamente 32,6 milioni di record, quindi potremmo essercene perso qualcuno, o <em>loro</em> potrebbero aver commesso qualche errore. In ogni caso, per ora non spiegheremo esattamente come abbiamo fatto, ma lo lasceremo scoprire a chi ci legge come esercizio. ;-)"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text9"
-msgstr "Quello che condivideremo è un'analisi preliminare, per cercare di avvicinarci a stimare il numero di libri nel mondo. Abbiamo esaminato tre dataset: questo nuovo dataset di ISBNdb, il nostro rilascio originale di metadata che abbiamo estratto dalla biblioteca ombra Z-Library (che include Library Genesis), e il dump di dati di Open Library."
+msgstr "Quella che condivideremo è un'analisi preliminare, per cercare di avvicinarci a una stima del numero di libri esistenti al mondo. Abbiamo esaminato tre dataset: questo nuovo dataset di ISBNdb, il nostro rilascio originale dei metadati estratti dalla biblioteca ombra Z-Library (che include Library Genesis), e il dump di dati di Open Library."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text10"
-msgstr "Iniziamo con alcuni numeri approssimativi:"
+msgstr "Iniziamo da alcune cifre approssimative:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text11"
-msgstr "Sia in Z-Library/Libgen che in Open Library ci sono molti più libri che ISBN unici. Significa che molti di quei libri non hanno ISBN, o i metadata degli ISBN sono semplicemente mancanti? Probabilmente possiamo rispondere a questa domanda con una combinazione di abbinamento automatico basato su altri attributi (titolo, autore, editore, ecc.), integrando più fonti di dati ed estraendo gli ISBN dalle scansioni effettive dei libri stessi (nel caso di Z-Library/Libgen)."
+msgstr "Sia in Z-Library/Libgen che in Open Library ci sono molti più libri che ISBN unici. Significa che molti di quei libri non hanno ISBN, o semplicemente che i metadati degli ISBN mancano? Probabilmente possiamo rispondere a questa domanda con una combinazione di abbinamento automatico basato su altri attributi (titolo, autore, editore, ecc.), integrando più fonti di dati ed estraendo gli ISBN dalle scansioni effettive dei libri stessi (nel caso di Z-Library/Libgen)."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text12"
-msgstr "Quanti di quegli ISBN sono unici? Questo è meglio illustrato con un diagramma di Venn:"
+msgstr "Quanti di quegli ISBN sono univoci? La risposta è illustrata al meglio con un diagramma di Venn:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text13"
 msgstr "Per essere più precisi:"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text14"
-msgstr "Siamo rimasti sorpresi da quanto poco ci sia sovrapposizione! ISBNdb ha un'enorme quantità di ISBN che non compaiono né in Z-Library né in Open Library, e lo stesso vale (in misura minore ma comunque sostanziale) per le altre due. Questo solleva molte nuove domande. Quanto aiuterebbe l'abbinamento automatico nel taggare i libri che non sono stati taggati con ISBN? Ci sarebbero molte corrispondenze e quindi un aumento della sovrapposizione? Inoltre, cosa accadrebbe se introducessimo un quarto o quinto dataset? Quanta sovrapposizione vedremmo allora?"
+msgstr "Siamo rimasti sorpresi da quanto poca sovrapposizione ci sia! ISBNdb ha un'enorme quantità di ISBN che non compaiono né in Z-Library né in Open Library, e lo stesso vale (in misura minore ma comunque rilevante) per le altre due piattaforme. Questo solleva molte nuove domande. Quanto aiuterebbe l'abbinamento automatico nel taggare i libri privi di ISBN? Ci sarebbero molte corrispondenze e quindi un aumento della sovrapposizione? Inoltre, cosa accadrebbe se introducessimo un quarto o quinto dataset? Quanta sovrapposizione vedremmo allora?"
 
-#, fuzzy
 msgid "blog.isbndb-dump.text15"
-msgstr "Questo ci dà un punto di partenza. Ora possiamo esaminare tutti gli ISBN che non erano nel dataset di Z-Library e che non corrispondono nemmeno ai campi titolo/autore. Questo può darci un'idea su come preservare tutti i libri del mondo: prima raschiando internet per scansioni, poi uscendo nella vita reale per scansionare i libri. Quest'ultimo potrebbe persino essere finanziato dal pubblico, o guidato da \"ricompense\" da parte di persone che vorrebbero vedere determinati libri digitalizzati. Tutto ciò è una storia per un altro momento."
+msgstr "Questo ci offre un buon punto di partenza. Ora possiamo esaminare tutti gli ISBN che non erano nel dataset di Z-Library e che non corrispondono nemmeno ai campi titolo/autore. Questo può darci un'idea su come preservare tutti i libri del mondo: prima eseguono lo scraping di Internet alla ricerca di scansioni, poi scansionando i libri veri e propri. Quest'ultima fase potrebbe persino essere finanziata dal pubblico, o basata su \"ricompense\" da parte di persone che vorrebbero vedere digitalizzati determinati libri. Ma è un'altra storia e ne parleremo in un'altra occasione."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text16"
-msgstr "Se vuoi aiutare in qualsiasi modo — ulteriori analisi; raschiare più metadata; trovare più libri; fare OCR dei libri; fare questo per altri domini (ad esempio articoli, audiolibri, film, serie TV, riviste) o persino rendere disponibili alcuni di questi dati per cose come l'addestramento di modelli di linguaggio di grandi dimensioni — per favore contattami (<a %(reddit)s>Reddit</a>)."
+msgstr "Se vuoi aiutare in qualsiasi modo (eseguire ulteriori analisi o lo scraping di più metadati; trovare altri libri; fare l'OCR dei libri; fare la stessa cosa in altri ambiti (ad esempio articoli, audiolibri, film, serie TV, riviste) o persino rendere disponibili alcuni di questi dati per attività come il machine learning o l'addestramento degli LLM, contattaci (<a %(reddit)s>Reddit</a>)."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text17"
-msgstr "Se sei specificamente interessato all'analisi dei dati, stiamo lavorando per rendere i nostri dataset e script disponibili in un formato più facile da usare. Sarebbe fantastico se potessi semplicemente fare un fork di un notebook e iniziare a sperimentare."
+msgstr "Se sei specificamente interessato all'analisi dei dati, stiamo lavorando per rendere i nostri dataset e script disponibili in un formato più facile da usare. Sarebbe fantastico se potessi semplicemente fare un fork di un notebook e iniziare a lavorarci su."
 
-#, fuzzy
 msgid "blog.isbndb-dump.text18"
-msgstr "Infine, se vuoi supportare questo lavoro, per favore considera di fare una donazione. Questa è un'operazione gestita interamente da volontari, e il tuo contributo fa una grande differenza. Ogni piccolo aiuto conta. Per ora accettiamo donazioni in criptovaluta; vedi la pagina delle Donazioni su Archivio di Anna."
+msgstr "Infine, se vuoi supportare il nostro lavoro, valuta la possibilità di una donazione. Questa è un'iniziativa gestita interamente da volontari, e il tuo contributo fa un'enorme differenza. Ogni piccolo aiuto conta. Per ora accettiamo donazioni in criptovaluta; vedi la pagina dedicata alle donazioni sull'Archivio di Anna."
 
-#, fuzzy
 msgid "blog.isbndb-dump.signature"
-msgstr "- Anna e il team (<a %(reddit)s>Reddit</a>)"
+msgstr "- Anna e il suo team (<a %(reddit)s>Reddit</a>)"
 
-#, fuzzy
 msgid "blog.isbndb-dump.fn1"
 msgstr "1. Per una definizione ragionevole di \"per sempre\". ;)"
 
-#, fuzzy
 msgid "blog.isbndb-dump.fn2"
-msgstr "2. Ovviamente, il patrimonio scritto dell'umanità è molto più dei libri, specialmente al giorno d'oggi. Per il bene di questo post e delle nostre recenti pubblicazioni ci stiamo concentrando sui libri, ma i nostri interessi si estendono oltre."
+msgstr "2. Ovviamente, il patrimonio scritto dell'umanità non è costituito solo dai libri, specialmente al giorno d'oggi. Ai fini di questo post e dei nostri rilasci recenti, ci stiamo concentrando sui libri, ma i nostri interessi vanno oltre."
 
-#, fuzzy
 msgid "blog.isbndb-dump.fn3"
-msgstr "3. C'è molto di più che si può dire su Aaron Swartz, ma volevamo solo menzionarlo brevemente, poiché gioca un ruolo fondamentale in questa storia. Col passare del tempo, più persone potrebbero imbattersi nel suo nome per la prima volta, e successivamente esplorare il suo mondo."
+msgstr "3. Ci sarebbe molto di più da dire su Aaron Swartz, ma volevamo solo menzionarlo brevemente, poiché gioca un ruolo fondamentale in questa storia. Col tempo, più persone potrebbero imbattersi nel suo nome e approfondire."
 
-#, fuzzy
 msgid "blog.critical-window.title"
 msgstr "La finestra critica delle biblioteche ombra"
 
-#, fuzzy
 msgid "blog.critical-window.tldr"
-msgstr "Come possiamo affermare di preservare le nostre collezioni in perpetuo, quando stanno già avvicinandosi a 1 PB?"
+msgstr "Come possiamo affermare di preservare le nostre collezioni per sempre, quando sono già vicine a 1 PB in dimensioni?"
 
-#, fuzzy
 msgid "blog.critical-window.links"
 msgstr "<a %(critical_window_chinese)s>Versione cinese 中文版</a>, discuti su <a %(reddit)s>Reddit</a>, <a %(news_ycombinator)s>Hacker News</a>"
 
-#, fuzzy
 msgid "blog.critical-window.text1"
-msgstr "All'Archivio di Anna, ci viene spesso chiesto come possiamo affermare di preservare le nostre collezioni in perpetuo, quando la dimensione totale si sta già avvicinando a 1 Petabyte (1000 TB), e continua a crescere. In questo articolo esamineremo la nostra filosofia, e vedremo perché il prossimo decennio è critico per la nostra missione di preservare la conoscenza e la cultura dell'umanità."
+msgstr "Ci viene spesso chiesto come possiamo affermare di preservare le nostre collezioni in perpetuo, quando la dimensione totale si sta già avvicinando a 1 Petabyte (1000 TB), e continua a crescere. In questo articolo illustreremo la nostra filosofia, e vedremo perché il prossimo decennio è critico per la nostra missione di preservazione della conoscenza e della cultura dell'umanità."
 
-#, fuzzy
 msgid "blog.critical-window.fig1"
-msgstr "La <a %(annas_archive_stats)s>dimensione totale</a> delle nostre collezioni, negli ultimi mesi, suddivisa per numero di seeders di torrent."
+msgstr "La <a %(annas_archive_stats)s>dimensione totale</a> delle nostre collezioni, negli ultimi mesi, suddivisa per numero di seeder di torrent."
 
-#, fuzzy
 msgid "blog.critical-window.priorities"
 msgstr "Priorità"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text1"
-msgstr "Perché ci preoccupiamo così tanto di articoli e libri? Mettiamo da parte la nostra convinzione fondamentale nella preservazione in generale — potremmo scrivere un altro post su questo. Quindi perché articoli e libri specificamente? La risposta è semplice: <strong>densità di informazione</strong>."
+msgstr "Perché ci preoccupiamo così tanto di articoli e libri? Mettiamo da parte la nostra convinzione fondamentale nella preservazione in generale, sulla quale magari scriveremo un altro post. Quindi perché articoli e libri in particolare? La risposta è semplice: <strong>densità delle informazioni</strong>."
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text2"
-msgstr "Per megabyte di archiviazione, il testo scritto conserva la maggior quantità di informazioni rispetto a tutti i media. Mentre ci preoccupiamo sia della conoscenza che della cultura, ci preoccupiamo di più della prima. In generale, troviamo una gerarchia di densità di informazione e importanza della preservazione che appare più o meno così:"
+msgstr "Per megabyte di archiviazione, il testo scritto conserva la maggior quantità di informazioni rispetto a qualsiasi altro media. Conoscenza e cultura ci stanno a cuore, ma soprattutto la prima. In generale, la nostra gerarchia di densità delle informazioni e importanza della preservazione ha più o meno questo aspetto:"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.papers"
 msgstr "Articoli accademici, riviste, rapporti"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.organic"
 msgstr "Dati organici come sequenze di DNA, semi di piante o campioni microbici"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Libri di saggistica"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.code"
 msgstr "Codice software per scienza e ingegneria"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Dati di misurazione come misurazioni scientifiche, dati economici, rapporti aziendali"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "Siti web di scienza e ingegneria, discussioni online"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.nonfiction-other"
-msgstr "Riviste non-fiction, giornali, manuali"
+msgstr "Riviste non di saggistica, giornali, manuali"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.nonfiction-transcripts"
-msgstr "Trascrizioni non-fiction di discorsi, documentari, podcast"
+msgstr "Trascrizioni non di saggistica di discorsi, documentari, podcast"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.leaks"
-msgstr "Dati interni di aziende o governi (fughe di notizie)"
+msgstr "Dati interni di aziende o governi (leak)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.metadata"
-msgstr "Record di metadata in generale (di non-fiction e fiction; di altri media, arte, persone, ecc.; incluse recensioni)"
+msgstr "Record di metadati in generale (saggistica e narrativa; di altri media, arte, persone, ecc.; incluse recensioni)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.geographic"
-msgstr "Dati geografici (ad es. mappe, rilevamenti geologici)"
+msgstr "Dati geografici (ad es. mappe, rilevazioni geologiche)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.transcripts"
 msgstr "Trascrizioni di procedimenti legali o giudiziari"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.fiction"
-msgstr "Versioni fittizie o di intrattenimento di tutto quanto sopra"
+msgstr "Versioni alterrnative o di intrattenimento di tutto quanto sopra"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text3"
-msgstr "La classifica in questo elenco è in qualche modo arbitraria — diversi elementi sono pari o ci sono disaccordi all'interno del nostro team — e probabilmente stiamo dimenticando alcune categorie importanti. Ma questo è approssimativamente come diamo priorità."
+msgstr "La priorità in questo elenco è in qualche modo arbitraria, i membri del nostro team non sono completamente d'accordo al riguardo, e probabilmente stiamo dimenticando alcune categorie importanti. Ma, approssimativamente, è la priorità che seguiamo."
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text4"
-msgstr "Alcuni di questi elementi sono troppo diversi dagli altri per preoccuparci (o sono già gestiti da altre istituzioni), come i dati organici o i dati geografici. Ma la maggior parte degli elementi in questo elenco è effettivamente importante per noi."
+msgstr "Alcuni di questi contenuti sono troppo diversi dagli altri per preoccuparcene (o sono già gestiti da altre istituzioni), come i dati organici o i dati geografici. Ma la maggior parte delle voci in questo elenco sono effettivamente importanti per noi."
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text5"
-msgstr "Un altro grande fattore nella nostra priorità è quanto è a rischio un determinato lavoro. Preferiamo concentrarci su opere che sono:"
+msgstr "Un altro fattore molto importante nella nostra scala di priorità è quanto è a rischio una determinata opera. Preferiamo concentrarci su opere che sono:"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.rarity.rare"
 msgstr "Rare"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.rarity.underfocused"
-msgstr "Unicamente trascurate"
+msgstr "Trascurate in modo specifico"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.rarity.at-risk"
-msgstr "Unicamente a rischio di distruzione (ad es. per guerra, tagli ai finanziamenti, cause legali o persecuzione politica)"
+msgstr "Specificatamente a rischio di distruzione (ad es. a causa di guerre, tagli ai finanziamenti, cause legali o persecuzione politica)"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.text6"
-msgstr "Infine, ci interessa la scala. Abbiamo tempo e denaro limitati, quindi preferiamo passare un mese a salvare 10.000 libri piuttosto che 1.000 libri — se sono ugualmente preziosi e a rischio."
+msgstr "Infine, ci interessa la scala. Abbiamo tempo e denaro limitati, quindi preferiamo passare un mese a salvare 10.000 libri piuttosto che 1.000, a parità di valore e livello di rischio."
 
-#, fuzzy
 msgid "blog.critical-window.shadowlib"
 msgstr "Biblioteche ombra"
 
-#, fuzzy
 msgid "blog.critical-window.shadowlib.text1"
-msgstr "Ci sono molte organizzazioni che hanno missioni simili e priorità simili. In effetti, ci sono biblioteche, archivi, laboratori, musei e altre istituzioni incaricate della conservazione di questo tipo. Molte di queste sono ben finanziate, da governi, individui o aziende. Ma hanno un enorme punto cieco: il sistema legale."
+msgstr "Ci sono molte organizzazioni che hanno missioni e priorità simili. In effetti, esistono biblioteche, archivi, laboratori, musei e altre istituzioni incaricate di attività di conservazione di questo tipo. Molte sono ben finanziate, da governi, individui o aziende. Ma hanno un enorme punto cieco: il sistema legale."
 
-#, fuzzy
 msgid "blog.critical-window.shadowlib.text2"
-msgstr "Qui risiede il ruolo unico delle biblioteche ombra e il motivo per cui esiste l'Archivio di Anna. Possiamo fare cose che altre istituzioni non sono autorizzate a fare. Ora, non è (spesso) che possiamo archiviare materiali che sono illegali da conservare altrove. No, è legale in molti luoghi costruire un archivio con qualsiasi libro, documento, rivista e così via."
+msgstr "Il ruolo unico delle biblioteche ombra e il motivo per cui esiste l'Archivio di Anna è legato a questo: possiamo fare cose che altre istituzioni non sono autorizzate a fare. Non si tratta del fatto che (spesso) possiamo archiviare materiali che sarebbe illegale conservare altrove, perché in molti luoghi è legale costruire un archivio con qualsiasi libro, documento, rivista e così via."
 
 #, fuzzy
 msgid "blog.critical-window.shadowlib.text3"

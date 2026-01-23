@@ -8109,6 +8109,8 @@ def global_string_good_enough_for_best(string):
         return False
     if 'musescore' in string:
         return False
+    if 'ssreader' in string:
+        return False
     return True
 
 UNIFIED_DATA_MERGE_ALL = '___all'

@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
-"PO-Revision-Date: 2026-01-20 07:59+0000\n"
-"Last-Translator: Sara Garcia Ortiz <sarancepdp@gmail.com>\n"
+"PO-Revision-Date: 2026-01-23 14:59+0000\n"
+"Last-Translator: jalea <jalea98@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1560,9 +1560,8 @@ msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por co
 msgid "blog.annas-archive-containers.standard.aacid"
 msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos lanzado es <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no dobles guiones bajos)."
+msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
@@ -1624,9 +1623,8 @@ msgstr "El directorio debe contener archivos de datos para todos los AACs dentro
 msgid "blog.annas-archive-containers.standard.binary.tip"
 msgstr "Se recomienda que estas carpetas sean de un tamaño manejable, por ejemplo, que no superen los 100GB-1TB cada una, aunque esta recomendación puede cambiar con el tiempo."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.torrents"
-msgstr "<strong>Torrents.</strong> Los archivos de metadata y las carpetas de datos binarios pueden agruparse en torrents, con un torrent por archivo de metadata o un torrent por carpeta de datos binarios. Los torrents deben tener el nombre original del archivo/directorio más un sufijo <code>.torrent</code> como su nombre de archivo."
+msgstr "<strong>Torrents.</strong> Los archivos de metadatos y las carpetas de datos binarios pueden agruparse en torrents, con un torrent por archivo de metadatos o un torrent por carpeta de datos binarios. Los torrents deben tener el nombre original del archivo/directorio más un sufijo <code>.torrent</code> como su nombre de archivo."
 
 msgid "blog.annas-archive-containers.example.heading"
 msgstr "Ejemplo"
@@ -1643,9 +1641,8 @@ msgstr "También lanzamos un montón de torrents con carpetas de datos binarios,
 msgid "blog.annas-archive-containers.example.text3"
 msgstr "Al ejecutar <code>zstdcat <span style=\"color: red\">annas_archive_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #fffaa3\">zlib3_records</span>__20230808T014342Z--20230808T023702Z.jsonl.zst</span></code> podemos ver lo que hay dentro:"
 
-#, fuzzy
 msgid "blog.annas-archive-containers.example.text4"
-msgstr "En este caso, es la metadata de un libro según lo reportado por Z-Library. A nivel superior solo tenemos “aacid” y “metadata”, pero no “data_folder”, ya que no hay datos binarios correspondientes. El AACID contiene “22430000” como el ID principal, que podemos ver que se toma de “zlibrary_id”. Podemos esperar que otros AAC en esta colección tengan la misma estructura."
+msgstr "En este caso, son los metadatos de un libro según lo reportado por Z-Library. A nivel superior solo tenemos “aacid” y “metadata”, pero no “data_folder”, ya que no hay datos binarios correspondientes. El AACID contiene “22430000” como el ID primario, que podemos ver que se toma de “zlibrary_id”. Podemos esperar que otros AAC en esta colección tengan la misma estructura."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.example.text5"

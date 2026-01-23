@@ -9748,10 +9748,16 @@ def add_partner_servers(path, modifier, aarecord, additional, temporarily_unavai
     for index in range(len(allthethings.utils.FAST_DOWNLOAD_DOMAINS)):
         additional['fast_partner_urls'].append(((gettext("common.md5.servers.fast_partner", number=len(additional['fast_partner_urls'])+1) + ((' ' + gettext("common.md5.servers.fast_partner.recommended2")) if len(additional['fast_partner_urls']) <= 5 else '')), '/fast_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.no_browser_verification_or_waitlists") if len(additional['fast_partner_urls']) == 0 else ''))
     for index in range(len(allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER)):
-        if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[index]:
-            additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.faster_with_waitlist")))
+        if g.known_mirror_mode:
+            if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[index]:
+                additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), ''))
+            else:
+                pass
         else:
-            additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.slow_no_waitlist")))
+            if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[index]:
+                additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.faster_with_waitlist")))
+            else:
+                additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.slow_no_waitlist")))
     additional['partner_url_paths'].append({ 'path': path, 'targeted_seconds': targeted_seconds })
 
 def max_length_with_word_boundary(sentence, max_len):
@@ -11068,14 +11074,6 @@ def md5_slow_download(md5_input, path_index, domain_index):
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
 
-    if ((request.headers.get('cf-worker') or '') != '') or g.known_mirror_mode:
-        return render_template(
-            "page/partner_download.html",
-            header_active="search",
-            only_official=True,
-            canonical_md5=canonical_md5,
-        )
-
     data_ip = allthethings.utils.canonical_ip_bytes(request.remote_addr)
 
     # We blocked Cloudflare because otherwise VPN users circumvent the CAPTCHA.
@@ -11152,6 +11150,15 @@ def md5_slow_download(md5_input, path_index, domain_index):
                 canonical_md5=canonical_md5,
                 daily_download_count_from_ip=daily_download_count_from_ip,
             )
+    else:
+        if g.known_mirror_mode:
+            return render_template(
+                "page/partner_download.html",
+                header_active="search",
+                only_official=True,
+                canonical_md5=canonical_md5,
+            )
+
 
     # speed = compute_download_speed(path_info['targeted_seconds']*targeted_seconds_multiplier, aarecord['file_unified_data']['filesize_best'], minimum, 10000)
     speed = 10000 # doesn't do anything.

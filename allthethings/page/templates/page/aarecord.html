@@ -338,23 +338,19 @@
     {% if (aarecord.additional.slow_partner_urls | length) > 0 %}
       <div class="mb-4">
         <h3 class="mt-4 mb-1 text-xl font-bold">{{ gettext('page.md5.box.download.header_slow_only') }}</h3>
-        {% if g.known_mirror_mode %}
-          <p>Slow downloads are only available on the primary websites: {% for domain in g.official_domains %}{% if loop.index0 > 0%}, {% endif %}<a target="_blank" href="https://{{ domain }}">{{ domain }}</a>{% endfor %}</p>
-        {% else %}
-          <p class="mb-1">{{ gettext('page.md5.box.download.trusted_partners') }} {{ gettext('page.md5.box.download.slow_faq', a_slow=(' href="/faq#slow"' | safe)) }} {{ gettext("common.md5.servers.browser_verification_unlimited", a_browser=' href="/browser_verification" ' | safe) }}</p>
-          <ul class="list-inside mb-4 ml-1">
-            {% for label, url, extra in aarecord.additional.slow_partner_urls %}
-              {% if label %}
-                <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" {% if (not url.startswith("/")) %}target="_blank"{% endif %} class="js-download-link">{{ label }}</a> {{ extra | safe }}</li>
-              {% else %}
-                <li class="list-disc">{{ extra | safe }}</li>
-              {% endif %}
-            {% endfor %}
-            {% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}
-              <li class="list-disc">{{ gettext('page.md5.box.download.after_downloading') }} <a href="/view" target="_blank">{{ gettext('page.md5.box.download.open_in_our_viewer') }}</a></li>
+        <p class="mb-1">{{ gettext('page.md5.box.download.trusted_partners') }} {{ gettext('page.md5.box.download.slow_faq', a_slow=(' href="/faq#slow"' | safe)) }} {{ gettext("common.md5.servers.browser_verification_unlimited", a_browser=' href="/browser_verification" ' | safe) }}</p>
+        <ul class="list-inside mb-4 ml-1">
+          {% for label, url, extra in aarecord.additional.slow_partner_urls %}
+            {% if label %}
+              <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" {% if (not url.startswith("/")) %}target="_blank"{% endif %} class="js-download-link">{{ label }}</a> {{ extra | safe }}</li>
+            {% else %}
+              <li class="list-disc">{{ extra | safe }}</li>
             {% endif %}
-          </ul>
-        {% endif %}
+          {% endfor %}
+          {% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}
+            <li class="list-disc">{{ gettext('page.md5.box.download.after_downloading') }} <a href="/view" target="_blank">{{ gettext('page.md5.box.download.open_in_our_viewer') }}</a></li>
+          {% endif %}
+        </ul>
       </div>
     {% endif %}
 

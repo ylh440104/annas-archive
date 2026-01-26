@@ -3,8 +3,7 @@ from typing_extensions import ReadOnly
 from typing import TypedDict, Literal, Any
 
 
-# CommentsDict can have various tuple patterns - using Any for flexibility
-type CommentsDict = dict[str, Any]
+type CommentsDict = dict[str, tuple[Literal["before", "after"], str | list[str]]]
 
 
 # ============================================================================
@@ -17,10 +16,7 @@ class FileProblem(TypedDict):
     better_aarecord_id: str
 
 
-# ============================================================================
-# IPFS Info
-# ============================================================================
-IpfsInfo = TypedDict('IpfsInfo', {'ipfs_cid': str, 'from': str})
+IpfsInfo = TypedDict('IpfsInfo', {'ipfs_cid': str, 'from': str}) # must use procedural syntax since "from" is a keyword
 
 
 # ============================================================================

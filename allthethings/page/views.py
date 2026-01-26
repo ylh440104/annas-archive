@@ -2279,7 +2279,7 @@ def lgli_map_descriptions(descriptions: Iterable[dict[str, Any]]) -> LgliDescrip
         normalized_base_field = lgli_normalize_meta_field(descr['meta']['name_en'])
         normalized_base_field_meta = '///' + normalized_base_field
         if normalized_base_field_meta not in descrs_mapped:
-            meta_dict_comments = {
+            meta_dict_comments: CommentsDict = {
                 "link_pattern": ("after", ["Relative links are relative to the Libgen.li domains, e.g. https://libgen.li"]),
             }
             descrs_mapped[normalized_base_field_meta] = {

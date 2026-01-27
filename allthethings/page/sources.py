@@ -1,0 +1,6663 @@
+"""
+Data source fetching functions for various book/record databases.
+This module contains all `get_*_dicts` functions for different data sources.
+"""
+from typing import Iterable, Any, Callable, Literal, cast
+import orjson
+import re
+import isbnlib
+import collections
+import base64
+import hashlib
+import traceback
+import urllib.parse
+import datetime
+import more_itertools
+import natsort
+import fast_langdetect
+import pymysql.cursors
+import xmltodict
+import string
+
+from allthethings.page.types import (
+    FileUnifiedData, Zlib3Row, Zlib3RecordData, Zlib3FileData,
+    BaseBookDict, ZlibBookDict, AacZlib3BookDict,
+    IaRecordDict, OlBookDict, OlEdition, OlWork, LgrsBookDict, LgliFileDict, IsbndbDict, IsbndbBookJson,
+    ScihubDoiDict, OclcDict, AacOclcLibraryBookDict, DuxiuDict, AacUploadBookDict,
+    AacMagzdbBookDict, AacNexusstcBookDict, AacEdsebkBookDict, AacCerlalcBookDict,
+    AacGbooksBookDict, AacGoodreadsBookDict, AacIsbngrpBookDict, AacLibbyBookDict,
+    AacRgbBookDict, AacTrantorBookDict, AacAiritibooksBookDict, AacBloomsburyBookDict,
+    AacChineseArchitectureBookDict, AacHentaiBookDict, AacKulturpassBookDict,
+    AacHathiBookDict, AacHuawenLibraryBookDict, AacPtpressBookDict,
+    AacSciencereadingBookDict, AacShukuiBookDict, AacSklibBookDict,
+    AacTwlibraryBookDict, AacWanfangBookDict, AacZjjdBookDict, AacMotwBookDict,
+    AacCzechOo42hcksBookDict, LgliEdition, AacRecord, AacRecordMetadata,
+    SourceRecordIaMetaOnly, SourceRecordScihubDoi, SourceRecordOl, AacUploadBookDictRaw,
+    MysqlIsbndbIsbns, LgliDescriptionsMapped, CommentsDict, LangDetectResponse,
+    OlJsonFull,
+)
+
+from sqlalchemy.orm import Session
+from allthethings.extensions import engine
+import allthethings.openlibrary_marc.parse
+import allthethings.marc.marc_json
+import allthethings.utils
+
+from allthethings.page.helpers import (
+    ol_languages,
+    normalize_doi,
+    make_temp_anon_zlib_path,
+    make_temp_anon_aac_path,
+    strip_description,
+    get_bcp47_lang_codes,
+    combine_bcp47_lang_codes,
+    add_comments_to_dict,
+    is_string_subsequence,
+    sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode,
+)
+
+zlib_book_dict_comments: CommentsDict = {
+    **allthethings.utils.COMMON_DICT_COMMENTS,
+    "requested_func": ("before", ["This is a file from the Z-Library collection of Anna's Archive.",
+                      "More details at https://annas-archive.li/datasets/zlib",
+                      "The source URL is http://bookszlibb74ugqojhzhg2a63w5i2atv5bqarulgczawnbmsb6s6qead.onion/md5/<md5_reported>",
+                      allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+    "edition_varia_normalized": ("after", ["Anna's Archive version of the 'series', 'volume', 'edition', and 'year' fields; combining them into a single field for display and search."]),
+    "in_libgen": ("after", ["Whether at the time of indexing, the book was also available in Libgen."]),
+    "pilimi_torrent": ("after", ["Which torrent by Anna's Archive (formerly the Pirate Library Mirror or 'pilimi') the file belongs to."]),
+    "filesize_reported": ("after", ["The file size as reported by the Z-Library metadata. Is sometimes different from the actually observed file size of the file, as determined by Anna's Archive."]),
+    "md5_reported": ("after", ["The md5 as reported by the Z-Library metadata. Is sometimes different from the actually observed md5 of the file, as determined by Anna's Archive."]),
+    "unavailable": ("after", ["Set when Anna's Archive was unable to download the book."]),
+    "filesize": ("after", ["The actual filesize as determined by Anna's Archive. Missing for AAC zlib3 records"]),
+    "category_id": ("after", ["Z-Library's own categorization system; currently only present for AAC zlib3 records (and not actually used yet)"]),
+    "file_data_folder": ("after", ["The AAC data folder / torrent that contains this file"]),
+    "record_aacid": ("after", ["The AACID of the corresponding metadata entry in the zlib3_records collection"]),
+    "file_aacid": ("after", ["The AACID of the corresponding metadata entry in the zlib3_files collection (corresponding to the data filename)"]),
+    "cover_url_guess": ("after", ["Anna's Archive best guess of the cover URL, based on the MD5."]),
+    "removed": ("after", ["Whether the file has been removed from Z-Library. We typically don't know the precise reason."]),
+}
+def zlib_add_edition_varia_normalized(zlib_book_dict: ZlibBookDict | AacZlib3BookDict) -> None:
+    edition_varia_normalized = []
+    if len((zlib_book_dict.get('series') or '').strip()) > 0:
+        edition_varia_normalized.append(zlib_book_dict['series'].strip())
+    if len((zlib_book_dict.get('volume') or '').strip()) > 0:
+        edition_varia_normalized.append(zlib_book_dict['volume'].strip())
+    if len((zlib_book_dict.get('edition') or '').strip()) > 0:
+        edition_varia_normalized.append(zlib_book_dict['edition'].strip())
+    if len((zlib_book_dict.get('year') or '').strip()) > 0:
+        edition_varia_normalized.append(zlib_book_dict['year'].strip())
+    zlib_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+def get_zlib_book_dicts(session: Session, key: str, values: list[str]) -> list[ZlibBookDict]:
+    if key not in ['zlibrary_id', 'md5', 'md5_reported']:
+        raise Exception(f"Unexpected 'key' in get_zlib_book_dicts: '{key}'")
+
+    if len(values) == 0:
+        return []
+
+    cursor = allthethings.utils.get_cursor_ping(session)
+    zlib_books = []
+    try:
+        cursor.execute(f'SELECT * FROM zlib_book WHERE `{key}` IN %(values)s', { 'values': values })
+        zlib_books = cursor.fetchall()
+
+        # only fetch isbns if there are any books
+        ids = [str(book['zlibrary_id']) for book in zlib_books]
+
+        if len(ids) > 0:
+            cursor.execute('SELECT * FROM zlib_isbn WHERE zlibrary_id IN %(ids)s', { 'ids': ids })
+            zlib_isbns = cursor.fetchall()
+        else:
+            zlib_isbns = []
+
+        for book in zlib_books:
+            book['isbns'] = book.get('isbns') or []
+
+            for isbn in zlib_isbns:
+                if isbn['zlibrary_id'] == book['zlibrary_id']:
+                    book['isbns'].append(isbn)
+    except Exception as err:
+        print(f"Error in get_zlib_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    zlib_book_dicts: list[ZlibBookDict] = []
+    for zlib_book in zlib_books:
+        zlib_book_dict: ZlibBookDict = {
+            "requested_func": "get_zlib_book_dicts",
+            "requested_key": key,
+            "requested_value": zlib_book[key],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_zlib_book_dicts/{key}/{zlib_book[key]}.json.html",
+            **zlib_book,
+        }
+        zlib_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        zlib_book_dict['file_unified_data']['added_date_unified']["date_zlib_source"] = zlib_book_dict['date_added'].split('T', 1)[0]
+        allthethings.utils.add_identifier_unified(zlib_book_dict['file_unified_data'], 'zlib', zlib_book_dict['zlibrary_id'])
+        if zlib_book_dict['md5'] is not None:
+            allthethings.utils.add_identifier_unified(zlib_book_dict['file_unified_data'], 'md5', zlib_book_dict['md5'])
+        if zlib_book_dict['md5_reported'] is not None:
+            allthethings.utils.add_identifier_unified(zlib_book_dict['file_unified_data'], 'md5', zlib_book_dict['md5_reported'])
+        zlib_book_dicts.append(add_comments_to_dict(zlib_book_dict, zlib_book_dict_comments))
+    return zlib_book_dicts
+
+def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> list[AacZlib3BookDict]:
+    if len(values) == 0:
+        return []
+    if key == 'zlibrary_id':
+        aac_key = 'annas_archive_meta__aacid__zlib3_records.primary_id'
+    elif key == 'md5':
+        aac_key = 'annas_archive_meta__aacid__zlib3_files.md5'
+    elif key == 'md5_reported':
+        aac_key = 'annas_archive_meta__aacid__zlib3_records.md5'
+    else:
+        raise Exception(f"Unexpected 'key' in get_aac_zlib3_book_dicts: '{key}'")
+    aac_zlib3_books = []
+    try:
+        cursor = allthethings.utils.get_cursor_ping(session)
+        cursor.execute(f'SELECT annas_archive_meta__aacid__zlib3_records.byte_offset AS record_byte_offset, annas_archive_meta__aacid__zlib3_records.byte_length AS record_byte_length, annas_archive_meta__aacid__zlib3_files.byte_offset AS file_byte_offset, annas_archive_meta__aacid__zlib3_files.byte_length AS file_byte_length, annas_archive_meta__aacid__zlib3_records.primary_id AS primary_id, {aac_key} AS requested_value FROM annas_archive_meta__aacid__zlib3_records LEFT JOIN annas_archive_meta__aacid__zlib3_files USING (primary_id) WHERE {aac_key} IN %(values)s', { "values": [str(value) for value in values] })
+
+        zlib3_rows: list[Zlib3Row] = []
+        zlib3_records_indexes: list[int] = []
+        zlib3_records_offsets_and_lengths: list[tuple[int, int]] = []
+        zlib3_files_indexes: list[int] = []
+        zlib3_files_offsets_and_lengths: list[tuple[int, int]] = []
+        for row_index, row in enumerate(list(cursor.fetchall())):
+            zlib3_records_indexes.append(row_index)
+            zlib3_records_offsets_and_lengths.append((row['record_byte_offset'], row['record_byte_length']))
+            if row.get('file_byte_offset') is not None:
+                zlib3_files_indexes.append(row_index)
+                zlib3_files_offsets_and_lengths.append((row['file_byte_offset'], row['file_byte_length']))
+            zlib3_rows.append({ "requested_func": "get_aac_zlib3_book_dicts", "requested_key": key, "requested_value": row['requested_value'], "primary_id": row['primary_id']})
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zlib3_records', zlib3_records_offsets_and_lengths)):
+            zlib3_rows[zlib3_records_indexes[index]]['record'] = cast(Zlib3RecordData, orjson.loads(line_bytes))
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zlib3_files', zlib3_files_offsets_and_lengths)):
+            zlib3_rows[zlib3_files_indexes[index]]['file'] = cast(Zlib3FileData, orjson.loads(line_bytes))
+
+        raw_aac_zlib3_books_by_primary_id: dict[str, list[Zlib3Row]] = collections.defaultdict(list)
+        aac_zlib3_books_by_primary_id: dict[str, Zlib3Row] = collections.defaultdict(Zlib3Row)
+        # Merge different iterations of books, so even when a book gets "missing":1 later, we still use old
+        # metadata where available (note: depends on the sorting below).
+        for row in zlib3_rows:
+            raw_aac_zlib3_books_by_primary_id[row['primary_id']].append(row),
+            new_row: Zlib3Row = aac_zlib3_books_by_primary_id[row['primary_id']]
+            new_row['primary_id'] = row['primary_id']
+            if 'file' in row:
+                new_row['file'] = row['file']
+            new_row['record'] = {
+                **(new_row.get('record') or {}),
+                **row['record'],
+                'metadata': {
+                    **((new_row.get('record') or {}).get('metadata') or {}),
+                    **row['record']['metadata'],
+                }
+            }
+        aac_zlib3_books = list(aac_zlib3_books_by_primary_id.values())
+    except Exception as err:
+        print(f"Error in get_aac_zlib3_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    aac_zlib3_book_dicts: list[AacZlib3BookDict] = []
+    for zlib_book in aac_zlib3_books:
+        raw_aac = raw_aac_zlib3_books_by_primary_id[str(zlib_book['record']['metadata']['zlibrary_id'])]
+
+        requested_values = list(set([raw_aac_record['requested_value'] for raw_aac_record in raw_aac]))
+        if len(requested_values) != 1:
+            raise Exception(f"Unexpected len({requested_values=}) != 1")
+
+        aac_zlib3_book_dict: AacZlib3BookDict = {
+            "requested_func": "get_aac_zlib3_book_dicts",
+            "requested_key": key,
+            "requested_value": requested_values[0],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_aac_zlib3_book_dicts/{key}/{requested_values[0]}.json.html",
+            **zlib_book['record']['metadata'],
+        }
+        if 'file' in zlib_book:
+            aac_zlib3_book_dict['md5'] = zlib_book['file']['metadata']['md5']
+            if 'filesize' in zlib_book['file']['metadata']:
+                aac_zlib3_book_dict['filesize'] = zlib_book['file']['metadata']['filesize']
+            aac_zlib3_book_dict['file_aacid'] = zlib_book['file']['aacid']
+            aac_zlib3_book_dict['file_data_folder'] = zlib_book['file']['data_folder']
+        else:
+            aac_zlib3_book_dict['md5'] = cast(str, None) # todo: type
+            aac_zlib3_book_dict['filesize'] = None
+            aac_zlib3_book_dict['file_aacid'] = None
+            aac_zlib3_book_dict['file_data_folder'] = None
+        aac_zlib3_book_dict['record_aacid'] = zlib_book['record']['aacid']
+
+        zlib_deleted_comment = ''
+        if 'annabookinfo' in aac_zlib3_book_dict and len(aac_zlib3_book_dict['annabookinfo']['errors']) == 0:
+            aac_zlib3_book_dict['ipfs_cid'] = aac_zlib3_book_dict['annabookinfo']['response']['ipfs_cid']
+            aac_zlib3_book_dict['ipfs_cid_blake2b'] = aac_zlib3_book_dict['annabookinfo']['response']['ipfs_cid_blake2b']
+            aac_zlib3_book_dict['storage'] = aac_zlib3_book_dict['annabookinfo']['response']['storage']
+            if (aac_zlib3_book_dict['annabookinfo']['response']['identifier'] is not None) and (aac_zlib3_book_dict['annabookinfo']['response']['identifier'] != ''):
+                aac_zlib3_book_dict['isbns'].append(aac_zlib3_book_dict['annabookinfo']['response']['identifier'])
+            zlib_deleted_comment = aac_zlib3_book_dict['annabookinfo']['response']['deleted_comment'].lower()
+
+        zlib_file_unified_data = allthethings.utils.make_file_unified_data()
+        aac_zlib3_book_dict['file_unified_data'] = zlib_file_unified_data
+        zlib_file_unified_data['filesize_best'] = (aac_zlib3_book_dict.get('filesize') or 0)
+        if zlib_file_unified_data['filesize_best'] == 0:
+            zlib_file_unified_data['filesize_best'] = (aac_zlib3_book_dict.get('filesize_reported') or 0)
+        if (aac_zlib3_book_dict.get('filesize') or 0) != 0:
+            allthethings.utils.add_classification_unified(zlib_file_unified_data, 'filesize_bytes', aac_zlib3_book_dict.get('filesize'))
+        if (aac_zlib3_book_dict.get('filesize_reported') or 0) != 0:
+            allthethings.utils.add_classification_unified(zlib_file_unified_data, 'filesize_bytes', aac_zlib3_book_dict.get('filesize_reported'))
+        zlib_file_unified_data['extension_best'] = (aac_zlib3_book_dict.get('extension') or '').strip().lower()
+        zlib_file_unified_data['title_best'] = (aac_zlib3_book_dict.get('title') or '').strip()
+        zlib_file_unified_data['author_best'] = (aac_zlib3_book_dict.get('author') or '').strip()
+        zlib_file_unified_data['publisher_best'] = (aac_zlib3_book_dict.get('publisher') or '').strip()
+        zlib_file_unified_data['year_best'] = (aac_zlib3_book_dict.get('year') or '').strip()
+        if 'description' not in aac_zlib3_book_dict:
+            print(f'WARNING WARNING! missing description in aac_zlib3_book_dict: {aac_zlib3_book_dict=} {zlib_book=}')
+            print('------------------')
+        zlib_file_unified_data['stripped_description_best'] = strip_description(aac_zlib3_book_dict['description'])
+        zlib_file_unified_data['language_codes'] = get_bcp47_lang_codes(aac_zlib3_book_dict['language'] or '')
+        zlib_file_unified_data['added_date_unified']["date_zlib_source"] = aac_zlib3_book_dict['date_added'].split('T', 1)[0]
+        zlib_add_edition_varia_normalized(aac_zlib3_book_dict)
+
+        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'aacid', aac_zlib3_book_dict['record_aacid'])
+        if aac_zlib3_book_dict['file_aacid'] is not None:
+            allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'aacid', aac_zlib3_book_dict['file_aacid'])
+        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'zlib', aac_zlib3_book_dict['zlibrary_id'])
+        if aac_zlib3_book_dict['md5'] is not None:
+            allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'md5', aac_zlib3_book_dict['md5'])
+        if aac_zlib3_book_dict['md5_reported'] is not None:
+            allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'md5', aac_zlib3_book_dict['md5_reported'])
+        allthethings.utils.add_isbns_unified(aac_zlib3_book_dict['file_unified_data'], aac_zlib3_book_dict['isbns'])
+        allthethings.utils.add_isbns_unified(aac_zlib3_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(aac_zlib3_book_dict['description']))
+
+        # WARNING! If we ever use "removed" or "removalReason", make sure to check for anomalies in the data, e.g. "storage":"scimag" seems to always(?) have this set. Example: aacid__zlib3_records__20250120T080203Z__99999998__mXeZmJSgXsu5m9ADXQaNFQ
+
+        if zlib_deleted_comment == '':
+            pass
+        elif zlib_deleted_comment == 'dmca':
+            aac_zlib3_book_dict['file_unified_data']['problems'].append({ 'type': 'zlib_missing', 'descr': '', 'only_if_no_partner_server': True, 'better_aarecord_id': '' })
+        elif zlib_deleted_comment == 'spam':
+            aac_zlib3_book_dict['file_unified_data']['problems'].append({ 'type': 'zlib_spam', 'descr': '', 'only_if_no_partner_server': False, 'better_aarecord_id': '' })
+        elif zlib_deleted_comment == 'bad file':
+            aac_zlib3_book_dict['file_unified_data']['problems'].append({ 'type': 'zlib_bad_file', 'descr': '', 'only_if_no_partner_server': False, 'better_aarecord_id': '' })
+        else:
+            raise Exception(f"Unexpected {zlib_deleted_comment=} for {aac_zlib3_book_dict=}")
+
+        if (aac_zlib3_book_dict.get('ipfs_cid') or '') != '':
+            aac_zlib3_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': aac_zlib3_book_dict['ipfs_cid'], 'from': 'zlib_ipfs_cid' })
+        if (aac_zlib3_book_dict.get('ipfs_cid_blake2b') or '') != '':
+            aac_zlib3_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': aac_zlib3_book_dict['ipfs_cid_blake2b'], 'from': 'zlib_ipfs_cid_blake2b' })
+
+        category_name = None
+        if aac_zlib3_book_dict['category_id'] != '':
+            if aac_zlib3_book_dict['category_id'] not in allthethings.utils.ZLIB_CATEGORIES_NAME_BY_ID:
+                # There are quite a few "hidden categories", so don't print this for now.
+                # print(f"Warning: {aac_zlib3_book_dict['category_id']=} not in ZLIB_CATEGORIES_NAME_BY_ID for {aac_zlib3_book_dict=}")
+                pass
+            else:
+                allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'zlib_category_id', aac_zlib3_book_dict['category_id'])
+                category_name = allthethings.utils.ZLIB_CATEGORIES_NAME_BY_ID[aac_zlib3_book_dict['category_id']]
+                allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'zlib_category_name', category_name)
+
+                # Top-level categories don't have a type, so it's possible for this to be false.
+                if aac_zlib3_book_dict['category_id'] in allthethings.utils.ZLIB_CATEGORIES_TYPE_BY_ID:
+                    category_type = allthethings.utils.ZLIB_CATEGORIES_TYPE_BY_ID[aac_zlib3_book_dict['category_id']]
+                    if category_type not in ['non-fiction', 'fiction']:
+                        raise Exception(f"Unexpected {category_type=} for {aac_zlib3_book_dict=}")
+                    if category_type == 'non-fiction':
+                        aac_zlib3_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+                    else:
+                        aac_zlib3_book_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+
+        filepath_prefix = 'zlib'
+        # NOTE(zlibzh): Keep in sync with other zlibzh logic
+        if (aac_zlib3_book_dict.get('storage') or '') == 'chinese':
+            filepath_prefix = 'zlibzh'
+        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath(filepath_prefix, '/'.join([s for s in [
+            'no-category' if category_name is None else category_name,
+            aac_zlib3_book_dict['file_unified_data']['author_best'],
+            aac_zlib3_book_dict['file_unified_data']['title_best'] + '_' + str(aac_zlib3_book_dict['zlibrary_id']) + '.' + aac_zlib3_book_dict['file_unified_data']['extension_best'],
+        ] if s])).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+
+        aac_zlib3_book_dict['raw_aac'] = raw_aac
+
+        aac_zlib3_book_dicts.append(add_comments_to_dict(aac_zlib3_book_dict, zlib_book_dict_comments))
+    return aac_zlib3_book_dicts
+
+def extract_list_from_ia_json_field(ia_record_dict: IaRecordDict, key: str) -> list[str]:
+    val = ia_record_dict['json'].get('metadata', {}).get(key, [])
+    if isinstance(val, str):
+        return [val]
+    return val
+
+def get_ia_record_dicts(session: Session, key: str, values: list[str]) -> list[IaRecordDict]:
+    if len(values) == 0:
+        return []
+
+    seen_ia_ids = set()
+    ia_entries = []
+    ia_entries2 = []
+    cursor = allthethings.utils.get_cursor_ping(session)
+    try:
+        base_query1a = 'SELECT m.*, f.*, ia2f.*'
+        base_query1b = ('FROM aa_ia_2023_06_metadata m '
+                          'LEFT JOIN aa_ia_2023_06_files f USING(ia_id) '
+                          'LEFT JOIN annas_archive_meta__aacid__ia2_acsmpdf_files ia2f ON m.ia_id = ia2f.primary_id ')
+        base_query2a = 'SELECT ia2r.*, f.*, ia2f.*'
+        base_query2b = ('FROM annas_archive_meta__aacid__ia2_records ia2r '
+                           'LEFT JOIN aa_ia_2023_06_files f ON f.ia_id = ia2r.primary_id '
+                           'LEFT JOIN annas_archive_meta__aacid__ia2_acsmpdf_files ia2f USING (primary_id) ')
+        column_count_query1 = [4, 4, 5, 1] # aa_ia_2023_06_metadata, aa_ia_2023_06_files, annas_archive_meta__aacid__ia2_acsmpdf_files, requested_value
+        column_count_query2 = [5, 4, 5, 1] # annas_archive_meta__aacid__ia2_records, aa_ia_2023_06_files, annas_archive_meta__aacid__ia2_acsmpdf_files, requested_value
+
+        if key == 'md5':
+            # TODO: we should also consider matching on libgen_md5, but we used to do that before and it had bad SQL performance,
+            # when combined in a single query, so we'd have to split it up.
+            # TODO: We get extra records this way, because we might include files from both AaIa202306Files and
+            # Ia2AcsmpdfFiles if they both exist. It might be better to split this up here so we don't have to filter later.
+
+            cursor.execute(base_query1a + ', f.md5 AS requested_value ' + base_query1b + 'WHERE f.md5 IN %(values)s', { 'values': values })
+            ia_entries = list(cursor.fetchall())
+
+            cursor.execute(base_query1a + ', ia2f.md5 AS requested_value ' + base_query1b + 'WHERE ia2f.md5 IN %(values)s', { 'values': values })
+            ia_entries += list(cursor.fetchall())
+
+            cursor.execute(base_query2a + ', f.md5 AS requested_value ' + base_query2b + 'WHERE f.md5 IN %(values)s', { 'values': values })
+            ia_entries2 = list(cursor.fetchall())
+
+            cursor.execute(base_query2a + ', ia2f.md5 AS requested_value ' + base_query2b + 'WHERE ia2f.md5 IN %(values)s', { 'values': values })
+            ia_entries2 += list(cursor.fetchall())
+
+            ia_entries = allthethings.utils.split_columns(ia_entries, column_count_query1)
+            ia_entries2 = allthethings.utils.split_columns(ia_entries2, column_count_query2)
+        elif key == 'ia_id':
+            cursor.execute(base_query1a + f', m.`{key}` AS requested_value ' + base_query1b + f'WHERE m.`{key}` IN %(values)s', { 'values': values })
+            ia_entries = allthethings.utils.split_columns(list(cursor.fetchall()), column_count_query1)
+
+            ia2r_key_column = key.replace('ia_id', 'primary_id')
+            cursor.execute(base_query2a + f', ia2r.`{ia2r_key_column}` AS requested_value ' + base_query2b + f'WHERE ia2r.`{ia2r_key_column}` IN %(values)s', { 'values': values })
+            ia_entries2 = allthethings.utils.split_columns(list(cursor.fetchall()), column_count_query2)
+        else:
+            raise Exception(f"Unexpected 'key' in get_ia_record_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_ia_record_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    ia_entries_combined = []
+    ia2_records_indexes = []
+    ia2_records_offsets_and_lengths = []
+    ia2_acsmpdf_files_indexes = []
+    ia2_acsmpdf_files_offsets_and_lengths = []
+    # Prioritize ia_entries2 first, because their records are newer. This order matters
+    # futher below.
+    for ia_record_dict, ia_file_dict, ia2_acsmpdf_file_dict, requested_value_dict in ia_entries2 + ia_entries:
+        # There are some rare cases where ia_file AND ia2_acsmpdf_file are set, so make
+        # sure we create an entry for each.
+        # TODO: We get extra records this way, because we might include files from both AaIa202306Files and
+        # Ia2AcsmpdfFiles if they both exist. It might be better to split this up here so we don't have to filter later.
+        if ia_file_dict is not None:
+            if ia_record_dict.get('byte_offset') is not None:
+                ia2_records_indexes.append(len(ia_entries_combined))
+                ia2_records_offsets_and_lengths.append((ia_record_dict['byte_offset'], ia_record_dict['byte_length']))
+            ia_entries_combined.append([ia_record_dict, ia_file_dict, None, requested_value_dict['requested_value']])
+        if ia2_acsmpdf_file_dict is not None:
+            if ia_record_dict.get('byte_offset') is not None:
+                ia2_records_indexes.append(len(ia_entries_combined))
+                ia2_records_offsets_and_lengths.append((ia_record_dict['byte_offset'], ia_record_dict['byte_length']))
+            ia2_acsmpdf_files_indexes.append(len(ia_entries_combined))
+            ia2_acsmpdf_files_offsets_and_lengths.append((ia2_acsmpdf_file_dict['byte_offset'], ia2_acsmpdf_file_dict['byte_length']))
+            ia_entries_combined.append([ia_record_dict, None, ia2_acsmpdf_file_dict, requested_value_dict['requested_value']])
+        if ia_file_dict is None and ia2_acsmpdf_file_dict is None:
+            if ia_record_dict.get('byte_offset') is not None:
+                ia2_records_indexes.append(len(ia_entries_combined))
+                ia2_records_offsets_and_lengths.append((ia_record_dict['byte_offset'], ia_record_dict['byte_length']))
+            ia_entries_combined.append([ia_record_dict, None, None, requested_value_dict['requested_value']])
+
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'ia2_records', ia2_records_offsets_and_lengths)):
+        ia_entries_combined[ia2_records_indexes[index]][0] = orjson.loads(line_bytes)
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'ia2_acsmpdf_files', ia2_acsmpdf_files_offsets_and_lengths)):
+        ia_entries_combined[ia2_acsmpdf_files_indexes[index]][2] = orjson.loads(line_bytes)
+
+    # print(f"{ia_entries_combined=}")
+    # print(orjson.dumps(ia_entries_combined, option=orjson.OPT_INDENT_2 | orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8'))
+
+    ia_record_dicts: list[IaRecordDict] = []
+    for ia_record_dict, ia_file_dict, ia2_acsmpdf_file_dict, requested_value in ia_entries_combined:
+        if 'aacid' in ia_record_dict:
+            # Convert from AAC.
+            ia_record_dict: IaRecordDict = {
+                "requested_func": "get_ia_record_dicts",
+                "requested_key": key,
+                "requested_value": requested_value,
+                "canonical_record_url": "TODO:ALL_META_RECORDS",
+                "debug_url": f"/db/source_record/get_ia_record_dicts/{key}/{requested_value}.json.html",
+                "ia_id": ia_record_dict["metadata"]["ia_id"],
+                "aacid": ia_record_dict["aacid"],
+                # "has_thumb" # We'd need to look at both ia_entries2 and ia_entries to get this, but not worth it.
+                "libgen_md5": None,
+                "json": ia_record_dict["metadata"]['metadata_json'],
+            }
+            for external_id in extract_list_from_ia_json_field(ia_record_dict, 'external-identifier'):
+                if 'urn:libgen:' in external_id:
+                    ia_record_dict['libgen_md5'] = external_id.split('/')[-1]
+                    break
+        else:
+            ia_record_dict: IaRecordDict = {
+                "requested_func": "get_ia_record_dicts",
+                "requested_key": key,
+                "requested_value": requested_value,
+                "canonical_record_url": "TODO:ALL_META_RECORDS",
+                "debug_url": f"/db/source_record/get_ia_record_dicts/{key}/{requested_value}.json.html",
+                "ia_id": ia_record_dict["ia_id"],
+                # "has_thumb": ia_record_dict["has_thumb"],
+                "libgen_md5": ia_record_dict["libgen_md5"],
+                "json": orjson.loads(ia_record_dict["json"]),
+            }
+
+        # TODO: When querying by ia_id we can match multiple files. For now we just pick the first one.
+        if key == 'ia_id':
+            if ia_record_dict['ia_id'] in seen_ia_ids:
+                continue
+            seen_ia_ids.add(ia_record_dict['ia_id'])
+
+        ia_record_dict['aa_ia_file'] = None
+        added_date_unified_file = {}
+        if ia_record_dict['libgen_md5'] is None: # If there's a Libgen MD5, then we do NOT serve our IA file.
+            if ia_file_dict is not None:
+                ia_record_dict['aa_ia_file'] = ia_file_dict
+                ia_file_dict['extension'] = 'pdf'
+                added_date_unified_file = { "date_ia_file_scrape": "2023-06-28" }
+            elif ia2_acsmpdf_file_dict is not None:
+                ia_record_dict['aa_ia_file'] = {
+                    'md5': ia2_acsmpdf_file_dict['metadata']['md5'].lower(),
+                    'type': 'ia2_acsmpdf',
+                    'filesize': ia2_acsmpdf_file_dict['metadata']['filesize'],
+                    'ia_id': ia2_acsmpdf_file_dict['metadata']['ia_id'],
+                    'extension': 'pdf',
+                    'aacid': ia2_acsmpdf_file_dict['aacid'],
+                    'data_folder': ia2_acsmpdf_file_dict['data_folder'],
+                }
+                added_date_unified_file = { "date_ia_file_scrape": datetime.datetime.strptime(ia2_acsmpdf_file_dict['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0] }
+
+        # TODO: It might be nice to filter this earlier?
+        if key == 'md5':
+            if ia_record_dict['aa_ia_file'] is None or ia_record_dict['aa_ia_file']['md5'] not in values:
+                continue
+
+        ia_collections = ((ia_record_dict['json'].get('metadata') or {}).get('collection') or [])
+
+        ia_record_dict['aa_ia_derived'] = {}
+        ia_record_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        ia_record_dict['aa_ia_derived']['printdisabled_only'] = 'inlibrary' not in ia_collections
+        ia_record_dict['file_unified_data']['extension_best'] = (ia_record_dict['aa_ia_file']['extension'] or '').lower() if ia_record_dict['aa_ia_file'] is not None else ''
+        ia_record_dict['file_unified_data']['filesize_best'] = (ia_record_dict['aa_ia_file']['filesize'] or 0) if ia_record_dict['aa_ia_file'] is not None else 0
+        if ia_record_dict['aa_ia_file'] is not None:
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ia', ia_record_dict['ia_id'] + '.pdf').encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+        ia_record_dict['file_unified_data']['cover_url_best'] = f"https://archive.org/download/{ia_record_dict['ia_id']}/__ia_thumb.jpg"
+        ia_record_dict['file_unified_data']['title_best'] = (' '.join(extract_list_from_ia_json_field(ia_record_dict, 'title'))).replace(' : ', ': ')
+        ia_record_dict['file_unified_data']['author_best'] = ('; '.join(extract_list_from_ia_json_field(ia_record_dict, 'creator') + extract_list_from_ia_json_field(ia_record_dict, 'associated-names'))).replace(' : ', ': ')
+        ia_record_dict['file_unified_data']['publisher_best'] = ('; '.join(extract_list_from_ia_json_field(ia_record_dict, 'publisher'))).replace(' : ', ': ')
+        ia_record_dict['file_unified_data']['comments_multiple'] = [strip_description(comment) for comment in extract_list_from_ia_json_field(ia_record_dict, 'notes') + extract_list_from_ia_json_field(ia_record_dict, 'comment') + extract_list_from_ia_json_field(ia_record_dict, 'curation')]
+        ia_record_dict['aa_ia_derived']['subjects'] = '\n\n'.join(extract_list_from_ia_json_field(ia_record_dict, 'subject') + extract_list_from_ia_json_field(ia_record_dict, 'level_subject'))
+        ia_record_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(extract_list_from_ia_json_field(ia_record_dict, 'description') + extract_list_from_ia_json_field(ia_record_dict, 'references')))
+        ia_record_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang) for lang in (extract_list_from_ia_json_field(ia_record_dict, 'language') + [script_type for script_type, confidence in zip(extract_list_from_ia_json_field(ia_record_dict, 'ocr_detected_script'), extract_list_from_ia_json_field(ia_record_dict, 'ocr_detected_script_conf')) if script_type.lower() != 'latin' and float(confidence) > 0.7] + [lang for lang, confidence in zip(extract_list_from_ia_json_field(ia_record_dict, 'ocr_detected_lang'), extract_list_from_ia_json_field(ia_record_dict, 'ocr_detected_lang_conf')) if float(confidence) > 0.7])])
+        ia_record_dict['aa_ia_derived']['all_dates'] = list(dict.fromkeys(extract_list_from_ia_json_field(ia_record_dict, 'year') + extract_list_from_ia_json_field(ia_record_dict, 'date') + extract_list_from_ia_json_field(ia_record_dict, 'range')))
+        ia_record_dict['aa_ia_derived']['longest_date_field'] = max([''] + ia_record_dict['aa_ia_derived']['all_dates'])
+        ia_record_dict['file_unified_data']['year_best'] = ''
+        for date in ([ia_record_dict['aa_ia_derived']['longest_date_field']] + ia_record_dict['aa_ia_derived']['all_dates']):
+            potential_year = re.search(r"(\d\d\d\d)", date)
+            if potential_year is not None:
+                ia_record_dict['file_unified_data']['year_best'] = potential_year[0]
+                break
+
+        if (ia_record_dict['file_unified_data']['filesize_best'] == 0) and (len(ia_record_dict['json']['aa_shorter_files']) > 0):
+            ia_record_dict['file_unified_data']['filesize_additional'].append(max(int(file.get('size') or '0') for file in ia_record_dict['json']['aa_shorter_files']))
+
+        publicdate = extract_list_from_ia_json_field(ia_record_dict, 'publicdate')
+        if len(publicdate) > 0:
+            if publicdate[0].encode('ascii', 'ignore').decode() != publicdate[0]:
+                print(f"Warning: {publicdate[0]=} is not ASCII; skipping!")
+            else:
+                added_date_unified_file["date_ia_source"] = datetime.datetime.strptime(publicdate[0], "%Y-%m-%d %H:%M:%S").isoformat().split('T', 1)[0]
+
+        ia_record_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+        if ia_record_dict['ia_id'].split('_', 1)[0] in ['sim', 'per'] or extract_list_from_ia_json_field(ia_record_dict, 'pub_type') in ["Government Documents", "Historical Journals", "Law Journals", "Magazine", "Magazines", "Newspaper", "Scholarly Journals", "Trade Journals"]:
+            ia_record_dict['file_unified_data']['content_type_best'] = 'magazine'
+
+        ia_record_dict['file_unified_data']['edition_varia_best'] = ', '.join([
+            *extract_list_from_ia_json_field(ia_record_dict, 'series'),
+            *extract_list_from_ia_json_field(ia_record_dict, 'series_name'),
+            *[f"ISSN {issn}" for issn in extract_list_from_ia_json_field(ia_record_dict, 'issn')],
+            *[f"Volume {volume}" for volume in extract_list_from_ia_json_field(ia_record_dict, 'volume')],
+            *[f"Issue {issue}" for issue in extract_list_from_ia_json_field(ia_record_dict, 'issue')],
+            *extract_list_from_ia_json_field(ia_record_dict, 'edition'),
+            *extract_list_from_ia_json_field(ia_record_dict, 'city'),
+            ia_record_dict['aa_ia_derived']['longest_date_field']
+        ])
+
+        if ia_record_dict.get('aacid') is not None:
+            added_date_unified_file["date_ia_record_scrape"] = datetime.datetime.strptime(ia_record_dict['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+        else:
+            added_date_unified_file["date_ia_record_scrape"] = '2023-06-28'
+        ia_record_dict['file_unified_data']['added_date_unified'] = added_date_unified_file
+
+        allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'ocaid', ia_record_dict['ia_id'])
+        if ia_record_dict.get('aacid') is not None:
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'aacid', ia_record_dict['aacid'])
+        if ia_record_dict['libgen_md5'] is not None:
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'md5', ia_record_dict['libgen_md5'])
+        if ia_record_dict['aa_ia_file'] is not None:
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'md5', ia_record_dict['aa_ia_file']['md5'])
+            if ia_record_dict['aa_ia_file'].get('aacid') is not None:
+                allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'aacid', ia_record_dict['aa_ia_file']['aacid'])
+        for item in (extract_list_from_ia_json_field(ia_record_dict, 'openlibrary_edition') + extract_list_from_ia_json_field(ia_record_dict, 'openlibrary_work')):
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'ol', item)
+        for item in extract_list_from_ia_json_field(ia_record_dict, 'item'):
+            allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'lccn', item)
+        for item in ia_collections:
+            allthethings.utils.add_classification_unified(ia_record_dict['file_unified_data'], 'ia_collection', item)
+        for item in extract_list_from_ia_json_field(ia_record_dict, 'issn'):
+            allthethings.utils.add_issn_unified(ia_record_dict['file_unified_data'], item)
+
+        for urn in extract_list_from_ia_json_field(ia_record_dict, 'external-identifier'):
+            if urn.startswith('urn:oclc:record:'):
+                allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'oclc', urn[len('urn:oclc:record:'):])
+            elif urn.startswith('urn:oclc:'):
+                allthethings.utils.add_identifier_unified(ia_record_dict['file_unified_data'], 'oclc', urn[len('urn:oclc:'):])
+
+        # Items in this collection have an insane number of ISBNs, unclear what for exactly. E.g. https://archive.org/details/240524-CL-aa
+        if 'specialproject_exclude_list' not in ia_collections:
+            isbns = extract_list_from_ia_json_field(ia_record_dict, 'isbn')
+            for urn in extract_list_from_ia_json_field(ia_record_dict, 'external-identifier'):
+                if urn.startswith('urn:isbn:'):
+                    isbns.append(urn[len('urn:isbn:'):])
+            allthethings.utils.add_isbns_unified(ia_record_dict['file_unified_data'], isbns)
+            allthethings.utils.add_isbns_unified(ia_record_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([ia_record_dict['ia_id'], ia_record_dict['file_unified_data']['title_best'], ia_record_dict['file_unified_data']['stripped_description_best']] + ia_record_dict['file_unified_data']['comments_multiple'])))
+
+        # Clear out title if it only contains the ISBN, but only *after* extracting ISBN from it.
+        if ia_record_dict['file_unified_data']['title_best'].strip().lower() == ia_record_dict['ia_id'].strip().lower():
+            ia_record_dict['file_unified_data']['title_best'] = ''
+        condensed_title = ia_record_dict['file_unified_data']['title_best'].strip().lower().replace(' ', '').replace('_', '')
+        if condensed_title.startswith('isbn') or condensed_title.startswith('bookisbn'):
+            ia_record_dict['file_unified_data']['title_best'] = ''
+
+        # TODO: add "reviews" array info as comments.
+
+        aa_ia_derived_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "ia_id": ("before", ["This is an IA record, augmented by Anna's Archive.",
+                              "More details at https://annas-archive.li/datasets/ia",
+                              "A lot of these fields are explained at https://archive.org/developers/metadata-schema/index.html",
+                              allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "cover_url": ("before", "Constructed directly from ia_id."),
+            "author": ("after", "From `metadata.creator` and `metadata.associated-names`."),
+            "comments_multiple": ("after", "From `metadata.notes`, `metadata.comment`, and `metadata.curation`."),
+            "subjects": ("after", "From `metadata.subject` and `metadata.level_subject`."),
+            "stripped_description_and_references": ("after", "From `metadata.description` and `metadata.references`, stripped from HTML tags."),
+            "all_dates": ("after", "All potential dates, combined from `metadata.year`, `metadata.date`, and `metadata.range`."),
+            "longest_date_field": ("after", "The longest field in `all_dates`."),
+            "year": ("after", "Found by applying a \\d{4} regex to `longest_date_field`."),
+            "content_type_best": ("after", "Magazines determined by ia_id prefix (like 'sim_' and 'per_') and `metadata.pub_type` field."),
+            "edition_varia_normalized": ("after", "From `metadata.series`, `metadata.series_name`, `metadata.volume`, `metadata.issue`, `metadata.edition`, `metadata.city`, and `longest_date_field`."),
+        }
+        ia_record_dict['aa_ia_derived'] = add_comments_to_dict(ia_record_dict['aa_ia_derived'], aa_ia_derived_comments)
+
+
+        ia_record_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is an IA record, augmented by Anna's Archive.",
+                              "More details at https://annas-archive.li/datasets/ia",
+                              "A lot of these fields are explained at https://archive.org/developers/metadata-schema/index.html",
+                              allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "libgen_md5": ("after", "If the metadata refers to a Libgen MD5 from which IA imported, it will be filled in here."),
+            # "has_thumb": ("after", "Whether Anna's Archive has stored a thumbnail (scraped from __ia_thumb.jpg)."),
+            "json": ("before", ["The original metadata JSON, scraped from https://archive.org/metadata/<ia_id>.",
+                               "We did strip out the full file list, since it's a bit long, and replaced it with a shorter `aa_shorter_files`."]),
+            "aa_ia_file": ("before", "File metadata, if we have it."),
+            "aa_ia_derived": ("before", "Derived metadata."),
+        }
+        ia_record_dicts.append(add_comments_to_dict(ia_record_dict, ia_record_dict_comments))
+
+    return ia_record_dicts
+
+def extract_ol_str_field(field: Any) -> str:
+    if field is None:
+        return ""
+    if type(field) in [str, float, int]:
+        return field
+    return str(field.get('value')) or ""
+
+def extract_ol_author_field(field: Any) -> str:
+    if type(field) is str:
+        return field
+    elif 'author' in field:
+        if type(field['author']) is str:
+            return field['author']
+        elif 'key' in field['author']:
+            return field['author']['key']
+    elif 'key' in field:
+        return field['key']
+    return ""
+
+def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
+    file_unified_data = allthethings.utils.make_file_unified_data()
+    allthethings.utils.init_identifiers_and_classification_unified(ol_book_dict['edition'])
+    allthethings.utils.add_isbns_unified(ol_book_dict['edition'], (ol_book_dict['edition']['json'].get('isbn_10') or []) + (ol_book_dict['edition']['json'].get('isbn_13') or []))
+    for item in (ol_book_dict['edition']['json'].get('links') or []):
+        title = (item.get('title') or '').strip()
+        link = f"{item['url']}###{title}" if title != '' else item['url']
+        if len(link.encode()) < allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len('link:') - 5:
+            allthethings.utils.add_identifier_unified(ol_book_dict['edition'], 'link', link)
+    for item in (ol_book_dict['edition']['json'].get('lc_classifications') or []):
+        # https://openlibrary.org/books/OL52784454M
+        if len(item) > 50:
+            continue
+        allthethings.utils.add_classification_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['lc_classifications'], item)
+    for item in (ol_book_dict['edition']['json'].get('dewey_decimal_class') or []):
+        allthethings.utils.add_classification_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['dewey_decimal_class'], item)
+    for item in (ol_book_dict['edition']['json'].get('dewey_number') or []):
+        allthethings.utils.add_classification_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['dewey_number'], item)
+    for classification_type, items in (ol_book_dict['edition']['json'].get('classifications') or {}).items():
+        if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
+            # Sometimes identifiers are incorrectly in the classifications list
+            for item in items:
+                allthethings.utils.add_identifier_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING[classification_type], item)
+            continue
+        if classification_type not in allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING:
+            # TODO: Do a scrape / review of all classification types in OL.
+            print(f"Warning: missing classification_type: {classification_type}")
+            continue
+        for item in items:
+            allthethings.utils.add_classification_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING[classification_type], item)
+    if ol_book_dict['work']:
+        allthethings.utils.init_identifiers_and_classification_unified(ol_book_dict['work'])
+        allthethings.utils.add_identifier_unified(ol_book_dict['work'], 'ol', ol_book_dict['work']['ol_key'].replace('/works/', ''))
+        for item in (ol_book_dict['work']['json'].get('lc_classifications') or []):
+            allthethings.utils.add_classification_unified(ol_book_dict['work'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['lc_classifications'], item)
+        for item in (ol_book_dict['work']['json'].get('dewey_decimal_class') or []):
+            allthethings.utils.add_classification_unified(ol_book_dict['work'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['dewey_decimal_class'], item)
+        for item in (ol_book_dict['work']['json'].get('dewey_number') or []):
+            allthethings.utils.add_classification_unified(ol_book_dict['work'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING['dewey_number'], item)
+        for classification_type, items in (ol_book_dict['work']['json'].get('classifications') or {}).items():
+            if classification_type == 'annas_archive':
+                print(f"Warning: annas_archive field mistakenly put in 'classifications' on work {ol_book_dict['work']['ol_key']=}")
+            if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
+                # Sometimes identifiers are incorrectly in the classifications list
+                for item in items:
+                    allthethings.utils.add_identifier_unified(ol_book_dict['work'], allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING[classification_type], item)
+                continue
+            if classification_type not in allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING:
+                # TODO: Do a scrape / review of all classification types in OL.
+                print(f"Warning: missing classification_type: {classification_type}")
+                continue
+            for item in items:
+                allthethings.utils.add_classification_unified(ol_book_dict['work'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING[classification_type], item)
+    for item in (ol_book_dict['edition']['json'].get('lccn') or []):
+        if item is not None:
+            # For some reason there's a bunch of nulls in the raw data here.
+            allthethings.utils.add_identifier_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING['lccn'], item)
+    for item in (ol_book_dict['edition']['json'].get('oclc_numbers') or []):
+        allthethings.utils.add_identifier_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING['oclc_numbers'], item)
+    if 'ocaid' in ol_book_dict['edition']['json']:
+        allthethings.utils.add_identifier_unified(ol_book_dict['edition'], 'ocaid', ol_book_dict['edition']['json']['ocaid'])
+    for identifier_type, items in (ol_book_dict['edition']['json'].get('identifiers') or {}).items():
+        if 'isbn' in identifier_type or identifier_type == 'ean':
+            allthethings.utils.add_isbns_unified(ol_book_dict['edition'], items)
+            continue
+        if identifier_type in allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING:
+            # Sometimes classifications are incorrectly in the identifiers list
+            for item in items:
+                allthethings.utils.add_classification_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING[identifier_type], item)
+            continue
+        if identifier_type not in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
+            # TODO: Do a scrape / review of all identifier types in OL.
+            print(f"Warning: missing identifier_type: {identifier_type}")
+            continue
+        for item in items:
+            allthethings.utils.add_identifier_unified(ol_book_dict['edition'], allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING[identifier_type], item)
+
+    ol_book_dict['aa_ol_derived'] = {}
+
+    file_unified_data['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes((ol_languages.get(lang['key']) or {'name':lang['key']})['name']) for lang in (ol_book_dict['edition']['json'].get('languages') or [])])
+    # ol_book_dict['aa_ol_derived']['translated_from_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes((ol_languages.get(lang['key']) or {'name':lang['key']})['name']) for lang in (ol_book_dict['edition']['json'].get('translated_from') or [])])
+
+    file_unified_data['identifiers_unified'] = allthethings.utils.merge_unified_fields([ol_book_dict['edition']['identifiers_unified'], (ol_book_dict.get('work') or {'identifiers_unified': {}})['identifiers_unified']])
+    file_unified_data['classifications_unified'] = allthethings.utils.merge_unified_fields([ol_book_dict['edition']['classifications_unified'], (ol_book_dict.get('work') or {'classifications_unified': {}})['classifications_unified']])
+
+    file_unified_data['cover_url_best'] = ''
+    if len(ol_book_dict['edition']['json'].get('covers') or []) > 0:
+        file_unified_data['cover_url_best'] = f"https://covers.openlibrary.org/b/id/{extract_ol_str_field(ol_book_dict['edition']['json']['covers'][0])}-L.jpg"
+    elif ol_book_dict['work'] and len(ol_book_dict['work']['json'].get('covers') or []) > 0:
+        file_unified_data['cover_url_best'] = f"https://covers.openlibrary.org/b/id/{extract_ol_str_field(ol_book_dict['work']['json']['covers'][0])}-L.jpg"
+
+    title_stripped: str = ''
+    for title in (ol_book_dict['edition']['json'].get('other_titles') or []):
+        if title_stripped := extract_ol_str_field(title).strip():
+            file_unified_data['title_additional'].append(title_stripped)
+            file_unified_data['title_best'] = title_stripped
+    for title in (ol_book_dict['edition']['json'].get('work_titles') or []):
+        if title_stripped := extract_ol_str_field(title).strip():
+            file_unified_data['title_additional'].append(title_stripped)
+            file_unified_data['title_best'] = title_stripped
+    if ol_book_dict['work'] and 'title' in ol_book_dict['work']['json'] and (title_stripped := extract_ol_str_field(ol_book_dict['work']['json']['title'] or '').strip()):
+        file_unified_data['title_additional'].append(title_stripped)
+        file_unified_data['title_best'] = title_stripped
+    if ('title' in ol_book_dict['edition']['json']) and (title_stripped := extract_ol_str_field(ol_book_dict['edition']['json']['title'])):
+        if 'title_prefix' in ol_book_dict['edition']['json']:
+            title_stripped = extract_ol_str_field(ol_book_dict['edition']['json']['title_prefix']) + " " + title_stripped
+        if 'subtitle' in ol_book_dict['edition']['json']:
+            title_stripped += ": " + extract_ol_str_field(ol_book_dict['edition']['json']['subtitle'])
+        file_unified_data['title_additional'].append(title_stripped)
+        file_unified_data['title_best'] = title_stripped
+    file_unified_data['title_best'] = file_unified_data['title_best'].replace(' : ', ': ').removesuffix('.')
+    file_unified_data['title_additional'] = [title.replace(' : ', ': ').removesuffix('.') for title in file_unified_data['title_additional']]
+
+    if (authors_list := ", ".join([extract_ol_str_field(author['json']['name']) for author in ol_book_dict['authors'] if 'name' in author['json']])) != '':
+        file_unified_data['author_best'] = authors_list
+        file_unified_data['author_additional'].append(authors_list)
+    if ('by_statement' in ol_book_dict['edition']['json']) and (by_statement := extract_ol_str_field(ol_book_dict['edition']['json']['by_statement']).strip()) != '':
+        file_unified_data['author_best'] = by_statement
+        file_unified_data['author_additional'].append(by_statement)
+
+    file_unified_data['author_best'] = file_unified_data['author_best'].replace(' ; ', '; ').replace(' , ', ', ').removesuffix('.')
+    file_unified_data['author_additional'] = [author.replace(' ; ', '; ').replace(' , ', ', ').removesuffix('.') for author in file_unified_data['author_additional']]
+
+    file_unified_data['publisher_best'] = ("; ".join([extract_ol_str_field(field) for field in ol_book_dict['edition']['json'].get('publishers') or []])).strip()
+    if len(file_unified_data['publisher_best']) == 0:
+        file_unified_data['publisher_best'] = ("; ".join([extract_ol_str_field(field) for field in ol_book_dict['edition']['json'].get('distributors') or []])).strip()
+
+    ol_book_dict['aa_ol_derived']['all_dates'] = [item.strip() for item in [
+        extract_ol_str_field(ol_book_dict['edition']['json'].get('publish_date')),
+        extract_ol_str_field(ol_book_dict['edition']['json'].get('copyright_date')),
+        extract_ol_str_field(((ol_book_dict.get('work') or {}).get('json') or {}).get('first_publish_date')),
+    ] if item and item.strip() != '']
+    ol_book_dict['aa_ol_derived']['longest_date_field'] = max([''] + ol_book_dict['aa_ol_derived']['all_dates'])
+
+    file_unified_data['edition_varia_best'] = ", ".join([item.strip() for item in [
+        *([extract_ol_str_field(field) for field in ol_book_dict['edition']['json'].get('series') or []]),
+        extract_ol_str_field(ol_book_dict['edition']['json'].get('edition_name') or ''),
+        *([extract_ol_str_field(field) for field in ol_book_dict['edition']['json'].get('publish_places') or []]),
+        # TODO: translate?
+        allthethings.utils.marc_country_code_to_english(extract_ol_str_field(ol_book_dict['edition']['json'].get('publish_country') or '')),
+        ol_book_dict['aa_ol_derived']['longest_date_field'],
+    ] if item and item.strip() != ''])
+
+    for date in ([ol_book_dict['aa_ol_derived']['longest_date_field']] + ol_book_dict['aa_ol_derived']['all_dates']):
+        potential_year = re.search(r"(\d\d\d\d)", date)
+        if potential_year is not None:
+            file_unified_data['year_best'] = potential_year[0]
+            break
+
+    descr: str = ''
+    if ol_book_dict['work'] and 'first_sentence' in ol_book_dict['work']['json'] and (descr := strip_description(extract_ol_str_field(ol_book_dict['work']['json']['first_sentence']))) != '':
+        file_unified_data['stripped_description_best'] = descr
+        file_unified_data['stripped_description_additional'].append(descr)
+    if 'first_sentence' in ol_book_dict['edition']['json'] and (descr := strip_description(extract_ol_str_field(ol_book_dict['edition']['json']['first_sentence']))) != '':
+        file_unified_data['stripped_description_best'] = descr
+        file_unified_data['stripped_description_additional'].append(descr)
+    if ol_book_dict['work'] and 'description' in ol_book_dict['work']['json'] and (descr := strip_description(extract_ol_str_field(ol_book_dict['work']['json']['description']))) != '':
+        file_unified_data['stripped_description_best'] = descr
+        file_unified_data['stripped_description_additional'].append(descr)
+    if 'description' in ol_book_dict['edition']['json'] and (descr := strip_description(extract_ol_str_field(ol_book_dict['edition']['json']['description']))) != '':
+        file_unified_data['stripped_description_best'] = descr
+        file_unified_data['stripped_description_additional'].append(descr)
+    file_unified_data['stripped_description_best'] = file_unified_data['stripped_description_best']
+
+    if 'table_of_contents' in ol_book_dict['edition']['json'] and (toc := '\n'.join([s for s in [item.get('title') if (type(item) is dict and 'title' in item) else extract_ol_str_field(item) for item in ol_book_dict['edition']['json']['table_of_contents']] if s])) != '':
+        file_unified_data['stripped_description_additional'].append(toc)
+
+    file_unified_data['comments_multiple'] += [item.strip() for item in [
+        extract_ol_str_field(ol_book_dict['edition']['json'].get('notes') or ''),
+        extract_ol_str_field(((ol_book_dict.get('work') or {}).get('json') or {}).get('notes') or ''),
+        *[extract_ol_str_field(loc) for loc in (ol_book_dict['edition']['json'].get('location') or [])],
+    ] if item and item.strip() != '']
+
+    # TODO: pull non-fiction vs fiction from "subjects" in ol_book_dicts_primary_linked, and make that more leading?
+
+    return file_unified_data
+
+def get_ol_book_dicts(session: Session, key: str, values: list[str]) -> list[OlBookDict]:
+    if key != 'ol_edition':
+        raise Exception(f"Unsupported get_ol_dicts key: {key}")
+    if not allthethings.utils.validate_ol_editions(values):
+        raise Exception(f"Unsupported get_ol_dicts ol_edition value: {values}")
+    if len(values) == 0:
+        return []
+
+    with engine.connect() as conn:
+        cursor = allthethings.utils.get_cursor_ping_conn(conn)
+
+        cursor.execute('SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s', { 'ol_key': [f"/books/{ol_edition}" for ol_edition in values] })
+        ol_books = cursor.fetchall()
+
+        ol_book_dicts: list[OlBookDict] = []
+        for ol_book in ol_books:
+            ol_edition = ol_book['ol_key'].removeprefix('/books/')
+            ol_book_dict: OlBookDict = {
+                "requested_func": "get_ol_book_dicts",
+                'requested_key': key,
+                'requested_value': ol_edition,
+                "canonical_record_url": f"/ol/{ol_edition}",
+                "debug_url": f"/db/source_record/get_ol_book_dicts/{key}/{ol_edition}.json.html",
+                'ol_edition': ol_edition,
+                'edition': cast(OlEdition, dict(ol_book)),
+            }
+            ol_book_dict['edition']['json'] = orjson.loads(cast(str, ol_book_dict['edition']['json']))
+            ol_book_dicts.append(ol_book_dict)
+
+        # Load works
+        works_ol_keys = []
+        for ol_book_dict in ol_book_dicts:
+            ol_book_dict['work'] = None
+            if 'works' in ol_book_dict['edition']['json'] and len(ol_book_dict['edition']['json']['works']) > 0:
+                key = ol_book_dict['edition']['json']['works'][0]['key']
+                works_ol_keys.append(key)
+        if len(works_ol_keys) > 0:
+            cursor.execute('SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s', { 'ol_key': list(dict.fromkeys(works_ol_keys)) })
+            ol_works_by_key = {ol_work['ol_key']: ol_work for ol_work in cursor.fetchall()}
+            for ol_book_dict in ol_book_dicts:
+                ol_book_dict['work'] = None
+                if 'works' in ol_book_dict['edition']['json'] and len(ol_book_dict['edition']['json']['works']) > 0:
+                    key = ol_book_dict['edition']['json']['works'][0]['key']
+                    if key in ol_works_by_key:
+                        ol_book_dict['work'] = cast(OlWork, dict(ol_works_by_key[key]))
+                        ol_book_dict['work']['json'] = orjson.loads(cast(str, ol_book_dict['work']['json']))  # type: ignore[index]
+
+        # Load authors
+        author_keys = []
+        author_keys_by_ol_edition = collections.defaultdict(list)
+        for ol_book_dict in ol_book_dicts:
+            if 'authors' in ol_book_dict['edition']['json'] and len(ol_book_dict['edition']['json']['authors']) > 0:
+                for author in ol_book_dict['edition']['json']['authors']:
+                    author_str = extract_ol_author_field(author)
+                    if author_str != '' and author_str not in author_keys_by_ol_edition[ol_book_dict['ol_edition']]:
+                        author_keys.append(author_str)
+                        author_keys_by_ol_edition[ol_book_dict['ol_edition']].append(author_str)
+            if ol_book_dict['work'] and 'authors' in ol_book_dict['work']['json']:
+                for author in ol_book_dict['work']['json']['authors']:
+                    author_str = extract_ol_author_field(author)
+                    if author_str != '' and author_str not in author_keys_by_ol_edition[ol_book_dict['ol_edition']]:
+                        author_keys.append(author_str)
+                        author_keys_by_ol_edition[ol_book_dict['ol_edition']].append(author_str)
+            ol_book_dict['authors'] = []
+
+        if len(author_keys) > 0:
+            author_keys = list(dict.fromkeys(author_keys))
+            cursor.execute('SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s', { 'ol_key': author_keys })
+            unredirected_ol_authors = {ol_author['ol_key']: ol_author for ol_author in cursor.fetchall()}
+            author_redirect_mapping = {}
+            for unredirected_ol_author in list(unredirected_ol_authors.values()):
+                if unredirected_ol_author['type'] == '/type/redirect':
+                    json = orjson.loads(unredirected_ol_author['json'])
+                    if 'location' not in json:
+                        continue
+                    author_redirect_mapping[unredirected_ol_author['ol_key']] = json['location']
+            redirected_ol_authors = []
+            redirected_ol_author_keys = [ol_key for ol_key in author_redirect_mapping.values() if ol_key not in author_keys]
+            if len(redirected_ol_author_keys) > 0:
+                cursor.execute('SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s', { 'ol_key': redirected_ol_author_keys })
+                redirected_ol_authors = {ol_author['ol_key']: ol_author for ol_author in cursor.fetchall()}
+            for ol_book_dict in ol_book_dicts:
+                ol_authors = []
+                for author_ol_key in author_keys_by_ol_edition[ol_book_dict['ol_edition']]:
+                    if author_ol_key in author_redirect_mapping:
+                        remapped_author_ol_key = author_redirect_mapping[author_ol_key]
+                        if remapped_author_ol_key in redirected_ol_authors:
+                            ol_authors.append(redirected_ol_authors[remapped_author_ol_key])
+                        elif remapped_author_ol_key in unredirected_ol_authors:
+                            ol_authors.append(unredirected_ol_authors[remapped_author_ol_key])
+                    elif author_ol_key in unredirected_ol_authors:
+                        ol_authors.append(unredirected_ol_authors[author_ol_key])
+                for author in ol_authors:
+                    if author['type'] == '/type/redirect':
+                        # Yet another redirect.. this is too much for now, skipping.
+                        continue
+                    if author['type'] == '/type/delete':
+                        # Deleted, not sure how to handle this, skipping.
+                        continue
+                    if author['type'] != '/type/author':
+                        print(f"Warning: found author without /type/author: {author}")
+                        continue
+                    author_dict = dict(author)
+                    author_dict['json'] = orjson.loads(author_dict['json'])
+                    ol_book_dict['authors'].append(author_dict)
+
+        for ol_book_dict in ol_book_dicts:
+            ol_book_dict['file_unified_data'] = process_ol_book_dict(ol_book_dict)
+            allthethings.utils.add_identifier_unified(ol_book_dict['file_unified_data'], 'ol', ol_book_dict['ol_edition'])
+
+            for item in (ol_book_dict['edition']['json'].get('subjects') or []):
+                allthethings.utils.add_classification_unified(ol_book_dict['file_unified_data'], 'openlib_subject', item.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('openlib_subject:')-5].decode(errors='replace'))
+
+            for source_record_code in (ol_book_dict['edition']['json'].get('source_records') or []):
+                if source_record_code is None:
+                    continue
+                # Logic roughly based on https://github.com/internetarchive/openlibrary/blob/e7e8aa5b/openlibrary/templates/history/sources.html#L27
+                if '/' not in source_record_code and '_meta.mrc:' in source_record_code:
+                    allthethings.utils.add_identifier_unified(ol_book_dict['file_unified_data'], 'openlib_source_record', 'ia:' + source_record_code.split('_', 1)[0])
+                else:
+                    allthethings.utils.add_identifier_unified(ol_book_dict['file_unified_data'], 'openlib_source_record', source_record_code.replace('marc:',''))
+
+            created_normalized = ''
+            if len(created_normalized) == 0 and 'created' in ol_book_dict['edition']['json']:
+                created_normalized = extract_ol_str_field(ol_book_dict['edition']['json']['created']).strip()
+            if len(created_normalized) == 0 and ol_book_dict['work'] and 'created' in ol_book_dict['work']['json']:
+                created_normalized = extract_ol_str_field(ol_book_dict['work']['json']['created']).strip()
+            if len(created_normalized) > 0:
+                file_unified_data = ol_book_dict['file_unified_data']
+                if '.' in created_normalized:
+                    file_unified_data['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S.%f').isoformat().split('T', 1)[0]
+                else:
+                    file_unified_data['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S').isoformat().split('T', 1)[0]
+
+        return ol_book_dicts
+
+def get_lgrsnf_book_dicts(session: Session, key: str, values: list[str]) -> list[LgrsBookDict]:
+    if key not in ['id', 'md5']:
+        raise Exception(f"Unsupported get_lgrsnf_book_dicts key: {key}")
+    if len(values) == 0:
+        return []
+
+    lgrsnf_books = []
+    try:
+        cursor = allthethings.utils.get_cursor_ping(session)
+
+        # Hack: we explicitly name all the fields, because otherwise some get overwritten below due to lowercasing the column names.
+        cursor.execute("SELECT lu.*, ld.descr, ld.toc, lh.crc32, lh.edonkey, lh.aich, lh.sha1, lh.tth, lh.torrent, lh.btih, lh.sha256, lh.ipfs_cid, lt.topic_descr, "
+                       f"lu.`{key}` AS requested_value "
+                       "FROM libgenrs_updated lu "
+                       "LEFT JOIN libgenrs_description ld ON lu.MD5 = ld.md5 "
+                       "LEFT JOIN libgenrs_hashes lh ON lu.MD5 = lh.md5 "
+                       "LEFT JOIN libgenrs_topics lt ON lu.Topic = lt.topic_id AND lt.lang = 'en'"
+                       f"WHERE lu.`{key}` IN %(ids)s", { 'ids': values })
+        lgrsnf_books = cursor.fetchall()
+    except Exception as err:
+        print(f"Error in get_lgrsnf_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    lgrs_book_dicts: list[LgrsBookDict] = []
+    for lgrsnf_book in lgrsnf_books:
+        lgrs_book_dict: LgrsBookDict = cast(LgrsBookDict, {
+            "requested_func": "get_lgrsnf_book_dicts",
+            "requested_key": key,
+            "requested_value": lgrsnf_book['requested_value'],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_lgrsnf_book_dicts/{key}/{lgrsnf_book['requested_value']}.json.html",
+            **dict((k.lower(), v) for k,v in dict(lgrsnf_book).items()),
+        })
+
+        lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
+        filepath = (lgrs_book_dict['locator'] or '').strip()
+        if (filepath != '') and (lgrs_book_dict['file_unified_data']['extension_best'] != '') and (not filepath.lower().endswith('.' + lgrs_book_dict['file_unified_data']['extension_best'])):
+            filepath += '.' + lgrs_book_dict['file_unified_data']['extension_best']
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsnf', filepath).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+        lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
+        lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
+        lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
+        lgrs_book_dict['file_unified_data']['publisher_best'] = (lgrs_book_dict['publisher'] or '').strip()
+        lgrs_book_dict['file_unified_data']['year_best'] = (lgrs_book_dict['year'] or '').strip()
+        lgrs_book_dict['file_unified_data']['comments_multiple'] = [s for s in [
+            (lgrs_book_dict['commentary'] or '').strip(),
+            ' -- '.join([s for s in [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()] if s]),
+        ] if s]
+        lgrs_book_dict['file_unified_data']['stripped_description_best'] = strip_description(lgrs_book_dict.get('descr') or '')
+        if (toc := strip_description(lgrs_book_dict.get('toc') or '')) != '':
+            lgrs_book_dict['file_unified_data']['stripped_description_additional'].append(toc)
+        lgrs_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(lgrs_book_dict.get('language') or '')
+        # lgrs_book_dict['file_unified_data']['cover_url_best'] = f"https://libgen.is/covers/{lgrs_book_dict['coverurl']}" if len(lgrs_book_dict.get('coverurl') or '') > 0 else ''
+
+        if lgrs_book_dict['timeadded'] != '0000-00-00 00:00:00':
+            if not isinstance(lgrs_book_dict['timeadded'], datetime.datetime):
+                raise Exception(f"Unexpected {lgrs_book_dict['timeadded']=} for {lgrs_book_dict=}")
+            lgrs_book_dict['file_unified_data']['added_date_unified'] = { 'date_lgrsnf_source': lgrs_book_dict['timeadded'].isoformat().split('T', 1)[0] }
+
+        edition_varia_normalized = []
+        if len((lgrs_book_dict.get('series') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['series'].strip())
+        if len((lgrs_book_dict.get('volume') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['volume'].strip())
+        if len((lgrs_book_dict.get('edition') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['edition'].strip())
+        if len((lgrs_book_dict.get('periodical') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['periodical'].strip())
+        if len((lgrs_book_dict.get('year') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['year'].strip())
+        lgrs_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        if (lgrs_book_dict['ipfs_cid'] or '') != '':
+            lgrs_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': lgrs_book_dict['ipfs_cid'], 'from': 'lgrsnf' })
+
+        if (lgrs_book_dict['visible'] or '') != '':
+            lgrs_book_dict['file_unified_data']['problems'].append({ 'type': 'lgrsnf_visible', 'descr': lgrs_book_dict['visible'], 'only_if_no_partner_server': False, 'better_aarecord_id': f"md5:{lgrs_book_dict['generic'].lower()}" if lgrs_book_dict['generic'] else '' })
+
+        lgrs_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'lgrsnf', lgrs_book_dict['id'])
+        # .lower() on md5 is okay here, we won't miss any fetches since collation is _ci.
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'md5', lgrs_book_dict['md5'].lower())
+        if (sha1 := (lgrs_book_dict['sha1'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha1', sha1)
+        if (sha256 := (lgrs_book_dict['sha256'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha256', sha256)
+        if (crc32 := (lgrs_book_dict['crc32'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'crc32', crc32)
+        allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], lgrsnf_book['Identifier'].split(",") + lgrsnf_book['IdentifierWODash'].split(","))
+        allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([lgrs_book_dict.get('descr') or '', lgrs_book_dict.get('locator') or '', lgrs_book_dict.get('toc') or ''])))
+        # Lowercase it, because it's not consistent in casing.
+        allthethings.utils.add_classification_unified(lgrs_book_dict['file_unified_data'], 'lgrsnf_topic', (lgrs_book_dict.get('topic_descr') or '').lower())
+        for name, unified_name in allthethings.utils.LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING.items():
+            if name in lgrs_book_dict:
+                allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
+        for name, unified_name in allthethings.utils.LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING.items():
+            if name in lgrs_book_dict:
+                allthethings.utils.add_classification_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
+
+        lgrs_book_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a Libgen.rs Non-Fiction record, augmented by Anna's Archive.",
+                              "More details at https://annas-archive.li/datasets/lgrs",
+                              "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
+                              allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+        }
+        lgrs_book_dicts.append(add_comments_to_dict(lgrs_book_dict, lgrs_book_dict_comments))
+
+    return lgrs_book_dicts
+
+
+def get_lgrsfic_book_dicts(session: Session, key: str, values: list[str]) -> list[LgrsBookDict]:
+    if key not in ['id', 'md5']:
+        raise Exception(f"Unsupported get_lgrsfic_book_dicts key: {key}")
+    if len(values) == 0:
+        return []
+
+    lgrsfic_books = []
+    try:
+        cursor = allthethings.utils.get_cursor_ping(session)
+
+        # Hack: we explicitly name all the fields, because otherwise some get overwritten below due to lowercasing the column names.
+        cursor.execute('SELECT lf.*, lfd.Descr, lfh.crc32, lfh.edonkey, lfh.aich, lfh.sha1, lfh.tth, lfh.btih, lfh.sha256, lfh.ipfs_cid, '
+                       f"lf.`{key}` AS requested_value "
+                       'FROM libgenrs_fiction lf '
+                       'LEFT JOIN libgenrs_fiction_description lfd ON lf.MD5 = lfd.MD5 '
+                       'LEFT JOIN libgenrs_fiction_hashes lfh ON lf.MD5 = lfh.md5 '
+                       f'WHERE lf.`{key}` IN %(ids)s',
+                       { 'ids': values })
+        lgrsfic_books = cursor.fetchall()
+    except Exception as err:
+        print(f"Error in get_lgrsfic_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    lgrs_book_dicts: list[LgrsBookDict] = []
+
+    for lgrsfic_book in lgrsfic_books:
+        lgrs_book_dict: LgrsBookDict = cast(LgrsBookDict, {
+            "requested_func": "get_lgrsfic_book_dicts",
+            "requested_key": key,
+            "requested_value": lgrsfic_book['requested_value'],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_lgrsfic_book_dicts/{key}/{lgrsfic_book['requested_value']}.json.html",
+            **dict((k.lower(), v) for k,v in dict(lgrsfic_book).items()),
+        })
+
+        lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
+        filepath = (lgrs_book_dict['locator'] or '').strip()
+        if (filepath != '') and (lgrs_book_dict['file_unified_data']['extension_best'] != '') and (not filepath.lower().endswith('.' + lgrs_book_dict['file_unified_data']['extension_best'])):
+            filepath += '.' + lgrs_book_dict['file_unified_data']['extension_best']
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('lgrsfic', filepath).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+        lgrs_book_dict['file_unified_data']['filesize_best'] = (lgrs_book_dict['filesize'] or 0)
+        lgrs_book_dict['file_unified_data']['title_best'] = (lgrs_book_dict['title'] or '').strip()
+        lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
+        lgrs_book_dict['file_unified_data']['publisher_best'] = (lgrs_book_dict['publisher'] or '').strip()
+        lgrs_book_dict['file_unified_data']['year_best'] = (lgrs_book_dict['year'] or '').strip()
+        lgrs_book_dict['file_unified_data']['comments_multiple'] = [s for s in [
+            (lgrs_book_dict['commentary'] or '').strip(),
+            ' -- '.join([s for s in [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()] if s]),
+        ] if s]
+        lgrs_book_dict['file_unified_data']['stripped_description_best'] = strip_description(lgrs_book_dict.get('descr') or '')
+        lgrs_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(lgrs_book_dict.get('language') or '')
+        # lgrs_book_dict['file_unified_data']['cover_url_best'] = f"https://libgen.is/fictioncovers/{lgrs_book_dict['coverurl']}" if len(lgrs_book_dict.get('coverurl') or '') > 0 else ''
+
+        if lgrs_book_dict['timeadded'] != '0000-00-00 00:00:00':
+            if not isinstance(lgrs_book_dict['timeadded'], datetime.datetime):
+                raise Exception(f"Unexpected {lgrs_book_dict['timeadded']=} for {lgrs_book_dict=}")
+            lgrs_book_dict['file_unified_data']['added_date_unified'] = { 'date_lgrsfic_source': lgrs_book_dict['timeadded'].isoformat().split('T', 1)[0] }
+
+        edition_varia_normalized = []
+        if len((lgrs_book_dict.get('series') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['series'].strip())
+        if len((lgrs_book_dict.get('edition') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['edition'].strip())
+        if len((lgrs_book_dict.get('year') or '').strip()) > 0:
+            edition_varia_normalized.append(lgrs_book_dict['year'].strip())
+        lgrs_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        if (lgrs_book_dict['ipfs_cid'] or '') != '':
+            lgrs_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': lgrs_book_dict['ipfs_cid'], 'from': 'lgrsfic' })
+
+        if (lgrs_book_dict['visible'] or '') != '':
+            lgrs_book_dict['file_unified_data']['problems'].append({ 'type': 'lgrsfic_visible', 'descr': lgrs_book_dict['visible'], 'only_if_no_partner_server': False, 'better_aarecord_id': f"md5:{lgrs_book_dict['generic'].lower()}" if lgrs_book_dict['generic'] else '' })
+
+        lgrs_book_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'lgrsfic', lgrs_book_dict['id'])
+        # .lower() on md5 is okay here, we won't miss any fetches since collation is _ci.
+        allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'md5', lgrs_book_dict['md5'].lower())
+        if (sha1 := (lgrs_book_dict['sha1'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha1', sha1)
+        if (sha256 := (lgrs_book_dict['sha256'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'sha256', sha256)
+        if (crc32 := (lgrs_book_dict['crc32'] or '').strip().lower()) != '':
+            allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], 'crc32', crc32)
+        allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], lgrsfic_book['Identifier'].split(","))
+        allthethings.utils.add_isbns_unified(lgrs_book_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([lgrs_book_dict.get('descr') or '', lgrs_book_dict.get('locator') or ''])))
+        for name, unified_name in allthethings.utils.LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING.items():
+            if name in lgrs_book_dict:
+                allthethings.utils.add_identifier_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
+        for name, unified_name in allthethings.utils.LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING.items():
+            if name in lgrs_book_dict:
+                allthethings.utils.add_classification_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
+
+
+        lgrs_book_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a Libgen.rs Fiction record, augmented by Anna's Archive.",
+                              "More details at https://annas-archive.li/datasets/lgrs",
+                              "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
+                              allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+        }
+        lgrs_book_dicts.append(add_comments_to_dict(lgrs_book_dict, lgrs_book_dict_comments))
+
+    return lgrs_book_dicts
+
+libgenli_elem_descr_output: dict[int, dict[str, Any]] | None = None
+def libgenli_elem_descr(conn: Any) -> dict[int, dict[str, Any]]:
+    global libgenli_elem_descr_output
+    if libgenli_elem_descr_output is None:
+        cursor = allthethings.utils.get_cursor_ping_conn(conn)
+        cursor.execute('SELECT * FROM libgenli_elem_descr LIMIT 10000')
+        all_descr = cursor.fetchall()
+
+        output = {}
+        for descr in all_descr:
+            output[descr['key']] = dict(descr)
+        libgenli_elem_descr_output = output
+    return libgenli_elem_descr_output
+
+def lgli_normalize_meta_field(field_name: str) -> str:
+    return field_name.lower().replace(' ', '').replace('-', '').replace('.', '').replace('/', '').replace('(','').replace(')', '')
+
+def lgli_map_descriptions(descriptions: Iterable[dict[str, Any]]) -> LgliDescriptionsMapped:
+    descrs_mapped: LgliDescriptionsMapped = {}
+    for descr in descriptions:
+        normalized_base_field = lgli_normalize_meta_field(descr['meta']['name_en'])
+        normalized_base_field_meta = '///' + normalized_base_field
+        if normalized_base_field_meta not in descrs_mapped:
+            meta_dict_comments: CommentsDict = {
+                "link_pattern": ("after", ["Relative links are relative to the Libgen.li domains, e.g. https://libgen.li"]),
+            }
+            descrs_mapped[normalized_base_field_meta] = {
+                "libgenli": add_comments_to_dict({k: v for k, v in descr['meta'].items() if v and v != "" and v != 0}, meta_dict_comments),
+            }
+            if normalized_base_field in allthethings.utils.LGLI_IDENTIFIERS:
+                descrs_mapped[normalized_base_field_meta]["annas_archive"] = allthethings.utils.LGLI_IDENTIFIERS[normalized_base_field]
+            # LGLI_IDENTIFIERS and LGLI_CLASSIFICATIONS are non-overlapping
+            if normalized_base_field in allthethings.utils.LGLI_CLASSIFICATIONS:
+                descrs_mapped[normalized_base_field_meta]["annas_archive"] = allthethings.utils.LGLI_CLASSIFICATIONS[normalized_base_field]
+        if normalized_base_field in descrs_mapped:
+            descrs_mapped[normalized_base_field].append(descr['value'])
+        else:
+            descrs_mapped[normalized_base_field] = [descr['value']]
+        for i in [1,2,3]:
+            add_field_name = f"name_add{i}_en"
+            add_field_value = f"value_add{i}"
+            if len(descr['meta'][add_field_name]) > 0:
+                normalized_add_field = normalized_base_field + "_" + lgli_normalize_meta_field(descr['meta'][add_field_name])
+                if normalized_add_field in descrs_mapped:
+                    descrs_mapped[normalized_add_field].append(descr[add_field_value])
+                else:
+                    descrs_mapped[normalized_add_field] = [descr[add_field_value]]
+        if len(descr.get('publisher_title') or '') > 0:
+            normalized_base_field = 'publisher_title'
+            normalized_base_field_meta = '///' + normalized_base_field
+            if normalized_base_field_meta not in descrs_mapped:
+                descrs_mapped[normalized_base_field_meta] = "Publisher title is a virtual field added by Anna's Archive based on the `publishers` table and the value of `publisherid`."
+            if normalized_base_field in descrs_mapped:
+                descrs_mapped[normalized_base_field].append(descr['publisher_title'])
+            else:
+                descrs_mapped[normalized_base_field] = [descr['publisher_title']]
+
+    return descrs_mapped
+
+
+def get_lgli_file_dicts_fetch_data(session: Session, key: str, values: list[str]) -> list[LgliFileDict]:
+    """
+    Fetches all the needed data from the DB and emulates the SQLAlchemy normalized format
+    """
+
+    if key not in ['f_id', 'md5']:
+        raise Exception(f"Unsupported get_lgli_file_dicts_fetch_data key: {key}")
+
+    cursor = allthethings.utils.get_cursor_ping(session)
+    cursor.execute(f'SELECT *, {key} as requested_value FROM libgenli_files ls '
+                   f'WHERE `{key}` IN %(values)s', # key is not controlled by the user, so it's fine to use fstrings here
+                   { 'values': values })
+    lgli_files_c = cursor.fetchall()
+    if len(lgli_files_c) > 0:
+        file_ids = [file['f_id'] for file in lgli_files_c]
+
+        # libgenli_files_add_descr 'selectin' join
+        cursor.execute('SELECT `key`, value, value_add1, value_add2, value_add3, f_id FROM libgenli_files_add_descr '
+                       'WHERE f_id IN %(file_ids)s',
+                       { 'file_ids': file_ids })
+        file_add_descr_rows = cursor.fetchall()
+        for file in lgli_files_c:
+            file['add_descrs'] = []
+            for add_descr in file_add_descr_rows:
+                if file['f_id'] == add_descr['f_id']:
+                    file['add_descrs'].append(add_descr)
+
+        # libgenli_editions 'selectin' join
+        # series.issn_add_descrs: (LibgenliSeries.s_id == LibgenliSeriesAddDescr.s_id) & (LibgenliSeriesAddDescr.key == 501)
+        cursor.execute(
+            'SELECT le.*, ls.title AS ls__title, ls.publisher AS ls__publisher, ls.volume AS ls__volume, ls.volume_name AS ls__volume_name, lsad.value AS lsad__value, lef.f_id AS editions_to_file_id '
+            'FROM libgenli_editions le '
+            'INNER JOIN libgenli_editions_to_files lef ON le.e_id = lef.e_id '
+            'LEFT JOIN libgenli_series ls ON ls.s_id = le.issue_s_id '
+            'LEFT JOIN libgenli_series_add_descr lsad ON ls.s_id = lsad.s_id AND lsad.`key` = 501 '
+            'WHERE lef.f_id IN %(file_ids)s',
+            { 'file_ids': file_ids })
+        editions_rows = cursor.fetchall()
+        editions_ids = [edition['e_id'] for edition in editions_rows]
+
+        file_id_to_editions = {}
+        for edition in editions_rows:
+            f_id = edition['editions_to_file_id']
+            if f_id not in file_id_to_editions:
+                file_id_to_editions[f_id] = []
+            file_id_to_editions[f_id].append(edition)
+
+        # no need to fetch editions' add_descr if no 'editions' were found
+        if len(editions_rows) <= 0:
+            edition_id_to_add_descr = {}
+        else:
+            # ligenli_editions_add_descr 'selectin' join
+            # relationship.primaryjoin: (remote(LibgenliEditionsAddDescr.value) == foreign(LibgenliPublishers.p_id)) & (LibgenliEditionsAddDescr.key == 308)
+            cursor.execute(
+                'SELECT `lead`.`key`, `lead`.value, `lead`.value_add1, `lead`.value_add2, `lead`.value_add3, lp.title as publisher_title, e_id '
+                'FROM libgenli_editions_add_descr `lead` '
+                'LEFT JOIN libgenli_publishers lp ON lp.p_id = `lead`.value '
+                'WHERE e_id IN %(editions_ids)s AND `lead`.key = 308',
+                { 'editions_ids': editions_ids })
+            editions_add_descr_rows = cursor.fetchall()
+
+            edition_id_to_add_descr = {}
+            for edition_add_descr in editions_add_descr_rows:
+                e_id = edition_add_descr['e_id']
+                if e_id not in edition_id_to_add_descr:
+                    edition_id_to_add_descr[e_id] = []
+                edition_id_to_add_descr[e_id].append(edition_add_descr)
+
+        for edition in editions_rows:
+            edition['add_descrs'] = []
+            add_descrs = edition_id_to_add_descr.get(edition['e_id']) or []
+            for e_add_descr in add_descrs:
+                if len(e_add_descr['publisher_title']) > 0:
+                    e_add_descr['publisher'] = [
+                        {
+                            'title': e_add_descr['publisher_title']
+                        }
+                    ]
+                edition['add_descrs'].append(e_add_descr)
+
+        # normalize all rows into dicts
+        for file_row in lgli_files_c:
+            for add_descr in file_row['add_descrs']:
+                # remove helper f_id field
+                add_descr.pop('f_id')
+
+            file_row['editions'] = []
+            editions_for_this_file = file_id_to_editions.get(file_row['f_id']) or []
+            for edition_row in editions_for_this_file:
+                edition_row_copy = {
+                    'issue_s_id': edition_row['issue_s_id'],
+                    'e_id': edition_row['e_id'],
+                    'libgen_topic': edition_row['libgen_topic'],
+                    'type': edition_row['type'],
+                    'series_name': edition_row['series_name'],
+                    'title': edition_row['title'],
+                    'title_add': edition_row['title_add'],
+                    'author': edition_row['author'],
+                    'publisher': edition_row['publisher'],
+                    'city': edition_row['city'],
+                    'edition': edition_row['edition'],
+                    'year': edition_row['year'],
+                    'month': edition_row['month'],
+                    'day': edition_row['day'],
+                    'pages': edition_row['pages'],
+                    'editions_add_info': edition_row['editions_add_info'],
+                    'cover_url': edition_row['cover_url'],
+                    'cover_exists': edition_row['cover_exists'],
+                    'issue_number_in_year': edition_row['issue_number_in_year'],
+                    'issue_year_number': edition_row['issue_year_number'],
+                    'issue_number': edition_row['issue_number'],
+                    'issue_volume': edition_row['issue_volume'],
+                    'issue_split': edition_row['issue_split'],
+                    'issue_total_number': edition_row['issue_total_number'],
+                    'issue_first_page': edition_row['issue_first_page'],
+                    'issue_last_page': edition_row['issue_last_page'],
+                    'issue_year_end': edition_row['issue_year_end'],
+                    'issue_month_end': edition_row['issue_month_end'],
+                    'issue_day_end': edition_row['issue_day_end'],
+                    'issue_closed': edition_row['issue_closed'],
+                    'doi': edition_row['doi'],
+                    # 'full_text': edition_row['full_text'],
+                    'time_added': edition_row['time_added'],
+                    'time_last_modified': edition_row['time_last_modified'],
+                    'visible': edition_row['visible'],
+                    'editable': edition_row['editable'],
+                    'uid': edition_row['uid'],
+                    'commentary': edition_row['commentary'],
+                    'add_descrs': edition_row['add_descrs']
+                }
+
+                if edition_row['ls__title'] is not None:
+                    edition_row_copy['series'] = {
+                        'title': edition_row['ls__title'],
+                        'publisher': edition_row['ls__publisher'],
+                        'volume': edition_row['ls__volume'],
+                        'volume_name': edition_row['ls__volume_name'],
+                        'issn_add_descrs': [
+                            { 'value': edition_row['lsad__value'] }
+                        ]
+                    }
+                else:
+                    edition_row_copy['series'] = None
+
+                file_row['editions'].append(edition_row_copy)
+    return lgli_files_c
+
+
+# See https://libgen.li/community/app.php/article/new-database-structure-published-o%CF%80y6%D0%BB%D0%B8%C4%B8o%D0%B2a%D0%BDa-%D0%BDo%D0%B2a%D1%8F-c%D1%82py%C4%B8%D1%82ypa-6a%D0%B7%C6%85i-%D0%B4a%D0%BD%D0%BD%C6%85ix
+def get_lgli_file_dicts(session: Session, key: str, values: list[str]) -> list[LgliFileDict]:
+    if key not in ['f_id', 'md5']:
+        raise Exception(f"Unsupported get_lgli_file_dicts key: {key}")
+    if len(values) == 0:
+        return []
+
+    description_metadata = libgenli_elem_descr(session.connection())
+    lgli_files = get_lgli_file_dicts_fetch_data(session, key, values)
+
+    lgli_file_dicts: list[LgliFileDict] = []
+    for lgli_file in lgli_files:
+        lgli_file_dict: LgliFileDict = {
+            "requested_func": "get_lgli_file_dicts",
+            "requested_key": key,
+            "requested_value": lgli_file['requested_value'],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_lgli_file_dicts/{key}/{lgli_file['requested_value']}.json.html",
+            **cast(Any, lgli_file),
+        }
+
+        lgli_file_descriptions_dict = [{**descr, 'meta': description_metadata[descr['key']]} for descr in lgli_file['add_descrs']]
+        lgli_file_dict['descriptions_mapped'] = lgli_map_descriptions(lgli_file_descriptions_dict)
+
+        allthethings.utils.init_identifiers_and_classification_unified(lgli_file_dict)
+        allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli', lgli_file_dict['f_id'])
+        allthethings.utils.add_identifier_unified(lgli_file_dict, 'md5', lgli_file_dict['md5'].lower())
+        allthethings.utils.add_isbns_unified(lgli_file_dict, allthethings.utils.get_isbnlike(lgli_file_dict['locator']))
+        lgli_file_dict['scimag_archive_path_decoded'] = urllib.parse.unquote(lgli_file_dict['scimag_archive_path'].replace('\\', '/'))
+        potential_doi_scimag_archive_path = lgli_file_dict['scimag_archive_path_decoded']
+        if potential_doi_scimag_archive_path.endswith('.pdf'):
+            potential_doi_scimag_archive_path = potential_doi_scimag_archive_path[:-len('.pdf')]
+        potential_doi_scimag_archive_path = normalize_doi(potential_doi_scimag_archive_path)
+        if potential_doi_scimag_archive_path != '':
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'doi', potential_doi_scimag_archive_path)
+
+        if lgli_file_dict['libgen_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_libgen_id', lgli_file_dict['libgen_id'])
+        if lgli_file_dict['fiction_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_fiction_id', lgli_file_dict['fiction_id'])
+        if lgli_file_dict['fiction_rus_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_fiction_rus_id', lgli_file_dict['fiction_rus_id'])
+        if lgli_file_dict['comics_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_comics_id', lgli_file_dict['comics_id'])
+        if lgli_file_dict['scimag_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_scimag_id', lgli_file_dict['scimag_id'])
+        if lgli_file_dict['standarts_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_standarts_id', lgli_file_dict['standarts_id'])
+        if lgli_file_dict['magz_id'] > 0:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'lgli_magz_id', lgli_file_dict['magz_id'])
+
+        lgli_file_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        lgli_file_dict['file_unified_data']['extension_best'] = (lgli_file_dict.get('extension') or '').strip().lower()
+        locator_filepath = (lgli_file_dict['locator'] or '').strip()
+        if (locator_filepath != '') and (lgli_file_dict['file_unified_data']['extension_best'] != '') and (not locator_filepath.lower().endswith('.' + lgli_file_dict['file_unified_data']['extension_best'])):
+            locator_filepath += '.' + lgli_file_dict['file_unified_data']['extension_best']
+        for filepath in [s for s in [
+                    *[allthethings.utils.prefix_filepath('lgli', locator_filepath)],
+                    *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
+                ] if s]:
+            allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+
+        lgli_file_dict['editions_all'] = []
+        for edition in lgli_file['editions']:
+            edition_dict: LgliEdition = {
+                **edition, # originally: **edition.to_dict()
+                'issue_series_title': edition['series']['title'] if edition['series'] else '',
+                'issue_series_publisher': edition['series']['publisher'] if edition['series'] else '',
+                'issue_series_volume_number': edition['series']['volume'] if edition['series'] else '',
+                'issue_series_volume_name': edition['series']['volume_name'] if edition['series'] else '',
+                'issue_series_issn': edition['series']['issn_add_descrs'][0]['value'] if edition['series'] and edition['series']['issn_add_descrs'] else '',
+            }
+
+            # These would not be included in the SQLAlchemy to_dict()
+            # these fields were used to build the normalized (nested) dicts
+            del edition_dict['add_descrs']
+            del edition_dict['series']
+
+            edition_dict['descriptions_mapped'] = lgli_map_descriptions({
+                **descr,
+                'meta': description_metadata[descr['key']],
+                'publisher_title': descr['publisher'][0]['title'] if len(descr['publisher']) > 0 else '',
+            } for descr in edition['add_descrs'])
+            edition_dict['authors_normalized'] = edition_dict['author'].strip()
+            if len(edition_dict['authors_normalized']) == 0 and len(edition_dict['descriptions_mapped'].get('author') or []) > 0:
+                edition_dict['authors_normalized'] = ", ".join(author.strip() for author in edition_dict['descriptions_mapped']['author'])
+
+            edition_dict['cover_url_guess'] = edition_dict['cover_url']
+            coverurls = edition_dict['descriptions_mapped'].get('coverurl') or []
+            if (len(coverurls) > 0) and (len(coverurls[0]) > 0):
+                edition_dict['cover_url_guess'] = coverurls[0]
+            if edition_dict['cover_exists'] > 0:
+                edition_dict['cover_url_guess'] = f"https://libgen.li/editioncovers/{(edition_dict['e_id'] // 1000) * 1000}/{edition_dict['e_id']}.jpg"
+
+            issue_other_fields = dict((key, edition_dict[key]) for key in allthethings.utils.LGLI_ISSUE_OTHER_FIELDS if edition_dict[key] not in ['', '0', 0, None])
+            if len(issue_other_fields) > 0:
+                edition_dict['issue_other_fields_json'] = allthethings.utils.nice_json(issue_other_fields)
+            standard_info_fields = dict((key, edition_dict['descriptions_mapped'][key]) for key in allthethings.utils.LGLI_STANDARD_INFO_FIELDS if edition_dict['descriptions_mapped'].get(key) not in ['', '0', 0, None])
+            if len(standard_info_fields) > 0:
+                edition_dict['standard_info_fields_json'] = allthethings.utils.nice_json(standard_info_fields)
+            date_info_fields = dict((key, edition_dict['descriptions_mapped'][key]) for key in allthethings.utils.LGLI_DATE_INFO_FIELDS if edition_dict['descriptions_mapped'].get(key) not in ['', '0', 0, None])
+            if len(date_info_fields) > 0:
+                edition_dict['date_info_fields_json'] = allthethings.utils.nice_json(date_info_fields)
+
+            issue_series_title_normalized = []
+            if len((edition_dict['issue_series_title'] or '').strip()) > 0:
+                issue_series_title_normalized.append(edition_dict['issue_series_title'].strip())
+            if len((edition_dict['issue_series_volume_name'] or '').strip()) > 0:
+                issue_series_title_normalized.append(edition_dict['issue_series_volume_name'].strip())
+            if len((edition_dict['issue_series_volume_number'] or '').strip()) > 0:
+                issue_series_title_normalized.append('Volume ' + edition_dict['issue_series_volume_number'].strip())
+            elif len((issue_other_fields.get('issue_year_number') or '').strip()) > 0:
+                issue_series_title_normalized.append('#' + issue_other_fields['issue_year_number'].strip())
+            edition_dict['issue_series_title_normalized'] = ", ".join(issue_series_title_normalized) if len(issue_series_title_normalized) > 0 else ''
+
+            publisher_titles = (edition_dict['descriptions_mapped'].get('publisher_title') or [])
+            edition_dict['publisher_normalized'] = ''
+            if len((edition_dict['publisher'] or '').strip()) > 0:
+                edition_dict['publisher_normalized'] = edition_dict['publisher'].strip()
+            elif len(publisher_titles) > 0 and len(publisher_titles[0].strip()) > 0:
+                edition_dict['publisher_normalized'] = publisher_titles[0].strip()
+            elif len((edition_dict['issue_series_publisher'] or '').strip()) > 0:
+                edition_dict['publisher_normalized'] = edition_dict['issue_series_publisher'].strip()
+                if len((edition_dict['issue_series_issn'] or '').strip()) > 0:
+                    edition_dict['publisher_normalized'] += ' (ISSN ' + edition_dict['issue_series_issn'].strip() + ')'
+
+            date_normalized = []
+            if len((edition_dict['year'] or '').strip()) > 0:
+                date_normalized.append(edition_dict['year'].strip())
+            if len((edition_dict['month'] or '').strip()) > 0:
+                date_normalized.append(edition_dict['month'].strip())
+            if len((edition_dict['day'] or '').strip()) > 0:
+                date_normalized.append(edition_dict['day'].strip())
+            edition_dict['date_normalized'] = " ".join(date_normalized)
+
+            edition_varia_normalized = []
+            if len((edition_dict['issue_series_title_normalized'] or '').strip()) > 0:
+                edition_varia_normalized.append(edition_dict['issue_series_title_normalized'].strip())
+            if len((edition_dict['issue_number'] or '').strip()) > 0:
+                edition_varia_normalized.append('#' + edition_dict['issue_number'].strip())
+            if len((edition_dict['issue_year_number'] or '').strip()) > 0:
+                edition_varia_normalized.append('#' + edition_dict['issue_year_number'].strip())
+            if len((edition_dict['issue_volume'] or '').strip()) > 0:
+                edition_varia_normalized.append(edition_dict['issue_volume'].strip())
+            if (len((edition_dict['issue_first_page'] or '').strip()) > 0) or (len((edition_dict['issue_last_page'] or '').strip()) > 0):
+                edition_varia_normalized.append('pages ' + (edition_dict['issue_first_page'] or '').strip() + '-' + (edition_dict['issue_last_page'] or '').strip())
+            if len((edition_dict['series_name'] or '').strip()) > 0:
+                edition_varia_normalized.append(edition_dict['series_name'].strip())
+            if len((edition_dict['edition'] or '').strip()) > 0:
+                edition_varia_normalized.append(edition_dict['edition'].strip())
+            if len((edition_dict['date_normalized'] or '').strip()) > 0:
+                edition_varia_normalized.append(edition_dict['date_normalized'].strip())
+            edition_dict['edition_varia_normalized'] = ', '.join(edition_varia_normalized)
+
+            language_codes = [get_bcp47_lang_codes(language_code) for language_code in (edition_dict['descriptions_mapped'].get('language') or [])]
+            edition_dict['language_codes'] = combine_bcp47_lang_codes(language_codes)
+            languageoriginal_codes = [get_bcp47_lang_codes(language_code) for language_code in (edition_dict['descriptions_mapped'].get('languageoriginal') or [])]
+            edition_dict['languageoriginal_codes'] = combine_bcp47_lang_codes(languageoriginal_codes)
+
+            allthethings.utils.init_identifiers_and_classification_unified(edition_dict)
+            allthethings.utils.add_identifier_unified(edition_dict, 'doi', edition_dict['doi'].lower())
+            for key, values in edition_dict['descriptions_mapped'].items():
+                if key in allthethings.utils.LGLI_IDENTIFIERS:
+                    for value in values:
+                        allthethings.utils.add_identifier_unified(edition_dict, allthethings.utils.LGLI_IDENTIFIERS_MAPPING.get(key, key), value)
+            for key, values in edition_dict['descriptions_mapped'].items():
+                if key in allthethings.utils.LGLI_CLASSIFICATIONS:
+                    for value in values:
+                        allthethings.utils.add_classification_unified(edition_dict, allthethings.utils.LGLI_CLASSIFICATIONS_MAPPING.get(key, key), value)
+            allthethings.utils.add_isbns_unified(edition_dict, edition_dict['descriptions_mapped'].get('isbn') or [])
+            allthethings.utils.add_isbns_unified(edition_dict, allthethings.utils.get_isbnlike('\n'.join(edition_dict['descriptions_mapped'].get('description') or [])))
+            if len((edition_dict['issue_series_issn'] or '').strip()) > 0:
+                allthethings.utils.add_issn_unified(edition_dict, edition_dict['issue_series_issn'].strip())
+
+            edition_dict['stripped_description_normalized'] = ''
+            if len(edition_dict['descriptions_mapped'].get('description') or []) > 0:
+                edition_dict['stripped_description_normalized'] = strip_description("\n\n".join(edition_dict['descriptions_mapped']['description']))
+
+            edition_dict['edition_type_full'] = allthethings.utils.LGLI_EDITION_TYPE_MAPPING.get(edition_dict['type'], '')
+
+            edition_dict_comments: CommentsDict = {
+                **allthethings.utils.COMMON_DICT_COMMENTS,
+                "editions": ("before", ["Files can be associated with zero or more editions."
+                                        "Sometimes it corresponds to a particular physical version of a book (similar to ISBN records, or 'editions' in Open Library), but it may also represent a chapter in a periodical (more specific than a single book), or a collection of multiple books (more general than a single book). However, in practice, in most cases files only have a single edition.",
+                                        "Note that while usually there is only one 'edition' associated with a file, it is common to have multiple files associated with an edition. For example, different people might have scanned a book."]),
+                "issue_series_title": ("before", ["The `issue_series_*` fields were loaded from the `series` table using `issue_s_id`."]),
+                "authors_normalized": ("before", ["Anna's Archive best guess at the authors, based on the regular `author` field and `author` from `descriptions_mapped`."]),
+                "cover_url_guess": ("before", ["Anna's Archive best guess at the full URL to the cover image on libgen.li, for this specific edition."]),
+                "issue_series_title_normalized": ("before", ["Anna's Archive version of the 'issue_series_title', 'issue_series_volume_name', 'issue_series_volume_number', and 'issue_year_number' fields; combining them into a single field for display and search."]),
+                "publisher_normalized": ("before", ["Anna's Archive version of the 'publisher', 'publisher_title_first', 'issue_series_publisher', and 'issue_series_issn' fields; combining them into a single field for display and search."]),
+                "date_normalized": ("before", ["Anna's Archive combined version of the 'year', 'month', and 'day' fields."]),
+                "edition_varia_normalized": ("before", ["Anna's Archive version of the 'issue_series_title_normalized', 'issue_number', 'issue_year_number', 'issue_volume', 'issue_first_page', 'issue_last_page', 'series_name', 'edition', and 'date_normalized' fields; combining them into a single field for display and search."]),
+                "language_codes": ("before", ["Anna's Archive version of the 'language' field, where we attempted to parse them into BCP 47 tags."]),
+                "languageoriginal_codes": ("before", ["Same as 'language_codes' but for the 'languageoriginal' field, which contains the original language if the work is a translation."]),
+                "edition_type_full": ("after", ["Anna's Archive expansion of the `type` field in the edition, based on the `descr_elems` table."]),
+            }
+            lgli_file_dict['editions_all'].append(add_comments_to_dict(edition_dict, edition_dict_comments))
+
+        lgli_file_dict['editions'] = lgli_file_dict['editions_all'][0:5]
+
+        lgli_file_dict['file_unified_data']['filesize_best'] = lgli_file_dict.get('filesize') or 0
+        
+        lgli_file_dict['file_unified_data']['title_best'] = (lgli_file_dict['editions'][0]['title'] or '').strip() if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['title_additional'] = [(edition['title'] or '').strip() for edition in lgli_file_dict['editions']]
+        lgli_file_dict['file_unified_data']['title_additional'] = [title.strip() for edition in lgli_file_dict['editions'] for title in (edition['descriptions_mapped'].get('maintitleonoriginallanguage') or [])]
+        lgli_file_dict['file_unified_data']['title_additional'] = [title.strip() for edition in lgli_file_dict['editions'] for title in (edition['descriptions_mapped'].get('maintitleonenglishtranslate') or [])]
+
+        lgli_file_dict['file_unified_data']['author_best'] = lgli_file_dict['editions'][0]['authors_normalized'] if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['author_additional'] = [edition['authors_normalized'] for edition in lgli_file_dict['editions']]
+
+        lgli_file_dict['file_unified_data']['publisher_best'] = lgli_file_dict['editions'][0]['publisher_normalized'] if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['publisher_additional'] = [edition['publisher_normalized'] for edition in lgli_file_dict['editions']]
+
+        lgli_file_dict['file_unified_data']['edition_varia_best'] = lgli_file_dict['editions'][0]['edition_varia_normalized'] if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['edition_varia_additional'] = [edition['edition_varia_normalized'] for edition in lgli_file_dict['editions']]
+
+        lgli_file_dict['file_unified_data']['year_best'] = (lgli_file_dict['editions'][0]['year'] or '').strip() if len(lgli_file_dict['editions']) == 1 else ''
+        if lgli_file_dict['file_unified_data']['year_best'] == '':
+            lgli_file_dict['file_unified_data']['year_best'] = (lgli_file_dict['editions'][0]['issue_year_number'] or '').strip() if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['year_additional'] = [(edition['year'] or '').strip() for edition in lgli_file_dict['editions']] + [(edition['issue_year_number'] or '').strip() for edition in lgli_file_dict['editions']]
+
+        lgli_file_dict['file_unified_data']['stripped_description_best'] = lgli_file_dict['editions'][0]['stripped_description_normalized'] if len(lgli_file_dict['editions']) == 1 else ''
+        lgli_file_dict['file_unified_data']['stripped_description_additional'] = [edition['stripped_description_normalized'] for edition in lgli_file_dict['editions']]
+
+        lgli_file_dict['file_unified_data']['comments_multiple'] = [s for s in [
+            ' -- '.join([s for s in [*(lgli_file_dict.get('descriptions_mapped') or {}).get('descriptions_mapped.library', []), *lgli_file_dict.get('descriptions_mapped', {}).get('descriptions_mapped.library_issue', [])] if s]),
+            *[(edition.get('editions_add_info') or '').strip() for edition in lgli_file_dict['editions']],
+            *[(edition.get('commentary') or '').strip() for edition in lgli_file_dict['editions']],
+            *[note.strip() for edition in lgli_file_dict['editions'] for note in (((lgli_file_dict or {}).get('descriptions_mapped') or {}).get('descriptions_mapped.notes') or [])],
+        ] if s]
+
+        lgli_file_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([edition['language_codes'] for edition in lgli_file_dict['editions']])
+
+        lgli_file_dict['cover_url_guess'] = ''
+        if lgli_file_dict['cover_exists'] > 0:
+            lgli_file_dict['cover_url_guess'] = f"https://libgen.li/comicscovers/{lgli_file_dict['md5'].lower()}.jpg"
+            if lgli_file_dict['libgen_id'] and lgli_file_dict['libgen_id'] > 0:
+                lgli_file_dict['cover_url_guess'] = f"https://libgen.li/covers/{(lgli_file_dict['libgen_id'] // 1000) * 1000}/{lgli_file_dict['md5'].lower()}.jpg"
+            if lgli_file_dict['comics_id'] and lgli_file_dict['comics_id'] > 0:
+                lgli_file_dict['cover_url_guess'] = f"https://libgen.li/comicscovers_repository/{(lgli_file_dict['comics_id'] // 1000) * 1000}/{lgli_file_dict['md5'].lower()}.jpg"
+            if lgli_file_dict['fiction_id'] and lgli_file_dict['fiction_id'] > 0:
+                lgli_file_dict['cover_url_guess'] = f"https://libgen.li/fictioncovers/{(lgli_file_dict['fiction_id'] // 1000) * 1000}/{lgli_file_dict['md5'].lower()}.jpg"
+            if lgli_file_dict['fiction_rus_id'] and lgli_file_dict['fiction_rus_id'] > 0:
+                lgli_file_dict['cover_url_guess'] = f"https://libgen.li/fictionruscovers/{(lgli_file_dict['fiction_rus_id'] // 1000) * 1000}/{lgli_file_dict['md5'].lower()}.jpg"
+            if lgli_file_dict['magz_id'] and lgli_file_dict['magz_id'] > 0:
+                lgli_file_dict['cover_url_guess'] = f"https://libgen.li/magzcovers/{(lgli_file_dict['magz_id'] // 1000) * 1000}/{lgli_file_dict['md5'].lower()}.jpg"
+
+        if len(lgli_file_dict['cover_url_guess']) > 0:
+            lgli_file_dict['file_unified_data']['cover_url_best'] = lgli_file_dict['cover_url_guess']
+        else:
+            for edition_dict in lgli_file_dict['editions']:
+                if len(edition_dict['cover_url_guess']) > 0:
+                    lgli_file_dict['file_unified_data']['cover_url_best'] = edition_dict['cover_url_guess']
+                    break
+
+        # TODO: Unused
+        lgli_file_dict['scimag_url_guess'] = ''
+        if len(lgli_file_dict['scimag_archive_path']) > 0:
+            lgli_file_dict['scimag_url_guess'] = lgli_file_dict['scimag_archive_path'].replace('\\', '/')
+            if lgli_file_dict['scimag_url_guess'].endswith('.' + lgli_file_dict['extension']):
+                lgli_file_dict['scimag_url_guess'] = lgli_file_dict['scimag_url_guess'][0:-len('.' + lgli_file_dict['extension'])]
+            if lgli_file_dict['scimag_url_guess'].startswith('10.0000/') and '%2F' in lgli_file_dict['scimag_url_guess']:
+                lgli_file_dict['scimag_url_guess'] = 'http://' + lgli_file_dict['scimag_url_guess'][len('10.0000/'):].replace('%2F', '/')
+            else:
+                lgli_file_dict['scimag_url_guess'] = 'https://doi.org/' + lgli_file_dict['scimag_url_guess']
+
+        lgli_file_dict['file_unified_data']['identifiers_unified'] = allthethings.utils.merge_unified_fields([lgli_file_dict['identifiers_unified']] + [edition['identifiers_unified'] for edition in lgli_file_dict['editions']])
+        lgli_file_dict['file_unified_data']['classifications_unified'] = allthethings.utils.merge_unified_fields([lgli_file_dict['classifications_unified']] + [edition['classifications_unified'] for edition in lgli_file_dict['editions']])
+
+        if lgli_file_dict['time_added'] != '0000-00-00 00:00:00':
+            if not isinstance(lgli_file_dict['time_added'], datetime.datetime):
+                raise Exception(f"Unexpected {lgli_file_dict['time_added']=} for {lgli_file_dict=}")
+            lgli_file_dict['file_unified_data']['added_date_unified'] = { 'date_lgli_source': lgli_file_dict['time_added'].isoformat().split('T', 1)[0] }
+
+        if (lgli_file_dict['visible'] or '') != '':
+            lgli_file_dict['file_unified_data']['problems'].append({ 'type': 'lgli_visible', 'descr': (lgli_file_dict['visible'] or ''), 'only_if_no_partner_server': ((lgli_file_dict['visible'] or '').strip().lower() == 'cpr'), 'better_aarecord_id': f"md5:{lgli_file_dict['generic'].lower()}" if lgli_file_dict['generic'] else '' })
+        if (lgli_file_dict['broken'] or '') in [1, "1", "y", "Y"]:
+            lgli_file_dict['file_unified_data']['problems'].append({ 'type': 'lgli_broken', 'descr': (lgli_file_dict['broken'] or ''), 'only_if_no_partner_server': False, 'better_aarecord_id': f"md5:{lgli_file_dict['generic'].lower()}" if lgli_file_dict['generic'] else '' })
+
+        if lgli_file_dict['libgen_topic'] == 'l':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        if lgli_file_dict['libgen_topic'] == 'f':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+        if lgli_file_dict['libgen_topic'] == 'r':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+        if lgli_file_dict['libgen_topic'] == 'a':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'journal_article'
+        if lgli_file_dict['libgen_topic'] == 's':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'standards_document'
+        if lgli_file_dict['libgen_topic'] == 'm':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'magazine'
+        if lgli_file_dict['libgen_topic'] == 'c':
+            lgli_file_dict['file_unified_data']['content_type_best'] = 'book_comic'
+
+        lgli_file_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a Libgen.li file record, augmented by Anna's Archive.",
+                     "More details at https://annas-archive.li/datasets/lgli",
+                     "Most of these fields are explained at https://libgen.li/community/app.php/article/new-database-structure-published-o%CF%80y6%D0%BB%D0%B8%C4%B8o%D0%B2a%D0%BDa-%D0%BDo%D0%B2a%D1%8F-c%D1%82py%C4%B8%D1%82ypa-6a%D0%B7%C6%85i-%D0%B4a%D0%BD%D0%BD%C6%85ix",
+                     "The source URL is https://libgen.li/file.php?id=<f_id>",
+                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "cover_url_guess": ("after", ["Anna's Archive best guess at the full URL to the cover image on libgen.li, for this specific file (not taking into account editions)."]),
+            "cover_url_guess_normalized": ("after", ["Anna's Archive best guess at the full URL to the cover image on libgen.li, using the guess from the first edition that has a non-empty guess, if the file-specific guess is empty."]),
+            "scimag_url_guess": ("after", ["Anna's Archive best guess at the canonical URL for journal articles."]),
+            "scimag_archive_path_decoded": ("after", ["scimag_archive_path but with URL decoded"]),
+            "libgen_topic": ("after", ["The primary subcollection this file belongs to: l=Non-fiction ('libgen'), s=Standards document, m=Magazine, c=Comic, f=Fiction, r=Russian Fiction, a=Journal article (Sci-Hub/scimag)"]),
+        }
+        lgli_file_dicts.append(add_comments_to_dict(lgli_file_dict, lgli_file_dict_comments))
+
+    return lgli_file_dicts
+
+def get_isbndb_dicts(session: Session, key: str, canonical_isbn13s: list[str]) -> list[IsbndbDict]:
+    if key not in ['isbn13']:
+        raise Exception(f"Unsupported get_isbndb_dicts key: {key}")
+    if len(canonical_isbn13s) == 0:
+        return []
+
+    isbndb13_grouped = collections.defaultdict(list)
+    cursor = allthethings.utils.get_cursor_ping(session)
+    cursor.execute('SELECT * FROM isbndb_isbns WHERE isbn13 IN %(canonical_isbn13s)s', { 'canonical_isbn13s': canonical_isbn13s })
+    for row in cursor.fetchall():
+        isbndb13_grouped[row['isbn13']].append(row)
+    isbndb10_grouped = collections.defaultdict[str, list[MysqlIsbndbIsbns]](list)
+    isbn10s: list[str] = list(filter(lambda x: x is not None, [isbnlib.to_isbn10(isbn13) for isbn13 in canonical_isbn13s]))
+    if len(isbn10s) > 0:
+        cursor.execute('SELECT * FROM isbndb_isbns WHERE isbn10 IN %(isbn10s)s', { 'isbn10s': isbn10s })
+        for row in cursor.fetchall():
+            # ISBNdb has a bug where they just chop off the prefix of ISBN-13, which is incorrect if the prefix is anything
+            # besides "978"; so we double-check on this.
+            if row['isbn13'][0:3] == '978':
+                isbndb10_grouped[row['isbn10']].append(row)
+
+    isbndb_dicts: list[IsbndbDict] = []
+    for canonical_isbn13 in canonical_isbn13s:
+        isbndb_dict: IsbndbDict = {
+            "requested_func": "get_isbndb_dicts",
+            "requested_key": key,
+            "requested_value": canonical_isbn13,
+            "canonical_record_url": f"/isbndb/{canonical_isbn13}",
+            "debug_url": f"/db/source_record/get_isbndb_dicts/{key}/{canonical_isbn13}.json.html",
+            "ean13": isbnlib.ean13(canonical_isbn13),
+            "isbn13": isbnlib.ean13(canonical_isbn13),
+            "isbn10": isbnlib.to_isbn10(canonical_isbn13),
+            "added_date_unified": { "date_isbndb_scrape": "2022-09-01" },
+        }
+
+        isbndb_books: dict[str, Any] = {}
+        if isbndb_dict['isbn10']:
+            isbndb10_all = isbndb10_grouped[isbndb_dict['isbn10']]
+            for isbndb10 in isbndb10_all:
+                isbndb_books[isbndb10['isbn13'] + '-' + isbndb10['isbn10']] = { **isbndb10, 'source_isbn': isbndb_dict['isbn10'], 'matchtype': 'ISBN-10' }
+        isbndb13_all = isbndb13_grouped[canonical_isbn13]
+        for isbndb13 in isbndb13_all:
+            key = isbndb13['isbn13'] + '-' + isbndb13['isbn10']
+            if key in isbndb_books:
+                isbndb_books[key]['matchtype'] = 'ISBN-10 and ISBN-13'
+            else:
+                isbndb_books[key] = { **isbndb13, 'source_isbn': canonical_isbn13, 'matchtype': 'ISBN-13' }
+
+        for isbndb_book in isbndb_books.values():
+            json_data: IsbndbBookJson = cast(IsbndbBookJson, orjson.loads(isbndb_book['json']))
+            json_data['subjects'] = json_data.get('subjects', None) or []
+            isbndb_book['json'] = json_data
+
+        # There seem to be a bunch of ISBNdb books with only a language, which is not very useful.
+        isbndb_dict['isbndb_inner'] = [isbndb_book for isbndb_book in isbndb_books.values() if len(isbndb_book['json'].get('title') or '') > 0 or len(isbndb_book['json'].get('title_long') or '') > 0 or len(isbndb_book['json'].get('authors') or []) > 0 or len(isbndb_book['json'].get('synopsis') or '') > 0 or len(isbndb_book['json'].get('overview') or '') > 0]
+
+        if len(isbndb_dict['isbndb_inner']) == 0:
+            continue
+
+        for index, isbndb_inner_dict in enumerate(isbndb_dict['isbndb_inner']):
+            isbndb_inner_dict['language_codes'] = get_bcp47_lang_codes(isbndb_inner_dict['json'].get('language') or '')
+            isbndb_inner_dict['edition_varia_normalized'] = ", ".join(list(dict.fromkeys([item for item in [
+                str(isbndb_inner_dict['json'].get('edition') or '').strip(),
+                str(isbndb_inner_dict['json'].get('date_published') or '').split('T')[0].strip(),
+            ] if item != ''])))
+            isbndb_inner_dict['title_normalized'] = max([isbndb_inner_dict['json'].get('title') or '', isbndb_inner_dict['json'].get('title_long') or ''], key=len).strip()
+            isbndb_inner_dict['year_normalized'] = ''
+            potential_year = re.search(r"(\d\d\d\d)", str(isbndb_inner_dict['json'].get('date_published') or '').split('T')[0])
+            if potential_year is not None:
+                isbndb_inner_dict['year_normalized'] = potential_year[0]
+            # There is often also isbndb_inner_dict['json']['image'], but sometimes images get added later, so we can make a guess ourselves.
+            isbndb_inner_dict['cover_url_guess'] = f"https://images.isbndb.com/covers/{isbndb_inner_dict['isbn13'][-4:-2]}/{isbndb_inner_dict['isbn13'][-2:]}/{isbndb_inner_dict['isbn13']}.jpg"
+
+            isbndb_inner_comments: CommentsDict = {
+                "edition_varia_normalized": ("after", ["Anna's Archive version of the 'edition', and 'date_published' fields; combining them into a single field for display and search."]),
+                "title_normalized": ("after", ["Anna's Archive version of the 'title', and 'title_long' fields; we take the longest of the two."]),
+                "json": ("before", ["Raw JSON straight from the ISBNdb API."]),
+                "cover_url_guess": ("after", ["Anna's Archive best guess of the cover URL, since sometimes the 'image' field is missing from the JSON."]),
+                "year_normalized": ("after", ["Anna's Archive version of the year of publication, by extracting it from the 'date_published' field."]),
+                "language_codes": ("before", ["Anna's Archive version of the 'language' field, where we attempted to parse them into BCP 47 tags."]),
+                "matchtype": ("after", ["Whether the canonical ISBN-13 matched the API's ISBN-13, ISBN-10, or both."]),
+            }
+            isbndb_dict['isbndb_inner'][index] = add_comments_to_dict(isbndb_dict['isbndb_inner'][index], isbndb_inner_comments)
+
+        isbndb_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        allthethings.utils.add_isbns_unified(isbndb_dict['file_unified_data'], [canonical_isbn13])
+        isbndb_dict['file_unified_data']['cover_url_best'] = ''
+        for isbndb_inner_dict in isbndb_dict['isbndb_inner']:
+            cover_url = (isbndb_inner_dict['json'].get('image') or '').strip().lower()
+            if cover_url != '':
+                isbndb_dict['file_unified_data']['cover_url_best'] = cover_url
+                break
+        isbndb_dict['file_unified_data']['cover_url_additional'] = [isbndb_inner_dict['cover_url_guess'] for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['title_additional'] = [isbndb_inner_dict['title_normalized'] for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['author_additional'] = [", ".join(isbndb_inner_dict['json'].get('authors') or []) for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['publisher_additional'] = [(isbndb_inner_dict['json'].get('publisher') or '').strip() for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['edition_varia_additional'] = [(isbndb_inner_dict.get('edition_varia_normalized') or '').strip() for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['year_additional'] = [(isbndb_inner_dict.get('year_normalized') or '').strip() for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['stripped_description_additional'] = [(isbndb_inner_dict['json'].get('synopsis') or '').strip() for isbndb_inner_dict in isbndb_dict['isbndb_inner']] + [(isbndb_inner_dict['json'].get('overview') or '').strip() for isbndb_inner_dict in isbndb_dict['isbndb_inner']]
+        isbndb_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([isbndb_inner_dict['language_codes'] for isbndb_inner_dict in isbndb_dict['isbndb_inner']])
+        isbndb_dict['file_unified_data']['added_date_unified'] = { "date_isbndb_scrape": "2022-09-01" }
+
+        if isbndb_dict['file_unified_data']['cover_url_best'] == '':
+            isbndb_dict['file_unified_data']['cover_url_best'] = max(isbndb_dict['file_unified_data']['cover_url_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['title_best'] = max(isbndb_dict['file_unified_data']['title_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['author_best'] = max(isbndb_dict['file_unified_data']['author_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['publisher_best'] = max(isbndb_dict['file_unified_data']['publisher_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['edition_varia_best'] = max(isbndb_dict['file_unified_data']['edition_varia_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['year_best'] = max(isbndb_dict['file_unified_data']['year_additional'] + [''], key=len)
+        isbndb_dict['file_unified_data']['stripped_description_best'] = max(isbndb_dict['file_unified_data']['stripped_description_additional'] + [''], key=len)
+
+        isbndb_wrapper_comments: CommentsDict = {
+            "requested_func": ("before", ["Metadata from our ISBNdb collection, augmented by Anna's Archive.",
+                               "More details at https://annas-archive.li/datasets",
+                               allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "isbndb_inner": ("before", ["All matching records from the ISBNdb database."]),
+        }
+        isbndb_dicts.append(add_comments_to_dict(isbndb_dict, isbndb_wrapper_comments))
+
+    return isbndb_dicts
+
+def get_scihub_doi_dicts(session: Session, key: str, values: list[str]) -> list[ScihubDoiDict]:
+    if key not in ['doi']:
+        raise Exception(f"Unexpected 'key' in get_scihub_doi_dicts: '{key}'")
+    if len(values) == 0:
+        return []
+
+    scihub_dois = []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute('SELECT doi FROM scihub_dois WHERE doi IN %(values)s', { "values": [str(value).lower() for value in values] })
+        scihub_dois = list(cursor.fetchall())
+    except Exception as err:
+        print(f"Error in get_scihub_doi_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    scihub_doi_dicts: list[ScihubDoiDict] = []
+    for scihub_doi in scihub_dois:
+        scihub_doi_dict: ScihubDoiDict = {
+            "requested_func": "get_scihub_doi_dicts",
+            "requested_key": key,
+            "requested_value": scihub_doi['doi'],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_scihub_doi_dicts/{key}/{scihub_doi['doi']}.json.html",
+            "doi": scihub_doi["doi"].lower(),
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+        }
+        allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('scihub', f"{scihub_doi['doi'].lower().strip()}.pdf"))
+        scihub_doi_dict["file_unified_data"]["content_type_best"] = 'journal_article'
+        allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], "doi", scihub_doi_dict["doi"].lower())
+        scihub_doi_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a file from Sci-Hub's dois-2022-02-12.7z dataset.",
+                              "More details at https://annas-archive.li/datasets/scihub",
+                              "The source URL is https://sci-hub.ru/datasets/dois-2022-02-12.7z",
+                              allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+        }
+        scihub_doi_dicts.append(add_comments_to_dict(scihub_doi_dict, scihub_doi_dict_comments))
+    return scihub_doi_dicts
+
+def oclc_get_authors_from_contributors(contributors: list[dict[str, Any]]) -> str:
+    has_primary = any(contributor['isPrimary'] for contributor in contributors)
+    has_author_relator = any('aut' in (contributor.get('relatorCodes') or []) for contributor in contributors)
+    authors = []
+    for contributor in contributors:
+        author = []
+        if has_primary and (not contributor['isPrimary']):
+            continue
+        if has_author_relator and ('aut' not in (contributor.get('relatorCodes') or [])):
+            continue
+        if 'nonPersonName' in contributor:
+            author = [contributor['nonPersonName'].get('text') or '']
+        else:
+            author = [((contributor.get('firstName') or {}).get('text') or ''), ((contributor.get('secondName') or {}).get('text') or '')]
+
+        author_full = ' '.join([s for s in [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in author] if s])
+        if len(author_full) > 0:
+            authors.append(author_full)
+    return "; ".join(authors)
+
+def oclc_get_authors_from_authors(authors: list[dict[str, Any]]) -> str:
+    contributors = []
+    for author in authors:
+        contributors.append({
+            'firstName': {'text': (author['firstNameObject'].get('data') or '')},
+            'secondName': {'text': ', '.join([s for s in [(author['lastNameObject'].get('data') or ''), (author.get('notes') or '')] if s])},
+            'isPrimary': author['primary'],
+            'relatorCodes': [(relator.get('code') or '') for relator in (author.get('relatorList') or {'relators':[]})['relators']],
+        })
+    return oclc_get_authors_from_contributors(contributors)
+
+def oclc_string_good_enough_for_best(string: str, language_codes: list[str]) -> bool:
+    string = string.strip()
+    if len(string) < 6:
+        return False
+    if (('zh' in language_codes) or len(string) >= 20) and allthethings.utils.looks_like_pinyin(string):
+        return False
+    return True
+
+def get_oclc_dicts(session: Session, key: str, values: list[str]) -> list[OclcDict]:
+    if len(values) == 0:
+        return []
+    if key != 'oclc':
+        raise Exception(f"Unexpected 'key' in get_oclc_dicts: '{key}'")
+
+    rows = []
+    cursor = allthethings.utils.get_cursor_ping(session)
+    for values_chunk in more_itertools.chunked(values, 40):
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute('SELECT primary_id, byte_offset, byte_length FROM annas_archive_meta__aacid__worldcat WHERE primary_id IN %(values)s', { "values": [str(val).zfill(13) for val in values_chunk] })
+        rows += list(cursor.fetchall())
+
+    worldcat_oclc_ids = []
+    worldcat_offsets_and_lengths: list[tuple[int, int]] = []
+    for row in sorted(rows, key=lambda r: r['byte_offset']):
+        worldcat_oclc_ids.append(str(int(row['primary_id'])))
+        worldcat_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+
+    if len(worldcat_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_oclc_id = collections.defaultdict(list)
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'worldcat', worldcat_offsets_and_lengths)):
+        aac_records_by_oclc_id[str(worldcat_oclc_ids[index])].append(orjson.loads(line_bytes))
+
+    oclc_dicts: list[OclcDict] = []
+    for oclc_id, aac_records_unsorted in aac_records_by_oclc_id.items():
+        # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
+        # We use this sorting here.
+        natsort_key = natsort.natsort_keygen()
+        aac_records = sorted(aac_records_unsorted, key=lambda aac_record: ([natsort_key(filename) for filename in aac_record['metadata'].get('from_filenames') or []], aac_record['aacid']))
+
+        oclc_dict: OclcDict = {
+            "requested_func": "get_oclc_dicts",
+            "requested_key": key,
+            "requested_value": oclc_id,
+            "canonical_record_url": f"/oclc/{oclc_id}",
+            "debug_url": f"/db/source_record/get_oclc_dicts/{key}/{oclc_id}.json.html",
+        }
+        oclc_dict["oclc_id"] = oclc_id
+        oclc_dict["aa_oclc_derived"] = {}
+        oclc_dict["aa_oclc_derived"]["title_additional"] = []
+        oclc_dict["aa_oclc_derived"]["author_additional"] = []
+        oclc_dict["aa_oclc_derived"]["publisher_additional"] = []
+        oclc_dict["aa_oclc_derived"]["edition_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["place_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["date_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["year_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["series_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["volume_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["description_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["languages_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["isbn_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["issn_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["doi_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["general_format_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["specific_format_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["rft_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"] = []
+        oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] = -1
+        oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] = -1
+        oclc_dict["aa_oclc_derived"]["library_ids_multiple"] = []
+        oclc_dict["aa_oclc_derived"]["from_filenames_multiple"] = []
+        oclc_dict["aac_records"] = aac_records
+
+        for aac_record in aac_records:
+            aac_metadata = aac_record['metadata']
+
+            if 'from_filenames' in aac_metadata:
+                oclc_dict["aa_oclc_derived"]["from_filenames_multiple"] += aac_metadata['from_filenames']
+            
+            if 'other_meta_type' in aac_metadata:
+                if aac_metadata['other_meta_type'] == 'search_editions_response':
+                    oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"].append(aac_metadata['number_of_records'])
+                else:
+                    raise Exception(f"Unexpected aac_metadata.other_meta_type: {aac_metadata['other_meta_type']=} {aac_record=}")
+            elif aac_metadata['type'] in 'title_json':
+                oclc_dict["aa_oclc_derived"]["title_additional"].append((aac_metadata['record'].get('title') or ''))
+                oclc_dict["aa_oclc_derived"]["author_additional"].append(oclc_get_authors_from_contributors(aac_metadata['record'].get('contributors') or []))
+                oclc_dict["aa_oclc_derived"]["publisher_additional"].append((aac_metadata['record'].get('publisher') or ''))
+                oclc_dict["aa_oclc_derived"]["edition_multiple"].append((aac_metadata['record'].get('edition') or ''))
+                oclc_dict["aa_oclc_derived"]["place_multiple"].append((aac_metadata['record'].get('publicationPlace') or ''))
+                oclc_dict["aa_oclc_derived"]["date_multiple"].append((aac_metadata['record'].get('publicationDate') or ''))
+                oclc_dict["aa_oclc_derived"]["series_multiple"].append((aac_metadata['record'].get('series') or ''))
+                oclc_dict["aa_oclc_derived"]["volume_multiple"] += (aac_metadata['record'].get('seriesVolumes') or [])
+                oclc_dict["aa_oclc_derived"]["description_multiple"].append((aac_metadata['record'].get('summary') or ''))
+                oclc_dict["aa_oclc_derived"]["languages_multiple"].append(((aac_metadata['record'].get('titleInfo') or {}).get('languageCode') or '').lower())
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"].append((aac_metadata['record'].get('isbn13') or ''))
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"] += (aac_metadata['record'].get('isbns') or [])
+                oclc_dict["aa_oclc_derived"]["issn_multiple"].append((aac_metadata['record'].get('sourceIssn') or ''))
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (aac_metadata['record'].get('issns') or [])
+                oclc_dict["aa_oclc_derived"]["doi_multiple"].append((aac_metadata['record'].get('doi') or '').lower())
+                oclc_dict["aa_oclc_derived"]["general_format_multiple"].append((aac_metadata['record'].get('generalFormat') or ''))
+                oclc_dict["aa_oclc_derived"]["specific_format_multiple"].append((aac_metadata['record'].get('specificFormat') or ''))
+            elif aac_metadata['type'] == 'briefrecords_json':
+                oclc_dict["aa_oclc_derived"]["title_additional"].append((aac_metadata['record'].get('title') or ''))
+                oclc_dict["aa_oclc_derived"]["author_additional"].append(oclc_get_authors_from_contributors(aac_metadata['record'].get('contributors') or []))
+                oclc_dict["aa_oclc_derived"]["publisher_additional"].append((aac_metadata['record'].get('publisher') or ''))
+                oclc_dict["aa_oclc_derived"]["edition_multiple"].append((aac_metadata['record'].get('edition') or ''))
+                oclc_dict["aa_oclc_derived"]["place_multiple"].append((aac_metadata['record'].get('publicationPlace') or ''))
+                oclc_dict["aa_oclc_derived"]["date_multiple"].append((aac_metadata['record'].get('publicationDate') or ''))
+                oclc_dict["aa_oclc_derived"]["description_multiple"].append((aac_metadata['record'].get('summary') or ''))
+                oclc_dict["aa_oclc_derived"]["description_multiple"] += (aac_metadata['record'].get('summaries') or [])
+                oclc_dict["aa_oclc_derived"]["languages_multiple"].append((aac_metadata['record'].get('language') or ''))
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"].append((aac_metadata['record'].get('isbn13') or ''))
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"] += (aac_metadata['record'].get('isbns') or [])
+                oclc_dict["aa_oclc_derived"]["general_format_multiple"].append((aac_metadata['record'].get('generalFormat') or ''))
+                oclc_dict["aa_oclc_derived"]["specific_format_multiple"].append((aac_metadata['record'].get('specificFormat') or ''))
+                # TODO: unverified:
+                oclc_dict["aa_oclc_derived"]["issn_multiple"].append((aac_metadata['record'].get('sourceIssn') or ''))
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (aac_metadata['record'].get('issns') or [])
+                oclc_dict["aa_oclc_derived"]["doi_multiple"].append((aac_metadata['record'].get('doi') or '').lower())
+                # TODO: series/volume?
+            elif aac_metadata['type'] == 'providersearchrequest_json':
+                rft = urllib.parse.parse_qs((aac_metadata['record'].get('openUrlContextObject') or ''))
+                oclc_dict["aa_oclc_derived"]["rft_multiple"].append(rft)
+
+                oclc_dict["aa_oclc_derived"]["title_additional"].append((aac_metadata['record'].get('titleObject') or {}).get('data') or '')
+                oclc_dict["aa_oclc_derived"]["author_additional"].append(oclc_get_authors_from_authors(aac_metadata['record'].get('authors') or []))
+                oclc_dict["aa_oclc_derived"]["publisher_additional"] += (rft.get('rft.pub') or [])
+                oclc_dict["aa_oclc_derived"]["edition_multiple"].append((aac_metadata['record'].get('edition') or ''))
+                oclc_dict["aa_oclc_derived"]["place_multiple"] += (rft.get('rft.place') or [])
+                oclc_dict["aa_oclc_derived"]["date_multiple"] += (rft.get('rft.date') or [])
+                oclc_dict["aa_oclc_derived"]["date_multiple"].append((aac_metadata['record'].get('date') or ''))
+                oclc_dict["aa_oclc_derived"]["description_multiple"] += [(summary.get('data') or '') for summary in (aac_metadata['record'].get('summariesObjectList') or [])]
+                oclc_dict["aa_oclc_derived"]["languages_multiple"].append((aac_metadata['record'].get('language') or ''))
+                oclc_dict["aa_oclc_derived"]["general_format_multiple"] += [orjson.loads(dat)['stdrt1'] for dat in (rft.get('rft_dat') or [])]
+                oclc_dict["aa_oclc_derived"]["specific_format_multiple"] += [orjson.loads(dat)['stdrt2'] for dat in (rft.get('rft_dat') or [])]
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"] += (aac_metadata['record'].get('isbns') or [])
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"] += (rft.get('rft.isbn') or [])
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (rft.get('rft.issn') or [])
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (rft.get('rft.eissn') or [])
+
+                # TODO: series/volume?
+                # lcNumber, masterCallNumber
+            elif aac_metadata['type'] == 'legacysearch_html':
+                rft = {}
+                rft_match = re.search('url_ver=Z39.88-2004[^"]+', aac_metadata['html'])
+                if rft_match is not None:
+                    rft = urllib.parse.parse_qs(rft_match.group())
+                oclc_dict["aa_oclc_derived"]["rft_multiple"].append(rft)
+
+                oclc_dict["aa_oclc_derived"]["title_additional"] += (rft.get('rft.title') or [])
+                if (len(rft.get('rft.jtitle') or []) > 0) or (len(rft.get('rft.atitle') or []) > 0) or (len(rft.get('rft.btitle') or []) > 0):
+                    oclc_dict["aa_oclc_derived"]["title_additional"].append(' -- '.join((rft.get('rft.jtitle') or []) + (rft.get('rft.atitle') or []) + (rft.get('rft.btitle') or [])))
+                legacy_author_match = re.search('<div class="author">([^<]+)</div>', aac_metadata['html'])
+                if legacy_author_match:
+                    legacy_authors = legacy_author_match.group(1)
+                    if legacy_authors.startswith('by '):
+                        legacy_authors = legacy_authors[len('by '):]
+                    oclc_dict["aa_oclc_derived"]["author_additional"].append(legacy_authors)
+                oclc_dict["aa_oclc_derived"]["publisher_additional"] += (rft.get('rft.pub') or [])
+                oclc_dict["aa_oclc_derived"]["edition_multiple"] += (rft.get('rft.edition') or [])
+                oclc_dict["aa_oclc_derived"]["place_multiple"] += (rft.get('rft.place') or [])
+                oclc_dict["aa_oclc_derived"]["date_multiple"] += (rft.get('rft.date') or [])
+                legacy_language_match = re.search('<span class="itemLanguage">([^<]+)</span>', aac_metadata['html'])
+                if legacy_language_match:
+                    legacy_language = legacy_language_match.group(1)
+                    oclc_dict["aa_oclc_derived"]["languages_multiple"].append(legacy_language)
+                oclc_dict["aa_oclc_derived"]["general_format_multiple"] += [orjson.loads(dat)['stdrt1'] for dat in (rft.get('rft_dat') or [])]
+                oclc_dict["aa_oclc_derived"]["specific_format_multiple"] += [orjson.loads(dat)['stdrt2'] for dat in (rft.get('rft_dat') or [])]
+                oclc_dict["aa_oclc_derived"]["isbn_multiple"] += (rft.get('rft.isbn') or [])
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (rft.get('rft.issn') or [])
+                oclc_dict["aa_oclc_derived"]["issn_multiple"] += (rft.get('rft.eissn') or [])
+                # TODO: series/volume?
+            elif aac_metadata['type'] == 'search_holdings_all_editions_response':
+                oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"].append(aac_metadata['record']['totalHoldingCount'])
+                oclc_dict["aa_oclc_derived"]["library_ids_multiple"] += aac_metadata['record']['holdings']
+            elif aac_metadata['type'] == 'search_holdings_summary_all_editions':
+                # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
+                # We use this sorting here.
+                oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] = aac_metadata['record']['total_holding_count']
+                oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] = aac_metadata['record']['total_editions']
+            elif aac_metadata['type'] == 'search_holdings_all_editions_response_type':
+                # TODO
+                pass
+            elif aac_metadata['type'] in ['not_found_title_json', 'redirect_title_json']:
+                raise Exception(f"Should not encounter worldcat aac_metadata.type here (must be filtered out at AAC ingestion level): {aac_metadata['type']}")
+            else:
+                raise Exception(f"Unexpected aac_metadata.type: {aac_metadata['type']=} {aac_record=}")
+
+        oclc_dict["file_unified_data"] = allthethings.utils.make_file_unified_data()
+        oclc_dict["file_unified_data"]["title_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["title_additional"]]) if s]
+        oclc_dict["file_unified_data"]["author_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["author_additional"]]) if s]
+        oclc_dict["file_unified_data"]["publisher_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["publisher_additional"]]) if s]
+        oclc_dict["aa_oclc_derived"]["edition_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["edition_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["place_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["place_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["date_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["date_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["series_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["series_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["volume_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["volume_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["description_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["description_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["languages_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["languages_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["isbn_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["isbn_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["issn_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["issn_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["doi_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["doi_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["general_format_multiple"] = [s for s in dict.fromkeys([s.lower() for s in oclc_dict["aa_oclc_derived"]["general_format_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["specific_format_multiple"] = [s for s in dict.fromkeys([s.lower() for s in oclc_dict["aa_oclc_derived"]["specific_format_multiple"]]) if s]
+
+        for s in oclc_dict["aa_oclc_derived"]["date_multiple"]:
+            potential_year = re.search(r"(\d\d\d\d)", s)
+            if potential_year is not None:
+                oclc_dict["file_unified_data"]["year_additional"].append(potential_year[0])
+                if oclc_dict["file_unified_data"]["year_best"] == '':
+                    oclc_dict["file_unified_data"]["year_best"] = potential_year[0]
+
+        oclc_dict["file_unified_data"]["content_type_best"] = 'other'
+        if "thsis" in oclc_dict["aa_oclc_derived"]["specific_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'journal_article'
+        elif "mss" in oclc_dict["aa_oclc_derived"]["specific_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'journal_article'
+        elif "book" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = '' # So it defaults to book_unknown
+        elif "artchap" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'journal_article'
+        elif "artcl" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'journal_article'
+        elif "news" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'magazine'
+        elif "jrnl" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'magazine'
+        elif "msscr" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
+            oclc_dict["file_unified_data"]["content_type_best"] = 'musical_score'
+
+        edition_varia_normalized = ', '.join([s for s in dict.fromkeys([
+            max(['', *oclc_dict["aa_oclc_derived"]["series_multiple"]], key=len),
+            max(['', *oclc_dict["aa_oclc_derived"]["volume_multiple"]], key=len),
+            max(['', *oclc_dict["aa_oclc_derived"]["edition_multiple"]], key=len),
+            max(['', *oclc_dict["aa_oclc_derived"]["place_multiple"]], key=len),
+            max(['', *oclc_dict["aa_oclc_derived"]["date_multiple"]], key=len),
+        ]) if s])
+        if edition_varia_normalized != '':
+            oclc_dict["file_unified_data"]['edition_varia_additional'] = [edition_varia_normalized]
+
+        oclc_dict['file_unified_data']['stripped_description_additional'] = [strip_description(description) for description in oclc_dict['aa_oclc_derived']['description_multiple']]
+        language_codes = combine_bcp47_lang_codes([get_bcp47_lang_codes(language) for language in oclc_dict['aa_oclc_derived']['languages_multiple']])
+        oclc_dict['file_unified_data']['language_codes'] = language_codes
+
+        allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'oclc', oclc_id)
+        allthethings.utils.add_isbns_unified(oclc_dict['file_unified_data'], oclc_dict['aa_oclc_derived']['isbn_multiple'])
+        for issn in oclc_dict['aa_oclc_derived']['issn_multiple']:
+            allthethings.utils.add_issn_unified(oclc_dict['file_unified_data'], issn)
+        for doi in oclc_dict['aa_oclc_derived']['doi_multiple']:
+            allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'doi', doi.lower())
+        for aac_record in aac_records:
+            allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+
+        oclc_dict["file_unified_data"]["title_best"] = max([string for string in oclc_dict["file_unified_data"]["title_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
+        oclc_dict["file_unified_data"]["author_best"] = max([string for string in oclc_dict["file_unified_data"]["author_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
+        oclc_dict["file_unified_data"]["publisher_best"] = max([string for string in oclc_dict["file_unified_data"]["publisher_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
+        oclc_dict["file_unified_data"]["edition_varia_best"] = max([string for string in oclc_dict["file_unified_data"]["edition_varia_additional"] if oclc_string_good_enough_for_best(string, language_codes)] + [''], key=len)
+
+        if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 and len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_libids', len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]))
+        if oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] > -1 and oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"] < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_shsae', oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"])
+        for amount in oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"]:
+            if amount < 20:
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_from_shaer', amount)
+
+        if oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] > -1 and oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"] < 20:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions_from_shsae', oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"])
+        for amount in oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"]:
+            if amount < 20:
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions_from_shaer', amount)
+
+        total_holding_count = max([len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) if len(oclc_dict["aa_oclc_derived"]["library_ids_multiple"]) > 0 else -1, oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_summary_all_editions"]] + oclc_dict["aa_oclc_derived"]["total_holding_count_from_search_holdings_all_editions_response"], default=-1)
+        total_edition_count = max([oclc_dict["aa_oclc_derived"]["total_edition_count_from_search_holdings_summary_all_editions"]] + oclc_dict["aa_oclc_derived"]["total_edition_count_search_editions_response_multiple"], default=-1)
+        total_holding_count_str = (str(total_holding_count) if total_holding_count < 20 else None) if total_holding_count > -1 else None
+        total_edition_count_str = (str(total_edition_count) if total_edition_count < 20 else None) if total_edition_count > -1 else None
+        if total_holding_count_str is not None:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings', total_holding_count_str)
+        if total_edition_count_str is not None:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_editions', total_edition_count_str)
+        if (total_holding_count_str is not None) and (total_edition_count_str is not None):
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_editions', f"{total_holding_count_str}/{total_edition_count_str}")
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_isbns_holdings_editions', f"{len(oclc_dict['aa_oclc_derived']['isbn_multiple'])}/{total_holding_count_str}/{total_edition_count_str}")
+        for library_id in oclc_dict["aa_oclc_derived"]["library_ids_multiple"]:
+            allthethings.utils.add_identifier_unified(oclc_dict['file_unified_data'], 'oclc_library', library_id)
+            if (total_holding_count_str is not None) and (total_edition_count_str is not None):
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_holdings_editions_library', f"{total_holding_count_str}/{total_edition_count_str}/{library_id}")
+                allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_isbns_holdings_editions_library', f"{len(oclc_dict['aa_oclc_derived']['isbn_multiple'])}/{total_holding_count_str}/{total_edition_count_str}/{library_id}")
+
+        for filename in oclc_dict["aa_oclc_derived"]["from_filenames_multiple"]:
+            allthethings.utils.add_classification_unified(oclc_dict['file_unified_data'], 'oclc_from_filename', filename)
+
+        oclc_dict['file_unified_data']["added_date_unified"]["date_oclc_scrape"] = "2025-01-01"
+
+        # TODO:
+        # * cover_url
+        # * comments
+        # * other/related OCLC numbers
+        # * redirects
+        # * Genre for fiction detection
+        # * Full audit of all fields
+        # * dict comments
+
+        oclc_dicts.append(oclc_dict)
+    return oclc_dicts
+
+def get_aac_oclc_library_book_dicts(session: Session, key: str, values: list[str]) -> list[AacOclcLibraryBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'oclc_library':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__worldcat WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": [f"library__{int(value):013}" for value in values] })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_oclc_library_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_oclc_library_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(str(int(row['primary_id'].replace('library__', ''))))
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'worldcat', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_oclc_library_book_dicts: list[AacOclcLibraryBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_oclc_library_book_dict: AacOclcLibraryBookDict = {
+            "requested_func": "get_aac_oclc_library_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/oclc_library/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_oclc_library_book_dicts/{key}/{primary_id}.json.html",
+            "oclc_library": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_oclc_library_book_dict["file_unified_data"]["added_date_unified"]["date_oclc_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library', primary_id)
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library_name', aac_record['metadata']['record'].get('institutionName') or '')
+        allthethings.utils.add_identifier_unified(aac_oclc_library_book_dict['file_unified_data'], 'oclc_library_code', aac_record['metadata']['record'].get('oclcSymbol') or '')
+
+        aac_oclc_library_book_dict['file_unified_data']['title_best'] = aac_record['metadata']['record'].get('institutionName') or ''
+
+        aac_oclc_library_book_dict['file_unified_data']['comments_multiple'].append('\n'.join([s for s in dict.fromkeys([
+            aac_record['metadata']['record'].get('institutionName') or '',
+            aac_record['metadata']['record'].get('alsoCalled') or '',
+            aac_record['metadata']['record'].get('institutionType') or '',
+            ', '.join([s for s in dict.fromkeys([
+                aac_record['metadata']['record'].get('street1') or '',
+                aac_record['metadata']['record'].get('city') or '',
+                aac_record['metadata']['record'].get('state') or '',
+                aac_record['metadata']['record'].get('postalCode') or '',
+                aac_record['metadata']['record'].get('country') or '',
+            ]) if s]),
+            ', '.join([s for s in dict.fromkeys([
+                str(aac_record['metadata']['record'].get('latitude') or ''),
+                str(aac_record['metadata']['record'].get('longitude') or ''),
+            ]) if s]),
+        ]) if s]))
+        
+        aac_oclc_library_book_dict['file_unified_data']['content_type_best'] = 'other'
+        
+        aac_oclc_library_book_dicts.append(aac_oclc_library_book_dict)
+
+    return aac_oclc_library_book_dicts
+
+
+def duxiu_get_filename_decoded(aac_record: AacRecord) -> str:
+    if "filename_decoded" in aac_record["metadata"]["record"]:
+        return aac_record["metadata"]["record"]["filename_decoded"]
+    else:
+        decoded = base64.b64decode(aac_record['metadata']['record']['full_filepath_raw_base64']).decode('utf8','replace')
+        if decoded.startswith('g7/data/dbook-data-fix_bad_decryption/'):
+            return 'g7/data/dbook-data-fix_bad_decryption/' + base64.b64decode(decoded[len('g7/data/dbook-data-fix_bad_decryption/'):]).decode('utf8','replace')
+        else:
+            return decoded
+
+def get_duxiu_dicts(session: Session, key: str, values: list[str], include_deep_transitive_md5s_size_path: bool) -> list[DuxiuDict]:
+    if len(values) == 0:
+        return []
+    if key not in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'md5', 'filename_decoded_basename']:
+        raise Exception(f"Unexpected 'key' in get_duxiu_dicts: '{key}'")
+
+    if key == 'cadal_books_search_uuid':
+        primary_id_prefix = 'cadal_table__books_search__uuid_'
+    else:
+        primary_id_prefix = f"{key}_"
+
+    aac_records_by_primary_id = collections.defaultdict(dict)
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'md5':
+            cursor.execute('SELECT annas_archive_meta__aacid__duxiu_records.byte_offset, annas_archive_meta__aacid__duxiu_records.byte_length, annas_archive_meta__aacid__duxiu_files.primary_id, annas_archive_meta__aacid__duxiu_files.byte_offset AS generated_file_byte_offset, annas_archive_meta__aacid__duxiu_files.byte_length AS generated_file_byte_length FROM annas_archive_meta__aacid__duxiu_records JOIN annas_archive_meta__aacid__duxiu_files ON (CONCAT("md5_", annas_archive_meta__aacid__duxiu_files.md5) = annas_archive_meta__aacid__duxiu_records.primary_id OR annas_archive_meta__aacid__duxiu_files.md5 = annas_archive_meta__aacid__duxiu_records.md5) WHERE annas_archive_meta__aacid__duxiu_files.primary_id IN %(values)s', { "values": values })
+        elif key == 'filename_decoded_basename':
+            cursor.execute('SELECT byte_offset, byte_length, filename_decoded_basename AS primary_id FROM annas_archive_meta__aacid__duxiu_records WHERE filename_decoded_basename IN %(values)s', { "values": values })
+        else:
+            cursor.execute('SELECT primary_id, byte_offset, byte_length FROM annas_archive_meta__aacid__duxiu_records WHERE primary_id IN %(values)s', { "values": [f'{primary_id_prefix}{value}' for value in values] })
+    except Exception as err:
+        print(f"Error in get_duxiu_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    top_level_records: list[list[AacRecord | None]] = []
+    duxiu_records_indexes: list[int] = []
+    duxiu_records_offsets_and_lengths: list[tuple[int, int]] = []
+    duxiu_files_indexes: list[int] = []
+    duxiu_files_offsets_and_lengths: list[tuple[int, int]] = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        duxiu_records_indexes.append(row_index)
+        duxiu_records_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        if row.get('generated_file_byte_offset') is not None:
+            duxiu_files_indexes.append(row_index)
+            duxiu_files_offsets_and_lengths.append((row['generated_file_byte_offset'], row['generated_file_byte_length']))
+        top_level_records.append([{ "primary_id": row['primary_id'] }, None])
+
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'duxiu_records', duxiu_records_offsets_and_lengths)):
+        record = top_level_records[duxiu_records_indexes[index]][0]
+        assert record is not None
+        record["aac"] = orjson.loads(line_bytes)
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'duxiu_files', duxiu_files_offsets_and_lengths)):
+        top_level_records[duxiu_files_indexes[index]][1] = { "aac": orjson.loads(line_bytes) }
+
+    for duxiu_record_dict, duxiu_file_dict in top_level_records:
+        assert duxiu_record_dict is not None
+        assert "aac" in duxiu_record_dict
+        new_aac_record: AacRecord = cast(AacRecord, {
+            **duxiu_record_dict["aac"],
+            "primary_id": duxiu_record_dict["primary_id"],
+        })
+        if duxiu_file_dict is not None:
+            new_aac_record["generated_file_aacid"] = duxiu_file_dict["aac"]["aacid"]
+            new_aac_record["generated_file_data_folder"] = duxiu_file_dict["aac"]["data_folder"]
+            new_aac_record["generated_file_metadata"] = duxiu_file_dict["aac"]["metadata"]
+        if "serialized_files" in new_aac_record["metadata"]["record"]:
+            for serialized_file in new_aac_record["metadata"]["record"]["serialized_files"]:
+                serialized_file['aa_derived_deserialized_gbk'] = ''
+                try:
+                    serialized_file['aa_derived_deserialized_gbk'] = base64.b64decode(serialized_file['data_base64']).decode('gbk')
+                except Exception:
+                    pass
+
+            new_aac_record["metadata"]["record"]["aa_derived_ini_values"] = {}
+            for serialized_file in new_aac_record['metadata']['record']['serialized_files']:
+                if 'bkmk.txt' in serialized_file['filename'].lower():
+                    continue
+                if 'downpdg.log' in serialized_file['filename'].lower():
+                    continue
+                for line in serialized_file['aa_derived_deserialized_gbk'].split('\n'):
+                    line = line.strip()
+                    if '=' in line:
+                        line_key, line_value = line.split('=', 1)
+                        if line_value.strip() != '':
+                            if line_key not in new_aac_record["metadata"]["record"]["aa_derived_ini_values"]:
+                                new_aac_record["metadata"]["record"]["aa_derived_ini_values"][line_key] = []
+                            new_aac_record["metadata"]["record"]["aa_derived_ini_values"][line_key].append({
+                                "aacid": new_aac_record["aacid"],
+                                "filename": serialized_file["filename"],
+                                "key": line_key,
+                                "value": line_value,
+                            })
+
+            if 'SS号' in new_aac_record["metadata"]["record"]["aa_derived_ini_values"]:
+                new_aac_record["metadata"]["record"]["aa_derived_duxiu_ssid"] = new_aac_record["metadata"]["record"]["aa_derived_ini_values"]["SS号"][0]["value"]
+            else:
+                # TODO: Only duxiu_ssid here? Or also CADAL?
+                ssid_dir = allthethings.utils.extract_ssid_or_ssno_from_filepath(new_aac_record['metadata']['record']['pdg_dir_name'])
+                if ssid_dir is not None:
+                    new_aac_record["metadata"]["record"]["aa_derived_duxiu_ssid"] = ssid_dir
+                else:
+                    ssid_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(duxiu_get_filename_decoded(new_aac_record))
+                    if ssid_filename is not None:
+                        new_aac_record["metadata"]["record"]["aa_derived_duxiu_ssid"] = ssid_filename
+
+        aac_records_by_primary_id[new_aac_record['primary_id']][new_aac_record['aacid']] = new_aac_record
+
+    if key != 'filename_decoded_basename':
+        aa_derived_duxiu_ssids_to_primary_ids = collections.defaultdict(list)
+        for primary_id, aac_records in aac_records_by_primary_id.items():
+            for aac_record in aac_records.values():
+                if "aa_derived_duxiu_ssid" in aac_record["metadata"]["record"]:
+                    aa_derived_duxiu_ssids_to_primary_ids[aac_record["metadata"]["record"]["aa_derived_duxiu_ssid"]].append(primary_id)
+        if len(aa_derived_duxiu_ssids_to_primary_ids) > 0:
+            # Careful! Make sure this recursion doesn't loop infinitely.
+            for record in get_duxiu_dicts(session, 'duxiu_ssid', list(aa_derived_duxiu_ssids_to_primary_ids.keys()), include_deep_transitive_md5s_size_path=include_deep_transitive_md5s_size_path):
+                for primary_id in aa_derived_duxiu_ssids_to_primary_ids[record['duxiu_ssid']]:
+                    for aac_record in record['aac_records']:
+                        # NOTE: It's important that we append these aac_records at the end, since we select the "best" records
+                        # first, and any data we get directly from the fields associated with the file itself should take precedence.
+                        if aac_record['aacid'] not in aac_records_by_primary_id[primary_id]:
+                            aac_records_by_primary_id[primary_id][aac_record['aacid']] = {
+                                "aac_record_added_because": "duxiu_ssid",
+                                **aac_record
+                            }
+
+        filename_decoded_basename_to_primary_ids = collections.defaultdict(list)
+        for primary_id, aac_records in aac_records_by_primary_id.items():
+            for aac_record in aac_records.values():
+                if "filename_decoded" in aac_record["metadata"]["record"]:
+                    basename = duxiu_get_filename_decoded(aac_record).rsplit('.', 1)[0][0:250] # Same logic as in MySQL query.
+                    if len(basename) >= 5: # Skip very short basenames as they might have too many hits.
+                        filename_decoded_basename_to_primary_ids[basename].append(primary_id)
+        if len(filename_decoded_basename_to_primary_ids) > 0:
+            # Careful! Make sure this recursion doesn't loop infinitely.
+            for record in get_duxiu_dicts(session, 'filename_decoded_basename', list(filename_decoded_basename_to_primary_ids.keys()), include_deep_transitive_md5s_size_path=include_deep_transitive_md5s_size_path):
+                for primary_id in filename_decoded_basename_to_primary_ids[record['filename_decoded_basename']]:
+                    for aac_record in record['aac_records']:
+                        # NOTE: It's important that we append these aac_records at the end, since we select the "best" records
+                        # first, and any data we get directly from the fields associated with the file itself should take precedence.
+                        if aac_record['aacid'] not in aac_records_by_primary_id[primary_id]:
+                            aac_records_by_primary_id[primary_id][aac_record['aacid']] = {
+                                "aac_record_added_because": "filename_decoded_basename",
+                                **aac_record
+                            }
+
+    duxiu_dicts: list[DuxiuDict] = []
+    for primary_id, aac_records in aac_records_by_primary_id.items():
+        # print(f"{primary_id=}, {aac_records=}")
+
+        if key == 'duxiu_ssid':
+            requested_value = primary_id.replace('duxiu_ssid_', '')
+        elif key == 'cadal_ssno':
+            requested_value = primary_id.replace('cadal_ssno_', '')
+        elif key == 'cadal_books_search_uuid':
+            requested_value = primary_id.replace('cadal_table__books_search__uuid_', '')
+        elif key == 'md5':
+            requested_value = primary_id
+        elif key == 'filename_decoded_basename':
+            requested_value = primary_id
+        else:
+            raise Exception(f"Unexpected 'key' in get_duxiu_dicts: '{key}'")
+        duxiu_dict: DuxiuDict = {
+            "requested_func": "get_duxiu_dicts",
+            "requested_key": key,
+            "requested_value": requested_value,
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_duxiu_dicts/{key}/{requested_value}.json.html",
+            cast(Literal["md5"], key): requested_value, # union literal typed dict key not supported
+        }
+
+        duxiu_dict['duxiu_file'] = None
+        duxiu_dict['aa_duxiu_derived'] = {}
+        duxiu_dict['aa_duxiu_derived']['source_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['title_additional'] = []
+        duxiu_dict['aa_duxiu_derived']['author_additional'] = []
+        duxiu_dict['aa_duxiu_derived']['publisher_additional'] = []
+        duxiu_dict['aa_duxiu_derived']['year_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['series_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['pages_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['isbn_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['issn_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['ean13_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['dxid_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['md5_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['header_md5_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['sha1_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['sha256_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['crc32_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['aacid_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['filesize_additional'] = []
+        duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['ini_values_multiple'] = []
+        duxiu_dict['aa_duxiu_derived']['description_cumulative'] = []
+        duxiu_dict['aa_duxiu_derived']['comments_cumulative'] = []
+        duxiu_dict['aa_duxiu_derived']['debug_language_codes'] = {}
+        duxiu_dict['aa_duxiu_derived']['language_codes'] = []
+        duxiu_dict['aa_duxiu_derived']['added_date_unified'] = {}
+        duxiu_dict['aa_duxiu_derived']['problems_infos'] = []
+        duxiu_dict['aa_duxiu_derived']['related_files'] = []
+        duxiu_dict['aa_duxiu_derived']['content_type_multiple'] = []
+        duxiu_dict['aac_records'] = list(aac_records.values())
+
+        if key == 'duxiu_ssid':
+            duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(duxiu_dict['duxiu_ssid'])
+        elif key == 'cadal_ssno':
+            duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(duxiu_dict['cadal_ssno'])
+        elif key == 'md5':
+            duxiu_dict['aa_duxiu_derived']['md5_multiple'].append(duxiu_dict['md5'])
+
+        for aac_record in aac_records.values():
+            duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(aac_record['aacid'])
+            duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_meta_scrape'] = max(duxiu_dict['aa_duxiu_derived']['added_date_unified'].get('date_duxiu_meta_scrape') or '', datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0])
+
+            if aac_record['metadata']['type'] == 'dx_20240122__books':
+                # 512w_final_csv has a bunch of incorrect records from dx_20240122__books deleted, so skip these entirely.
+                # if len(aac_record['metadata']['record'].get('source') or '') > 0:
+                #     duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__books: {aac_record['metadata']['record']['source']} {aac_record['aacid']}")
+                pass
+            elif aac_record['metadata']['type'] in ['512w_final_csv', 'DX_corrections240209_csv']:
+                if aac_record['metadata']['type'] == '512w_final_csv' and any([record['metadata']['type'] == 'DX_corrections240209_csv' for record in aac_records.values()]):
+                    # Skip if there is also a correction.
+                    pass
+
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if len(aac_record['metadata']['record'].get('title') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['title'])
+                if len(aac_record['metadata']['record'].get('author') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(aac_record['metadata']['record']['author'])
+                if len(aac_record['metadata']['record'].get('publisher') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(aac_record['metadata']['record']['publisher'])
+                if len(aac_record['metadata']['record'].get('year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['year'])
+                if len(aac_record['metadata']['record'].get('pages') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(aac_record['metadata']['record']['pages'])
+                if len(aac_record['metadata']['record'].get('dx_id') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(aac_record['metadata']['record']['dx_id'])
+
+                if len(aac_record['metadata']['record'].get('isbn') or '') > 0:
+                    identifiers = []
+                    if aac_record['metadata']['record']['isbn_type'].startswith('multiple('):
+                        identifier_values = aac_record['metadata']['record']['isbn'].split('_')
+                        for index, identifier_type in enumerate(aac_record['metadata']['record']['isbn_type'][len('multiple('):-len(')')].split(',')):
+                            identifiers.append({ 'type': identifier_type, 'value': identifier_values[index] })
+                    elif aac_record['metadata']['record']['isbn_type'] != 'none':
+                        identifiers.append({ 'type': aac_record['metadata']['record']['isbn_type'], 'value': aac_record['metadata']['record']['isbn'] })
+
+                    for identifier in identifiers:
+                        if identifier['type'] in ['ISBN-13', 'ISBN-10', 'CSBN']:
+                            duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(identifier['value'])
+                        elif identifier['type'] in ['ISSN-13', 'ISSN-8']:
+                            duxiu_dict['aa_duxiu_derived']['issn_multiple'].append(identifier['value'])
+                        elif identifier['type'] == 'EAN-13':
+                            duxiu_dict['aa_duxiu_derived']['ean13_multiple'].append(identifier['value'])
+                        elif identifier['type'] in ['unknown', 'unknow']:
+                            pass
+                        else:
+                            raise Exception(f"Unknown type of duxiu 512w_final_csv isbn_type {identifier['type']=}")
+            elif aac_record['metadata']['type'] == 'dx_20240122__remote_files':
+                # Too many cases of CADAL SSNO being marked as Duxiu SSID.
+                if key in ['duxiu_ssid', 'cadal_ssno']:
+                    continue
+
+                if len(aac_record['metadata']['record'].get('source') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__remote_files: {aac_record['metadata']['record']['source']} {aac_record['aacid']}")
+                else:
+                    duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_20240122__remote_files: {aac_record['aacid']}")
+
+                # Too many cases of CADAL SSNO being marked as Duxiu SSID.
+                # if len(str(aac_record['metadata']['record'].get('ss_id') or '')) > 0:
+                #     duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['ss_id'])    
+                if len(aac_record['metadata']['record'].get('dx_id') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(aac_record['metadata']['record']['dx_id'])
+                if len(aac_record['metadata']['record'].get('isbn') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(aac_record['metadata']['record']['isbn'])
+
+                remote_files_related_file = {
+                    "filepath": None,
+                    "md5": None,
+                    "header_md5": None,
+                    "sha1": None,
+                    "sha256": None,
+                    "crc32": None,
+                    "filesize": None,
+                    "from": "dx_20240122__remote_files",
+                    "aacid": aac_record['aacid'],
+                }
+                if len(aac_record['metadata']['record'].get('md5') or '') > 0:
+                    remote_files_related_file['md5'] = aac_record['metadata']['record']['md5']
+                if len(aac_record['metadata']['record'].get('header_md5') or '') > 0:
+                    remote_files_related_file['header_md5'] = aac_record['metadata']['record']['header_md5']
+                if (aac_record['metadata']['record'].get('size') or 0) > 0:
+                    remote_files_related_file['filesize'] = aac_record['metadata']['record']['size']
+                    
+                remote_files_filepath_components = []
+                if len(aac_record['metadata']['record'].get('path') or '') > 0:
+                    remote_files_filepath_components.append(aac_record['metadata']['record']['path'])
+                    if not aac_record['metadata']['record']['path'].endswith('/'):
+                        remote_files_filepath_components.append('/')
+                if len(aac_record['metadata']['record'].get('filename') or '') > 0:
+                    remote_files_filepath_components.append(aac_record['metadata']['record']['filename'])
+                if len(remote_files_filepath_components) > 0:
+                    remote_files_related_file['filepath'] = ''.join(remote_files_filepath_components)
+
+                duxiu_dict['aa_duxiu_derived']['related_files'].append(remote_files_related_file)
+
+            elif aac_record['metadata']['type'] == 'w_baidu_csv':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                w_baidu_csv_related_file = {
+                    "filepath": None,
+                    "md5": None,
+                    "header_md5": None,
+                    "sha1": None,
+                    "sha256": None,
+                    "crc32": None,
+                    "filesize": None,
+                    "from": "dx_20240122__remote_files",
+                    "aacid": aac_record['aacid'],
+                }
+                if len(aac_record['metadata']['record'].get('md5') or '') > 0:
+                    w_baidu_csv_related_file['md5'] = aac_record['metadata']['record']['md5']
+                if int(aac_record['metadata']['record'].get('size') or '0') > 0:
+                    w_baidu_csv_related_file['filesize'] = aac_record['metadata']['record']['size']
+                    
+                w_baidu_csv_filepath_components = []
+                if len(aac_record['metadata']['record'].get('path') or '') > 0:
+                    w_baidu_csv_filepath_components.append(aac_record['metadata']['record']['path'])
+                    if not aac_record['metadata']['record']['path'].endswith('/'):
+                        w_baidu_csv_filepath_components.append('/')
+                if len(aac_record['metadata']['record'].get('filename') or '') > 0:
+                    w_baidu_csv_filepath_components.append(aac_record['metadata']['record']['filename'])
+                if len(w_baidu_csv_filepath_components) > 0:
+                    w_baidu_csv_related_file['filepath'] = ''.join(w_baidu_csv_filepath_components)
+
+                duxiu_dict['aa_duxiu_derived']['related_files'].append(w_baidu_csv_related_file)
+
+            elif aac_record['metadata']['type'] == 'dx_toc_db__dx_toc':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"dx_toc_db__dx_toc: {aac_record['aacid']}")
+
+                # TODO: Better parsing; maintain tree structure.
+                toc_xml = (aac_record['metadata']['record'].get('toc_xml') or '')
+                toc_matches = re.findall(r'id="([^"]+)" Caption="([^"]+)" PageNumber="([^"]+)"', toc_xml)
+                if len(toc_matches) > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks: ' + '\n'.join([f"{match[0]} (p{match[2]}): {match[1]}" for match in toc_matches]))
+
+            # Cadal counts:
+            # 2697526 "cadal_table__books_detail"
+            # 2586604 "cadal_table__books_solr"
+            # 598169 "cadal_table__books_aggregation"
+            # 496624 "cadal_table__sa_collection_items"
+            # 488130 "cadal_table__site_book_collection_items"
+            # 480827 "cadal_table__books_search"
+            # 271549 "cadal_table__site_journal_items"
+            # 174752 "cadal_table__sa_newspaper_items"
+            # 116116 "cadal_table__site_book_collections"
+            # 5791 "cadal_table__site_journals"
+            elif aac_record['metadata']['type'] == 'cadal_table__books_detail':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_detail: {aac_record['aacid']}")
+
+                if len(aac_record['metadata']['record'].get('title') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['title'])
+                if len(aac_record['metadata']['record'].get('common_title') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['common_title'])
+                if len(aac_record['metadata']['record'].get('creator') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(aac_record['metadata']['record']['creator'])
+                if len(aac_record['metadata']['record'].get('publisher') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(aac_record['metadata']['record']['publisher'])
+                if len(aac_record['metadata']['record'].get('isbn') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(aac_record['metadata']['record']['isbn'])
+                if len(aac_record['metadata']['record'].get('date') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date'])
+                if len(aac_record['metadata']['record'].get('page_num') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(aac_record['metadata']['record']['page_num'])
+                if len(aac_record['metadata']['record'].get('topic') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"topic: {aac_record['metadata']['record']['topic']}")
+                if len(aac_record['metadata']['record'].get('tags') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tags: {aac_record['metadata']['record']['tags']}")
+                if len(aac_record['metadata']['record'].get('period') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period: {aac_record['metadata']['record']['period']}")
+                if len(aac_record['metadata']['record'].get('period_year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period_year: {aac_record['metadata']['record']['period_year']}")
+                if len(aac_record['metadata']['record'].get('publication_place') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publication_place: {aac_record['metadata']['record']['publication_place']}")
+                if len(aac_record['metadata']['record'].get('type') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['type']}")
+
+                bookmark_data = []
+                def recurse_bookmark_data(bookmark_list, ids):
+                    if bookmark_list is None:
+                        return
+                    for bookmark_index, bookmark_item in enumerate(bookmark_list):
+                        bookmark_data.append(f"{ids}{(bookmark_index+1)}. (p{bookmark_item['displaypage']}) {bookmark_item['title']}")
+                        if bookmark_item['children'] is not None:
+                            recurse_bookmark_data(bookmark_item['children'], f"{ids}{(bookmark_index+1)}.")
+                if (bookmark_json := aac_record['metadata']['record'].get('contents')) is not None:
+                    recurse_bookmark_data(orjson.loads(bookmark_json), '')
+                if len(bookmark_data) > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append('Bookmarks:\n' + '\n'.join(bookmark_data))
+            elif aac_record['metadata']['type'] == 'cadal_table__books_solr':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"cadal_table__books_solr: {aac_record['aacid']}")
+
+                if len(aac_record['metadata']['record'].get('Title') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(aac_record['metadata']['record']['Title'])
+                if len(aac_record['metadata']['record'].get('CreateDate') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['CreateDate'])
+                if len(aac_record['metadata']['record'].get('ISBN') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(aac_record['metadata']['record']['ISBN'])
+                if len(aac_record['metadata']['record'].get('Creator') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(aac_record['metadata']['record']['Creator'])
+                if len(aac_record['metadata']['record'].get('Publisher') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(aac_record['metadata']['record']['Publisher'])
+                if len(aac_record['metadata']['record'].get('Page') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(aac_record['metadata']['record']['Page'])
+                if len(aac_record['metadata']['record'].get('Description') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(aac_record['metadata']['record']['Description'])
+                if len(aac_record['metadata']['record'].get('Subject') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Subject: {aac_record['metadata']['record']['Subject']}")
+                if len(aac_record['metadata']['record'].get('theme') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"theme: {aac_record['metadata']['record']['theme']}")
+                if len(aac_record['metadata']['record'].get('label') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"label: {aac_record['metadata']['record']['label']}")
+                if len(aac_record['metadata']['record'].get('HostID') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"HostID: {aac_record['metadata']['record']['HostID']}")
+                if len(aac_record['metadata']['record'].get('Contributor') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Contributor: {aac_record['metadata']['record']['Contributor']}")
+                if len(aac_record['metadata']['record'].get('Relation') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Relation: {aac_record['metadata']['record']['Relation']}")
+                if len(aac_record['metadata']['record'].get('Rights') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Rights: {aac_record['metadata']['record']['Rights']}")
+                if len(aac_record['metadata']['record'].get('Format') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Format: {aac_record['metadata']['record']['Format']}")
+                if len(aac_record['metadata']['record'].get('Type') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['Type']}")
+                if len(aac_record['metadata']['record'].get('BookType') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Type: {aac_record['metadata']['record']['BookType']}")
+                if len(aac_record['metadata']['record'].get('Coverage') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Coverage: {aac_record['metadata']['record']['Coverage']}")
+            elif aac_record['metadata']['type'] == 'cadal_table__books_search':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (creator_stripped := strip_description(aac_record['metadata']['record'].get('creator') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_stripped)
+                if (publisher_stripped := strip_description(aac_record['metadata']['record'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (date_old_stripped := strip_description(aac_record['metadata']['record'].get('date_old') or '')) != '':
+                    potential_year_date_old = re.search(r"(\d\d\d\d)", date_old_stripped)
+                    if potential_year_date_old is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_old[0])
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('tags') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tags: {keyword_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('topic') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"topic: {keyword_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('item_type') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"item_type: {keyword_stripped}")
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+
+                # All possible `type` fields:
+                # 侨批 -- Overseas Chinese remittances
+                # 其他 -- Others
+                # 图形图像 -- Graphics and images
+                # 地方志 -- Local chronicles
+                # 当代学位论文 -- Contemporary dissertations
+                # 当代期刊 -- Contemporary periodicals
+                # 报纸 -- Newspapers
+                # 民国图书 -- Republican-era books
+                # 民国学位论文 -- Republican-era dissertations
+                # 民国期刊 -- Republican-era periodicals
+                # 满铁 -- South Manchuria Railway
+                # 生活资料 -- Daily necessities
+                # 视频 -- Videos
+                # 音视频 -- Audio and video
+                # 音频 -- Audio
+                if (type_stripped := strip_description(aac_record['metadata']['record'].get('type') or '')) != '':
+                    if type_stripped in ['报纸', '当代期刊', '民国期刊', '地方志']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('magazine')
+                    if type_stripped in ['当代学位论文', '民国学位论文', '满铁', '生活资料']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
+                    if type_stripped in ['图形图像', '视频', '音视频', '音频']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')
+            elif aac_record['metadata']['type'] == 'cadal_table__books_aggregation':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (title_old_stripped := strip_description(aac_record['metadata']['record'].get('title_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_old_stripped)
+                if (title_standard_stripped := strip_description(aac_record['metadata']['record'].get('title_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_standard_stripped)
+                if (common_title_stripped := strip_description(aac_record['metadata']['record'].get('common_title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(common_title_stripped)
+                if (common_title_standard_stripped := strip_description(aac_record['metadata']['record'].get('common_title_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(common_title_standard_stripped)
+
+                if (creator_stripped := strip_description(aac_record['metadata']['record'].get('creator') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_stripped)
+                if (creator_old_stripped := strip_description(aac_record['metadata']['record'].get('creator_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(creator_old_stripped)
+
+                if (publisher_stripped := strip_description(aac_record['metadata']['record'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (publisher_old_stripped := strip_description(aac_record['metadata']['record'].get('publisher_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_old_stripped)
+
+                if (series_stripped := strip_description(aac_record['metadata']['record'].get('series') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['series_multiple'].append(series_stripped)
+
+                if (pagenum_stripped := strip_description(aac_record['metadata']['record'].get('pagenum') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(pagenum_stripped)
+
+                if (description_stripped := strip_description(aac_record['metadata']['record'].get('description') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_stripped)
+                if (description_standard_stripped := strip_description(aac_record['metadata']['record'].get('description_standard') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_standard_stripped)
+                if (description_old_stripped := strip_description(aac_record['metadata']['record'].get('description_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['description_cumulative'].append(description_old_stripped)
+
+                if (date_stripped := strip_description(aac_record['metadata']['record'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (date_standard_stripped := strip_description(aac_record['metadata']['record'].get('date_standard') or '')) != '':
+                    potential_year_date_standard = re.search(r"(\d\d\d\d)", date_standard_stripped)
+                    if potential_year_date_standard is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_standard[0])
+                if (date_old_stripped := strip_description(aac_record['metadata']['record'].get('date_old') or '')) != '':
+                    potential_year_date_old = re.search(r"(\d\d\d\d)", date_old_stripped)
+                    if potential_year_date_old is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date_old[0])
+                if (publish_date_stripped := strip_description(aac_record['metadata']['record'].get('publish_date') or '')) != '':
+                    potential_year_publish_date = re.search(r"(\d\d\d\d)", publish_date_stripped)
+                    if potential_year_publish_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_publish_date[0])
+
+                if (language_stripped := strip_description(aac_record['metadata']['record'].get('language') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['language_codes'] += get_bcp47_lang_codes(language_stripped)
+
+                if (isbn_stripped := strip_description(aac_record['metadata']['record'].get('isbn') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'] += isbn_stripped.split('；')
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (dxid_stripped := strip_description(aac_record['metadata']['record'].get('dxid') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(dxid_stripped)
+                if (parent_id_stripped := strip_description(aac_record['metadata']['record'].get('parent_id') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(parent_id_stripped)
+
+                # All possible `type` fields:
+                # 俄文图书 -- Russian books
+                # 其他 -- Others
+                # 其他外文图书 -- Other foreign language books
+                # 古籍 -- Ancient books
+                # 图形图像 -- Graphics and images
+                # 地方志 -- Local chronicles
+                # 当代图书 -- Contemporary books
+                # 当代学位论文 -- Contemporary dissertations
+                # 当代期刊 -- Contemporary periodicals
+                # 德文图书 -- German books
+                # 报纸 -- Newspapers
+                # 民国图书 -- Republican era books
+                # 民国期刊 -- Republican era periodicals
+                # 法文图书 -- French books
+                # 英文图书 -- English books
+                # 音视频 -- Audio and video
+                if (type_stripped := strip_description(aac_record['metadata']['record'].get('type') or '')) != '':
+                    if type_stripped in ['当代期刊', '地方志', '报纸', '民国期刊']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('magazine')
+                    if type_stripped in ['当代学位论文']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('book_nonfiction')
+                    if type_stripped in ['图形图像', '音视频']:
+                        duxiu_dict['aa_duxiu_derived']['content_type_multiple'].append('other')
+
+                if (tag_library_stripped := strip_description(aac_record['metadata']['record'].get('tag_library') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"tag_library: {tag_library_stripped}")
+                if (subject_stripped := strip_description(aac_record['metadata']['record'].get('subject') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"subject: {subject_stripped}")
+                if (subject_old_stripped := strip_description(aac_record['metadata']['record'].get('subject_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"subject: {subject_old_stripped}")
+                if (contributor_stripped := strip_description(aac_record['metadata']['record'].get('contributor') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"contributor: {contributor_stripped}")
+                if (contributor_old_stripped := strip_description(aac_record['metadata']['record'].get('contributor_old') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"contributor: {contributor_old_stripped}")
+                if (format_stripped := strip_description(aac_record['metadata']['record'].get('format') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"format: {format_stripped}")
+                if (source_stripped := strip_description(aac_record['metadata']['record'].get('source') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"source: {source_stripped}")
+                if (relation_stripped := strip_description(aac_record['metadata']['record'].get('relation') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"relation: {relation_stripped}")
+                if (coverage_stripped := strip_description(aac_record['metadata']['record'].get('coverage') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"coverage: {coverage_stripped}")
+                if (rights_stripped := strip_description(aac_record['metadata']['record'].get('rights') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"rights: {rights_stripped}")
+                if (unit_name_stripped := strip_description(aac_record['metadata']['record'].get('unit_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"unit_name: {unit_name_stripped}")
+                if (degree_awarding_unit_stripped := strip_description(aac_record['metadata']['record'].get('degree_awarding_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"degree_awarding_unit: {degree_awarding_unit_stripped}")
+                if (mentor_name_stripped := strip_description(aac_record['metadata']['record'].get('mentor_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"mentor_name: {mentor_name_stripped}")
+                if (degree_name_stripped := strip_description(aac_record['metadata']['record'].get('degree_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"degree_name: {degree_name_stripped}")
+                if (redata_stripped := strip_description(aac_record['metadata']['record'].get('redata') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"redata: {redata_stripped}")
+                if (major_stripped := strip_description(aac_record['metadata']['record'].get('major') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"major: {major_stripped}")
+                if (guancang_unit_stripped := strip_description(aac_record['metadata']['record'].get('guancang_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"guancang_unit: {guancang_unit_stripped}")
+                if (period_year_stripped := strip_description(aac_record['metadata']['record'].get('period_year') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"period_year: {period_year_stripped}")
+                if (publication_place_stripped := strip_description(aac_record['metadata']['record'].get('publication_place') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publication_place: {publication_place_stripped}")
+                if (book_category_stripped := strip_description(aac_record['metadata']['record'].get('book_category') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"book_category: {book_category_stripped}")
+                if (resource_type_stripped := strip_description(aac_record['metadata']['record'].get('resource_type') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"resource_type: {resource_type_stripped}")
+                if (publisher_code_stripped := strip_description(aac_record['metadata']['record'].get('publisher_code') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publisher_code: {publisher_code_stripped}")
+                if (fascicule_stripped := strip_description(aac_record['metadata']['record'].get('fascicule') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"fascicule: {fascicule_stripped}")
+                if (workway_stripped := strip_description(aac_record['metadata']['record'].get('workway') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"workway: {workway_stripped}")
+                if (publishway_stripped := strip_description(aac_record['metadata']['record'].get('publishway') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"publishway: {publishway_stripped}")
+                if (keyword_stripped := strip_description(aac_record['metadata']['record'].get('keyword') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"keyword: {keyword_stripped}")
+                if (creator_unit_stripped := strip_description(aac_record['metadata']['record'].get('creator_unit') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"creator_unit: {creator_unit_stripped}")
+                if (library_name_stripped := strip_description(aac_record['metadata']['record'].get('library_name') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"library_name: {library_name_stripped}")
+                if (fenlei_stripped := strip_description(aac_record['metadata']['record'].get('fenlei') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"fenlei: {fenlei_stripped}")
+                if (cnmarc_stripped := strip_description(aac_record['metadata']['record'].get('cnmarc') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"cnmarc: {cnmarc_stripped}")
+                if (remark_stripped := strip_description(aac_record['metadata']['record'].get('remark') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"remark: {remark_stripped}")
+            elif aac_record['metadata']['type'] == 'cadal_table__site_journal_items':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_id_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_id') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple'].append(collection_id_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__site_book_collection_items':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if (title_stripped := strip_description(aac_record['metadata']['record'].get('title') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['title_additional'].append(title_stripped)
+                if (publisher_stripped := strip_description(aac_record['metadata']['record'].get('publisher') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(publisher_stripped)
+                if (date_stripped := strip_description(aac_record['metadata']['record'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (collection_id_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_id') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple'].append(collection_id_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__sa_collection_items':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if (date_stripped := strip_description(aac_record['metadata']['record'].get('date') or '')) != '':
+                    potential_year_date = re.search(r"(\d\d\d\d)", date_stripped)
+                    if potential_year_date is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year_date[0])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_ssno_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_ssno') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(collection_ssno_stripped)
+            elif aac_record['metadata']['type'] == 'cadal_table__sa_newspaper_items':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if len(aac_record['metadata']['record'].get('date_year') or '') > 0:
+                    duxiu_dict['aa_duxiu_derived']['year_multiple'].append(aac_record['metadata']['record']['date_year'])
+                if (ssno_stripped := strip_description(aac_record['metadata']['record'].get('ssno') or '')) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple'].append(ssno_stripped)
+                if (collection_ssno_stripped := strip_description(str(aac_record['metadata']['record'].get('collection_ssno') or ''))) != '':
+                    duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple'].append(collection_ssno_stripped)
+            elif aac_record['metadata']['type'] == 'aa_catalog_files':
+                duxiu_dict['aa_duxiu_derived']['source_multiple'].append(f"{aac_record['metadata']['type']}: {aac_record['aacid']}")
+
+                if len(aac_record.get('generated_file_aacid') or '') > 0:
+                    duxiu_dict['duxiu_file'] = {
+                        "aacid": aac_record['generated_file_aacid'],
+                        "data_folder": aac_record['generated_file_data_folder'],
+                        "filesize": aac_record['generated_file_metadata']['filesize'],
+                        "extension": 'pdf',
+                    }
+                    # Make sure to prepend these, in case there is another 'aa_catalog_files' entry without a generated_file.
+                    # No need to check for include_deep_transitive_md5s_size_path here, because generated_file_aacid only exists
+                    # for the primary (non-transitive) md5 record.
+                    duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(aac_record['generated_file_aacid'])
+                    duxiu_dict['aa_duxiu_derived']['md5_multiple'] = [aac_record['generated_file_metadata']['md5'], aac_record['generated_file_metadata']['original_md5']] + duxiu_dict['aa_duxiu_derived']['md5_multiple']
+                    duxiu_dict['aa_duxiu_derived']['filesize_additional'] = [int(aac_record['generated_file_metadata']['filesize'])] + duxiu_dict['aa_duxiu_derived']['filesize_additional']
+
+                    duxiu_dict['aa_duxiu_derived']['added_date_unified']['date_duxiu_filegen'] = datetime.datetime.strptime(aac_record['generated_file_aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+                    duxiu_filename_decoded = duxiu_get_filename_decoded(aac_record)
+                    directory_prefix = ''
+                    record_timestamp = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+                    if (record_timestamp < '2025-01-01') and (not duxiu_filename_decoded.startswith('g/')):
+                        directory_prefix = 'initial_release/'
+                    duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] = [allthethings.utils.prefix_filepath('duxiu', directory_prefix + duxiu_filename_decoded)] + duxiu_dict['aa_duxiu_derived']['original_filename_multiple']
+
+                    # Only check for problems when we have generated_file_aacid, since that indicates this is the main file record.
+                    # TODO: actually index the final pdfs, and check if pdg_broken_files are indeed missing from the pdf (e.g. https://annas-archive.org/md5/9ee19234549c1ce47bf3cd9baeca506a is a false positive).
+                    if (len(aac_record['metadata']['record']['pdg_broken_files']) > 3) and ('dbook-data-fix_bad_decryption' not in duxiu_filename_decoded):
+                        duxiu_dict['aa_duxiu_derived']['problems_infos'].append({
+                            'duxiu_problem_type': 'pdg_broken_files',
+                            'pdg_broken_files_len': len(aac_record['metadata']['record']['pdg_broken_files']),
+                        })
+                else:
+                    related_file = {
+                        "filepath": duxiu_get_filename_decoded(aac_record),
+                        "md5": aac_record['metadata']['record']['md5'],
+                        "header_md5": aac_record['metadata']['record']['header_md5'].lower(),
+                        "sha1": aac_record['metadata']['record']['sha1'].lower(),
+                        "sha256": aac_record['metadata']['record']['sha256'].lower(),
+                        "crc32": hex(aac_record['metadata']['record']['crc32']).replace('0x',''),
+                        "filesize": int(aac_record['metadata']['record']['filesize']),
+                        "from": "aa_catalog_files",
+                        "aacid": aac_record['aacid'],
+                    }
+                    duxiu_dict['aa_duxiu_derived']['related_files'].append(related_file)
+
+                aa_derived_ini_values = aac_record['metadata']['record']['aa_derived_ini_values']
+                for aa_derived_ini_values_list in aa_derived_ini_values.values():
+                    duxiu_dict['aa_duxiu_derived']['ini_values_multiple'] += aa_derived_ini_values_list
+                for ini_value in (aa_derived_ini_values.get('SS号') or []): # NOTE:TITLE_SSID Important that this is above Title below, because we use it there.
+                    duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(ini_value['value'])
+                for ini_value in ((aa_derived_ini_values.get('Title') or []) + (aa_derived_ini_values.get('书名') or [])):
+                    if ini_value['value'] not in duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple']: # NOTE:TITLE_SSID: Here.
+                        duxiu_dict['aa_duxiu_derived']['title_additional'].append(ini_value['value'])
+                for ini_value in ((aa_derived_ini_values.get('Author') or []) + (aa_derived_ini_values.get('作者') or [])):
+                    duxiu_dict['aa_duxiu_derived']['author_additional'].append(ini_value['value'])
+                for ini_value in (aa_derived_ini_values.get('出版社') or []):
+                    duxiu_dict['aa_duxiu_derived']['publisher_additional'].append(ini_value['value'])
+                for ini_value in (aa_derived_ini_values.get('丛书名') or []):
+                    duxiu_dict['aa_duxiu_derived']['series_multiple'].append(ini_value['value'])
+                for ini_value in (aa_derived_ini_values.get('出版日期') or []):
+                    potential_year = re.search(r"(\d\d\d\d)", ini_value['value'])
+                    if potential_year is not None:
+                        duxiu_dict['aa_duxiu_derived']['year_multiple'].append(potential_year[0])
+                for ini_value in (aa_derived_ini_values.get('页数') or []):
+                    duxiu_dict['aa_duxiu_derived']['pages_multiple'].append(ini_value['value'])
+                for ini_value in (aa_derived_ini_values.get('ISBN号') or []):
+                    duxiu_dict['aa_duxiu_derived']['isbn_multiple'].append(ini_value['value'])
+                for ini_value in (aa_derived_ini_values.get('DX号') or []):
+                    duxiu_dict['aa_duxiu_derived']['dxid_multiple'].append(ini_value['value'])
+
+                for ini_value in (aa_derived_ini_values.get('参考文献格式') or []): # Reference format
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"参考文献格式: {ini_value['value']}")
+                for ini_value in (aa_derived_ini_values.get('原书定价') or []): # Original Book Pricing
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"原书定价: {ini_value['value']}")
+                for ini_value in (aa_derived_ini_values.get('中图法分类号') or []): # CLC Classification Number # TODO: more proper handling than throwing in description
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"中图法分类号: {ini_value['value']}")
+                for ini_value in (aa_derived_ini_values.get('主题词') or []): # Keywords
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"主题词: {ini_value['value']}")
+                for ini_value in (aa_derived_ini_values.get('Subject') or []):
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Subject: {ini_value['value']}")
+                for ini_value in (aa_derived_ini_values.get('Keywords') or []):
+                    duxiu_dict['aa_duxiu_derived']['comments_cumulative'].append(f"Keywords: {ini_value['value']}")
+
+                if 'aa_derived_duxiu_ssid' in aac_record['metadata']['record']:
+                    duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple'].append(aac_record['metadata']['record']['aa_derived_duxiu_ssid'])
+            else:
+                raise Exception(f"Unknown type of duxiu metadata type {aac_record['metadata']['type']=}")
+
+        duxiu_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
+        duxiu_dict['file_unified_data']['extension_best'] = (duxiu_dict['duxiu_file']['extension'] or '').lower() if duxiu_dict.get('duxiu_file') is not None else ''
+        duxiu_dict['file_unified_data']['title_additional'] = duxiu_dict['aa_duxiu_derived']['title_additional']
+        duxiu_dict['file_unified_data']['author_additional'] = duxiu_dict['aa_duxiu_derived']['author_additional']
+        duxiu_dict['file_unified_data']['publisher_additional'] = duxiu_dict['aa_duxiu_derived']['publisher_additional']
+        duxiu_dict['file_unified_data']['year_additional'] = duxiu_dict['aa_duxiu_derived']['year_multiple']
+        duxiu_dict['file_unified_data']['filesize_additional'] = duxiu_dict['aa_duxiu_derived']['filesize_additional']
+        duxiu_dict['file_unified_data']['added_date_unified'] = duxiu_dict['aa_duxiu_derived']['added_date_unified']
+
+        if include_deep_transitive_md5s_size_path:
+            for related_file in duxiu_dict['aa_duxiu_derived']['related_files']:
+                related_file_directory_prefix = ''
+                if related_file['aacid'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['aacid_multiple'].append(related_file['aacid'])
+
+                    related_filefilegen_date = datetime.datetime.strptime(related_file['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+                    if (related_filefilegen_date < '2025-01-01') and (not related_file['filepath'].startswith('g/')):
+                        related_file_directory_prefix = '/initial_release'
+                if related_file['md5'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['md5_multiple'].append(related_file['md5'])
+                if related_file['header_md5'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['header_md5_multiple'].append(related_file['header_md5'])
+                if related_file['sha1'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['sha1_multiple'].append(related_file['sha1'])
+                if related_file['sha256'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['sha256_multiple'].append(related_file['sha256'])
+                if related_file['crc32'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['crc32_multiple'].append(related_file['crc32'])
+                if related_file['filesize'] is not None:
+                    duxiu_dict['aa_duxiu_derived']['filesize_additional'].append(related_file['filesize'])
+                if related_file['filepath'] is not None:
+                    if not related_file['filepath'].startswith('/'):
+                        related_file_directory_prefix += '/'
+                    duxiu_dict['aa_duxiu_derived']['original_filename_multiple'].append(allthethings.utils.prefix_filepath('duxiu', 'related_files' + related_file_directory_prefix + related_file['filepath']))
+
+        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], duxiu_dict['aa_duxiu_derived']['isbn_multiple'])
+        allthethings.utils.add_isbns_unified(duxiu_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join(duxiu_dict['aa_duxiu_derived']['original_filename_multiple'] + duxiu_dict['aa_duxiu_derived']['description_cumulative'] + duxiu_dict['aa_duxiu_derived']['comments_cumulative'])))
+        for duxiu_ssid in duxiu_dict['aa_duxiu_derived']['duxiu_ssid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid)
+        for cadal_ssno in duxiu_dict['aa_duxiu_derived']['cadal_ssno_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'cadal_ssno', cadal_ssno)
+        for cadal_hj_collection in duxiu_dict['aa_duxiu_derived']['cadal_hj_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_hj_collection', cadal_hj_collection)
+        for cadal_journal_collection in duxiu_dict['aa_duxiu_derived']['cadal_journal_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_journal_collection', cadal_journal_collection)
+        for cadal_book_collection in duxiu_dict['aa_duxiu_derived']['cadal_book_collection_multiple']:
+            allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'cadal_book_collection', cadal_book_collection)
+        for issn in duxiu_dict['aa_duxiu_derived']['issn_multiple']:
+            allthethings.utils.add_issn_unified(duxiu_dict['file_unified_data'], issn)
+        for ean13 in duxiu_dict['aa_duxiu_derived']['ean13_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'ean13', ean13)
+        for dxid in duxiu_dict['aa_duxiu_derived']['dxid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'duxiu_dxid', dxid)
+        for md5 in duxiu_dict['aa_duxiu_derived']['md5_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'md5', md5)
+        for aacid in duxiu_dict['aa_duxiu_derived']['aacid_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'aacid', aacid)
+        for filepath in duxiu_dict['aa_duxiu_derived']['original_filename_multiple']:
+            allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+            if filepath.startswith('duxiu/g/data/duxiu_and_related/twlibrary/'):
+                allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'twlibrary', filepath.rsplit('/', 1)[-1].split('·', 1)[0])
+
+        # We know this collection is mostly Chinese language, so mark as Chinese if any of these (lightweight) tests pass.
+        identifiers_unified = duxiu_dict['file_unified_data']['identifiers_unified']
+        if 'isbn13' in identifiers_unified:
+            isbnlib_info = isbnlib.info(identifiers_unified['isbn13'][0])
+            if 'china' in isbnlib_info.lower():
+                duxiu_dict['file_unified_data']['language_codes'] = ['zh']
+        else: # If there is an isbn13 and it's not from China, then there's a good chance it's a foreign work, so don't do the language detect in that case.
+            language_detect_string = " ".join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['title_additional'] + duxiu_dict['aa_duxiu_derived']['author_additional'] + duxiu_dict['aa_duxiu_derived']['publisher_additional'])))
+            langdetect_response: LangDetectResponse = {}
+            try:
+                langdetect_response = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string))
+            except Exception:
+                pass
+            duxiu_dict['aa_duxiu_derived']['debug_language_codes'] = { 'langdetect_response': langdetect_response }
+
+            if langdetect_response.get('lang') in ['zh', 'ja', 'ko'] and cast(float, langdetect_response.get('score', 0)) > 0.5: # Somewhat arbitrary cutoff for any CJK lang.
+                duxiu_dict['file_unified_data']['language_codes'] = ['zh']
+
+        duxiu_dict['file_unified_data']['title_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['title_additional']), '')
+        duxiu_dict['file_unified_data']['author_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['author_additional']), '')
+        duxiu_dict['file_unified_data']['publisher_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['publisher_additional']), '')
+        duxiu_dict['file_unified_data']['year_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), '')
+        duxiu_dict['file_unified_data']['series_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), '')
+        duxiu_dict['file_unified_data']['content_type_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['content_type_multiple']), '')
+        duxiu_dict['file_unified_data']['filesize_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['filesize_additional']), 0)
+        duxiu_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['description_cumulative']))))
+        _sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(duxiu_dict['aa_duxiu_derived']['source_multiple']))
+        related_files_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode([" — ".join([f"{key}:{related_file[key]}" for key in ["filepath", "md5", "filesize"] if related_file[key] is not None]) for related_file in duxiu_dict['aa_duxiu_derived']['related_files']]))
+        duxiu_dict['file_unified_data']['comments_multiple'] = [s for s in dict.fromkeys(duxiu_dict['aa_duxiu_derived']['comments_cumulative'] + [
+            # TODO: pass through comments metadata in a structured way so we can add proper translations.
+            # For now remove sources, it's not useful enough and it's still in the JSON.
+            # f"sources:\n{sources_joined}" if sources_joined != "" else "",
+            f"related_files:\n{related_files_joined}" if related_files_joined != "" else "",
+        ]) if s]
+        duxiu_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), ''),
+            next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), ''),
+        ]) if s])
+        for filesize in duxiu_dict['aa_duxiu_derived']['filesize_additional']:
+            if filesize != 0:
+                allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'filesize_bytes', filesize)
+
+        for duxiu_problem_info in duxiu_dict['aa_duxiu_derived']['problems_infos']:
+            if duxiu_problem_info['duxiu_problem_type'] == 'pdg_broken_files':
+                # TODO:TRANSLATE bring back translation: dummy_translation_affected_files = gettext('page.md5.box.download.affected_files')
+                # but later when actually rendering the page.
+                # TODO: not covered by local fixtures.
+                duxiu_dict['file_unified_data']['problems'].append({ 'type': 'duxiu_pdg_broken_files', 'descr': f"{duxiu_problem_info['pdg_broken_files_len']} affected pages", 'only_if_no_partner_server': False, 'better_aarecord_id': '' })
+            else:
+                raise Exception(f"Unknown duxiu_problem_type: {duxiu_problem_info=}")
+
+
+        duxiu_dict_derived_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "source_multiple": ("before", ["Sources of the metadata."]),
+            "md5_multiple": ("before", ["Includes both our generated MD5, and the original file MD5."]),
+            "filesize_additional": ("before", ["Includes both our generated file’s size, and the original filesize.",
+                                "Our generated filesize should be the first listed."]),
+            "original_filename_multiple": ("before", ["Original filenames."]),
+            "ini_values_multiple": ("before", ["Extracted .ini-style entries from serialized_files."]),
+            "language_codes": ("before", ["Our inferred language codes (BCP 47).",
+                                "Gets set to 'zh' if the ISBN is Chinese, or if the language detection finds a CJK lang."]),
+            "duxiu_ssid_multiple": ("before", ["Duxiu SSID, often extracted from .ini-style values or filename (8 digits)."
+                                "This is then used to bring in more metadata."]),
+            "title_best": ("before", ["For the DuXiu collection, these 'best' fields pick the first value from the '_multiple' fields."
+                                "The first values are metadata taken directly from the files, followed by metadata from associated DuXiu SSID records."]),
+        }
+        duxiu_dict['aa_duxiu_derived'] = add_comments_to_dict(duxiu_dict['aa_duxiu_derived'], duxiu_dict_derived_comments)
+
+        duxiu_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a DuXiu/related metadata record.",
+                                "More details at https://annas-archive.li/datasets/duxiu",
+                                allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "duxiu_file": ("before", ["Information on the actual file in our collection (see torrents)."]),
+            "aa_duxiu_derived": ("before", "Derived metadata."),
+            "aac_records": ("before", "Metadata records from the 'duxiu_records' file, which is a compilation of metadata from various sources."),
+        }
+        duxiu_dicts.append(add_comments_to_dict(duxiu_dict, duxiu_dict_comments))
+
+    # TODO: Book covers.
+    # TODO: Mostly Chinese, detect non-Chinese based on English text or chars in title?
+    # TODO: Other types:
+    #   - `dx_20240122__remote_files` and `w_baidu_csv` show as metadata directly. And include versions with uuids.
+    #   - `07oso_duxiu_metadata` integration (didn't bother this time since too small and too much overlap).
+    #   - `duxiu_meta_crawl` integration (didn't bother this time since too small and too much overlap).
+    #   - `release_note_for_chinese_2024_08_csv` integration (didn't seem to add enough new information).
+    #   - `release_note_for_starrysky_250127_csv` integration (didn't seem to add enough new information).
+    #   - `release_note_for_pdg_files_csv` integration (didn't seem to add enough new information).
+    #   - `cadal_final_list_csv` integration (didn't seem to add enough new information).
+
+    return duxiu_dicts
+
+def upload_book_exiftool_append(newlist: list[str], record: AacRecord, fieldname: str, transformation: Callable[[str], str] = lambda s: s) -> None:
+    field = (record['metadata'].get('exiftool_output') or {}).get(fieldname)
+    if field is None:
+        pass
+    elif isinstance(field, str):
+        field = field.strip()
+        if len(field) > 0:
+            newlist.append(transformation(field))
+    elif isinstance(field, int) or isinstance(field, float):
+        newlist.append(transformation(str(field)))
+    elif isinstance(field, list):
+        field = ",".join([str(item).strip() for item in field])
+        if len(field) > 0:
+            newlist.append(transformation(field))
+    else:
+        raise Exception(f"Unexpected field in upload_book_exiftool_append: {record=} {fieldname=} {field=}")
+
+def opf_extract_text(field: Any) -> list[str]:
+    if type(field) is str:
+        return [field]
+    elif type(field) is dict:
+        return [field['#text']]
+    elif type(field) is list:
+        output: list[str] = []
+        for item in field:
+            output += opf_extract_text(item)
+        return output
+    else:
+        raise Exception(f"Unexpected field in opf_extract_text: {field=}")
+
+def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> list[AacUploadBookDict]:
+    if len(values) == 0:
+        return []
+    if key == 'md5':
+        aac_key = 'annas_archive_meta__aacid__upload_records.md5'
+    else:
+        raise Exception(f"Unexpected 'key' in get_aac_upload_book_dicts: '{key}'")
+
+    aac_upload_book_dicts_raw: list[AacUploadBookDictRaw] = []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute(f'SELECT annas_archive_meta__aacid__upload_records.byte_offset AS record_byte_offset, annas_archive_meta__aacid__upload_records.byte_length AS record_byte_length, annas_archive_meta__aacid__upload_files.byte_offset AS file_byte_offset, annas_archive_meta__aacid__upload_files.byte_length AS file_byte_length, annas_archive_meta__aacid__upload_records.md5 AS md5 FROM annas_archive_meta__aacid__upload_records LEFT JOIN annas_archive_meta__aacid__upload_files ON (annas_archive_meta__aacid__upload_records.md5 = annas_archive_meta__aacid__upload_files.primary_id) WHERE {aac_key} IN %(values)s', { "values": [str(value) for value in values] })
+
+        upload_records_indexes = []
+        upload_records_offsets_and_lengths = []
+        upload_files_indexes = []
+        upload_files_offsets_and_lengths = []
+        records_by_md5 = collections.defaultdict(dict)
+        files_by_md5 = collections.defaultdict(dict)
+        for row_index, row in enumerate(list(cursor.fetchall())):
+            upload_records_indexes.append(row_index)
+            upload_records_offsets_and_lengths.append((row['record_byte_offset'], row['record_byte_length']))
+            if row.get('file_byte_offset') is not None:
+                upload_files_indexes.append(row_index)
+                upload_files_offsets_and_lengths.append((row['file_byte_offset'], row['file_byte_length']))
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'upload_records', upload_records_offsets_and_lengths)):
+            record = orjson.loads(line_bytes)
+            records_by_md5[record['metadata']['md5']][record['aacid']] = record
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'upload_files', upload_files_offsets_and_lengths)):
+            file = orjson.loads(line_bytes)
+            files_by_md5[file['metadata']['md5']][file['aacid']] = file
+        for md5 in list(dict.fromkeys(list(records_by_md5.keys()) + list(files_by_md5.keys()))):
+            aac_upload_book_dicts_raw.append({
+                "md5": md5,
+                "records": list(records_by_md5[md5].values()),
+                "files": list(files_by_md5[md5].values()),
+            })
+    except Exception as err:
+        print(f"Error in get_aac_upload_book_dicts_raw when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    opf_path_md5s_to_book_md5 = {}
+    for aac_upload_book_dict_raw in aac_upload_book_dicts_raw:
+        for record in aac_upload_book_dict_raw['records']:
+            filepath_raw = allthethings.utils.get_filepath_raw_from_upload_aac_metadata(record['metadata'])
+            subcollection = record['aacid'].split('__')[1].removeprefix('upload_records_')
+            # <basepath>/metadata.opf style
+            metadata_opf_filepath_raw_base = subcollection.encode() + b'/' + filepath_raw.rsplit(b'/', 1)[0]
+            metadata_opf_path = metadata_opf_filepath_raw_base + b'/metadata.opf'
+            metadata_opf_path_md5 = hashlib.md5(metadata_opf_path).hexdigest()
+            opf_path_md5s_to_book_md5[metadata_opf_path_md5] = aac_upload_book_dict_raw['md5']
+            # <basename>.opf style
+            basename_opf_filepath_raw_base = subcollection.encode() + b'/' + filepath_raw.rsplit(b'.', 1)[0]
+            basename_opf_path = basename_opf_filepath_raw_base + b'.opf'
+            basename_opf_path_md5 = hashlib.md5(basename_opf_path).hexdigest()
+            opf_path_md5s_to_book_md5[basename_opf_path_md5] = aac_upload_book_dict_raw['md5']
+
+    opf_path_md5s = list(opf_path_md5s_to_book_md5.keys())
+    metadata_opf_upload_records_by_book_md5 = collections.defaultdict(list)
+    if len(opf_path_md5s) > 0:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute(f'SELECT byte_offset, byte_length, filepath_raw_md5 FROM annas_archive_meta__aacid__upload_records WHERE filepath_raw_md5 IN %(opf_path_md5s)s', { "opf_path_md5s": opf_path_md5s })
+
+        metadata_upload_records_path_md5s = []
+        metadata_upload_records_offsets_and_lengths = []
+        for row in list(cursor.fetchall()):
+            metadata_upload_records_path_md5s.append(row['filepath_raw_md5'])
+            metadata_upload_records_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'upload_records', metadata_upload_records_offsets_and_lengths)):
+            record = orjson.loads(line_bytes)
+            filepath_raw_md5 = metadata_upload_records_path_md5s[index]
+            book_md5 = opf_path_md5s_to_book_md5[filepath_raw_md5]
+            metadata_opf_upload_records_by_book_md5[book_md5].append(record)
+
+    aac_upload_book_dicts: list[AacUploadBookDict] = []
+    for aac_upload_book_dict_raw in aac_upload_book_dicts_raw:
+        aac_upload_book_dict: AacUploadBookDict = {
+            "requested_func": "get_aac_upload_book_dicts",
+            "requested_key": key,
+            "requested_value": aac_upload_book_dict_raw['md5'],
+            "canonical_record_url": "TODO:ALL_META_RECORDS",
+            "debug_url": f"/db/source_record/get_aac_upload_book_dicts/{key}/{aac_upload_book_dict_raw['md5']}.json.html",
+            "md5": aac_upload_book_dict_raw['md5'],
+            "aa_upload_derived": {},
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "records": aac_upload_book_dict_raw['records'],
+            "files": aac_upload_book_dict_raw['files'],
+            "metadata_opf_upload_records": metadata_opf_upload_records_by_book_md5[aac_upload_book_dict_raw['md5']],
+        }
+        aac_upload_book_dict['aa_upload_derived']['subcollection_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['pages_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['source_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['producer_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['description_cumulative'] = []
+        aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] = []
+        aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] = []
+        aac_upload_book_dict['aa_upload_derived']['potential_languages'] = []
+
+        allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'md5', aac_upload_book_dict_raw['md5'])
+
+        # Add .opf fields first, so they take precedence.
+        for metadata_opf_upload_record in aac_upload_book_dict['metadata_opf_upload_records']:
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', metadata_opf_upload_record['aacid'])
+            if 'serialized_files' not in metadata_opf_upload_record['metadata']:
+                subcollection = metadata_opf_upload_record['aacid'].split('__')[1].removeprefix('upload_records_')
+                if (subcollection not in ['polish', 'aaaaarg']) and (metadata_opf_upload_record['aacid'] not in ['aacid__upload_records_woz9ts_direct__20240627T212842Z__5953875__8hQMunSTyKk6q3TTXKA5eX']):
+                    raise Exception(f"Warning: missing 'serialized_file' for .opf: {metadata_opf_upload_record['aacid']=} {subcollection=}")
+                else:
+                    continue
+            for serialized_file in metadata_opf_upload_record['metadata']['serialized_files']:
+                if not serialized_file['filename'].lower().endswith('.opf'):
+                    continue
+                opf_xml = base64.b64decode(serialized_file['data_base64'].encode()).decode(errors='backslashreplace')
+                allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(opf_xml))
+
+                try:
+                    opf_xml_dict = xmltodict.parse(opf_xml)
+                except:
+                    if not serialized_file['filename'].startswith('badco/'): # Known warnings
+                        print(f"WARNING: opf_xml_dict couldn't be parsed in get_aac_upload_book_dicts: {metadata_opf_upload_record['aacid']=} {serialized_file['filename']=}")
+                    continue
+                opf_xml_dict_meta = opf_xml_dict['package']['metadata']
+
+                if 'dc:title' in opf_xml_dict_meta:
+                    aac_upload_book_dict['file_unified_data']['title_additional'] += opf_extract_text(opf_xml_dict_meta['dc:title'])
+                if 'dc:creator' in opf_xml_dict_meta:
+                    aac_upload_book_dict['file_unified_data']['author_additional'] += opf_extract_text(opf_xml_dict_meta['dc:creator'])
+                if 'dc:publisher' in opf_xml_dict_meta:
+                    aac_upload_book_dict['file_unified_data']['publisher_additional'] += opf_extract_text(opf_xml_dict_meta['dc:publisher'])
+                if 'dc:description' in opf_xml_dict_meta:
+                    aac_upload_book_dict['aa_upload_derived']['description_cumulative'] += opf_extract_text(opf_xml_dict_meta['dc:description'])
+                if 'dc:subject' in opf_xml_dict_meta:
+                    aac_upload_book_dict['aa_upload_derived']['description_cumulative'] += opf_extract_text(opf_xml_dict_meta['dc:subject'])
+                if 'dc:language' in opf_xml_dict_meta:
+                    aac_upload_book_dict['aa_upload_derived']['potential_languages'] += opf_extract_text(opf_xml_dict_meta['dc:language'])
+                edition_varia_normalized = []
+                edition_varia_normalized += [(item.get('@content') or '').strip() for item in (opf_xml_dict_meta.get('meta') or []) if item.get('@name') == 'calibre:series' and (item.get('@content') or '').strip() != '']
+                edition_varia_normalized += [(item.get('@content') or '').strip() for item in (opf_xml_dict_meta.get('meta') or []) if item.get('@name') == 'calibre:series_index' and (item.get('@content') or '').strip() != '']
+                if len(edition_varia_normalized) > 0:
+                    aac_upload_book_dict['file_unified_data']['edition_varia_additional'].append(', '.join(edition_varia_normalized))
+
+        for file in aac_upload_book_dict['files']:
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', file['aacid'])
+
+            upload_file_date = datetime.datetime.strptime(file['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+            aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_file'] = min(upload_file_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_file') or upload_file_date)
+
+        for record in aac_upload_book_dict['records']:
+            if 'filesize' not in record['metadata']:
+                print(f"WARNING: filesize missing in aac_upload_record: {record=}")
+                continue
+
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'aacid', record['aacid'])
+
+            subcollection = record['aacid'].split('__')[1].removeprefix('upload_records_')
+            aac_upload_book_dict['aa_upload_derived']['subcollection_multiple'].append(subcollection)
+
+            filepath_raw_bytes = allthethings.utils.get_filepath_raw_from_upload_aac_metadata(record['metadata'])
+            filepath_raw_str = filepath_raw_bytes.decode(errors='backslashreplace')
+            filepath_raw_str_lower = filepath_raw_bytes.decode(errors='backslashreplace')
+            aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'].append(allthethings.utils.prefix_filepath('upload', f"{subcollection}/{filepath_raw_str}"))
+            aac_upload_book_dict['file_unified_data']['filesize_additional'].append(int(record['metadata']['filesize']))
+
+            if (sha1 := (record['metadata']['sha1'] or '').strip().lower()) != '':
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sha1', sha1)
+            if (sha256 := (record['metadata']['sha256'] or '').strip().lower()) != '':
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sha256', sha256)
+
+            if '.' in filepath_raw_str:
+                extension = filepath_raw_str.rsplit('.', 1)[-1].lower()
+                if (len(extension) <= 4) and (extension not in ['bin']):
+                    aac_upload_book_dict['file_unified_data']['extension_additional'].append(extension)
+            # Note that exiftool detects comic books as zip, so actual filename extension is still preferable in most cases.
+            upload_book_exiftool_append(aac_upload_book_dict['file_unified_data']['extension_additional'], record, 'FileTypeExtension', transformation=lambda s: s.lower())
+
+            upload_book_exiftool_append(aac_upload_book_dict['file_unified_data']['title_additional'], record, 'Title')
+            if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Title') or '').strip()) > 0:
+                aac_upload_book_dict['file_unified_data']['title_additional'].append(record['metadata']['pikepdf_docinfo']['/Title'].strip())
+
+            upload_book_exiftool_append(aac_upload_book_dict['file_unified_data']['author_additional'], record, 'Author')
+            if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Author') or '').strip()) > 0:
+                aac_upload_book_dict['file_unified_data']['author_additional'].append(record['metadata']['pikepdf_docinfo']['/Author'].strip())
+            upload_book_exiftool_append(aac_upload_book_dict['file_unified_data']['author_additional'], record, 'Creator')
+
+            upload_book_exiftool_append(aac_upload_book_dict['file_unified_data']['publisher_additional'], record, 'Publisher')
+            if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Publisher') or '').strip()) > 0:
+                aac_upload_book_dict['file_unified_data']['publisher_additional'].append(record['metadata']['pikepdf_docinfo']['/Publisher'].strip())
+
+            if (record['metadata'].get('total_pages') or 0) > 0:
+                aac_upload_book_dict['aa_upload_derived']['pages_multiple'].append(str(record['metadata']['total_pages']))
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['pages_multiple'], record, 'PageCount')
+
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['description_cumulative'], record, 'Description')
+            if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Description') or '').strip()) > 0:
+                aac_upload_book_dict['aa_upload_derived']['description_cumulative'].append(record['metadata']['pikepdf_docinfo']['/Description'].strip())
+            if len((record['metadata'].get('pdftoc_output2_stdout') or '')) > 0:
+                aac_upload_book_dict['aa_upload_derived']['description_cumulative'].append(record['metadata']['pdftoc_output2_stdout'].strip())
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['description_cumulative'], record, 'Keywords')
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['description_cumulative'], record, 'Subject')
+
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['source_multiple'], record, 'Source')
+
+            upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['producer_multiple'], record, 'Producer')
+
+            if (record['metadata'].get('exiftool_failed') or False) and ('Wide character in print' not in ((record['metadata'].get('exiftool_output') or {}).get('error') or '')) and ('lit' not in aac_upload_book_dict['file_unified_data']['extension_additional']) and ('txt' not in aac_upload_book_dict['file_unified_data']['extension_additional']) and ('updb' not in aac_upload_book_dict['file_unified_data']['extension_additional']):
+                aac_upload_book_dict['file_unified_data']['problems'].append({ 'type': 'upload_exiftool_failed', 'descr': '', 'only_if_no_partner_server': False, 'better_aarecord_id': '' })
+
+            # Sadly metadata doesn’t often have reliable information about languages. Many tools seem to default to tagging with English when writing PDFs.
+            # upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['potential_languages'], record, 'Language')
+            # upload_book_exiftool_append(aac_upload_book_dict['aa_upload_derived']['potential_languages'], record, 'Languages')
+            # if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Language') or '').strip()) > 0:
+            #     aac_upload_book_dict['aa_upload_derived']['potential_languages'].append(record['metadata']['pikepdf_docinfo']['/Language'] or '')
+            # if len(((record['metadata'].get('pikepdf_docinfo') or {}).get('/Languages') or '').strip()) > 0:
+            #     aac_upload_book_dict['aa_upload_derived']['potential_languages'].append(record['metadata']['pikepdf_docinfo']['/Languages'] or '')
+            if 'japanese_manga' in subcollection:
+                aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Japanese')
+            elif 'polish' in subcollection:
+                aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Polish')
+            elif subcollection in ['longquan_archives']:
+              aac_upload_book_dict['aa_upload_derived']['potential_languages'].append('Chinese')
+            # elif subcollection in ['chinese_architecture']:
+            #     pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
+            elif subcollection in ['airitibooks']:
+                pass # Has good ISBNs, and a diverse collection of languages, so depend on that.
+            if len(aac_upload_book_dict['aa_upload_derived']['potential_languages']) > 0:
+                aac_upload_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language) for language in aac_upload_book_dict['aa_upload_derived']['potential_languages']])
+
+            if len(str((record['metadata'].get('exiftool_output') or {}).get('Identifier') or '').strip()) > 0:
+                allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(str(record['metadata']['exiftool_output']['Identifier'] or '')))
+            allthethings.utils.add_isbns_unified(aac_upload_book_dict['file_unified_data'], allthethings.utils.get_isbnlike('\n'.join([filepath_raw_str] + aac_upload_book_dict['file_unified_data']['title_additional'] + aac_upload_book_dict['aa_upload_derived']['description_cumulative'])))
+
+            doi_from_filepath = allthethings.utils.extract_doi_from_filepath(filepath_raw_str)
+            if doi_from_filepath is not None:
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'doi', doi_from_filepath)
+            doi_from_text = allthethings.utils.find_doi_in_text('\n'.join([filepath_raw_str] + aac_upload_book_dict['file_unified_data']['title_additional'] + aac_upload_book_dict['aa_upload_derived']['description_cumulative']))
+            if doi_from_text is not None:
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'doi', doi_from_text)
+
+            if subcollection == 'bpb9v_cadal':
+                cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
+                if cadal_ssno_filename is not None:
+                    allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'cadal_ssno', cadal_ssno_filename)
+            if (subcollection in ['duxiu_epub', 'duxiu_main', 'duxiu_main2', 'woz9ts_duxiu']) and (not filepath_raw_str.rsplit('/', 1)[-1].startswith('TS')):
+                if ('/guji/' in filepath_raw_str_lower) or ('.djvu' in filepath_raw_str_lower) or ('/djvu/' in filepath_raw_str_lower) or ('cadal' in filepath_raw_str_lower):
+                    cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
+                    if cadal_ssno_filename is not None:
+                        allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'cadal_ssno', cadal_ssno_filename)
+                else:
+                    duxiu_ssid_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
+                    if duxiu_ssid_filename is not None:
+                        allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'duxiu_ssid', duxiu_ssid_filename)
+            if subcollection == 'misc' and (filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/SolenPapers/') or filepath_raw_str.startswith('oo42hcksBxZYAOjqwGWu/CCCC/')):
+                normalized_filename = filepath_raw_str[len('oo42hcksBxZYAOjqwGWu/'):].replace(' (1)', '').replace(' (2)', '').replace(' (3)', '')
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'czech_oo42hcks_filename', normalized_filename)
+            if subcollection in ['airitibooks']:
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'airitibooks', filepath_raw_str.split('_', 1)[0])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('huawen_library/ebook/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'huawen_library', filepath_raw_str.rsplit('/', 1)[-1])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('sciencereading1/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sciencereading', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'chinese_2025_10' and filepath_raw_str.startswith('sciencereading3/'):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'sciencereading', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'shukui_net_cdl':
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'shukui', filepath_raw_str.rsplit('/', 1)[-1].rsplit('.', 1)[0])
+            if subcollection == 'twlibrary' and ('·' in filepath_raw_str):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'twlibrary', filepath_raw_str.rsplit('/', 1)[-1].split('·', 1)[0])
+            if subcollection == 'hathi' and (filepath_raw_bytes in allthethings.utils.HATHI_UPLOAD_INDEX):
+                allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'hathi', allthethings.utils.HATHI_UPLOAD_INDEX[filepath_raw_bytes])
+
+            upload_record_date = datetime.datetime.strptime(record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+            aac_upload_book_dict['file_unified_data']['added_date_unified']['date_upload_record'] = min(upload_record_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_upload_record') or upload_record_date)
+
+            file_created_date = None
+            create_date_field = (record['metadata'].get('exiftool_output') or {}).get('CreateDate') or ''
+            if create_date_field != '':
+                try:
+                    file_created_date = datetime.datetime.strptime(create_date_field, "%Y:%m:%d %H:%M:%S%z").astimezone(datetime.timezone.utc).replace(tzinfo=None).isoformat().split('T', 1)[0]
+                except Exception:
+                    try:
+                        file_created_date = datetime.datetime.strptime(create_date_field, "%Y:%m:%d %H:%M:%S").isoformat().split('T', 1)[0]
+                    except Exception:
+                        pass
+            if file_created_date is not None:
+                aac_upload_book_dict['file_unified_data']['added_date_unified']['date_file_created'] = min(file_created_date, aac_upload_book_dict['file_unified_data']['added_date_unified'].get('date_file_created') or file_created_date)
+
+        if any([('duxiu' in subcollection) or ('chinese' in subcollection) for subcollection in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']]):
+            # Don't do this for files since it almost always becomes garbled.
+            # aac_upload_book_dict['aa_upload_derived']['original_filename_multiple'] += [allthethings.utils.attempt_fix_chinese_filepath(text) for text in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']]
+            aac_upload_book_dict['file_unified_data']['title_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['title_additional']]
+            aac_upload_book_dict['file_unified_data']['author_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['author_additional']]
+            aac_upload_book_dict['file_unified_data']['publisher_additional'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['file_unified_data']['publisher_additional']]
+            aac_upload_book_dict['aa_upload_derived']['source_multiple'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['aa_upload_derived']['source_multiple']]
+            aac_upload_book_dict['aa_upload_derived']['producer_multiple'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['aa_upload_derived']['producer_multiple']]
+            aac_upload_book_dict['aa_upload_derived']['description_cumulative'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['aa_upload_derived']['description_cumulative']]
+            aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] += [allthethings.utils.attempt_fix_chinese_uninterrupted_text(text) for text in aac_upload_book_dict['aa_upload_derived']['comments_cumulative']]
+
+        if any(['degruyter' in subcollection for subcollection in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']]):
+            aac_upload_book_dict['file_unified_data']['title_additional'] = [title for title in aac_upload_book_dict['file_unified_data']['title_additional'] if title != 'Page not found']
+
+        aac_upload_book_dict['file_unified_data']['filesize_best'] = next(iter(aac_upload_book_dict['file_unified_data']['filesize_additional']), 0)
+        aac_upload_book_dict['file_unified_data']['extension_best'] = next(iter(aac_upload_book_dict['file_unified_data']['extension_additional']), '')
+        aac_upload_book_dict['file_unified_data']['title_best'] = next(iter(aac_upload_book_dict['file_unified_data']['title_additional']), '')
+        aac_upload_book_dict['file_unified_data']['author_best'] = next(iter(aac_upload_book_dict['file_unified_data']['author_additional']), '')
+        aac_upload_book_dict['file_unified_data']['publisher_best'] = next(iter(aac_upload_book_dict['file_unified_data']['publisher_additional']), '')
+        aac_upload_book_dict['aa_upload_derived']['pages_best'] = next(iter(aac_upload_book_dict['aa_upload_derived']['pages_multiple']), '')
+        aac_upload_book_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys([descr for descr in aac_upload_book_dict['aa_upload_derived']['description_cumulative'] if 'Traceback (most recent call last)' not in descr]))))
+        sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(aac_upload_book_dict['aa_upload_derived']['source_multiple']))
+        producers_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(aac_upload_book_dict['aa_upload_derived']['producer_multiple']))
+        aac_upload_book_dict['file_unified_data']['comments_multiple'] = [s for s in dict.fromkeys(aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] + [
+            # TODO: pass through comments metadata in a structured way so we can add proper translations.
+            f"sources:\n{sources_joined}" if sources_joined != "" else "",
+            f"producers:\n{producers_joined}" if producers_joined != "" else "",
+        ]) if s]
+
+        for ocaid in allthethings.utils.extract_ia_archive_org_from_string(aac_upload_book_dict['file_unified_data']['stripped_description_best']):
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'ocaid', ocaid)
+
+        if 'acm' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+        elif 'degruyter' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            if any('DeGruyter Journals' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
+                aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            else:
+                aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        elif 'japanese_manga' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_comic'
+        elif 'magzdb' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+        elif 'longquan_archives' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        elif 'imslp' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
+        elif any('misc/music_books' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'musical_score'
+        elif any('misc/oo42hcksBxZYAOjqwGWu' in filename for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']):
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+        elif 'chinese_architecture' in aac_upload_book_dict['aa_upload_derived']['subcollection_multiple']:
+            aac_upload_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+
+        for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']:
+            allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'filepath', filename.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+
+        aac_upload_dict_comments: CommentsDict = {
+            **allthethings.utils.COMMON_DICT_COMMENTS,
+            "requested_func": ("before", ["This is a record of a file uploaded directly to Anna's Archive",
+                                "Generated in `get_aac_upload_book_dicts`",
+                                "More details at https://annas-archive.li/datasets/upload",
+                                allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "records": ("before", ["Metadata from inspecting the file."]),
+            "files": ("before", ["Short metadata on the file in our torrents."]),
+            "aa_upload_derived": ("before", "Derived metadata."),
+        }
+        aac_upload_book_dicts.append(add_comments_to_dict(aac_upload_book_dict, aac_upload_dict_comments))
+
+    return aac_upload_book_dicts
+
+def get_aac_magzdb_book_dicts(session: Session, key: str, values: list[str]) -> list[AacMagzdbBookDict]:
+    if len(values) == 0:
+        return []
+
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'magzdb_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id, SUBSTRING(primary_id, 8) AS requested_value FROM annas_archive_meta__aacid__magzdb_records WHERE primary_id IN %(values)s', { "values": [f"record_{value}" for value in values] })
+        elif key == 'md5':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id, annas_archive_meta__aacid__magzdb_records__multiple_md5.md5 as requested_value FROM annas_archive_meta__aacid__magzdb_records JOIN annas_archive_meta__aacid__magzdb_records__multiple_md5 USING (aacid) WHERE annas_archive_meta__aacid__magzdb_records__multiple_md5.md5 IN %(values)s', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_magzdb_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_magzdb_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    requested_values = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        requested_values.append(row['requested_value'])
+
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_requested_value = {}
+    publication_ids = set()
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'magzdb_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_requested_value[requested_values[index]] = aac_record
+        publication_ids.add(aac_record['metadata']['record']['publicationId'])
+
+    publication_offsets_and_lengths = []
+    if len(publication_ids) > 0:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute('SELECT byte_offset, byte_length FROM annas_archive_meta__aacid__magzdb_records WHERE primary_id IN %(values)s', { "values": [f"publication_{pubid}" for pubid in publication_ids] })
+        for row in cursor.fetchall():
+            publication_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+    publication_aac_records_by_id = {}
+    for line_bytes in allthethings.utils.get_lines_from_aac_file(cursor, 'magzdb_records', publication_offsets_and_lengths):
+        aac_record = orjson.loads(line_bytes)
+        publication_aac_records_by_id[aac_record['metadata']['record']['id']] = aac_record
+
+    aac_magzdb_book_dicts: list[AacMagzdbBookDict] = []
+    for requested_value, aac_record in aac_records_by_requested_value.items():
+        publication_aac_record = publication_aac_records_by_id[aac_record['metadata']['record']['publicationId']]
+
+        aac_magzdb_book_dict: AacMagzdbBookDict = {
+            "requested_func": "get_aac_magzdb_book_dicts",
+            "requested_key": key,
+            "requested_value": requested_value,
+            "canonical_record_url": f"/magzdb/{aac_record['metadata']['record']['id']}",
+            "debug_url": f"/db/source_record/get_aac_magzdb_book_dicts/{key}/{requested_value}.json.html",
+            "id": aac_record['metadata']['record']['id'],
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+            "publication_aac_record": publication_aac_record,
+        }
+        aac_magzdb_book_dict["file_unified_data"]["added_date_unified"]["date_magzdb_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'aacid', publication_aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'magzdb', aac_record['metadata']['record']['id'])
+        allthethings.utils.add_classification_unified(aac_magzdb_book_dict['file_unified_data'], 'magzdb_pub', publication_aac_record['metadata']['record']['id'])
+
+        for keyword in (publication_aac_record['metadata']['record']['topic'] or '').split(';'):
+            keyword_stripped = keyword.strip()
+            if keyword_stripped != '':
+                allthethings.utils.add_classification_unified(aac_magzdb_book_dict['file_unified_data'], 'magzdb_keyword', keyword_stripped)
+
+        issn_stripped = (publication_aac_record['metadata']['record']['issn'] or '').strip()
+        if issn_stripped != '':
+            allthethings.utils.add_issn_unified(aac_magzdb_book_dict['file_unified_data'], issn_stripped)
+
+        aac_magzdb_book_dict['file_unified_data']['title_best'] = f"{publication_aac_record['metadata']['record']['title'].strip()} {aac_record['metadata']['record']['year'] or ''} № {(aac_record['metadata']['record']['edition'] or '').strip()}"
+        aac_magzdb_book_dict['file_unified_data']['title_additional'] = []
+        for aka in (publication_aac_record['metadata']['record']['aka'] or '').split(';'):
+            aka_stripped = aka.strip()
+            if aka_stripped != '':
+                aac_magzdb_book_dict['file_unified_data']['title_additional'].append(f"{aka_stripped} {aac_record['metadata']['record']['year'] or ''} № {(aac_record['metadata']['record']['edition'] or '').strip()}")
+
+        if (aac_record['metadata']['record']['year'] or 0) != 0:
+            aac_magzdb_book_dict['file_unified_data']['year_best'] = str(aac_record['metadata']['record']['year'])
+
+        aac_magzdb_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language.strip()) for language in publication_aac_record['metadata']['record']['language'].split(';')])
+
+        place_of_publication_stripped = (publication_aac_record['metadata']['record']['placeOfPublication'] or '').strip()
+        if place_of_publication_stripped != '':
+            aac_magzdb_book_dict['file_unified_data']['edition_varia_best'] = place_of_publication_stripped
+
+        stripped_description = strip_description(publication_aac_record['metadata']['record']['description'] or '')
+        if stripped_description != '':
+            aac_magzdb_book_dict['file_unified_data']['stripped_description_best'] = stripped_description
+
+        year_range_stripped = (publication_aac_record['metadata']['record']['yearRange'] or '').strip()
+        if year_range_stripped != '':
+            aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(year_range_stripped)
+
+        for previous_edition in (publication_aac_record['metadata']['record']['previousEditions'] or []):
+            aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(f"Previous edition: magzdb_pub:{previous_edition}")
+        for subsequent_edition in (publication_aac_record['metadata']['record']['subsequentEditions'] or []):
+            aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(f"Subsequent edition: magzdb_pub:{subsequent_edition}")
+        for supplementary_edition in (publication_aac_record['metadata']['record']['supplementaryEditions'] or []):
+            aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(f"Supplementary edition: magzdb_pub:{supplementary_edition}")
+
+        for upload in aac_record['metadata']['record']['uploads']:
+            if upload['sizeB'] < 1000:
+                continue
+
+            extension = (upload['format'] or '').rsplit('/', 1)[-1]
+
+            if key == 'md5':
+                if (upload['md5'] or '').lower() != requested_value:
+                    continue
+                aac_magzdb_book_dict['file_unified_data']['extension_best'] = extension.lower()
+                aac_magzdb_book_dict['file_unified_data']['filesize_best'] = upload['sizeB'] or 0
+                content_type_stripped = (upload['contentType'] or '').strip()
+                if content_type_stripped != '':
+                    aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(content_type_stripped)
+                author_stripped = (upload['author'] or '').strip()
+                if author_stripped != '':
+                    aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(f"Uploaded by: {author_stripped}")
+                note_stripped = (upload['note'] or '').strip()
+                if note_stripped != '':
+                    aac_magzdb_book_dict['file_unified_data']['comments_multiple'].append(note_stripped)
+
+            extension_with_dot = f".{extension}" if extension else ''
+            if (upload['md5'] or '') != '':
+                allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'md5', upload['md5'].lower())
+                allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}/{upload['md5'].lower()}{extension_with_dot}"))
+            else:
+                allthethings.utils.add_identifier_unified(aac_magzdb_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('magzdb', f"{publication_aac_record['metadata']['record']['title'].strip()}/{aac_record['metadata']['record']['year']}/{(aac_record['metadata']['record']['edition'] or '').strip()}{extension_with_dot}"))
+
+            allthethings.utils.add_classification_unified(aac_magzdb_book_dict['file_unified_data'], 'filesize_bytes', int(upload['sizeB']))
+
+        aac_magzdb_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+        aac_magzdb_book_dicts.append(aac_magzdb_book_dict)
+    return aac_magzdb_book_dicts
+
+def get_nexusstc_ids(ids: dict[str, Any], key: str) -> list[str]:
+    if type(ids) is not dict:
+        raise Exception(f"Unexpected {ids=}")
+    if key not in ids:
+        return []
+    if ids[key] is None:
+        return []
+    if type(ids[key]) is list:
+        return ids[key]
+    if type(ids[key]) in [str, float, int]:
+        return [str(ids[key])]
+    raise Exception(f"Unexpected {key=} in {ids=}")
+
+def get_aac_nexusstc_book_dicts(session: Session, key: str, values: list[str]) -> list[AacNexusstcBookDict]:
+    if len(values) == 0:
+        return []
+
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key in ['nexusstc_id', 'nexusstc_download']:
+            cursor.execute('SELECT byte_offset, byte_length, primary_id, primary_id AS requested_value FROM annas_archive_meta__aacid__nexusstc_records WHERE primary_id IN %(values)s', { "values": values })
+        elif key == 'md5':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id, annas_archive_meta__aacid__nexusstc_records__multiple_md5.md5 as requested_value FROM annas_archive_meta__aacid__nexusstc_records JOIN annas_archive_meta__aacid__nexusstc_records__multiple_md5 USING (aacid) WHERE annas_archive_meta__aacid__nexusstc_records__multiple_md5.md5 IN %(values)s', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_nexusstc_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_nexusstc_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    requested_values = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        requested_values.append(row['requested_value'])
+
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_requested_value = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'nexusstc_records', record_offsets_and_lengths)):
+        try:
+            aac_record = orjson.loads(line_bytes)
+        except Exception:
+            raise Exception(f"Invalid JSON in get_aac_nexusstc_book_dicts: {line_bytes=}")
+        aac_records_by_requested_value[requested_values[index]] = aac_record
+
+    aac_nexusstc_book_dicts: list[AacNexusstcBookDict] = []
+    for requested_value, aac_record in aac_records_by_requested_value.items():
+        aac_nexusstc_book_dict: AacNexusstcBookDict = {
+            "requested_func": "get_aac_nexusstc_book_dicts",
+            "requested_key": key,
+            "requested_value": requested_value,
+            "canonical_record_url": f"/nexusstc/{aac_record['metadata']['nexus_id']}",
+            "debug_url": f"/db/source_record/get_aac_nexusstc_book_dicts/{key}/{requested_value}.json.html",
+            "id": aac_record['metadata']['nexus_id'],
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aa_nexusstc_derived": {
+                "cid_only_links": [],
+            },
+            "aac_record": aac_record,
+        }
+        aac_nexusstc_book_dict["file_unified_data"]["added_date_unified"]["date_nexusstc_source_update"] = datetime.datetime.fromtimestamp(aac_record['metadata']['record']['updated_at'][0]).isoformat().split('T', 1)[0]
+
+        metadata = {}
+        if len(aac_record['metadata']['record']['metadata']) == 1:
+            metadata = aac_record['metadata']['record']['metadata'][0]
+        elif len(aac_record['metadata']['record']['metadata']) > 1:
+            raise Exception(f"Unexpected {aac_record['metadata']['record']['metadata'][0]=}")
+
+        allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'nexusstc', aac_record['metadata']['nexus_id'])
+
+        for doi in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'dois'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'doi', doi.lower())
+        for zlibrary_id in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'zlibrary_ids'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'zlib', zlibrary_id)
+        for libgen_id in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'libgen_ids'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'lgrsnf', libgen_id)
+        for manualslib_id in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'manualslib_id'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'manualslib', manualslib_id)
+        for iso in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'internal_iso'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'iso', iso)
+        for british_standard in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'internal_bs'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'british_standard', british_standard)
+        for pubmed_id in get_nexusstc_ids(aac_record['metadata']['record']['id'][0], 'pubmed_id'):
+            allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'pmid', pubmed_id)
+        allthethings.utils.add_isbns_unified(aac_nexusstc_book_dict['file_unified_data'], get_nexusstc_ids(metadata, 'isbns'))
+        allthethings.utils.add_isbns_unified(aac_nexusstc_book_dict['file_unified_data'], get_nexusstc_ids(metadata, 'parent_isbns'))
+        for issn in get_nexusstc_ids(metadata, 'issns'):
+            allthethings.utils.add_issn_unified(aac_nexusstc_book_dict['file_unified_data'], issn)
+        for author in aac_record['metadata']['record']['authors']:
+            if 'orcid' in author:
+                allthethings.utils.add_orcid_unified(aac_nexusstc_book_dict['file_unified_data'], author['orcid'])
+        # `ark_ids` appears to never be present.
+
+        if len(aac_record['metadata']['record']['issued_at']) > 0:
+            issued_at = None
+            try:
+                issued_at = datetime.datetime.fromtimestamp(aac_record['metadata']['record']['issued_at'][0])
+            except Exception:
+                pass
+            if issued_at is not None:
+                if allthethings.utils.validate_year(issued_at.year):
+                    aac_nexusstc_book_dict["file_unified_data"]["added_date_unified"]["date_nexusstc_source_issued_at"] = issued_at.isoformat().split('T', 1)[0]
+                    aac_nexusstc_book_dict["file_unified_data"]["year_best"] = str(issued_at.year)
+        if len(((metadata.get('event') or {}).get('start') or {}).get('date-parts') or []) > 0:
+            potential_year = str(metadata['event']['start']['date-parts'][0])
+            if allthethings.utils.validate_year(potential_year):
+                aac_nexusstc_book_dict["file_unified_data"]["year_best"] = potential_year
+
+        for tag in (aac_record['metadata']['record']['tags'] or []):
+            for sub_tag in tag.split(','):
+                sub_tag_stripped = sub_tag.strip()[0:50]
+                if sub_tag_stripped != '':
+                    allthethings.utils.add_classification_unified(aac_nexusstc_book_dict['file_unified_data'], 'nexusstc_tag', sub_tag_stripped)
+
+        title_stripped = aac_record['metadata']['record']['title'][0].strip() if len(aac_record['metadata']['record']['title']) > 0 else ''
+        if title_stripped != '':
+            aac_nexusstc_book_dict['file_unified_data']['title_best'] = title_stripped
+
+        publisher_stripped = (metadata.get('publisher') or '').strip()
+        if publisher_stripped != '':
+            aac_nexusstc_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+
+        abstract_stripped = strip_description(aac_record['metadata']['record']['abstract'][0]) if len(aac_record['metadata']['record']['abstract']) > 0 else ''
+        if abstract_stripped != '':
+            aac_nexusstc_book_dict['file_unified_data']['stripped_description_best'] = abstract_stripped
+
+        authors = []
+        for author in aac_record['metadata']['record']['authors']:
+            if 'name' in author:
+                name_stripped = author['name'].strip()
+                if name_stripped != '':
+                    authors.append(name_stripped)
+            elif ('family' in author) and ('given' in author):
+                family_stripped = author['family'].strip()
+                given_stripped = author['given'].strip()
+                name = []
+                if given_stripped != '':
+                    name.append(given_stripped)
+                if family_stripped != '':
+                    name.append(family_stripped)
+                if len(name) > 0:
+                    authors.append(' '.join(name))
+            elif 'family' in author:
+                family_stripped = author['family'].strip()
+                if family_stripped != '':
+                    authors.append(family_stripped)
+            elif 'given' in author:
+                given_stripped = author['given'].strip()
+                if given_stripped != '':
+                    authors.append(given_stripped)
+            elif list(author.keys()) == ['sequence']:
+                pass
+            elif list(author.keys()) == []:
+                pass
+            else:
+                raise Exception(f"Unexpected {author=}")
+        if len(authors) > 0:
+            aac_nexusstc_book_dict['file_unified_data']['author_best'] = '; '.join(authors)
+
+        edition_varia_normalized = []
+        if len(str(metadata.get('container_title') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['container_title']).strip())
+        if len(str(metadata.get('series') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['series']).strip())
+        if len(str(metadata.get('volume') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['volume']).strip())
+        if len(str(metadata.get('edition') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['edition']).strip())
+        if len(str(metadata.get('brand_name') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['brand_name']).strip())
+        if len(metadata.get('model_names') or []) > 0:
+            for model_name in metadata['model_names']:
+                edition_varia_normalized.append(str(model_name).strip())
+        if len(str(metadata.get('category') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['category']).strip())
+        if len(str((metadata.get('event') or {}).get('acronym') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['event']['acronym']).strip())
+        if len(str((metadata.get('event') or {}).get('name') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['event']['name']).strip())
+        if len(str((metadata.get('event') or {}).get('location') or '').strip()) > 0:
+            edition_varia_normalized.append(str(metadata['event']['location']).strip())
+        if aac_nexusstc_book_dict["file_unified_data"]["year_best"] != '':
+            edition_varia_normalized.append(aac_nexusstc_book_dict["file_unified_data"]["year_best"])
+        aac_nexusstc_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        if metadata != {}:
+            aac_nexusstc_book_dict['file_unified_data']['comments_multiple'].append(orjson.dumps(metadata).decode())
+
+        aac_nexusstc_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(language.strip()) for language in aac_record['metadata']['record']['languages']])
+
+        # 10609438 "journal-article"
+        # 5741360 "wiki" (we filter this out)
+        # 1651305 "book-chapter"
+        # 917778 "posted-content"
+        # 763539 "proceedings-article"
+        # 168344 "book"
+        # 95645 "other"
+        # 84247 "component"
+        # 56201 "monograph"
+        # 49194 "edited-book"
+        # 43758 "report"
+        # 28024 "reference-entry"
+        # 12789 "grant"
+        # 8284 "report-component"
+        # 3706 "book-section"
+        # 2818 "book-part"
+        # 2675 "reference-book"
+        # 2356 "standard"
+        # 647 "magazine"
+        # 630 "database"
+        # 69 null
+        if len(aac_record['metadata']['record']['type']) == 1:
+            if aac_record['metadata']['record']['type'][0] == 'journal-article':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            elif aac_record['metadata']['record']['type'][0] == 'journal-issue':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'journal-volume':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'journal':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'proceedings-article':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            elif aac_record['metadata']['record']['type'][0] == 'proceedings':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'proceedings-series':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'dataset':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'component':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'report':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            elif aac_record['metadata']['record']['type'][0] == 'report-component':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            elif aac_record['metadata']['record']['type'][0] == 'report-series':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+            elif aac_record['metadata']['record']['type'][0] == 'standard':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'standards_document'
+            elif aac_record['metadata']['record']['type'][0] == 'standard-series':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'standards_document'
+            elif aac_record['metadata']['record']['type'][0] == 'edited-book':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+            elif aac_record['metadata']['record']['type'][0] == 'monograph':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+            elif aac_record['metadata']['record']['type'][0] == 'reference-book':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+            elif aac_record['metadata']['record']['type'][0] == 'book':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+            elif aac_record['metadata']['record']['type'][0] == 'book-series':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+            elif aac_record['metadata']['record']['type'][0] == 'book-set':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+            elif aac_record['metadata']['record']['type'][0] == 'book-chapter':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'book-section':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'book-part':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'book-track':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'reference-entry':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'dissertation':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+            elif aac_record['metadata']['record']['type'][0] == 'posted-content':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+            elif aac_record['metadata']['record']['type'][0] == 'peer-review':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'other':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'magazine':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+            elif aac_record['metadata']['record']['type'][0] == 'chapter':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'manual':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+            elif aac_record['metadata']['record']['type'][0] == 'wiki':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'grant':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] == 'database':
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif aac_record['metadata']['record']['type'][0] is None:
+                aac_nexusstc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            else:
+                raise Exception(f"Unexpected {aac_record['metadata']['record']['type'][0]=}")
+        elif len(aac_record['metadata']['record']['type']) > 1:
+            raise Exception(f"Unexpected {aac_record['metadata']['record']['type']=}")
+
+        for link in aac_record['metadata']['record']['links']:
+            # print(f"{key=} {link=}")
+            if key == 'md5':
+                if (link.get('md5') or '').lower() != requested_value:
+                    continue
+                if (link.get('cid') or '') != '':
+                    aac_nexusstc_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': link['cid'], 'from': f"nexusstc{len(aac_nexusstc_book_dict['file_unified_data']['ipfs_infos'])+1}" })
+                aac_nexusstc_book_dict['file_unified_data']['extension_best'] = (link.get('extension') or '').lower()
+                aac_nexusstc_book_dict['file_unified_data']['filesize_best'] = link.get('filesize') or 0
+            elif key == 'nexusstc_download':
+                if (link.get('cid') or '') != '':
+                    aac_nexusstc_book_dict['file_unified_data']['ipfs_infos'].append({ 'ipfs_cid': link['cid'], 'from': f"nexusstc{len(aac_nexusstc_book_dict['file_unified_data']['ipfs_infos'])+1}" })
+                # This will overwrite/combine different link records if they exist, but that's okay.
+                aac_nexusstc_book_dict['file_unified_data']['extension_best'] = (link.get('extension') or '').lower()
+                aac_nexusstc_book_dict['file_unified_data']['filesize_best'] = link.get('filesize') or 0
+
+            if (link.get('md5') or '') != '':
+                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'md5', link['md5'].lower())
+                extension_with_dot = f".{link['extension'].lower()}" if (link.get('extension') or '') != '' else ''
+                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('nexusstc', f"{title_stripped.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:nexusstc//d3db2b67d7c14bb100608b6a50f56ccf.pdf')-10].decode(errors='replace') + '/' if title_stripped != '' else ''}{link['md5'].lower()}{extension_with_dot}"))
+            if (link.get('cid') or '') != '':
+                allthethings.utils.add_identifier_unified(aac_nexusstc_book_dict['file_unified_data'], 'ipfs_cid', link['cid'])
+
+            if ((link.get('cid') or '') != '') and ((link.get('md5') or '') == ''):
+                aac_nexusstc_book_dict['aa_nexusstc_derived']['cid_only_links'].append(link['cid'])
+
+            if (link.get('filesize') or 0) != 0:
+                allthethings.utils.add_classification_unified(aac_nexusstc_book_dict['file_unified_data'], 'filesize_bytes', int(link['filesize']))
+
+            # Do something with link['iroh_hash']?
+
+        if len(aac_record['metadata']['record']['references'] or []) > 0:
+            references = ' '.join([f"doi:{ref['doi'].lower()}" for ref in aac_record['metadata']['record']['references']])
+            aac_nexusstc_book_dict['file_unified_data']['comments_multiple'].append(f"Referenced by: {references}")
+
+        aac_nexusstc_book_dicts.append(aac_nexusstc_book_dict)
+    return aac_nexusstc_book_dicts
+
+def get_aac_edsebk_book_dicts(session: Session, key: str, values: list[str]) -> list[AacEdsebkBookDict]:
+    if len(values) == 0:
+        return []
+
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'edsebk_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__ebscohost_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_edsebk_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_edsebk_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'ebscohost_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_edsebk_book_dicts: list[AacEdsebkBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_edsebk_book_dict: AacEdsebkBookDict = {
+            "requested_func": "get_aac_edsebk_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/edsebk/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_edsebk_book_dicts/{key}/{primary_id}.json.html",
+            "edsebk_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_edsebk_book_dict["file_unified_data"]["added_date_unified"]["date_edsebk_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_edsebk_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_edsebk_book_dict['file_unified_data'], 'edsebk', primary_id)
+
+        title_stripped = aac_record['metadata']['header']['artinfo']['title'].strip()
+        if title_stripped != '':
+            aac_edsebk_book_dict['file_unified_data']['title_best'] = title_stripped
+
+        subtitle_stripped = (aac_record['metadata']['header']['artinfo'].get('subtitle') or '').strip()
+        if subtitle_stripped != '':
+            aac_edsebk_book_dict['file_unified_data']['title_additional'] = [subtitle_stripped]
+
+        aac_edsebk_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() for author in (aac_record['metadata']['header']['artinfo'].get('authors') or [])])
+
+        publisher_stripped = (aac_record['metadata']['header']['pubinfo'].get('publisher') or '').strip()
+        if publisher_stripped != '':
+            aac_edsebk_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+
+        edition_varia_best = []
+        if len((aac_record['metadata']['header']['pubinfo'].get('publisher_contract') or '').strip()) > 0:
+            edition_varia_best.append(aac_record['metadata']['header']['pubinfo']['publisher_contract'].strip())
+        if len((aac_record['metadata']['header']['pubinfo'].get('place') or '').strip()) > 0:
+            edition_varia_best.append(aac_record['metadata']['header']['pubinfo']['place'].strip())
+        edition_varia_best.append(aac_record['metadata']['header']['pubinfo']['date']['year'].strip())
+        aac_edsebk_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_best)
+
+        aac_edsebk_book_dict['file_unified_data']['year_best'] = aac_record['metadata']['header']['pubinfo']['date']['year'].strip()
+
+        abstract_stripped = strip_description(aac_record['metadata']['header']['artinfo']['abstract'])
+        if abstract_stripped != '':
+            aac_edsebk_book_dict['file_unified_data']['stripped_description_best'] = abstract_stripped
+
+        allthethings.utils.add_isbns_unified(aac_edsebk_book_dict['file_unified_data'], aac_record['metadata']['header']['bkinfo']['print_isbns'] + aac_record['metadata']['header']['bkinfo']['electronic_isbns'])
+
+        oclc_stripped = (aac_record['metadata']['header']['artinfo']['uis'].get('oclc') or '').strip()
+        if oclc_stripped != '':
+            allthethings.utils.add_identifier_unified(aac_edsebk_book_dict['file_unified_data'], 'oclc', oclc_stripped)
+
+        dewey_stripped = (aac_record['metadata']['header']['pubinfo']['pre_pub_group']['dewey'].get('class') or '').strip()
+        if dewey_stripped != '':
+            allthethings.utils.add_classification_unified(aac_edsebk_book_dict['file_unified_data'], 'ddc', dewey_stripped)
+
+        lcc_stripped = (aac_record['metadata']['header']['pubinfo']['pre_pub_group']['lc'].get('class') or '').strip()
+        if lcc_stripped != '':
+            allthethings.utils.add_classification_unified(aac_edsebk_book_dict['file_unified_data'], 'lcc', lcc_stripped)
+
+        language_code_stripped = (aac_record['metadata']['header']['language'].get('code') or '').strip()
+        if language_code_stripped != '':
+            aac_edsebk_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(language_code_stripped)
+
+        for subject in (aac_record['metadata']['header']['artinfo'].get('subject_groups') or []):
+            allthethings.utils.add_classification_unified(aac_edsebk_book_dict['file_unified_data'], 'edsebk_subject', f"{subject['Type']}/{subject['Subject']}")
+
+        aac_edsebk_book_dicts.append(aac_edsebk_book_dict)
+    return aac_edsebk_book_dicts
+
+def get_aac_cerlalc_book_dicts(session: Session, key: str, values: list[str]) -> list[AacCerlalcBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'cerlalc_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__cerlalc_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_cerlalc_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_cerlalc_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'cerlalc_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_cerlalc_book_dicts: list[AacCerlalcBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_cerlalc_book_dict: AacCerlalcBookDict = {
+            "requested_func": "get_aac_cerlalc_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/cerlalc/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_cerlalc_book_dicts/{key}/{primary_id}.json.html",
+            "cerlalc_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_cerlalc_book_dict["file_unified_data"]["added_date_unified"]["date_cerlalc_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_cerlalc_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_cerlalc_book_dict['file_unified_data'], 'cerlalc', primary_id)
+
+        if (isbn_stripped := (aac_record['metadata']['record']['titulos']['isbn'] or '').strip()) != '':
+            # 740648 "aprobado"
+            # 11008 "rechazada"
+            # 2668 "solicitado"
+            # 845 "pendiente"
+            # 583 "rechazado"
+            # 403 "anulado"
+            # 8 "en_proceso"
+            # 7 ""
+            status_stripped = (aac_record['metadata']['record']['titulos']['estado'] or '').strip()
+            if status_stripped in ['rechazada', 'rechazado', 'anulado']:
+                allthethings.utils.add_identifier_unified(aac_cerlalc_book_dict['file_unified_data'], 'isbn_cancelled', isbn_stripped.replace('-',''))
+            elif status_stripped in ['aprobado', 'solicitado', 'pendiente', 'en_proceso', '']:
+                allthethings.utils.add_isbns_unified(aac_cerlalc_book_dict['file_unified_data'], [isbn_stripped])
+            else:
+                raise Exception(f"Unexpected {status_stripped=} in get_aac_cerlalc_book_dicts")
+
+        if (title_stripped := (aac_record['metadata']['record']['titulos']['titulo'] or '').strip()) != '':
+            aac_cerlalc_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (subtitle_stripped := (aac_record['metadata']['record']['titulos']['subtitulo'] or '').strip()) != '':
+            aac_cerlalc_book_dict['file_unified_data']['title_additional'].append(subtitle_stripped)
+        if (trad_title_stripped := (aac_record['metadata']['record']['titulos']['trad_titulo'] or '').strip()) != '':
+            aac_cerlalc_book_dict['file_unified_data']['title_additional'].append(trad_title_stripped)
+
+        if (collection_stripped := (aac_record['metadata']['record']['titulos']['coleccion'] or '').strip()) != '':
+            aac_cerlalc_book_dict['file_unified_data']['comments_multiple'].append(f"Collection: {collection_stripped}")
+        if (review_stripped := strip_description(aac_record['metadata']['record']['titulos']['resena'] or '')) != '':
+            aac_cerlalc_book_dict['file_unified_data']['comments_multiple'].append(f"Review: {review_stripped}")
+
+        authors = [author['colaboradores_rows'][0]['nombre'] for author in (aac_record['metadata']['record']['titulos_autores_rows'] or []) if author['roles_rows'][0]['nombre'] == 'Autor']
+        aac_cerlalc_book_dict['file_unified_data']['author_best'] = '; '.join(authors)
+        aac_cerlalc_book_dict['file_unified_data']['author_additional'] = ['; '.join(authors + [f"{author['colaboradores_rows'][0]['nombre']} ({author['roles_rows'][0]['nombre']})" for author in (aac_record['metadata']['record']['titulos_autores_rows'] or []) if author['roles_rows'][0]['nombre'] != 'Autor'])]
+
+        city_stripped = ''
+        if len(aac_record['metadata']['record']['editores_rows'] or []) > 0:
+            if (publisher_stripped := (aac_record['metadata']['record']['editores_rows'][0]['nombre'] or '').strip()) != '':
+                aac_cerlalc_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+            if (acronym_stripped := (aac_record['metadata']['record']['editores_rows'][0]['sigla'] or '').strip()) != '':
+                aac_cerlalc_book_dict['file_unified_data']['publisher_best'] += f" ({acronym_stripped})"
+            if (publishing_group_stripped := (aac_record['metadata']['record']['editores_rows'][0]['grupo_editorial'] or '').strip()) != '':
+                aac_cerlalc_book_dict['file_unified_data']['publisher_best'] += f", {publishing_group_stripped}"
+            if len(aac_record['metadata']['record']['editores_rows'][0]['ciudades_rows'] or []) > 0:
+                city_stripped = (aac_record['metadata']['record']['editores_rows'][0]['ciudades_rows'][0]['nombre'] or '').strip()
+
+        if (coeditor_stripped := (aac_record['metadata']['record']['titulos'].get('coeditor') or '').strip()) != '':
+            aac_cerlalc_book_dict['file_unified_data']['publisher_additional'].append(coeditor_stripped)
+
+        edition_varia_normalized = []
+        if (series_stripped := (aac_record['metadata']['record']['titulos']['serie'] or '').strip()) not in ['', '0']:
+            edition_varia_normalized.append(series_stripped)
+        if (volume_stripped := str(aac_record['metadata']['record']['titulos']['volumen'] or '').strip()) not in ['', '0']:
+            edition_varia_normalized.append(volume_stripped)
+        if (volume2_stripped := str(aac_record['metadata']['record']['titulos']['volumenes'] or '').strip()) not in ['', '0']:
+            edition_varia_normalized.append(volume2_stripped)
+        if city_stripped != '':
+            edition_varia_normalized.append(city_stripped)
+        if (date_appearance_stripped := (aac_record['metadata']['record']['titulos']['fecha_aparicion'] or '').strip()) != '':
+            edition_varia_normalized.append(date_appearance_stripped)
+            potential_year = re.search(r"(\d\d\d\d)", date_appearance_stripped)
+            if potential_year is not None:
+                aac_cerlalc_book_dict['file_unified_data']['year_best'] = potential_year[0]
+        aac_cerlalc_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        aac_cerlalc_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang_row.get('onix') or lang_row.get('nombre') or '') for lang_root in aac_record['metadata']['record']['titulos_idiomas_rows'] for lang_row in lang_root['idiomas_rows']])
+
+        if len(aac_record['metadata']['record']['tipocontenidodig_rows'] or []) > 0:
+            book_type = aac_record['metadata']['record']['tipocontenidodig_rows'][0]['nombre'] or ''
+            if book_type in ["Imágenes fijas / gráficos", "Imágenes en movimiento", "Películas, vídeos, etc.", "Mapas u otros contenidos cartográficos"]:
+                aac_cerlalc_book_dict['file_unified_data']['content_type_best'] = 'other'
+            elif book_type == "Audiolibro":
+                aac_cerlalc_book_dict['file_unified_data']['content_type_best'] = 'audiobook'
+            elif book_type == "Texto (legible a simple vista)":
+                aac_cerlalc_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+            else:
+                raise Exception(f"Unexpected {book_type=} in get_aac_cerlalc_book_dicts")
+
+        aac_cerlalc_book_dicts.append(aac_cerlalc_book_dict)
+    return aac_cerlalc_book_dicts
+
+
+def get_aac_czech_oo42hcks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacCzechOo42hcksBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'czech_oo42hcks_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__czech_oo42hcks_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_czech_oo42hcks_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_czech_oo42hcks_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    line_bytes_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'czech_oo42hcks_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+        line_bytes_by_primary_id[primary_ids[index]] = line_bytes
+
+    aac_czech_oo42hcks_book_dicts: list[AacCzechOo42hcksBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_czech_oo42hcks_book_dict: AacCzechOo42hcksBookDict = {
+            "requested_func": "get_aac_czech_oo42hcks_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/czech_oo42hcks/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_czech_oo42hcks_book_dicts/{key}/{primary_id}.json.html",
+            "czech_oo42hcks_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_czech_oo42hcks_book_dict["file_unified_data"]["added_date_unified"]["date_czech_oo42hcks_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'czech_oo42hcks', primary_id)
+
+        aac_czech_oo42hcks_book_dict['file_unified_data']['content_type_best'] = 'journal_article'
+
+        id_prefix = aac_record['metadata']['id'].rsplit('_', 1)[0]
+        if id_prefix == 'solen_papers':
+            allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'czech_oo42hcks_filename', f"SolenPapers/{aac_record['metadata']['filename']}")
+
+            if (title_cz_stripped := aac_record['metadata']['record']['Title_CZ'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_additional'].append(title_cz_stripped)
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_best'] = title_cz_stripped
+            if (title_en_stripped := aac_record['metadata']['record']['Title_EN'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_additional'].append(title_en_stripped)
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_best'] = title_en_stripped
+
+            if (abstract_other_stripped := strip_description(aac_record['metadata']['record']['Abstact'])) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_additional'].append(abstract_other_stripped)
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_best'] = abstract_other_stripped
+            if (abstract_cz_stripped := strip_description(aac_record['metadata']['record']['Abstract_CZ'])) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_additional'].append(abstract_cz_stripped)
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_best'] = abstract_cz_stripped
+            if (abstract_en_stripped := strip_description(aac_record['metadata']['record']['Abstract_EN'])) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_additional'].append(abstract_en_stripped)
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_best'] = abstract_en_stripped
+
+            if (authors_stripped := aac_record['metadata']['record']['Authors'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['author_best'] = authors_stripped
+
+            if (article_href_stripped := aac_record['metadata']['record']['Článek-href'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['comments_multiple'].append(article_href_stripped)
+
+            edition_varia_normalized = []
+            if (magazine_stripped := (aac_record['metadata']['record'].get('Časopis') or aac_record['metadata']['record']['\ufeffČasopis']).strip()) != '':
+                edition_varia_normalized.append(magazine_stripped)
+            if (edition_stripped := aac_record['metadata']['record']['Číslo'].strip()) != '':
+                edition_varia_normalized.append(edition_stripped)
+            if (ids_stripped := aac_record['metadata']['record']['IDs'].strip()) != '':
+                edition_varia_normalized.append(ids_stripped)
+            aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+            if (doi_from_text := allthethings.utils.find_doi_in_text('\n'.join([aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best']] + aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_additional']))) is not None:
+                allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'doi', doi_from_text)
+
+            if (date_stripped := aac_record['metadata']['record']['Date'].strip()) != '':
+                potential_year = re.search(r"(\d\d\d\d)", date_stripped)
+                if potential_year is not None:
+                    aac_czech_oo42hcks_book_dict['file_unified_data']['year_best'] = potential_year[0]
+        elif id_prefix == 'archive_cccc':
+            allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'czech_oo42hcks_filename', f"CCCC/{aac_record['metadata']['filename']}")
+
+            if (authors_stripped := aac_record['metadata']['record']['Authors'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['author_best'] = authors_stripped
+
+            if (title_en_stripped := aac_record['metadata']['record']['Article'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_best'] = title_en_stripped
+
+            if (abstract_en_stripped := strip_description(aac_record['metadata']['record']['Abstract'])) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['stripped_description_best'] = abstract_en_stripped
+
+            if (article_href_stripped := aac_record['metadata']['record']['Link to repository'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['comments_multiple'].append(article_href_stripped)
+
+            edition_varia_normalized = []
+            if (year_vol_stripped := aac_record['metadata']['record']['Year'].strip()) != '':
+                edition_varia_normalized.append(year_vol_stripped)
+                potential_year = re.search(r"(\d\d\d\d)", year_vol_stripped)
+                if potential_year is not None:
+                    aac_czech_oo42hcks_book_dict['file_unified_data']['year_best'] = potential_year[0]
+            if (volume_stripped := aac_record['metadata']['record']['Volume'].strip()) != '':
+                edition_varia_normalized.append(volume_stripped)
+            if (issue_stripped := aac_record['metadata']['record']['Issue'].strip()) != '':
+                edition_varia_normalized.append(issue_stripped)
+            if (reference_stripped := aac_record['metadata']['record']['Reference'].strip()) != '':
+                edition_varia_normalized.append(reference_stripped)
+            if (doi_stripped := aac_record['metadata']['record']['DOI'].lower().strip()) != '':
+                edition_varia_normalized.append(doi_stripped)
+            aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+            if (doi_from_text := allthethings.utils.find_doi_in_text(aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best'])) is not None:
+                allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'doi', doi_from_text)
+        elif id_prefix == 'cccc_csv':
+            allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'czech_oo42hcks_filename', f"CCCC/{aac_record['metadata']['filename']}")
+
+            if (authors_stripped := aac_record['metadata']['record']['Authors'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['author_best'] = authors_stripped
+
+            if (title_en_stripped := aac_record['metadata']['record']['Article title'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['title_best'] = title_en_stripped
+
+            if (article_href_stripped := aac_record['metadata']['record']['Articles-href'].strip()) != '':
+                aac_czech_oo42hcks_book_dict['file_unified_data']['comments_multiple'].append(article_href_stripped)
+
+            edition_varia_normalized = []
+            try:
+                if (year_vol_stripped := (aac_record['metadata']['record'].get('Year, vol') or aac_record['metadata']['record']['\ufeffYear, vol']).strip()) != '':
+                    edition_varia_normalized.append(year_vol_stripped)
+                    potential_year = re.search(r"(\d\d\d\d)", year_vol_stripped)
+                    if potential_year is not None:
+                        aac_czech_oo42hcks_book_dict['file_unified_data']['year_best'] = potential_year[0]
+            except:
+                print(f"{aac_record=}")
+                raise
+            if (id_stripped := aac_record['metadata']['record']['identificator'].strip()) != '':
+                edition_varia_normalized.append(id_stripped)
+            aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+            if (doi_from_text := allthethings.utils.find_doi_in_text(aac_czech_oo42hcks_book_dict['file_unified_data']['edition_varia_best'])) is not None:
+                allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'doi', doi_from_text)
+        elif id_prefix in ['fottea', 'veterinarni_medicina', 'research_in_agricultural_engineering', 'soil_and_water_research', 'agricult_econ', 'biomed_papers_olomouc', 'czech_j_food_sci', 'czech_j_of_genetics_and_plant_breeding', 'czech_journal_of_animal_science', 'horticultural_science', 'j_forrest_sci', 'plant_protection_science', 'plant_soil_environment']:
+            # TODO: process these fields.
+            # Only solen_papers, archive_cccc, and cccc_csv appear to be relevant (not open access), so low priority.
+
+            full_json_text = line_bytes_by_primary_id[primary_id].decode()
+            if (doi_from_text := allthethings.utils.find_doi_in_text(full_json_text)) is not None:
+                allthethings.utils.add_identifier_unified(aac_czech_oo42hcks_book_dict['file_unified_data'], 'doi', doi_from_text)
+            aac_czech_oo42hcks_book_dict['file_unified_data']['comments_multiple'].append(full_json_text)
+        else:
+            raise Exception(f"Unexpected {id_prefix=} in get_aac_czech_oo42hcks_book_dicts")
+
+        aac_czech_oo42hcks_book_dicts.append(aac_czech_oo42hcks_book_dict)
+    return aac_czech_oo42hcks_book_dicts
+
+
+def get_aac_gbooks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacGbooksBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'gbooks_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__gbooks_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_gbooks_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_gbooks_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'gbooks_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_gbooks_book_dicts: list[AacGbooksBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_gbooks_book_dict: AacGbooksBookDict = {
+            "requested_func": "get_aac_gbooks_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/gbooks/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_gbooks_book_dicts/{key}/{primary_id}.json.html",
+            "gbooks_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_gbooks_book_dict["file_unified_data"]["added_date_unified"]["date_gbooks_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_gbooks_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_gbooks_book_dict['file_unified_data'], 'gbooks', primary_id)
+
+        # https://developers.google.com/books/docs/v1/reference/volumes
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_gbooks_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (subtitle_stripped := (aac_record['metadata'].get('subtitle') or '').strip()) != '':
+            aac_gbooks_book_dict['file_unified_data']['title_additional'] = [subtitle_stripped]
+        aac_gbooks_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() for author in (aac_record['metadata'].get('authors') or [])])
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_gbooks_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (published_date_stripped := (aac_record['metadata'].get('published_date') or '').strip()) != '':
+            aac_gbooks_book_dict['file_unified_data']['edition_varia_best'] = published_date_stripped
+            potential_year = re.search(r"(\d\d\d\d)", published_date_stripped)
+            if potential_year is not None:
+                aac_gbooks_book_dict['file_unified_data']['year_best'] = potential_year[0]
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_gbooks_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        aac_gbooks_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(aac_record['metadata'].get('language') or '')
+
+        # TODO: check priority on this
+        print_type = aac_record['metadata'].get('printType') or ''
+        if print_type == 'BOOK':
+            aac_gbooks_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+        elif print_type == 'MAGAZINE':
+            aac_gbooks_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+        elif print_type == '':
+            pass
+        else:
+            raise Exception(f"Unexpected {print_type} in get_aac_gbooks_book_dicts for {aac_record=}")
+
+        for identifier in (aac_record['metadata'].get('industryIdentifiers') or []):
+            if identifier['type'] == 'ISBN_10':
+                allthethings.utils.add_isbns_unified(aac_gbooks_book_dict['file_unified_data'], [identifier['identifier']])
+            elif identifier['type'] == 'ISBN_13':
+                allthethings.utils.add_isbns_unified(aac_gbooks_book_dict['file_unified_data'], [identifier['identifier']])
+            elif identifier['type'] == 'ISSN':
+                allthethings.utils.add_issn_unified(aac_gbooks_book_dict['file_unified_data'], identifier['identifier'])
+            elif identifier['type'] == 'OTHER':
+                allthethings.utils.add_identifier_unified(aac_gbooks_book_dict['file_unified_data'], 'gbooks_other', identifier['identifier'])
+                internal_type, value = identifier['identifier'].split(':', 1)
+                # 42399475 OCLC, 3414355 UOM, 2156710 STANFORD, 1972699 UCAL, 1528733 LCCN, 1209193 BSB, 808401 PKEY, 706554 HARVARD, 629718 UIUC, 627191 IND, 585869 MINN, 548735 ONB, 546117 BL, 545280 WISC, 457767 UVA, 453623 UTEXAS, 433478 KBNL, 398862 CORNELL, 363405 NYPL, 362982 UCSD, 311532 BML, 305042 OSU, 297715 PSU, 272807 OXFORD, 217194 CHI, 198333 PRNC, 176952 NKP, 173740 GENT, 167098 UCBK, 150845 NWU, 144428 UCLA, 143952 UCSC, 141379 IBNR, 114321 UCM, 112424 IOWA, 109638 UCR, 108098 EAN, 105571 SRLF, 104403 IBNF, 102856 LALL, 90388 COLUMBIA, 85301 IBNN, 85253 MSU, 83704 BCUL, 79141 EHC, 70334 NLI, 69415 UBBE, 67599 ZBZH, 62433 UBBS, 61822 UGA, 58923 PURD, 58218 ZHBL, 56507 WSULL, 55227 UILAW, 54136 CUB, 49629 UFL, 44791 BNC, 44158 LOC, 44037 RMS, 43242 IBSC, 42792 UCD, 42695 IBNT, 41419 RUTGERS, 39869 DMM, 39137 NLS, 35582 KEIO, 29323 LLMC, 25804 IBCR, 25372 NASA, 25011 KUL, 23655 IBSR, 22055 IBUR, 18259 BDM, 15900 UOMDLP, 15864 YALE, 12634 ERDC, 12168 IBSI, 10526 KBR, 10361 IBSS, 9574 UCI, 8714 MPM, 7400 SEM, 6585 TBRC, 6357 IBAR, 6115 BAB, 3868 UCSB, 3482 NAP, 1622 UCSF, 1506 YONSEI, 666 CEC, 345 RML, 256 PSUL, 93 ICDL, 39 GCCC, 4 LEGAL, 4 GEISBN, 4 GBC
+                if internal_type == 'OCLC':
+                    allthethings.utils.add_identifier_unified(aac_gbooks_book_dict['file_unified_data'], 'oclc', value)
+                elif internal_type == 'LCCN':
+                    allthethings.utils.add_identifier_unified(aac_gbooks_book_dict['file_unified_data'], 'lccn', value)
+            else:
+                raise Exception(f"Unexpected {identifier['type']} in get_aac_gbooks_book_dicts for {aac_record=}")
+
+        # Can't use this, since we don't know whether the image is valid or not.
+        # aac_gbooks_book_dict['file_unified_data']['cover_url_best'] = f"https://books.google.com/books/content?id={primary_id}&printsec=frontcover&img=1&zoom=1&source=gbs_api&fife=w360"
+        # Same for:
+        # https://play.google.com/books/publisher/content/images/frontcover/{primary_id}?fife=w360
+
+        aac_gbooks_book_dicts.append(aac_gbooks_book_dict)
+    return aac_gbooks_book_dicts
+
+
+def get_aac_goodreads_book_dicts(session: Session, key: str, values: list[str]) -> list[AacGoodreadsBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'goodreads_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__goodreads_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_goodreads_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_goodreads_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'goodreads_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_goodreads_book_dicts: list[AacGoodreadsBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_goodreads_book_dict: AacGoodreadsBookDict = {
+            "requested_func": "get_aac_goodreads_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/goodreads/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_goodreads_book_dicts/{key}/{primary_id}.json.html",
+            "goodreads_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_goodreads_book_dict["file_unified_data"]["added_date_unified"]["date_goodreads_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_goodreads_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_goodreads_book_dict['file_unified_data'], 'goodreads', primary_id)
+
+        filtered_record_str = ''.join([char for char in aac_record['metadata']['record'] if char in string.printable and char not in ['\x0b', '\x0c']])
+        try:
+            record = xmltodict.parse(filtered_record_str)
+        except Exception as err:
+            print(f"Error in get_aac_goodreads_book_dicts for: {primary_id=} {aac_record=}")
+            print(repr(err))
+            traceback.print_tb(err.__traceback__)
+            raise err
+        # print(orjson.dumps(record, option=orjson.OPT_INDENT_2).decode())
+
+        if (title_stripped := (record['GoodreadsResponse']['book'].get('title') or '').strip()) != '':
+            aac_goodreads_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (original_title_stripped := (record['GoodreadsResponse']['book'].get('original_title') or '').strip()) != '':
+            aac_goodreads_book_dict['file_unified_data']['title_additional'] = [original_title_stripped]
+        if (publisher_stripped := (record['GoodreadsResponse']['book'].get('publisher') or '').strip()) != '':
+            aac_goodreads_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (publication_year_stripped := (record['GoodreadsResponse']['book'].get('publication_year') or '').strip()) != '':
+            aac_goodreads_book_dict['file_unified_data']['year_best'] = publication_year_stripped
+        if (description_stripped := strip_description(record['GoodreadsResponse']['book'].get('description') or '')) != '':
+            aac_goodreads_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        authors = (record['GoodreadsResponse']['book'].get('authors') or {}).get('author') or []
+        if type(authors) in [dict, str]:
+            authors = [authors]
+        aac_goodreads_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() if type(author) is str else cast(Any, author)['name'].strip() for author in authors if type(author) is str or cast(Any, author)['name'] is not None])
+        
+        aac_goodreads_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(record['GoodreadsResponse']['book'].get('language_code') or '')
+
+        edition_varia_normalized = []
+        if (edition_information_stripped := (record['GoodreadsResponse']['book'].get('edition_information') or '').strip()) != '':
+            edition_varia_normalized.append(edition_information_stripped)
+        if (country_code_stripped := (record['GoodreadsResponse']['book'].get('country_code') or '').strip()) != '':
+            edition_varia_normalized.append(country_code_stripped)
+        if (publication_year_stripped := (record['GoodreadsResponse']['book'].get('publication_year') or '').strip()) != '':
+            edition_varia_normalized.append(publication_year_stripped)
+        aac_goodreads_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        if (isbn_stripped := (record['GoodreadsResponse']['book'].get('isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_goodreads_book_dict['file_unified_data'], [isbn_stripped])
+        if (isbn13_stripped := (record['GoodreadsResponse']['book'].get('isbn13') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_goodreads_book_dict['file_unified_data'], [isbn13_stripped])
+        if (asin_stripped := (record['GoodreadsResponse']['book'].get('asin') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_goodreads_book_dict['file_unified_data'], 'asin', asin_stripped)
+        if (kindle_asin_stripped := (record['GoodreadsResponse']['book'].get('kindle_asin') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_goodreads_book_dict['file_unified_data'], 'asin', kindle_asin_stripped)
+
+        aac_goodreads_book_dicts.append(aac_goodreads_book_dict)
+    return aac_goodreads_book_dicts
+
+
+def get_aac_isbngrp_book_dicts(session: Session, key: str, values: list[str]) -> list[AacIsbngrpBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'isbngrp_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__isbngrp_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_isbngrp_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_isbngrp_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'isbngrp_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_isbngrp_book_dicts: list[AacIsbngrpBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_isbngrp_book_dict: AacIsbngrpBookDict = {
+            "requested_func": "get_aac_isbngrp_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/isbngrp/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_isbngrp_book_dicts/{key}/{primary_id}.json.html",
+            "isbngrp_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_isbngrp_book_dict["file_unified_data"]["added_date_unified"]["date_isbngrp_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_isbngrp_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_isbngrp_book_dict['file_unified_data'], 'isbngrp', primary_id)
+
+        # Use _additional for lower priority, since this isn't very complete.
+        if registrant_name := (aac_record['metadata']['record']['registrant_name'] or '').strip():
+            aac_isbngrp_book_dict['file_unified_data']['publisher_best'] = registrant_name
+
+        edition_varia_normalized = []
+        if agency_name := (aac_record['metadata']['record']['agency_name'] or '').strip():
+            edition_varia_normalized.append(agency_name)
+        if country_name := (aac_record['metadata']['record']['country_name'] or '').strip():
+            edition_varia_normalized.append(country_name)
+        if len(edition_varia_normalized) > 0:
+            aac_isbngrp_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        for isbn_entry in aac_record['metadata']['record']['isbns']:
+            if isbn_entry['isbn_type'] == 'prefix':
+                allthethings.utils.add_classification_unified(aac_isbngrp_book_dict['file_unified_data'], 'isbn13_prefix', isbn_entry['isbn'].replace('-',''))
+            else:
+                allthethings.utils.add_isbns_unified(aac_isbngrp_book_dict['file_unified_data'], [isbn_entry['isbn']])
+
+        aac_isbngrp_book_dict['file_unified_data']['content_type_best'] = 'other'
+
+        aac_isbngrp_book_dicts.append(aac_isbngrp_book_dict)
+    return aac_isbngrp_book_dicts
+
+
+def get_aac_libby_book_dicts(session: Session, key: str, values: list[str]) -> list[AacLibbyBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'libby_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__libby_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_libby_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_libby_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'libby_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_libby_book_dicts: list[AacLibbyBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_libby_book_dict: AacLibbyBookDict = {
+            "requested_func": "get_aac_libby_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/libby/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_libby_book_dicts/{key}/{primary_id}.json.html",
+            "libby_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_libby_book_dict["file_unified_data"]["added_date_unified"]["date_libby_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_libby_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_libby_book_dict['file_unified_data'], 'libby', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_libby_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (sort_title_stripped := (aac_record['metadata'].get('sort_title') or '').strip()) != '':
+            aac_libby_book_dict['file_unified_data']['title_additional'] = [sort_title_stripped]
+        aac_libby_book_dict['file_unified_data']['author_best'] = '; '.join([author['name'].strip() for author in (aac_record['metadata'].get('creators') or []) if author['role'].strip().lower() == 'author'])
+        aac_libby_book_dict['file_unified_data']['author_additional'] = [
+            '; '.join([author['name'].strip() for author in (aac_record['metadata'].get('creators') or [])]),
+            '; '.join([author['sortName'].strip() for author in (aac_record['metadata'].get('creators') or [])]),
+        ]
+        if (publisher_stripped := ((aac_record['metadata'].get('publisher') or {}).get('name') or '').strip()) != '':
+            aac_libby_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (published_date_stripped := (aac_record['metadata'].get('publishDateText') or '').strip()) != '':
+            potential_year = re.search(r"(\d\d\d\d)", published_date_stripped)
+            if potential_year is not None:
+                aac_libby_book_dict['file_unified_data']['year_best'] = potential_year[0]
+        if (description_stripped := strip_description(aac_record['metadata'].get('fullDescription') or aac_record['metadata'].get('description') or aac_record['metadata'].get('shortDescription') or '')) != '':
+            aac_libby_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        edition_varia_normalized = []
+        if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
+            edition_varia_normalized.append(series_stripped)
+        if (edition_stripped := (aac_record['metadata'].get('edition') or '').strip()) != '':
+            edition_varia_normalized.append(edition_stripped)
+        if (year_best := aac_libby_book_dict['file_unified_data']['year_best']) != '':
+            edition_varia_normalized.append(year_best)
+        aac_libby_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
+
+        aac_libby_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang['id']) for lang in (aac_record['metadata'].get('languages') or [])])
+
+        if len(covers := list((aac_record['metadata'].get('covers') or {}).values())) > 0:
+            # TODO: can get the cover from the key if 'width' is not set.
+            aac_libby_book_dict['file_unified_data']['cover_url_best'] = max(covers, key=lambda cover: int(cover.get('width') or '0'))['href']
+
+        # 7383764 ebook, 751587 audiobook, 165064 magazine, 94174 video, 79195 music, 1548 disney online ebook, 22 external service
+        book_type = ((aac_record['metadata'].get('type') or {}).get('id') or '').lower().strip()
+        if book_type == 'ebook':
+            aac_libby_book_dict['file_unified_data']['content_type_best'] = '' # So it defaults to book_unknown
+        elif book_type == 'magazine':
+            aac_libby_book_dict['file_unified_data']['content_type_best'] = 'magazine'
+        elif book_type == 'audiobook':
+            aac_libby_book_dict['file_unified_data']['content_type_best'] = 'audiobook'
+        elif book_type in ['video', 'music', 'disney online ebook', 'external service']:
+            aac_libby_book_dict['file_unified_data']['content_type_best'] = 'other'
+        elif book_type == '':
+            continue
+        else:
+            raise Exception(f"Unexpected {book_type=} in get_aac_libby_book_dicts for {aac_record=}")
+
+        for fmt in (aac_record['metadata'].get('formats') or []):
+            for identifier in (fmt.get('identifiers') or []):
+                # 10325731 ISBN, 3559932 KoboBookID, 1812854 PublisherCatalogNumber, 1139620 UPC, 1138006 ASIN, 270568 8, 190988 LibraryISBN, 16585 DOI, 267 ISSN, 21 9
+                if identifier['type'] in ['ISBN', 'LibraryISBN']:
+                    allthethings.utils.add_isbns_unified(aac_libby_book_dict['file_unified_data'], [identifier['value']])
+                elif identifier['type'] == 'ISSN':
+                    allthethings.utils.add_issn_unified(aac_libby_book_dict['file_unified_data'], identifier['value'])
+                elif identifier['type'] == 'ASIN':
+                    allthethings.utils.add_identifier_unified(aac_libby_book_dict['file_unified_data'], 'asin', identifier['value'])
+                elif identifier['type'] in ['KoboBookID', 'PublisherCatalogNumber', 'UPC', '8', '9', 'DOI']:
+                    # DOI values seem to be quite bad.
+                    pass
+                else:
+                    raise Exception(f"Unexpected {identifier['type']} in get_aac_libby_book_dicts for {aac_record=}")
+
+        aac_libby_book_dicts.append(aac_libby_book_dict)
+    return aac_libby_book_dicts
+
+def marc_parse_into_file_unified_data(json: dict[str, Any]) -> tuple[FileUnifiedData, OlBookDict]:
+    marc_json = allthethings.marc.marc_json.MarcJson(json)
+    openlib_edition = cast(OlJsonFull, allthethings.openlibrary_marc.parse.read_edition(marc_json))
+    ol_book_dict: OlBookDict = {
+        'edition': { 
+            'json': {
+                **openlib_edition,
+                'languages': [{'key': lang} for lang in (openlib_edition.get('languages') or [])],
+             },
+        },
+        'authors': [ {'json': author} for author in (openlib_edition.get('authors') or []) if author is not None ],
+        'work': None,
+    }
+    file_unified_data = process_ol_book_dict(ol_book_dict)
+
+    marc_content_type = json['leader'][6:7]
+    if marc_content_type in ['c', 'd']:
+        file_unified_data['content_type_best'] = 'musical_score'
+    elif marc_content_type in ['a', 't']:
+        # marc_content_level = json['leader'][7:8] # TODO: use this to refine?
+        # 9750309 "am"
+        # 136937 "as"
+        # 60197 "aa"
+        # 7620 "ac"
+        # 1 "ab"
+        file_unified_data['content_type_best'] = '' # So it defaults to book_unknown
+    else:
+        file_unified_data['content_type_best'] = 'other'
+
+    # Based on pymarc but with more whitespace.
+    marc_lines = ['Russian State Library [rgb] MARC:']
+    for field in json['fields']:
+        for tag, field_contents in field.items():
+            if type(field_contents) is str:
+                _cont = field_contents.replace(" ", "\\")
+                marc_lines.append(f"={tag}  {_cont}")
+            else:
+                _ind = []
+                _subf = []
+                for indicator in [field_contents['ind1'], field_contents['ind2']]:
+                    if indicator in (" ", "\\"):
+                        _ind.append("\\")
+                    else:
+                        _ind.append(f"{indicator}")
+                for subfield in field_contents['subfields']:
+                    for code, value in subfield.items():
+                        _subf.append(f"${code} {value}")
+                marc_lines.append(f"={tag}  {''.join(_ind)} {' '.join(_subf)}")
+    marc_readable_searchable = '\n'.join(marc_lines)
+    file_unified_data['comments_multiple'].append(marc_readable_searchable)
+    allthethings.utils.add_isbns_unified(file_unified_data, allthethings.utils.get_isbnlike(marc_readable_searchable))
+
+    return file_unified_data, ol_book_dict
+
+def get_aac_rgb_book_dicts(session: Session, key: str, values: list[str]) -> list[AacRgbBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'rgb_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__rgb_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_rgb_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_rgb_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'rgb_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_rgb_book_dicts: list[AacRgbBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_rgb_book_dict: AacRgbBookDict = {
+            "requested_func": "get_aac_rgb_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/rgb/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_rgb_book_dicts/{key}/{primary_id}.json.html",
+            "rgb_id": primary_id,
+            "ol_book_dict": None,
+            "aac_record": aac_record,
+        }
+
+        # MARC counts
+        # 15902135 "852", 10606372 "001", 10605628 "008", 10605333 "245", 10557446 "040", 10470757 "260", 10469346 "005", 10362733 "300", 10170797 "041", 9495158 "017", 8809822 "979", 8628771 "084", 7646809 "650", 6595867 "100", 6299382 "003", 6000816 "035", 4306977 "044", 3888421 "700", 3432177 "020", 3086006 "504", 2682496 "653", 2681749 "500", 2153114 "080", 2018713 "787", 1988958 "072", 1906132 "336", 1905981 "337", 1809929 "490", 1657564 "773", 1476720 "856", 1132215 "338", 1051889 "720", 1019658 "710", 622259 "246", 503353 "250", 431353 "505", 402532 "533", 390989 "007", 375592 "600", 371348 "546", 365262 "520", 322442 "110", 236478 "651", 212491 "880", 208942 "242", 181865 "048", 180451 "541", 167325 "015", 123145 "510", 110125 "130", 108082 "550", 102624 "440", 98818 "362", 95544 "534", 89250 "555", 80026 "561", 75513 "111", 75354 "240", 74982 "580", 72145 "034", 64872 "751", 64279 "256", 61945 "028", 57645 "610", 57413 "538", 56406 "255", 52477 "730", 51017 "501", 46412 "047", 43797 "254", 41114 "774", 39715 "830", 39515 "711", 36295 "022", 32705 "740", 31379 "340", 30316 "506", 29867 "563", 26008 "306", 19402 "247", 17951 "530", 16898 "310", 13852 "024", 13726 "043", 11726 "515", 9478 "525", 8658 "777", 5068 "006", 4635 "630", 4060 "016", 3791 "765", 3755 "780", 3380 "502", 3335 "581", 3281 "545", 2896 "785", 2623 "772", 1694 "786", 1589 "611", 1415 "770", 1395 "547", 1300 "321", 1134 "762", 803 "511", 761 "521", 616 "850", 530 "082", 435 "010", 422 "775", 417 "060", 374 "648", 374 "050", 289 "585", 273 "042", 266 "243", 217 "536", 205 "357", 190 "045", 119 "508", 82 "263", 42 "544", 29 "522", 27 "583", 18 "540", 15 "086", 15 "055", 13 "264", 8 "535", 5 "514", 5 "037", 3 "800", 3 "753", 2 "090", 1 "760", 1 "752", 1 "656", 1 "586", 1 "562", 1 "556", 1 "258", 1 "210", 1 "092", 1 "026", 1 "002"
+        aac_rgb_book_dict['file_unified_data'], aac_rgb_book_dict['ol_book_dict'] = marc_parse_into_file_unified_data(aac_record['metadata']['record'])
+
+        aac_rgb_book_dict["file_unified_data"]["added_date_unified"]["date_rgb_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_rgb_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_rgb_book_dict['file_unified_data'], 'rgb', primary_id)
+
+        for item in (aac_rgb_book_dict['ol_book_dict']['edition']['json'].get('subjects') or []):
+            if item is None or not isinstance(item, str):
+                continue
+            for subitem in item.split('--'):
+                allthethings.utils.add_classification_unified(aac_rgb_book_dict['file_unified_data'], 'rgb_subject', subitem.strip().encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('rgb_subject:')-5].decode(errors='replace'))
+
+        aac_rgb_book_dicts.append(aac_rgb_book_dict)
+    return aac_rgb_book_dicts
+
+
+def get_aac_trantor_book_dicts(session: Session, key: str, values: list[str]) -> list[AacTrantorBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'trantor_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__trantor_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_trantor_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_trantor_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'trantor_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_trantor_book_dicts: list[AacTrantorBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_trantor_book_dict: AacTrantorBookDict = {
+            "requested_func": "get_aac_trantor_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/trantor/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_trantor_book_dicts/{key}/{primary_id}.json.html",
+            "trantor_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_trantor_book_dict["file_unified_data"]["added_date_unified"]["date_trantor_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'trantor', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('Title') or '').strip()) != '':
+            aac_trantor_book_dict['file_unified_data']['title_best'] = title_stripped
+        aac_trantor_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() for author in (aac_record['metadata'].get('Authors') or [])])
+        if (publisher_stripped := (aac_record['metadata'].get('Publisher') or '').strip()) != '':
+            aac_trantor_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('Description') or '')) != '':
+            aac_trantor_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        aac_trantor_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(aac_record['metadata'].get('Lang') or '')
+
+        if (isbn_stripped := (aac_record['metadata'].get('Isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_trantor_book_dict['file_unified_data'], [isbn_stripped])
+        if (sha256_stripped := (aac_record['metadata'].get('Sha256') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'sha256', base64.b64decode(sha256_stripped.encode()).hex())
+
+        if (local_file_path_stripped := (aac_record['metadata'].get('LocalFilePath') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_trantor_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('trantor', local_file_path_stripped.replace('\\', '/')).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+            aac_trantor_book_dict['file_unified_data']['extension_best'] = local_file_path_stripped.rsplit('.', 1)[-1].lower() if ('.' in local_file_path_stripped) else ''
+
+        if (size_stripped := ((aac_record['metadata'].get('Size') or {}).get('$numberLong') or '').strip()) != '':
+            aac_trantor_book_dict['file_unified_data']['filesize_best'] = int(size_stripped)
+
+        aac_trantor_book_dicts.append(aac_trantor_book_dict)
+    return aac_trantor_book_dicts
+
+def get_aac_airitibooks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacAiritibooksBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'airitibooks_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__airitibooks_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_airitibooks_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_airitibooks_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'airitibooks_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_airitibooks_book_dicts: list[AacAiritibooksBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_airitibooks_book_dict: AacAiritibooksBookDict = {
+            "requested_func": "get_aac_airitibooks_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/airitibooks/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_airitibooks_book_dicts/{key}/{primary_id}.json.html",
+            "airitibooks_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_airitibooks_book_dict["file_unified_data"]["added_date_unified"]["date_airitibooks_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_airitibooks_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_airitibooks_book_dict['file_unified_data'], 'airitibooks', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('bookname') or '').strip()) != '':
+            aac_airitibooks_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
+            aac_airitibooks_book_dict['file_unified_data']['year_best'] = year_stripped
+
+        main_authors = []
+        other_authors = []
+        for author in aac_record['metadata']['authors']:
+            if author['type'] == '著':
+                main_authors.append(author['name'].strip())
+            else:
+                other_authors.append(f"{author['name'].strip()} ({author['type'].strip()})")
+        aac_airitibooks_book_dict['file_unified_data']['author_best'] = '; '.join(main_authors + other_authors)
+
+        bookmark_data = []
+        def recurse_bookmark_data(bookmark_list, ids):
+            if bookmark_list is None:
+                return
+            for bookmark_index, bookmark_item in enumerate(bookmark_list):
+                bookmark_data.append(f"{ids}{(bookmark_index+1)}. (p{bookmark_item['page']}) {bookmark_item['Title']}")
+                if bookmark_item['BookMarkData'] is not None:
+                    recurse_bookmark_data(bookmark_item['BookMarkData'], f"{ids}{(bookmark_index+1)}.")
+        if (bookmark_json := aac_record['metadata'].get('bookmark_json')) is not None:
+            recurse_bookmark_data(bookmark_json.get('BookMarkData'), '')
+        if len(bookmark_data) > 0:
+            aac_airitibooks_book_dict['file_unified_data']['comments_multiple'].append('Bookmarks:\n' + '\n'.join(bookmark_data))
+        
+        if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_airitibooks_book_dict['file_unified_data'], [isbn_stripped])
+
+        aac_airitibooks_book_dicts.append(aac_airitibooks_book_dict)
+    return aac_airitibooks_book_dicts
+
+def get_aac_bloomsbury_book_dicts(session: Session, key: str, values: list[str]) -> list[AacBloomsburyBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'bloomsbury_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__bloomsbury_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_bloomsbury_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_bloomsbury_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'bloomsbury_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_bloomsbury_book_dicts: list[AacBloomsburyBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_bloomsbury_book_dict: AacBloomsburyBookDict = {
+            "requested_func": "get_aac_bloomsbury_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/bloomsbury/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_bloomsbury_book_dicts/{key}/{primary_id}.json.html",
+            "bloomsbury_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_bloomsbury_book_dict["file_unified_data"]["added_date_unified"]["date_bloomsbury_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_bloomsbury_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_bloomsbury_book_dict['file_unified_data'], 'bloomsbury', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('Title') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (subtitle_stripped := (aac_record['metadata'].get('Subtitle') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['title_additional'].append(subtitle_stripped)
+        if (author_stripped := (aac_record['metadata'].get('Author') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (series_stripped := (aac_record['metadata'].get('Series') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['edition_varia_best'] = series_stripped
+        if (publication_date_stripped := (aac_record['metadata'].get('Publication date') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['year_best'] = publication_date_stripped.split('-', 1)[0]
+        if (editor_stripped := (aac_record['metadata'].get('Editor') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_additional'].append(editor_stripped)
+
+        if (imprint_stripped := (aac_record['metadata'].get('Imprint') or '').strip()) != '':
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_best'] = f"{imprint_stripped}; Bloomsbury"
+        else:
+            aac_bloomsbury_book_dict['file_unified_data']['publisher_best'] = 'Bloomsbury'
+
+        if (online_isbn_stripped := (aac_record['metadata'].get('ONLINE ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [online_isbn_stripped])
+
+        if (hb_isbn_stripped := (aac_record['metadata'].get('HB ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [hb_isbn_stripped])
+        if (pb_isbn_stripped := (aac_record['metadata'].get('PB ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [pb_isbn_stripped])
+        if (epub_isbn_stripped := (aac_record['metadata'].get('EPUB ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [epub_isbn_stripped])
+        if (pdf_isbn_stripped := (aac_record['metadata'].get('PDF EBOOK ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_bloomsbury_book_dict['file_unified_data'], [pdf_isbn_stripped])
+
+        if (doi_stripped := (aac_record['metadata'].get('DOI') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_bloomsbury_book_dict['file_unified_data'], 'doi', doi_stripped)
+
+        aac_bloomsbury_book_dicts.append(aac_bloomsbury_book_dict)
+    return aac_bloomsbury_book_dicts
+
+def get_aac_chinese_architecture_book_dicts(session: Session, key: str, values: list[str]) -> list[AacChineseArchitectureBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'chinese_architecture_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__chinese_architecture_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_chinese_architecture_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_chinese_architecture_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'chinese_architecture_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_chinese_architecture_book_dicts: list[AacChineseArchitectureBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_chinese_architecture_book_dict: AacChineseArchitectureBookDict = {
+            "requested_func": "get_aac_chinese_architecture_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/chinese_architecture/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_chinese_architecture_book_dicts/{key}/{primary_id}.json.html",
+            "chinese_architecture_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_chinese_architecture_book_dict["file_unified_data"]["added_date_unified"]["date_chinese_architecture_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'chinese_architecture', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('Book Name') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('Author') or '').strip()) != '':
+            if 'dlib.cabplink' not in author_stripped: # Some weird records with the link in the Author field.
+                aac_chinese_architecture_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('Publisher') or '').strip()) != '':
+            aac_chinese_architecture_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (publication_date_stripped := (aac_record['metadata'].get('Publication date') or '').strip()) != '':
+            publication_date_split = publication_date_stripped.split('/')
+            aac_chinese_architecture_book_dict['file_unified_data']['edition_varia_best'] = f"{publication_date_split[0]}-{publication_date_split[1]}"
+            aac_chinese_architecture_book_dict['file_unified_data']['year_best'] = publication_date_split[0]
+
+        if (isbn_stripped := (aac_record['metadata'].get('ISBN') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_chinese_architecture_book_dict['file_unified_data'], [isbn_stripped])
+        if (relative_path_stripped := (aac_record['metadata'].get('Relative Path') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_chinese_architecture_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('chinese_architecture', relative_path_stripped))
+
+        # 一级分类 and 二级分类 are already present in the path, not bothering adding them separately.
+
+        aac_chinese_architecture_book_dicts.append(aac_chinese_architecture_book_dict)
+    return aac_chinese_architecture_book_dicts
+
+def get_aac_hentai_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHentaiBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'hentai_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__hentai_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_hentai_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_hentai_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'hentai_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_hentai_book_dicts: list[AacHentaiBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_hentai_book_dict: AacHentaiBookDict = {
+            "requested_func": "get_aac_hentai_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/hentai/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_hentai_book_dicts/{key}/{primary_id}.json.html",
+            "hentai_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_hentai_book_dict["file_unified_data"]["added_date_unified"]["date_hentai_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'hentai', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (title_jp_stripped := (aac_record['metadata'].get('title_jp') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_additional'].append(title_jp_stripped)
+        if (title_en_stripped := (aac_record['metadata'].get('title_en') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['title_additional'].append(title_en_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (translator_stripped := (aac_record['metadata'].get('translator') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['author_additional'].append(f"{translator_stripped} (translator)")
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (year_stripped := (aac_record['metadata'].get('year') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['year_best'] = year_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_hentai_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+        if (sourceurl_stripped := (aac_record['metadata'].get('sourceurl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'link', sourceurl_stripped)
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_hentai_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('hentai', filename_stripped))
+
+        if len(keywords := (aac_record['metadata'].get('keywords') or [])) > 0:
+          aac_hentai_book_dict['file_unified_data']['comments_multiple'].append("Keywords: " + ' ; '.join(keywords))
+
+        if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
+            aac_hentai_book_dict['file_unified_data']['edition_varia_best'] = series_stripped
+
+        aac_hentai_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(aac_record['metadata'].get('language') or '')
+
+        # TODO: edition/series_sequence are never present in the data, but might be in the new dataset
+
+        aac_hentai_book_dicts.append(aac_hentai_book_dict)
+    return aac_hentai_book_dicts
+
+KULTURPASS_LANGUAGE_MAPPING = {
+    'abchasisch': '',
+    'afrikaans': 'af',
+    'alb': 'sq',
+    'albanisch': 'sq',
+    'amh': 'am',
+    'amharisch': 'am',
+    'ara': 'ar',
+    'arabisch': 'ar',
+    'armenisch': 'hy',
+    'aserbaidschanisch': 'az',
+    'awestisch': '',
+    'bambara': 'bm',
+    'baskisch': 'eu',
+    'bengalisch': 'bn',
+    'birmanisch': 'my',
+    'bokmål': 'nb',
+    'bos': 'bs',
+    'bosnisch': 'bs',
+    'bretonisch': '',
+    'bul': 'bg',
+    'bulgarisch': 'bg',
+    'cat': 'ca',
+    'chi': 'zh',
+    'chinesisch': 'zh',
+    'chn': 'zh',
+    'cree': '',
+    'cze': 'cs',
+    'dan': 'da',
+    'de': 'de',
+    'detsch': 'de',
+    'deu': 'de',
+    'deutsch': 'de',
+    'dänisch': 'da',
+    'egy': 'egy',
+    'eng': 'en',
+    'englisch': 'en',
+    'esperanto': 'eo',
+    'est': 'et',
+    'estnisch': 'et',
+    'ewe': 'ee',
+    'fanzösisch': '',
+    'fas': 'fa',
+    'fin': 'fi',
+    'finnisch': 'fi',
+    'fra': 'fr',
+    'französisch': 'fr',
+    'fre': 'fr',
+    'fro': '',
+    'fur': 'fvr',
+    'galicisch': 'gl',
+    'georgisch': 'ka',
+    'ger': 'de',
+    'gle': 'ga',
+    'gmh': '',
+    'got': 'got',
+    'grc': 'grc',
+    'gre': 'el',
+    'griechisch': 'el',
+    'gujarati': 'gu',
+    'gälisch': '',
+    'hausa': 'ha',
+    'heb': 'he',
+    'hebräisch': 'he',
+    'hin': 'hi',
+    'hindi': 'hi',
+    'holländisch': 'nl',
+    'hornjoserbsce': '',
+    'hrv': 'hr',
+    'hun': 'hu',
+    'ice': 'is',
+    'ind': 'id',
+    'indonesisch': 'id',
+    'irisch': 'ga',
+    'isizulu': 'zu',
+    'isländisch': 'is',
+    'ita': 'it',
+    'italienisch': 'it',
+    'japanisch': 'ja',
+    'jiddisch': 'yi',
+    'jpn': 'ja',
+    'kambodschanisch': 'km',
+    'kasachisch': 'kk',
+    'kat': 'ka',
+    'katalanisch': 'ca',
+    'kikongo': 'kg',
+    'kikuyu': 'ki',
+    'kirchenslawisch': '',
+    'kirgisisch': 'ky',
+    'komi': '',
+    'kor': 'ko',
+    'koreanisch': 'ko',
+    'kornisch': '',
+    'kroatisch': 'hr',
+    'kurdisch': 'ku',
+    'laotisch': 'lo',
+    'lat': 'la',
+    'latein': 'la',
+    'lateinisch': 'la',
+    'lav': 'lv',
+    'lettisch': 'lv',
+    'lit': 'lt',
+    'litauisch': 'lt',
+    'ltz': '',
+    'luxemburgisch': 'lb',
+    'lva': 'lva',
+    'malagassi': 'mg',
+    'malaiisch': 'ms',
+    'maltesisch': '',
+    'may': 'ms',
+    'mazedonisch': 'mk',
+    'mlg': 'mg',
+    'mon': 'mn',
+    'mongolisch': 'mn',
+    'mul': '',
+    'ndebele': '',
+    'nds': 'nds',
+    'niederländisch': 'nl',
+    'niedersorbisch': '',
+    'nld': 'nl',
+    'nor': 'no',
+    'nord': '',
+    'norwegisch': 'no',
+    'němsce': '',
+    'obersorbisch': '',
+    'okzitanisch': '',
+    'paschtunisch': 'ps',
+    'per': 'fa',
+    'persisch': 'fa',
+    'pol': 'pl',
+    'polnisch': 'pl',
+    'por': 'pt',
+    'portugiesisch': 'pt',
+    'portugisisch': 'pt',
+    'ruandisch': 'rw',
+    'rum': 'ro',
+    'rumänisch': 'ro',
+    'rus': 'ru',
+    'russisch': 'ru',
+    'rätoromanisch': '',
+    'san': 'shn',
+    'sanskrit': 'sa',
+    'scc': 'sr',
+    'schottisch': 'sco',
+    'schwedisch': 'sv',
+    'scr': 'hr',
+    'serbisch': 'sr',
+    'sesotho': 'st',
+    'shona': 'sn',
+    'slo': 'sk',
+    'slowakisch': 'sk',
+    'slowenisch': 'sl',
+    'slv': 'sl',
+    'somali': 'so',
+    'spa': 'es',
+    'spanisch': 'es',
+    'srp': 'sr',
+    'swa': 'sw',
+    'swahili': 'sw',
+    'swe': 'sv',
+    'syc': 'syc',
+    't:dut': 'nl',
+    't:eng': 'en',
+    't:ger': 'de',
+    'tadschikisch': 'tg',
+    'tagalog': 'tl',
+    'tai': 'th',
+    'tamil': 'ta',
+    'tha': 'th',
+    'thailändisch': 'th',
+    'tibetisch': 'bo',
+    'tigrinya': 'ti',
+    'tongaisch': '',
+    'tschechisch': 'cs',
+    'tschetschenisch': 'ce',
+    'tse': '',
+    'tuk': 'tk',
+    'tur': 'tr',
+    'tür': 'tr',
+    'türkisch': 'tr',
+    'ukr': 'uk',
+    'ukrainisch': 'uk',
+    'und': '',
+    'ungarisch': 'hu',
+    'urd': 'ur',
+    'urdu': 'ur',
+    'usbekisch': 'uz',
+    'vie': 'vi',
+    'vietnamesisch': 'vi',
+    'wal': 'wal',
+    'walisisch': 'cy',
+    'wallonisch': '',
+    'weißrussisch': '',
+    'wel': 'cy',
+    'westfriesisch': 'fy',
+    'wolof': 'wo',
+    'zweisprachig': ''
+}
+
+def get_aac_kulturpass_book_dicts(session: Session, key: str, values: list[str]) -> list[AacKulturpassBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'kulturpass_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__kulturpass_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_kulturpass_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_kulturpass_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'kulturpass_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_kulturpass_book_dicts: list[AacKulturpassBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_kulturpass_book_dict: AacKulturpassBookDict = {
+            "requested_func": "get_aac_kulturpass_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/kulturpass/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_kulturpass_book_dicts/{key}/{primary_id}.json.html",
+            "kulturpass_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_kulturpass_book_dict["file_unified_data"]["added_date_unified"]["date_kulturpass_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_kulturpass_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_kulturpass_book_dict['file_unified_data'], 'kulturpass', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('name') or '').strip()) != '':
+            aac_kulturpass_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_kulturpass_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_kulturpass_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_kulturpass_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        if (isbn_stripped := (aac_record['metadata'].get('isbn') or '').strip()) != '':
+            allthethings.utils.add_isbns_unified(aac_kulturpass_book_dict['file_unified_data'], [isbn_stripped])
+
+        if len(categories := (aac_record['metadata'].get('categories') or [])) > 0:
+            if (code_stripped := (categories[0].get('code') or '').strip()) != '':
+                if code_stripped in ["nonfictionBook", "naturalScienceBook", "artsBook", "counselorBook", "socialScienceBook", "travelBook", "couponsBooks", "library", "museumsMueseum"]:
+                    aac_kulturpass_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+                elif code_stripped in ["fictionBook"]:
+                    aac_kulturpass_book_dict['file_unified_data']['content_type_best'] = 'book_fiction'
+                elif code_stripped in ["childrenBook"]:
+                    pass
+                else:
+                    raise Exception(f"Unexpected {code_stripped=} for {primary_id=}")
+
+        if (language_stripped := (aac_record['metadata'].get('language') or '').strip()) != '':
+            aac_kulturpass_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([[KULTURPASS_LANGUAGE_MAPPING[lang.lower()]] for lang in list(re.split(r'[ ]*[-_,;/ ][ ]*', language_stripped))])
+
+        aac_kulturpass_book_dicts.append(aac_kulturpass_book_dict)
+    return aac_kulturpass_book_dicts
+
+
+def get_aac_hathi_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHathiBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'hathi_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id AS requested_value FROM annas_archive_meta__aacid__hathitrust_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        elif key == 'md5':
+            cursor.execute('SELECT annas_archive_meta__aacid__hathitrust_records.byte_offset, annas_archive_meta__aacid__hathitrust_records.byte_length, annas_archive_meta__aacid__hathitrust_files.byte_offset AS byte_offset_file, annas_archive_meta__aacid__hathitrust_files.byte_length AS byte_length_file, annas_archive_meta__aacid__hathitrust_files.primary_id AS requested_value FROM annas_archive_meta__aacid__hathitrust_records JOIN annas_archive_meta__aacid__hathitrust_files USING (pairtree_filename) WHERE annas_archive_meta__aacid__hathitrust_files.primary_id IN %(values)s GROUP BY annas_archive_meta__aacid__hathitrust_files.primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_hathi_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_hathi_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    file_offsets_and_lengths = []
+    requested_values = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        if key == 'md5':
+            file_offsets_and_lengths.append((row['byte_offset_file'], row['byte_length_file']))
+        requested_values.append(row['requested_value'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_requested_value = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'hathitrust_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_requested_value[requested_values[index]] = aac_record
+
+    aac_files_by_requested_value = {}
+    if key == 'md5':
+        for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'hathitrust_files', file_offsets_and_lengths)):
+            aac_file = orjson.loads(line_bytes)
+            aac_files_by_requested_value[requested_values[index]] = aac_file
+
+    aac_hathi_book_dicts = []
+    for requested_value, aac_record in aac_records_by_requested_value.items():
+        aac_file = None
+        if key == 'md5':
+            aac_file = aac_files_by_requested_value[requested_value]
+
+        aac_hathi_book_dict: AacHathiBookDict = {
+            "requested_func": "get_aac_hathi_book_dicts",
+            "requested_key": key,
+            "requested_value": requested_value,
+            "canonical_record_url": f"/hathi/{aac_record['metadata']['htid']}",
+            "debug_url": f"/db/source_record/get_aac_hathi_book_dicts/{key}/{aac_record['metadata']['htid']}.json.html",
+            "hathi_id": aac_record['metadata']['htid'],
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+            "aac_file": aac_file,
+        }
+        rights_timestamp = datetime.datetime.strptime(aac_record["metadata"]["rights_timestamp"], "%Y-%m-%d %H:%M:%S")
+        aac_hathi_book_dict["file_unified_data"]["added_date_unified"]["date_hathi_source"] = rights_timestamp.isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'hathi', aac_record['metadata']['htid'])
+
+        aac_hathi_book_dict['file_unified_data']['cover_url_best'] = f"https://babel.hathitrust.org/cgi/imgsrv/cover?id={aac_record['metadata']['htid']};width=250"
+
+        if key == 'md5':
+            assert aac_file is not None
+            allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('hathi', aac_file['metadata']['filepath']))
+            aac_hathi_book_dict['file_unified_data']['extension_best'] = 'zip'
+            aac_hathi_book_dict['file_unified_data']['filesize_best'] = aac_file['metadata']['filesize']
+
+        # "The title of the work. May include an author if provided in the MARC field 245 $c. Includes all subfields of the 245 MARC field."
+        if (title_stripped := aac_record['metadata']["title"].strip()) != '':
+            aac_hathi_book_dict['file_unified_data']['title_best'] = title_stripped
+        # "The name of the person, company or meeting that created the work. Author names are typically in authorized format, meaning that the name is provided in a standardized form used across multiple catalogs and databases. Includes the following fields from the MARC record: 100 $a $b $c $d - Name of the person who authored the work 110 $a $b $c $d - Name of a corporation or organization that authored the work 111 $a $c $d - Name of a meeting or conference that is responsible for creating the work"
+        if (author_stripped := aac_record['metadata']["author"].strip()) != '':
+            aac_hathi_book_dict['file_unified_data']['author_best'] = author_stripped
+        # "The name of the publisher and the date of publication. Includes subfieds b and c of the 260 MARC field."
+        if (imprint_stripped := aac_record['metadata']["imprint"].strip()) != '': # TODO: Also includes publication date.
+            aac_hathi_book_dict['file_unified_data']['publisher_best'] = imprint_stripped
+        # "Enumeration (e.g., “vol.1”) and chronology (e.g., “1883”, “Jun-Oct 1927”) data for this item."
+        if (description_stripped := aac_record['metadata']["description"].strip()) != '':
+            aac_hathi_book_dict['file_unified_data']['comments_multiple'] = [description_stripped]
+        # "ISBN(s) for the bibliographic record. Multiple values are separated by a comma."
+        allthethings.utils.add_isbns_unified(aac_hathi_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        # "ISSN(s) for the bibliographic record. Multiple values are separated by a comma."
+        for issn in aac_record['metadata']["issn"].split(','):
+            allthethings.utils.add_issn_unified(aac_hathi_book_dict['file_unified_data'], issn)
+        # "LCCN(s) for the bibliographic record. Multiple values are separated by a comma."
+        for lccn in aac_record['metadata']["lccn"].split(','):
+            allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'lccn', lccn)
+        # "OCLC number(s) for the bibliographic record. Multiple values are separated by a comma."
+        for oclc_num in aac_record['metadata']["oclc_num"].split(','):
+            allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'oclc', oclc_num)
+
+        # "Derived publication date of the item. The date is derived from data provided in the 008 field of the MARC record and the enumeration/chronology data for the item. In cases where the date of the item could not be easily determined by HathiTrust processes, the date will be listed in the hathifiles as 9999."
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["rights_date_used"])
+        if potential_year is not None and allthethings.utils.validate_year(potential_year[0]):
+            aac_hathi_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_hathi_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            allthethings.utils.marc_country_code_to_english(aac_record['metadata']['pub_place']),
+            aac_hathi_book_dict['file_unified_data']['year_best'],
+        ]) if s])
+
+        # "The primary language of the work. The codes included in this data element were originally provided in bytes 35-37 of the 008 MARC field. See the full list of language codes in the “MARC code list for Languages.”"
+        aac_hathi_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang) for lang in aac_record['metadata']['lang'].split(',')])
+
+        for name, unified_name in allthethings.utils.HATHITRUST_TO_UNIFIED_CLASSIFICATIONS_MAPPING.items():
+            for value in aac_record['metadata'][name].split(','):
+                allthethings.utils.add_classification_unified(aac_hathi_book_dict['file_unified_data'], unified_name, value)
+
+        aac_hathi_book_dicts.append(aac_hathi_book_dict)
+    return aac_hathi_book_dicts
+
+def get_aac_huawen_library_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHuawenLibraryBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'huawen_library_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__huawen_library_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_huawen_library_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_huawen_library_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'huawen_library_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_huawen_library_book_dicts: list[AacHuawenLibraryBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_huawen_library_book_dict: AacHuawenLibraryBookDict = {
+            "requested_func": "get_aac_huawen_library_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/huawen_library/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_huawen_library_book_dicts/{key}/{primary_id}.json.html",
+            "huawen_library_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_huawen_library_book_dict["file_unified_data"]["added_date_unified"]["date_huawen_library_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_library', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (other_title_stripped := (aac_record['metadata'].get('other_title') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['title_additional'].append(other_title_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('press') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (collection_agency_stripped := (aac_record['metadata'].get('collection_agency') or '').strip()) != '':
+            aac_huawen_library_book_dict['file_unified_data']['comments_multiple'].append(f'Collection institution: {collection_agency_stripped}')
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_data"])
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_huawen_library_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            aac_record['metadata']["publishing_place"],
+            aac_huawen_library_book_dict['file_unified_data']['year_best'],
+        ]) if s])
+
+        allthethings.utils.add_isbns_unified(aac_huawen_library_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+        allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_acc', aac_record['metadata']["enter_i"])
+        allthethings.utils.add_classification_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_category', aac_record['metadata']["type"])
+
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('huawen_library', filename_stripped))
+            aac_huawen_library_book_dict['file_unified_data']['extension_best'] = filename_stripped.rsplit('.', 1)[-1].lower()
+            # Make sure to include the original filename in the title, since multiple files point to the same metadata but are different parts (part 1,2,..)
+            aac_huawen_library_book_dict['file_unified_data']['title_best'] += ' ' + filename_stripped.rsplit('/', 1)[-1].rsplit('.', 1)[0]
+
+        # Appears to only work with correct `Referer` header.
+        # huawen_basename = primary_id.split('.', 1)[0]
+        # aac_huawen_library_book_dict['file_unified_data']['cover_url_best'] = f"https://taiwanebook.ncl.edu.tw/ebkFiles/{huawen_basename}/{huawen_basename}-C.JPG"
+
+        aac_huawen_library_book_dict['file_unified_data']['language_codes'] = ['zh-Hant']
+        aac_huawen_library_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        
+        aac_huawen_library_book_dicts.append(aac_huawen_library_book_dict)
+    return aac_huawen_library_book_dicts
+
+def get_aac_ptpress_book_dicts(session: Session, key: str, values: list[str]) -> list[AacPtpressBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'ptpress_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__ptpress_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_ptpress_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_ptpress_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'ptpress_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_ptpress_book_dicts: list[AacPtpressBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_ptpress_book_dict: AacPtpressBookDict = {
+            "requested_func": "get_aac_ptpress_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/ptpress/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_ptpress_book_dicts/{key}/{primary_id}.json.html",
+            "ptpress_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_ptpress_book_dict["file_unified_data"]["added_date_unified"]["date_ptpress_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('name') or '').strip()) != '':
+            aac_ptpress_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_ptpress_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        authors = []
+        for author in (aac_record['metadata'].get('author') or []):
+            if author is None:
+                continue
+            if (author_stripped := (author.get('name') or '').strip()) != '':
+                authors.append(author_stripped)
+            if (memo_stripped := (author.get('memo') or '').strip()) != '':
+                aac_ptpress_book_dict['file_unified_data']['comments_multiple'].append(f'Author memo for {author.get("name") or ""}: {memo_stripped}')
+            allthethings.utils.add_classification_unified(aac_ptpress_book_dict['file_unified_data'], 'ptpress_author_id', author['id'])
+        if len(authors) > 0:
+            aac_ptpress_book_dict['file_unified_data']['author_best'] = '; '.join(authors)
+
+        allthethings.utils.add_isbns_unified(aac_ptpress_book_dict['file_unified_data'], allthethings.utils.get_isbnlike(aac_record['metadata']['cover']))
+
+        if (link_stripped := (aac_record['metadata'].get('link') or '').strip()) != '':
+            filename = link_stripped.rsplit('/', 1)[-1]
+            allthethings.utils.add_identifier_unified(aac_ptpress_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('ptpress', filename))
+            aac_ptpress_book_dict['file_unified_data']['extension_best'] = filename.rsplit('.', 1)[-1].lower()
+
+        aac_ptpress_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_ptpress_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        
+        aac_ptpress_book_dicts.append(aac_ptpress_book_dict)
+    return aac_ptpress_book_dicts
+
+def get_aac_sciencereading_book_dicts(session: Session, key: str, values: list[str]) -> list[AacSciencereadingBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'sciencereading_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__sciencereading_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_sciencereading_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_sciencereading_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'sciencereading_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_sciencereading_book_dicts: list[AacSciencereadingBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_sciencereading_book_dict: AacSciencereadingBookDict = {
+            "requested_func": "get_aac_sciencereading_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/sciencereading/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_sciencereading_book_dicts/{key}/{primary_id}.json.html",
+            "sciencereading_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_sciencereading_book_dict["file_unified_data"]["added_date_unified"]["date_sciencereading_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_sciencereading_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_sciencereading_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('abstract') or '')) != '':
+            aac_sciencereading_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        allthethings.utils.add_isbns_unified(aac_sciencereading_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_date"])
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_sciencereading_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_sciencereading_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            aac_record['metadata']["version"],
+            aac_record['metadata']["series"],
+            aac_record['metadata']["publication_date"],
+        ]) if s])
+
+        allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'clc', aac_record['metadata']['clc'])
+        allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading_category', aac_record['metadata']['discipline_classification'])
+
+        aac_sciencereading_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_sciencereading_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        
+        aac_sciencereading_book_dicts.append(aac_sciencereading_book_dict)
+    return aac_sciencereading_book_dicts
+
+def get_aac_shukui_book_dicts(session: Session, key: str, values: list[str]) -> list[AacShukuiBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'shukui_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__shukui_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_shukui_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_shukui_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'shukui_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_shukui_book_dicts: list[AacShukuiBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_shukui_book_dict: AacShukuiBookDict = {
+            "requested_func": "get_aac_shukui_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/shukui/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_shukui_book_dicts/{key}/{primary_id}.json.html",
+            "shukui_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_shukui_book_dict["file_unified_data"]["added_date_unified"]["date_shukui_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (filesize_stripped := (aac_record['metadata'].get('file_size') or '').strip()) != '':
+            aac_shukui_book_dict['file_unified_data']['filesize_best'] = int(filesize_stripped)
+
+        # Never set.
+        # potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["year"])
+        # if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+        #     aac_shukui_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_shukui_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'md5', aac_record['metadata']["md5"])
+        allthethings.utils.add_identifier_unified(aac_shukui_book_dict['file_unified_data'], 'shukui_acc', aac_record['metadata']["id"])
+
+        aac_shukui_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_shukui_book_dict['file_unified_data']['content_type_best'] = 'book_unknown'
+        
+        aac_shukui_book_dicts.append(aac_shukui_book_dict)
+    return aac_shukui_book_dicts
+
+def get_aac_sklib_book_dicts(session: Session, key: str, values: list[str]) -> list[AacSklibBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'sklib_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__sklib_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_sklib_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_sklib_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'sklib_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_sklib_book_dicts: list[AacSklibBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_sklib_book_dict: AacSklibBookDict = {
+            "requested_func": "get_aac_sklib_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/sklib/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_sklib_book_dicts/{key}/{primary_id}.json.html",
+            "sklib_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_sklib_book_dict["file_unified_data"]["added_date_unified"]["date_sklib_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_sklib_book_dict['file_unified_data'], 'sklib', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (search_title_stripped := (aac_record['metadata'].get('searchTitle') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_additional'].append(search_title_stripped)
+        if (en_title_stripped := (aac_record['metadata'].get('enTitle') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['title_additional'].append(en_title_stripped)
+        if (author_stripped := (aac_record['metadata'].get('authorInfo') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['author_best'] = author_stripped.replace(';', '; ')
+        if len(publisher_list := (aac_record['metadata'].get('publisher') or [])) > 0:
+            aac_sklib_book_dict['file_unified_data']['publisher_best'] = '; '.join(publisher_list)
+        if (description_stripped := strip_description(aac_record['metadata'].get('summary') or '')) != '':
+            aac_sklib_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+        if (awards_stripped := (aac_record['metadata'].get('awards') or '').strip()) != '':
+            aac_sklib_book_dict['file_unified_data']['comments_multiple'].append(f'Awards: {awards_stripped}')
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publishDate"])
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_sklib_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_sklib_book_dict['file_unified_data'], (aac_record['metadata']["ISBN"] or '').split(','))
+
+        for keyword in (aac_record['metadata'].get('keyWords') or '').split(';'):
+            allthethings.utils.add_classification_unified(aac_sklib_book_dict['file_unified_data'], 'sklib_keyword', keyword.strip())
+
+        aac_sklib_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_sklib_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+
+        # `indexType` is always "Book"
+        
+        aac_sklib_book_dicts.append(aac_sklib_book_dict)
+    return aac_sklib_book_dicts
+
+def get_aac_twlibrary_book_dicts(session: Session, key: str, values: list[str]) -> list[AacTwlibraryBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'twlibrary_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__twlibrary_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_twlibrary_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_twlibrary_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'twlibrary_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_twlibrary_book_dicts: list[AacTwlibraryBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_twlibrary_book_dict: AacTwlibraryBookDict = {
+            "requested_func": "get_aac_twlibrary_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/twlibrary/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_twlibrary_book_dicts/{key}/{primary_id}.json.html",
+            "twlibrary_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        metadata_json = orjson.loads(aac_record['metadata']["metadata"])
+
+        aac_twlibrary_book_dict["file_unified_data"]["added_date_unified"]["date_twlibrary_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlibrary', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_twlibrary_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (pinyin_title_stripped := (metadata_json.get('拼音題名') or '').strip()) != '': # Pinyin Title
+            aac_twlibrary_book_dict['file_unified_data']['title_additional'].append(pinyin_title_stripped)
+        if (other_titles_stripped := (metadata_json.get('其它題名') or '').strip()) != '': # Other Titles
+            aac_twlibrary_book_dict['file_unified_data']['title_additional'].append(other_titles_stripped)
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_twlibrary_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (meta_author_stripped := (metadata_json.get('作者姓名') or '').strip()) != '': # Author
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author_stripped)
+        if (meta_author2_stripped := (metadata_json.get('序跋者') or '').strip()) != '': # Authors
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author2_stripped)
+        if (meta_author3_stripped := (metadata_json.get('序跋') or '').strip()) != '': # Authors
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_author3_stripped)
+        if (meta_co_creator_stripped := (metadata_json.get('共同創作者姓名') or '').strip()) != '': # Co-creator
+            aac_twlibrary_book_dict['file_unified_data']['author_additional'].append(meta_co_creator_stripped)
+        if (description_stripped := strip_description(metadata_json.get('題跋釋文') or '')) != '': # Colophon
+            aac_twlibrary_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["year"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_twlibrary_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_twlibrary_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            aac_record['metadata']["version"] or '',
+            metadata_json.get('卷數') or '', # Number of Volumes
+            metadata_json.get('數量') or '', # Quantity
+            metadata_json.get('出版地') or '', # Place of Publication
+            metadata_json.get('出版年(中曆)') or '', # Publication Year (Chinese Calendar)
+            aac_record['metadata']["year"] or '',
+        ]) if s])
+
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_mlid', aac_record['metadata']["mlid"])
+        allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_book_id', aac_record['metadata']["book_id"])
+        if aac_record['metadata']["index_id"] is not None:
+            allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_index_id', aac_record['metadata']["index_id"])
+        allthethings.utils.add_classification_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_class', metadata_json.get('四部類目') or '') # Classification
+
+        if (filename_stripped := (aac_record['metadata'].get('filename') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('twlibrary', filename_stripped))
+            aac_twlibrary_book_dict['file_unified_data']['extension_best'] = filename_stripped.rsplit('.', 1)[-1].lower()
+
+        aac_twlibrary_book_dict['file_unified_data']['language_codes'] = ['zh-Hant']
+        aac_twlibrary_book_dict['file_unified_data']['content_type_best'] = 'book_unknown'
+
+        aac_twlibrary_book_dict['file_unified_data']['comments_multiple'] += [s for s in dict.fromkeys([
+            f"現藏者 (Current Holder): {aac_record['metadata']['現藏者']}" if '現藏者' in aac_record['metadata'] else '',
+            f"收藏印記 (Collector’s Marks): {aac_record['metadata']['收藏印記']}" if '收藏印記' in aac_record['metadata'] else '',
+            f"版本行款 (Print Layout): {aac_record['metadata']['版本行款']}" if '版本行款' in aac_record['metadata'] else '',
+            f"高廣 (Height): {aac_record['metadata']['高廣']}" if '高廣' in aac_record['metadata'] else '',
+            f"現藏者國家 (Current Holder’s Country): {aac_record['metadata']['現藏者國家']}" if '現藏者國家' in aac_record['metadata'] else '',
+            f"附註項 (Notes): {aac_record['metadata']['附註項']}" if '附註項' in aac_record['metadata'] else '',
+            f"刻工 (Engraver): {aac_record['metadata']['刻工']}" if '刻工' in aac_record['metadata'] else '',
+            f"開放頁數 (Open Pages): {aac_record['metadata']['開放頁數']}" if '開放頁數' in aac_record['metadata'] else '',
+            f"來源 (Source): {aac_record['metadata']['來源']}" if '來源' in aac_record['metadata'] else '',
+        ]) if s]
+
+        # From README.md:
+        # * db_id: Primary key in `guji.dbx`
+        # * mlid: Original book id (原序号)
+        # * file_id: Number prefix in filename
+        # * title: Book title
+        # * author: Book author
+        # * version: Book version
+        # * location: Current physical location (現藏者)
+        # * book_id: Library book id (書號)
+        # * index_id: Library book index id (索書號)
+        # * year: Publish year
+        # * cover: Cover image file
+        # * tid2: Unknown, not needed, in `guji.dbx`
+        # * orig_filename: Filename in `【新】台湾特藏目录.xlsx`
+        # * filename: Filename of the actual file
+        # * pages: Page number, or image number
+        # * metadata: Parsed detail metadata
+        # All metadata keys:
+        # * 正題名 (Title): 17351 -- same as `title`
+        # * 拼音題名 (Pinyin Title): 14781
+        # * 作者姓名 (Author): 15570 -- slightly different than `author`
+        # * 四部類目 (Classification): 12127
+        # * 版本 (Edition): 16654 -- same as `version`
+        # * 卷數 (Number of Volumes): 13156
+        # * 裝訂 (Binding): 12617
+        # * 數量 (Quantity): 16219
+        # * 書號 (Book ID): 17351 -- same as `book_id`
+        # * 索書號 (Call Number): 15933 -- same as `index_id`
+        # * 現藏者 (Current Holder): 17351 -- same as `location`
+        # * 序跋者 (Authors): 6408
+        # * 序跋 (Authors): 6298
+        # * 收藏印記 (Collector's Marks): 7792
+        # * 版本行款 (Print Layout): 10508
+        # * 出版地 (Place of Publication): 5569
+        # * 出版年(中曆) (Publication Year (Chinese Calendar)): 10073
+        # * 出版年(西曆) (Publication Year (Western Calendar)): 10673 -- same as `year`
+        # * 高廣 (Height): 9833
+        # * 其它題名 (Other Titles): 3083
+        # * 現藏者國家 (Current Holder's Country): 3288
+        # * 附註項 (Notes): 5408
+        # * 刻工 (Engraver): 1540
+        # * 共同創作者姓名 (Co-creator): 2969
+        # * 題跋釋文 (Colophon): 1048
+        # * 開放頁數 (Open Pages): 20
+        # * 來源 (Source): 1
+        
+        aac_twlibrary_book_dicts.append(aac_twlibrary_book_dict)
+    return aac_twlibrary_book_dicts
+
+def get_aac_wanfang_book_dicts(session: Session, key: str, values: list[str]) -> list[AacWanfangBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'wanfang_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__wanfang_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_wanfang_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_wanfang_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'wanfang_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_wanfang_book_dicts: list[AacWanfangBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_wanfang_book_dict: AacWanfangBookDict = {
+            "requested_func": "get_aac_wanfang_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/wanfang/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_wanfang_book_dicts/{key}/{primary_id}.json.html",
+            "wanfang_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_wanfang_book_dict["file_unified_data"]["added_date_unified"]["date_wanfang_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'wanfang', primary_id)
+
+        if (title1_stripped := (aac_record['metadata'].get('title1') or '').strip()) != '':
+            aac_wanfang_book_dict['file_unified_data']['title_best'] = title1_stripped
+        if (title2_stripped := (aac_record['metadata'].get('title2') or '').strip()) != '':
+            aac_wanfang_book_dict['file_unified_data']['title_additional'].append(title2_stripped)
+        aac_wanfang_book_dict['file_unified_data']['author_best'] = ', '.join([s for s in dict.fromkeys([
+            aac_record['metadata']["compiling_staff"] or '',
+            aac_record['metadata']["compilation_unit"] or '',
+        ]) if s])
+        if (description_stripped := strip_description(aac_record['metadata'].get('intro') or '')) != '':
+            aac_wanfang_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publication_date"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_wanfang_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        aac_wanfang_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+            aac_record['metadata']["content_time_limit"] or '',
+            aac_record['metadata']["publishing_unit"] or '',
+            aac_record['metadata']["province"] or '',
+            aac_record['metadata']["publication_date"] or '',
+        ]) if s])
+
+        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
+
+        if (title1_stripped := (aac_record['metadata'].get('title1') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_wanfang_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('wanfang', title1_stripped + '.pdf'))
+            aac_wanfang_book_dict['file_unified_data']['extension_best'] = 'pdf'
+
+        aac_wanfang_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_wanfang_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        
+        aac_wanfang_book_dicts.append(aac_wanfang_book_dict)
+    return aac_wanfang_book_dicts
+
+def get_aac_zjjd_book_dicts(session: Session, key: str, values: list[str]) -> list[AacZjjdBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'zjjd_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__zjjd_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_zjjd_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_zjjd_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zjjd_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_zjjd_book_dicts: list[AacZjjdBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_zjjd_book_dict: AacZjjdBookDict = {
+            "requested_func": "get_aac_zjjd_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/zjjd/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_zjjd_book_dicts/{key}/{primary_id}.json.html",
+            "zjjd_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_zjjd_book_dict["file_unified_data"]["added_date_unified"]["date_zjjd_meta_scrape"] = datetime.datetime.strptime(aac_record['aacid'].split('__')[2], "%Y%m%dT%H%M%SZ").isoformat().split('T', 1)[0]
+
+        allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'zjjd', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['title_best'] = title_stripped
+        if (author_stripped := (aac_record['metadata'].get('author') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['author_best'] = author_stripped
+        if (publisher_stripped := (aac_record['metadata'].get('publisherName') or '').strip()) != '':
+            aac_zjjd_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_zjjd_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["publishDate"] or '')
+        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+            aac_zjjd_book_dict['file_unified_data']['year_best'] = potential_year[0]
+
+        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
+
+        if (pdfUrl_stripped := (aac_record['metadata'].get('pdfUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', pdfUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('pdf')
+        if (epubUrl_stripped := (aac_record['metadata'].get('epubUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', epubUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')
+        if (probationPdfUrl_stripped := (aac_record['metadata'].get('probationPdfUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', probationPdfUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('pdf')
+        if (probationEpubUrl_stripped := (aac_record['metadata'].get('probationEpubUrl') or '').strip()) != '':
+            allthethings.utils.add_identifier_unified(aac_zjjd_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('zjjd', probationEpubUrl_stripped.rsplit('/', 1)[-1]))
+            aac_zjjd_book_dict['file_unified_data']['extension_additional'].append('epub')
+        aac_zjjd_book_dict['file_unified_data']['extension_best'] = next(iter(aac_zjjd_book_dict['file_unified_data']['extension_additional']), '')
+
+        aac_zjjd_book_dict['file_unified_data']['language_codes'] = ['zh']
+        aac_zjjd_book_dict['file_unified_data']['content_type_best'] = 'book_nonfiction'
+        
+        aac_zjjd_book_dicts.append(aac_zjjd_book_dict)
+    return aac_zjjd_book_dicts
+
+def get_aac_motw_book_dicts(session: Session, key: str, values: list[str]) -> list[AacMotwBookDict]:
+    if len(values) == 0:
+        return []
+    try:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        if key == 'motw_id':
+            cursor.execute('SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__motw_records WHERE primary_id IN %(values)s GROUP BY primary_id', { "values": values })
+        else:
+            raise Exception(f"Unexpected 'key' in get_aac_motw_book_dicts: '{key}'")
+    except Exception as err:
+        print(f"Error in get_aac_motw_book_dicts when querying {key}; {values}")
+        print(repr(err))
+        traceback.print_tb(err.__traceback__)
+        return []
+
+    record_offsets_and_lengths = []
+    primary_ids = []
+    for row_index, row in enumerate(list(cursor.fetchall())):
+        record_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+        primary_ids.append(row['primary_id'])
+    if len(record_offsets_and_lengths) == 0:
+        return []
+
+    aac_records_by_primary_id = {}
+    for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'motw_records', record_offsets_and_lengths)):
+        aac_record = orjson.loads(line_bytes)
+        aac_records_by_primary_id[primary_ids[index]] = aac_record
+
+    aac_motw_book_dicts: list[AacMotwBookDict] = []
+    for primary_id, aac_record in aac_records_by_primary_id.items():
+        aac_motw_book_dict: AacMotwBookDict = {
+            "requested_func": "get_aac_motw_book_dicts",
+            "requested_key": key,
+            "requested_value": primary_id,
+            "canonical_record_url": f"/motw/{primary_id}",
+            "debug_url": f"/db/source_record/get_aac_motw_book_dicts/{key}/{primary_id}.json.html",
+            "motw_id": primary_id,
+            "file_unified_data": allthethings.utils.make_file_unified_data(),
+            "aac_record": aac_record,
+        }
+        aac_motw_book_dict["file_unified_data"]["added_date_unified"]["date_motw_meta_scrape"] = '2025-02-18'
+
+        allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'aacid', aac_record['aacid'])
+        allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'motw', primary_id)
+
+        if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['title_best'] = title_stripped
+        if len(authors := (aac_record['metadata'].get('authors') or [])) > 0:
+            aac_motw_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() for author in authors if author.strip() != ''])
+        if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
+        if (pubdate_stripped := (aac_record['metadata'].get('pubdate') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['year_best'] = pubdate_stripped.split('-', 1)[0]
+        if (description_stripped := strip_description(aac_record['metadata'].get('description') or '')) != '':
+            aac_motw_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
+
+        if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
+                series_stripped,
+                aac_motw_book_dict['file_unified_data']['year_best'],
+            ]) if s])
+
+        for format_dict in (aac_record['metadata'].get('formats') or []):
+            allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('motw', format_dict['url'].strip().rsplit('/', 1)[-1]))
+
+        for identifier in (aac_record['metadata'].get('identifiers') or []):
+            # identifier schemes with >1000 occurrences:
+            #   1553 "barnesnoble"
+            #   3298 "goodreads"
+            #   4028 "mobi-asin"
+            #   4838 "loc_lccn"
+            #  11843 "oclc"
+            #  68839 "isni"
+            #  77875 "google"
+            #  78251 "lccn"
+            #  79156 "lc_authority_name" -- TODO
+            #  81548 "viaf_author_id" -- TODO
+            #  82362 "amazon"
+            #  83393 "oclc-owi" -- TODO
+            # 138771 "isbn"
+            if 'isbn' in identifier['scheme']:
+                allthethings.utils.add_isbns_unified(aac_motw_book_dict['file_unified_data'], [identifier['code']])
+            elif identifier['scheme'] in ['goodreads']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'goodreads', identifier['code'])
+            elif identifier['scheme'] in ['mobi-asin', 'amazon', 'asin', 'oasin']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'asin', identifier['code'])
+            elif identifier['scheme'] in ['oclc']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'oclc', identifier['code'])
+            elif identifier['scheme'] in ['google']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'gbooks', identifier['code'])
+            elif identifier['scheme'] in ['lccn']:
+                allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'lccn', identifier['code'])
+
+        if (librarian_stripped := (aac_record['metadata'].get('librarian') or '').strip()) != '':
+            aac_motw_book_dict['file_unified_data']['comments_multiple'].append(f"Memory of the World Librarian: {librarian_stripped}")
+
+        aac_motw_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang) for lang in aac_record['metadata']['languages']])
+        
+        # TODO: tags?
+        
+        aac_motw_book_dicts.append(aac_motw_book_dict)
+    return aac_motw_book_dicts
+
+
+
+# def get_embeddings_for_aarecords(session, aarecords):
+#     filtered_aarecord_ids = [aarecord['id'] for aarecord in aarecords if aarecord['id'].startswith('md5:')]
+#     if len(filtered_aarecord_ids) == 0:
+#         return {}
+
+#     embedding_text_text_embedding_3_small_100_tokens_by_aarecord_id = {}
+#     tokens_text_embedding_3_small_100_tokens_by_aarecord_id = {}
+#     tiktoken_encoder = get_tiktoken_text_embedding_3_small()
+#     for aarecord in aarecords:
+#         if aarecord['id'] not in filtered_aarecord_ids:
+#             continue
+#         embedding_text = []
+#         if aarecord['file_unified_data']['original_filename_best'] != '':
+#             embedding_text.append(f"file:{aarecord['file_unified_data']['original_filename_best'][:300]}")
+#         if aarecord['file_unified_data']['title_best'] != '':
+#             embedding_text.append(f"title:{aarecord['file_unified_data']['title_best'][:100]}")
+#         if aarecord['file_unified_data']['author_best'] != '':
+#             embedding_text.append(f"author:{aarecord['file_unified_data']['author_best'][:100]}")
+#         if aarecord['file_unified_data']['edition_varia_best'] != '':
+#             embedding_text.append(f"edition:{aarecord['file_unified_data']['edition_varia_best'][:100]}")
+#         if aarecord['file_unified_data']['publisher_best'] != '':
+#             embedding_text.append(f"publisher:{aarecord['file_unified_data']['publisher_best'][:100]}")
+#         for item in aarecord['file_unified_data'].get('title_additional') or []:
+#             if item != '':
+#                 embedding_text.append(f"alt_title:{item[:100]}")
+#         for item in aarecord['file_unified_data'].get('author_additional') or []:
+#             if item != '':
+#                 embedding_text.append(f"alt_author:{item[:100]}")
+#         if len(embedding_text) > 0:
+#             tokens = tiktoken_encoder.encode('\n'.join(embedding_text))[:100]
+#             tokens_text_embedding_3_small_100_tokens_by_aarecord_id[aarecord['id']] = tokens
+#             embedding_text_text_embedding_3_small_100_tokens_by_aarecord_id[aarecord['id']] = tiktoken_encoder.decode(tokens)
+#     # print(f"{embedding_text_text_embedding_3_small_100_tokens_by_aarecord_id=}")
+
+#     # session.connection().connection.ping(reconnect=True)
+#     # cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+#     # cursor.execute(f'SELECT * FROM model_cache WHERE model_name = "e5_small_query" AND hashed_aarecord_id IN %(hashed_aarecord_ids)s', { "hashed_aarecord_ids": hashed_aarecord_ids })
+#     # rows_by_aarecord_id = { row['aarecord_id']: row for row in list(cursor.fetchall()) }
+
+#     # embeddings = []
+#     # insert_data_e5_small_query = []
+#     # for aarecord_id in aarecord_ids:
+#     #     embedding_text = embedding_text_by_aarecord_id[aarecord_id]
+#     #     if aarecord_id in rows_by_aarecord_id:
+#     #         if rows_by_aarecord_id[aarecord_id]['embedding_text'] != embedding_text:
+#     #             print(f"WARNING! embedding_text has changed for e5_small_query: {aarecord_id=} {rows_by_aarecord_id[aarecord_id]['embedding_text']=} {embedding_text=}")
+#     #         embeddings.append({ 'e5_small_query': list(struct.unpack(f"{len(rows_by_aarecord_id[aarecord_id]['embedding'])//4}f", rows_by_aarecord_id[aarecord_id]['embedding'])) })
+#     #     else:
+#     #         e5_small_query = list(map(float, get_e5_small_model().encode(f"query: {embedding_text}", normalize_embeddings=True)))
+#     #         embeddings.append({ 'e5_small_query': e5_small_query })
+#     #         insert_data_e5_small_query.append({
+#     #             'hashed_aarecord_id': hashlib.md5(aarecord_id.encode()).digest(),
+#     #             'aarecord_id': aarecord_id,
+#     #             'model_name': 'e5_small_query',
+#     #             'embedding_text': embedding_text,
+#     #             'embedding': struct.pack(f'{len(e5_small_query)}f', *e5_small_query),
+#     #         })
+
+#     # if len(insert_data_e5_small_query) > 0:
+#     #     session.connection().connection.ping(reconnect=True)
+#     #     cursor.executemany(f"REPLACE INTO model_cache (hashed_aarecord_id, aarecord_id, model_name, embedding_text, embedding) VALUES (%(hashed_aarecord_id)s, %(aarecord_id)s, %(model_name)s, %(embedding_text)s, %(embedding)s)", insert_data_e5_small_query)
+#     #     cursor.execute("COMMIT")
+
+#     session.connection().connection.ping(reconnect=True)
+#     cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+#     hashed_aarecord_ids = [hashlib.md5(aarecord_id.encode()).digest() for aarecord_id in filtered_aarecord_ids]
+#     cursor.execute('SELECT * FROM model_cache_text_embedding_3_small_100_tokens WHERE hashed_aarecord_id IN %(hashed_aarecord_ids)s', { "hashed_aarecord_ids": hashed_aarecord_ids })
+#     rows_by_aarecord_id = { row['aarecord_id']: row for row in list(cursor.fetchall()) }
+
+#     embeddings = {}
+#     embeddings_to_fetch_aarecord_id = []
+#     embeddings_to_fetch_text = []
+#     embeddings_to_fetch_tokens = []
+#     for aarecord_id in embedding_text_text_embedding_3_small_100_tokens_by_aarecord_id.keys():
+#         embedding_text = embedding_text_text_embedding_3_small_100_tokens_by_aarecord_id[aarecord_id]
+#         if aarecord_id in rows_by_aarecord_id:
+#             if rows_by_aarecord_id[aarecord_id]['embedding_text'] != embedding_text:
+#                 if AACID_SMALL_DATA_IMPORTS or SLOW_DATA_IMPORTS:
+#                     raise Exception(f"WARNING! embedding_text has changed for text_embedding_3_small_100_tokens. Only raising this when AACID_SMALL_DATA_IMPORTS or SLOW_DATA_IMPORTS is set, to make sure this is expected. Wipe the database table to remove this error, after carefully checking that this is indeed expected. {aarecord_id=} {rows_by_aarecord_id[aarecord_id]['embedding_text']=} {embedding_text=}")
+#             embedding = rows_by_aarecord_id[aarecord_id]['embedding']
+#             embeddings[aarecord_id] = { 'text_embedding_3_small_100_tokens': list(struct.unpack(f"{len(embedding)//4}f", embedding)) }
+#         else:
+#             embeddings_to_fetch_aarecord_id.append(aarecord_id)
+#             embeddings_to_fetch_text.append(embedding_text)
+#             embeddings_to_fetch_tokens.append(tokens_text_embedding_3_small_100_tokens_by_aarecord_id[aarecord_id])
+
+#     insert_data_text_embedding_3_small_100_tokens = []
+#     if len(embeddings_to_fetch_text) > 0:
+#         embedding_response = None
+#         for attempt in range(1,500):
+#             try:
+#                 embedding_response = openai.OpenAI().embeddings.create(
+#                     model="text-embedding-3-small",
+#                     input=embeddings_to_fetch_tokens,
+#                 )
+#                 break
+#             except openai.RateLimitError:
+#                 time.sleep(3+random.randint(0,5))
+#             except Exception as e:
+#                 if attempt > 50:
+#                     print(f"Warning! Lots of attempts for OpenAI! {attempt=} {e=}")
+#                 if attempt > 400:
+#                     raise
+#                 time.sleep(3+random.randint(0,5))
+#         for index, aarecord_id in enumerate(embeddings_to_fetch_aarecord_id):
+#             embedding_text = embeddings_to_fetch_text[index]
+#             text_embedding_3_small_100_tokens = embedding_response.data[index].embedding
+#             embeddings[aarecord_id] = { 'text_embedding_3_small_100_tokens': text_embedding_3_small_100_tokens }
+#             insert_data_text_embedding_3_small_100_tokens.append({
+#                 'hashed_aarecord_id': hashlib.md5(aarecord_id.encode()).digest(),
+#                 'aarecord_id': aarecord_id,
+#                 'embedding_text': embedding_text,
+#                 'embedding': struct.pack(f'{len(text_embedding_3_small_100_tokens)}f', *text_embedding_3_small_100_tokens),
+#             })
+
+#     if len(insert_data_text_embedding_3_small_100_tokens) > 0:
+#         session.connection().connection.ping(reconnect=True)
+#         cursor.executemany(f"REPLACE INTO model_cache_text_embedding_3_small_100_tokens (hashed_aarecord_id, aarecord_id, embedding_text, embedding) VALUES (%(hashed_aarecord_id)s, %(aarecord_id)s, %(embedding_text)s, %(embedding)s)", insert_data_text_embedding_3_small_100_tokens)
+#         cursor.execute("COMMIT")
+
+#     return embeddings
+
+

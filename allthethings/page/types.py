@@ -86,23 +86,21 @@ class FileUnifiedData(TypedDict, total=False):
 # ============================================================================
 # Zlib3 Row - intermediate structure for zlib3 processing
 # ============================================================================
+class Zlib3RecordMetadata(TypedDict):
+    zlibrary_id: str
+
 class Zlib3RecordData(TypedDict):
     aacid: str
     metadata: Zlib3RecordMetadata
 
-
-
-class Zlib3RecordMetadata(TypedDict):
-    zlibrary_id: str
+class Zlib3FileMetadata(TypedDict):
+    md5: str
+    filesize: int
 
 class Zlib3FileData(TypedDict):
     aacid: str
     data_folder: str
     metadata: Zlib3FileMetadata
-
-class Zlib3FileMetadata(TypedDict):
-    md5: str
-    filesize: int
 
 class Zlib3Row(TypedDict, total=False):
     requested_func: str
@@ -252,9 +250,10 @@ class OlJsonCreated(TypedDict):
     value: str
 
 
-class OlJsonLink(TypedDict, closed=True):
+class OlJsonLink(TypedDict):
     url: str
     title: str
+
 class OlJsonFull(TypedDict, total=False):
     """Full Open Library JSON structure"""
     works: list[OlJsonWorkRef]

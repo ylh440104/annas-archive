@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
-"PO-Revision-Date: 2026-01-23 14:59+0000\n"
-"Last-Translator: jalea <jalea98@users.noreply.translate.annas-archive.li>\n"
+"PO-Revision-Date: 2026-01-28 22:59+0000\n"
+"Last-Translator: Yibril Massip <user-3675@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1548,13 +1548,11 @@ msgstr "Finalmente, nos decidimos por un estándar relativamente simple. Es bast
 msgid "blog.annas-archive-containers.standard.aac"
 msgstr "<strong>AAC.</strong> AAC (Contenedor del Archivo de Anna) es un único elemento que consiste en <strong>metadatos</strong>, y opcionalmente <strong>datos binarios</strong>, ambos inmutables. Tiene un identificador único global, llamado <strong>AACID</strong>."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.collection"
-msgstr "<strong>Colección.</strong> Cada AAC pertenece a una colección, que por definición es una lista de AACs que son semánticamente consistentes. Esto significa que si realizas un cambio significativo en el formato de los metadata, entonces debes crear una nueva colección."
+msgstr "<strong>Colección.</strong> Cada Contenedor del Archivo de Anna (CAA) pertenece a una colección, que por definición es una lista de CAAs que son semánticamente consistentes. Esto significa que si realizas un cambio significativo en el formato de los metadata, entonces debes crear una nueva colección."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.records-files"
-msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente lanzar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de scraping. Un “registro” es una colección solo de metadata, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
+msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente liberar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de deshecho. Un “registro” es una colección únicamente de metadatos, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que los “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"

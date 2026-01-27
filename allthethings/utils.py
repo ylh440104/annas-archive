@@ -1,3 +1,11 @@
+from typing import Literal
+from email.message import Message
+from typing import cast
+from typing import Iterable
+from allthethings.page.types import AarecordWithAdditional
+from allthethings.page.types import AarecordAdditional
+from allthethings.page.types import ScidbInfo
+from allthethings.page.types import CommentsDict
 import collections
 import jwt
 import re
@@ -19,7 +27,7 @@ import math
 import shortuuid
 import pymysql
 import httpx
-import indexed_zstd
+import indexed_zstd  # type: ignore[import-untyped]
 import threading
 import traceback
 import time
@@ -33,6 +41,7 @@ from sqlalchemy.orm import Session
 from flask_babel import gettext, get_babel, force_locale
 
 from allthethings.extensions import es, es_aux, engine
+from allthethings.page.types import FileUnifiedData
 from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_URL, PAYMENT2_URL, PAYMENT2_API_KEY, PAYMENT2_PROXIES, FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, HOODPAY_URL, HOODPAY_AUTH, PAYMENT3_DOMAIN, PAYMENT3_KEY, AACID_SMALL_DATA_IMPORTS
 
 FEATURE_FLAGS = {}
@@ -385,14 +394,14 @@ def validate_nexusstc_ids(nexusstc_ids):
 def validate_edsebk_ids(edsebk_ids):
     return all([str(edsebk_id).isdigit() for edsebk_id in edsebk_ids])
 
-def validate_aarecord_ids(aarecord_ids):
+def validate_aarecord_ids(aarecord_ids: list[str]):
     try:
         split_ids = split_aarecord_ids(aarecord_ids)
     except Exception:
         return False
     return validate_canonical_md5s(split_ids['md5']) and validate_ol_editions(split_ids['ol']) and validate_oclc_ids(split_ids['oclc']) and validate_duxiu_ssids(split_ids['duxiu_ssid']) and validate_magzdb_ids(split_ids['magzdb']) and validate_nexusstc_ids(split_ids['nexusstc']) and validate_nexusstc_ids(split_ids['nexusstc_download']) and validate_edsebk_ids(split_ids['edsebk'])
 
-def split_aarecord_ids(aarecord_ids):
+def split_aarecord_ids(aarecord_ids: Iterable[str]):
     ret = {
         'md5': [],
         'ia': [],
@@ -456,8 +465,8 @@ def validate_year(year):
 def doi_is_isbn(doi):
     return doi.startswith('10.978.') or doi.startswith('10.979.')
 
-def make_file_unified_data():
-    output = {
+def make_file_unified_data() -> FileUnifiedData:
+    output: FileUnifiedData = {
         "cover_url_best": '',
         "cover_url_additional": [],
         "extension_best": '',
@@ -486,7 +495,7 @@ def make_file_unified_data():
     init_identifiers_and_classification_unified(output)
     return output
 
-def scidb_info(aarecord, additional=None):
+def scidb_info(aarecord: AarecordWithAdditional, additional: AarecordAdditional | None=None) -> ScidbInfo | None:
     if additional is None:
         additional = aarecord['additional']
 
@@ -544,6 +553,7 @@ def strip_jwt_prefix(jwt_payload):
 def get_account_id(cookies):
     if len(cookies.get(ACCOUNT_COOKIE_NAME, "")) > 0:
         try:
+            assert SECRET_KEY
             account_data = jwt.decode(
                 jwt=JWT_PREFIX + cookies[ACCOUNT_COOKIE_NAME],
                 key=SECRET_KEY,
@@ -1327,13 +1337,13 @@ def split_columns_row(row: dict | None, column_count: list[int]) -> tuple | None
         # These appear if two columns with the same name appear in a single SQL query (e.g. table1.id and table2.id)
         # Columns with the same name cannot appear in a single table so it's safe to just trim out the prefix here
         dict_column_name = column[(column.find('.') + 1):]
-
-        tuple_values[column_count_index][dict_column_name] = row[column]
+    
+        cast(dict, tuple_values[column_count_index])[dict_column_name] = row[column]
         column_index += 1
 
         if column_count[column_count_index] <= column_index:
             found_non_none = False
-            for column_value in tuple_values[column_count_index].values():
+            for column_value in cast(dict, tuple_values[column_count_index]).values():
                 if column_value is not None:
                     found_non_none = True
                     break
@@ -1355,7 +1365,7 @@ def split_columns(rows: list[dict], column_count: list[int]) -> list[tuple]:
     """
     tuples = []
     for row in rows:
-        tuples.append(split_columns_row(row, column_count))
+        tuples.append(cast(tuple, split_columns_row(row, column_count)))
     return tuples
 
 
@@ -1392,7 +1402,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     #     return "", 404
 
 
-    message_body = "\n\n".join([item.get_payload(decode=True).decode() for item in message.get_payload() if item is not None])
+    message_body = "\n\n".join([cast(bytes, cast(Message, item).get_payload(decode=True)).decode() for item in message.get_payload() if item is not None])
 
     def exec_err(error_txt):
         if (not dont_store_errors) and (donation is not None):
@@ -1404,7 +1414,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         print(error_txt)
         return "", 404
 
-    auth_results = "\n\n".join(message.get_all('Authentication-Results'))
+    auth_results = "\n\n".join(message.get_all('Authentication-Results') or [])
     if "dkim=pass" not in auth_results:
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong auth_results: {auth_results}")
 
@@ -1527,7 +1537,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
         return False
 
     new_tier = int(donation_json['tier'])
-    datetime_today = datetime.datetime.combine(datetime.datetime.utcnow().date(), datetime.datetime.min.time())
+    datetime_today = datetime.datetime.combine(datetime.datetime.now(tz=datetime.timezone.utc).date(), datetime.datetime.min.time())
     new_membership_expiration = datetime_today + datetime.timedelta(days=1) + datetime.timedelta(days=31*int(donation_json['duration']))
 
     bonus_downloads = 0
@@ -1552,6 +1562,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
 
 
 def payment2_check(get_cursor, payment_id):
+    assert PAYMENT2_API_KEY
     payment2_status = None
     for attempt in [1,2,3,4,5]:
         try:
@@ -1563,6 +1574,8 @@ def payment2_check(get_cursor, payment_id):
             if attempt == 5:
                 raise
             time.sleep(1)
+    assert payment2_status is not None
+    assert PAYMENT3_KEY
     if payment2_status['payment_status'] in ['confirmed', 'sending', 'finished']:
         if confirm_membership(get_cursor(), payment2_status['order_id'], 'payment2_status', payment2_status):
             return (payment2_status, True, True)
@@ -1575,6 +1588,7 @@ def payment2_check(get_cursor, payment_id):
     return (payment2_status, True, False)
 
 def payment3_check(cursor, donation_id):
+    assert PAYMENT3_KEY
     payment3_status = None
     for attempt in range(1, 100):
         try:
@@ -1596,6 +1610,7 @@ def payment3_check(cursor, donation_id):
             if attempt == 5:
                 raise
             time.sleep(1)
+    assert payment3_status is not None
     if str(payment3_status['data']['status']) in ['2','3']:
         if confirm_membership(cursor, donation_id, 'payment3_status', payment3_status):
             return (payment3_status, True)
@@ -1604,6 +1619,7 @@ def payment3_check(cursor, donation_id):
     return (payment3_status, True)
 
 def hoodpay_check(cursor, hoodpay_id, donation_id):
+    assert HOODPAY_URL
     hoodpay_status = httpx.get(HOODPAY_URL.split('/v1/businesses/', 1)[0] + '/v1/public/payments/hosted-page/' + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0).json()['data']
     if hoodpay_status['status'] in ['COMPLETED']:
         if confirm_membership(cursor, donation_id, 'hoodpay_status', hoodpay_status):
@@ -1640,7 +1656,7 @@ for category in ZLIB_CATEGORIES_JSON:
 
 DICT_COMMENTS_NO_API_DISCLAIMER = "This page is *not* intended as an API. If you need programmatic access to this JSON, please mirror our code ( https://software.annas-archive.li/ ) and data ( https://annas-archive.li/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.li/datasets and https://software.annas-archive.li/AnnaArchivist/annas-archive/-/tree/main/data-imports"
 
-COMMON_DICT_COMMENTS = {
+COMMON_DICT_COMMENTS: CommentsDict = {
     "identifier": ("after", ["Typically ISBN-10 or ISBN-13."]),
     "identifierwodash": ("after", ["Same as 'identifier' but without dashes."]),
     "locator": ("after", ["Original filename or path on the Library Genesis servers."]),
@@ -1703,7 +1719,7 @@ LGLI_EDITION_TYPE_MAPPING = {
     "ant":"Anthology",
     "c":"Comics issue",
 }
-LGLI_ISSUE_OTHER_FIELDS = [
+LGLI_ISSUE_OTHER_FIELDS = (
     "issue_number_in_year",
     "issue_year_number",
     "issue_number",
@@ -1716,7 +1732,7 @@ LGLI_ISSUE_OTHER_FIELDS = [
     "issue_month_end",
     "issue_day_end",
     "issue_closed",
-]
+)
 LGLI_STANDARD_INFO_FIELDS = [
     "standardtype",
     "standardtype_standartnumber",
@@ -1803,14 +1819,14 @@ LGLI_CLASSIFICATIONS_MAPPING = {
     "libraryofcongressclassification": "lcc",
 }
 
-LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING = {
+LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING: dict[Literal['asin', 'googlebookid', 'openlibraryid', 'doi', 'issn'], Literal['asin', 'gbooks', 'ol', 'doi', 'issn']] = {
     'asin': 'asin',
     'googlebookid': 'gbooks',
     'openlibraryid': 'ol',
     'doi': 'doi',
     'issn': 'issn',
 }
-LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING = {
+LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING: dict[Literal['udc', 'ddc', 'lbc', 'lcc'], str] = {
     'udc': 'udc',
     'ddc': 'ddc',
     'lbc': 'lbc',
@@ -2856,7 +2872,7 @@ def aac_spot_check_line_bytes(line_bytes, other_info):
 # TODO: for a minor speed improvement we can cache the last read block,
 # and then first read the byte offsets within that block.
 aac_file_thread_local = threading.local()
-def get_lines_from_aac_file(cursor, collection, offsets_and_lengths):
+def get_lines_from_aac_file(cursor, collection, offsets_and_lengths) -> list[bytes]:
     file_cache = getattr(aac_file_thread_local, 'file_cache', None)
     if file_cache is None:
         file_cache = aac_file_thread_local.file_cache = {}
@@ -2872,7 +2888,7 @@ def get_lines_from_aac_file(cursor, collection, offsets_and_lengths):
             file_cache[collection] = indexed_zstd.IndexedZstdFile(full_filepath)
     file = file_cache[collection]
 
-    lines = [None]*len(offsets_and_lengths)
+    lines: list[bytes | None] = [None]*len(offsets_and_lengths)
     for byte_offset, byte_length, index in sorted([(row[0], row[1], index) for index, row in enumerate(offsets_and_lengths)]):
         file.seek(byte_offset)
         line_bytes = file.read(byte_length)
@@ -2885,7 +2901,7 @@ def get_lines_from_aac_file(cursor, collection, offsets_and_lengths):
         # except:
         #     raise Exception(f"Bad JSON: {collection=} {byte_offset=} {byte_length=} {index=} {line_bytes=}")
         lines[index] = line_bytes
-    return lines
+    return cast(list[bytes], lines)
 
 def aa_currently_seeding(metadata):
     return ((datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(metadata['seeding_at'], "%Y-%m-%dT%H:%M:%S%z")) < datetime.timedelta(days=7)) if ('seeding_at' in metadata) else False
@@ -3118,7 +3134,7 @@ def get_torrents_data(mariapersist_engine):
 
             scrape_row = scrapes_by_file_path.get(small_file['file_path'])
             scrape_metadata = {"scrape":{}}
-            scrape_created = datetime.datetime.utcnow()
+            scrape_created = datetime.datetime.now(tz=datetime.timezone.utc)
             # Make sure we actually make these
             group_seeder_sizes[group][0] += 0
             if scrape_row is not None:
@@ -3147,7 +3163,7 @@ def get_torrents_data(mariapersist_engine):
             list_to_add.append({
                 "sort_key": small_file['file_path'] if group in ['libgen_li_comics', 'libgen_li_fic', 'libgen_li_magazines', 'libgen_li_standarts', 'libgen_rs_fic', 'libgen_rs_non_fic', 'scihub'] else (small_file['created'].strftime("%Y-%m-%d") + small_file['file_path']),
                 "created": small_file['created'].strftime("%Y-%m-%d"),
-                "new": (datetime.datetime.utcnow() - datetime.timedelta(days=30)) < small_file['created'],
+                "new": (datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(days=30)) < small_file['created'],
                 "file_path": small_file['file_path'],
                 "metadata": metadata,
                 "aa_currently_seeding": aa_currently_seeding(metadata),
@@ -3216,8 +3232,8 @@ def get_torrents_data(mariapersist_engine):
             'group_seeder_size_strings': group_seeder_size_strings,
         }
 
-def build_pagination_pages_with_dots(primary_hits_pages, page_value, large):
-    pagination_pages_with_dots = []
+def build_pagination_pages_with_dots(primary_hits_pages: int, page_value: int, large: bool) -> list[int | str]:
+    pagination_pages_with_dots: list[int | str] = []
     for page in sorted(set(list(range(1,min(primary_hits_pages+1, (4 if large else 3)))) + list(range(max(1,page_value-1),min(page_value+2,primary_hits_pages+1))) + list(range(max(1,primary_hits_pages-(2 if large else 0)),primary_hits_pages+1)))):
         if (len(pagination_pages_with_dots) > 0) and (pagination_pages_with_dots[-1] != (page-1)):
             pagination_pages_with_dots.append('…')
@@ -3280,7 +3296,7 @@ def get_clean_doi(doi):
     return doi.lower()
 
 # Taken from https://github.com/alejandrogallo/python-doi/blob/03d51be3c1f4e362523f4912058ca3cb01b98e91/src/doi/__init__.py#L98C1-L125C16
-def find_doi_in_text(text):
+def find_doi_in_text(text: str):
     """
     Try to find a doi in a text
     """
@@ -3299,7 +3315,7 @@ def find_doi_in_text(text):
     )
 
     for regex in [var_doi]:
-        miter = regex.finditer(text)
+        miter = regex.finditer(text)  # type: ignore[call-overload]
         try:
             m = next(miter)
             if m:

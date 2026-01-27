@@ -3,7 +3,7 @@ name = "allthethings"
 version = "0.1.0"
 description = "Anna's Archive, the comprehensive search engine for books, papers, comics, magazines, and more."
 readme = "README.md"
-requires-python = "==3.10.*"
+requires-python = "==3.12.*"
 dependencies = [
     "base58==2.1.1",
     "cachetools==6.1.0",
@@ -48,7 +48,7 @@ dependencies = [
     "werkzeug==2.3.8",
     "wget==3.2",
     "xmltodict==0.13.0",
-    "yappi==1.6.0",
+    "yappi==1.7.3",
     "zstandard==0.23.0",
     "Flask-Compress==1.17",
     "python-dateutil==2.9.0.post0",
@@ -66,6 +66,7 @@ dev-dependencies = [
     "pytest==7.1.3",
     "playwright>=1.47.0",
     "pytest-playwright>=0.5.2",
+    "pyrefly>=0.49.0",
 ]
 
 [build-system]
@@ -77,3 +78,6 @@ line-length = 80
 
 [tool.ruff]
 line-length = 120
+
+[tool.pyrefly]
+project-includes = ["allthethings/page/views.py", "allthethings/utils.py"] # todo: expand

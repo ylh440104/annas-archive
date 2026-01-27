@@ -1,3 +1,7 @@
+from allthethings.page.types import OlJsonFull
+from typing import Iterable
+from flask.typing import ResponseReturnValue
+from typing import Callable
 import os
 import orjson
 import re
@@ -26,8 +30,32 @@ import html
 import string
 import more_itertools
 import natsort
+from typing import Any, Literal, Mapping, cast
 
-from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory
+from allthethings.page.types import (
+    FileUnifiedData, Zlib3Row, Zlib3RecordData, Zlib3FileData,
+    BaseBookDict, ZlibBookDict, AacZlib3BookDict,
+    IaRecordDict, OlBookDict, OlEdition, OlWork, LgrsBookDict, LgliFileDict, IsbndbDict, IsbndbBookJson,
+    ScihubDoiDict, OclcDict, AacOclcLibraryBookDict, DuxiuDict, AacUploadBookDict,
+    AacMagzdbBookDict, AacNexusstcBookDict, AacEdsebkBookDict, AacCerlalcBookDict,
+    AacGbooksBookDict, AacGoodreadsBookDict, AacIsbngrpBookDict, AacLibbyBookDict,
+    AacRgbBookDict, AacTrantorBookDict, AacAiritibooksBookDict, AacBloomsburyBookDict,
+    AacChineseArchitectureBookDict, AacHentaiBookDict, AacKulturpassBookDict,
+    AacHathiBookDict, AacHuawenLibraryBookDict, AacPtpressBookDict,
+    AacSciencereadingBookDict, AacShukuiBookDict, AacSklibBookDict,
+    AacTwlibraryBookDict, AacWanfangBookDict, AacZjjdBookDict, AacMotwBookDict,
+    AacCzechOo42hcksBookDict, LgliEdition, AacRecord, AacRecordMetadata,
+    SourceRecordWrapper, SourceRecordWrapperSimple, Aarecord, AarecordWithAdditional,
+    EsMsearchResponse, EsSearchResponse, FilterValues, PostFilterEntry,
+    LangDetectResponse, DebugById, CustomSearchSorting, SearchOnlyFields,
+    SearchDict, SearchAggregations, EsStatsEntry, HitsTotalObj, EsHitSource,
+    SpecificSearchField, SpecificSearchFieldsMapping,
+    SourceRecordIaMetaOnly, SourceRecordScihubDoi, SourceRecordOl, AacUploadBookDictRaw,
+    MysqlIsbndbIsbns, LgliDescriptionsMapped, AarecordAdditional, EsHit, CommentsDict,
+)
+
+from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory, Response
+from werkzeug.wrappers import Response as WerkzeugResponse
 from allthethings.extensions import engine, es, es_aux, mariapersist_engine
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -38,6 +66,7 @@ import allthethings.openlibrary_marc.parse
 import allthethings.marc.marc_json
 import allthethings.utils
 
+assert DOWNLOADS_SECRET_KEY is not None
 HASHED_DOWNLOADS_SECRET_KEY = hashlib.sha256(DOWNLOADS_SECRET_KEY.encode()).digest()
 
 page = Blueprint("page", __name__, template_folder="templates")
@@ -136,7 +165,7 @@ for language in ol_languages_json:
 # * http://localhost:8000/md5/8fcb740b8c13f202e89e05c4937c09ac
 # * http://localhost:8000/md5/a50f2e8f2963888a976899e2c4675d70 (sacrificed for OpenLibrary annas_archive tagging testing)
 
-def normalize_doi(s):
+def normalize_doi(s: str) -> str:
     if not (('/' in s) and (' ' not in s)):
         return ''
     if s.startswith('doi:10.'):
@@ -146,17 +175,17 @@ def normalize_doi(s):
     return ''
 
 # Example: zlib2/pilimi-zlib2-0-14679999-extra/11078831
-def make_temp_anon_zlib_path(zlibrary_id, pilimi_torrent):
+def make_temp_anon_zlib_path(zlibrary_id: int, pilimi_torrent: str) -> str:
     prefix = "g5/zlib1/zlib1"
     if "-zlib2-" in pilimi_torrent:
         prefix = "g1/zlib2"
     return f"{prefix}/{pilimi_torrent.replace('.torrent', '')}/{zlibrary_id}"
 
-def make_temp_anon_aac_path(prefix, file_aac_id, data_folder):
+def make_temp_anon_aac_path(prefix: str, file_aac_id: str, data_folder: str) -> str:
     date = data_folder.split('__')[3][0:8]
     return f"{prefix}/{date}/{data_folder}/{file_aac_id}"
 
-def strip_description(description):
+def strip_description(description: str) -> str:
     first_pass = html.unescape(re.sub(r'<[^<]+?>', r' ', re.sub(r'<a.+?href="([^"]+)"[^>]*>', r'(\1) ', description.replace('</p>', '\n\n').replace('</P>', '\n\n').replace('<br>', '\n').replace('<BR>', '\n').replace('<br/>', '\n').replace('<br />', '\n').replace('<BR/>', '\n').replace('<BR />', '\n'))))
     return '\n'.join([row for row in [row.strip() for row in first_pass.split('\n')] if row != ''])
 
@@ -195,7 +224,7 @@ country_lang_mapping = { "Albania": "Albanian", "Algeria": "Arabic", "Andorra": 
 #                 raise
 
 @functools.cache
-def get_bcp47_lang_codes_parse_substr(substr):
+def get_bcp47_lang_codes_parse_substr(substr: str) -> str:
     WRITING_POPULATION_MIN = 500000
     lang = ''
     debug_from = []
@@ -275,7 +304,7 @@ def get_bcp47_lang_codes_parse_substr(substr):
     return lang
 
 @functools.cache
-def get_bcp47_lang_codes(s):
+def get_bcp47_lang_codes(s: str) -> list[str]:
     potential_codes = list()
     potential_codes.append(get_bcp47_lang_codes_parse_substr(s))
     for substr in re.split(r'[-_,;/ ]', s):
@@ -283,7 +312,7 @@ def get_bcp47_lang_codes(s):
     return list(dict.fromkeys([code for code in potential_codes if code != '']))
 
 # Stable, since we rely on the first remaining the first.
-def combine_bcp47_lang_codes(sets_of_codes):
+def combine_bcp47_lang_codes(sets_of_codes: list[list[str]]) -> list[str]:
     combined_codes = {}
     for codes in sets_of_codes:
         for code in codes:
@@ -291,15 +320,15 @@ def combine_bcp47_lang_codes(sets_of_codes):
     return list(combined_codes.keys())
 
 @functools.cache
-def get_display_name_for_lang(lang_code, display_lang):
+def get_display_name_for_lang(lang_code: str, display_lang: str) -> str:
     result = langcodes.Language.make(lang_code).display_name(display_lang)
     if '[' not in result:
         result = result + ' [' + lang_code + ']'
     return result.replace(' []', '')
 
-def add_comments_to_dict(before_dict, comments):
-    after_dict = {}
-    for key, value in before_dict.items():
+def add_comments_to_dict[T](before_dict: T, comments: CommentsDict) -> T:
+    after_dict: dict[str, Any] = {}
+    for key, value in cast(dict[str, Any], before_dict).items():
         if key in comments:
             comment = comments[key]
             comment_content = comment[1][0] if len(comment[1]) == 1 else comment[1]
@@ -311,11 +340,11 @@ def add_comments_to_dict(before_dict, comments):
                 after_dict["//" + key] = comment_content
         else:
             after_dict[key] = value
-    return after_dict
+    return cast(T, after_dict)
 
 @page.get("/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def home_page():
+def home_page() -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
@@ -326,20 +355,20 @@ def home_page():
 @page.get("/login")
 @page.get("/login/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def login_page():
+def login_page() -> ResponseReturnValue:
     return redirect("/account", code=301)
     # return render_template("page/login.html", header_active="account")
 
 @page.get("/about")
 @page.get("/about/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def about_page():
+def about_page() -> ResponseReturnValue:
     return redirect("/faq", code=301)
 
 @page.get("/faq")
 @page.get("/faq/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def faq_page():
+def faq_page() -> ResponseReturnValue:
     popular_ids = [
         "md5:8336332bf5877e3adbfb60ac70720cd5", # Against intellectual monopoly
         "md5:61a1797d76fc9a511fb4326f265c957b", # Cryptonomicon
@@ -359,25 +388,25 @@ def faq_page():
 @page.get("/security")
 @page.get("/security/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def security_page():
+def security_page() -> ResponseReturnValue:
     return redirect("/faq#security", code=301)
 
 @page.get("/mobile")
 @page.get("/mobile/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def mobile_page():
+def mobile_page() -> ResponseReturnValue:
     return redirect("/faq#mobile", code=301)
 
 @page.get("/llm")
 @page.get("/llm/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def llm_page():
+def llm_page() -> ResponseReturnValue:
     return render_template("page/llm.html", header_active="home/llm")
 
 @page.get("/browser_verification")
 @page.get("/browser_verification/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def browser_verification_page():
+def browser_verification_page() -> str:
     return render_template("page/browser_verification.html", header_active="search")
 
 isbn_visualzation_prefix = f"{allthethings.utils.aac_path_prefix()}isbn-visualization"
@@ -389,7 +418,7 @@ except:
 @page.get(f"/isbn-visualization")
 @page.get(f"/isbn-visualization/")
 @page.get(f"/isbn-visualization/<path:filename>")
-def isbn_visualization_static(filename='index.html'):
+def isbn_visualization_static(filename: str = 'index.html') -> ResponseReturnValue:
     if filename.startswith('prefix-data') and filename.endswith('.json'):
         filename = f'{filename}.gz'
     return send_from_directory(f"{isbn_visualzation_prefix}/{isbn_visualization_latest_timestamp}", filename, max_age=60*60)
@@ -398,7 +427,7 @@ def isbn_visualization_static(filename='index.html'):
 @page.get("/datasets")
 @page.get("/datasets/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_page():
+def datasets_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets.html", header_active="home/datasets", stats_data=stats_data)
@@ -410,7 +439,7 @@ def datasets_page():
 @page.get("/datasets/ia")
 @page.get("/datasets/ia/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_ia_page():
+def datasets_ia_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_ia.html", header_active="home/datasets/ia", stats_data=stats_data)
@@ -422,7 +451,7 @@ def datasets_ia_page():
 @page.get("/datasets/duxiu")
 @page.get("/datasets/duxiu/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_duxiu_page():
+def datasets_duxiu_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_duxiu.html", header_active="home/datasets/duxiu", stats_data=stats_data)
@@ -434,13 +463,13 @@ def datasets_duxiu_page():
 @page.get("/datasets/uploads")
 @page.get("/datasets/uploads/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_uploads_page():
+def datasets_uploads_page() -> ResponseReturnValue:
     return redirect("/datasets/upload", code=302)
 
 @page.get("/datasets/upload")
 @page.get("/datasets/upload/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_upload_page():
+def datasets_upload_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_upload.html", header_active="home/datasets/upload", stats_data=stats_data)
@@ -452,13 +481,13 @@ def datasets_upload_page():
 @page.get("/datasets/zlibzh")
 @page.get("/datasets/zlibzh/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_zlibzh_page():
+def datasets_zlibzh_page() -> ResponseReturnValue:
     return redirect("/datasets/zlib", code=302)
 
 @page.get("/datasets/zlib")
 @page.get("/datasets/zlib/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_zlib_page():
+def datasets_zlib_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_zlib.html", header_active="home/datasets/zlib", stats_data=stats_data)
@@ -470,7 +499,7 @@ def datasets_zlib_page():
 @page.get("/datasets/scihub")
 @page.get("/datasets/scihub/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_scihub_page():
+def datasets_scihub_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_scihub.html", header_active="home/datasets/scihub", stats_data=stats_data)
@@ -482,13 +511,13 @@ def datasets_scihub_page():
 @page.get("/datasets/libgen_rs")
 @page.get("/datasets/libgen_rs/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_libgen_rs_page():
+def datasets_libgen_rs_page() -> ResponseReturnValue:
     return redirect("/datasets/lgrs", code=302)
 
 @page.get("/datasets/lgrs")
 @page.get("/datasets/lgrs/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_lgrs_page():
+def datasets_lgrs_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_lgrs.html", header_active="home/datasets/lgrs", stats_data=stats_data)
@@ -500,13 +529,13 @@ def datasets_lgrs_page():
 @page.get("/datasets/libgen_li")
 @page.get("/datasets/libgen_li/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_libgen_li_page():
+def datasets_libgen_li_page() -> ResponseReturnValue:
     return redirect("/datasets/lgli", code=302)
 
 @page.get("/datasets/lgli")
 @page.get("/datasets/lgli/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_lgli_page():
+def datasets_lgli_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_lgli.html", header_active="home/datasets/lgli", stats_data=stats_data)
@@ -515,18 +544,16 @@ def datasets_lgli_page():
             return "Error with datasets page, please try again.", 503
         raise
 
-    return redirect("/datasets/ol", code=302)
-
 @page.get("/datasets/openlib")
 @page.get("/datasets/openlib/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_openlib_page():
+def datasets_openlib_page() -> ResponseReturnValue:
     return redirect("/datasets/ol", code=302)
 
 @page.get("/datasets/ol")
 @page.get("/datasets/ol/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_ol_page():
+def datasets_ol_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_ol.html", header_active="home/datasets/ol", stats_data=stats_data)
@@ -538,13 +565,13 @@ def datasets_ol_page():
 @page.get("/datasets/worldcat")
 @page.get("/datasets/worldcat/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_worldcat_page():
+def datasets_worldcat_page() -> ResponseReturnValue:
     return redirect("/datasets/oclc", code=302)
 
 @page.get("/datasets/oclc")
 @page.get("/datasets/oclc/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_oclc_page():
+def datasets_oclc_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_oclc.html", header_active="home/datasets/oclc", stats_data=stats_data)
@@ -556,7 +583,7 @@ def datasets_oclc_page():
 @page.get("/datasets/magzdb")
 @page.get("/datasets/magzdb/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_magzdb_page():
+def datasets_magzdb_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_magzdb.html", header_active="home/datasets/magzdb", stats_data=stats_data)
@@ -568,7 +595,7 @@ def datasets_magzdb_page():
 @page.get("/datasets/nexusstc")
 @page.get("/datasets/nexusstc/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_nexusstc_page():
+def datasets_nexusstc_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_nexusstc.html", header_active="home/datasets/nexusstc", stats_data=stats_data)
@@ -580,7 +607,7 @@ def datasets_nexusstc_page():
 @page.get("/datasets/other_metadata")
 @page.get("/datasets/other_metadata/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_other_metadata_page():
+def datasets_other_metadata_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_other_metadata.html", header_active="home/datasets/other_metadata", stats_data=stats_data)
@@ -592,128 +619,128 @@ def datasets_other_metadata_page():
 @page.get("/datasets/edsebk")
 @page.get("/datasets/edsebk/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_edsebk_page():
+def datasets_edsebk_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/cerlalc")
 @page.get("/datasets/cerlalc/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_cerlalc_page():
+def datasets_cerlalc_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/czech_oo42hcks")
 @page.get("/datasets/czech_oo42hcks/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_czech_oo42hcks_page():
+def datasets_czech_oo42hcks_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/goodreads")
 @page.get("/datasets/goodreads/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_goodreads_page():
+def datasets_goodreads_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/isbngrp")
 @page.get("/datasets/isbngrp/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_isbngrp_page():
+def datasets_isbngrp_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/libby")
 @page.get("/datasets/libby/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_libby_page():
+def datasets_libby_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/rgb")
 @page.get("/datasets/rgb/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_rgb_page():
+def datasets_rgb_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/trantor")
 @page.get("/datasets/trantor/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_trantor_page():
+def datasets_trantor_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/isbndb")
 @page.get("/datasets/isbndb/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_isbndb_page():
+def datasets_isbndb_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/airitibooks")
 @page.get("/datasets/airitibooks/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_airitibooks_page():
+def datasets_airitibooks_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/bloomsbury")
 @page.get("/datasets/bloomsbury/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_bloomsbury_page():
+def datasets_bloomsbury_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/chinese_architecture")
 @page.get("/datasets/chinese_architecture/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_chinese_architecture_page():
+def datasets_chinese_architecture_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/hentai")
 @page.get("/datasets/hentai/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_hentai_page():
+def datasets_hentai_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/kulturpass")
 @page.get("/datasets/kulturpass/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_kulturpass_page():
+def datasets_kulturpass_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/newsarch_magz")
 @page.get("/datasets/newsarch_magz/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_newsarch_magz_page():
+def datasets_newsarch_magz_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/huawen_library")
 @page.get("/datasets/huawen_library/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_huawen_library_page():
+def datasets_huawen_library_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/ptpress")
 @page.get("/datasets/ptpress/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_ptpress_page():
+def datasets_ptpress_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/sciencereading")
 @page.get("/datasets/sciencereading/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_sciencereading_page():
+def datasets_sciencereading_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/shukui")
 @page.get("/datasets/shukui/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_shukui_page():
+def datasets_shukui_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/sklib")
 @page.get("/datasets/sklib/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_sklib_page():
+def datasets_sklib_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/twlibrary")
 @page.get("/datasets/twlibrary/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_twlibrary_page():
+def datasets_twlibrary_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/wanfang")
 @page.get("/datasets/wanfang/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_wanfang_page():
+def datasets_wanfang_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/zjjd")
 @page.get("/datasets/zjjd/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_zjjd_page():
+def datasets_zjjd_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 @page.get("/datasets/motw")
 @page.get("/datasets/motw/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_motw_page():
+def datasets_motw_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 
 @page.get("/datasets/hathi")
 @page.get("/datasets/hathi/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_hathi_page():
+def datasets_hathi_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_hathi.html", header_active="home/datasets/hathi", stats_data=stats_data)
@@ -725,7 +752,7 @@ def datasets_hathi_page():
 @page.get("/datasets/gbooks")
 @page.get("/datasets/gbooks/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def datasets_gbooks_page():
+def datasets_gbooks_page() -> ResponseReturnValue:
     try:
         stats_data = allthethings.utils.get_smallstats()['dataset_stats']
         return render_template("page/datasets_gbooks.html", header_active="home/datasets/gbooks", stats_data=stats_data)
@@ -749,7 +776,7 @@ def datasets_gbooks_page():
 @page.get("/copyright")
 @page.get("/copyright/")
 @allthethings.utils.no_cache()
-def copyright_page():
+def copyright_page() -> ResponseReturnValue:
     account_id = allthethings.utils.get_account_id(request.cookies)
     if account_id is None:
         return render_template("page/login_to_view.html", header_active="account/login_to_view")
@@ -758,19 +785,19 @@ def copyright_page():
 @page.get("/volunteering")
 @page.get("/volunteering/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def volunteering_page():
+def volunteering_page() -> ResponseReturnValue:
     return render_template("page/volunteering.html", header_active="home/volunteering")
 
 @page.get("/metadata")
 @page.get("/metadata/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def metadata_page():
+def metadata_page() -> ResponseReturnValue:
     return render_template("page/metadata.html", header_active="home/metadata")
 
 @page.get("/contact")
 @page.get("/contact/")
 @allthethings.utils.no_cache()
-def contact_page():
+def contact_page() -> ResponseReturnValue:
     account_id = allthethings.utils.get_account_id(request.cookies)
     if account_id is None:
         return render_template("page/login_to_view.html", header_active="account/login_to_view")
@@ -780,19 +807,19 @@ def contact_page():
 @page.get("/fast_download_no_more")
 @page.get("/fast_download_no_more/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def fast_download_no_more_page():
+def fast_download_no_more_page() -> ResponseReturnValue:
     return render_template("page/fast_download_no_more.html", header_active="")
 
 @page.get("/fast_download_not_member")
 @page.get("/fast_download_not_member/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def fast_download_not_member_page():
+def fast_download_not_member_page() -> ResponseReturnValue:
     return render_template("page/fast_download_not_member.html", header_active="")
 
 @page.get("/torrents")
 @page.get("/torrents/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
-def torrents_page():
+def torrents_page() -> str:
     torrents_data = all_torrents_data = allthethings.utils.get_torrents_data(mariapersist_engine)
 
     with mariapersist_engine.connect() as connection:
@@ -812,7 +839,7 @@ def torrents_page():
 @page.get("/torrents/<string:group>")
 @page.get("/torrents/<string:group>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
-def torrents_group_page(group):
+def torrents_group_page(group: str) -> ResponseReturnValue:
     torrents_data = all_torrents_data = allthethings.utils.get_torrents_data(mariapersist_engine)
 
     group_found = False
@@ -838,7 +865,7 @@ def torrents_group_page(group):
 @page.get("/member_codes")
 @page.get("/member_codes/")
 @allthethings.utils.no_cache()
-def member_codes_page():
+def member_codes_page() -> ResponseReturnValue:
     prefix_arg = request.args.get('prefix') or ''
     if len(prefix_arg) > 0:
         prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
@@ -846,28 +873,28 @@ def member_codes_page():
 
     account_id = allthethings.utils.get_account_id(request.cookies)
     if account_id is None:
-        return redirect(url_for('page.codes_page', **request.args), code=302)
+        return redirect(url_for('page.codes_page', **request.args), code=302)  # type: ignore[arg-type]
 
     with Session(mariapersist_engine) as mariapersist_session:
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if account_fast_download_info is None:
             prefix_b64 = request.args.get('prefix_b64') or ''
-            return redirect(url_for('page.codes_page', **request.args), code=302)
+            return redirect(url_for('page.codes_page', **request.args), code=302)  # type: ignore[arg-type]
     return codes_page()
 
-def code_make_label(bytestr):
+def code_make_label(bytestr: bytes) -> str:
     label = bytestr.decode(errors='replace')
     return "".join(['�' if ((not char.isprintable()) or (char.isspace() and char != ' ')) else char for char in label])
 
-def codes_prefix_matcher(s):
-    return s.replace(b"\\", b"\\\\").replace(b"%", b"\\%").replace(b"_", b"\\_") + b"%" 
+def codes_prefix_matcher(s: bytes) -> bytes:
+    return s.replace(b"\\", b"\\\\").replace(b"%", b"\\%").replace(b"_", b"\\_") + b"%"
 
 @page.get("/codes")
 @page.get("/codes/")
 @page.post("/codes")
 @page.post("/codes/")
 @allthethings.utils.no_cache()
-def codes_page():
+def codes_page() -> ResponseReturnValue:
     DIR_LIST_LIMIT = 5000
     PREFIX_EXPANSION_LIMIT = 500
     INTERESTING_LABELS = [
@@ -1107,7 +1134,7 @@ def codes_page():
             INTERESTING_LABELS=INTERESTING_LABELS,
         )
 
-zlib_book_dict_comments = {
+zlib_book_dict_comments: CommentsDict = {
     **allthethings.utils.COMMON_DICT_COMMENTS,
     "requested_func": ("before", ["This is a file from the Z-Library collection of Anna's Archive.",
                       "More details at https://annas-archive.li/datasets/zlib",
@@ -1127,7 +1154,7 @@ zlib_book_dict_comments = {
     "cover_url_guess": ("after", ["Anna's Archive best guess of the cover URL, based on the MD5."]),
     "removed": ("after", ["Whether the file has been removed from Z-Library. We typically don't know the precise reason."]),
 }
-def zlib_add_edition_varia_normalized(zlib_book_dict):
+def zlib_add_edition_varia_normalized(zlib_book_dict: ZlibBookDict | AacZlib3BookDict) -> None:
     edition_varia_normalized = []
     if len((zlib_book_dict.get('series') or '').strip()) > 0:
         edition_varia_normalized.append(zlib_book_dict['series'].strip())
@@ -1139,7 +1166,7 @@ def zlib_add_edition_varia_normalized(zlib_book_dict):
         edition_varia_normalized.append(zlib_book_dict['year'].strip())
     zlib_book_dict['file_unified_data']['edition_varia_best'] = ', '.join(edition_varia_normalized)
 
-def get_zlib_book_dicts(session, key, values):
+def get_zlib_book_dicts(session: Session, key: str, values: list[str]) -> list[ZlibBookDict]:
     if key not in ['zlibrary_id', 'md5', 'md5_reported']:
         raise Exception(f"Unexpected 'key' in get_zlib_book_dicts: '{key}'")
 
@@ -1173,9 +1200,9 @@ def get_zlib_book_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    zlib_book_dicts = []
+    zlib_book_dicts: list[ZlibBookDict] = []
     for zlib_book in zlib_books:
-        zlib_book_dict = {
+        zlib_book_dict: ZlibBookDict = {
             "requested_func": "get_zlib_book_dicts",
             "requested_key": key,
             "requested_value": zlib_book[key],
@@ -1193,7 +1220,7 @@ def get_zlib_book_dicts(session, key, values):
         zlib_book_dicts.append(add_comments_to_dict(zlib_book_dict, zlib_book_dict_comments))
     return zlib_book_dicts
 
-def get_aac_zlib3_book_dicts(session, key, values):
+def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> list[AacZlib3BookDict]:
     if len(values) == 0:
         return []
     if key == 'zlibrary_id':
@@ -1209,30 +1236,30 @@ def get_aac_zlib3_book_dicts(session, key, values):
         cursor = allthethings.utils.get_cursor_ping(session)
         cursor.execute(f'SELECT annas_archive_meta__aacid__zlib3_records.byte_offset AS record_byte_offset, annas_archive_meta__aacid__zlib3_records.byte_length AS record_byte_length, annas_archive_meta__aacid__zlib3_files.byte_offset AS file_byte_offset, annas_archive_meta__aacid__zlib3_files.byte_length AS file_byte_length, annas_archive_meta__aacid__zlib3_records.primary_id AS primary_id, {aac_key} AS requested_value FROM annas_archive_meta__aacid__zlib3_records LEFT JOIN annas_archive_meta__aacid__zlib3_files USING (primary_id) WHERE {aac_key} IN %(values)s', { "values": [str(value) for value in values] })
 
-        zlib3_rows = []
-        zlib3_records_indexes = []
-        zlib3_records_offsets_and_lengths = []
-        zlib3_files_indexes = []
-        zlib3_files_offsets_and_lengths = []
+        zlib3_rows: list[Zlib3Row] = []
+        zlib3_records_indexes: list[int] = []
+        zlib3_records_offsets_and_lengths: list[tuple[int, int]] = []
+        zlib3_files_indexes: list[int] = []
+        zlib3_files_offsets_and_lengths: list[tuple[int, int]] = []
         for row_index, row in enumerate(list(cursor.fetchall())):
             zlib3_records_indexes.append(row_index)
             zlib3_records_offsets_and_lengths.append((row['record_byte_offset'], row['record_byte_length']))
             if row.get('file_byte_offset') is not None:
                 zlib3_files_indexes.append(row_index)
                 zlib3_files_offsets_and_lengths.append((row['file_byte_offset'], row['file_byte_length']))
-            zlib3_rows.append({ "requested_func": "get_aac_zlib3_book_dicts", "requested_key": key, "requested_value": row['requested_value'], "primary_id": row['primary_id'] })
+            zlib3_rows.append({ "requested_func": "get_aac_zlib3_book_dicts", "requested_key": key, "requested_value": row['requested_value'], "primary_id": row['primary_id']})
         for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zlib3_records', zlib3_records_offsets_and_lengths)):
-            zlib3_rows[zlib3_records_indexes[index]]['record'] = orjson.loads(line_bytes)
+            zlib3_rows[zlib3_records_indexes[index]]['record'] = cast(Zlib3RecordData, orjson.loads(line_bytes))
         for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'zlib3_files', zlib3_files_offsets_and_lengths)):
-            zlib3_rows[zlib3_files_indexes[index]]['file'] = orjson.loads(line_bytes)
+            zlib3_rows[zlib3_files_indexes[index]]['file'] = cast(Zlib3FileData, orjson.loads(line_bytes))
 
-        raw_aac_zlib3_books_by_primary_id = collections.defaultdict(list)
-        aac_zlib3_books_by_primary_id = collections.defaultdict(dict)
+        raw_aac_zlib3_books_by_primary_id: dict[str, list[Zlib3Row]] = collections.defaultdict(list)
+        aac_zlib3_books_by_primary_id: dict[str, Zlib3Row] = collections.defaultdict(Zlib3Row)
         # Merge different iterations of books, so even when a book gets "missing":1 later, we still use old
         # metadata where available (note: depends on the sorting below).
         for row in zlib3_rows:
             raw_aac_zlib3_books_by_primary_id[row['primary_id']].append(row),
-            new_row = aac_zlib3_books_by_primary_id[row['primary_id']]
+            new_row: Zlib3Row = aac_zlib3_books_by_primary_id[row['primary_id']]
             new_row['primary_id'] = row['primary_id']
             if 'file' in row:
                 new_row['file'] = row['file']
@@ -1251,7 +1278,7 @@ def get_aac_zlib3_book_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    aac_zlib3_book_dicts = []
+    aac_zlib3_book_dicts: list[AacZlib3BookDict] = []
     for zlib_book in aac_zlib3_books:
         raw_aac = raw_aac_zlib3_books_by_primary_id[str(zlib_book['record']['metadata']['zlibrary_id'])]
 
@@ -1259,7 +1286,7 @@ def get_aac_zlib3_book_dicts(session, key, values):
         if len(requested_values) != 1:
             raise Exception(f"Unexpected len({requested_values=}) != 1")
 
-        aac_zlib3_book_dict = { 
+        aac_zlib3_book_dict: AacZlib3BookDict = {
             "requested_func": "get_aac_zlib3_book_dicts",
             "requested_key": key,
             "requested_value": requested_values[0],
@@ -1274,7 +1301,7 @@ def get_aac_zlib3_book_dicts(session, key, values):
             aac_zlib3_book_dict['file_aacid'] = zlib_book['file']['aacid']
             aac_zlib3_book_dict['file_data_folder'] = zlib_book['file']['data_folder']
         else:
-            aac_zlib3_book_dict['md5'] = None
+            aac_zlib3_book_dict['md5'] = cast(str, None) # todo: type
             aac_zlib3_book_dict['filesize'] = None
             aac_zlib3_book_dict['file_aacid'] = None
             aac_zlib3_book_dict['file_data_folder'] = None
@@ -1289,25 +1316,26 @@ def get_aac_zlib3_book_dicts(session, key, values):
                 aac_zlib3_book_dict['isbns'].append(aac_zlib3_book_dict['annabookinfo']['response']['identifier'])
             zlib_deleted_comment = aac_zlib3_book_dict['annabookinfo']['response']['deleted_comment'].lower()
 
-        aac_zlib3_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
-        aac_zlib3_book_dict['file_unified_data']['filesize_best'] = (aac_zlib3_book_dict.get('filesize') or 0)
-        if aac_zlib3_book_dict['file_unified_data']['filesize_best'] == 0:
-            aac_zlib3_book_dict['file_unified_data']['filesize_best'] = (aac_zlib3_book_dict.get('filesize_reported') or 0)
+        zlib_file_unified_data = allthethings.utils.make_file_unified_data()
+        aac_zlib3_book_dict['file_unified_data'] = zlib_file_unified_data
+        zlib_file_unified_data['filesize_best'] = (aac_zlib3_book_dict.get('filesize') or 0)
+        if zlib_file_unified_data['filesize_best'] == 0:
+            zlib_file_unified_data['filesize_best'] = (aac_zlib3_book_dict.get('filesize_reported') or 0)
         if (aac_zlib3_book_dict.get('filesize') or 0) != 0:
-            allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'filesize_bytes', aac_zlib3_book_dict.get('filesize'))
+            allthethings.utils.add_classification_unified(zlib_file_unified_data, 'filesize_bytes', aac_zlib3_book_dict.get('filesize'))
         if (aac_zlib3_book_dict.get('filesize_reported') or 0) != 0:
-            allthethings.utils.add_classification_unified(aac_zlib3_book_dict['file_unified_data'], 'filesize_bytes', aac_zlib3_book_dict.get('filesize_reported'))
-        aac_zlib3_book_dict['file_unified_data']['extension_best'] = (aac_zlib3_book_dict.get('extension') or '').strip().lower()
-        aac_zlib3_book_dict['file_unified_data']['title_best'] = (aac_zlib3_book_dict.get('title') or '').strip()
-        aac_zlib3_book_dict['file_unified_data']['author_best'] = (aac_zlib3_book_dict.get('author') or '').strip()
-        aac_zlib3_book_dict['file_unified_data']['publisher_best'] = (aac_zlib3_book_dict.get('publisher') or '').strip()
-        aac_zlib3_book_dict['file_unified_data']['year_best'] = (aac_zlib3_book_dict.get('year') or '').strip()
+            allthethings.utils.add_classification_unified(zlib_file_unified_data, 'filesize_bytes', aac_zlib3_book_dict.get('filesize_reported'))
+        zlib_file_unified_data['extension_best'] = (aac_zlib3_book_dict.get('extension') or '').strip().lower()
+        zlib_file_unified_data['title_best'] = (aac_zlib3_book_dict.get('title') or '').strip()
+        zlib_file_unified_data['author_best'] = (aac_zlib3_book_dict.get('author') or '').strip()
+        zlib_file_unified_data['publisher_best'] = (aac_zlib3_book_dict.get('publisher') or '').strip()
+        zlib_file_unified_data['year_best'] = (aac_zlib3_book_dict.get('year') or '').strip()
         if 'description' not in aac_zlib3_book_dict:
             print(f'WARNING WARNING! missing description in aac_zlib3_book_dict: {aac_zlib3_book_dict=} {zlib_book=}')
             print('------------------')
-        aac_zlib3_book_dict['file_unified_data']['stripped_description_best'] = strip_description(aac_zlib3_book_dict['description'])
-        aac_zlib3_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(aac_zlib3_book_dict['language'] or '')
-        aac_zlib3_book_dict['file_unified_data']['added_date_unified']["date_zlib_source"] = aac_zlib3_book_dict['date_added'].split('T', 1)[0]
+        zlib_file_unified_data['stripped_description_best'] = strip_description(aac_zlib3_book_dict['description'])
+        zlib_file_unified_data['language_codes'] = get_bcp47_lang_codes(aac_zlib3_book_dict['language'] or '')
+        zlib_file_unified_data['added_date_unified']["date_zlib_source"] = aac_zlib3_book_dict['date_added'].split('T', 1)[0]
         zlib_add_edition_varia_normalized(aac_zlib3_book_dict)
 
         allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'aacid', aac_zlib3_book_dict['record_aacid'])
@@ -1364,24 +1392,24 @@ def get_aac_zlib3_book_dicts(session, key, values):
         # NOTE(zlibzh): Keep in sync with other zlibzh logic
         if (aac_zlib3_book_dict.get('storage') or '') == 'chinese':
             filepath_prefix = 'zlibzh'
-        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath(filepath_prefix, '/'.join(filter(len, [
+        allthethings.utils.add_identifier_unified(aac_zlib3_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath(filepath_prefix, '/'.join([s for s in [
             'no-category' if category_name is None else category_name,
             aac_zlib3_book_dict['file_unified_data']['author_best'],
             aac_zlib3_book_dict['file_unified_data']['title_best'] + '_' + str(aac_zlib3_book_dict['zlibrary_id']) + '.' + aac_zlib3_book_dict['file_unified_data']['extension_best'],
-        ]))).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
+        ] if s])).encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         aac_zlib3_book_dict['raw_aac'] = raw_aac
 
         aac_zlib3_book_dicts.append(add_comments_to_dict(aac_zlib3_book_dict, zlib_book_dict_comments))
     return aac_zlib3_book_dicts
 
-def extract_list_from_ia_json_field(ia_record_dict, key):
+def extract_list_from_ia_json_field(ia_record_dict: IaRecordDict, key: str) -> list[str]:
     val = ia_record_dict['json'].get('metadata', {}).get(key, [])
     if isinstance(val, str):
         return [val]
     return val
 
-def get_ia_record_dicts(session, key, values):
+def get_ia_record_dicts(session: Session, key: str, values: list[str]) -> list[IaRecordDict]:
     if len(values) == 0:
         return []
 
@@ -1474,11 +1502,11 @@ def get_ia_record_dicts(session, key, values):
     # print(f"{ia_entries_combined=}")
     # print(orjson.dumps(ia_entries_combined, option=orjson.OPT_INDENT_2 | orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8'))
 
-    ia_record_dicts = []
+    ia_record_dicts: list[IaRecordDict] = []
     for ia_record_dict, ia_file_dict, ia2_acsmpdf_file_dict, requested_value in ia_entries_combined:
         if 'aacid' in ia_record_dict:
             # Convert from AAC.
-            ia_record_dict = {
+            ia_record_dict: IaRecordDict = {
                 "requested_func": "get_ia_record_dicts",
                 "requested_key": key,
                 "requested_value": requested_value,
@@ -1495,7 +1523,7 @@ def get_ia_record_dicts(session, key, values):
                     ia_record_dict['libgen_md5'] = external_id.split('/')[-1]
                     break
         else:
-            ia_record_dict = {
+            ia_record_dict: IaRecordDict = {
                 "requested_func": "get_ia_record_dicts",
                 "requested_key": key,
                 "requested_value": requested_value,
@@ -1518,7 +1546,7 @@ def get_ia_record_dicts(session, key, values):
         if ia_record_dict['libgen_md5'] is None: # If there's a Libgen MD5, then we do NOT serve our IA file.
             if ia_file_dict is not None:
                 ia_record_dict['aa_ia_file'] = ia_file_dict
-                ia_record_dict['aa_ia_file']['extension'] = 'pdf'
+                ia_file_dict['extension'] = 'pdf'
                 added_date_unified_file = { "date_ia_file_scrape": "2023-06-28" }
             elif ia2_acsmpdf_file_dict is not None:
                 ia_record_dict['aa_ia_file'] = {
@@ -1636,7 +1664,7 @@ def get_ia_record_dicts(session, key, values):
 
         # TODO: add "reviews" array info as comments.
 
-        aa_ia_derived_comments = {
+        aa_ia_derived_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "ia_id": ("before", ["This is an IA record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/ia",
@@ -1656,7 +1684,7 @@ def get_ia_record_dicts(session, key, values):
         ia_record_dict['aa_ia_derived'] = add_comments_to_dict(ia_record_dict['aa_ia_derived'], aa_ia_derived_comments)
 
 
-        ia_record_dict_comments = {
+        ia_record_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is an IA record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/ia",
@@ -1664,8 +1692,8 @@ def get_ia_record_dicts(session, key, values):
                               allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
             "libgen_md5": ("after", "If the metadata refers to a Libgen MD5 from which IA imported, it will be filled in here."),
             # "has_thumb": ("after", "Whether Anna's Archive has stored a thumbnail (scraped from __ia_thumb.jpg)."),
-            "json": ("before", "The original metadata JSON, scraped from https://archive.org/metadata/<ia_id>.",
-                               "We did strip out the full file list, since it's a bit long, and replaced it with a shorter `aa_shorter_files`."),
+            "json": ("before", ["The original metadata JSON, scraped from https://archive.org/metadata/<ia_id>.",
+                               "We did strip out the full file list, since it's a bit long, and replaced it with a shorter `aa_shorter_files`."]),
             "aa_ia_file": ("before", "File metadata, if we have it."),
             "aa_ia_derived": ("before", "Derived metadata."),
         }
@@ -1673,14 +1701,14 @@ def get_ia_record_dicts(session, key, values):
 
     return ia_record_dicts
 
-def extract_ol_str_field(field):
+def extract_ol_str_field(field: Any) -> str:
     if field is None:
         return ""
     if type(field) in [str, float, int]:
         return field
     return str(field.get('value')) or ""
 
-def extract_ol_author_field(field):
+def extract_ol_author_field(field: Any) -> str:
     if type(field) is str:
         return field
     elif 'author' in field:
@@ -1692,7 +1720,7 @@ def extract_ol_author_field(field):
         return field['key']
     return ""
 
-def process_ol_book_dict(ol_book_dict):
+def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
     file_unified_data = allthethings.utils.make_file_unified_data()
     allthethings.utils.init_identifiers_and_classification_unified(ol_book_dict['edition'])
     allthethings.utils.add_isbns_unified(ol_book_dict['edition'], (ol_book_dict['edition']['json'].get('isbn_10') or []) + (ol_book_dict['edition']['json'].get('isbn_13') or []))
@@ -1783,6 +1811,7 @@ def process_ol_book_dict(ol_book_dict):
     elif ol_book_dict['work'] and len(ol_book_dict['work']['json'].get('covers') or []) > 0:
         file_unified_data['cover_url_best'] = f"https://covers.openlibrary.org/b/id/{extract_ol_str_field(ol_book_dict['work']['json']['covers'][0])}-L.jpg"
 
+    title_stripped: str = ''
     for title in (ol_book_dict['edition']['json'].get('other_titles') or []):
         if title_stripped := extract_ol_str_field(title).strip():
             file_unified_data['title_additional'].append(title_stripped)
@@ -1840,6 +1869,7 @@ def process_ol_book_dict(ol_book_dict):
             file_unified_data['year_best'] = potential_year[0]
             break
 
+    descr: str = ''
     if ol_book_dict['work'] and 'first_sentence' in ol_book_dict['work']['json'] and (descr := strip_description(extract_ol_str_field(ol_book_dict['work']['json']['first_sentence']))) != '':
         file_unified_data['stripped_description_best'] = descr
         file_unified_data['stripped_description_additional'].append(descr)
@@ -1854,7 +1884,7 @@ def process_ol_book_dict(ol_book_dict):
         file_unified_data['stripped_description_additional'].append(descr)
     file_unified_data['stripped_description_best'] = file_unified_data['stripped_description_best']
 
-    if 'table_of_contents' in ol_book_dict['edition']['json'] and (toc := '\n'.join(filter(len, [item.get('title') if (type(item) is dict and 'title' in item) else extract_ol_str_field(item) for item in ol_book_dict['edition']['json']['table_of_contents']]))) != '':
+    if 'table_of_contents' in ol_book_dict['edition']['json'] and (toc := '\n'.join([s for s in [item.get('title') if (type(item) is dict and 'title' in item) else extract_ol_str_field(item) for item in ol_book_dict['edition']['json']['table_of_contents']] if s])) != '':
         file_unified_data['stripped_description_additional'].append(toc)
 
     file_unified_data['comments_multiple'] += [item.strip() for item in [
@@ -1867,7 +1897,7 @@ def process_ol_book_dict(ol_book_dict):
 
     return file_unified_data
 
-def get_ol_book_dicts(session, key, values):
+def get_ol_book_dicts(session: Session, key: str, values: list[str]) -> list[OlBookDict]:
     if key != 'ol_edition':
         raise Exception(f"Unsupported get_ol_dicts key: {key}")
     if not allthethings.utils.validate_ol_editions(values):
@@ -1881,19 +1911,19 @@ def get_ol_book_dicts(session, key, values):
         cursor.execute('SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s', { 'ol_key': [f"/books/{ol_edition}" for ol_edition in values] })
         ol_books = cursor.fetchall()
 
-        ol_book_dicts = []
+        ol_book_dicts: list[OlBookDict] = []
         for ol_book in ol_books:
             ol_edition = ol_book['ol_key'].removeprefix('/books/')
-            ol_book_dict = {
+            ol_book_dict: OlBookDict = {
                 "requested_func": "get_ol_book_dicts",
                 'requested_key': key,
                 'requested_value': ol_edition,
                 "canonical_record_url": f"/ol/{ol_edition}",
                 "debug_url": f"/db/source_record/get_ol_book_dicts/{key}/{ol_edition}.json.html",
                 'ol_edition': ol_edition,
-                'edition': dict(ol_book),
+                'edition': cast(OlEdition, dict(ol_book)),
             }
-            ol_book_dict['edition']['json'] = orjson.loads(ol_book_dict['edition']['json'])
+            ol_book_dict['edition']['json'] = orjson.loads(cast(str, ol_book_dict['edition']['json']))
             ol_book_dicts.append(ol_book_dict)
 
         # Load works
@@ -1911,8 +1941,8 @@ def get_ol_book_dicts(session, key, values):
                 if 'works' in ol_book_dict['edition']['json'] and len(ol_book_dict['edition']['json']['works']) > 0:
                     key = ol_book_dict['edition']['json']['works'][0]['key']
                     if key in ol_works_by_key:
-                        ol_book_dict['work'] = dict(ol_works_by_key[key])
-                        ol_book_dict['work']['json'] = orjson.loads(ol_book_dict['work']['json'])
+                        ol_book_dict['work'] = cast(OlWork, dict(ol_works_by_key[key]))
+                        ol_book_dict['work']['json'] = orjson.loads(cast(str, ol_book_dict['work']['json']))  # type: ignore[index]
 
         # Load authors
         author_keys = []
@@ -1995,14 +2025,15 @@ def get_ol_book_dicts(session, key, values):
             if len(created_normalized) == 0 and ol_book_dict['work'] and 'created' in ol_book_dict['work']['json']:
                 created_normalized = extract_ol_str_field(ol_book_dict['work']['json']['created']).strip()
             if len(created_normalized) > 0:
+                file_unified_data = ol_book_dict['file_unified_data']
                 if '.' in created_normalized:
-                    ol_book_dict['file_unified_data']['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S.%f').isoformat().split('T', 1)[0]
+                    file_unified_data['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S.%f').isoformat().split('T', 1)[0]
                 else:
-                    ol_book_dict['file_unified_data']['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S').isoformat().split('T', 1)[0]
+                    file_unified_data['added_date_unified']['date_ol_source'] = datetime.datetime.strptime(created_normalized, '%Y-%m-%dT%H:%M:%S').isoformat().split('T', 1)[0]
 
         return ol_book_dicts
 
-def get_lgrsnf_book_dicts(session, key, values):
+def get_lgrsnf_book_dicts(session: Session, key: str, values: list[str]) -> list[LgrsBookDict]:
     if key not in ['id', 'md5']:
         raise Exception(f"Unsupported get_lgrsnf_book_dicts key: {key}")
     if len(values) == 0:
@@ -2027,16 +2058,16 @@ def get_lgrsnf_book_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    lgrs_book_dicts = []
+    lgrs_book_dicts: list[LgrsBookDict] = []
     for lgrsnf_book in lgrsnf_books:
-        lgrs_book_dict = {
+        lgrs_book_dict: LgrsBookDict = cast(LgrsBookDict, {
             "requested_func": "get_lgrsnf_book_dicts",
             "requested_key": key,
             "requested_value": lgrsnf_book['requested_value'],
             "canonical_record_url": "TODO:ALL_META_RECORDS",
             "debug_url": f"/db/source_record/get_lgrsnf_book_dicts/{key}/{lgrsnf_book['requested_value']}.json.html",
             **dict((k.lower(), v) for k,v in dict(lgrsnf_book).items()),
-        }
+        })
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
@@ -2049,10 +2080,10 @@ def get_lgrsnf_book_dicts(session, key, values):
         lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
         lgrs_book_dict['file_unified_data']['publisher_best'] = (lgrs_book_dict['publisher'] or '').strip()
         lgrs_book_dict['file_unified_data']['year_best'] = (lgrs_book_dict['year'] or '').strip()
-        lgrs_book_dict['file_unified_data']['comments_multiple'] = list(filter(len, [
+        lgrs_book_dict['file_unified_data']['comments_multiple'] = [s for s in [
             (lgrs_book_dict['commentary'] or '').strip(),
-            ' -- '.join(filter(len, [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()])),
-        ]))
+            ' -- '.join([s for s in [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()] if s]),
+        ] if s]
         lgrs_book_dict['file_unified_data']['stripped_description_best'] = strip_description(lgrs_book_dict.get('descr') or '')
         if (toc := strip_description(lgrs_book_dict.get('toc') or '')) != '':
             lgrs_book_dict['file_unified_data']['stripped_description_additional'].append(toc)
@@ -2105,7 +2136,7 @@ def get_lgrsnf_book_dicts(session, key, values):
             if name in lgrs_book_dict:
                 allthethings.utils.add_classification_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
 
-        lgrs_book_dict_comments = {
+        lgrs_book_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a Libgen.rs Non-Fiction record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/lgrs",
@@ -2117,7 +2148,7 @@ def get_lgrsnf_book_dicts(session, key, values):
     return lgrs_book_dicts
 
 
-def get_lgrsfic_book_dicts(session, key, values):
+def get_lgrsfic_book_dicts(session: Session, key: str, values: list[str]) -> list[LgrsBookDict]:
     if key not in ['id', 'md5']:
         raise Exception(f"Unsupported get_lgrsfic_book_dicts key: {key}")
     if len(values) == 0:
@@ -2142,17 +2173,17 @@ def get_lgrsfic_book_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    lgrs_book_dicts = []
+    lgrs_book_dicts: list[LgrsBookDict] = []
 
     for lgrsfic_book in lgrsfic_books:
-        lgrs_book_dict = {
+        lgrs_book_dict: LgrsBookDict = cast(LgrsBookDict, {
             "requested_func": "get_lgrsfic_book_dicts",
             "requested_key": key,
             "requested_value": lgrsfic_book['requested_value'],
             "canonical_record_url": "TODO:ALL_META_RECORDS",
             "debug_url": f"/db/source_record/get_lgrsfic_book_dicts/{key}/{lgrsfic_book['requested_value']}.json.html",
             **dict((k.lower(), v) for k,v in dict(lgrsfic_book).items()),
-        }
+        })
 
         lgrs_book_dict['file_unified_data'] = allthethings.utils.make_file_unified_data()
         lgrs_book_dict['file_unified_data']['extension_best'] = (lgrs_book_dict['extension'] or '').strip().lower()
@@ -2165,10 +2196,10 @@ def get_lgrsfic_book_dicts(session, key, values):
         lgrs_book_dict['file_unified_data']['author_best'] = (lgrs_book_dict['author'] or '').strip()
         lgrs_book_dict['file_unified_data']['publisher_best'] = (lgrs_book_dict['publisher'] or '').strip()
         lgrs_book_dict['file_unified_data']['year_best'] = (lgrs_book_dict['year'] or '').strip()
-        lgrs_book_dict['file_unified_data']['comments_multiple'] = list(filter(len, [
+        lgrs_book_dict['file_unified_data']['comments_multiple'] = [s for s in [
             (lgrs_book_dict['commentary'] or '').strip(),
-            ' -- '.join(filter(len, [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()])),
-        ]))
+            ' -- '.join([s for s in [(lgrs_book_dict['library'] or '').strip(), (lgrs_book_dict['issue'] or '').strip()] if s]),
+        ] if s]
         lgrs_book_dict['file_unified_data']['stripped_description_best'] = strip_description(lgrs_book_dict.get('descr') or '')
         lgrs_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(lgrs_book_dict.get('language') or '')
         # lgrs_book_dict['file_unified_data']['cover_url_best'] = f"https://libgen.is/fictioncovers/{lgrs_book_dict['coverurl']}" if len(lgrs_book_dict.get('coverurl') or '') > 0 else ''
@@ -2214,7 +2245,7 @@ def get_lgrsfic_book_dicts(session, key, values):
                 allthethings.utils.add_classification_unified(lgrs_book_dict['file_unified_data'], unified_name, lgrs_book_dict[name])
 
 
-        lgrs_book_dict_comments = {
+        lgrs_book_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a Libgen.rs Fiction record, augmented by Anna's Archive.",
                               "More details at https://annas-archive.li/datasets/lgrs",
@@ -2225,8 +2256,8 @@ def get_lgrsfic_book_dicts(session, key, values):
 
     return lgrs_book_dicts
 
-libgenli_elem_descr_output = None
-def libgenli_elem_descr(conn):
+libgenli_elem_descr_output: dict[int, dict[str, Any]] | None = None
+def libgenli_elem_descr(conn: Any) -> dict[int, dict[str, Any]]:
     global libgenli_elem_descr_output
     if libgenli_elem_descr_output is None:
         cursor = allthethings.utils.get_cursor_ping_conn(conn)
@@ -2239,11 +2270,11 @@ def libgenli_elem_descr(conn):
         libgenli_elem_descr_output = output
     return libgenli_elem_descr_output
 
-def lgli_normalize_meta_field(field_name):
+def lgli_normalize_meta_field(field_name: str) -> str:
     return field_name.lower().replace(' ', '').replace('-', '').replace('.', '').replace('/', '').replace('(','').replace(')', '')
 
-def lgli_map_descriptions(descriptions):
-    descrs_mapped = {}
+def lgli_map_descriptions(descriptions: Iterable[dict[str, Any]]) -> LgliDescriptionsMapped:
+    descrs_mapped: LgliDescriptionsMapped = {}
     for descr in descriptions:
         normalized_base_field = lgli_normalize_meta_field(descr['meta']['name_en'])
         normalized_base_field_meta = '///' + normalized_base_field
@@ -2285,7 +2316,7 @@ def lgli_map_descriptions(descriptions):
     return descrs_mapped
 
 
-def get_lgli_file_dicts_fetch_data(session, key, values):
+def get_lgli_file_dicts_fetch_data(session: Session, key: str, values: list[str]) -> list[LgliFileDict]:
     """
     Fetches all the needed data from the DB and emulates the SQLAlchemy normalized format
     """
@@ -2434,7 +2465,7 @@ def get_lgli_file_dicts_fetch_data(session, key, values):
 
 
 # See https://libgen.li/community/app.php/article/new-database-structure-published-o%CF%80y6%D0%BB%D0%B8%C4%B8o%D0%B2a%D0%BDa-%D0%BDo%D0%B2a%D1%8F-c%D1%82py%C4%B8%D1%82ypa-6a%D0%B7%C6%85i-%D0%B4a%D0%BD%D0%BD%C6%85ix
-def get_lgli_file_dicts(session, key, values):
+def get_lgli_file_dicts(session: Session, key: str, values: list[str]) -> list[LgliFileDict]:
     if key not in ['f_id', 'md5']:
         raise Exception(f"Unsupported get_lgli_file_dicts key: {key}")
     if len(values) == 0:
@@ -2443,15 +2474,15 @@ def get_lgli_file_dicts(session, key, values):
     description_metadata = libgenli_elem_descr(session.connection())
     lgli_files = get_lgli_file_dicts_fetch_data(session, key, values)
 
-    lgli_file_dicts = []
+    lgli_file_dicts: list[LgliFileDict] = []
     for lgli_file in lgli_files:
-        lgli_file_dict = {
+        lgli_file_dict: LgliFileDict = {
             "requested_func": "get_lgli_file_dicts",
             "requested_key": key,
             "requested_value": lgli_file['requested_value'],
             "canonical_record_url": "TODO:ALL_META_RECORDS",
             "debug_url": f"/db/source_record/get_lgli_file_dicts/{key}/{lgli_file['requested_value']}.json.html",
-            **lgli_file,
+            **cast(Any, lgli_file),
         }
 
         lgli_file_descriptions_dict = [{**descr, 'meta': description_metadata[descr['key']]} for descr in lgli_file['add_descrs']]
@@ -2489,15 +2520,15 @@ def get_lgli_file_dicts(session, key, values):
         locator_filepath = (lgli_file_dict['locator'] or '').strip()
         if (locator_filepath != '') and (lgli_file_dict['file_unified_data']['extension_best'] != '') and (not locator_filepath.lower().endswith('.' + lgli_file_dict['file_unified_data']['extension_best'])):
             locator_filepath += '.' + lgli_file_dict['file_unified_data']['extension_best']
-        for filepath in list(filter(len, [
+        for filepath in [s for s in [
                     *[allthethings.utils.prefix_filepath('lgli', locator_filepath)],
                     *[allthethings.utils.prefix_filepath('lgli', filename.strip()) for filename in ((lgli_file_dict['descriptions_mapped'] or {}).get('library_filename') or [])],
-                ])):
+                ] if s]:
             allthethings.utils.add_identifier_unified(lgli_file_dict, 'filepath', filepath.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
         lgli_file_dict['editions_all'] = []
         for edition in lgli_file['editions']:
-            edition_dict = {
+            edition_dict: LgliEdition = {
                 **edition, # originally: **edition.to_dict()
                 'issue_series_title': edition['series']['title'] if edition['series'] else '',
                 'issue_series_publisher': edition['series']['publisher'] if edition['series'] else '',
@@ -2613,7 +2644,7 @@ def get_lgli_file_dicts(session, key, values):
 
             edition_dict['edition_type_full'] = allthethings.utils.LGLI_EDITION_TYPE_MAPPING.get(edition_dict['type'], '')
 
-            edition_dict_comments = {
+            edition_dict_comments: CommentsDict = {
                 **allthethings.utils.COMMON_DICT_COMMENTS,
                 "editions": ("before", ["Files can be associated with zero or more editions."
                                         "Sometimes it corresponds to a particular physical version of a book (similar to ISBN records, or 'editions' in Open Library), but it may also represent a chapter in a periodical (more specific than a single book), or a collection of multiple books (more general than a single book). However, in practice, in most cases files only have a single edition.",
@@ -2657,12 +2688,12 @@ def get_lgli_file_dicts(session, key, values):
         lgli_file_dict['file_unified_data']['stripped_description_best'] = lgli_file_dict['editions'][0]['stripped_description_normalized'] if len(lgli_file_dict['editions']) == 1 else ''
         lgli_file_dict['file_unified_data']['stripped_description_additional'] = [edition['stripped_description_normalized'] for edition in lgli_file_dict['editions']]
 
-        lgli_file_dict['file_unified_data']['comments_multiple'] = list(filter(len, [
-            ' -- '.join(filter(len, [*(lgli_file_dict.get('descriptions_mapped') or {}).get('descriptions_mapped.library', []), *lgli_file_dict.get('descriptions_mapped', {}).get('descriptions_mapped.library_issue', [])])),
+        lgli_file_dict['file_unified_data']['comments_multiple'] = [s for s in [
+            ' -- '.join([s for s in [*(lgli_file_dict.get('descriptions_mapped') or {}).get('descriptions_mapped.library', []), *lgli_file_dict.get('descriptions_mapped', {}).get('descriptions_mapped.library_issue', [])] if s]),
             *[(edition.get('editions_add_info') or '').strip() for edition in lgli_file_dict['editions']],
             *[(edition.get('commentary') or '').strip() for edition in lgli_file_dict['editions']],
             *[note.strip() for edition in lgli_file_dict['editions'] for note in (((lgli_file_dict or {}).get('descriptions_mapped') or {}).get('descriptions_mapped.notes') or [])],
-        ]))
+        ] if s]
 
         lgli_file_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([edition['language_codes'] for edition in lgli_file_dict['editions']])
 
@@ -2727,7 +2758,7 @@ def get_lgli_file_dicts(session, key, values):
         if lgli_file_dict['libgen_topic'] == 'c':
             lgli_file_dict['file_unified_data']['content_type_best'] = 'book_comic'
 
-        lgli_file_dict_comments = {
+        lgli_file_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a Libgen.li file record, augmented by Anna's Archive.",
                      "More details at https://annas-archive.li/datasets/lgli",
@@ -2744,7 +2775,7 @@ def get_lgli_file_dicts(session, key, values):
 
     return lgli_file_dicts
 
-def get_isbndb_dicts(session, key, canonical_isbn13s):
+def get_isbndb_dicts(session: Session, key: str, canonical_isbn13s: list[str]) -> list[IsbndbDict]:
     if key not in ['isbn13']:
         raise Exception(f"Unsupported get_isbndb_dicts key: {key}")
     if len(canonical_isbn13s) == 0:
@@ -2755,8 +2786,8 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
     cursor.execute('SELECT * FROM isbndb_isbns WHERE isbn13 IN %(canonical_isbn13s)s', { 'canonical_isbn13s': canonical_isbn13s })
     for row in cursor.fetchall():
         isbndb13_grouped[row['isbn13']].append(row)
-    isbndb10_grouped = collections.defaultdict(list)
-    isbn10s = list(filter(lambda x: x is not None, [isbnlib.to_isbn10(isbn13) for isbn13 in canonical_isbn13s]))
+    isbndb10_grouped = collections.defaultdict[str, list[MysqlIsbndbIsbns]](list)
+    isbn10s: list[str] = list(filter(lambda x: x is not None, [isbnlib.to_isbn10(isbn13) for isbn13 in canonical_isbn13s]))
     if len(isbn10s) > 0:
         cursor.execute('SELECT * FROM isbndb_isbns WHERE isbn10 IN %(isbn10s)s', { 'isbn10s': isbn10s })
         for row in cursor.fetchall():
@@ -2765,9 +2796,9 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
             if row['isbn13'][0:3] == '978':
                 isbndb10_grouped[row['isbn10']].append(row)
 
-    isbndb_dicts = []
+    isbndb_dicts: list[IsbndbDict] = []
     for canonical_isbn13 in canonical_isbn13s:
-        isbndb_dict = {
+        isbndb_dict: IsbndbDict = {
             "requested_func": "get_isbndb_dicts",
             "requested_key": key,
             "requested_value": canonical_isbn13,
@@ -2779,7 +2810,7 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
             "added_date_unified": { "date_isbndb_scrape": "2022-09-01" },
         }
 
-        isbndb_books = {}
+        isbndb_books: dict[str, Any] = {}
         if isbndb_dict['isbn10']:
             isbndb10_all = isbndb10_grouped[isbndb_dict['isbn10']]
             for isbndb10 in isbndb10_all:
@@ -2793,8 +2824,9 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
                 isbndb_books[key] = { **isbndb13, 'source_isbn': canonical_isbn13, 'matchtype': 'ISBN-13' }
 
         for isbndb_book in isbndb_books.values():
-            isbndb_book['json'] = orjson.loads(isbndb_book['json'])
-            isbndb_book['json']['subjects'] = isbndb_book['json'].get('subjects', None) or []
+            json_data: IsbndbBookJson = cast(IsbndbBookJson, orjson.loads(isbndb_book['json']))
+            json_data['subjects'] = json_data.get('subjects', None) or []
+            isbndb_book['json'] = json_data
 
         # There seem to be a bunch of ISBNdb books with only a language, which is not very useful.
         isbndb_dict['isbndb_inner'] = [isbndb_book for isbndb_book in isbndb_books.values() if len(isbndb_book['json'].get('title') or '') > 0 or len(isbndb_book['json'].get('title_long') or '') > 0 or len(isbndb_book['json'].get('authors') or []) > 0 or len(isbndb_book['json'].get('synopsis') or '') > 0 or len(isbndb_book['json'].get('overview') or '') > 0]
@@ -2816,7 +2848,7 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
             # There is often also isbndb_inner_dict['json']['image'], but sometimes images get added later, so we can make a guess ourselves.
             isbndb_inner_dict['cover_url_guess'] = f"https://images.isbndb.com/covers/{isbndb_inner_dict['isbn13'][-4:-2]}/{isbndb_inner_dict['isbn13'][-2:]}/{isbndb_inner_dict['isbn13']}.jpg"
 
-            isbndb_inner_comments = {
+            isbndb_inner_comments: CommentsDict = {
                 "edition_varia_normalized": ("after", ["Anna's Archive version of the 'edition', and 'date_published' fields; combining them into a single field for display and search."]),
                 "title_normalized": ("after", ["Anna's Archive version of the 'title', and 'title_long' fields; we take the longest of the two."]),
                 "json": ("before", ["Raw JSON straight from the ISBNdb API."]),
@@ -2854,7 +2886,7 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
         isbndb_dict['file_unified_data']['year_best'] = max(isbndb_dict['file_unified_data']['year_additional'] + [''], key=len)
         isbndb_dict['file_unified_data']['stripped_description_best'] = max(isbndb_dict['file_unified_data']['stripped_description_additional'] + [''], key=len)
 
-        isbndb_wrapper_comments = {
+        isbndb_wrapper_comments: CommentsDict = {
             "requested_func": ("before", ["Metadata from our ISBNdb collection, augmented by Anna's Archive.",
                                "More details at https://annas-archive.li/datasets",
                                allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
@@ -2864,7 +2896,7 @@ def get_isbndb_dicts(session, key, canonical_isbn13s):
 
     return isbndb_dicts
 
-def get_scihub_doi_dicts(session, key, values):
+def get_scihub_doi_dicts(session: Session, key: str, values: list[str]) -> list[ScihubDoiDict]:
     if key not in ['doi']:
         raise Exception(f"Unexpected 'key' in get_scihub_doi_dicts: '{key}'")
     if len(values) == 0:
@@ -2882,9 +2914,9 @@ def get_scihub_doi_dicts(session, key, values):
         traceback.print_tb(err.__traceback__)
         return []
 
-    scihub_doi_dicts = []
+    scihub_doi_dicts: list[ScihubDoiDict] = []
     for scihub_doi in scihub_dois:
-        scihub_doi_dict = {
+        scihub_doi_dict: ScihubDoiDict = {
             "requested_func": "get_scihub_doi_dicts",
             "requested_key": key,
             "requested_value": scihub_doi['doi'],
@@ -2896,7 +2928,7 @@ def get_scihub_doi_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('scihub', f"{scihub_doi['doi'].lower().strip()}.pdf"))
         scihub_doi_dict["file_unified_data"]["content_type_best"] = 'journal_article'
         allthethings.utils.add_identifier_unified(scihub_doi_dict['file_unified_data'], "doi", scihub_doi_dict["doi"].lower())
-        scihub_doi_dict_comments = {
+        scihub_doi_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a file from Sci-Hub's dois-2022-02-12.7z dataset.",
                               "More details at https://annas-archive.li/datasets/scihub",
@@ -2906,7 +2938,7 @@ def get_scihub_doi_dicts(session, key, values):
         scihub_doi_dicts.append(add_comments_to_dict(scihub_doi_dict, scihub_doi_dict_comments))
     return scihub_doi_dicts
 
-def oclc_get_authors_from_contributors(contributors):
+def oclc_get_authors_from_contributors(contributors: list[dict[str, Any]]) -> str:
     has_primary = any(contributor['isPrimary'] for contributor in contributors)
     has_author_relator = any('aut' in (contributor.get('relatorCodes') or []) for contributor in contributors)
     authors = []
@@ -2921,23 +2953,23 @@ def oclc_get_authors_from_contributors(contributors):
         else:
             author = [((contributor.get('firstName') or {}).get('text') or ''), ((contributor.get('secondName') or {}).get('text') or '')]
 
-        author_full = ' '.join(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in author]))
+        author_full = ' '.join([s for s in [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in author] if s])
         if len(author_full) > 0:
             authors.append(author_full)
     return "; ".join(authors)
 
-def oclc_get_authors_from_authors(authors):
+def oclc_get_authors_from_authors(authors: list[dict[str, Any]]) -> str:
     contributors = []
     for author in authors:
         contributors.append({
             'firstName': {'text': (author['firstNameObject'].get('data') or '')},
-            'secondName': {'text': ', '.join(filter(len, [(author['lastNameObject'].get('data') or ''), (author.get('notes') or '')]))},
+            'secondName': {'text': ', '.join([s for s in [(author['lastNameObject'].get('data') or ''), (author.get('notes') or '')] if s])},
             'isPrimary': author['primary'],
             'relatorCodes': [(relator.get('code') or '') for relator in (author.get('relatorList') or {'relators':[]})['relators']],
         })
     return oclc_get_authors_from_contributors(contributors)
 
-def oclc_string_good_enough_for_best(string, language_codes):
+def oclc_string_good_enough_for_best(string: str, language_codes: list[str]) -> bool:
     string = string.strip()
     if len(string) < 6:
         return False
@@ -2945,13 +2977,14 @@ def oclc_string_good_enough_for_best(string, language_codes):
         return False
     return True
 
-def get_oclc_dicts(session, key, values):
+def get_oclc_dicts(session: Session, key: str, values: list[str]) -> list[OclcDict]:
     if len(values) == 0:
         return []
     if key != 'oclc':
         raise Exception(f"Unexpected 'key' in get_oclc_dicts: '{key}'")
 
     rows = []
+    cursor = allthethings.utils.get_cursor_ping(session)
     for values_chunk in more_itertools.chunked(values, 40):
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -2959,23 +2992,26 @@ def get_oclc_dicts(session, key, values):
         rows += list(cursor.fetchall())
 
     worldcat_oclc_ids = []
-    worldcat_offsets_and_lengths = []
+    worldcat_offsets_and_lengths: list[tuple[int, int]] = []
     for row in sorted(rows, key=lambda r: r['byte_offset']):
         worldcat_oclc_ids.append(str(int(row['primary_id'])))
         worldcat_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
+
+    if len(worldcat_offsets_and_lengths) == 0:
+        return []
 
     aac_records_by_oclc_id = collections.defaultdict(list)
     for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'worldcat', worldcat_offsets_and_lengths)):
         aac_records_by_oclc_id[str(worldcat_oclc_ids[index])].append(orjson.loads(line_bytes))
 
-    oclc_dicts = []
+    oclc_dicts: list[OclcDict] = []
     for oclc_id, aac_records_unsorted in aac_records_by_oclc_id.items():
         # From https://annas-archive.org/datasets/oclc: "The from_filenames format for search_holdings_summary_all_editions now contains a chronological index number, making it look like this: search_holdings_summary_all_editions/65/index/8. This index is globally unique, and is helpful in deduplicating records for the same oclc_id. Chronologically later records (with a higher index) should be preferred (we corrected a bunch of records that had suspiciously different data between the counts and holdings by re-scraping both)."
         # We use this sorting here.
         natsort_key = natsort.natsort_keygen()
         aac_records = sorted(aac_records_unsorted, key=lambda aac_record: ([natsort_key(filename) for filename in aac_record['metadata'].get('from_filenames') or []], aac_record['aacid']))
 
-        oclc_dict = {
+        oclc_dict: OclcDict = {
             "requested_func": "get_oclc_dicts",
             "requested_key": key,
             "requested_value": oclc_id,
@@ -3126,21 +3162,21 @@ def get_oclc_dicts(session, key, values):
                 raise Exception(f"Unexpected aac_metadata.type: {aac_metadata['type']=} {aac_record=}")
 
         oclc_dict["file_unified_data"] = allthethings.utils.make_file_unified_data()
-        oclc_dict["file_unified_data"]["title_additional"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["title_additional"]])))
-        oclc_dict["file_unified_data"]["author_additional"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["author_additional"]])))
-        oclc_dict["file_unified_data"]["publisher_additional"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["publisher_additional"]])))
-        oclc_dict["aa_oclc_derived"]["edition_multiple"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["edition_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["place_multiple"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["place_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["date_multiple"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["date_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["series_multiple"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["series_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["volume_multiple"] = list(dict.fromkeys(filter(len, [re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["volume_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["description_multiple"] = list(dict.fromkeys(filter(len, oclc_dict["aa_oclc_derived"]["description_multiple"])))
-        oclc_dict["aa_oclc_derived"]["languages_multiple"] = list(dict.fromkeys(filter(len, oclc_dict["aa_oclc_derived"]["languages_multiple"])))
-        oclc_dict["aa_oclc_derived"]["isbn_multiple"] = list(dict.fromkeys(filter(len, oclc_dict["aa_oclc_derived"]["isbn_multiple"])))
-        oclc_dict["aa_oclc_derived"]["issn_multiple"] = list(dict.fromkeys(filter(len, oclc_dict["aa_oclc_derived"]["issn_multiple"])))
-        oclc_dict["aa_oclc_derived"]["doi_multiple"] = list(dict.fromkeys(filter(len, oclc_dict["aa_oclc_derived"]["doi_multiple"])))
-        oclc_dict["aa_oclc_derived"]["general_format_multiple"] = list(dict.fromkeys(filter(len, [s.lower() for s in oclc_dict["aa_oclc_derived"]["general_format_multiple"]])))
-        oclc_dict["aa_oclc_derived"]["specific_format_multiple"] = list(dict.fromkeys(filter(len, [s.lower() for s in oclc_dict["aa_oclc_derived"]["specific_format_multiple"]])))
+        oclc_dict["file_unified_data"]["title_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["title_additional"]]) if s]
+        oclc_dict["file_unified_data"]["author_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["author_additional"]]) if s]
+        oclc_dict["file_unified_data"]["publisher_additional"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["publisher_additional"]]) if s]
+        oclc_dict["aa_oclc_derived"]["edition_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["edition_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["place_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["place_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["date_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["date_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["series_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["series_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["volume_multiple"] = [s for s in dict.fromkeys([re.sub(r'[ ]+', ' ', s.strip(' \n\t,.;[]')) for s in oclc_dict["aa_oclc_derived"]["volume_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["description_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["description_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["languages_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["languages_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["isbn_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["isbn_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["issn_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["issn_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["doi_multiple"] = [s for s in dict.fromkeys(oclc_dict["aa_oclc_derived"]["doi_multiple"]) if s]
+        oclc_dict["aa_oclc_derived"]["general_format_multiple"] = [s for s in dict.fromkeys([s.lower() for s in oclc_dict["aa_oclc_derived"]["general_format_multiple"]]) if s]
+        oclc_dict["aa_oclc_derived"]["specific_format_multiple"] = [s for s in dict.fromkeys([s.lower() for s in oclc_dict["aa_oclc_derived"]["specific_format_multiple"]]) if s]
 
         for s in oclc_dict["aa_oclc_derived"]["date_multiple"]:
             potential_year = re.search(r"(\d\d\d\d)", s)
@@ -3167,13 +3203,13 @@ def get_oclc_dicts(session, key, values):
         elif "msscr" in oclc_dict["aa_oclc_derived"]["general_format_multiple"]:
             oclc_dict["file_unified_data"]["content_type_best"] = 'musical_score'
 
-        edition_varia_normalized = ', '.join(list(dict.fromkeys(filter(len, [
+        edition_varia_normalized = ', '.join([s for s in dict.fromkeys([
             max(['', *oclc_dict["aa_oclc_derived"]["series_multiple"]], key=len),
             max(['', *oclc_dict["aa_oclc_derived"]["volume_multiple"]], key=len),
             max(['', *oclc_dict["aa_oclc_derived"]["edition_multiple"]], key=len),
             max(['', *oclc_dict["aa_oclc_derived"]["place_multiple"]], key=len),
             max(['', *oclc_dict["aa_oclc_derived"]["date_multiple"]], key=len),
-        ]))))
+        ]) if s])
         if edition_varia_normalized != '':
             oclc_dict["file_unified_data"]['edition_varia_additional'] = [edition_varia_normalized]
 
@@ -3243,7 +3279,7 @@ def get_oclc_dicts(session, key, values):
         oclc_dicts.append(oclc_dict)
     return oclc_dicts
 
-def get_aac_oclc_library_book_dicts(session, key, values):
+def get_aac_oclc_library_book_dicts(session: Session, key: str, values: list[str]) -> list[AacOclcLibraryBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -3272,9 +3308,9 @@ def get_aac_oclc_library_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_oclc_library_book_dicts = []
+    aac_oclc_library_book_dicts: list[AacOclcLibraryBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_oclc_library_book_dict = {
+        aac_oclc_library_book_dict: AacOclcLibraryBookDict = {
             "requested_func": "get_aac_oclc_library_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -3293,22 +3329,22 @@ def get_aac_oclc_library_book_dicts(session, key, values):
 
         aac_oclc_library_book_dict['file_unified_data']['title_best'] = aac_record['metadata']['record'].get('institutionName') or ''
 
-        aac_oclc_library_book_dict['file_unified_data']['comments_multiple'].append('\n'.join(list(dict.fromkeys(filter(len, [
+        aac_oclc_library_book_dict['file_unified_data']['comments_multiple'].append('\n'.join([s for s in dict.fromkeys([
             aac_record['metadata']['record'].get('institutionName') or '',
             aac_record['metadata']['record'].get('alsoCalled') or '',
             aac_record['metadata']['record'].get('institutionType') or '',
-            ', '.join(list(dict.fromkeys(filter(len, [
+            ', '.join([s for s in dict.fromkeys([
                 aac_record['metadata']['record'].get('street1') or '',
                 aac_record['metadata']['record'].get('city') or '',
                 aac_record['metadata']['record'].get('state') or '',
                 aac_record['metadata']['record'].get('postalCode') or '',
                 aac_record['metadata']['record'].get('country') or '',
-            ])))),
-            ', '.join(list(dict.fromkeys(filter(len, [
+            ]) if s]),
+            ', '.join([s for s in dict.fromkeys([
                 str(aac_record['metadata']['record'].get('latitude') or ''),
                 str(aac_record['metadata']['record'].get('longitude') or ''),
-            ])))),
-        ])))))
+            ]) if s]),
+        ]) if s]))
         
         aac_oclc_library_book_dict['file_unified_data']['content_type_best'] = 'other'
         
@@ -3317,7 +3353,7 @@ def get_aac_oclc_library_book_dicts(session, key, values):
     return aac_oclc_library_book_dicts
 
 
-def duxiu_get_filename_decoded(aac_record):
+def duxiu_get_filename_decoded(aac_record: AacRecord) -> str:
     if "filename_decoded" in aac_record["metadata"]["record"]:
         return aac_record["metadata"]["record"]["filename_decoded"]
     else:
@@ -3327,7 +3363,7 @@ def duxiu_get_filename_decoded(aac_record):
         else:
             return decoded
 
-def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path):
+def get_duxiu_dicts(session: Session, key: str, values: list[str], include_deep_transitive_md5s_size_path: bool) -> list[DuxiuDict]:
     if len(values) == 0:
         return []
     if key not in ['duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'md5', 'filename_decoded_basename']:
@@ -3354,11 +3390,11 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         traceback.print_tb(err.__traceback__)
         return []
 
-    top_level_records = []
-    duxiu_records_indexes = []
-    duxiu_records_offsets_and_lengths = []
-    duxiu_files_indexes = []
-    duxiu_files_offsets_and_lengths = []
+    top_level_records: list[list[AacRecord | None]] = []
+    duxiu_records_indexes: list[int] = []
+    duxiu_records_offsets_and_lengths: list[tuple[int, int]] = []
+    duxiu_files_indexes: list[int] = []
+    duxiu_files_offsets_and_lengths: list[tuple[int, int]] = []
     for row_index, row in enumerate(list(cursor.fetchall())):
         duxiu_records_indexes.append(row_index)
         duxiu_records_offsets_and_lengths.append((row['byte_offset'], row['byte_length']))
@@ -3368,15 +3404,19 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         top_level_records.append([{ "primary_id": row['primary_id'] }, None])
 
     for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'duxiu_records', duxiu_records_offsets_and_lengths)):
-        top_level_records[duxiu_records_indexes[index]][0]["aac"] = orjson.loads(line_bytes)
+        record = top_level_records[duxiu_records_indexes[index]][0]
+        assert record is not None
+        record["aac"] = orjson.loads(line_bytes)
     for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, 'duxiu_files', duxiu_files_offsets_and_lengths)):
         top_level_records[duxiu_files_indexes[index]][1] = { "aac": orjson.loads(line_bytes) }
 
     for duxiu_record_dict, duxiu_file_dict in top_level_records:
-        new_aac_record = {
+        assert duxiu_record_dict is not None
+        assert "aac" in duxiu_record_dict
+        new_aac_record: AacRecord = cast(AacRecord, {
             **duxiu_record_dict["aac"],
             "primary_id": duxiu_record_dict["primary_id"],
-        }
+        })
         if duxiu_file_dict is not None:
             new_aac_record["generated_file_aacid"] = duxiu_file_dict["aac"]["aacid"]
             new_aac_record["generated_file_data_folder"] = duxiu_file_dict["aac"]["data_folder"]
@@ -3462,7 +3502,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                                 **aac_record
                             }
 
-    duxiu_dicts = []
+    duxiu_dicts: list[DuxiuDict] = []
     for primary_id, aac_records in aac_records_by_primary_id.items():
         # print(f"{primary_id=}, {aac_records=}")
 
@@ -3478,14 +3518,13 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
             requested_value = primary_id
         else:
             raise Exception(f"Unexpected 'key' in get_duxiu_dicts: '{key}'")
-
-        duxiu_dict = {
+        duxiu_dict: DuxiuDict = {
             "requested_func": "get_duxiu_dicts",
             "requested_key": key,
             "requested_value": requested_value,
             "canonical_record_url": "TODO:ALL_META_RECORDS",
             "debug_url": f"/db/source_record/get_duxiu_dicts/{key}/{requested_value}.json.html",
-            key: requested_value,
+            cast(Literal["md5"], key): requested_value, # union literal typed dict key not supported
         }
 
         duxiu_dict['duxiu_file'] = None
@@ -3580,7 +3619,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                         elif identifier['type'] in ['unknown', 'unknow']:
                             pass
                         else:
-                            raise Exception(f"Unknown type of duxiu 512w_final_csv isbn_type {identifier_type=}")
+                            raise Exception(f"Unknown type of duxiu 512w_final_csv isbn_type {identifier['type']=}")
             elif aac_record['metadata']['type'] == 'dx_20240122__remote_files':
                 # Too many cases of CADAL SSNO being marked as Duxiu SSID.
                 if key in ['duxiu_ssid', 'cadal_ssno']:
@@ -4154,20 +4193,21 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 allthethings.utils.add_identifier_unified(duxiu_dict['file_unified_data'], 'twlibrary', filepath.rsplit('/', 1)[-1].split('·', 1)[0])
 
         # We know this collection is mostly Chinese language, so mark as Chinese if any of these (lightweight) tests pass.
-        if 'isbn13' in duxiu_dict['file_unified_data']['identifiers_unified']:
-            isbnlib_info = isbnlib.info(duxiu_dict['file_unified_data']['identifiers_unified']['isbn13'][0])
+        identifiers_unified = duxiu_dict['file_unified_data']['identifiers_unified']
+        if 'isbn13' in identifiers_unified:
+            isbnlib_info = isbnlib.info(identifiers_unified['isbn13'][0])
             if 'china' in isbnlib_info.lower():
                 duxiu_dict['file_unified_data']['language_codes'] = ['zh']
         else: # If there is an isbn13 and it's not from China, then there's a good chance it's a foreign work, so don't do the language detect in that case.
             language_detect_string = " ".join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['title_additional'] + duxiu_dict['aa_duxiu_derived']['author_additional'] + duxiu_dict['aa_duxiu_derived']['publisher_additional'])))
-            langdetect_response = {}
+            langdetect_response: LangDetectResponse = {}
             try:
-                langdetect_response = fast_langdetect.detect(language_detect_string)
+                langdetect_response = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string))
             except Exception:
                 pass
             duxiu_dict['aa_duxiu_derived']['debug_language_codes'] = { 'langdetect_response': langdetect_response }
 
-            if langdetect_response['lang'] in ['zh', 'ja', 'ko'] and langdetect_response['score'] > 0.5: # Somewhat arbitrary cutoff for any CJK lang.
+            if langdetect_response.get('lang') in ['zh', 'ja', 'ko'] and cast(float, langdetect_response.get('score', 0)) > 0.5: # Somewhat arbitrary cutoff for any CJK lang.
                 duxiu_dict['file_unified_data']['language_codes'] = ['zh']
 
         duxiu_dict['file_unified_data']['title_best'] = next(iter(duxiu_dict['aa_duxiu_derived']['title_additional']), '')
@@ -4180,16 +4220,16 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         duxiu_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys(duxiu_dict['aa_duxiu_derived']['description_cumulative']))))
         _sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(duxiu_dict['aa_duxiu_derived']['source_multiple']))
         related_files_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode([" — ".join([f"{key}:{related_file[key]}" for key in ["filepath", "md5", "filesize"] if related_file[key] is not None]) for related_file in duxiu_dict['aa_duxiu_derived']['related_files']]))
-        duxiu_dict['file_unified_data']['comments_multiple'] = list(dict.fromkeys(filter(len, duxiu_dict['aa_duxiu_derived']['comments_cumulative'] + [
+        duxiu_dict['file_unified_data']['comments_multiple'] = [s for s in dict.fromkeys(duxiu_dict['aa_duxiu_derived']['comments_cumulative'] + [
             # TODO: pass through comments metadata in a structured way so we can add proper translations.
             # For now remove sources, it's not useful enough and it's still in the JSON.
             # f"sources:\n{sources_joined}" if sources_joined != "" else "",
             f"related_files:\n{related_files_joined}" if related_files_joined != "" else "",
-        ])))
-        duxiu_dict['file_unified_data']['edition_varia_best'] = ', '.join(list(dict.fromkeys(filter(len, [
+        ]) if s]
+        duxiu_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             next(iter(duxiu_dict['aa_duxiu_derived']['series_multiple']), ''),
             next(iter(duxiu_dict['aa_duxiu_derived']['year_multiple']), ''),
-        ]))))
+        ]) if s])
         for filesize in duxiu_dict['aa_duxiu_derived']['filesize_additional']:
             if filesize != 0:
                 allthethings.utils.add_classification_unified(duxiu_dict['file_unified_data'], 'filesize_bytes', filesize)
@@ -4204,7 +4244,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
                 raise Exception(f"Unknown duxiu_problem_type: {duxiu_problem_info=}")
 
 
-        duxiu_dict_derived_comments = {
+        duxiu_dict_derived_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "source_multiple": ("before", ["Sources of the metadata."]),
             "md5_multiple": ("before", ["Includes both our generated MD5, and the original file MD5."]),
@@ -4221,7 +4261,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
         }
         duxiu_dict['aa_duxiu_derived'] = add_comments_to_dict(duxiu_dict['aa_duxiu_derived'], duxiu_dict_derived_comments)
 
-        duxiu_dict_comments = {
+        duxiu_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a DuXiu/related metadata record.",
                                 "More details at https://annas-archive.li/datasets/duxiu",
@@ -4245,7 +4285,7 @@ def get_duxiu_dicts(session, key, values, include_deep_transitive_md5s_size_path
 
     return duxiu_dicts
 
-def upload_book_exiftool_append(newlist, record, fieldname, transformation=lambda s: s):
+def upload_book_exiftool_append(newlist: list[str], record: AacRecord, fieldname: str, transformation: Callable[[str], str] = lambda s: s) -> None:
     field = (record['metadata'].get('exiftool_output') or {}).get(fieldname)
     if field is None:
         pass
@@ -4262,20 +4302,20 @@ def upload_book_exiftool_append(newlist, record, fieldname, transformation=lambd
     else:
         raise Exception(f"Unexpected field in upload_book_exiftool_append: {record=} {fieldname=} {field=}")
 
-def opf_extract_text(field):
+def opf_extract_text(field: Any) -> list[str]:
     if type(field) is str:
         return [field]
     elif type(field) is dict:
         return [field['#text']]
     elif type(field) is list:
-        output = []
+        output: list[str] = []
         for item in field:
             output += opf_extract_text(item)
         return output
     else:
         raise Exception(f"Unexpected field in opf_extract_text: {field=}")
 
-def get_aac_upload_book_dicts(session, key, values):
+def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> list[AacUploadBookDict]:
     if len(values) == 0:
         return []
     if key == 'md5':
@@ -4283,7 +4323,7 @@ def get_aac_upload_book_dicts(session, key, values):
     else:
         raise Exception(f"Unexpected 'key' in get_aac_upload_book_dicts: '{key}'")
 
-    aac_upload_book_dicts_raw = []
+    aac_upload_book_dicts_raw: list[AacUploadBookDictRaw] = []
     try:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -4353,9 +4393,9 @@ def get_aac_upload_book_dicts(session, key, values):
             book_md5 = opf_path_md5s_to_book_md5[filepath_raw_md5]
             metadata_opf_upload_records_by_book_md5[book_md5].append(record)
 
-    aac_upload_book_dicts = []
+    aac_upload_book_dicts: list[AacUploadBookDict] = []
     for aac_upload_book_dict_raw in aac_upload_book_dicts_raw:
-        aac_upload_book_dict = {
+        aac_upload_book_dict: AacUploadBookDict = {
             "requested_func": "get_aac_upload_book_dicts",
             "requested_key": key,
             "requested_value": aac_upload_book_dict_raw['md5'],
@@ -4587,11 +4627,11 @@ def get_aac_upload_book_dicts(session, key, values):
         aac_upload_book_dict['file_unified_data']['stripped_description_best'] = strip_description('\n\n'.join(list(dict.fromkeys([descr for descr in aac_upload_book_dict['aa_upload_derived']['description_cumulative'] if 'Traceback (most recent call last)' not in descr]))))
         sources_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(aac_upload_book_dict['aa_upload_derived']['source_multiple']))
         producers_joined = '\n'.join(sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(aac_upload_book_dict['aa_upload_derived']['producer_multiple']))
-        aac_upload_book_dict['file_unified_data']['comments_multiple'] = list(dict.fromkeys(filter(len, aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] + [
+        aac_upload_book_dict['file_unified_data']['comments_multiple'] = [s for s in dict.fromkeys(aac_upload_book_dict['aa_upload_derived']['comments_cumulative'] + [
             # TODO: pass through comments metadata in a structured way so we can add proper translations.
             f"sources:\n{sources_joined}" if sources_joined != "" else "",
             f"producers:\n{producers_joined}" if producers_joined != "" else "",
-        ])))
+        ]) if s]
 
         for ocaid in allthethings.utils.extract_ia_archive_org_from_string(aac_upload_book_dict['file_unified_data']['stripped_description_best']):
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'ocaid', ocaid)
@@ -4621,7 +4661,7 @@ def get_aac_upload_book_dicts(session, key, values):
         for filename in aac_upload_book_dict['aa_upload_derived']['original_filename_multiple']:
             allthethings.utils.add_identifier_unified(aac_upload_book_dict['file_unified_data'], 'filepath', filename.encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('filepath:')-10].decode(errors='replace'))
 
-        aac_upload_dict_comments = {
+        aac_upload_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
             "requested_func": ("before", ["This is a record of a file uploaded directly to Anna's Archive",
                                 "Generated in `get_aac_upload_book_dicts`",
@@ -4635,7 +4675,7 @@ def get_aac_upload_book_dicts(session, key, values):
 
     return aac_upload_book_dicts
 
-def get_aac_magzdb_book_dicts(session, key, values):
+def get_aac_magzdb_book_dicts(session: Session, key: str, values: list[str]) -> list[AacMagzdbBookDict]:
     if len(values) == 0:
         return []
 
@@ -4682,11 +4722,11 @@ def get_aac_magzdb_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         publication_aac_records_by_id[aac_record['metadata']['record']['id']] = aac_record
 
-    aac_magzdb_book_dicts = []
+    aac_magzdb_book_dicts: list[AacMagzdbBookDict] = []
     for requested_value, aac_record in aac_records_by_requested_value.items():
         publication_aac_record = publication_aac_records_by_id[aac_record['metadata']['record']['publicationId']]
 
-        aac_magzdb_book_dict = {
+        aac_magzdb_book_dict: AacMagzdbBookDict = {
             "requested_func": "get_aac_magzdb_book_dicts",
             "requested_key": key,
             "requested_value": requested_value,
@@ -4778,7 +4818,7 @@ def get_aac_magzdb_book_dicts(session, key, values):
         aac_magzdb_book_dicts.append(aac_magzdb_book_dict)
     return aac_magzdb_book_dicts
 
-def get_nexusstc_ids(ids, key):
+def get_nexusstc_ids(ids: dict[str, Any], key: str) -> list[str]:
     if type(ids) is not dict:
         raise Exception(f"Unexpected {ids=}")
     if key not in ids:
@@ -4791,7 +4831,7 @@ def get_nexusstc_ids(ids, key):
         return [str(ids[key])]
     raise Exception(f"Unexpected {key=} in {ids=}")
 
-def get_aac_nexusstc_book_dicts(session, key, values):
+def get_aac_nexusstc_book_dicts(session: Session, key: str, values: list[str]) -> list[AacNexusstcBookDict]:
     if len(values) == 0:
         return []
 
@@ -4827,9 +4867,9 @@ def get_aac_nexusstc_book_dicts(session, key, values):
             raise Exception(f"Invalid JSON in get_aac_nexusstc_book_dicts: {line_bytes=}")
         aac_records_by_requested_value[requested_values[index]] = aac_record
 
-    aac_nexusstc_book_dicts = []
+    aac_nexusstc_book_dicts: list[AacNexusstcBookDict] = []
     for requested_value, aac_record in aac_records_by_requested_value.items():
-        aac_nexusstc_book_dict = {
+        aac_nexusstc_book_dict: AacNexusstcBookDict = {
             "requested_func": "get_aac_nexusstc_book_dicts",
             "requested_key": key,
             "requested_value": requested_value,
@@ -5110,7 +5150,7 @@ def get_aac_nexusstc_book_dicts(session, key, values):
         aac_nexusstc_book_dicts.append(aac_nexusstc_book_dict)
     return aac_nexusstc_book_dicts
 
-def get_aac_edsebk_book_dicts(session, key, values):
+def get_aac_edsebk_book_dicts(session: Session, key: str, values: list[str]) -> list[AacEdsebkBookDict]:
     if len(values) == 0:
         return []
 
@@ -5141,9 +5181,9 @@ def get_aac_edsebk_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_edsebk_book_dicts = []
+    aac_edsebk_book_dicts: list[AacEdsebkBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_edsebk_book_dict = {
+        aac_edsebk_book_dict: AacEdsebkBookDict = {
             "requested_func": "get_aac_edsebk_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5210,7 +5250,7 @@ def get_aac_edsebk_book_dicts(session, key, values):
         aac_edsebk_book_dicts.append(aac_edsebk_book_dict)
     return aac_edsebk_book_dicts
 
-def get_aac_cerlalc_book_dicts(session, key, values):
+def get_aac_cerlalc_book_dicts(session: Session, key: str, values: list[str]) -> list[AacCerlalcBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5239,9 +5279,9 @@ def get_aac_cerlalc_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_cerlalc_book_dicts = []
+    aac_cerlalc_book_dicts: list[AacCerlalcBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_cerlalc_book_dict = {
+        aac_cerlalc_book_dict: AacCerlalcBookDict = {
             "requested_func": "get_aac_cerlalc_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5336,7 +5376,7 @@ def get_aac_cerlalc_book_dicts(session, key, values):
     return aac_cerlalc_book_dicts
 
 
-def get_aac_czech_oo42hcks_book_dicts(session, key, values):
+def get_aac_czech_oo42hcks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacCzechOo42hcksBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5367,9 +5407,9 @@ def get_aac_czech_oo42hcks_book_dicts(session, key, values):
         aac_records_by_primary_id[primary_ids[index]] = aac_record
         line_bytes_by_primary_id[primary_ids[index]] = line_bytes
 
-    aac_czech_oo42hcks_book_dicts = []
+    aac_czech_oo42hcks_book_dicts: list[AacCzechOo42hcksBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_czech_oo42hcks_book_dict = {
+        aac_czech_oo42hcks_book_dict: AacCzechOo42hcksBookDict = {
             "requested_func": "get_aac_czech_oo42hcks_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5505,7 +5545,7 @@ def get_aac_czech_oo42hcks_book_dicts(session, key, values):
     return aac_czech_oo42hcks_book_dicts
 
 
-def get_aac_gbooks_book_dicts(session, key, values):
+def get_aac_gbooks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacGbooksBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5534,9 +5574,9 @@ def get_aac_gbooks_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_gbooks_book_dicts = []
+    aac_gbooks_book_dicts: list[AacGbooksBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_gbooks_book_dict = {
+        aac_gbooks_book_dict: AacGbooksBookDict = {
             "requested_func": "get_aac_gbooks_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5608,7 +5648,7 @@ def get_aac_gbooks_book_dicts(session, key, values):
     return aac_gbooks_book_dicts
 
 
-def get_aac_goodreads_book_dicts(session, key, values):
+def get_aac_goodreads_book_dicts(session: Session, key: str, values: list[str]) -> list[AacGoodreadsBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5637,9 +5677,9 @@ def get_aac_goodreads_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_goodreads_book_dicts = []
+    aac_goodreads_book_dicts: list[AacGoodreadsBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_goodreads_book_dict = {
+        aac_goodreads_book_dict: AacGoodreadsBookDict = {
             "requested_func": "get_aac_goodreads_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5678,7 +5718,7 @@ def get_aac_goodreads_book_dicts(session, key, values):
         authors = (record['GoodreadsResponse']['book'].get('authors') or {}).get('author') or []
         if type(authors) in [dict, str]:
             authors = [authors]
-        aac_goodreads_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() if type(author) is str else author['name'].strip() for author in authors if type(author) is str or author['name'] is not None])
+        aac_goodreads_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() if type(author) is str else cast(Any, author)['name'].strip() for author in authors if type(author) is str or cast(Any, author)['name'] is not None])
         
         aac_goodreads_book_dict['file_unified_data']['language_codes'] = get_bcp47_lang_codes(record['GoodreadsResponse']['book'].get('language_code') or '')
 
@@ -5704,7 +5744,7 @@ def get_aac_goodreads_book_dicts(session, key, values):
     return aac_goodreads_book_dicts
 
 
-def get_aac_isbngrp_book_dicts(session, key, values):
+def get_aac_isbngrp_book_dicts(session: Session, key: str, values: list[str]) -> list[AacIsbngrpBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5733,9 +5773,9 @@ def get_aac_isbngrp_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_isbngrp_book_dicts = []
+    aac_isbngrp_book_dicts: list[AacIsbngrpBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_isbngrp_book_dict = {
+        aac_isbngrp_book_dict: AacIsbngrpBookDict = {
             "requested_func": "get_aac_isbngrp_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5774,7 +5814,7 @@ def get_aac_isbngrp_book_dicts(session, key, values):
     return aac_isbngrp_book_dicts
 
 
-def get_aac_libby_book_dicts(session, key, values):
+def get_aac_libby_book_dicts(session: Session, key: str, values: list[str]) -> list[AacLibbyBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5803,9 +5843,9 @@ def get_aac_libby_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_libby_book_dicts = []
+    aac_libby_book_dicts: list[AacLibbyBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_libby_book_dict = {
+        aac_libby_book_dict: AacLibbyBookDict = {
             "requested_func": "get_aac_libby_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -5886,10 +5926,10 @@ def get_aac_libby_book_dicts(session, key, values):
         aac_libby_book_dicts.append(aac_libby_book_dict)
     return aac_libby_book_dicts
 
-def marc_parse_into_file_unified_data(json):
+def marc_parse_into_file_unified_data(json: dict[str, Any]) -> tuple[FileUnifiedData, OlBookDict]:
     marc_json = allthethings.marc.marc_json.MarcJson(json)
-    openlib_edition = allthethings.openlibrary_marc.parse.read_edition(marc_json)
-    ol_book_dict = {
+    openlib_edition = cast(OlJsonFull, allthethings.openlibrary_marc.parse.read_edition(marc_json))
+    ol_book_dict: OlBookDict = {
         'edition': { 
             'json': {
                 **openlib_edition,
@@ -5940,7 +5980,7 @@ def marc_parse_into_file_unified_data(json):
 
     return file_unified_data, ol_book_dict
 
-def get_aac_rgb_book_dicts(session, key, values):
+def get_aac_rgb_book_dicts(session: Session, key: str, values: list[str]) -> list[AacRgbBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -5969,16 +6009,15 @@ def get_aac_rgb_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_rgb_book_dicts = []
+    aac_rgb_book_dicts: list[AacRgbBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_rgb_book_dict = {
+        aac_rgb_book_dict: AacRgbBookDict = {
             "requested_func": "get_aac_rgb_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
             "canonical_record_url": f"/rgb/{primary_id}",
             "debug_url": f"/db/source_record/get_aac_rgb_book_dicts/{key}/{primary_id}.json.html",
             "rgb_id": primary_id,
-            "file_unified_data": None,
             "ol_book_dict": None,
             "aac_record": aac_record,
         }
@@ -5993,6 +6032,8 @@ def get_aac_rgb_book_dicts(session, key, values):
         allthethings.utils.add_identifier_unified(aac_rgb_book_dict['file_unified_data'], 'rgb', primary_id)
 
         for item in (aac_rgb_book_dict['ol_book_dict']['edition']['json'].get('subjects') or []):
+            if item is None or not isinstance(item, str):
+                continue
             for subitem in item.split('--'):
                 allthethings.utils.add_classification_unified(aac_rgb_book_dict['file_unified_data'], 'rgb_subject', subitem.strip().encode()[0:allthethings.utils.AARECORDS_CODES_CODE_LENGTH-len('rgb_subject:')-5].decode(errors='replace'))
 
@@ -6000,7 +6041,7 @@ def get_aac_rgb_book_dicts(session, key, values):
     return aac_rgb_book_dicts
 
 
-def get_aac_trantor_book_dicts(session, key, values):
+def get_aac_trantor_book_dicts(session: Session, key: str, values: list[str]) -> list[AacTrantorBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6029,9 +6070,9 @@ def get_aac_trantor_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_trantor_book_dicts = []
+    aac_trantor_book_dicts: list[AacTrantorBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_trantor_book_dict = {
+        aac_trantor_book_dict: AacTrantorBookDict = {
             "requested_func": "get_aac_trantor_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6071,7 +6112,7 @@ def get_aac_trantor_book_dicts(session, key, values):
         aac_trantor_book_dicts.append(aac_trantor_book_dict)
     return aac_trantor_book_dicts
 
-def get_aac_airitibooks_book_dicts(session, key, values):
+def get_aac_airitibooks_book_dicts(session: Session, key: str, values: list[str]) -> list[AacAiritibooksBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6100,9 +6141,9 @@ def get_aac_airitibooks_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_airitibooks_book_dicts = []
+    aac_airitibooks_book_dicts: list[AacAiritibooksBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_airitibooks_book_dict = {
+        aac_airitibooks_book_dict: AacAiritibooksBookDict = {
             "requested_func": "get_aac_airitibooks_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6150,7 +6191,7 @@ def get_aac_airitibooks_book_dicts(session, key, values):
         aac_airitibooks_book_dicts.append(aac_airitibooks_book_dict)
     return aac_airitibooks_book_dicts
 
-def get_aac_bloomsbury_book_dicts(session, key, values):
+def get_aac_bloomsbury_book_dicts(session: Session, key: str, values: list[str]) -> list[AacBloomsburyBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6179,9 +6220,9 @@ def get_aac_bloomsbury_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_bloomsbury_book_dicts = []
+    aac_bloomsbury_book_dicts: list[AacBloomsburyBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_bloomsbury_book_dict = {
+        aac_bloomsbury_book_dict: AacBloomsburyBookDict = {
             "requested_func": "get_aac_bloomsbury_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6232,7 +6273,7 @@ def get_aac_bloomsbury_book_dicts(session, key, values):
         aac_bloomsbury_book_dicts.append(aac_bloomsbury_book_dict)
     return aac_bloomsbury_book_dicts
 
-def get_aac_chinese_architecture_book_dicts(session, key, values):
+def get_aac_chinese_architecture_book_dicts(session: Session, key: str, values: list[str]) -> list[AacChineseArchitectureBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6261,9 +6302,9 @@ def get_aac_chinese_architecture_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_chinese_architecture_book_dicts = []
+    aac_chinese_architecture_book_dicts: list[AacChineseArchitectureBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_chinese_architecture_book_dict = {
+        aac_chinese_architecture_book_dict: AacChineseArchitectureBookDict = {
             "requested_func": "get_aac_chinese_architecture_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6300,7 +6341,7 @@ def get_aac_chinese_architecture_book_dicts(session, key, values):
         aac_chinese_architecture_book_dicts.append(aac_chinese_architecture_book_dict)
     return aac_chinese_architecture_book_dicts
 
-def get_aac_hentai_book_dicts(session, key, values):
+def get_aac_hentai_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHentaiBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6329,9 +6370,9 @@ def get_aac_hentai_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_hentai_book_dicts = []
+    aac_hentai_book_dicts: list[AacHentaiBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_hentai_book_dict = {
+        aac_hentai_book_dict: AacHentaiBookDict = {
             "requested_func": "get_aac_hentai_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6579,7 +6620,7 @@ KULTURPASS_LANGUAGE_MAPPING = {
     'zweisprachig': ''
 }
 
-def get_aac_kulturpass_book_dicts(session, key, values):
+def get_aac_kulturpass_book_dicts(session: Session, key: str, values: list[str]) -> list[AacKulturpassBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6608,9 +6649,9 @@ def get_aac_kulturpass_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_kulturpass_book_dicts = []
+    aac_kulturpass_book_dicts: list[AacKulturpassBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_kulturpass_book_dict = {
+        aac_kulturpass_book_dict: AacKulturpassBookDict = {
             "requested_func": "get_aac_kulturpass_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6655,7 +6696,7 @@ def get_aac_kulturpass_book_dicts(session, key, values):
     return aac_kulturpass_book_dicts
 
 
-def get_aac_hathi_book_dicts(session, key, values):
+def get_aac_hathi_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHathiBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6701,7 +6742,7 @@ def get_aac_hathi_book_dicts(session, key, values):
         if key == 'md5':
             aac_file = aac_files_by_requested_value[requested_value]
 
-        aac_hathi_book_dict = {
+        aac_hathi_book_dict: AacHathiBookDict = {
             "requested_func": "get_aac_hathi_book_dicts",
             "requested_key": key,
             "requested_value": requested_value,
@@ -6721,6 +6762,7 @@ def get_aac_hathi_book_dicts(session, key, values):
         aac_hathi_book_dict['file_unified_data']['cover_url_best'] = f"https://babel.hathitrust.org/cgi/imgsrv/cover?id={aac_record['metadata']['htid']};width=250"
 
         if key == 'md5':
+            assert aac_file is not None
             allthethings.utils.add_identifier_unified(aac_hathi_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('hathi', aac_file['metadata']['filepath']))
             aac_hathi_book_dict['file_unified_data']['extension_best'] = 'zip'
             aac_hathi_book_dict['file_unified_data']['filesize_best'] = aac_file['metadata']['filesize']
@@ -6751,13 +6793,13 @@ def get_aac_hathi_book_dicts(session, key, values):
 
         # "Derived publication date of the item. The date is derived from data provided in the 008 field of the MARC record and the enumeration/chronology data for the item. In cases where the date of the item could not be easily determined by HathiTrust processes, the date will be listed in the hathifiles as 9999."
         potential_year = re.search(r"(\d\d\d\d)", aac_record['metadata']["rights_date_used"])
-        if allthethings.utils.validate_year(potential_year[0]):
+        if potential_year is not None and allthethings.utils.validate_year(potential_year[0]):
             aac_hathi_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        aac_hathi_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_hathi_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             allthethings.utils.marc_country_code_to_english(aac_record['metadata']['pub_place']),
             aac_hathi_book_dict['file_unified_data']['year_best'],
-        ]))])
+        ]) if s])
 
         # "The primary language of the work. The codes included in this data element were originally provided in bytes 35-37 of the 008 MARC field. See the full list of language codes in the “MARC code list for Languages.”"
         aac_hathi_book_dict['file_unified_data']['language_codes'] = combine_bcp47_lang_codes([get_bcp47_lang_codes(lang) for lang in aac_record['metadata']['lang'].split(',')])
@@ -6769,7 +6811,7 @@ def get_aac_hathi_book_dicts(session, key, values):
         aac_hathi_book_dicts.append(aac_hathi_book_dict)
     return aac_hathi_book_dicts
 
-def get_aac_huawen_library_book_dicts(session, key, values):
+def get_aac_huawen_library_book_dicts(session: Session, key: str, values: list[str]) -> list[AacHuawenLibraryBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6798,9 +6840,9 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_huawen_library_book_dicts = []
+    aac_huawen_library_book_dicts: list[AacHuawenLibraryBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_huawen_library_book_dict = {
+        aac_huawen_library_book_dict: AacHuawenLibraryBookDict = {
             "requested_func": "get_aac_huawen_library_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6830,10 +6872,10 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_huawen_library_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_huawen_library_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             aac_record['metadata']["publishing_place"],
             aac_huawen_library_book_dict['file_unified_data']['year_best'],
-        ]))])
+        ]) if s])
 
         allthethings.utils.add_isbns_unified(aac_huawen_library_book_dict['file_unified_data'], aac_record['metadata']["isbn"].split(','))
         allthethings.utils.add_identifier_unified(aac_huawen_library_book_dict['file_unified_data'], 'huawen_acc', aac_record['metadata']["enter_i"])
@@ -6855,7 +6897,7 @@ def get_aac_huawen_library_book_dicts(session, key, values):
         aac_huawen_library_book_dicts.append(aac_huawen_library_book_dict)
     return aac_huawen_library_book_dicts
 
-def get_aac_ptpress_book_dicts(session, key, values):
+def get_aac_ptpress_book_dicts(session: Session, key: str, values: list[str]) -> list[AacPtpressBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6884,9 +6926,9 @@ def get_aac_ptpress_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_ptpress_book_dicts = []
+    aac_ptpress_book_dicts: list[AacPtpressBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_ptpress_book_dict = {
+        aac_ptpress_book_dict: AacPtpressBookDict = {
             "requested_func": "get_aac_ptpress_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6931,7 +6973,7 @@ def get_aac_ptpress_book_dicts(session, key, values):
         aac_ptpress_book_dicts.append(aac_ptpress_book_dict)
     return aac_ptpress_book_dicts
 
-def get_aac_sciencereading_book_dicts(session, key, values):
+def get_aac_sciencereading_book_dicts(session: Session, key: str, values: list[str]) -> list[AacSciencereadingBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -6960,9 +7002,9 @@ def get_aac_sciencereading_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_sciencereading_book_dicts = []
+    aac_sciencereading_book_dicts: list[AacSciencereadingBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_sciencereading_book_dict = {
+        aac_sciencereading_book_dict: AacSciencereadingBookDict = {
             "requested_func": "get_aac_sciencereading_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -6990,11 +7032,11 @@ def get_aac_sciencereading_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_sciencereading_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        aac_sciencereading_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_sciencereading_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             aac_record['metadata']["version"],
             aac_record['metadata']["series"],
             aac_record['metadata']["publication_date"],
-        ]))])
+        ]) if s])
 
         allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'clc', aac_record['metadata']['clc'])
         allthethings.utils.add_classification_unified(aac_sciencereading_book_dict['file_unified_data'], 'sciencereading_category', aac_record['metadata']['discipline_classification'])
@@ -7005,7 +7047,7 @@ def get_aac_sciencereading_book_dicts(session, key, values):
         aac_sciencereading_book_dicts.append(aac_sciencereading_book_dict)
     return aac_sciencereading_book_dicts
 
-def get_aac_shukui_book_dicts(session, key, values):
+def get_aac_shukui_book_dicts(session: Session, key: str, values: list[str]) -> list[AacShukuiBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7034,9 +7076,9 @@ def get_aac_shukui_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_shukui_book_dicts = []
+    aac_shukui_book_dicts: list[AacShukuiBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_shukui_book_dict = {
+        aac_shukui_book_dict: AacShukuiBookDict = {
             "requested_func": "get_aac_shukui_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7075,7 +7117,7 @@ def get_aac_shukui_book_dicts(session, key, values):
         aac_shukui_book_dicts.append(aac_shukui_book_dict)
     return aac_shukui_book_dicts
 
-def get_aac_sklib_book_dicts(session, key, values):
+def get_aac_sklib_book_dicts(session: Session, key: str, values: list[str]) -> list[AacSklibBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7104,9 +7146,9 @@ def get_aac_sklib_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_sklib_book_dicts = []
+    aac_sklib_book_dicts: list[AacSklibBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_sklib_book_dict = {
+        aac_sklib_book_dict: AacSklibBookDict = {
             "requested_func": "get_aac_sklib_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7153,7 +7195,7 @@ def get_aac_sklib_book_dicts(session, key, values):
         aac_sklib_book_dicts.append(aac_sklib_book_dict)
     return aac_sklib_book_dicts
 
-def get_aac_twlibrary_book_dicts(session, key, values):
+def get_aac_twlibrary_book_dicts(session: Session, key: str, values: list[str]) -> list[AacTwlibraryBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7182,9 +7224,9 @@ def get_aac_twlibrary_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_twlibrary_book_dicts = []
+    aac_twlibrary_book_dicts: list[AacTwlibraryBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_twlibrary_book_dict = {
+        aac_twlibrary_book_dict: AacTwlibraryBookDict = {
             "requested_func": "get_aac_twlibrary_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7224,14 +7266,14 @@ def get_aac_twlibrary_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_twlibrary_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        aac_twlibrary_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_twlibrary_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             aac_record['metadata']["version"] or '',
             metadata_json.get('卷數') or '', # Number of Volumes
             metadata_json.get('數量') or '', # Quantity
             metadata_json.get('出版地') or '', # Place of Publication
             metadata_json.get('出版年(中曆)') or '', # Publication Year (Chinese Calendar)
             aac_record['metadata']["year"] or '',
-        ]))])
+        ]) if s])
 
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_mlid', aac_record['metadata']["mlid"])
         allthethings.utils.add_identifier_unified(aac_twlibrary_book_dict['file_unified_data'], 'twlib_book_id', aac_record['metadata']["book_id"])
@@ -7246,7 +7288,7 @@ def get_aac_twlibrary_book_dicts(session, key, values):
         aac_twlibrary_book_dict['file_unified_data']['language_codes'] = ['zh-Hant']
         aac_twlibrary_book_dict['file_unified_data']['content_type_best'] = 'book_unknown'
 
-        aac_twlibrary_book_dict['file_unified_data']['comments_multiple'] += [s for s in dict.fromkeys(filter(len, [
+        aac_twlibrary_book_dict['file_unified_data']['comments_multiple'] += [s for s in dict.fromkeys([
             f"現藏者 (Current Holder): {aac_record['metadata']['現藏者']}" if '現藏者' in aac_record['metadata'] else '',
             f"收藏印記 (Collector’s Marks): {aac_record['metadata']['收藏印記']}" if '收藏印記' in aac_record['metadata'] else '',
             f"版本行款 (Print Layout): {aac_record['metadata']['版本行款']}" if '版本行款' in aac_record['metadata'] else '',
@@ -7256,7 +7298,7 @@ def get_aac_twlibrary_book_dicts(session, key, values):
             f"刻工 (Engraver): {aac_record['metadata']['刻工']}" if '刻工' in aac_record['metadata'] else '',
             f"開放頁數 (Open Pages): {aac_record['metadata']['開放頁數']}" if '開放頁數' in aac_record['metadata'] else '',
             f"來源 (Source): {aac_record['metadata']['來源']}" if '來源' in aac_record['metadata'] else '',
-        ]))]
+        ]) if s]
 
         # From README.md:
         # * db_id: Primary key in `guji.dbx`
@@ -7307,7 +7349,7 @@ def get_aac_twlibrary_book_dicts(session, key, values):
         aac_twlibrary_book_dicts.append(aac_twlibrary_book_dict)
     return aac_twlibrary_book_dicts
 
-def get_aac_wanfang_book_dicts(session, key, values):
+def get_aac_wanfang_book_dicts(session: Session, key: str, values: list[str]) -> list[AacWanfangBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7336,9 +7378,9 @@ def get_aac_wanfang_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_wanfang_book_dicts = []
+    aac_wanfang_book_dicts: list[AacWanfangBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_wanfang_book_dict = {
+        aac_wanfang_book_dict: AacWanfangBookDict = {
             "requested_func": "get_aac_wanfang_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7357,10 +7399,10 @@ def get_aac_wanfang_book_dicts(session, key, values):
             aac_wanfang_book_dict['file_unified_data']['title_best'] = title1_stripped
         if (title2_stripped := (aac_record['metadata'].get('title2') or '').strip()) != '':
             aac_wanfang_book_dict['file_unified_data']['title_additional'].append(title2_stripped)
-        aac_wanfang_book_dict['file_unified_data']['author_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_wanfang_book_dict['file_unified_data']['author_best'] = ', '.join([s for s in dict.fromkeys([
             aac_record['metadata']["compiling_staff"] or '',
             aac_record['metadata']["compilation_unit"] or '',
-        ]))])
+        ]) if s])
         if (description_stripped := strip_description(aac_record['metadata'].get('intro') or '')) != '':
             aac_wanfang_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
 
@@ -7368,12 +7410,12 @@ def get_aac_wanfang_book_dicts(session, key, values):
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_wanfang_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        aac_wanfang_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+        aac_wanfang_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
             aac_record['metadata']["content_time_limit"] or '',
             aac_record['metadata']["publishing_unit"] or '',
             aac_record['metadata']["province"] or '',
             aac_record['metadata']["publication_date"] or '',
-        ]))])
+        ]) if s])
 
         allthethings.utils.add_isbns_unified(aac_wanfang_book_dict['file_unified_data'], (aac_record['metadata']["isbn"] or '').split(','))
 
@@ -7387,7 +7429,7 @@ def get_aac_wanfang_book_dicts(session, key, values):
         aac_wanfang_book_dicts.append(aac_wanfang_book_dict)
     return aac_wanfang_book_dicts
 
-def get_aac_zjjd_book_dicts(session, key, values):
+def get_aac_zjjd_book_dicts(session: Session, key: str, values: list[str]) -> list[AacZjjdBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7416,9 +7458,9 @@ def get_aac_zjjd_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_zjjd_book_dicts = []
+    aac_zjjd_book_dicts: list[AacZjjdBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_zjjd_book_dict = {
+        aac_zjjd_book_dict: AacZjjdBookDict = {
             "requested_func": "get_aac_zjjd_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7468,7 +7510,7 @@ def get_aac_zjjd_book_dicts(session, key, values):
         aac_zjjd_book_dicts.append(aac_zjjd_book_dict)
     return aac_zjjd_book_dicts
 
-def get_aac_motw_book_dicts(session, key, values):
+def get_aac_motw_book_dicts(session: Session, key: str, values: list[str]) -> list[AacMotwBookDict]:
     if len(values) == 0:
         return []
     try:
@@ -7497,9 +7539,9 @@ def get_aac_motw_book_dicts(session, key, values):
         aac_record = orjson.loads(line_bytes)
         aac_records_by_primary_id[primary_ids[index]] = aac_record
 
-    aac_motw_book_dicts = []
+    aac_motw_book_dicts: list[AacMotwBookDict] = []
     for primary_id, aac_record in aac_records_by_primary_id.items():
-        aac_motw_book_dict = {
+        aac_motw_book_dict: AacMotwBookDict = {
             "requested_func": "get_aac_motw_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
@@ -7517,7 +7559,7 @@ def get_aac_motw_book_dicts(session, key, values):
         if (title_stripped := (aac_record['metadata'].get('title') or '').strip()) != '':
             aac_motw_book_dict['file_unified_data']['title_best'] = title_stripped
         if len(authors := (aac_record['metadata'].get('authors') or [])) > 0:
-            aac_motw_book_dict['file_unified_data']['authors_best'] = '; '.join([author.strip() for author in authors if author.strip() != ''])
+            aac_motw_book_dict['file_unified_data']['author_best'] = '; '.join([author.strip() for author in authors if author.strip() != ''])
         if (publisher_stripped := (aac_record['metadata'].get('publisher') or '').strip()) != '':
             aac_motw_book_dict['file_unified_data']['publisher_best'] = publisher_stripped
         if (pubdate_stripped := (aac_record['metadata'].get('pubdate') or '').strip()) != '':
@@ -7526,10 +7568,10 @@ def get_aac_motw_book_dicts(session, key, values):
             aac_motw_book_dict['file_unified_data']['stripped_description_best'] = description_stripped
 
         if (series_stripped := (aac_record['metadata'].get('series') or '').strip()) != '':
-            aac_motw_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys(filter(len, [
+            aac_motw_book_dict['file_unified_data']['edition_varia_best'] = ', '.join([s for s in dict.fromkeys([
                 series_stripped,
                 aac_motw_book_dict['file_unified_data']['year_best'],
-            ]))])
+            ]) if s])
 
         for format_dict in (aac_record['metadata'].get('formats') or []):
             allthethings.utils.add_identifier_unified(aac_motw_book_dict['file_unified_data'], 'filepath', allthethings.utils.prefix_filepath('motw', format_dict['url'].strip().rsplit('/', 1)[-1]))
@@ -7697,7 +7739,7 @@ def get_aac_motw_book_dicts(session, key, values):
 #     return embeddings
 
 
-def is_string_subsequence(needle, haystack):
+def is_string_subsequence(needle: str, haystack: str) -> bool:
     normalized_needle = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', needle.lower()))
     normalized_haystack = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', '', haystack.lower()))
     current_pos = 0
@@ -7707,7 +7749,7 @@ def is_string_subsequence(needle, haystack):
             return False
     return True
 
-def sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(strings):
+def sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode(strings: list[str]) -> list[str]:
     # WARNING: we depend on this being stable sorted, e.g. when calling max(.., key=len).
     strings = [unicodedata.normalize('NFKC', string) for string in sorted(strings, key=len, reverse=True) if string != '']
     if len(strings) == 0:
@@ -7720,7 +7762,7 @@ def sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_uni
     return strings_filtered
 
 number_of_get_aarecords_elasticsearch_exceptions = 0
-def get_aarecords_elasticsearch(aarecord_ids):
+def get_aarecords_elasticsearch(aarecord_ids: list[str]) -> list[AarecordWithAdditional] | None:
     global number_of_get_aarecords_elasticsearch_exceptions
 
     if not allthethings.utils.validate_aarecord_ids(aarecord_ids):
@@ -7744,7 +7786,7 @@ def get_aarecords_elasticsearch(aarecord_ids):
             docs_by_es_handle[es_handle].append({'_id': aarecord_id, '_index': f'{index}__{allthethings.utils.virtshard_for_aarecord_id(aarecord_id)}' })
 
     aarecord_ids_set = set(aarecord_ids)
-    search_results_raw = []
+    search_results_raw: list[EsHit] = []
     for es_handle, docs in docs_by_es_handle.items():
         for attempt in range(1, 100):
             try:
@@ -7765,7 +7807,7 @@ def get_aarecords_elasticsearch(aarecord_ids):
     return [add_additional_to_aarecord(aarecord_raw) for aarecord_raw in search_results_raw if aarecord_raw.get('found') and (aarecord_raw['_id'] not in allthethings.utils.SEARCH_FILTERED_BAD_AARECORD_IDS)]
 
 # No filtering for bad data, since this is for debug purposes only.
-def get_aarecords_mysql_debug(aarecord_ids):
+def get_aarecords_mysql_debug(aarecord_ids: list[str]) -> list[AarecordWithAdditional]:
     if not allthethings.utils.validate_aarecord_ids(aarecord_ids):
         raise Exception(f"Invalid aarecord_ids {aarecord_ids=}")
     if len(aarecord_ids) == 0:
@@ -7773,7 +7815,7 @@ def get_aarecords_mysql_debug(aarecord_ids):
     with Session(engine) as session:
         return [add_additional_to_aarecord({ '_source': aarecord }) for aarecord in get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_debug=True)]
 
-def aarecord_score_base(aarecord):
+def aarecord_score_base(aarecord: Aarecord) -> float:
     if aarecord['file_unified_data']['has_meaningful_problems'] > 0:
         return 0.01
 
@@ -7829,7 +7871,7 @@ def aarecord_score_base(aarecord):
         score += 3.0
     return score
 
-def get_aarecord_sources(aarecord):
+def get_aarecord_sources(aarecord: Aarecord) -> list[str]:
     aarecord_id_split = aarecord['id'].split(':', 1)
     source_records_by_type = allthethings.utils.groupby(aarecord['source_records'], 'source_type', 'source_record')
     return list(dict.fromkeys([
@@ -7879,7 +7921,7 @@ def get_aarecord_sources(aarecord):
         *(['motw']                 if (aarecord_id_split[0] == 'motw'                 and len(source_records_by_type['aac_motw'])                 > 0) else []),
     ]))
 
-def get_primary_source(aarecord_id_split, sources, added_date_unified):
+def get_primary_source(aarecord_id_split: tuple[str, str], sources: list[str], added_date_unified: dict[str, str]) -> str | None:
     # Only set a primary source for files that are md5s which we actually have.
     if aarecord_id_split[0] != 'md5':
         return None
@@ -7921,7 +7963,7 @@ def get_primary_source(aarecord_id_split, sources, added_date_unified):
 # Dummy translation to keep this msgid around. TODO: fix see below.
 dummy_translation_affected_files = gettext('page.md5.box.download.affected_files')
 
-def get_transitive_lookup_dicts(session, lookup_table_name, codes):
+def get_transitive_lookup_dicts(session: Session, lookup_table_name: str, codes: list[tuple[str, str]]) -> dict[tuple[str, str], list[Any]]:
     if len(codes) == 0:
         return {}
     with engine.connect() as connection:
@@ -8077,7 +8119,7 @@ def get_transitive_lookup_dicts(session, lookup_table_name, codes):
             retval[key].sort(key=lambda item: -len(orjson.dumps(item)))
         return dict(retval)
 
-def global_string_good_enough_for_best(string):
+def global_string_good_enough_for_best(string: str) -> bool:
     string = string.strip().lower()
     if string.isdigit() and not allthethings.utils.validate_year(string):
         return False
@@ -8114,9 +8156,9 @@ def global_string_good_enough_for_best(string):
     return True
 
 UNIFIED_DATA_MERGE_ALL = '___all'
-def UNIFIED_DATA_MERGE_EXCEPT(excluded):
+def UNIFIED_DATA_MERGE_EXCEPT(excluded: list[str]) -> dict[str, list[str]]:
     return { "___excluded": excluded }
-def merge_file_unified_data_strings(source_records_by_type, iterations):
+def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]], iterations: list[Any]) -> tuple[str, list[str], dict[str, Any]]:
     best_str = ''
     multiple_str = []
     provenance_info = []
@@ -8178,20 +8220,20 @@ def merge_file_unified_data_strings(source_records_by_type, iterations):
         "provenance_info": provenance_info,
     })
 
-def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_debug=False):
+def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], include_aarecord_mysql_debug=False) -> list[Aarecord]:
     if not allthethings.utils.validate_aarecord_ids(aarecord_ids):
         raise Exception(f"Invalid aarecord_ids {aarecord_ids=}")
 
     # Filter out bad data
     aarecord_ids = list(dict.fromkeys([val for val in aarecord_ids if val not in allthethings.utils.SEARCH_FILTERED_BAD_AARECORD_IDS]))
 
-    debug_by_id = collections.defaultdict(lambda: {
+    debug_by_id: collections.defaultdict[str, dict[str, Any]] = collections.defaultdict(lambda: {
         "source_records_debug": [],
-        "first_pass_debugs_url_by_identifiers_codes": None,
-        "first_pass_debugs_url_by_classifications_codes": None,
-        "1.5_pass_debugs_url_by_identifiers_codes": None,
-        "second_pass_debugs_url_by_identifiers_codes": None,
-        "second_pass_debugs_url_by_classifications_codes": None,
+        "first_pass_debugs_url_by_identifiers_codes": {},
+        "first_pass_debugs_url_by_classifications_codes": {},
+        "1.5_pass_debugs_url_by_identifiers_codes": {},
+        "second_pass_debugs_url_by_identifiers_codes": {},
+        "second_pass_debugs_url_by_classifications_codes": {},
         "original_filename_provenance": None,
         "cover_url_provenance": None,
         "title_provenance": None,
@@ -8210,7 +8252,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     zlib_book_dicts2 = {('md5:' + item['md5'].lower()): item for item in get_zlib_book_dicts(session, "md5", split_ids['md5'])}
     aac_zlib3_book_dicts1 = {('md5:' + item['md5_reported'].lower()): item for item in get_aac_zlib3_book_dicts(session, "md5_reported", split_ids['md5'])}
     aac_zlib3_book_dicts2 = {('md5:' + item['md5'].lower()): item for item in get_aac_zlib3_book_dicts(session, "md5", split_ids['md5'])}
-    ia_record_dicts = {('md5:' + item['aa_ia_file']['md5'].lower()): item for item in get_ia_record_dicts(session, "md5", split_ids['md5']) if item.get('aa_ia_file') is not None}
+    ia_record_dicts = {('md5:' + cast(IaRecordDict, item['aa_ia_file'])['md5'].lower()): item for item in get_ia_record_dicts(session, "md5", split_ids['md5']) if item.get('aa_ia_file') is not None}
     ia_record_dicts2 = {('ia:' + item['ia_id']): item for item in get_ia_record_dicts(session, "ia_id", split_ids['ia']) if item.get('aa_ia_file') is None}
     isbndb_dicts = {('isbndb:' + item['ean13']): [item] for item in get_isbndb_dicts(session, 'isbn13', split_ids['isbndb'])}
     ol_book_dicts = {('ol:' + item['ol_edition']): [item] for item in get_ol_book_dicts(session, 'ol_edition', split_ids['ol'])}
@@ -8221,11 +8263,11 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     duxiu_dicts3 = {('md5:' + item['md5']): item for item in get_duxiu_dicts(session, 'md5', split_ids['md5'], include_deep_transitive_md5s_size_path=False)}
     duxiu_dicts4 = {('cadal_books_search_uuid:' + item['cadal_books_search_uuid']): item for item in get_duxiu_dicts(session, 'cadal_books_search_uuid', split_ids['cadal_books_search_uuid'], include_deep_transitive_md5s_size_path=True)}
     aac_upload_md5_dicts = {('md5:' + item['md5']): item for item in get_aac_upload_book_dicts(session, 'md5', split_ids['md5'])}
-    aac_magzdb_book_dicts = {('md5:' + item['requested_value']): item for item in get_aac_magzdb_book_dicts(session, 'md5', split_ids['md5'])}
-    aac_magzdb_book_dicts2 = {('magzdb:' + item['requested_value']): item for item in get_aac_magzdb_book_dicts(session, 'magzdb_id', split_ids['magzdb'])}
-    aac_nexusstc_book_dicts = {('md5:' + item['requested_value']): item for item in get_aac_nexusstc_book_dicts(session, 'md5', split_ids['md5'])}
-    aac_nexusstc_book_dicts2 = {('nexusstc:' + item['requested_value']): item for item in get_aac_nexusstc_book_dicts(session, 'nexusstc_id', split_ids['nexusstc'])}
-    aac_nexusstc_book_dicts3 = {('nexusstc_download:' + item['requested_value']): item for item in get_aac_nexusstc_book_dicts(session, 'nexusstc_download', split_ids['nexusstc_download'])}
+    aac_magzdb_book_dicts = {('md5:' + cast(str, item['requested_value'])): item for item in get_aac_magzdb_book_dicts(session, 'md5', split_ids['md5'])}
+    aac_magzdb_book_dicts2 = {('magzdb:' + cast(str, item['requested_value'])): item for item in get_aac_magzdb_book_dicts(session, 'magzdb_id', split_ids['magzdb'])}
+    aac_nexusstc_book_dicts = {('md5:' + cast(str, item['requested_value'])): item for item in get_aac_nexusstc_book_dicts(session, 'md5', split_ids['md5'])}
+    aac_nexusstc_book_dicts2 = {('nexusstc:' + cast(str, item['requested_value'])): item for item in get_aac_nexusstc_book_dicts(session, 'nexusstc_id', split_ids['nexusstc'])}
+    aac_nexusstc_book_dicts3 = {('nexusstc_download:' + cast(str, item['requested_value'])): item for item in get_aac_nexusstc_book_dicts(session, 'nexusstc_download', split_ids['nexusstc_download'])}
     ol_book_dicts_primary_linked = get_transitive_lookup_dicts(session, "aarecords_codes_ol_for_lookup", [('md5', md5) for md5 in split_ids['md5']])
     aac_edsebk_book_dicts = {('edsebk:' + item['edsebk_id']): item for item in get_aac_edsebk_book_dicts(session, 'edsebk_id', split_ids['edsebk'])}
     aac_cerlalc_book_dicts = {('cerlalc:' + item['cerlalc_id']): item for item in get_aac_cerlalc_book_dicts(session, 'cerlalc_id', split_ids['cerlalc'])}
@@ -8242,7 +8284,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     aac_hentai_book_dicts = {('hentai:' + item['hentai_id']): item for item in get_aac_hentai_book_dicts(session, 'hentai_id', split_ids['hentai'])}
     aac_kulturpass_book_dicts = {('kulturpass:' + item['kulturpass_id']): item for item in get_aac_kulturpass_book_dicts(session, 'kulturpass_id', split_ids['kulturpass'])}
     aac_hathi_book_dicts = {('hathi:' + item['hathi_id']): item for item in get_aac_hathi_book_dicts(session, 'hathi_id', split_ids['hathi'])}
-    aac_hathi_book_dicts2 = {('md5:' + item['requested_value']): item for item in get_aac_hathi_book_dicts(session, 'md5', split_ids['md5'])}
+    aac_hathi_book_dicts2 = {('md5:' + cast(str, item['requested_value'])): item for item in get_aac_hathi_book_dicts(session, 'md5', split_ids['md5'])}
     aac_huawen_library_book_dicts = {('huawen_library:' + item['huawen_library_id']): item for item in get_aac_huawen_library_book_dicts(session, 'huawen_library_id', split_ids['huawen_library'])}
     aac_ptpress_book_dicts = {('ptpress:' + item['ptpress_id']): item for item in get_aac_ptpress_book_dicts(session, 'ptpress_id', split_ids['ptpress'])}
     aac_sciencereading_book_dicts = {('sciencereading:' + item['sciencereading_id']): item for item in get_aac_sciencereading_book_dicts(session, 'sciencereading_id', split_ids['sciencereading'])}
@@ -8258,8 +8300,8 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     TRANSITIVE_CODE_NAMES = ['isbn13', 'ol', 'doi', 'oclc', 'ocaid', 'duxiu_ssid', 'cadal_ssno', 'sha256', 'czech_oo42hcks_filename', 'airitibooks', 'filepath', 'huawen_library', 'sciencereading', 'shukui', 'twlibrary', 'oclc_library', 'hathi']
     TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ['oclc_library']
 
-    transitive_codes = collections.defaultdict(list)
-    def add_to_transitive_codes(identifiers_unified):
+    transitive_codes = collections.defaultdict[tuple[str, str], list[str]](list)
+    def add_to_transitive_codes(identifiers_unified: dict[str, list[Any]]):
         for code_name, code_values in identifiers_unified.items():
             # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
             if (len(code_values) >= 10) and (code_name not in TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES):
@@ -8274,10 +8316,10 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     source_records_first_pass_by_aarecord_id = {}
     source_records_primary_linked_meta_by_aarecord_id = {}
     for aarecord_id in aarecord_ids:
-        aarecord_id_split = aarecord_id.split(':', 1)
-        aarecord = {}
+        aarecord_id_split = cast(tuple[str, str], tuple(aarecord_id.split(':', 1)))
+        aarecord: Aarecord = {}
         aarecord['id'] = aarecord_id
-        first_pass_source_records = []
+        first_pass_source_records: list[SourceRecordWrapper] = []
 
         if source_record := lgrsnf_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'lgrsnf_book', 'source_record': source_record, 'source_why': 'lgrsnf_book_dicts'})
@@ -8329,7 +8371,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         
         if source_record := (aac_nexusstc_book_dicts.get(aarecord_id) or aac_nexusstc_book_dicts2.get(aarecord_id) or aac_nexusstc_book_dicts3.get(aarecord_id)):
             first_pass_source_records.append({'source_type': 'aac_nexusstc', 'source_record': source_record, 'source_why': ''})
-        for source_record in list(ol_book_dicts_primary_linked.get(tuple(aarecord_id_split)) or []):
+        for source_record in list(ol_book_dicts_primary_linked.get(aarecord_id_split) or []):
             first_pass_source_records.append({'source_type': 'ol_book_dicts_primary_linked', 'source_record': source_record, 'source_why': ''})
         if source_record := aac_edsebk_book_dicts.get(aarecord_id):
             first_pass_source_records.append({'source_type': 'aac_edsebk', 'source_record': source_record, 'source_why': 'aac_edsebk_book_dicts'})
@@ -8407,10 +8449,34 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         source_records_first_pass_by_aarecord_id[aarecord_id] = [source_record for source_record in first_pass_source_records if source_record['source_type'] != 'ol_book_dicts_primary_linked']
         source_records_primary_linked_meta_by_aarecord_id[aarecord_id] = [source_record for source_record in first_pass_source_records if source_record['source_type'] == 'ol_book_dicts_primary_linked']
         aarecords.append(aarecord)
-
+    # split into two functions because of variable shadowing
+    return get_aarecords_internal_mysql_finalize(
+        session,
+        transitive_codes,
+        source_records_transitive_by_aarecord_id,
+        source_records_first_pass_by_aarecord_id,
+        source_records_primary_linked_meta_by_aarecord_id,
+        aarecords,
+        aarecord_ids,
+        add_to_transitive_codes,
+        debug_by_id,
+        include_aarecord_mysql_debug
+    )
+def get_aarecords_internal_mysql_finalize(
+    session: Session,
+    transitive_codes: dict[tuple[str, str], list[str]],
+    source_records_transitive_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+    source_records_first_pass_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+    source_records_primary_linked_meta_by_aarecord_id: dict[str, list[SourceRecordOl]],
+    aarecords: list[Aarecord],
+    aarecord_ids: list[str],
+    add_to_transitive_codes: Callable[[dict[str, list[Any]]], None],
+    debug_by_id: dict[str, dict[str, Any]],
+    include_aarecord_mysql_debug: bool
+) -> list[Aarecord]:
     # Second-order transitive records "1.5-pass" (codes added by these records are added to `transitive_codes` for further transitivity)
     _1_5_pass_source_records_by_aarecord_id = collections.defaultdict(list)
-
+    source_record: SourceRecordWrapper
     for airitibooks_book_dict in get_aac_airitibooks_book_dicts(session, 'airitibooks_id', [code[1] for code in transitive_codes.keys() if code[0] == 'airitibooks']):
         for aarecord_id in transitive_codes[('airitibooks', airitibooks_book_dict['airitibooks_id'])]:
             if any([source_record['source_record']['airitibooks_id'] == airitibooks_book_dict['airitibooks_id'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'aac_airitibooks']):
@@ -8574,12 +8640,13 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         for aarecord_id in transitive_codes[('ocaid', ia_record_dict['ia_id'])]:
             if any([((source_record['source_record']['ia_id'] == ia_record_dict['ia_id']) or (source_record['source_record']['aa_ia_file'] is not None)) for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] in ['ia_record', 'ia_records_meta_only']]):
                     continue
-            source_records_transitive_by_aarecord_id[aarecord_id].append({'source_type': 'ia_records_meta_only', 'source_record': ia_record_dict, 'source_why': f"get_ia_record_dicts('ia_id') -- transitive_codes[{('ocaid', ia_record_dict['ia_id'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('ocaid', ia_record_dict['ia_id']))])}"})
+            source_record_doi: SourceRecordIaMetaOnly = {'source_type': 'ia_records_meta_only', 'source_record': ia_record_dict, 'source_why': f"get_ia_record_dicts('ia_id') -- transitive_codes[{('ocaid', ia_record_dict['ia_id'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('ocaid', ia_record_dict['ia_id']))])}"}
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record_doi)
     for scihub_doi_dict in get_scihub_doi_dicts(session, 'doi', [code[1] for code in transitive_codes.keys() if code[0] == 'doi']):
         for aarecord_id in transitive_codes[('doi', scihub_doi_dict['doi'])]:
             if any([source_record['source_record']['doi'] == scihub_doi_dict['doi'] for source_record in source_records_transitive_by_aarecord_id[aarecord_id] if source_record['source_type'] == 'scihub_doi']):
                 continue
-            new_source_record = {'source_type': 'scihub_doi', 'source_record': scihub_doi_dict, 'source_why': f"get_scihub_doi_dicts('doi') -- transitive_codes[{('doi', scihub_doi_dict['doi'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('doi', scihub_doi_dict['doi']))])}"}
+            new_source_record: SourceRecordScihubDoi = {'source_type': 'scihub_doi', 'source_record': scihub_doi_dict, 'source_why': f"get_scihub_doi_dicts('doi') -- transitive_codes[{('doi', scihub_doi_dict['doi'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('doi', scihub_doi_dict['doi']))])}"}
             source_records_transitive_by_aarecord_id[aarecord_id].append(new_source_record)
             # We consider Sci-Hub transitive connections to also be first-pass, for things like search_record_sources and filenames.
             source_records_first_pass_by_aarecord_id[aarecord_id].append(new_source_record)
@@ -8688,7 +8755,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
     # Second pass
     for aarecord in aarecords:
         aarecord_id = aarecord['id']
-        aarecord_id_split = aarecord_id.split(':', 1)
+        aarecord_id_split = cast(tuple[str, str], tuple(aarecord_id.split(':', 1)))
         source_records_transitive = source_records_transitive_by_aarecord_id[aarecord_id]
         source_records_transitive_by_type = allthethings.utils.groupby(source_records_transitive, 'source_type', 'source_record')
         source_records_first_pass = source_records_first_pass_by_aarecord_id[aarecord_id]
@@ -8734,7 +8801,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
             if preferred_extension in extension_multiple:
                 aarecord['file_unified_data']['extension_best'] = preferred_extension
                 break
-        aarecord['file_unified_data']['extension_additional'] = [s for s in dict.fromkeys(filter(len, extension_multiple)) if s != aarecord['file_unified_data']['extension_best']]
+        aarecord['file_unified_data']['extension_additional'] = [s for s in dict.fromkeys([e for e in extension_multiple if e]) if s != aarecord['file_unified_data']['extension_best']]
 
         filesize_multiple = [(source_record['source_record']['file_unified_data']['filesize_best']) for source_record in source_records_first_pass]
         aarecord['file_unified_data']['filesize_best'] = max(filesize_multiple + [0])
@@ -8798,7 +8865,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         year_multiple = [year for year in ([year_best] + year_additional) if allthethings.utils.validate_year(year)]
         if len(year_multiple) == 0:
             potential_years = [re.search(r"(\d\d\d\d)", year) for year in ([year_best] + year_additional)]
-            year_multiple = list(filter(len, [match[0] for match in potential_years if match is not None and allthethings.utils.validate_year(match[0])]))
+            year_multiple = [match[0] for match in potential_years if match is not None and allthethings.utils.validate_year(match[0]) and match[0]]
         aarecord['file_unified_data']['year_best'] = next(iter(year_multiple), '')
         for year in year_multiple:
             # If a year appears in edition_varia_best, then use that, for consistency.
@@ -8854,7 +8921,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         if len(aarecord['file_unified_data']['most_likely_language_codes']) == 0 and len(aarecord['file_unified_data']['stripped_description_best']) > 20:
             language_detect_string = " ".join([aarecord['file_unified_data']['title_best']] + aarecord['file_unified_data']['title_additional'] + [aarecord['file_unified_data']['stripped_description_best']] + aarecord['file_unified_data']['stripped_description_additional'])
             try:
-                language_detection_data = fast_langdetect.detect(language_detect_string)
+                language_detection_data = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string))
                 if language_detection_data['score'] > 0.5: # Somewhat arbitrary cutoff
                     language_detection = language_detection_data['lang']
                     aarecord['file_unified_data']['language_codes_detected'] = [get_bcp47_lang_codes(language_detection)[0]]
@@ -8893,7 +8960,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
 
         aarecord['file_unified_data']['added_date_best'] = ''
         if aarecord_id_split[0] == 'md5':
-            potential_dates = list(filter(len, [
+            potential_dates = [s for s in [
                 (aarecord['file_unified_data']['added_date_unified'].get('date_duxiu_filegen') or ''),
                 (aarecord['file_unified_data']['added_date_unified'].get('date_ia_file_scrape') or ''),
                 (aarecord['file_unified_data']['added_date_unified'].get('date_lgli_source') or ''),
@@ -8901,7 +8968,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                 (aarecord['file_unified_data']['added_date_unified'].get('date_lgrsnf_source') or ''),
                 (aarecord['file_unified_data']['added_date_unified'].get('date_upload_record') or ''),
                 (aarecord['file_unified_data']['added_date_unified'].get('date_zlib_source') or ''),
-            ]))
+            ] if s]
             if len(potential_dates) > 0:
                 aarecord['file_unified_data']['added_date_best'] = min(potential_dates)
         elif aarecord_id_split[0] == 'ia':
@@ -9202,23 +9269,24 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
                     },
                 })
             elif source_record['source_type'] in ['duxiu', 'duxius_nontransitive_meta_only']:
-                new_source_record = {
-                    **source_record,
-                    'source_record': {
-                        "requested_func": source_record['source_record']['requested_func'],
-                        "requested_key": source_record['source_record']['requested_key'],
-                        "requested_value": source_record['source_record']['requested_value'],
-                        'duxiu_ssid': source_record['source_record'].get('duxiu_ssid'),
-                        'cadal_ssno': source_record['source_record'].get('cadal_ssno'),
-                        'md5': source_record['source_record'].get('md5'),
-                        'duxiu_file': source_record['source_record'].get('duxiu_file'),
-                    },
+                inner_source_record: dict[str, Any] = {
+                    "requested_func": source_record['source_record']['requested_func'],
+                    "requested_key": source_record['source_record']['requested_key'],
+                    "requested_value": source_record['source_record']['requested_value'],
+                    'duxiu_ssid': source_record['source_record'].get('duxiu_ssid'),
+                    'cadal_ssno': source_record['source_record'].get('cadal_ssno'),
+                    'md5': source_record['source_record'].get('md5'),
+                    'duxiu_file': source_record['source_record'].get('duxiu_file'),
                 }
-                if new_source_record['source_record']['duxiu_ssid'] is None:
-                    del new_source_record['source_record']['duxiu_ssid']
-                if new_source_record['source_record']['cadal_ssno'] is None:
-                    del new_source_record['source_record']['cadal_ssno']
-                aarecord['source_records'].append(new_source_record)
+                if inner_source_record['duxiu_ssid'] is None:
+                    del inner_source_record['duxiu_ssid']
+                if inner_source_record['cadal_ssno'] is None:
+                    del inner_source_record['cadal_ssno']
+                new_source_record_duxiu = {
+                    **source_record,
+                    'source_record': inner_source_record,
+                }
+                aarecord['source_records'].append(new_source_record_duxiu)
             elif source_record['source_type'] == 'aac_upload':
                 aarecord['source_records'].append({
                     **source_record,
@@ -9549,9 +9617,9 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         # Strip fields at the last moment.
         for key, value in aarecord['file_unified_data'].items():
             if type(value) is str:
-                aarecord['file_unified_data'][key] = value[0:30000]
+                aarecord['file_unified_data'][key] = value[0:30000]  # type: ignore[literal-required]
             elif type(value) is list:
-                aarecord['file_unified_data'][key] = [subvalue[0:30000] if type(subvalue) is str else subvalue for subvalue in value]
+                aarecord['file_unified_data'][key] = [subvalue[0:30000] if type(subvalue) is str else subvalue for subvalue in value]  # type: ignore[literal-required]
 
         REPLACE_PUNCTUATION = r'[.:_\-/\(\)\\]'
         initial_search_text = "\n".join([
@@ -9634,7 +9702,7 @@ def get_aarecords_internal_mysql(session, aarecord_ids, include_aarecord_mysql_d
         return aarecords
 
 @functools.cache
-def get_md5_problem_type_mapping(display_lang):
+def get_md5_problem_type_mapping(display_lang: str) -> dict[str, str]:
     with force_locale(display_lang):
         return {
             "lgrsnf_visible":         gettext("common.md5_problem_type_mapping.lgrsnf_visible"),
@@ -9649,7 +9717,7 @@ def get_md5_problem_type_mapping(display_lang):
         }
 
 @functools.cache
-def get_md5_content_type_mapping(display_lang):
+def get_md5_content_type_mapping(display_lang: str) -> dict[str, str]:
     with force_locale(display_lang):
         return {
             "book_unknown":       "📗\xa0" + gettext("common.md5_content_type_mapping.book_unknown"),
@@ -9665,7 +9733,7 @@ def get_md5_content_type_mapping(display_lang):
         }
 
 @functools.cache
-def get_access_types_mapping(display_lang):
+def get_access_types_mapping(display_lang: str) -> dict[str, str]:
     with force_locale(display_lang):
         return {
             "aa_download": gettext("common.access_types_mapping.aa_download"),
@@ -9678,7 +9746,7 @@ def get_access_types_mapping(display_lang):
         }
 
 @functools.cache
-def get_record_sources_mapping(display_lang):
+def get_record_sources_mapping(display_lang: str) -> dict[str, str]:
     with force_locale(display_lang):
         return {
             "lgrs": gettext("common.record_sources_mapping.lgrs"),
@@ -9722,7 +9790,7 @@ def get_record_sources_mapping(display_lang):
         }
 
 @functools.cache
-def get_specific_search_fields_mapping(display_lang):
+def get_specific_search_fields_mapping(display_lang: str) -> SpecificSearchFieldsMapping:
     with force_locale(display_lang):
         return {
             'title': gettext('common.specific_search_fields.title'),
@@ -9734,7 +9802,7 @@ def get_specific_search_fields_mapping(display_lang):
             'description_comments': gettext('common.specific_search_fields.description_comments'),
         }
 
-def add_partner_servers(path, modifier, aarecord, additional, temporarily_unavailable=False):
+def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional: AarecordAdditional, temporarily_unavailable: bool = False) -> None:
     additional['has_aa_downloads'] = 1
     targeted_seconds = 60
     if modifier == 'aa_exclusive':
@@ -9762,7 +9830,7 @@ def add_partner_servers(path, modifier, aarecord, additional, temporarily_unavai
                 additional['slow_partner_urls'].append((gettext("common.md5.servers.slow_partner", number=len(additional['slow_partner_urls'])+1), '/slow_download/' + aarecord['id'][len("md5:"):] + '/' + str(len(additional['partner_url_paths'])) + '/' + str(index), gettext("common.md5.servers.slow_no_waitlist")))
     additional['partner_url_paths'].append({ 'path': path, 'targeted_seconds': targeted_seconds })
 
-def max_length_with_word_boundary(sentence, max_len):
+def max_length_with_word_boundary(sentence: str, max_len: int) -> str:
     str_split = sentence.split(' ')
     output_index = 0
     output_total = 0
@@ -9778,11 +9846,11 @@ def max_length_with_word_boundary(sentence, max_len):
     else:
         return ' '.join(str_split[0:output_index]).strip()
 
-def get_additional_for_aarecord(aarecord):
+def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     source_records_by_type = allthethings.utils.groupby(aarecord['source_records'], 'source_type', 'source_record')
     aarecord_id_split = aarecord['id'].split(':', 1)
 
-    additional = {}
+    additional: AarecordAdditional = {}
     additional['path'] = allthethings.utils.path_for_aarecord_id(aarecord['id'])
 
     most_likely_language_codes = aarecord['file_unified_data']['most_likely_language_codes']
@@ -10260,11 +10328,11 @@ def get_additional_for_aarecord(aarecord):
         'year': aarecord['file_unified_data']['year_best'],
         'languages': ", ".join(aarecord['file_unified_data']['most_likely_language_codes'][0:3]),
         'extension': aarecord['file_unified_data']['extension_best'],
-        'sources': "/".join(filter(len, [
+        'sources': "/".join([s for s in [
             "🧬" if additional['has_scidb'] == 1 else "",
             "🚀" if additional['has_aa_downloads'] == 1 else "",
             *get_aarecord_sources(aarecord)
-        ])),
+        ] if s]),
         'filesize': allthethings.utils.format_filesize(aarecord['file_unified_data']['filesize_best']) if aarecord['file_unified_data']['filesize_best'] > 0 else '',
         'content_type': md5_content_type_mapping[aarecord['file_unified_data']['content_type_best']],
         'id_name': "".join([ # Note, not actually necessary to join, should be mutually exclusive.
@@ -10367,13 +10435,13 @@ def get_additional_for_aarecord(aarecord):
 
     return additional
 
-def add_additional_to_aarecord(aarecord):
+def add_additional_to_aarecord(aarecord: EsHit) -> AarecordWithAdditional:
     return { **aarecord['_source'], '_score': (aarecord.get('_score') or 0.0), 'additional': get_additional_for_aarecord(aarecord['_source']) }
 
 @page.get("/md5/<string:md5_input>")
 @page.get("/md5/<string:md5_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def md5_page(md5_input):
+def md5_page(md5_input: str) -> ResponseReturnValue:
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
     return render_aarecord(f"md5:{canonical_md5}")
@@ -10381,7 +10449,7 @@ def md5_page(md5_input):
 @page.get("/ia/<string:ia_input>")
 @page.get("/ia/<string:ia_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def ia_page(ia_input):
+def ia_page(ia_input: str) -> ResponseReturnValue:
     with Session(engine) as session:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -10395,217 +10463,217 @@ def ia_page(ia_input):
 @page.get("/isbn/<string:isbn_input>")
 @page.get("/isbn/<string:isbn_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def isbn_page(isbn_input):
+def isbn_page(isbn_input: str) -> ResponseReturnValue:
     return redirect(f"/isbndb/{isbn_input}", code=302)
 
 @page.get("/isbndb/<string:isbn_input>")
 @page.get("/isbndb/<string:isbn_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def isbndb_page(isbn_input):
+def isbndb_page(isbn_input: str) -> ResponseReturnValue:
     return render_aarecord(f"isbndb:{isbn_input}")
 
 @page.get("/ol/<string:ol_input>")
 @page.get("/ol/<string:ol_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def ol_page(ol_input):
+def ol_page(ol_input: str) -> ResponseReturnValue:
     return render_aarecord(f"ol:{ol_input}")
 
 @page.get("/doi/<path:doi_input>")
 @page.get("/doi/<path:doi_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def doi_page(doi_input):
+def doi_page(doi_input: str) -> ResponseReturnValue:
     return render_aarecord(f"doi:{doi_input}")
 
 @page.get("/oclc/<string:oclc_input>")
 @page.get("/oclc/<string:oclc_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def oclc_page(oclc_input):
+def oclc_page(oclc_input: str) -> ResponseReturnValue:
     return render_aarecord(f"oclc:{oclc_input}")
 
 @page.get("/duxiu_ssid/<string:duxiu_ssid_input>")
 @page.get("/duxiu_ssid/<string:duxiu_ssid_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def duxiu_ssid_page(duxiu_ssid_input):
+def duxiu_ssid_page(duxiu_ssid_input: str) -> ResponseReturnValue:
     return render_aarecord(f"duxiu_ssid:{duxiu_ssid_input}")
 
 @page.get("/cadal_ssno/<string:cadal_ssno_input>")
 @page.get("/cadal_ssno/<string:cadal_ssno_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def cadal_ssno_page(cadal_ssno_input):
+def cadal_ssno_page(cadal_ssno_input: str) -> ResponseReturnValue:
     return render_aarecord(f"cadal_ssno:{cadal_ssno_input}")
 
 @page.get("/cadal_books_search_uuid/<string:cadal_books_search_uuid_input>")
 @page.get("/cadal_books_search_uuid/<string:cadal_books_search_uuid_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def cadal_books_search_uuid_page(cadal_books_search_uuid_input):
+def cadal_books_search_uuid_page(cadal_books_search_uuid_input: str) -> ResponseReturnValue:
     return render_aarecord(f"cadal_books_search_uuid:{cadal_books_search_uuid_input}")
 
 @page.get("/magzdb/<string:magzdb_id>")
 @page.get("/magzdb/<string:magzdb_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def magzdb_page(magzdb_id):
+def magzdb_page(magzdb_id: str) -> ResponseReturnValue:
     return render_aarecord(f"magzdb:{magzdb_id}")
 
 @page.get("/nexusstc/<string:nexusstc_id>")
 @page.get("/nexusstc/<string:nexusstc_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def nexusstc_page(nexusstc_id):
+def nexusstc_page(nexusstc_id: str) -> ResponseReturnValue:
     return render_aarecord(f"nexusstc:{nexusstc_id}")
 
 @page.get("/nexusstc_download/<string:nexusstc_id>")
 @page.get("/nexusstc_download/<string:nexusstc_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def nexusstc_download_page(nexusstc_id):
+def nexusstc_download_page(nexusstc_id: str) -> ResponseReturnValue:
     return render_aarecord(f"nexusstc_download:{nexusstc_id}")
 
 @page.get("/edsebk/<string:edsebk_id>")
 @page.get("/edsebk/<string:edsebk_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def edsebk_page(edsebk_id):
+def edsebk_page(edsebk_id: str) -> ResponseReturnValue:
     return render_aarecord(f"edsebk:{edsebk_id}")
 
 @page.get("/cerlalc/<string:cerlalc_id>")
 @page.get("/cerlalc/<string:cerlalc_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def cerlalc_page(cerlalc_id):
+def cerlalc_page(cerlalc_id: str) -> ResponseReturnValue:
     return render_aarecord(f"cerlalc:{cerlalc_id}")
 
 @page.get("/czech_oo42hcks/<string:czech_oo42hcks_id>")
 @page.get("/czech_oo42hcks/<string:czech_oo42hcks_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def czech_oo42hcks_page(czech_oo42hcks_id):
+def czech_oo42hcks_page(czech_oo42hcks_id: str) -> ResponseReturnValue:
     return render_aarecord(f"czech_oo42hcks:{czech_oo42hcks_id}")
 
 @page.get("/gbooks/<string:gbooks_id>")
 @page.get("/gbooks/<string:gbooks_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def gbooks_page(gbooks_id):
+def gbooks_page(gbooks_id: str) -> ResponseReturnValue:
     return render_aarecord(f"gbooks:{gbooks_id}")
 
 @page.get("/goodreads/<string:goodreads_id>")
 @page.get("/goodreads/<string:goodreads_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def goodreads_page(goodreads_id):
+def goodreads_page(goodreads_id: str) -> ResponseReturnValue:
     return render_aarecord(f"goodreads:{goodreads_id}")
 
 @page.get("/isbngrp/<string:isbngrp_id>")
 @page.get("/isbngrp/<string:isbngrp_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def isbngrp_page(isbngrp_id):
+def isbngrp_page(isbngrp_id: str) -> ResponseReturnValue:
     return render_aarecord(f"isbngrp:{isbngrp_id}")
 
 @page.get("/libby/<string:libby_id>")
 @page.get("/libby/<string:libby_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def libby_page(libby_id):
+def libby_page(libby_id: str) -> ResponseReturnValue:
     return render_aarecord(f"libby:{libby_id}")
 
 @page.get("/rgb/<string:rgb_id>")
 @page.get("/rgb/<string:rgb_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def rgb_page(rgb_id):
+def rgb_page(rgb_id: str) -> ResponseReturnValue:
     return render_aarecord(f"rgb:{rgb_id}")
 
 @page.get("/trantor/<string:trantor_id>")
 @page.get("/trantor/<string:trantor_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def trantor_page(trantor_id):
+def trantor_page(trantor_id: str) -> ResponseReturnValue:
     return render_aarecord(f"trantor:{trantor_id}")
 
 @page.get("/airitibooks/<string:airitibooks_id>")
 @page.get("/airitibooks/<string:airitibooks_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def airitibooks_page(airitibooks_id):
+def airitibooks_page(airitibooks_id: str) -> ResponseReturnValue:
     return render_aarecord(f"airitibooks:{airitibooks_id}")
 
 @page.get("/bloomsbury/<string:bloomsbury_id>")
 @page.get("/bloomsbury/<string:bloomsbury_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def bloomsbury_page(bloomsbury_id):
+def bloomsbury_page(bloomsbury_id: str) -> ResponseReturnValue:
     return render_aarecord(f"bloomsbury:{bloomsbury_id}")
 
 @page.get("/chinese_architecture/<string:chinese_architecture_id>")
 @page.get("/chinese_architecture/<string:chinese_architecture_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def chinese_architecture_page(chinese_architecture_id):
+def chinese_architecture_page(chinese_architecture_id: str) -> ResponseReturnValue:
     return render_aarecord(f"chinese_architecture:{chinese_architecture_id}")
 
 @page.get("/hentai/<string:hentai_id>")
 @page.get("/hentai/<string:hentai_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def hentai_page(hentai_id):
+def hentai_page(hentai_id: str) -> ResponseReturnValue:
     return render_aarecord(f"hentai:{hentai_id}")
 
 @page.get("/kulturpass/<string:kulturpass_id>")
 @page.get("/kulturpass/<string:kulturpass_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def kulturpass_page(kulturpass_id):
+def kulturpass_page(kulturpass_id: str) -> ResponseReturnValue:
     return render_aarecord(f"kulturpass:{kulturpass_id}")
 
 @page.get("/hathi/<path:hathi_id>")
 @page.get("/hathi/<path:hathi_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def hathi_page(hathi_id):
+def hathi_page(hathi_id: str) -> ResponseReturnValue:
     return render_aarecord(f"hathi:{hathi_id}")
 
 @page.get("/huawen_library/<string:huawen_library_id>")
 @page.get("/huawen_library/<string:huawen_library_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def huawen_library_page(huawen_library_id):
+def huawen_library_page(huawen_library_id: str) -> ResponseReturnValue:
     return render_aarecord(f"huawen_library:{huawen_library_id}")
 
 @page.get("/ptpress/<string:ptpress_id>")
 @page.get("/ptpress/<string:ptpress_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def ptpress_page(ptpress_id):
+def ptpress_page(ptpress_id: str) -> ResponseReturnValue:
     return render_aarecord(f"ptpress:{ptpress_id}")
 
 @page.get("/sciencereading/<string:sciencereading_id>")
 @page.get("/sciencereading/<string:sciencereading_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def sciencereading_page(sciencereading_id):
+def sciencereading_page(sciencereading_id: str) -> ResponseReturnValue:
     return render_aarecord(f"sciencereading:{sciencereading_id}")
 
 @page.get("/shukui/<string:shukui_id>")
 @page.get("/shukui/<string:shukui_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def shukui_page(shukui_id):
+def shukui_page(shukui_id: str) -> ResponseReturnValue:
     return render_aarecord(f"shukui:{shukui_id}")
 
 @page.get("/sklib/<string:sklib_id>")
 @page.get("/sklib/<string:sklib_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def sklib_page(sklib_id):
+def sklib_page(sklib_id: str) -> ResponseReturnValue:
     return render_aarecord(f"sklib:{sklib_id}")
 
 @page.get("/twlibrary/<string:twlibrary_id>")
 @page.get("/twlibrary/<string:twlibrary_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def twlibrary_page(twlibrary_id):
+def twlibrary_page(twlibrary_id: str) -> ResponseReturnValue:
     return render_aarecord(f"twlibrary:{twlibrary_id}")
 
 @page.get("/wanfang/<string:wanfang_id>")
 @page.get("/wanfang/<string:wanfang_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def wanfang_page(wanfang_id):
+def wanfang_page(wanfang_id: str) -> ResponseReturnValue:
     return render_aarecord(f"wanfang:{wanfang_id}")
 
 @page.get("/zjjd/<string:zjjd_id>")
 @page.get("/zjjd/<string:zjjd_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def zjjd_page(zjjd_id):
+def zjjd_page(zjjd_id: str) -> ResponseReturnValue:
     return render_aarecord(f"zjjd:{zjjd_id}")
 
 @page.get("/oclc_library/<string:oclc_library>")
 @page.get("/oclc_library/<string:oclc_library>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def oclc_library_page(oclc_library):
+def oclc_library_page(oclc_library: str) -> ResponseReturnValue:
     return render_aarecord(f"oclc_library:{oclc_library}")
 
 @page.get("/motw/<string:motw_id>")
 @page.get("/motw/<string:motw_id>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def motw_page(motw_id):
+def motw_page(motw_id: str) -> ResponseReturnValue:
     return render_aarecord(f"motw:{motw_id}")
 
 
@@ -10617,7 +10685,7 @@ VIEWER_SUPPORTED_EXTENSIONS = {
     "villainjs": ["rar", "zip"]
 }
 
-def render_aarecord(record_id):
+def render_aarecord(record_id: str) -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
@@ -10627,6 +10695,7 @@ def render_aarecord(record_id):
             return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=record_id), 404
 
         g.live_debug = False
+        aarecords: list[AarecordWithAdditional] | None = None
         if request.args.get('livedebug') in [1, '1']:
             if not allthethings.utils.check_is_member(request.cookies, mariapersist_engine):
                 return "?livedebug=1 is only available for members.", 403
@@ -10641,7 +10710,7 @@ def render_aarecord(record_id):
             return redirect(f'/search?q="{record_id}"', code=301)
             # return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=record_id), 404
 
-        aarecord = aarecords[0]
+        aarecord: Aarecord = aarecords[0]
         account_id = allthethings.utils.get_account_id(request.cookies)
 
         render_fields = {
@@ -10664,7 +10733,7 @@ def render_aarecord(record_id):
 @page.get("/view")
 @page.get("/view/")
 @allthethings.utils.no_cache()
-def view_page():
+def view_page() -> ResponseReturnValue:
     url_input = request.args.get("url", "").strip()
     if url_input: 
         account_id = allthethings.utils.get_account_id(request.cookies)
@@ -10680,13 +10749,13 @@ def view_page():
 @page.get("/scidb")
 @page.get("/scidb/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60*3)
-def scidb_home_page():
+def scidb_home_page() -> ResponseReturnValue:
     return render_template("page/scidb_home.html", header_active="home/scidb", doi_input=request.args.get('doi'))
 
 @page.post("/scidb")
 @page.post("/scidb/")
 @allthethings.utils.no_cache()
-def scidb_redirect_page():
+def scidb_redirect_page() -> ResponseReturnValue:
     doi_input = request.args.get("doi", "").strip()
     return redirect(f"/scidb/{doi_input}", code=302)
 
@@ -10695,7 +10764,7 @@ def scidb_redirect_page():
 @page.post("/scidb/<path:doi_input>")
 @page.post("/scidb/<path:doi_input>/")
 @allthethings.utils.no_cache()
-def scidb_page(doi_input):
+def scidb_page(doi_input: str) -> ResponseReturnValue:
     # account_id = allthethings.utils.get_account_id(request.cookies)
     # if account_id is None:
     #     return render_template("page/login_to_view.html", header_active="account/login_to_view")
@@ -10752,16 +10821,16 @@ def scidb_page(doi_input):
             )
         except Exception:
             return redirect(f'/search?index=journals&q="doi:{doi_input}"', code=302)
-        aarecords = [add_additional_to_aarecord(aarecord) for aarecord in (search_results_raw1['hits']['hits']+search_results_raw2['hits']['hits'])]
+        aarecords: list[Aarecord] = [add_additional_to_aarecord(aarecord) for aarecord in (search_results_raw1['hits']['hits']+search_results_raw2['hits']['hits'])]
         aarecords = [aarecord for aarecord in aarecords if aarecord['additional']['scidb_info'] is not None]
         aarecords.sort(key=lambda aarecord: aarecord['additional']['scidb_info']['priority'])
 
         if len(aarecords) == 0:
             return redirect(f'/search?index=journals&q="doi:{doi_input}"', code=302)
 
-        aarecord = aarecords[0]
+        aarecord: Aarecord = aarecords[0]
         scidb_info = aarecord['additional']['scidb_info']
-
+        assert scidb_info
         pdf_url = None
         download_url = None
         path_info = scidb_info['path_info']
@@ -10794,7 +10863,7 @@ def scidb_page(doi_input):
         }
         return render_template("page/scidb.html", **render_fields)
 
-def render_db_page(request, output, status_code):
+def render_db_page(request: Any, output: Any, status_code: int) -> ResponseReturnValue:
     if request.path.endswith('.html'):
         return render_template("page/json.html", nice_json=allthethings.utils.convert_to_jsonc_str(output)), status_code
     elif request.path.endswith('.flat'):
@@ -10802,7 +10871,7 @@ def render_db_page(request, output, status_code):
     else:
         return allthethings.utils.nice_json(output), status_code, {'Content-Type': 'text/json; charset=utf-8'}
 
-def protect_db_page(request):
+def protect_db_page(request: Any) -> ResponseReturnValue | None:
     if request.path.removesuffix('.html') in allthethings.utils.DB_EXAMPLE_PAGES:
         return None
     if not allthethings.utils.check_is_member(request.cookies, mariapersist_engine):
@@ -10816,7 +10885,7 @@ def protect_db_page(request):
 @page.get("/db/aarecord_mysql_debug/<path:aarecord_id>.json.html")
 @page.get("/db/aarecord_mysql_debug/<path:aarecord_id>.json.flat")
 @allthethings.utils.no_cache()
-def db_aarecord_json(aarecord_id):
+def db_aarecord_json(aarecord_id: str) -> ResponseReturnValue:
     if protect_return_val := protect_db_page(request):
         return protect_return_val
 
@@ -10836,7 +10905,7 @@ def db_aarecord_json(aarecord_id):
     if len(aarecords) == 0:
         return render_db_page(request, '{"error":"Record not found"}', 404)
 
-    aarecord_comments = {
+    aarecord_comments: CommentsDict = {
         "id": ("before", ["File from the combined collections of Anna's Archive.",
                            *top_comments,
                            "",
@@ -10857,7 +10926,7 @@ def db_aarecord_json(aarecord_id):
 @page.get("/db/source_record/<path:raw_path>.json.html")
 @page.get("/db/source_record/<path:raw_path>.json.flat")
 @allthethings.utils.no_cache()
-def db_source_record_json(raw_path):
+def db_source_record_json(raw_path: str) -> ResponseReturnValue:
     if protect_return_val := protect_db_page(request):
         return protect_return_val
 
@@ -10957,7 +11026,7 @@ def db_source_record_json(raw_path):
 @page.get("/db/aac_record/<string:aacid>.json.html")
 @page.get("/db/aac_record/<string:aacid>.json.flat")
 @allthethings.utils.no_cache()
-def db_aac_record_json(aacid):
+def db_aac_record_json(aacid: str) -> ResponseReturnValue:
     if protect_return_val := protect_db_page(request):
         return protect_return_val
 
@@ -10996,7 +11065,7 @@ def db_aac_record_json(aacid):
 @page.get("/fast_download/<string:md5_input>/<int:path_index>/<int:domain_index>")
 @page.get("/fast_download/<string:md5_input>/<int:path_index>/<int:domain_index>/")
 @allthethings.utils.no_cache()
-def md5_fast_download(md5_input, path_index, domain_index):
+def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> ResponseReturnValue:
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
 
@@ -11013,12 +11082,12 @@ def md5_fast_download(md5_input, path_index, domain_index):
             return redirect("/fast_download_not_member", code=302)
 
         with Session(engine):
-            aarecords = get_aarecords_elasticsearch([f"md5:{canonical_md5}"])
+            aarecords: list[AarecordWithAdditional] | None = get_aarecords_elasticsearch([f"md5:{canonical_md5}"])
             if aarecords is None:
                 return render_template("page/aarecord_issue.html", header_active="search"), 500
             if len(aarecords) == 0:
                 return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=md5_input), 404
-            aarecord = aarecords[0]
+            aarecord: AarecordWithAdditional = aarecords[0]
             try:
                 if account_fast_download_info['downloads_done_today'] > 800:
                     domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
@@ -11035,7 +11104,7 @@ def md5_fast_download(md5_input, path_index, domain_index):
                 return redirect("/fast_download_no_more", code=302)
             data_md5 = bytes.fromhex(canonical_md5)
             data_ip = allthethings.utils.canonical_ip_bytes(request.remote_addr)
-            mariapersist_session.connection().execute(text('INSERT IGNORE INTO mariapersist_fast_download_access (md5, ip, account_id) VALUES (:md5, :ip, :account_id)').bindparams(md5=data_md5, ip=data_ip, account_id=account_id))
+            mariapersist_session.connection().execute(text('INSERT IGNORE INTO mariapersist_fast_download_access (md5, ip, account_id) VALUES (:md5, :ip, :account_id)').bindparams(md5=data_md5, ip=data_ip, account_id=account_id))  # type: ignore[misc]
             mariapersist_session.commit()
         if (request.args.get('no_redirect') == '1') or domain.startswith('http://'):
             return render_template(
@@ -11056,11 +11125,11 @@ def md5_fast_download(md5_input, path_index, domain_index):
             else:
                 return redirect(url, code=302)
         
-def compute_download_speed(targeted_seconds, filesize, minimum, maximum):
+def compute_download_speed(targeted_seconds: int, filesize: int, minimum: int, maximum: int) -> int:
     return min(maximum, max(minimum, int(filesize/1000/targeted_seconds)))
 
 @cachetools.cached(cache=cachetools.TTLCache(maxsize=50000, ttl=3*60), condition=threading.Condition())
-def get_daily_download_count_from_ip(data_pseudo_ipv4):
+def get_daily_download_count_from_ip(data_pseudo_ipv4: bytes) -> int:
     with Session(mariapersist_engine) as mariapersist_session:
         data_hour_since_epoch = int(time.time() / 3600)
         cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -11072,7 +11141,7 @@ def get_daily_download_count_from_ip(data_pseudo_ipv4):
 @page.post("/slow_download/<string:md5_input>/<int:path_index>/<int:domain_index>")
 @page.post("/slow_download/<string:md5_input>/<int:path_index>/<int:domain_index>/")
 @allthethings.utils.no_cache()
-def md5_slow_download(md5_input, path_index, domain_index):
+def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> ResponseReturnValue:
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]
 
@@ -11096,12 +11165,12 @@ def md5_slow_download(md5_input, path_index, domain_index):
 
     account_id = allthethings.utils.get_account_id(request.cookies)
 
-    aarecords = get_aarecords_elasticsearch([f"md5:{canonical_md5}"])
+    aarecords: list[AarecordWithAdditional] | None = get_aarecords_elasticsearch([f"md5:{canonical_md5}"])
     if aarecords is None:
         return render_template("page/aarecord_issue.html", header_active="search"), 500
     if len(aarecords) == 0:
         return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=md5_input), 404
-    aarecord = aarecords[0]
+    aarecord: Aarecord = aarecords[0]
     try:
         domain_slow = allthethings.utils.get_slow_download_domains(data_ip, domain_index)
         domain_slowest = allthethings.utils.get_slowest_download_domains(data_ip, domain_index)
@@ -11170,10 +11239,10 @@ def md5_slow_download(md5_input, path_index, domain_index):
 
     data_md5 = bytes.fromhex(canonical_md5)
     with Session(mariapersist_engine) as mariapersist_session:
-        mariapersist_session.connection().execute(text('INSERT IGNORE INTO mariapersist_slow_download_access (md5, ip, account_id, pseudo_ipv4) VALUES (:md5, :ip, :account_id, :pseudo_ipv4)').bindparams(md5=data_md5, ip=data_ip, account_id=account_id, pseudo_ipv4=data_pseudo_ipv4))
+        mariapersist_session.connection().execute(text('INSERT IGNORE INTO mariapersist_slow_download_access (md5, ip, account_id, pseudo_ipv4) VALUES (:md5, :ip, :account_id, :pseudo_ipv4)').bindparams(md5=data_md5, ip=data_ip, account_id=account_id, pseudo_ipv4=data_pseudo_ipv4))  # type: ignore[misc]
         mariapersist_session.commit()
         data_hour_since_epoch = int(time.time() / 3600)
-        mariapersist_session.connection().execute(text('INSERT INTO mariapersist_slow_download_access_pseudo_ipv4_hourly (pseudo_ipv4, hour_since_epoch, count) VALUES (:pseudo_ipv4, :hour_since_epoch, 1) ON DUPLICATE KEY UPDATE count = count + 1').bindparams(hour_since_epoch=data_hour_since_epoch, pseudo_ipv4=data_pseudo_ipv4))
+        mariapersist_session.connection().execute(text('INSERT INTO mariapersist_slow_download_access_pseudo_ipv4_hourly (pseudo_ipv4, hour_since_epoch, count) VALUES (:pseudo_ipv4, :hour_since_epoch, 1) ON DUPLICATE KEY UPDATE count = count + 1').bindparams(hour_since_epoch=data_hour_since_epoch, pseudo_ipv4=data_pseudo_ipv4))  # type: ignore[misc]
         mariapersist_session.commit()
 
     return render_template(
@@ -11193,7 +11262,7 @@ def md5_slow_download(md5_input, path_index, domain_index):
 @page.get("/ipfs_downloads/<path:aarecord_id>")
 @page.get("/ipfs_downloads/<path:aarecord_id>/")
 @allthethings.utils.no_cache()
-def ipfs_downloads(aarecord_id):
+def ipfs_downloads(aarecord_id: str) -> str | tuple[str, int]:
     # We show the CID on the book page, so no real reason to block this.
     # if (request.headers.get('cf-worker') or '') != '':
     #     return redirect(f"/md5/{md5_input}", code=302)
@@ -11204,12 +11273,12 @@ def ipfs_downloads(aarecord_id):
     if not allthethings.utils.validate_aarecord_ids([aarecord_id]):
         return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=aarecord_id), 404
 
-    aarecords = get_aarecords_elasticsearch([aarecord_id])
+    aarecords: list[AarecordWithAdditional] | None = get_aarecords_elasticsearch([aarecord_id])
     if aarecords is None:
         return render_template("page/aarecord_issue.html", header_active="search"), 500
     if len(aarecords) == 0:
         return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=aarecord_id), 404
-    aarecord = aarecords[0]
+    aarecord: Aarecord = aarecords[0]
     try:
         ipfs_urls = aarecord['additional']['ipfs_urls']
     except Exception:
@@ -11223,7 +11292,7 @@ def ipfs_downloads(aarecord_id):
     )
 
 @functools.cache
-def all_search_aggs(display_lang, search_index_long):
+def all_search_aggs(display_lang: str, search_index_long: str) -> tuple[dict[str, Any], EsStatsEntry]:
     search_results_raw = allthethings.utils.get_smallstats()['aggs_search_results_raw_by_search_index_long'][search_index_long]
 
     all_aggregations = {}
@@ -11273,22 +11342,22 @@ def all_search_aggs(display_lang, search_index_long):
     #     if key not in content_type_keys_present:
     #         all_aggregations['search_record_sources'].append({ 'key': key, 'label': label, 'doc_count': 0 })
 
-    es_stat = { 'name': 'all_search_aggs//' + search_index_long, 'took': search_results_raw.get('took'), 'timed_out': search_results_raw.get('timed_out') }
+    es_stat: EsStatsEntry = { 'name': 'all_search_aggs//' + search_index_long, 'took': search_results_raw.get('took'), 'timed_out': search_results_raw.get('timed_out') }
 
     return (all_aggregations, es_stat)
 
 number_of_search_primary_exceptions = 0
-def search(search_input, results_from: int, max_results:int, filter_values: dict = {}, custom_search_sorting=['_score'], search_desc:str="", search_index_short=""):
+def search(search_input: str, results_from: int, max_results: int, filter_values: FilterValues = {}, custom_search_sorting: CustomSearchSorting = ['_score'], search_desc: bool = False, search_index_short: str = "") -> SearchDict | tuple[str, int]:
     global number_of_search_primary_exceptions
     search_page_timer = time.perf_counter()
     had_es_timeout = False
     had_primary_es_timeout = False
     had_fatal_es_timeout = False
-    es_stats = []
+    es_stats: list[EsStatsEntry] = []
 
     search_index_long = allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING[search_index_short]
 
-    post_filter = []
+    post_filter: list[PostFilterEntry] = []
     for key, values in filter_values.items():
         if len(values) == 0:
             continue
@@ -11296,16 +11365,15 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
             post_filter.append({ "bool": { "must_not": { "terms": { f"search_only_fields.{key}": [value[len('anti__'):] if value != 'anti___empty' else '' for value in values if value.startswith('anti__')] } } } })
         if any([(not value.startswith('anti__')) for value in values]):
             post_filter.append({ "terms": { f"search_only_fields.{key}": [value if value != '_empty' else '' for value in values if not value.startswith('anti__')] } })
-
     main_search_fields = []
     if len(search_input) > 0:
         main_search_fields.append(('search_only_fields.search_text', search_input))
         if search_desc:
             main_search_fields.append(('search_only_fields.search_description_comments', search_input))
 
-    specific_search_fields_mapping = get_specific_search_fields_mapping(get_locale())
+    specific_search_fields_mapping: SpecificSearchFieldsMapping = get_specific_search_fields_mapping(get_locale())
 
-    specific_search_fields = []
+    specific_search_fields: list[SpecificSearchField] = []
     for number in range(1,10):
         term_type = request.args.get(f"termtype_{number}") or ""
         term_val = request.args.get(f"termval_{number}") or ""
@@ -11317,8 +11385,8 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
         if custom_search_sorting == ['_score']:
             custom_search_sorting = [{ "search_only_fields.search_added_date": "desc" }, '_score']
             if search_index_short == '':
-                post_filter.append({ "terms": { f"search_only_fields.search_content_type": ['book_nonfiction', 'book_fiction', 'book_unknown'] } })
-                post_filter.append({ "terms": { f"search_only_fields.search_access_types": ['aa_download'] } })
+                post_filter.append({ "terms": { "search_only_fields.search_content_type": ['book_nonfiction', 'book_fiction', 'book_unknown'] } })
+                post_filter.append({ "terms": { "search_only_fields.search_access_types": ['aa_download'] } })
     else:
         search_query = {
             "bool": {
@@ -11388,7 +11456,7 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
 
     es_handle = allthethings.utils.SEARCH_INDEX_TO_ES_MAPPING[search_index_long]
 
-    primary_search_searches = [
+    primary_search_searches: list[Mapping[str, Any]] = [
         { "index": allthethings.utils.all_virtshards_for_index(search_index_long) },
         {
             "size": max_results,
@@ -11397,22 +11465,22 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
             "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": { "bool": { "filter": post_filter } },
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
-            "track_total_hits": min(10000, 1.05*(results_from+max_results)),
+            "track_total_hits": min(10000, int(1.05*(results_from+max_results))),
             "timeout": (ES_TIMEOUT_PRIMARY_METADATA if es_handle == es_aux else ES_TIMEOUT_PRIMARY),
             # "knn": { "field": "search_only_fields.search_e5_small_query", "query_vector": list(map(float, get_e5_small_model().encode(f"query: {search_input}", normalize_embeddings=True))), "k": 10, "num_candidates": 1000 },
         },
     ]
 
     search_names = ['search1_primary']
-    search_results_raw = {'responses': [{} for search_name in search_names]}
+    search_results_raw: EsMsearchResponse = {'responses': [{} for search_name in search_names]}
     for attempt in range(1, 100):
         try:
-            search_results_raw = dict(es_handle.msearch(
-                request_timeout=(20 if es_handle == es_aux else 8),
+            search_results_raw = cast(EsMsearchResponse, dict(es_handle.msearch(
+                request_timeout=(20 if es_handle == es_aux else 8),  # type: ignore[arg-type]
                 max_concurrent_searches=64,
                 max_concurrent_shard_requests=64,
                 searches=primary_search_searches,
-            ))
+            )))
             for num, response in enumerate(search_results_raw['responses']):
                 if response.get('error'):
                     raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
@@ -11475,7 +11543,7 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
         for bucket in primary_response_raw['aggregations']['search_record_sources']['buckets']:
             doc_counts['search_record_sources'][bucket['key']] = bucket['doc_count']
 
-    aggregations = {}
+    aggregations: SearchAggregations = {}
     aggregations['search_most_likely_language_code'] = [{
             **bucket,
             'doc_count':    doc_counts['search_most_likely_language_code'].get(bucket['key'], 0),
@@ -11510,21 +11578,21 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
     # Only sort languages, for the other lists we want consistency.
     aggregations['search_most_likely_language_code'] = sorted(aggregations['search_most_likely_language_code'], key=lambda bucket: bucket['doc_count'] + (1000000000 if bucket['key'] == display_lang else 0), reverse=True)
 
-    search_aarecords = []
-    primary_hits_total_obj = { 'value': 0, 'relation': 'eq' }
+    search_aarecords: list[AarecordWithAdditional] = []
+    primary_hits_total_obj: HitsTotalObj = { 'value': 0, 'relation': 'eq' }
     if 'hits' in primary_response_raw:
         search_aarecords = [add_additional_to_aarecord(aarecord_raw) for aarecord_raw in primary_response_raw['hits']['hits'] if aarecord_raw['_id'] not in allthethings.utils.SEARCH_FILTERED_BAD_AARECORD_IDS]
         primary_hits_total_obj = primary_response_raw['hits']['total']
 
-    additional_search_aarecords = []
+    additional_search_aarecords: list[AarecordWithAdditional] = []
     additional_display_results = max(0, max_results-len(search_aarecords))
     if (results_from == 0) and (additional_display_results > 0) and (len(specific_search_fields) == 0):
         search_names2 = ['search2', 'search3', 'search4']
-        search_results_raw2 = {'responses': [{} for search_name in search_names2]}
+        search_results_raw2: EsMsearchResponse = {'responses': [{} for search_name in search_names2]}
         for attempt in range(1, 100):
             try:
-                search_results_raw2 = dict(es_handle.msearch(
-                    request_timeout=(20 if es_handle == es_aux else 6),
+                search_results_raw2 = cast(EsMsearchResponse, dict(es_handle.msearch(
+                    request_timeout=(20 if es_handle == es_aux else 6),  # type: ignore[arg-type]
                     max_concurrent_searches=64,
                     max_concurrent_shard_requests=64,
                     searches=[
@@ -11558,7 +11626,7 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
                             "timeout": (ES_TIMEOUT_METADATA if es_handle == es_aux else ES_TIMEOUT),
                         },
                     ]
-                ))
+                )))
                 for num, response in enumerate(search_results_raw2['responses']):
                     if response.get('error'):
                         raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
@@ -11595,23 +11663,24 @@ def search(search_input, results_from: int, max_results:int, filter_values: dict
     es_stats.append({ 'name': 'search_page_timer', 'took': (time.perf_counter() - search_page_timer) * 1000, 'timed_out': False })
 
 
-    search_dict = {}
-    search_dict['search_aarecords'] = search_aarecords[0:max_results]
-    search_dict['additional_search_aarecords'] = additional_search_aarecords[0:additional_display_results]
-    search_dict['max_search_aarecords_reached'] = (len(search_aarecords) >= max_results)
-    search_dict['max_additional_search_aarecords_reached'] = (len(additional_search_aarecords) >= additional_display_results)
-    search_dict['aggregations'] = aggregations
-    search_dict['search_index_short'] = search_index_short
-    search_dict['es_stats_json'] = es_stats
-    search_dict['had_primary_es_timeout'] = had_primary_es_timeout
-    search_dict['had_es_timeout'] = had_es_timeout
-    search_dict['had_fatal_es_timeout'] = had_fatal_es_timeout
-    search_dict['pagination_base_url'] = request.path + '?' + urllib.parse.urlencode([(k,v) for k,values in request.args.lists() for v in values if k != 'page'] + [('page', '')])
-    search_dict['primary_hits_total_obj'] = primary_hits_total_obj
-    search_dict['max_display_results'] = max_results
-    search_dict['search_desc'] = search_desc
-    search_dict['specific_search_fields'] = specific_search_fields
-    search_dict['specific_search_fields_mapping'] = specific_search_fields_mapping
+    search_dict: SearchDict = {
+        'search_aarecords': search_aarecords[0:max_results],
+        'additional_search_aarecords': additional_search_aarecords[0:additional_display_results],
+        'max_search_aarecords_reached': (len(search_aarecords) >= max_results),
+        'max_additional_search_aarecords_reached': (len(additional_search_aarecords) >= additional_display_results),
+        'aggregations': aggregations,
+        'search_index_short': search_index_short,
+        'es_stats_json': es_stats,
+        'had_primary_es_timeout': had_primary_es_timeout,
+        'had_es_timeout': had_es_timeout,
+        'had_fatal_es_timeout': had_fatal_es_timeout,
+        'pagination_base_url': request.path + '?' + urllib.parse.urlencode([(k,v) for k,values in request.args.lists() for v in values if k != 'page'] + [('page', '')]),
+        'primary_hits_total_obj': primary_hits_total_obj,
+        'max_display_results': max_results,
+        'search_desc': search_desc,
+        'specific_search_fields': specific_search_fields,
+        'specific_search_fields_mapping': specific_search_fields_mapping,
+    }
     return search_dict
 
 
@@ -11620,7 +11689,7 @@ MAX_DISPLAY_RESULTS = 50
 @page.get("/search")
 @page.get("/search/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
-def search_page():
+def search_page() -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
@@ -11656,7 +11725,7 @@ def search_page():
         return redirect(f"/search?q={potential_isbn}", code=302)
 
 
-    custom_search_sorting = ['_score']
+    custom_search_sorting: CustomSearchSorting = ['_score']
     if sort_value == "newest":
         custom_search_sorting = [{ "search_only_fields.search_year": "desc" }, '_score']
     elif sort_value == "oldest":
@@ -11673,6 +11742,9 @@ def search_page():
         custom_search_sorting = "___aa_random_sorting"
 
     search_dict = search(search_input, (page_value-1)*MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS, filter_values, custom_search_sorting, search_desc, search_index_short)
+    if isinstance(search_dict, tuple):
+        # forward weird error tuple return
+        return search_dict
     primary_hits_pages = 1 + (max(0, search_dict['primary_hits_total_obj']['value'] - 1) // MAX_DISPLAY_RESULTS)
     search_dict['primary_hits_pages'] = primary_hits_pages
     search_dict['display_value'] = display_value

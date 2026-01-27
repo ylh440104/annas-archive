@@ -80,4 +80,4 @@ line-length = 80
 line-length = 120
 
 [tool.pyrefly]
-project-includes = ["allthethings/page/views.py", "allthethings/utils.py"] # todo: expand
+project-includes = ["allthethings/page/**/*.py", "allthethings/utils.py"] # todo: expand

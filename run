@@ -171,21 +171,13 @@ function check-dumps {
 }
 
 function check:fix {
-  # Basic checks in lieu of a full CI pipeline
-  #
-  # It's expected that your CI environment has these tools available:
-  #   - https://github.com/koalaman/shellcheck
   lint:shellcheck
   lint:dockerfile
   lint:python --fix
-  format --help
+  format
 }
 
 function check {
-  # Basic checks in lieu of a full CI pipeline
-  #
-  # It's expected that your CI environment has these tools available:
-  #   - https://github.com/koalaman/shellcheck
   printf "\n> Running basic checks...\n" >&2
   lint:shellcheck
   lint:dockerfile
@@ -193,8 +185,7 @@ function check {
   lint:translations
 
   printf "\n> Verifying code formatting...\n" >&2
-  # skipping this until we have reformatted the codebase
-  # format --check
+  format --check
 
   printf "\n> Building docker images...\n" >&2
   if ! [ -f .env ]; then cp .env.dev .env; fi

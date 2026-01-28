@@ -214,7 +214,7 @@ function check {
   # flask cli dbreset
 
   printf "\n> Running english and japanese translation tests...\n" >&2
-  check-translations en jp
+  check-translations en ja
 
   printf "\n> Running python tests...\n" >&2
   test

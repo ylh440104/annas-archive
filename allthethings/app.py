@@ -11,16 +11,13 @@ import ipaddress
 import datetime
 import calendar
 import random
-import re
 import urllib.parse
 import traceback
-import cachetools
-import threading
 import jinja2
 import werkzeug.exceptions
 
 from celery import Celery
-from flask import Flask, request, g, redirect, url_for, make_response, render_template
+from flask import Flask, request, g, redirect, make_response, render_template
 from werkzeug.security import safe_join
 from werkzeug.debug import DebuggedApplication
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -29,11 +26,11 @@ from sqlalchemy.orm import Session
 
 from allthethings.account.views import account
 from allthethings.blog.views import blog
-from allthethings.page.views import page, all_search_aggs
+from allthethings.page.views import page
 from allthethings.dyn.views import dyn
 from allthethings.cli.views import cli
-from allthethings.extensions import engine, mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, X_AA_SECRET_CF, VALID_OTHER_DOMAINS, KNOWN_MIRROR_KEYS, KNOWN_MIRROR_DOMAIN
+from allthethings.extensions import mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS, KNOWN_MIRROR_KEYS, KNOWN_MIRROR_DOMAIN
 
 import allthethings.utils
 
@@ -119,8 +116,8 @@ def jinja_format_list(lst, style="standard"):
 
 
 # https://stackoverflow.com/a/31608030
-def jinja_shuffle_stable_day(l):
-    result = list(l)
+def jinja_shuffle_stable_day(list_items):
+    result = list(list_items)
     random.Random(datetime.datetime.now(tz=datetime.timezone.utc).strftime("%Y-%m-%d")).shuffle(result)
     return result
 

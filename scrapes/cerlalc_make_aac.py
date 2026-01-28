@@ -2,7 +2,6 @@ import pymysql
 import orjson
 import shortuuid
 import datetime
-import isbnlib
 import tqdm
 
 # Scrubbing:

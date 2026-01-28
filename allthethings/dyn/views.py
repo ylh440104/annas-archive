@@ -8,8 +8,6 @@ import pymysql
 import hashlib
 import hmac
 import httpx
-import email
-import email.policy
 import traceback
 import curlify2
 import babel.numbers as babel_numbers
@@ -29,8 +27,6 @@ from config.settings import (
     PAYMENT1B_KEY,
     PAYMENT1C_ID,
     PAYMENT1C_KEY,
-    PAYMENT1D_ID,
-    PAYMENT1D_KEY,
     PAYMENT2_URL,
     PAYMENT2_API_KEY,
     PAYMENT2_PROXIES,
@@ -490,8 +486,6 @@ def md5_inline_info(md5_input):
     canonical_md5 = md5_input.strip().lower()[0:32]
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
         return "Non-canonical md5", 404
-
-    account_id = allthethings.utils.get_account_id(request.cookies)
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_noping(mariapersist_session)

@@ -1,5 +1,4 @@
 import shortuuid
-import datetime
 import orjson
 from collections import OrderedDict
 
@@ -62,6 +61,6 @@ with open(output_filename, "wb") as outfile:
                     record = orjson.loads(line)
                     ordered_record = process_record(record)
                     outfile.write(orjson.dumps(ordered_record, option=orjson.OPT_APPEND_NEWLINE))
-                except json.JSONDecodeError as e:
+                except orjson.JSONDecodeError as e:
                     print(f"Skipping invalid JSON line in {filename}: {e}")
                     continue

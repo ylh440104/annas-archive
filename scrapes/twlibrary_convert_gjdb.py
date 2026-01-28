@@ -133,6 +133,10 @@ def make_update(d):
     return ", ".join(k + "=?" for k in keys), values
 
 
+def junk_fn(x):
+    return x in "()[]（）;；、"
+
+
 def title_similarity(a, b):
     if a is None:
         a = ""
@@ -140,7 +144,6 @@ def title_similarity(a, b):
         b = ""
     if a == b:
         return 1
-    junk_fn = lambda x: x in "()[]（）;；、"
     return difflib.SequenceMatcher(junk_fn, a, b, False).ratio()
 
 

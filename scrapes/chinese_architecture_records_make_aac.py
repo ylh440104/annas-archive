@@ -2,7 +2,6 @@ import csv
 import shortuuid
 import datetime
 import orjson
-from collections import OrderedDict
 
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
 output_filename = f"annas_archive_meta__aacid__chinese_architecture_records__{timestamp}--{timestamp}.jsonl"

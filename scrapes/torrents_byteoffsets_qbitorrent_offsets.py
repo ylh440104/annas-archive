@@ -112,7 +112,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
                         try:
                             with zf.open(zi) as entry:
                                 h = md5_of_fileobj(entry)
-                        except Exception as e:
+                        except Exception:
                             h = f"CORRUPT:{zi.filename}"
                         record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}
                         if zi.compress_type != 0:
@@ -136,7 +136,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
                             if entry is None:
                                 raise Exception("extractfile returned None")
                             h = md5_of_fileobj(entry)
-                        except Exception as e:
+                        except Exception:
                             h = f"CORRUPT:{ti.name}"
                         record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}
                         output_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -149,7 +149,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
             try:
                 with open(fullpath, "rb") as fh:
                     h = md5_of_fileobj(fh)
-            except Exception as e:
+            except Exception:
                 h = f"CORRUPT:{os.path.basename(fullpath)}"
             offset = cumulative
             record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}

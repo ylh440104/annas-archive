@@ -203,7 +203,7 @@ def mysql_build_aac_tables_internal():
                     try:
                         orjson.loads(line)
                     except Exception as err:
-                        raise Exception(f"Error parsing AAC JSON: {collection=} {filename=} {line=} {err=}")
+                        raise Exception(f"Error parsing AAC JSON: {collection=} {line=} {err=}")
 
                 # Parse "canonical AAC" more efficiently than parsing all the JSON
                 matches = re.match(rb'\{"aacid":"([^"]+)",("data_folder":"([^"]+)",)?"metadata":\{"[^"]+":([^,]+),("md5":"([^"]+)")?', line)
@@ -2016,7 +2016,7 @@ def mysql_build_aarecords_codes_numbers_internal():
                 connection.connection.ping(reconnect=True)
                 cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
 
-                cursor.execute(f'SET @code_prefix = "", @cnt := 0, @prev = ""')
+                cursor.execute('SET @code_prefix = "", @cnt := 0, @prev = ""')
                 cursor.execute(f"""ANALYZE SELECT 
                                 LAST_VALUE(
                                     IF(RAND() < {CODE_PREFIX_SAMPLING} OR NOT COLUMN_EXISTS(@code_prefix, SUBSTRING_INDEX(code, ":", 1)),
@@ -2027,9 +2027,9 @@ def mysql_build_aarecords_codes_numbers_internal():
                                         ), NULL
                                     ), 0) as p
                                 FROM {tablename}""")
-                cursor.execute(f"SET @code_prefix = COLUMN_ADD(@code_prefix, @prev, @cnt);")
+                cursor.execute("SET @code_prefix = COLUMN_ADD(@code_prefix, @prev, @cnt);")
 
-                cursor.execute(f"SELECT COLUMN_JSON(@code_prefix) as code_prefix;")
+                cursor.execute("SELECT COLUMN_JSON(@code_prefix) as code_prefix;")
                 return orjson.loads(cursor.fetchone()["code_prefix"])
 
         start = time.perf_counter()
@@ -2051,7 +2051,7 @@ def mysql_build_aarecords_codes_numbers_internal():
                 partition_defs.append({"aprox_count": acc[0], "n": acc[2], "bounds": (acc[3], code_prefix + ";"), "prefix_list": acc[1]})
                 acc = [0, [], len(partition_defs), code_prefix + ";"]
 
-        print(f"Deleting old aarecords_codes table if it exists (not ideal, but it takes up too much space otherwise)...")
+        print("Deleting old aarecords_codes table if it exists (not ideal, but it takes up too much space otherwise)...")
         with engine.connect() as connection:
             connection.connection.ping(reconnect=True)
             cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
@@ -2083,7 +2083,7 @@ def mysql_build_aarecords_codes_numbers_internal():
                 # --------------------------------------------------------------
                 start = time.perf_counter()
                 cursor.execute(
-                    f'SET @rownum := 0, @drank := 0, @prev_code := "", @prev_aarecord_id := "", @prn := "", @pdr := "", @prn_val := 0, @pdr_val := 0, @prev_prefix := "", @code_same := 0, @prefix_same := 0, @code_and_id_same := 0'
+                    'SET @rownum := 0, @drank := 0, @prev_code := "", @prev_aarecord_id := "", @prn := "", @pdr := "", @prn_val := 0, @pdr_val := 0, @prev_prefix := "", @code_same := 0, @prefix_same := 0, @code_and_id_same := 0'
                 )
                 cursor.execute(f"""CREATE OR REPLACE TABLE aarecords_codes_new_p{opts["n"]} (code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, aarecord_id_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH}) NOT NULL, row_number_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_order_by_code BIGINT NOT NULL DEFAULT 0, row_number_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (code, aarecord_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
                                 IGNORE SELECT LAST_VALUE(@code_and_id_same := (y.code = @prev_code AND y.aarecord_id = @prev_aarecord_id), @code_same := y.code = @prev_code, @prefix_same := prefix = @prev_prefix, IF(@code_and_id_same, @rownum, @rownum := @rownum + 1)) AS row_number_order_by_code,
@@ -2115,7 +2115,7 @@ def mysql_build_aarecords_codes_numbers_internal():
 
         start = time.perf_counter()
         futures = list(map(lambda x: executor.submit(build_partition, x), partition_defs))
-        complete = [future.result() for future in concurrent.futures.as_completed(futures)]  # fail fast
+        [future.result() for future in concurrent.futures.as_completed(futures)]  # fail fast
 
         if SLOW_DATA_IMPORTS:
             print(f'Partitioning breakdown: { orjson.dumps(partition_defs, option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2 ).decode("utf-8") }')
@@ -2135,7 +2135,7 @@ def mysql_build_aarecords_codes_numbers_internal():
         cursor.execute(
             f'CREATE TABLE aarecords_codes_new (row_number_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_order_by_code BIGINT NOT NULL DEFAULT 0, row_number_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, aarecord_id_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH}) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin PARTITION BY RANGE COLUMNS(code) (partition discard values less than (""))'
         )
-        cursor.execute(f"ALTER TABLE aarecords_codes_new ADD PRIMARY KEY (code, aarecord_id), add INDEX (aarecord_id_prefix, code, aarecord_id)")
+        cursor.execute("ALTER TABLE aarecords_codes_new ADD PRIMARY KEY (code, aarecord_id), add INDEX (aarecord_id_prefix, code, aarecord_id)")
         #   Partitions are checked for unique pk and respecting partition rules when we already know the data is correct
         # ! MariaDB 11.4 onwards supports CONVERT TABLE ... WITHOUT VALIDATION, change to that when updated
         start = time.perf_counter()
@@ -2147,7 +2147,7 @@ def mysql_build_aarecords_codes_numbers_internal():
         cursor.execute(
             f"CREATE TABLE aarecords_codes_prefixes_new (code_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, PRIMARY KEY (code_prefix)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
         )
-        cursor.executemany(f"INSERT INTO aarecords_codes_prefixes_new (code_prefix) VALUES (%s)", [(code_prefix,) for code_prefix in prefix_counts_summed.keys()])
+        cursor.executemany("INSERT INTO aarecords_codes_prefixes_new (code_prefix) VALUES (%s)", [(code_prefix,) for code_prefix in prefix_counts_summed.keys()])
 
         if SLOW_DATA_IMPORTS:
             connection.connection.ping(reconnect=True)
@@ -2172,7 +2172,7 @@ def mysql_build_aarecords_codes_numbers_internal():
         cursor.execute("COMMIT")
         cursor.execute("ALTER TABLE aarecords_codes_prefixes_new RENAME aarecords_codes_prefixes")
         cursor.execute("COMMIT")
-    print(f"Done!")
+    print("Done!")
 
 
 #################################################################################################

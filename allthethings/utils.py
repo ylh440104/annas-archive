@@ -35,7 +35,6 @@ import email
 import email.policy
 import py_pinyin_split
 import natsort
-import random
 from sqlalchemy.orm import Session
 
 from flask_babel import gettext, get_babel, force_locale
@@ -2705,7 +2704,6 @@ def add_isbns_unified(output_dict, potential_isbns):
     isbn13s = set()
     csbns = set()
     isbns_invalid = set()
-    isbn13s_invalid = set()
     for potential_isbn in potential_isbns:
         potential_isbn = potential_isbn.replace("-", "").replace(" ", "").strip()
         if "·" in potential_isbn:

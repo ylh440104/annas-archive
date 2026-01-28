@@ -1,7 +1,6 @@
 import shortuuid
 import datetime
 import orjson
-from collections import OrderedDict
 
 # cat sklib/metadata.json | jq -c '.hits[].source' | sort | uniq > sklib.jsonl
 

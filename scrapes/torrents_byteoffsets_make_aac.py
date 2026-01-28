@@ -3,7 +3,6 @@ import orjson
 import shortuuid
 import datetime
 import uuid
-import shortuuid
 
 
 # {"md5": "21f2f92cf999f9d8d7577b7923343b1a", "torrent_filename": "annas-archive-ia-acsm-a.tar.torrent", "byte_start": 115651584}
@@ -34,7 +33,7 @@ with open(output_file, "wb") as outfile:
 
                 try:
                     json_obj = orjson.loads(line)
-                except Exception as err:
+                except Exception:
                     print(f"Exception parsing JSON: {line=}")
                     raise
 

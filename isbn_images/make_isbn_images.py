@@ -48,7 +48,7 @@ for prefix, packed_isbns_binary in isbn_data.items():
         continue
     print(f"Adding {prefix.decode()} to images/all_isbns_smaller.png")
     color_image(all_isbns_png_smaller_red, packed_isbns_binary, addcolor=1.0 / float(smaller_scale * smaller_scale), scale=(smaller_scale * smaller_scale))
-print(f"Adding md5 to images/all_isbns_smaller.png")
+print("Adding md5 to images/all_isbns_smaller.png")
 color_image(all_isbns_png_smaller_green, isbn_data[b"md5"], addcolor=1.0 / float(smaller_scale * smaller_scale), scale=(smaller_scale * smaller_scale))
 PIL.Image.merge(
     "RGB",
@@ -74,7 +74,7 @@ for prefix, packed_isbns_binary in isbn_data.items():
         continue
     print(f"Adding {prefix.decode()} to images/all_isbns.png")
     color_image(all_isbns_png, packed_isbns_binary, color=(255, 50, 50))
-print(f"Adding md5 to images/all_isbns.png")
+print("Adding md5 to images/all_isbns.png")
 color_image(all_isbns_png, isbn_data[b"md5"], color=(50, 255, 50))
 all_isbns_png.save("images/all_isbns.png")
 

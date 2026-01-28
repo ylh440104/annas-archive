@@ -1,8 +1,6 @@
 import shortuuid
 import datetime
 import orjson
-import sqlite3
-from collections import OrderedDict
 
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT000000Z")
 output_filename = f"annas_archive_meta__aacid__motw_records__{timestamp}--{timestamp}.jsonl"

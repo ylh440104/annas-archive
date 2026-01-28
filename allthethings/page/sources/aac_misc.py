@@ -6,10 +6,6 @@ import re
 import datetime
 import traceback
 import string
-import collections
-import urllib.parse
-import more_itertools
-import natsort
 import xmltodict
 import base64
 import pymysql.cursors
@@ -44,21 +40,16 @@ from allthethings.page.types import (
     AacZjjdBookDict,
     AacMotwBookDict,
     AacCzechOo42hcksBookDict,
-    CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.openlibrary_marc.parse
 import allthethings.marc.marc_json
 import allthethings.utils
 
 from allthethings.page.helpers import (
-    ol_languages,
     strip_description,
     get_bcp47_lang_codes,
     combine_bcp47_lang_codes,
-    add_comments_to_dict,
-    sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode,
 )
 
 # Import process_ol_book_dict from ol module (same package)

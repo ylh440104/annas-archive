@@ -5,15 +5,12 @@ import orjson
 import re
 import datetime
 import collections
-import traceback
-import pymysql.cursors
 
 from allthethings.page.types import (
     FileUnifiedData,
     OlBookDict,
     OlEdition,
     OlWork,
-    CommentsDict,
 )
 from sqlalchemy.orm import Session
 from allthethings.extensions import engine
@@ -24,7 +21,6 @@ from allthethings.page.helpers import (
     strip_description,
     get_bcp47_lang_codes,
     combine_bcp47_lang_codes,
-    add_comments_to_dict,
 )
 
 

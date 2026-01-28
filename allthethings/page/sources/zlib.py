@@ -1,10 +1,9 @@
 """Z-Library source fetching functions."""
 
-from typing import Any, cast
+from typing import cast
 import orjson
 import traceback
 import collections
-import pymysql.cursors
 
 from allthethings.page.types import (
     ZlibBookDict,
@@ -15,16 +14,12 @@ from allthethings.page.types import (
     CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
-    make_temp_anon_zlib_path,
-    make_temp_anon_aac_path,
     add_comments_to_dict,
     strip_description,
     get_bcp47_lang_codes,
-    combine_bcp47_lang_codes,
 )
 
 zlib_book_dict_comments: CommentsDict = {

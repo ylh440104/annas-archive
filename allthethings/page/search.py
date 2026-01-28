@@ -4,18 +4,14 @@ Contains search aggregations, search function, and search_page route.
 """
 
 from typing import Any, Mapping, cast
-import functools
-import collections
-import orjson
-import pymysql.cursors
 import time
 import urllib.parse
 import isbnlib
 import traceback
 
-from flask import Blueprint, render_template, request, g, redirect, make_response
+from flask import render_template, request, g, redirect, make_response
 from flask.typing import ResponseReturnValue
-from flask_babel import gettext, get_locale
+from flask_babel import get_locale
 
 from allthethings.page.types import (
     SearchDict,
@@ -25,15 +21,13 @@ from allthethings.page.types import (
     PostFilterEntry,
     CustomSearchSorting,
     EsMsearchResponse,
-    EsSearchResponse,
     AarecordWithAdditional,
     SpecificSearchFieldsMapping,
     SpecificSearchField,
     HitsTotalObj,
 )
 
-from sqlalchemy.orm import Session
-from allthethings.extensions import engine, es, es_aux, mariapersist_engine
+from allthethings.extensions import es_aux, mariapersist_engine
 from config.settings import FLASK_DEBUG
 import allthethings.utils
 

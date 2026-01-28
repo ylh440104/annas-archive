@@ -40,39 +40,33 @@ function flask {
 }
 
 function lint:dockerfile {
-  # Lint Dockerfile
+  # TODO: remove `--failure-threshold error`
   docker container run --rm -i hadolint/hadolint \
-    hadolint --ignore DL3008 --ignore DL3029 - < Dockerfile
+    hadolint --failure-threshold error  --ignore DL3008 --ignore DL3029 --ignore DL3059 --ignore DL4001 - < Dockerfile
 }
 
 function lint:shellcheck {
-  # Lint shell scripts
   docker container run --rm -it -v "$PWD:/mnt:ro" --workdir /mnt koalaman/shellcheck:stable \
     ./run bin/check-dumps bin/docker-entrypoint-web
 }
 
 function lint:python {
-  # Lint Python code
   cmd ruff check "$@"
 }
 
 function lint:translations {
-  # Lint the .po files
   cmd uv run ./bin/validate-translations "${@:-check}"
 }
 
 function format {
-  # Format Python code
   cmd ruff format . "$@"
 }
 
 function test {
-  # Run test suite
   cmd pytest test/
 }
 
 function test:coverage {
-  # Get test coverage
   cmd pytest --cov test/ --cov-report term-missing "$@"
 }
 

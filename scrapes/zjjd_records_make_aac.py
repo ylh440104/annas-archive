@@ -1,8 +1,6 @@
 import shortuuid
 import datetime
 import orjson
-import sqlite3
-from collections import OrderedDict
 
 # cat zjjd.json | jq -c '.records[]' > zjjd.jsonl
 

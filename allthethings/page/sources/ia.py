@@ -1,23 +1,18 @@
 """Internet Archive source fetching functions."""
 
-from typing import Any, cast
 import orjson
 import re
 import datetime
 import traceback
-import urllib.parse
-import pymysql.cursors
 
 from allthethings.page.types import (
     IaRecordDict,
     CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
-    normalize_doi,
     strip_description,
     get_bcp47_lang_codes,
     combine_bcp47_lang_codes,

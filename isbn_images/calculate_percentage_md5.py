@@ -1,5 +1,4 @@
 import bencodepy
-import isbnlib
 import struct
 import tqdm
 import zstandard

@@ -1,8 +1,7 @@
 """User upload source fetching functions."""
 
-from typing import Any, Callable, Literal, cast
+from typing import Any, Callable
 import orjson
-import re
 import base64
 import hashlib
 import datetime
@@ -18,7 +17,6 @@ from allthethings.page.types import (
     CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
@@ -132,9 +130,7 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
     if len(opf_path_md5s) > 0:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
-        cursor.execute(
-            f"SELECT byte_offset, byte_length, filepath_raw_md5 FROM annas_archive_meta__aacid__upload_records WHERE filepath_raw_md5 IN %(opf_path_md5s)s", {"opf_path_md5s": opf_path_md5s}
-        )
+        cursor.execute("SELECT byte_offset, byte_length, filepath_raw_md5 FROM annas_archive_meta__aacid__upload_records WHERE filepath_raw_md5 IN %(opf_path_md5s)s", {"opf_path_md5s": opf_path_md5s})
 
         metadata_upload_records_path_md5s = []
         metadata_upload_records_offsets_and_lengths = []

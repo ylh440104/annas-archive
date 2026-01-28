@@ -3,10 +3,8 @@ import jwt
 import shortuuid
 import orjson
 import babel
-import hashlib
 import re
 import functools
-import urllib
 import pymysql
 import collections
 

@@ -1,6 +1,6 @@
 """DuXiu/CADAL source fetching functions."""
 
-from typing import Any, Literal, cast
+from typing import Literal, cast
 import orjson
 import re
 import isbnlib
@@ -18,13 +18,11 @@ from allthethings.page.types import (
     LangDetectResponse,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
     strip_description,
     get_bcp47_lang_codes,
-    combine_bcp47_lang_codes,
     add_comments_to_dict,
     sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode,
 )

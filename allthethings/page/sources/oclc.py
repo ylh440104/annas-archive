@@ -1,11 +1,10 @@
 """OCLC/WorldCat source fetching functions."""
 
-from typing import Any, cast
+from typing import Any
 import orjson
 import re
 import datetime
 import traceback
-import isbnlib
 import collections
 import urllib.parse
 import more_itertools
@@ -15,18 +14,14 @@ import pymysql.cursors
 from allthethings.page.types import (
     OclcDict,
     AacOclcLibraryBookDict,
-    CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
-    normalize_doi,
     strip_description,
     get_bcp47_lang_codes,
     combine_bcp47_lang_codes,
-    add_comments_to_dict,
 )
 
 

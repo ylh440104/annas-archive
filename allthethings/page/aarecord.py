@@ -8,8 +8,6 @@ import orjson
 import re
 import collections
 import functools
-import traceback
-import datetime
 import pymysql.cursors
 import isbnlib
 import fast_langdetect
@@ -17,20 +15,17 @@ import base64
 import urllib.parse
 import hashlib
 
-from flask import g, request
+from flask import g
 from flask_babel import gettext, force_locale, get_locale
 from config.settings import SLOW_DATA_IMPORTS, AACID_SMALL_DATA_IMPORTS
 
 from allthethings.page.types import (
-    FileUnifiedData,
     Aarecord,
     AarecordWithAdditional,
     EsHit,
     EsHitSource,
     AarecordAdditional,
-    SpecificSearchField,
     SpecificSearchFieldsMapping,
-    CommentsDict,
     IaRecordDict,
     SourceRecordWrapper,
     SourceRecordOl,
@@ -40,7 +35,7 @@ from allthethings.page.types import (
 )
 
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine, es, es_aux
+from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (
@@ -48,7 +43,6 @@ from allthethings.page.helpers import (
     get_bcp47_lang_codes_parse_substr,
     combine_bcp47_lang_codes,
     get_display_name_for_lang,
-    add_comments_to_dict,
     is_string_subsequence,
     sort_by_length_and_filter_subsequences_with_longest_string_and_normalize_unicode,
     make_temp_anon_aac_path,
@@ -96,8 +90,6 @@ from allthethings.page.sources import (
     get_aac_wanfang_book_dicts,
     get_aac_zjjd_book_dicts,
     get_aac_motw_book_dicts,
-    process_ol_book_dict,
-    marc_parse_into_file_unified_data,
 )
 
 number_of_get_aarecords_elasticsearch_exceptions = 0
@@ -380,7 +372,7 @@ def get_transitive_lookup_dicts(session: Session, lookup_table_name: str, codes:
                         isbn13_prefixes_to_codes[code[1][0:i]].append(code)
             if len(isbn13_prefixes_to_codes) > 0:
                 cursor.execute(
-                    f"SELECT code, aarecord_id FROM aarecords_codes_isbngrp_for_lookup WHERE code IN %(codes)s",
+                    "SELECT code, aarecord_id FROM aarecords_codes_isbngrp_for_lookup WHERE code IN %(codes)s",
                     {"codes": [f"isbn13_prefix:{isbn13_prefix}".encode() for isbn13_prefix in isbn13_prefixes_to_codes]},
                 )
                 for row in cursor.fetchall():
@@ -1615,11 +1607,11 @@ def get_aarecords_internal_mysql_finalize(
         aarecord_id = aarecord["id"]
         aarecord_id_split = cast(tuple[str, str], tuple(aarecord_id.split(":", 1)))
         source_records_transitive = source_records_transitive_by_aarecord_id[aarecord_id]
-        source_records_transitive_by_type = allthethings.utils.groupby(source_records_transitive, "source_type", "source_record")
+        # source_records_transitive_by_type = allthethings.utils.groupby(source_records_transitive, "source_type", "source_record")
         source_records_first_pass = source_records_first_pass_by_aarecord_id[aarecord_id]
         source_records_first_pass_by_type = allthethings.utils.groupby(source_records_first_pass, "source_type", "source_record")
         source_records_primary_linked_meta = source_records_primary_linked_meta_by_aarecord_id[aarecord_id]
-        source_records_primary_linked_meta_by_type = allthethings.utils.groupby(source_records_primary_linked_meta, "source_type", "source_record")
+        # source_records_primary_linked_meta_by_type = allthethings.utils.groupby(source_records_primary_linked_meta, "source_type", "source_record")
         source_records_primary_linked_meta_and_first_pass = source_records_primary_linked_meta + source_records_first_pass
         source_records_primary_linked_meta_and_first_pass_by_type = allthethings.utils.groupby(source_records_primary_linked_meta_and_first_pass, "source_type", "source_record")
         if len(source_records_primary_linked_meta) > 0:
@@ -1629,7 +1621,7 @@ def get_aarecords_internal_mysql_finalize(
             source_records_presented_metadata = source_records_transitive
             source_records_presented_metadata_and_first_pass = source_records_transitive
         source_records_presented_metadata_by_type = allthethings.utils.groupby(source_records_presented_metadata, "source_type", "source_record")
-        source_records_presented_metadata_and_first_pass_by_type = allthethings.utils.groupby(source_records_presented_metadata_and_first_pass, "source_type", "source_record")
+        # source_records_presented_metadata_and_first_pass_by_type = allthethings.utils.groupby(source_records_presented_metadata_and_first_pass, "source_type", "source_record")
 
         aarecord["file_unified_data"]["ipfs_infos"] = [ipfs_info for source_record in source_records_first_pass for ipfs_info in source_record["source_record"]["file_unified_data"]["ipfs_infos"]]
         for ipfs_info in aarecord["file_unified_data"]["ipfs_infos"]:
@@ -2270,8 +2262,6 @@ def get_aarecords_internal_mysql_finalize(
                             "requested_func": source_record["source_record"]["requested_func"],
                             "requested_key": source_record["source_record"]["requested_key"],
                             "requested_value": source_record["source_record"]["requested_value"],
-                            "requested_key": source_record["source_record"]["requested_key"],
-                            "requested_value": source_record["source_record"]["requested_value"],
                             "id": source_record["source_record"]["id"],
                         },
                     }
@@ -2282,8 +2272,6 @@ def get_aarecords_internal_mysql_finalize(
                         **source_record,
                         "source_record": {
                             "requested_func": source_record["source_record"]["requested_func"],
-                            "requested_key": source_record["source_record"]["requested_key"],
-                            "requested_value": source_record["source_record"]["requested_value"],
                             "requested_key": source_record["source_record"]["requested_key"],
                             "requested_value": source_record["source_record"]["requested_value"],
                             "id": source_record["source_record"]["id"],
@@ -3089,7 +3077,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
             elif ia_file_type == "ia2_acsmpdf":
                 server = "g3"
                 date = source_record["aa_ia_file"]["data_folder"].split("__")[3][0:8]
-                datetime = source_record["aa_ia_file"]["data_folder"].split("__")[3][0:16]
+                # datetime = source_record["aa_ia_file"]["data_folder"].split("__")[3][0:16]
                 if date in ["20241105"]:
                     server = "g6"
                 partner_path = make_temp_anon_aac_path(f"{server}/ia2_acsmpdf_files", source_record["aa_ia_file"]["aacid"], source_record["aa_ia_file"]["data_folder"])

@@ -3,13 +3,11 @@ Main views module for Anna's Archive.
 Contains page routes, Blueprint definition, and template rendering.
 """
 
-from typing import Any, cast
+from typing import Any
 import os
 import orjson
 import re
-import functools
 import hashlib
-import shortuuid
 import pymysql.cursors
 import time
 import base64
@@ -18,20 +16,17 @@ import urllib.parse
 import cachetools
 import threading
 
-from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory, Response
-from werkzeug.wrappers import Response as WerkzeugResponse
+from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory
 from flask.typing import ResponseReturnValue
 from allthethings.extensions import engine, es, es_aux, mariapersist_engine
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from flask_babel import gettext, force_locale, get_locale
-from config.settings import AA_EMAIL, DOWNLOADS_SECRET_KEY, AACID_SMALL_DATA_IMPORTS, FLASK_DEBUG, SLOW_DATA_IMPORTS
+from flask_babel import get_locale
+from config.settings import AA_EMAIL, DOWNLOADS_SECRET_KEY, FLASK_DEBUG
 
 from allthethings.page.types import (
     Aarecord,
     AarecordWithAdditional,
-    EsHit,
-    EsSearchResponse,
     CommentsDict,
 )
 
@@ -39,8 +34,6 @@ import allthethings.utils
 
 # Import from new modules
 from allthethings.page.helpers import (
-    ol_languages,
-    ol_languages_json,
     add_comments_to_dict,
 )
 
@@ -94,9 +87,7 @@ from allthethings.page.aarecord import (
 )
 
 from allthethings.page.search import (
-    all_search_aggs,
     search_page,
-    MAX_DISPLAY_RESULTS,
 )
 
 assert DOWNLOADS_SECRET_KEY is not None
@@ -275,9 +266,9 @@ except:
     pass
 
 
-@page.get(f"/isbn-visualization")
-@page.get(f"/isbn-visualization/")
-@page.get(f"/isbn-visualization/<path:filename>")
+@page.get("/isbn-visualization")
+@page.get("/isbn-visualization/")
+@page.get("/isbn-visualization/<path:filename>")
 def isbn_visualization_static(filename: str = "index.html") -> ResponseReturnValue:
     if filename.startswith("prefix-data") and filename.endswith(".json"):
         filename = f"{filename}.gz"
@@ -813,7 +804,6 @@ def member_codes_page() -> ResponseReturnValue:
     with Session(mariapersist_engine) as mariapersist_session:
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if account_fast_download_info is None:
-            prefix_b64 = request.args.get("prefix_b64") or ""
             return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
     return codes_page()
 
@@ -1532,7 +1522,7 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
         path_info = scidb_info["path_info"]
         if path_info:
             domain = random.choice(allthethings.utils.SCIDB_SLOW_DOWNLOAD_DOMAINS)
-            targeted_seconds_multiplier = 1.0
+            # targeted_seconds_multiplier = 1.0
             # minimum = 100
             # maximum = 500
             if fast_scidb:

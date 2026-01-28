@@ -1,13 +1,9 @@
 """Libgen (RS, Fiction, LI) source fetching functions."""
 
 from typing import Iterable, Any, cast
-import orjson
-import re
 import datetime
-import collections
 import traceback
 import urllib.parse
-import pymysql.cursors
 
 from allthethings.page.types import (
     LgrsBookDict,
@@ -17,7 +13,6 @@ from allthethings.page.types import (
     CommentsDict,
 )
 from sqlalchemy.orm import Session
-from allthethings.extensions import engine
 import allthethings.utils
 
 from allthethings.page.helpers import (

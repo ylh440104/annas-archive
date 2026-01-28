@@ -173,7 +173,7 @@ def strip_description(description: str) -> str:
 #     for attempt in range(1,100):
 #         try:
 #             return tiktoken.encoding_for_model("text-embedding-3-small")
-#         except:
+#         except Exception:
 #             if attempt > 20:
 #                 raise
 

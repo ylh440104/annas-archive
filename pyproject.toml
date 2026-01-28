@@ -79,8 +79,5 @@ line-length = 200
 [tool.ruff]
 line-length = 200
 
-[tool.ruff.lint]
-ignore = ["E722"]
-
 [tool.pyrefly]
 project-includes = ["allthethings/page/**/*.py", "allthethings/utils.py"] # todo: expand

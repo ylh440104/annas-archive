@@ -1222,7 +1222,7 @@ def get_aarecords_internal_mysql_finalize(
                         "source_why": f"get_ol_book_dicts('ol_edition') -- transitive_codes[{('ol', ol_book_dict['ol_edition'])}] -- from {' AND '.join(first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id][':'.join(('ol', ol_book_dict['ol_edition']))])}",
                     }
                 )
-            except:
+            except Exception:
                 # print(f"{aarecord_id=}\n\n{ol_book_dict=}\n\n{debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes']=':'.join(}\n\n{transitive_cod)es=}")
                 raise
     for code_full, ol_book_dicts in get_transitive_lookup_dicts(session, "aarecords_codes_ol_for_lookup", [code for code in transitive_codes.keys() if code[0] in ["isbn13", "ocaid"]]).items():

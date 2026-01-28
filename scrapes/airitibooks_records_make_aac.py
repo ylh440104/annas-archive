@@ -100,7 +100,7 @@ def process_li(li, source_filename):
         try:
             with open(f"/raw_bookmark_jsons/{isbn}.json", "r", encoding="utf-8") as fin:
                 result["bookmark_json"] = orjson.loads(fin.read())
-        except:
+        except Exception:
             pass
 
     uuid = shortuuid.uuid()

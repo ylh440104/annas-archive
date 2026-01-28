@@ -648,7 +648,7 @@ def elastic_reset_aarecords_internal():
             try:
                 es_handle.options(ignore_status=[400, 404]).indices.delete(index=index_name, master_timeout="60s", timeout="60s")  # Old
                 break
-            except:
+            except Exception:
                 if retry < 5:
                     time.sleep(10)
                     continue
@@ -660,7 +660,7 @@ def elastic_reset_aarecords_internal():
                 try:
                     es_handle.options(ignore_status=[400, 404]).indices.delete(index=f"{index_name}__{virtshard}", master_timeout="60s", timeout="60s")
                     break
-                except:
+                except Exception:
                     if retry < 5:
                         time.sleep(10)
                         continue

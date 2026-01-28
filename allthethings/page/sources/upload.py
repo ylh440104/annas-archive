@@ -188,7 +188,7 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
 
                 try:
                     opf_xml_dict = xmltodict.parse(opf_xml)
-                except:
+                except Exception:
                     if not serialized_file["filename"].startswith("badco/"):  # Known warnings
                         print(f"WARNING: opf_xml_dict couldn't be parsed in get_aac_upload_book_dicts: {metadata_opf_upload_record['aacid']=} {serialized_file['filename']=}")
                     continue

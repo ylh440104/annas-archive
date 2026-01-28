@@ -15,7 +15,7 @@ with open(f"annas_archive_meta__aacid__libby_records__{timestamp}--{timestamp}.j
                 continue
             try:
                 input_dict = orjson.loads(input_binary)
-            except:
+            except Exception:
                 raise Exception(f"Unexpected bad JSON: {input_binary=}")
             if "message" in input_dict:
                 if input_dict["message"] in [

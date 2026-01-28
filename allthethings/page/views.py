@@ -262,7 +262,7 @@ isbn_visualzation_prefix = f"{allthethings.utils.aac_path_prefix()}isbn-visualiz
 isbn_visualization_latest_timestamp = ""
 try:
     isbn_visualization_latest_timestamp = sorted([d for d in os.listdir(isbn_visualzation_prefix) if os.path.isdir(os.path.join(isbn_visualzation_prefix, d))])[-1]
-except:
+except Exception:
     pass
 
 

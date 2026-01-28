@@ -977,7 +977,7 @@ def get_aac_czech_oo42hcks_book_dicts(session: Session, key: str, values: list[s
                     potential_year = re.search(r"(\d\d\d\d)", year_vol_stripped)
                     if potential_year is not None:
                         aac_czech_oo42hcks_book_dict["file_unified_data"]["year_best"] = potential_year[0]
-            except:
+            except Exception:
                 print(f"{aac_record=}")
                 raise
             if (id_stripped := aac_record["metadata"]["record"]["identificator"].strip()) != "":

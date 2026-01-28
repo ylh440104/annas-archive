@@ -529,7 +529,7 @@ def validate_year(year):
     if year_str.isdigit():
         try:  # There are some weird cases such as "58¹⁰"
             year_int = int(year_str)
-        except:
+        except Exception:
             return False
         return year_int >= 1600 and year_int < 2100
     return False
@@ -942,7 +942,7 @@ def donation_id_to_receipt_id(donation_id):
 def receipt_id_to_donation_id(receipt_id):
     try:
         return shortuuid.encode(shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").decode(receipt_id))
-    except:
+    except Exception:
         return None
 
 
@@ -3395,7 +3395,7 @@ def get_lines_from_aac_file(cursor, collection, offsets_and_lengths) -> list[byt
         # Uncomment to fully verify JSON after read.
         # try:
         #     orjson.loads(line_bytes)
-        # except:
+        # except Exception:
         #     raise Exception(f"Bad JSON: {collection=} {byte_offset=} {byte_length=} {index=} {line_bytes=}")
         lines[index] = line_bytes
     return cast(list[bytes], lines)
@@ -3901,7 +3901,7 @@ def looks_like_pinyin(string):
     try:
         tokens = pinyin_tokenizer.tokenize(string_with_only_letters)
         return len(tokens) > 0
-    except:
+    except Exception:
         return False
 
 

@@ -2877,7 +2877,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
             )
         )
     for index in range(len(allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER)):
-        if g.known_mirror_mode:
+        if 'known_mirror_mode' in g and g.known_mirror_mode:
             if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[index]:
                 additional["slow_partner_urls"].append(
                     (

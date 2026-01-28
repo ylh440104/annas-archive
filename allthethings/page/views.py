@@ -978,6 +978,8 @@ def codes_page() -> ResponseReturnValue:
             INTERESTING_LABELS=INTERESTING_LABELS,
         )
 
+@page.get("/md5/<string:md5_input>")
+@page.get("/md5/<string:md5_input>/")
 def md5_page(md5_input: str) -> ResponseReturnValue:
     md5_input = md5_input[0:50]
     canonical_md5 = md5_input.strip().lower()[0:32]

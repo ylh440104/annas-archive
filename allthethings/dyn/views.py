@@ -25,7 +25,8 @@ from flask_babel import gettext, get_locale
 
 from allthethings.extensions import es, engine, mariapersist_engine
 from config.settings import PAYMENT1B_ID, PAYMENT1B_KEY, PAYMENT1C_ID, PAYMENT1C_KEY, PAYMENT1D_ID, PAYMENT1D_KEY, PAYMENT2_URL, PAYMENT2_API_KEY, PAYMENT2_PROXIES, PAYMENT2_HMAC, PAYMENT2_SIG_HEADER, GC_NOTIFY_SIG, HOODPAY_URL, HOODPAY_AUTH, PAYMENT3_DOMAIN, PAYMENT3_KEY
-from allthethings.page.views import get_aarecords_elasticsearch, ES_TIMEOUT_PRIMARY
+from allthethings.page.views import get_aarecords_elasticsearch
+from allthethings.page.search import ES_TIMEOUT_PRIMARY
 
 import allthethings.utils
 

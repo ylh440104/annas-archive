@@ -3163,7 +3163,7 @@ def get_torrents_data(mariapersist_engine):
             list_to_add.append({
                 "sort_key": small_file['file_path'] if group in ['libgen_li_comics', 'libgen_li_fic', 'libgen_li_magazines', 'libgen_li_standarts', 'libgen_rs_fic', 'libgen_rs_non_fic', 'scihub'] else (small_file['created'].strftime("%Y-%m-%d") + small_file['file_path']),
                 "created": small_file['created'].strftime("%Y-%m-%d"),
-                "new": (datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(days=30)) < small_file['created'],
+                "new": (datetime.datetime.now() - datetime.timedelta(days=30)) < small_file['created'],
                 "file_path": small_file['file_path'],
                 "metadata": metadata,
                 "aa_currently_seeding": aa_currently_seeding(metadata),

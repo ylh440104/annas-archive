@@ -32,7 +32,7 @@ CMD ["bash"]
 
 ###############################################################################
 
-FROM --platform=linux/amd64 python:3.10.5-slim-bullseye AS app
+FROM --platform=linux/amd64 python:3.12-slim-bullseye AS app
 
 WORKDIR /app
 

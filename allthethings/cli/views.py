@@ -29,7 +29,8 @@ from sqlalchemy.orm import Session
 from pymysql.constants import CLIENT
 from config.settings import SLOW_DATA_IMPORTS
 
-from allthethings.page.views import get_aarecords_internal_mysql, get_isbndb_dicts
+from allthethings.page.sources import get_isbndb_dicts
+from allthethings.page.aarecord import get_aarecords_internal_mysql
 
 cli = Blueprint("cli", __name__, template_folder="templates")
 

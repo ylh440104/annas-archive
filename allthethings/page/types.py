@@ -568,6 +568,13 @@ class AacOclcLibraryBookDict(BaseBookDict, total=False):
     oclc_library: str
     aac_record: "AacRecord"
 
+# ============================================================================
+# Language detection response
+# ============================================================================
+class LangDetectResponse(TypedDict, total=False):
+    lang: str
+    score: float
+
 
 # ============================================================================
 # DuXiu types
@@ -1279,6 +1286,12 @@ class ScidbInfo(TypedDict):
 # ============================================================================
 # Aarecord Additional - fields added by add_additional_to_aarecord
 # ============================================================================
+class TorrentPath(TypedDict):
+    collection: str
+    torrent_path: str
+    file_level1: str
+    file_level2: str
+
 class AarecordAdditional(TypedDict, total=False):
     filename: str
     filename_short: str
@@ -1304,12 +1317,6 @@ class AarecordAdditional(TypedDict, total=False):
     original_filename_best_name_only: str
     original_filename_additional: list[str]
     filename_without_annas_archive: str
-
-class TorrentPath(TypedDict):
-    collection: str
-    torrent_path: str
-    file_level1: str
-    file_level2: str
 
 class KV(TypedDict):
     key: str
@@ -1392,14 +1399,6 @@ class EsBoolFilter(TypedDict):
 
 
 PostFilterEntry = EsTermsFilter | EsBoolFilter
-
-
-# ============================================================================
-# Language detection response
-# ============================================================================
-class LangDetectResponse(TypedDict, total=False):
-    lang: str
-    score: float
 
 
 # ============================================================================

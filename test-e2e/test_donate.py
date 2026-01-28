@@ -5,9 +5,9 @@ def test_donate_amazon(authenticated_page: Page):
     page = authenticated_page
     page.goto("http://localtest.me:8000/")
 
-    page.get_by_test_id('header-bar').get_by_role("link", name="Donate").click()
+    page.get_by_test_id("header-bar").get_by_role("link", name="Donate").click()
 
-    page.get_by_text("BrilliantBookworm", exact=True).locator('..').get_by_role("button", name="Join", exact=True).click()
+    page.get_by_text("BrilliantBookworm", exact=True).locator("..").get_by_role("button", name="Join", exact=True).click()
     expect(page.get_by_text("Please select a payment method.", exact=True)).to_be_visible()
 
     page.get_by_role("button", name="Amazon.com gift card", exact=True).click()

@@ -6,8 +6,8 @@ from io import BufferedReader
 
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
 
-with open(f"annas_archive_meta__aacid__rgb_records__{timestamp}--{timestamp}.jsonl", 'wb') as output_file_handle:
-    with open('rgb1.mrc.mrc', 'rb') as file:
+with open(f"annas_archive_meta__aacid__rgb_records__{timestamp}--{timestamp}.jsonl", "wb") as output_file_handle:
+    with open("rgb1.mrc.mrc", "rb") as file:
         buffered = BufferedReader(file, 1000000)
         reader = MARCReader(buffered, to_unicode=True, permissive=True)
         for r in reader:
@@ -19,7 +19,7 @@ with open(f"annas_archive_meta__aacid__rgb_records__{timestamp}--{timestamp}.jso
             aac_record = {
                 "aacid": f"aacid__rgb_records__{timestamp}__{uuid}",
                 "metadata": {
-                    "nr": record['fields'][0]['001'],
+                    "nr": record["fields"][0]["001"],
                     "record": record,
                 },
             }

@@ -429,7 +429,7 @@ class TestPlaceholderTags:
 
     def test_multiple_placeholders(self):
         """Test multiple t-placeholder tags in the same block."""
-        html = '''<li t-msgid="page.volunteering.intro.light"><strong>Light volunteering work:</strong> if you can only spare a few hours here and there, there are still plenty of ways you can help out.<t-placeholder t-key="label"></t-placeholder><t-placeholder t-key="bold"></t-placeholder></li>'''
+        html = """<li t-msgid="page.volunteering.intro.light"><strong>Light volunteering work:</strong> if you can only spare a few hours here and there, there are still plenty of ways you can help out.<t-placeholder t-key="label"></t-placeholder><t-placeholder t-key="bold"></t-placeholder></li>"""
         result, messages = translate_html.translate_jinja_template(None, html)
 
         # Both placeholders should appear in the gettext call
@@ -462,7 +462,7 @@ class TestPlaceholderTags:
         result, messages = translate_html.translate_jinja_template(None, html)
 
         # Both the link and placeholder should appear in the gettext call
-        assert 'link=' in result
+        assert "link=" in result
         assert 'suffix=""' in result
         # The translation string should have the link but not the placeholder
         assert messages[0].string == "Visit <a %(link)s>our blog</a>"

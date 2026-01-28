@@ -14,21 +14,23 @@ def deep_sorted(obj):
     else:
         return obj
 
+
 def sort_file(file):
     print(f"Sorting {file}")
-    with open(file, 'rb') as f:
+    with open(file, "rb") as f:
         file_content = f.read()
-        if file_content.startswith(b'['):
+        if file_content.startswith(b"["):
             records = orjson.loads(file_content)
         else:
             records = orjsonl.load(file)
 
-    with open(file, 'wb') as f:
+    with open(file, "wb") as f:
         f.write(orjson.dumps(deep_sorted(records), option=orjson.OPT_APPEND_NEWLINE | orjson.OPT_INDENT_2))
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     args = argparse.ArgumentParser()
-    args.add_argument('files', nargs='+', type=pathlib.Path)
+    args.add_argument("files", nargs="+", type=pathlib.Path)
     args = args.parse_args()
 
     sort_file
@@ -37,4 +39,3 @@ if __name__=='__main__':
         list(executor.map(sort_file, args.files))
 
     print(f"Sorted {len(args.files)} files")
-

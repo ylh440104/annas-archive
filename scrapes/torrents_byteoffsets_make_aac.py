@@ -18,15 +18,15 @@ import shortuuid
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
 output_file = f"annas_archive_meta__aacid__torrents_byteoffsets_records__{timestamp}--{timestamp}.jsonl"
 
-namespace = uuid.UUID('67ead0d7-9c7f-4a22-a379-24e31d49308e')
+namespace = uuid.UUID("67ead0d7-9c7f-4a22-a379-24e31d49308e")
 
-json_files = glob.glob('*.jsonl')
+json_files = glob.glob("*.jsonl")
 if len(json_files) == 0:
     raise Exception("No JSON files found")
-with open(output_file, 'wb') as outfile:
+with open(output_file, "wb") as outfile:
     for filename in json_files:
         print(f"Processing {filename=}")
-        with open(filename, 'r') as infile:
+        with open(filename, "r") as infile:
             for line in infile:
                 line = line.strip()
                 if not line:
@@ -38,7 +38,7 @@ with open(output_file, 'wb') as outfile:
                     print(f"Exception parsing JSON: {line=}")
                     raise
 
-                if not ((len(json_obj['md5']) == 32) or (json_obj['md5'].startswith('CORRUPT:'))):
+                if not ((len(json_obj["md5"]) == 32) or (json_obj["md5"].startswith("CORRUPT:"))):
                     raise Exception(f"Invalid md5: {json_obj['md5']=}")
                 metadata_json = {
                     "md5": json_obj["md5"],
@@ -46,7 +46,12 @@ with open(output_file, 'wb') as outfile:
                 }
 
                 record_uuid = shortuuid.encode(uuid.uuid5(namespace, orjson.dumps(metadata_json).decode()))
-                outfile.write(orjson.dumps({
-                    "aacid": f"aacid__torrents_byteoffsets_records__{timestamp}__{record_uuid}",
-                    "metadata": metadata_json,
-                }, option=orjson.OPT_APPEND_NEWLINE))
+                outfile.write(
+                    orjson.dumps(
+                        {
+                            "aacid": f"aacid__torrents_byteoffsets_records__{timestamp}__{record_uuid}",
+                            "metadata": metadata_json,
+                        },
+                        option=orjson.OPT_APPEND_NEWLINE,
+                    )
+                )

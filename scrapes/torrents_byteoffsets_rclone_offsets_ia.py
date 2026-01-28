@@ -6,7 +6,8 @@ import hashlib
 import json
 from datetime import datetime
 
-def compute_md5_fileobj(fobj, chunk_size=128*1024*1024):
+
+def compute_md5_fileobj(fobj, chunk_size=128 * 1024 * 1024):
     # Compute MD5 hash for a file object
     md5 = hashlib.md5()
     while True:
@@ -15,6 +16,7 @@ def compute_md5_fileobj(fobj, chunk_size=128*1024*1024):
             break
         md5.update(chunk)
     return md5.hexdigest()
+
 
 def process_tar(path_tar):
     if not os.path.isfile(path_tar):
@@ -27,8 +29,7 @@ def process_tar(path_tar):
     output_path = os.path.join(dirbase, "offsets.jsonl")
 
     try:
-        with tarfile.open(path_tar, "r:") as tar, \
-             open(output_path, "a", encoding="utf-8") as out_fh:
+        with tarfile.open(path_tar, "r:") as tar, open(output_path, "a", encoding="utf-8") as out_fh:
             idx = 0
             member = tar.next()
             while member is not None:
@@ -39,11 +40,7 @@ def process_tar(path_tar):
                     if fobj is not None:
                         md5_hash = compute_md5_fileobj(fobj)
                         byte_start = getattr(member, "offset_data", None)
-                        record = {
-                            "md5": md5_hash,
-                            "torrent_filename": torrent_filename,
-                            "byte_start": byte_start
-                        }
+                        record = {"md5": md5_hash, "torrent_filename": torrent_filename, "byte_start": byte_start}
                         out_fh.write(json.dumps(record, ensure_ascii=False) + "\n")
                 member = tar.next()
 
@@ -59,6 +56,7 @@ def process_tar(path_tar):
     except Exception as e:
         print(f"[ERROR] Processing {path_tar}: {e}")
         return 1
+
 
 def main():
     if len(sys.argv) != 2:
@@ -80,6 +78,7 @@ def main():
         tar_path = os.path.join(dir_path, tar_name)
         print(f"\n=== Processing {tar_name} ===")
         process_tar(tar_path)
+
 
 if __name__ == "__main__":
     main()

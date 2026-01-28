@@ -42,12 +42,58 @@ from flask_babel import gettext, get_babel, force_locale
 
 from allthethings.extensions import es, es_aux, engine
 from allthethings.page.types import FileUnifiedData
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, MEMBERS_TELEGRAM_URL, PAYMENT2_URL, PAYMENT2_API_KEY, PAYMENT2_PROXIES, FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, HOODPAY_URL, HOODPAY_AUTH, PAYMENT3_DOMAIN, PAYMENT3_KEY, AACID_SMALL_DATA_IMPORTS
+from config.settings import (
+    SECRET_KEY,
+    DOWNLOADS_SECRET_KEY,
+    MEMBERS_TELEGRAM_URL,
+    PAYMENT2_URL,
+    PAYMENT2_API_KEY,
+    PAYMENT2_PROXIES,
+    FAST_PARTNER_SERVER1,
+    FAST_PARTNER_SERVER1_IP,
+    HOODPAY_URL,
+    HOODPAY_AUTH,
+    PAYMENT3_DOMAIN,
+    PAYMENT3_KEY,
+    AACID_SMALL_DATA_IMPORTS,
+)
 
 FEATURE_FLAGS = {}
 
-FAST_DOWNLOAD_DOMAINS = [x for x in ['asuycdg6.org', 'http://45.3.63.27:6060', FAST_PARTNER_SERVER1, FAST_PARTNER_SERVER1_IP, 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
-FAST_DOWNLOAD_DOMAINS2 = [x for x in ['asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'asuycdg5.org', 'http://62.182.80.139:6060', 'http://45.151.91.208:6060', 'b4mcx2ml.net', 'http://93.123.118.11:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'] if x is not None] # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS = [
+    x
+    for x in [
+        "asuycdg6.org",
+        "http://45.3.63.27:6060",
+        FAST_PARTNER_SERVER1,
+        FAST_PARTNER_SERVER1_IP,
+        "asuycdg5.org",
+        "http://62.182.80.139:6060",
+        "http://45.151.91.208:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
+        "wbsg8v.xyz",
+        "http://45.3.63.28:6060",
+    ]
+    if x is not None
+]  # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS2 = [
+    x
+    for x in [
+        "asuycdg5.org",
+        "http://62.182.80.139:6060",
+        "asuycdg5.org",
+        "http://62.182.80.139:6060",
+        "asuycdg5.org",
+        "http://62.182.80.139:6060",
+        "http://45.151.91.208:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
+        "wbsg8v.xyz",
+        "http://45.3.63.28:6060",
+    ]
+    if x is not None
+]  # KEEP SAME LENGTH (1)
 NGINX_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
     "http://93.123.118.11:6060": "b4mcx2ml.net",
@@ -56,22 +102,36 @@ NGINX_DOMAIN_MAP = {
     "http://45.3.63.27:6060": "asuycdg6.org",
     "http://45.3.63.28:6060": "wbsg8v.xyz",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False] # KEEP SAME LENGTH (2)
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False]  # KEEP SAME LENGTH (2)
+
+
 def download_variant(data_ip):
-    return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder='big', signed=False)) % 2
+    return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder="big", signed=False)) % 2
+
+
 def get_slow_download_domains(data_ip, domain_index):
     # if download_variant(data_ip) == 0:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'http://45.151.91.208:6060', 'http://45.151.91.208:6060', 'momot.rs', 'http://93.123.118.12:6060', 'wbsg8v.xyz', 'http://45.3.63.28:6060'][domain_index] # KEEP SAME LENGTH (2)
+    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060"][
+        domain_index
+    ]  # KEEP SAME LENGTH (2)
+
+
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH (2)
+        return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+            domain_index
+        ]  # KEEP SAME LENGTH (2)
     else:
-        return ['b4mcx2ml.net', 'http://93.123.118.11:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060', 'momot.rs', 'http://93.123.118.12:6060'][domain_index] # KEEP SAME LENGTH (2)
-SCIDB_SLOW_DOWNLOAD_DOMAINS = ['b4mcx2ml.net']
-SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else 'momot.rs']
+        return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+            domain_index
+        ]  # KEEP SAME LENGTH (2)
+
+
+SCIDB_SLOW_DOWNLOAD_DOMAINS = ["b4mcx2ml.net"]
+SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else "momot.rs"]
 
 DOWN_FOR_MAINTENANCE = False
 
@@ -81,43 +141,38 @@ AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH = 20
 
 # Per https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/37
 SEARCH_FILTERED_BAD_AARECORD_IDS = [
-    "md5:d41d8cd98f00b204e9800998ecf8427e", # md5("")
-    "md5:5058f1af8388633f609cadb75a75dc9d", # md5(".")
-
-    "md5:04d2f05ddc229e1134f360248306e679", # DuXiu pdown.htm (nothing in it, but huge aarecord data)
-    "md5:059de0e42971756d21194417ae43a3d6", # DuXiu down.htm
-    "md5:b019f4a7aa9f65b7ba835bb02affbea9", # DuXiu title.htm
-    "md5:069059c849fe2d702c773e926dbb2e8f", # DuXiu pright.htm
-    "md5:1bcaed70c5bd6be8d55757d0759fab5b", # DuXiu page.htm
-    "md5:862173bc197ea6b0f8dd6be8a991ecd8", # DuXiu note.htm
-    "md5:c7750c1e03cd7e81e46b95b46e06f6d5", # DuXiu media.htm
-    "md5:1fb2be5d75cb6922aacd830a7a581db3", # DuXiu log.htm
-    "md5:c84149ff3e818c2b99861c304a106e7f", # DuXiu left.htm
-    "md5:d1b79bbedba139796c52c3b6f2ea38f8", # DuXiu jsq.htm
-    "md5:8f6594696afe4d5e1cdeec2a0d348e7e", # DuXiu help.htm
-    "md5:48e65b117cf7ee5e35c63380589b229e", # DuXiu down.htm
-    "md5:8e3beff85bf9239ce0ff9fb73c95f471", # DuXiu content.htm
-    "md5:f78a6df1bd03c3cbf6b9d850bbf77083", # DuXiu preload.htm
-    "md5:c118085067fef07ffcdb4e16e6e6daad", # DuXiu right2.htm
-    "md5:f25beda1b913835967e439569e7ca957", # DuXiu top.htm
-    "md5:be0b48c69b41a40df335d9b4d816ef4d", # DuXiu frame.htm
-    "md5:ab467b234901a7a1cb496eefadfa8601", # DuXiu bz.htm
-    "md5:aac2367aa5c95f5d28241f5312626304", # DuXiu dh.htm
-    "md5:287fa081689c664c56edc78d88b90485", # DuXiu index.htm
-    "md5:0828f07dae4d9cadb501379312ef4f1e", # DuXiu source seller .txt file
-
+    "md5:d41d8cd98f00b204e9800998ecf8427e",  # md5("")
+    "md5:5058f1af8388633f609cadb75a75dc9d",  # md5(".")
+    "md5:04d2f05ddc229e1134f360248306e679",  # DuXiu pdown.htm (nothing in it, but huge aarecord data)
+    "md5:059de0e42971756d21194417ae43a3d6",  # DuXiu down.htm
+    "md5:b019f4a7aa9f65b7ba835bb02affbea9",  # DuXiu title.htm
+    "md5:069059c849fe2d702c773e926dbb2e8f",  # DuXiu pright.htm
+    "md5:1bcaed70c5bd6be8d55757d0759fab5b",  # DuXiu page.htm
+    "md5:862173bc197ea6b0f8dd6be8a991ecd8",  # DuXiu note.htm
+    "md5:c7750c1e03cd7e81e46b95b46e06f6d5",  # DuXiu media.htm
+    "md5:1fb2be5d75cb6922aacd830a7a581db3",  # DuXiu log.htm
+    "md5:c84149ff3e818c2b99861c304a106e7f",  # DuXiu left.htm
+    "md5:d1b79bbedba139796c52c3b6f2ea38f8",  # DuXiu jsq.htm
+    "md5:8f6594696afe4d5e1cdeec2a0d348e7e",  # DuXiu help.htm
+    "md5:48e65b117cf7ee5e35c63380589b229e",  # DuXiu down.htm
+    "md5:8e3beff85bf9239ce0ff9fb73c95f471",  # DuXiu content.htm
+    "md5:f78a6df1bd03c3cbf6b9d850bbf77083",  # DuXiu preload.htm
+    "md5:c118085067fef07ffcdb4e16e6e6daad",  # DuXiu right2.htm
+    "md5:f25beda1b913835967e439569e7ca957",  # DuXiu top.htm
+    "md5:be0b48c69b41a40df335d9b4d816ef4d",  # DuXiu frame.htm
+    "md5:ab467b234901a7a1cb496eefadfa8601",  # DuXiu bz.htm
+    "md5:aac2367aa5c95f5d28241f5312626304",  # DuXiu dh.htm
+    "md5:287fa081689c664c56edc78d88b90485",  # DuXiu index.htm
+    "md5:0828f07dae4d9cadb501379312ef4f1e",  # DuXiu source seller .txt file
     "md5:b0647953a182171074873b61200c71dd",
     "md5:820a4f8961ae0a76ad265f1678b7dfa5",
-
     # Bad/corrupted files
     "md5:66ae173a13618676eab9d717b9c89bee",
     "md5:f9b8e754eb0c1b506210b9098714cc47",
     "md5:f23501a25cfa99772b5d5e3452936fe1",
     "md5:8323739c166a9ce4ed003bd7a35bd379",
-
     # HathiTrust deletions (no matching record)
     "md5:fbc6ecb25c78bcb62dca6a03ba550ea0",
-
     # Likely CSAM
     "md5:d897ffc4e64cbaeae53a6005b6f155cc",
     "md5:8ae28a86719e3a4400145ac18b621efd",
@@ -134,7 +189,6 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:ffdbec06986b84f24fc786d89ce46528",
     "md5:ca10d6b2ee5c758955ff468591ad67d9",
     "md5:203ff713230e1dc19e2d09c1c04d2749",
-
     # More likely CSAM
     "md5:1655fb8bf8eae6256f1b2187e3c4a8aa",
     "md5:edcb56001c8c846b66cbea5fa4bf17f2",
@@ -321,9 +375,7 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:f6ef5a3fee63490f1eef9459f8fc7074",
     "md5:df8cff9983ca5768b76077ccf5033bd9",
     "md5:61b79e409935a09d7261575f48d44cf2",
-
     "md5:a4fae46015f663c73b2f8e6ae4d157a1",
-
     # Unconfirmed CSAM but suspicious enough to remove (were removed from zlib)
     "md5:455e2478e64413b3634f07478a78e466",
     "md5:73578bd2f3f076097d9b3be9caea5b20",
@@ -369,160 +421,184 @@ DB_EXAMPLE_PAGES = [
     "/db/aac_record/aacid__hathitrust_files__20250227T120812Z__22GT7yrb3SpiFbNagtGGv8.json.html",
 ]
 
+
 def sign_in_first_message():
     # TODO:TRANSLATE
     return "Please sign in first."
 
+
 def validate_canonical_md5s(canonical_md5s):
     return all([bool(re.match(r"^[a-f\d]{32}$", canonical_md5)) for canonical_md5 in canonical_md5s])
+
 
 def validate_ol_editions(ol_editions):
     return all([bool(re.match(r"^OL[\d]+M$", ol_edition)) for ol_edition in ol_editions])
 
+
 def validate_oclc_ids(oclc_ids):
     return all([str(oclc_id).isdigit() for oclc_id in oclc_ids])
+
 
 def validate_duxiu_ssids(duxiu_ssids):
     return all([(str(duxiu_ssid).isdigit() and int(duxiu_ssid) > 0) for duxiu_ssid in duxiu_ssids])
 
+
 def validate_magzdb_ids(magzdb_ids):
     return all([str(magzdb_id).isdigit() for magzdb_id in magzdb_ids])
+
 
 def validate_nexusstc_ids(nexusstc_ids):
     return all([bool(re.match(r"^[a-z\d]+$", nexusstc_id)) for nexusstc_id in nexusstc_ids])
 
+
 def validate_edsebk_ids(edsebk_ids):
     return all([str(edsebk_id).isdigit() for edsebk_id in edsebk_ids])
+
 
 def validate_aarecord_ids(aarecord_ids: list[str]):
     try:
         split_ids = split_aarecord_ids(aarecord_ids)
     except Exception:
         return False
-    return validate_canonical_md5s(split_ids['md5']) and validate_ol_editions(split_ids['ol']) and validate_oclc_ids(split_ids['oclc']) and validate_duxiu_ssids(split_ids['duxiu_ssid']) and validate_magzdb_ids(split_ids['magzdb']) and validate_nexusstc_ids(split_ids['nexusstc']) and validate_nexusstc_ids(split_ids['nexusstc_download']) and validate_edsebk_ids(split_ids['edsebk'])
+    return (
+        validate_canonical_md5s(split_ids["md5"])
+        and validate_ol_editions(split_ids["ol"])
+        and validate_oclc_ids(split_ids["oclc"])
+        and validate_duxiu_ssids(split_ids["duxiu_ssid"])
+        and validate_magzdb_ids(split_ids["magzdb"])
+        and validate_nexusstc_ids(split_ids["nexusstc"])
+        and validate_nexusstc_ids(split_ids["nexusstc_download"])
+        and validate_edsebk_ids(split_ids["edsebk"])
+    )
+
 
 def split_aarecord_ids(aarecord_ids: Iterable[str]):
     ret = {
-        'md5': [],
-        'ia': [],
-        'isbndb': [],
-        'ol': [],
-        'doi': [],
-        'oclc': [],
-        'oclc_library': [],
-        'duxiu_ssid': [],
-        'cadal_ssno': [],
-        'cadal_books_search_uuid': [],
-        'magzdb': [],
-        'nexusstc': [],
-        'nexusstc_download': [],
-        'edsebk': [],
-        'cerlalc': [],
-        'czech_oo42hcks': [],
-        'gbooks': [],
-        'goodreads': [],
-        'isbngrp': [],
-        'libby': [],
-        'rgb': [],
-        'trantor': [],
-        'hathi': [],
-        'airitibooks': [],
-        'bloomsbury': [],
-        'chinese_architecture': [],
-        'hentai': [],
-        'kulturpass': [],
-        'huawen_library': [],
-        'ptpress': [],
-        'sciencereading': [],
-        'shukui': [],
-        'sklib': [],
-        'twlibrary': [],
-        'wanfang': [],
-        'zjjd': [],
-        'motw': [],
+        "md5": [],
+        "ia": [],
+        "isbndb": [],
+        "ol": [],
+        "doi": [],
+        "oclc": [],
+        "oclc_library": [],
+        "duxiu_ssid": [],
+        "cadal_ssno": [],
+        "cadal_books_search_uuid": [],
+        "magzdb": [],
+        "nexusstc": [],
+        "nexusstc_download": [],
+        "edsebk": [],
+        "cerlalc": [],
+        "czech_oo42hcks": [],
+        "gbooks": [],
+        "goodreads": [],
+        "isbngrp": [],
+        "libby": [],
+        "rgb": [],
+        "trantor": [],
+        "hathi": [],
+        "airitibooks": [],
+        "bloomsbury": [],
+        "chinese_architecture": [],
+        "hentai": [],
+        "kulturpass": [],
+        "huawen_library": [],
+        "ptpress": [],
+        "sciencereading": [],
+        "shukui": [],
+        "sklib": [],
+        "twlibrary": [],
+        "wanfang": [],
+        "zjjd": [],
+        "motw": [],
     }
     for aarecord_id in aarecord_ids:
-        split_aarecord_id = aarecord_id.split(':', 1)
+        split_aarecord_id = aarecord_id.split(":", 1)
         ret[split_aarecord_id[0]].append(split_aarecord_id[1])
     return ret
 
+
 def path_for_aarecord_id(aarecord_id):
-    aarecord_id_split = aarecord_id.split(':', 1)
-    return '/' + aarecord_id_split[0] + '/' + aarecord_id_split[1]
+    aarecord_id_split = aarecord_id.split(":", 1)
+    return "/" + aarecord_id_split[0] + "/" + aarecord_id_split[1]
+
 
 def validate_year(year):
     if year is None:
         return False
     year_str = str(year)
     if year_str.isdigit():
-        try: # There are some weird cases such as "58¹⁰"
+        try:  # There are some weird cases such as "58¹⁰"
             year_int = int(year_str)
         except:
             return False
         return year_int >= 1600 and year_int < 2100
     return False
 
+
 def doi_is_isbn(doi):
-    return doi.startswith('10.978.') or doi.startswith('10.979.')
+    return doi.startswith("10.978.") or doi.startswith("10.979.")
+
 
 def make_file_unified_data() -> FileUnifiedData:
     output: FileUnifiedData = {
-        "cover_url_best": '',
+        "cover_url_best": "",
         "cover_url_additional": [],
-        "extension_best": '',
+        "extension_best": "",
         "extension_additional": [],
         "filesize_best": 0,
         "filesize_additional": [],
-        "title_best": '',
+        "title_best": "",
         "title_additional": [],
-        "author_best": '',
+        "author_best": "",
         "author_additional": [],
-        "publisher_best": '',
+        "publisher_best": "",
         "publisher_additional": [],
-        "edition_varia_best": '',
+        "edition_varia_best": "",
         "edition_varia_additional": [],
-        "year_best": '',
+        "year_best": "",
         "year_additional": [],
         "comments_multiple": [],
-        "stripped_description_best": '',
+        "stripped_description_best": "",
         "stripped_description_additional": [],
         "language_codes": [],
         "added_date_unified": {},
         "problems": [],
-        "content_type_best": '',
+        "content_type_best": "",
         "ipfs_infos": [],
     }
     init_identifiers_and_classification_unified(output)
     return output
 
-def scidb_info(aarecord: AarecordWithAdditional, additional: AarecordAdditional | None=None) -> ScidbInfo | None:
-    if additional is None:
-        additional = aarecord['additional']
 
-    if aarecord['indexes'] != ['aarecords_journals']:
+def scidb_info(aarecord: AarecordWithAdditional, additional: AarecordAdditional | None = None) -> ScidbInfo | None:
+    if additional is None:
+        additional = aarecord["additional"]
+
+    if aarecord["indexes"] != ["aarecords_journals"]:
         return None
 
-    valid_dois = [doi for doi in aarecord['file_unified_data']['identifiers_unified'].get('doi') or [] if not doi_is_isbn(doi)]
+    valid_dois = [doi for doi in aarecord["file_unified_data"]["identifiers_unified"].get("doi") or [] if not doi_is_isbn(doi)]
     if len(valid_dois) == 0:
         return None
-    if aarecord['file_unified_data']['extension_best'] != "pdf":
+    if aarecord["file_unified_data"]["extension_best"] != "pdf":
         return None
 
     scihub_link = None
-    scihub_dois = [source_record['source_record'] for source_record in aarecord['source_records'] if source_record['source_type'] == 'scihub_doi']
+    scihub_dois = [source_record["source_record"] for source_record in aarecord["source_records"] if source_record["source_type"] == "scihub_doi"]
     if len(scihub_dois) > 0:
         scihub_link = f"https://sci-hub.ru/{scihub_dois[0]['doi'].lower()}"
 
-    if (aarecord['file_unified_data']['content_type_best'] != "journal_article") and (scihub_link is None):
+    if (aarecord["file_unified_data"]["content_type_best"] != "journal_article") and (scihub_link is None):
         return None
 
     path_info = None
-    if len(additional['partner_url_paths']) > 0:
-        path_info = additional['partner_url_paths'][0]
+    if len(additional["partner_url_paths"]) > 0:
+        path_info = additional["partner_url_paths"][0]
 
     ipfs_url = None
-    if len(additional['ipfs_urls']) > 0:
-        ipfs_url = additional['ipfs_urls'][0]['url']
+    if len(additional["ipfs_urls"]) > 0:
+        ipfs_url = additional["ipfs_urls"][0]["url"]
 
     nexusstc_id = None
     # TODO: re-enable when Nexus/STC is more reliable
@@ -539,35 +615,35 @@ def scidb_info(aarecord: AarecordWithAdditional, additional: AarecordAdditional 
     else:
         return None
 
-    return { "priority": priority, "doi": valid_dois[0].lower(), "path_info": path_info, "scihub_link": scihub_link, "ipfs_url": ipfs_url, "nexusstc_id": nexusstc_id }
+    return {"priority": priority, "doi": valid_dois[0].lower(), "path_info": path_info, "scihub_link": scihub_link, "ipfs_url": ipfs_url, "nexusstc_id": nexusstc_id}
 
-JWT_PREFIX = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.'
+
+JWT_PREFIX = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
 
 ACCOUNT_COOKIE_NAME = "aa_account_id2"
+
 
 def strip_jwt_prefix(jwt_payload):
     if not jwt_payload.startswith(JWT_PREFIX):
         raise Exception("Invalid jwt_payload; wrong prefix")
-    return jwt_payload[len(JWT_PREFIX):]
+    return jwt_payload[len(JWT_PREFIX) :]
+
 
 def get_account_id(cookies):
     if len(cookies.get(ACCOUNT_COOKIE_NAME, "")) > 0:
         try:
             assert SECRET_KEY
-            account_data = jwt.decode(
-                jwt=JWT_PREFIX + cookies[ACCOUNT_COOKIE_NAME],
-                key=SECRET_KEY,
-                algorithms=["HS256"],
-                options={ "verify_signature": True, "require": ["iat"], "verify_iat": True }
-            )
+            account_data = jwt.decode(jwt=JWT_PREFIX + cookies[ACCOUNT_COOKIE_NAME], key=SECRET_KEY, algorithms=["HS256"], options={"verify_signature": True, "require": ["iat"], "verify_iat": True})
         except jwt.exceptions.InvalidTokenError:
             return None
         return account_data["a"]
     return None
 
+
 def secret_key_from_account_id(account_id):
-    hashkey = base58.b58encode(hashlib.md5(f"{SECRET_KEY}{account_id}".encode('utf-8')).digest()).decode('utf-8')
+    hashkey = base58.b58encode(hashlib.md5(f"{SECRET_KEY}{account_id}".encode("utf-8")).digest()).decode("utf-8")
     return f"{account_id}{hashkey}"
+
 
 def account_id_from_secret_key(secret_key):
     account_id = secret_key[0:7]
@@ -576,52 +652,57 @@ def account_id_from_secret_key(secret_key):
         return None
     return account_id
 
+
 @functools.cache
 def get_domain_lang_code(locale):
-    if locale.script == 'Hant':
-        return 'tw'
-    elif str(locale) == 'nb_NO':
-        return 'no'
-    elif str(locale) == 'pt_BR':
-        return 'br'
-    elif str(locale) == 'pt_PT':
-        return 'pt'
-    elif str(locale) == 'ku_TR':
-        return 'kmr'
+    if locale.script == "Hant":
+        return "tw"
+    elif str(locale) == "nb_NO":
+        return "no"
+    elif str(locale) == "pt_BR":
+        return "br"
+    elif str(locale) == "pt_PT":
+        return "pt"
+    elif str(locale) == "ku_TR":
+        return "kmr"
     else:
         return str(locale)
+
 
 @functools.cache
 def domain_lang_code_to_full_lang_code(domain_lang_code):
     if domain_lang_code == "tw":
-        return 'zh_Hant'
+        return "zh_Hant"
     elif domain_lang_code == "no":
-        return 'nb_NO'
+        return "nb_NO"
     elif domain_lang_code == "br":
-        return 'pt_BR'
+        return "pt_BR"
     elif domain_lang_code == "pt":
-        return 'pt_PT'
+        return "pt_PT"
     elif domain_lang_code == "kmr":
-        return 'ku_TR'
+        return "ku_TR"
     else:
         return domain_lang_code
 
+
 @functools.cache
 def get_domain_lang_code_display_name(locale):
-    if str(locale) == 'nb_NO':
-        return 'norsk bokmål'
-    elif str(locale) == 'pt_BR':
-        return 'Brasil: português'
-    elif str(locale) == 'pt_PT':
-        return 'Portugal: português'
-    elif str(locale) == 'ku_TR':
-        return 'Kurdish (Northern)'
+    if str(locale) == "nb_NO":
+        return "norsk bokmål"
+    elif str(locale) == "pt_BR":
+        return "Brasil: português"
+    elif str(locale) == "pt_PT":
+        return "Portugal: português"
+    elif str(locale) == "ku_TR":
+        return "Kurdish (Northern)"
     else:
         return locale.get_display_name()
+
 
 @functools.cache
 def get_full_lang_code(locale):
     return str(locale)
+
 
 @functools.cache
 def get_base_lang_code(locale):
@@ -637,10 +718,10 @@ def list_translations():
         if not os.path.isdir(dirname):
             continue
         for folder in os.listdir(dirname):
-            locale_dir = os.path.join(dirname, folder, 'LC_MESSAGES')
+            locale_dir = os.path.join(dirname, folder, "LC_MESSAGES")
             if not os.path.isdir(locale_dir):
                 continue
-            if any(x.endswith('.mo') for x in os.listdir(locale_dir)) and any(x.endswith('.po') for x in os.listdir(locale_dir)):
+            if any(x.endswith(".mo") for x in os.listdir(locale_dir)) and any(x.endswith(".po") for x in os.listdir(locale_dir)):
                 if folder in result:
                     raise Exception("Duplicate {folder=}")
                 try:
@@ -648,9 +729,10 @@ def list_translations():
                 except babel.UnknownLocaleError:
                     example_code = "[print(row) for row in sorted([{ 'code': code, 'name': babel.Locale.parse(code).get_display_name('en'), 'writing_population': langcodes.get(code).writing_population() } for code in babel.localedata.locale_identifiers()], key=lambda a: -a['writing_population']) if row['writing_population']>1000000]"
                     raise Exception(f"WARNING unknown language code: {folder=}. Be sure to use a language code that works with this: {example_code=}")
-                if get_domain_lang_code(result[folder]) != folder and folder not in ['pt_BR', 'pt_PT', 'nb_NO', 'zh_Hant']:
+                if get_domain_lang_code(result[folder]) != folder and folder not in ["pt_BR", "pt_PT", "nb_NO", "zh_Hant"]:
                     raise Exception(f"get_domain_lang_code does not roundtrip to folder: {result[folder]=} {folder=} {get_domain_lang_code(result[folder])}")
     return result
+
 
 # Example to convert back from MySQL to IPv4:
 # import ipaddress
@@ -661,9 +743,10 @@ def canonical_ip_bytes(ip):
     ipv6 = ipaddress.ip_address(ip)
     if ipv6.version == 4:
         # https://stackoverflow.com/a/19853184
-        prefix = int(ipaddress.IPv6Address('2002::'))
+        prefix = int(ipaddress.IPv6Address("2002::"))
         ipv6 = ipaddress.ip_address(prefix | (int(ipv6) << 80))
     return ipv6.packed
+
 
 def pseudo_ipv4_bytes(ip):
     ipv4orv6 = ipaddress.ip_address(ip)
@@ -677,31 +760,36 @@ def pseudo_ipv4_bytes(ip):
         raise Exception(f"Unexpected output length in pseudo_ipv4_bytes: {output=}")
     return output
 
+
 # Hardcoded for now from https://www.cloudflare.com/ips/
-CLOUDFLARE_NETWORKS = [ipaddress.ip_network(row) for row in [
-    '173.245.48.0/20',
-    '103.21.244.0/22',
-    '103.22.200.0/22',
-    '103.31.4.0/22',
-    '141.101.64.0/18',
-    '108.162.192.0/18',
-    '190.93.240.0/20',
-    '188.114.96.0/20',
-    '197.234.240.0/22',
-    '198.41.128.0/17',
-    '162.158.0.0/15',
-    '104.16.0.0/13',
-    '104.24.0.0/14',
-    '172.64.0.0/13',
-    '131.0.72.0/22',
-    '2400:cb00::/32',
-    '2606:4700::/32',
-    '2803:f800::/32',
-    '2405:b500::/32',
-    '2405:8100::/32',
-    '2a06:98c0::/29',
-    '2c0f:f248::/32',
-]]
+CLOUDFLARE_NETWORKS = [
+    ipaddress.ip_network(row)
+    for row in [
+        "173.245.48.0/20",
+        "103.21.244.0/22",
+        "103.22.200.0/22",
+        "103.31.4.0/22",
+        "141.101.64.0/18",
+        "108.162.192.0/18",
+        "190.93.240.0/20",
+        "188.114.96.0/20",
+        "197.234.240.0/22",
+        "198.41.128.0/17",
+        "162.158.0.0/15",
+        "104.16.0.0/13",
+        "104.24.0.0/14",
+        "172.64.0.0/13",
+        "131.0.72.0/22",
+        "2400:cb00::/32",
+        "2606:4700::/32",
+        "2803:f800::/32",
+        "2405:b500::/32",
+        "2405:8100::/32",
+        "2a06:98c0::/29",
+        "2c0f:f248::/32",
+    ]
+]
+
 
 def is_canonical_ip_cloudflare(canonical_ip_bytes):
     if not isinstance(canonical_ip_bytes, bytes):
@@ -718,25 +806,29 @@ def is_canonical_ip_cloudflare(canonical_ip_bytes):
             return True
     return False
 
+
 def public_cache(cloudflare_minutes=0, minutes=0):
     def fwrap(f):
         @functools.wraps(f)
         def wrapped_f(*args, **kwargs):
             r = flask.make_response(f(*args, **kwargs))
-            if r.headers.get('Cache-Control') is not None:
-                r.headers.add('X-AA-Debug-Cache-Control', r.headers.get('Cache-Control'))
-                r.headers.add('Cloudflare-CDN-Cache-Control', r.headers.get('Cache-Control'))
-                r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', r.headers.get('Cache-Control'))
+            if r.headers.get("Cache-Control") is not None:
+                r.headers.add("X-AA-Debug-Cache-Control", r.headers.get("Cache-Control"))
+                r.headers.add("Cloudflare-CDN-Cache-Control", r.headers.get("Cache-Control"))
+                r.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", r.headers.get("Cache-Control"))
             elif r.status_code <= 299:
-                r.headers.add('Cache-Control', f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
-                r.headers.add('X-AA-Debug-Cache-Control', f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
-                r.headers.add('Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
-                r.headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("X-AA-Debug-Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
             else:
                 add_nocache_to_headers(r.headers)
             return r
+
         return wrapped_f
+
     return fwrap
+
 
 def no_cache():
     def fwrap(f):
@@ -745,39 +837,45 @@ def no_cache():
             r = flask.make_response(f(*args, **kwargs))
             add_nocache_to_headers(r.headers)
             return r
+
         return wrapped_f
+
     return fwrap
 
+
 def add_nocache_to_headers(headers):
-    headers.add('Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-    headers.add('X-AA-Debug-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-    headers.add('Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
-    headers.add('X-AA-Debug-Cloudflare-CDN-Cache-Control', 'no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0')
+    headers.add("Cache-Control", "no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0")
+    headers.add("X-AA-Debug-Cache-Control", "no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0")
+    headers.add("Cloudflare-CDN-Cache-Control", "no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0")
+    headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", "no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0")
+
 
 @functools.cache
 def get_md5_report_type_mapping(display_lang):
     with force_locale(display_lang):
         return {
-            'metadata': gettext('common.md5_report_type_mapping.metadata'),
-            'download': gettext('common.md5_report_type_mapping.download'),
-            'broken': gettext('common.md5_report_type_mapping.broken'),
-            'pages': gettext('common.md5_report_type_mapping.pages'),
-            'spam': gettext('common.md5_report_type_mapping.spam'),
-            'copyright': gettext('common.md5_report_type_mapping.copyright'),
-            'other': gettext('common.md5_report_type_mapping.other'),
+            "metadata": gettext("common.md5_report_type_mapping.metadata"),
+            "download": gettext("common.md5_report_type_mapping.download"),
+            "broken": gettext("common.md5_report_type_mapping.broken"),
+            "pages": gettext("common.md5_report_type_mapping.pages"),
+            "spam": gettext("common.md5_report_type_mapping.spam"),
+            "copyright": gettext("common.md5_report_type_mapping.copyright"),
+            "other": gettext("common.md5_report_type_mapping.other"),
         }
 
+
 def nice_json(some_dict):
-    json_str = orjson.dumps(some_dict, option=orjson.OPT_INDENT_2 | orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8')
+    json_str = orjson.dumps(some_dict, option=orjson.OPT_INDENT_2 | orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
     # Triple-slashes means it shouldn't be put on the previous line.
     return re.sub(r'[ \n]*"//(?!/)', ' "//', json_str, flags=re.MULTILINE)
 
+
 def convert_to_jsonc_str(item, indent_level=0):
-    indent = '  ' * indent_level
-    inner_indent = '  ' * (indent_level+1)
+    indent = "  " * indent_level
+    inner_indent = "  " * (indent_level + 1)
     if isinstance(item, dict):
         if len(item) == 0:
-            return '{}'
+            return "{}"
         output = []
         keys = list(item.keys())
         index = 0
@@ -786,7 +884,7 @@ def convert_to_jsonc_str(item, indent_level=0):
         while index < len(keys):
             key = keys[index]
             value = item[key]
-            if key.startswith('///'):
+            if key.startswith("///"):
                 # Block comment for the next key
                 if isinstance(value, list):
                     block_comments.extend(value)
@@ -794,9 +892,9 @@ def convert_to_jsonc_str(item, indent_level=0):
                     block_comments.append(value)
                 index += 1
                 continue
-            elif key.startswith('//'):
+            elif key.startswith("//"):
                 # Inline comment for the key without slashes
-                actual_key = key.lstrip('/')
+                actual_key = key.lstrip("/")
                 inline_comments[actual_key] = value
                 index += 1
                 continue
@@ -804,47 +902,50 @@ def convert_to_jsonc_str(item, indent_level=0):
                 # Output block comments if any
                 if block_comments:
                     for comment_line in block_comments:
-                        output.append(f'{inner_indent}// {comment_line}')
+                        output.append(f"{inner_indent}// {comment_line}")
                     block_comments = []
                 # Process the value
                 if isinstance(value, dict) or isinstance(value, list):
                     # Recursively process nested structures
-                    value_str = convert_to_jsonc_str(value, indent_level+1)
+                    value_str = convert_to_jsonc_str(value, indent_level + 1)
                     line = f'{inner_indent}"{key}": {value_str}'
                 else:
                     # Simple value
-                    json_value = orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8')
+                    json_value = orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
                     line = f'{inner_indent}"{key}": {json_value}'
                 # Append inline comment if any
                 if key in inline_comments:
-                    line += f' // {inline_comments[key]}'
-                output.append(f'{line},')
+                    line += f" // {inline_comments[key]}"
+                output.append(f"{line},")
                 index += 1
-        return '{\n' + '\n'.join(output) + f'\n{indent}}}'
+        return "{\n" + "\n".join(output) + f"\n{indent}}}"
     elif isinstance(item, list):
         if len(item) == 0:
-            return '[]'
+            return "[]"
         elif len(item) == 1:
-            return '[' + convert_to_jsonc_str(item[0], indent_level) + ']'
+            return "[" + convert_to_jsonc_str(item[0], indent_level) + "]"
         else:
             output = []
             for elem in item:
                 value_str = convert_to_jsonc_str(elem, indent_level + 1)
-                output.append(f'{inner_indent}{value_str}')
-            return '[\n' + ',\n'.join(output) + f',\n{indent}]'
+                output.append(f"{inner_indent}{value_str}")
+            return "[\n" + ",\n".join(output) + f",\n{indent}]"
     else:
         # Leaf node
-        json_value = orjson.dumps(item, option=orjson.OPT_NON_STR_KEYS, default=str).decode('utf-8')
+        json_value = orjson.dumps(item, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
         return json_value
+
 
 def donation_id_to_receipt_id(donation_id):
     return shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").encode(shortuuid.decode(donation_id))
+
 
 def receipt_id_to_donation_id(receipt_id):
     try:
         return shortuuid.encode(shortuuid.ShortUUID(alphabet="23456789abcdefghijkmnopqrstuvwxyz").decode(receipt_id))
     except:
         return None
+
 
 # @cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=6*60*60), condition=threading.Condition())
 def usd_currency_rates_cached():
@@ -853,7 +954,38 @@ def usd_currency_rates_cached():
     # except forex_python.converter.RatesNotAvailableError:
     #     print("RatesNotAvailableError -- using fallback!")
     #     # 2023-05-04 fallback
-    return {'EUR': 0.9161704076958315, 'JPY': 131.46129180027486, 'BGN': 1.7918460833715073, 'CZK': 21.44663307375172, 'DKK': 6.8263857077416406, 'GBP': 0.8016032982134678, 'HUF': 344.57169033440226, 'PLN': 4.293449381584975, 'RON': 4.52304168575355, 'SEK': 10.432890517636281, 'CHF': 0.9049931287219424, 'ISK': 137.15071003206597, 'NOK': 10.43105817682089, 'TRY': 19.25744388456253, 'AUD': 1.4944571690334403, 'BRL': 5.047732478240953, 'CAD': 1.3471369674759506, 'CNY': 6.8725606962895105, 'HKD': 7.849931287219422, 'IDR': 14924.993128721942, 'INR': 81.87402656894183, 'KRW': 1318.1951442968393, 'MXN': 18.288960146587264, 'MYR': 4.398992212551534, 'NZD': 1.592945487860742, 'PHP': 54.56894182317912, 'SGD': 1.3290884104443428, 'THB': 34.054970224461755, 'ZAR': 18.225286303252407}
+    return {
+        "EUR": 0.9161704076958315,
+        "JPY": 131.46129180027486,
+        "BGN": 1.7918460833715073,
+        "CZK": 21.44663307375172,
+        "DKK": 6.8263857077416406,
+        "GBP": 0.8016032982134678,
+        "HUF": 344.57169033440226,
+        "PLN": 4.293449381584975,
+        "RON": 4.52304168575355,
+        "SEK": 10.432890517636281,
+        "CHF": 0.9049931287219424,
+        "ISK": 137.15071003206597,
+        "NOK": 10.43105817682089,
+        "TRY": 19.25744388456253,
+        "AUD": 1.4944571690334403,
+        "BRL": 5.047732478240953,
+        "CAD": 1.3471369674759506,
+        "CNY": 6.8725606962895105,
+        "HKD": 7.849931287219422,
+        "IDR": 14924.993128721942,
+        "INR": 81.87402656894183,
+        "KRW": 1318.1951442968393,
+        "MXN": 18.288960146587264,
+        "MYR": 4.398992212551534,
+        "NZD": 1.592945487860742,
+        "PHP": 54.56894182317912,
+        "SGD": 1.3290884104443428,
+        "THB": 34.054970224461755,
+        "ZAR": 18.225286303252407,
+    }
+
 
 def check_is_member(cookies, mariapersist_engine):
     account_id = get_account_id(cookies)
@@ -864,19 +996,24 @@ def check_is_member(cookies, mariapersist_engine):
                 return True
     return False
 
+
 @functools.cache
 def membership_tier_names(display_lang):
     with force_locale(display_lang):
         return {
-            "1": gettext('common.membership.tier_name.bonus'),
-            "2": gettext('common.membership.tier_name.2'),
-            "3": gettext('common.membership.tier_name.3'),
-            "4": gettext('common.membership.tier_name.4'),
-            "5": gettext('common.membership.tier_name.5'),
+            "1": gettext("common.membership.tier_name.bonus"),
+            "2": gettext("common.membership.tier_name.2"),
+            "3": gettext("common.membership.tier_name.3"),
+            "4": gettext("common.membership.tier_name.4"),
+            "5": gettext("common.membership.tier_name.5"),
         }
 
+
 MEMBERSHIP_TIER_COSTS = {
-    "2": 7, "3": 10, "4": 30, "5": 100,
+    "2": 7,
+    "3": 10,
+    "4": 30,
+    "5": 100,
 }
 MEMBERSHIP_METHOD_DISCOUNTS = {
     # Note: keep manually in sync with HTML.
@@ -888,7 +1025,6 @@ MEMBERSHIP_METHOD_DISCOUNTS = {
     # "payment2paypal": 20,
     # "payment2cc": 20,
     # "payment2cashapp": 20,
-
     "crypto": 0,
     "payment2": 30,
     # "cc":     0,
@@ -898,7 +1034,6 @@ MEMBERSHIP_METHOD_DISCOUNTS = {
     "payment2cc": 0,
     "payment2cashapp": 30,
     "payment2revolut": 30,
-
     "paypalreg": 0,
     "amazon": 0,
     "amazon_co_uk": 0,
@@ -930,17 +1065,35 @@ MEMBERSHIP_METHOD_DISCOUNTS = {
 }
 MEMBERSHIP_DURATION_DISCOUNTS = {
     # Note: keep manually in sync with HTML.
-    "1": 0, "3": 5, "6": 10, "12": 20, "24": 25, "48": 30, "96": 35,
+    "1": 0,
+    "3": 5,
+    "6": 10,
+    "12": 20,
+    "24": 25,
+    "48": 30,
+    "96": 35,
 }
 MEMBERSHIP_DOWNLOADS_PER_DAY = {
-    "1": 0, "2": 25, "3": 50, "4": 200, "5": 1000,
+    "1": 0,
+    "2": 25,
+    "3": 50,
+    "4": 200,
+    "5": 1000,
 }
 # Keep in sync.
 MEMBERSHIP_BONUSDOWNLOADS_PER_DAY = {
-    "1": 0, "2": 10, "3": 25, "4": 50, "5": 500,
+    "1": 0,
+    "2": 10,
+    "3": 25,
+    "4": 50,
+    "5": 500,
 }
 MEMBERSHIP_TELEGRAM_URL = {
-    "1": "", "2": "", "3": "", "4": MEMBERS_TELEGRAM_URL, "5": MEMBERS_TELEGRAM_URL,
+    "1": "",
+    "2": "",
+    "3": "",
+    "4": MEMBERS_TELEGRAM_URL,
+    "5": MEMBERS_TELEGRAM_URL,
 }
 MEMBERSHIP_EXCHANGE_RATE_RMB = 7.25
 MEMBERSHIP_EXCHANGE_RATE_JPY = 150.0
@@ -995,29 +1148,28 @@ MEMBERSHIP_METHOD_MAXIMUM_CENTS_NATIVE = {
     # "payment1d_alipay_cc": round(100000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
     # "payment1d_wechat": 100000,
     "payment1b_alipay": 70000,
-    "payment1b_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment1b_alipay_cc": round(70000 / MEMBERSHIP_EXCHANGE_RATE_RMB),  # Actual number in USD!
     "payment1b_wechat": 70000,
     "payment1c_alipay": 70000,
-    "payment1c_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment1c_alipay_cc": round(70000 / MEMBERSHIP_EXCHANGE_RATE_RMB),  # Actual number in USD!
     "payment1c_wechat": 70000,
     # "payment1d_alipay": 70000,
     # "payment1d_alipay_cc": round(70000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
     # "payment1d_wechat": 70000,
-
     # "payment3a": 500000,
     # "payment3a_cc": round(500000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
     "payment3a": 50000,
-    "payment3a_cc": round(50000/MEMBERSHIP_EXCHANGE_RATE_RMB), # Actual number in USD!
+    "payment3a_cc": round(50000 / MEMBERSHIP_EXCHANGE_RATE_RMB),  # Actual number in USD!
     "payment3b": 50000,
-    "amazon": 10000, # 60000,
-    "amazon_co_uk": 10000, # 30000,
-    "amazon_fr": 10000, # 30000,
-    "amazon_it": 10000, # 30000,
-    "amazon_ca": 10000, # 60000,
-    "amazon_de": 10000, # 30000,
-    "amazon_es": 10000, # 30000,
-    "amazon_au": 10000, # 60000,
-    "amazon_jp": 500000, # round(500000 / MEMBERSHIP_EXCHANGE_RATE_JPY), # Actual number in USD!
+    "amazon": 10000,  # 60000,
+    "amazon_co_uk": 10000,  # 30000,
+    "amazon_fr": 10000,  # 30000,
+    "amazon_it": 10000,  # 30000,
+    "amazon_ca": 10000,  # 60000,
+    "amazon_de": 10000,  # 30000,
+    "amazon_es": 10000,  # 30000,
+    "amazon_au": 10000,  # 60000,
+    "amazon_jp": 500000,  # round(500000 / MEMBERSHIP_EXCHANGE_RATE_JPY), # Actual number in USD!
 }
 MEMBERSHIP_METHOD_FEES = {
     "alipay": 0.15,
@@ -1062,15 +1214,21 @@ MEMBERSHIP_MAX_BONUS_DOWNLOADS = 10000
 
 def get_is_membership_double():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return now.strftime("%Y-%m") in ['2026-01'] # Remember to set to ONE MONTH LATER a few lines below
+    return now.strftime("%Y-%m") in ["2026-01"]  # Remember to set to ONE MONTH LATER a few lines below
+
+
 def get_is_membership_double_with_leeway():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return get_is_membership_double() or (now.strftime("%Y-%m") == '2026-02' and now.day <= 2)
+    return get_is_membership_double() or (now.strftime("%Y-%m") == "2026-02" and now.day <= 2)
+
 
 def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
     cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
-    cursor.execute('SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE()', { 'account_id': account_id })
+    cursor.execute(
+        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE()",
+        {"account_id": account_id},
+    )
     memberships = cursor.fetchall()
     if len(memberships) == 0:
         return None
@@ -1078,38 +1236,45 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     downloads_per_day = 0
     bonus_downloads = 0
     for membership in memberships:
-        downloads_per_day += MEMBERSHIP_DOWNLOADS_PER_DAY[membership['membership_tier']]
-        bonus_downloads += membership['bonus_downloads']
+        downloads_per_day += MEMBERSHIP_DOWNLOADS_PER_DAY[membership["membership_tier"]]
+        bonus_downloads += membership["bonus_downloads"]
 
     if bonus_downloads > MEMBERSHIP_MAX_BONUS_DOWNLOADS:
         bonus_downloads = MEMBERSHIP_MAX_BONUS_DOWNLOADS
     downloads_per_day += bonus_downloads
 
     hours_window = 24
-    if downloads_per_day < 500: # More leeway for smaller accounts, so people are less likely to get confused
+    if downloads_per_day < 500:  # More leeway for smaller accounts, so people are less likely to get confused
         hours_window = 18
 
-    cursor.execute("SELECT COUNT(md5) FROM mariapersist_fast_download_access "
-                   "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
-                   "LIMIT 1",
-                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), 'account_id': account_id })
+    cursor.execute(
+        "SELECT COUNT(md5) FROM mariapersist_fast_download_access " "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s " "LIMIT 1",
+        {"timestamp": datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), "account_id": account_id},
+    )
     downloads_done_today = fetch_one_field(cursor) or 0
 
-    cursor.execute("SELECT md5 FROM mariapersist_fast_download_access "
-                   "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s "
-                   "ORDER BY timestamp DESC "
-                   "LIMIT 10000",
-                   { 'timestamp': datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), 'account_id': account_id })
+    cursor.execute(
+        "SELECT md5 FROM mariapersist_fast_download_access " "WHERE timestamp >= %(timestamp)s AND account_id = %(account_id)s " "ORDER BY timestamp DESC " "LIMIT 10000",
+        {"timestamp": datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(hours=hours_window), "account_id": account_id},
+    )
     recently_downloaded_md5s = [md5.hex() for md5 in fetch_scalars(cursor)]
 
-    max_tier = str(max([int(membership['membership_tier']) for membership in memberships]))
+    max_tier = str(max([int(membership["membership_tier"]) for membership in memberships]))
 
-    return { 'downloads_left': max(0, downloads_per_day - downloads_done_today), 'recently_downloaded_md5s': recently_downloaded_md5s, 'downloads_per_day': downloads_per_day, 'telegram_url': MEMBERSHIP_TELEGRAM_URL[max_tier], 'downloads_done_today': downloads_done_today }
+    return {
+        "downloads_left": max(0, downloads_per_day - downloads_done_today),
+        "recently_downloaded_md5s": recently_downloaded_md5s,
+        "downloads_per_day": downloads_per_day,
+        "telegram_url": MEMBERSHIP_TELEGRAM_URL[max_tier],
+        "downloads_done_today": downloads_done_today,
+    }
+
 
 def validate_ref_id(ref_id):
     if not ref_id:
         return False
-    return re.fullmatch(r'[A-Za-z0-9]+', ref_id) and len(ref_id) < 20
+    return re.fullmatch(r"[A-Za-z0-9]+", ref_id) and len(ref_id) < 20
+
 
 # def get_referral_account_id(mariapersist_session, potential_ref_account_id, current_account_id):
 #     if potential_ref_account_id is None:
@@ -1128,30 +1293,45 @@ def validate_ref_id(ref_id):
 #     cursor.execute('SELECT COUNT(*) AS count FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND mariapersist_memberships.membership_tier >= 2', { 'account_id': account_id })
 #     return (cursor.fetchone()['count'] > 0)
 
+
 def cents_to_usd_str(cents):
     return str(cents)[:-2] + "." + str(cents)[-2:]
 
+
 def format_currency(cost_cents_native_currency, native_currency_code, locale):
     output = babel.numbers.format_currency(cost_cents_native_currency / 100, native_currency_code, locale=locale)
-    if output.endswith('.00') or output.endswith(',00'):
+    if output.endswith(".00") or output.endswith(",00"):
         output = output[0:-3]
     return output
 
+
 def membership_format_native_currency(locale, native_currency_code, cost_cents_native_currency, cost_cents_usd):
     with force_locale(locale):
-        if native_currency_code in ['USD', 'CAD', 'EUR', 'GBP', 'AUD', 'JPY']: # Don't show USD comparison for these.
+        if native_currency_code in ["USD", "CAD", "EUR", "GBP", "AUD", "JPY"]:  # Don't show USD comparison for these.
             return {
-                'cost_cents_native_currency_str_calculator': gettext('common.membership.format_currency.total', amount=format_currency(cost_cents_native_currency, native_currency_code, locale)),
-                'cost_cents_native_currency_str_button': f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
-                'cost_cents_native_currency_str_donation_page_formal': f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
-                'cost_cents_native_currency_str_donation_page_instructions': f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
+                "cost_cents_native_currency_str_calculator": gettext("common.membership.format_currency.total", amount=format_currency(cost_cents_native_currency, native_currency_code, locale)),
+                "cost_cents_native_currency_str_button": f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
+                "cost_cents_native_currency_str_donation_page_formal": f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
+                "cost_cents_native_currency_str_donation_page_instructions": f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
             }
         else:
             return {
-                'cost_cents_native_currency_str_calculator': gettext('common.membership.format_currency.total_with_usd', amount=format_currency(cost_cents_native_currency, native_currency_code, locale), amount_usd=format_currency(cost_cents_usd, 'USD', locale)),
-                'cost_cents_native_currency_str_button': f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
-                'cost_cents_native_currency_str_donation_page_formal': gettext('common.membership.format_currency.amount_with_usd', amount=format_currency(cost_cents_native_currency, native_currency_code, locale), amount_usd=format_currency(cost_cents_usd, 'USD', locale)),
-                'cost_cents_native_currency_str_donation_page_instructions': gettext('common.membership.format_currency.amount_with_usd', amount=format_currency(cost_cents_native_currency, native_currency_code, locale), amount_usd=format_currency(cost_cents_usd, 'USD', locale)),
+                "cost_cents_native_currency_str_calculator": gettext(
+                    "common.membership.format_currency.total_with_usd",
+                    amount=format_currency(cost_cents_native_currency, native_currency_code, locale),
+                    amount_usd=format_currency(cost_cents_usd, "USD", locale),
+                ),
+                "cost_cents_native_currency_str_button": f"{format_currency(cost_cents_native_currency, native_currency_code, locale)}",
+                "cost_cents_native_currency_str_donation_page_formal": gettext(
+                    "common.membership.format_currency.amount_with_usd",
+                    amount=format_currency(cost_cents_native_currency, native_currency_code, locale),
+                    amount_usd=format_currency(cost_cents_usd, "USD", locale),
+                ),
+                "cost_cents_native_currency_str_donation_page_instructions": gettext(
+                    "common.membership.format_currency.amount_with_usd",
+                    amount=format_currency(cost_cents_native_currency, native_currency_code, locale),
+                    amount_usd=format_currency(cost_cents_usd, "USD", locale),
+                ),
             }
         # elif native_currency_code == 'COFFEE':
         #     return {
@@ -1161,35 +1341,36 @@ def membership_format_native_currency(locale, native_currency_code, cost_cents_n
         #         'cost_cents_native_currency_str_donation_page_instructions': f"{cost_cents_native_currency} “coffee” ({format_currency(cost_cents_native_currency * 5, 'USD', locale)})",
         #     }
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=60*60), condition=threading.Condition())
+
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=60 * 60), condition=threading.Condition())
 def membership_costs_data(locale):
     usd_currency_rates = usd_currency_rates_cached()
 
     def calculate_membership_costs(inputs):
-        tier = inputs['tier']
-        method = inputs['method']
-        duration = inputs['duration']
+        tier = inputs["tier"]
+        method = inputs["method"]
+        duration = inputs["duration"]
         if (tier not in MEMBERSHIP_TIER_COSTS.keys()) or (method not in MEMBERSHIP_METHOD_DISCOUNTS.keys()) or (duration not in MEMBERSHIP_DURATION_DISCOUNTS.keys()):
             raise Exception("Invalid fields")
 
         discounts = MEMBERSHIP_METHOD_DISCOUNTS[method] + MEMBERSHIP_DURATION_DISCOUNTS[duration]
-        monthly_cents = round(MEMBERSHIP_TIER_COSTS[tier]*(100-discounts))
+        monthly_cents = round(MEMBERSHIP_TIER_COSTS[tier] * (100 - discounts))
         cost_cents_usd = monthly_cents * int(duration)
-        monthly_cents_no_discounts = round(MEMBERSHIP_TIER_COSTS[tier]*100)
+        monthly_cents_no_discounts = round(MEMBERSHIP_TIER_COSTS[tier] * 100)
         cost_cents_usd_no_discounts = monthly_cents_no_discounts * int(duration)
 
-        native_currency_code = 'USD'
+        native_currency_code = "USD"
         cost_cents_native_currency = cost_cents_usd
         cost_cents_native_currency_no_discounts = cost_cents_usd_no_discounts
-        if method in ['alipay', 'payment1b_alipay', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_wechat', 'payment3a', 'payment3b']:
-            native_currency_code = 'CNY'
+        if method in ["alipay", "payment1b_alipay", "payment1b_wechat", "payment1c_alipay", "payment1c_wechat", "payment3a", "payment3b"]:
+            native_currency_code = "CNY"
             cost_cents_native_currency = math.floor(cost_cents_usd * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
             cost_cents_native_currency_no_discounts = math.floor(cost_cents_usd_no_discounts * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
         # elif method == 'bmc':
         #     native_currency_code = 'COFFEE'
         #     cost_cents_native_currency = round(cost_cents_usd / 500)
-        elif method in ['amazon_jp']:
-            native_currency_code = 'JPY'
+        elif method in ["amazon_jp"]:
+            native_currency_code = "JPY"
             cost_cents_native_currency = math.floor(cost_cents_usd * MEMBERSHIP_EXCHANGE_RATE_JPY / 100) * 100
             cost_cents_native_currency_no_discounts = math.floor(cost_cents_usd_no_discounts * MEMBERSHIP_EXCHANGE_RATE_JPY / 100) * 100
 
@@ -1205,29 +1386,29 @@ def membership_costs_data(locale):
                 cost_cents_native_currency = 500000
 
             cost_cents_usd = round(cost_cents_native_currency / MEMBERSHIP_EXCHANGE_RATE_JPY)
-        elif method in ['amazon', 'amazon_co_uk', 'amazon_fr', 'amazon_it', 'amazon_ca', 'amazon_de', 'amazon_es', 'amazon_au']:
-            if method in ['amazon_co_uk']:
+        elif method in ["amazon", "amazon_co_uk", "amazon_fr", "amazon_it", "amazon_ca", "amazon_de", "amazon_es", "amazon_au"]:
+            if method in ["amazon_co_uk"]:
                 cost_cents_native_currency = math.ceil(cost_cents_usd * 0.8)
                 cost_cents_native_currency_no_discounts = math.ceil(cost_cents_usd_no_discounts * 0.8)
                 if cost_cents_usd > 2300 and cost_cents_usd < 3000:
                     cost_cents_native_currency = 2000
-                native_currency_code = 'GBP'
-            elif method in ['amazon_ca', 'amazon_au']:
+                native_currency_code = "GBP"
+            elif method in ["amazon_ca", "amazon_au"]:
                 cost_cents_native_currency = math.ceil(cost_cents_usd * 1.4)
                 cost_cents_native_currency_no_discounts = math.ceil(cost_cents_usd_no_discounts * 1.4)
                 if cost_cents_usd > 1800 and cost_cents_usd < 2300:
                     cost_cents_native_currency = 3000
-                if method == 'amazon_ca':
-                    native_currency_code = 'CAD'
-                elif method == 'amazon_au':
-                    native_currency_code = 'AUD'
+                if method == "amazon_ca":
+                    native_currency_code = "CAD"
+                elif method == "amazon_au":
+                    native_currency_code = "AUD"
                 else:
                     raise Exception(f"Unexpected {method=} HGDDFJMZDJ")
-            elif method in ['amazon_fr', 'amazon_it', 'amazon_de', 'amazon_es']:
+            elif method in ["amazon_fr", "amazon_it", "amazon_de", "amazon_es"]:
                 cost_cents_native_currency = cost_cents_usd
                 cost_cents_native_currency_no_discounts = cost_cents_usd_no_discounts
-                native_currency_code = 'EUR'
-            else:    
+                native_currency_code = "EUR"
+            else:
                 cost_cents_native_currency = cost_cents_usd
                 cost_cents_native_currency_no_discounts = cost_cents_usd_no_discounts
             if cost_cents_native_currency <= 500:
@@ -1242,7 +1423,7 @@ def membership_costs_data(locale):
                 cost_cents_native_currency = 2000
             elif cost_cents_native_currency <= 2700:
                 cost_cents_native_currency = 2500
-            elif (cost_cents_native_currency <= 10000) and (method in ['amazon']): # The others don't support increments of 5
+            elif (cost_cents_native_currency <= 10000) and (method in ["amazon"]):  # The others don't support increments of 5
                 cost_cents_native_currency = (cost_cents_native_currency // 500) * 500
             elif cost_cents_native_currency <= 20200:
                 cost_cents_native_currency = round(cost_cents_native_currency / 1000) * 1000
@@ -1250,45 +1431,49 @@ def membership_costs_data(locale):
                 cost_cents_native_currency = math.ceil(cost_cents_native_currency / 5000) * 5000
             else:
                 cost_cents_native_currency = math.ceil(cost_cents_native_currency / 10000) * 10000
-            if method in ['amazon_co_uk']:
+            if method in ["amazon_co_uk"]:
                 cost_cents_usd = round(cost_cents_native_currency / 0.8)
-            elif method in ['amazon_ca', 'amazon_au']:
+            elif method in ["amazon_ca", "amazon_au"]:
                 cost_cents_usd = round(cost_cents_native_currency / 1.4)
-            else:    
+            else:
                 cost_cents_usd = cost_cents_native_currency
-        elif method == 'pix':
-            native_currency_code = 'BRL'
-            cost_cents_native_currency = round(cost_cents_usd * usd_currency_rates['BRL'] / 100) * 100
-            cost_cents_native_currency_no_discounts = round(cost_cents_usd_no_discounts * usd_currency_rates['BRL'] / 100) * 100
+        elif method == "pix":
+            native_currency_code = "BRL"
+            cost_cents_native_currency = round(cost_cents_usd * usd_currency_rates["BRL"] / 100) * 100
+            cost_cents_native_currency_no_discounts = round(cost_cents_usd_no_discounts * usd_currency_rates["BRL"] / 100) * 100
 
         formatted_native_currency = membership_format_native_currency(locale, native_currency_code, cost_cents_native_currency, cost_cents_usd)
         formatted_native_currency_no_discounts = membership_format_native_currency(locale, native_currency_code, cost_cents_native_currency_no_discounts, cost_cents_usd_no_discounts)
 
         return {
-            'cost_cents_usd': cost_cents_usd,
-            'cost_cents_usd_str': babel.numbers.format_currency(cost_cents_usd / 100.0, 'USD', locale=locale),
-            'cost_cents_native_currency': cost_cents_native_currency,
-            'cost_cents_native_currency_str_calculator': formatted_native_currency['cost_cents_native_currency_str_calculator'],
-            'cost_cents_native_currency_str_calculator_no_discounts': formatted_native_currency_no_discounts['cost_cents_native_currency_str_calculator'] if (cost_cents_native_currency_no_discounts > cost_cents_native_currency) else '',
-            'cost_cents_native_currency_str_button': formatted_native_currency['cost_cents_native_currency_str_button'],
-            'native_currency_code': native_currency_code,
-            'monthly_cents': monthly_cents,
-            'monthly_cents_str': babel.numbers.format_currency(monthly_cents / 100.0, 'USD', locale=locale),
-            'discounts': discounts,
-            'duration': duration,
-            'tier_name': membership_tier_names(locale)[tier],
+            "cost_cents_usd": cost_cents_usd,
+            "cost_cents_usd_str": babel.numbers.format_currency(cost_cents_usd / 100.0, "USD", locale=locale),
+            "cost_cents_native_currency": cost_cents_native_currency,
+            "cost_cents_native_currency_str_calculator": formatted_native_currency["cost_cents_native_currency_str_calculator"],
+            "cost_cents_native_currency_str_calculator_no_discounts": formatted_native_currency_no_discounts["cost_cents_native_currency_str_calculator"]
+            if (cost_cents_native_currency_no_discounts > cost_cents_native_currency)
+            else "",
+            "cost_cents_native_currency_str_button": formatted_native_currency["cost_cents_native_currency_str_button"],
+            "native_currency_code": native_currency_code,
+            "monthly_cents": monthly_cents,
+            "monthly_cents_str": babel.numbers.format_currency(monthly_cents / 100.0, "USD", locale=locale),
+            "discounts": discounts,
+            "duration": duration,
+            "tier_name": membership_tier_names(locale)[tier],
         }
 
     data = {}
     for tier in MEMBERSHIP_TIER_COSTS.keys():
         for method in MEMBERSHIP_METHOD_DISCOUNTS.keys():
             for duration in MEMBERSHIP_DURATION_DISCOUNTS.keys():
-                inputs = { 'tier': tier, 'method': method, 'duration': duration }
+                inputs = {"tier": tier, "method": method, "duration": duration}
                 data[f"{tier},{method},{duration}"] = calculate_membership_costs(inputs)
     return data
 
+
 def get_cursor_noping(session):
     return session.connection().connection.cursor(pymysql.cursors.DictCursor)
+
 
 def get_cursor_ping(session):
     session.connection().connection.ping(reconnect=True)
@@ -1322,9 +1507,9 @@ def fetch_scalars(cursor) -> list:
 
 
 def split_columns_row(row: dict | None, column_count: list[int]) -> tuple | None:
-    """ Splits separate table columns into tuple values
-        Example: SELECT * FROM table1.*, table2.* JOIN table2 USING (id)
-        Returns: tuple( {table1 dict}, {table2 dict} )
+    """Splits separate table columns into tuple values
+    Example: SELECT * FROM table1.*, table2.* JOIN table2 USING (id)
+    Returns: tuple( {table1 dict}, {table2 dict} )
     """
     if row is None:
         return None
@@ -1336,8 +1521,8 @@ def split_columns_row(row: dict | None, column_count: list[int]) -> tuple | None
         # Remove any table name prefixes
         # These appear if two columns with the same name appear in a single SQL query (e.g. table1.id and table2.id)
         # Columns with the same name cannot appear in a single table so it's safe to just trim out the prefix here
-        dict_column_name = column[(column.find('.') + 1):]
-    
+        dict_column_name = column[(column.find(".") + 1) :]
+
         cast(dict, tuple_values[column_count_index])[dict_column_name] = row[column]
         column_index += 1
 
@@ -1359,9 +1544,9 @@ def split_columns_row(row: dict | None, column_count: list[int]) -> tuple | None
 
 
 def split_columns(rows: list[dict], column_count: list[int]) -> list[tuple]:
-    """ Splits separate table columns into tuple values
-        Example: SELECT * FROM table1.*, table2.* JOIN table2 USING (id)
-        Returns: tuple( {table1 dict}, {table2 dict} )
+    """Splits separate table columns into tuple values
+    Example: SELECT * FROM table1.*, table2.* JOIN table2 USING (id)
+    Returns: tuple( {table1 dict}, {table2 dict} )
     """
     tuples = []
     for row in rows:
@@ -1370,18 +1555,18 @@ def split_columns(rows: list[dict], column_count: list[int]) -> list[tuple]:
 
 
 def get_account_by_id(cursor, account_id: str) -> dict | tuple | None:
-    cursor.execute('SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s LIMIT 1', {'account_id': account_id})
+    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s LIMIT 1", {"account_id": account_id})
     return cursor.fetchone()
 
 
 def gc_notify(cursor, request_data, dont_store_errors=False):
     message = email.message_from_bytes(request_data, policy=email.policy.default)
-    
-    if message['Subject'] is None:
+
+    if message["Subject"] is None:
         print(f"Warning: gc_notify missing Subject for {message=}")
         return "", 404
 
-    to_split = message['X-Original-To'].replace('+', '@').split('@')
+    to_split = message["X-Original-To"].replace("+", "@").split("@")
     if len(to_split) != 3:
         print(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong X-Original-To: {message['X-Original-To']}")
         return "", 404
@@ -1389,7 +1574,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
 
     donation = None
     if donation_id is not None:
-        cursor.execute('SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1', { 'donation_id': donation_id })
+        cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1", {"donation_id": donation_id})
         donation = cursor.fetchone()
 
     if donation is None:
@@ -1401,42 +1586,43 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     #     # Already confirmed.
     #     return "", 404
 
-
     message_body = "\n\n".join([cast(bytes, cast(Message, item).get_payload(decode=True)).decode() for item in message.get_payload() if item is not None])
 
     def exec_err(error_txt):
         if (not dont_store_errors) and (donation is not None):
-            donation_json = orjson.loads(donation['json'])
-            donation_json['gc_notify_debug'] = (donation_json.get('gc_notify_debug') or [])
-            donation_json['gc_notify_debug'].append({ "error": error_txt, "message_body": message_body, "email_data": request_data.decode() })
-            cursor.execute('UPDATE mariapersist_donations SET json=%(json)s WHERE donation_id = %(donation_id)s LIMIT 1', { 'donation_id': donation_id, 'json': orjson.dumps(donation_json) })
-            cursor.execute('COMMIT')
+            donation_json = orjson.loads(donation["json"])
+            donation_json["gc_notify_debug"] = donation_json.get("gc_notify_debug") or []
+            donation_json["gc_notify_debug"].append({"error": error_txt, "message_body": message_body, "email_data": request_data.decode()})
+            cursor.execute("UPDATE mariapersist_donations SET json=%(json)s WHERE donation_id = %(donation_id)s LIMIT 1", {"donation_id": donation_id, "json": orjson.dumps(donation_json)})
+            cursor.execute("COMMIT")
         print(error_txt)
         return "", 404
 
-    auth_results = "\n\n".join(message.get_all('Authentication-Results') or [])
+    auth_results = "\n\n".join(message.get_all("Authentication-Results") or [])
     if "dkim=pass" not in auth_results:
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong auth_results: {auth_results}")
 
-    if (re.search(r'<gc-orders@gc\.email\.amazon\.(com|co\.uk|fr|it|ca|de|es|com\.au|co\.jp)>$', message['From'].strip()) is None) and (re.search(r'<do-not-reply@(gift-cards\.)?amazon\.(com|co\.uk|fr|it|ca|de|es|com\.au|co\.jp)>$', message['From'].strip()) is None):
+    if (re.search(r"<gc-orders@gc\.email\.amazon\.(com|co\.uk|fr|it|ca|de|es|com\.au|co\.jp)>$", message["From"].strip()) is None) and (
+        re.search(r"<do-not-reply@(gift-cards\.)?amazon\.(com|co\.uk|fr|it|ca|de|es|com\.au|co\.jp)>$", message["From"].strip()) is None
+    ):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong From: {message['From']}")
 
     suffixes = [
-       'sent you an Amazon Gift Card!',
-       'sent you an Amazon.com.au Gift Card!',
-       'is waiting',
-       'une carte cadeau Amazon !',
-       'vous attend',
-       'un buono regalo Amazon!',
-       'ti aspetta',
-       'Amazon Geschenkgutschein geschickt!',
-       'wartet auf Sie.',
-       'Tarjeta regalo de Amazon.',
-       'esperando',
-       'ません',
-       'きました！',
+        "sent you an Amazon Gift Card!",
+        "sent you an Amazon.com.au Gift Card!",
+        "is waiting",
+        "une carte cadeau Amazon !",
+        "vous attend",
+        "un buono regalo Amazon!",
+        "ti aspetta",
+        "Amazon Geschenkgutschein geschickt!",
+        "wartet auf Sie.",
+        "Tarjeta regalo de Amazon.",
+        "esperando",
+        "ません",
+        "きました！",
     ]
-    subject_stripped = message['Subject'].strip()
+    subject_stripped = message["Subject"].strip()
     if not any([subject_stripped.lower().endswith(suffix.lower()) for suffix in suffixes]):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong Subject: {message['Subject']}")
 
@@ -1458,16 +1644,19 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     main_link = None
     domain = None
     for potential_link in links:
-        if '%2Fg%2F' in potential_link:
+        if "%2Fg%2F" in potential_link:
             main_link = potential_link
             break
     if main_link is not None:
-        domain = re.findall(r'amazon.(com/|co\.uk/|fr/|it/|ca/|de/|es/|com\.au/|co\.jp/)gp', main_link)[0].removesuffix('/')
-        main_link = main_link.split('%2Fg%2F', 1)[1]
-        main_link = main_link.split('%3F', 1)[0]
+        domain = re.findall(r"amazon.(com/|co\.uk/|fr/|it/|ca/|de/|es/|com\.au/|co\.jp/)gp", main_link)[0].removesuffix("/")
+        main_link = main_link.split("%2Fg%2F", 1)[1]
+        main_link = main_link.split("%3F", 1)[0]
         main_link = f"https://www.amazon.{domain}/g/{main_link}"
-    cursor.execute('INSERT IGNORE INTO mariapersist_giftcards (donation_id, link, email_data) VALUES (%(donation_id)s, %(link)s, %(email_data)s)', { 'donation_id': (donation_id if (donation_id is not None) else 'unknown_none'), 'link': main_link, 'email_data': request_data })
-    cursor.execute('COMMIT')
+    cursor.execute(
+        "INSERT IGNORE INTO mariapersist_giftcards (donation_id, link, email_data) VALUES (%(donation_id)s, %(link)s, %(email_data)s)",
+        {"donation_id": (donation_id if (donation_id is not None) else "unknown_none"), "link": main_link, "email_data": request_data},
+    )
+    cursor.execute("COMMIT")
 
     if main_link is None:
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with no matches for main_link")
@@ -1480,28 +1669,30 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
 
     # Allow currencies with equal or higher exchange rate.
     allowed_domains_for_currency = {
-        'USD': ['com', 'co.uk', 'fr', 'it', 'de', 'es'],
-        'GBP': ['co.uk'],
-        'EUR': ['com', 'co.uk', 'fr', 'it', 'de', 'es'],
+        "USD": ["com", "co.uk", "fr", "it", "de", "es"],
+        "GBP": ["co.uk"],
+        "EUR": ["com", "co.uk", "fr", "it", "de", "es"],
         # 'CAD': ['ca', 'com.au', 'com', 'co.uk', 'fr', 'it', 'de', 'es'],
-        'CAD': ['ca', 'com', 'co.uk', 'fr', 'it', 'de', 'es'],
-        'AUD': ['ca', 'com.au', 'com', 'co.uk', 'fr', 'it', 'de', 'es'],
-        'JPY': ['co.jp'],
-    }[donation['native_currency_code']]
+        "CAD": ["ca", "com", "co.uk", "fr", "it", "de", "es"],
+        "AUD": ["ca", "com.au", "com", "co.uk", "fr", "it", "de", "es"],
+        "JPY": ["co.jp"],
+    }[donation["native_currency_code"]]
     if domain not in allowed_domains_for_currency:
-        return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with invalid domain for current currency {domain=} {donation['native_currency_code']=} {allowed_domains_for_currency=}")
+        return exec_err(
+            f"Warning: gc_notify message '{message['X-Original-To']}' with invalid domain for current currency {domain=} {donation['native_currency_code']=} {allowed_domains_for_currency=}"
+        )
 
     # Keep in sync!
-    if '￥' in potential_money[-1]:
-        money = float(potential_money[-1].replace('￥','').replace(' ','').replace(',',''))
+    if "￥" in potential_money[-1]:
+        money = float(potential_money[-1].replace("￥", "").replace(" ", "").replace(",", ""))
     else:
-        money = float(potential_money[-1].replace(',', '.'))
+        money = float(potential_money[-1].replace(",", "."))
     # Allow for 5% margin
-    if money * 105 < int(donation['cost_cents_native_currency']):
+    if money * 105 < int(donation["cost_cents_native_currency"]):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' with too small amount gift card {money*110} < {donation['cost_cents_native_currency']}")
 
-    data_value = { "links": links, "money": money }
-    if not confirm_membership(cursor, donation_id, 'amazon_gc_done', data_value):
+    data_value = {"links": links, "money": money}
+    if not confirm_membership(cursor, donation_id, "amazon_gc_done", data_value):
         return exec_err(f"Warning: gc_notify message '{message['X-Original-To']}' confirm_membership failed")
 
     return ""
@@ -1509,15 +1700,15 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
 
 # Keep in sync.
 def confirm_membership(cursor, donation_id, data_key, data_value):
-    cursor.execute('SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1', { 'donation_id': donation_id })
+    cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1", {"donation_id": donation_id})
     donation = cursor.fetchone()
     if donation is None:
         print(f"Warning: failed {data_key} request because of donation not found: {donation_id}")
         return False
-    if donation['processing_status'] in [1, 6]:
+    if donation["processing_status"] in [1, 6]:
         # Already confirmed
         return True
-    if donation['processing_status'] not in [0, 2, 4]:
+    if donation["processing_status"] not in [0, 2, 4]:
         print(f"Warning: failed {data_key} request because processing_status != 0,2,4: {donation_id}")
         return False
     # # Allow for 10% margin
@@ -1525,20 +1716,45 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     #     print(f"Warning: failed {data_key} request of 'money' being too small: {data}")
     #     return False
 
-    donation_json = orjson.loads(donation['json'])
-    if donation_json['method'] not in ['payment1b_alipay', 'payment1b_alipay_cc', 'payment1b_wechat', 'payment1c_alipay', 'payment1c_alipay_cc', 'payment1c_wechat', 'payment2', 'payment2paypal', 'payment2cashapp', 'payment2revolut', 'payment2cc', 'amazon', 'amazon_co_uk', 'amazon_fr', 'amazon_it', 'amazon_ca', 'amazon_de', 'amazon_es', 'amazon_au', 'amazon_jp', 'hoodpay', 'payment3a', 'payment3a_cc', 'payment3b']:
+    donation_json = orjson.loads(donation["json"])
+    if donation_json["method"] not in [
+        "payment1b_alipay",
+        "payment1b_alipay_cc",
+        "payment1b_wechat",
+        "payment1c_alipay",
+        "payment1c_alipay_cc",
+        "payment1c_wechat",
+        "payment2",
+        "payment2paypal",
+        "payment2cashapp",
+        "payment2revolut",
+        "payment2cc",
+        "amazon",
+        "amazon_co_uk",
+        "amazon_fr",
+        "amazon_it",
+        "amazon_ca",
+        "amazon_de",
+        "amazon_es",
+        "amazon_au",
+        "amazon_jp",
+        "hoodpay",
+        "payment3a",
+        "payment3a_cc",
+        "payment3b",
+    ]:
         print(f"Warning: failed {data_key} request because method is not valid: {donation_id}")
         return False
 
-    cursor.execute('SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s LIMIT 1', { 'account_id': donation['account_id'] })
+    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s LIMIT 1", {"account_id": donation["account_id"]})
     account = cursor.fetchone()
     if account is None:
         print(f"Warning: failed {data_key} request because of account not found: {donation_id}")
         return False
 
-    new_tier = int(donation_json['tier'])
+    new_tier = int(donation_json["tier"])
     datetime_today = datetime.datetime.combine(datetime.datetime.now(tz=datetime.timezone.utc).date(), datetime.datetime.min.time())
-    new_membership_expiration = datetime_today + datetime.timedelta(days=1) + datetime.timedelta(days=31*int(donation_json['duration']))
+    new_membership_expiration = datetime_today + datetime.timedelta(days=1) + datetime.timedelta(days=31 * int(donation_json["duration"]))
 
     bonus_downloads = 0
     # ref_account_id = donation_json.get('ref_account_id')
@@ -1552,21 +1768,27 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     #     bonus_downloads = MEMBERSHIP_BONUSDOWNLOADS_PER_DAY[str(new_tier)]
 
     donation_json[data_key] = data_value
-    for inserts in ([1,2] if get_is_membership_double_with_leeway() else [1]):
-        cursor.execute('INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, from_donation_id, bonus_downloads) VALUES (%(account_id)s, %(membership_tier)s, %(membership_expiration)s, %(donation_id)s, %(bonus_downloads)s)', { 'membership_tier': new_tier, 'membership_expiration': new_membership_expiration, 'account_id': donation['account_id'], 'donation_id': donation_id, 'bonus_downloads': bonus_downloads })
+    for inserts in [1, 2] if get_is_membership_double_with_leeway() else [1]:
+        cursor.execute(
+            "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, from_donation_id, bonus_downloads) VALUES (%(account_id)s, %(membership_tier)s, %(membership_expiration)s, %(donation_id)s, %(bonus_downloads)s)",
+            {"membership_tier": new_tier, "membership_expiration": new_membership_expiration, "account_id": donation["account_id"], "donation_id": donation_id, "bonus_downloads": bonus_downloads},
+        )
     # if (ref_account_dict is not None) and (bonus_downloads > 0):
     #     cursor.execute('INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, from_donation_id, bonus_downloads) VALUES (%(account_id)s, 1, %(membership_expiration)s, %(donation_id)s, %(bonus_downloads)s)', { 'membership_expiration': new_membership_expiration, 'account_id': ref_account_dict['account_id'], 'donation_id': donation_id, 'bonus_downloads': bonus_downloads })
-    cursor.execute('UPDATE mariapersist_donations SET json=%(json)s, processing_status=1, paid_timestamp=NOW() WHERE donation_id = %(donation_id)s LIMIT 1', { 'donation_id': donation_id, 'json': orjson.dumps(donation_json) })
-    cursor.execute('COMMIT')
+    cursor.execute(
+        "UPDATE mariapersist_donations SET json=%(json)s, processing_status=1, paid_timestamp=NOW() WHERE donation_id = %(donation_id)s LIMIT 1",
+        {"donation_id": donation_id, "json": orjson.dumps(donation_json)},
+    )
+    cursor.execute("COMMIT")
     return True
 
 
 def payment2_check(get_cursor, payment_id):
     assert PAYMENT2_API_KEY
     payment2_status = None
-    for attempt in [1,2,3,4,5]:
+    for attempt in [1, 2, 3, 4, 5]:
         try:
-            payment2_request = httpx.get(f"{PAYMENT2_URL}{payment_id}", headers={'x-api-key': PAYMENT2_API_KEY}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            payment2_request = httpx.get(f"{PAYMENT2_URL}{payment_id}", headers={"x-api-key": PAYMENT2_API_KEY}, proxies=PAYMENT2_PROXIES, timeout=10.0)
             payment2_request.raise_for_status()
             payment2_status = payment2_request.json()
             break
@@ -1576,16 +1798,17 @@ def payment2_check(get_cursor, payment_id):
             time.sleep(1)
     assert payment2_status is not None
     assert PAYMENT3_KEY
-    if payment2_status['payment_status'] in ['confirmed', 'sending', 'finished']:
-        if confirm_membership(get_cursor(), payment2_status['order_id'], 'payment2_status', payment2_status):
+    if payment2_status["payment_status"] in ["confirmed", "sending", "finished"]:
+        if confirm_membership(get_cursor(), payment2_status["order_id"], "payment2_status", payment2_status):
             return (payment2_status, True, True)
         else:
             return (payment2_status, False, False)
-    for extra_id in (payment2_status.get('payment_extra_ids') or []):
+    for extra_id in payment2_status.get("payment_extra_ids") or []:
         new_payment2_status, new_success, new_confirmed = payment2_check(get_cursor, extra_id)
         if new_confirmed:
             return (new_payment2_status, new_success, new_confirmed)
     return (payment2_status, True, False)
+
 
 def payment3_check(cursor, donation_id):
     assert PAYMENT3_KEY
@@ -1598,12 +1821,12 @@ def payment3_check(cursor, donation_id):
                 "mchOrderId": donation_id,
                 "time": int(time.time()),
             }
-            sign_str = '&'.join([f'{k}={v}' for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
+            sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
             sign = hashlib.md5((sign_str).encode()).hexdigest()
-            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/order-info", data={ **data, "sign": sign }, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/order-info", data={**data, "sign": sign}, proxies=PAYMENT2_PROXIES, timeout=10.0)
             response.raise_for_status()
             payment3_status = response.json()
-            if str(payment3_status['code']) != '1':
+            if str(payment3_status["code"]) != "1":
                 raise Exception(f"Invalid payment3_status {donation_id=}: {payment3_status}")
             break
         except Exception:
@@ -1611,48 +1834,56 @@ def payment3_check(cursor, donation_id):
                 raise
             time.sleep(1)
     assert payment3_status is not None
-    if str(payment3_status['data']['status']) in ['2','3']:
-        if confirm_membership(cursor, donation_id, 'payment3_status', payment3_status):
+    if str(payment3_status["data"]["status"]) in ["2", "3"]:
+        if confirm_membership(cursor, donation_id, "payment3_status", payment3_status):
             return (payment3_status, True)
         else:
             return (payment3_status, False)
     return (payment3_status, True)
 
+
 def hoodpay_check(cursor, hoodpay_id, donation_id):
     assert HOODPAY_URL
-    hoodpay_status = httpx.get(HOODPAY_URL.split('/v1/businesses/', 1)[0] + '/v1/public/payments/hosted-page/' + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0).json()['data']
-    if hoodpay_status['status'] in ['COMPLETED']:
-        if confirm_membership(cursor, donation_id, 'hoodpay_status', hoodpay_status):
+    hoodpay_status = httpx.get(
+        HOODPAY_URL.split("/v1/businesses/", 1)[0] + "/v1/public/payments/hosted-page/" + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0
+    ).json()["data"]
+    if hoodpay_status["status"] in ["COMPLETED"]:
+        if confirm_membership(cursor, donation_id, "hoodpay_status", hoodpay_status):
             return (hoodpay_status, True)
         else:
             return (hoodpay_status, False)
     return (hoodpay_status, True)
 
+
 def make_anon_download_uri(limit_multiple, speed_kbps, path, filename, domain):
-    limit_multiple_field = 'y' if limit_multiple else 'x'
+    limit_multiple_field = "y" if limit_multiple else "x"
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
     mapped_domain = NGINX_DOMAIN_MAP.get(domain, domain)
     secure_str = f"{mapped_domain}/{limit_multiple_field}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
-    md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode('utf-8')).digest()).decode('utf-8').rstrip('=')
+    md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
     return f"d3/{limit_multiple_field}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
 
+
 def get_filepath_raw_from_upload_aac_metadata(upload_aac_metadata):
-    if 'filepath_raw_base64' in upload_aac_metadata:
-        filepath_raw_base64 = upload_aac_metadata['filepath_raw_base64']
+    if "filepath_raw_base64" in upload_aac_metadata:
+        filepath_raw_base64 = upload_aac_metadata["filepath_raw_base64"]
         return base64.b64decode(filepath_raw_base64.encode())
     else:
-        return upload_aac_metadata['filepath'].encode()
+        return upload_aac_metadata["filepath"].encode()
 
 
 # From running this on https://z-lib.gs/categories:
 # copy(JSON.stringify([...document.querySelectorAll('.subcategories-container')].map(div=>{const cat=div.querySelector('.category-name');return{category:cat.querySelector('a').textContent.trim(),id:cat.dataset.id,subcategories:[...div.querySelectorAll('.subcategory-name')].map(s=>{const link=s.querySelector('a');return{name:link.childNodes[0].textContent.trim(),id:link.getAttribute('href').match(/\/category\/(\d+)\//)?.[1],type:s.dataset.type,count:s.querySelector('.books-count')?.textContent.match(/\d+/)?.[0]}})}}),null,2));
-ZLIB_CATEGORIES_JSON = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + '/page/zlib_categories.json').read())
-ZLIB_CATEGORIES_NAME_BY_ID = {**{cat["id"]: cat['category'] for cat in ZLIB_CATEGORIES_JSON}, **{sub["id"]: f"{cat['category']}/{sub['name']}" for cat in ZLIB_CATEGORIES_JSON for sub in cat["subcategories"]}}
-ZLIB_CATEGORIES_TYPE_BY_ID = {sub["id"]: sub['type'] for cat in ZLIB_CATEGORIES_JSON for sub in cat["subcategories"]}
+ZLIB_CATEGORIES_JSON = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + "/page/zlib_categories.json").read())
+ZLIB_CATEGORIES_NAME_BY_ID = {
+    **{cat["id"]: cat["category"] for cat in ZLIB_CATEGORIES_JSON},
+    **{sub["id"]: f"{cat['category']}/{sub['name']}" for cat in ZLIB_CATEGORIES_JSON for sub in cat["subcategories"]},
+}
+ZLIB_CATEGORIES_TYPE_BY_ID = {sub["id"]: sub["type"] for cat in ZLIB_CATEGORIES_JSON for sub in cat["subcategories"]}
 # If all the subcategories have the same type, assume the parent has that type too.
 for category in ZLIB_CATEGORIES_JSON:
-    if (len(category['subcategories']) > 0) and all(subcategory['type'] == category['subcategories'][0]['type'] for subcategory in category['subcategories']):
-        ZLIB_CATEGORIES_TYPE_BY_ID[category['id']] = category['subcategories'][0]['type']
+    if (len(category["subcategories"]) > 0) and all(subcategory["type"] == category["subcategories"][0]["type"] for subcategory in category["subcategories"]):
+        ZLIB_CATEGORIES_TYPE_BY_ID[category["id"]] = category["subcategories"][0]["type"]
 
 DICT_COMMENTS_NO_API_DISCLAIMER = "This page is *not* intended as an API. If you need programmatic access to this JSON, please mirror our code ( https://software.annas-archive.li/ ) and data ( https://annas-archive.li/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.li/datasets and https://software.annas-archive.li/AnnaArchivist/annas-archive/-/tree/main/data-imports"
 
@@ -1664,8 +1895,13 @@ COMMON_DICT_COMMENTS: CommentsDict = {
     "language_codes": ("before", ["Anna's Archive version of the 'language' field, where we attempted to parse it into BCP 47 tags."]),
     "cover_url_normalized": ("after", ["Anna's Archive version of the 'coverurl' field, where we attempted to turn it into a full URL."]),
     "edition_varia_normalized": ("after", ["Anna's Archive version of the 'series', 'volume', 'edition', 'periodical', and 'year' fields; combining them into a single field for display and search."]),
-    "topic_descr": ("after", ["A description of the 'topic' field using the 'topics' database table, which seems to have its roots in the Kolxo3 library that Libgen was originally based on.",
-                    "https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data says that this field will be deprecated in favor of Dewey Decimal."]),
+    "topic_descr": (
+        "after",
+        [
+            "A description of the 'topic' field using the 'topics' database table, which seems to have its roots in the Kolxo3 library that Libgen was originally based on.",
+            "https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data says that this field will be deprecated in favor of Dewey Decimal.",
+        ],
+    ),
     "topic": ("after", ["See 'topic_descr' below."]),
     "searchable": ("after", ["This seems to indicate that the book has been OCR'ed."]),
     "generic": ("after", ["If this is set to a different md5, then that version is preferred over this one, and should be shown in search results instead."]),
@@ -1675,8 +1911,13 @@ COMMON_DICT_COMMENTS: CommentsDict = {
     "ddc": ("after", ["See also https://libgen.li/biblioservice.php?type=ddc"]),
     "udc": ("after", ["See also https://libgen.li/biblioservice.php?type=udc"]),
     "lbc": ("after", ["See also https://libgen.li/biblioservice.php?type=bbc and https://www.isko.org/cyclo/lbc"]),
-    "descriptions_mapped": ("before", ["Normalized fields by Anna's Archive, taken from the various `*_add_descr` Libgen.li tables, with comments taken from the `elem_descr` table which contain metadata about these fields, as well as sometimes our own metadata.",
-                                       "The names themselves are taken from `name_en` in the corresponding `elem_descr` entry (lowercased, whitespace removed), with `name_add{1,2,3}_en` to create the compound keys, such as `isbn_isbnnotes`."]),
+    "descriptions_mapped": (
+        "before",
+        [
+            "Normalized fields by Anna's Archive, taken from the various `*_add_descr` Libgen.li tables, with comments taken from the `elem_descr` table which contain metadata about these fields, as well as sometimes our own metadata.",
+            "The names themselves are taken from `name_en` in the corresponding `elem_descr` entry (lowercased, whitespace removed), with `name_add{1,2,3}_en` to create the compound keys, such as `isbn_isbnnotes`.",
+        ],
+    ),
     "identifiers_unified": ("before", ["Anna's Archive version of various identity-related fields."]),
     "classifications_unified": ("before", ["Anna's Archive version of various classification-related fields."]),
     "added_date_unified": ("before", ["Anna's Archive notion of when records were added to the source library, or when they were scraped."]),
@@ -1684,40 +1925,40 @@ COMMON_DICT_COMMENTS: CommentsDict = {
 
 # Hardcoded from the `descr_elems` table.
 LGLI_EDITION_TYPE_MAPPING = {
-    "b":"book",
-    "ch":"book-chapter",
-    "bpart":"book-part",
-    "bsect":"book-section",
-    "bs":"book-series",
-    "bset":"book-set",
-    "btrack":"book-track",
-    "component":"component",
-    "dataset":"dataset",
-    "diss":"dissertation",
-    "j":"journal",
-    "a":"journal-article",
-    "ji":"journal-issue",
-    "jv":"journal-volume",
-    "mon":"monograph",
-    "oth":"other",
-    "peer-review":"peer-review",
-    "posted-content":"posted-content",
-    "proc":"proceedings",
-    "proca":"proceedings-article",
-    "ref":"reference-book",
-    "refent":"reference-entry",
-    "rep":"report",
-    "repser":"report-series",
-    "s":"standard",
-    "fnz":"Fanzine",
-    "m":"Magazine issue",
-    "col":"Collection",
-    "chb":"Chapbook",
-    "nonfict":"Nonfiction",
-    "omni":"Omnibus",
-    "nov":"Novel",
-    "ant":"Anthology",
-    "c":"Comics issue",
+    "b": "book",
+    "ch": "book-chapter",
+    "bpart": "book-part",
+    "bsect": "book-section",
+    "bs": "book-series",
+    "bset": "book-set",
+    "btrack": "book-track",
+    "component": "component",
+    "dataset": "dataset",
+    "diss": "dissertation",
+    "j": "journal",
+    "a": "journal-article",
+    "ji": "journal-issue",
+    "jv": "journal-volume",
+    "mon": "monograph",
+    "oth": "other",
+    "peer-review": "peer-review",
+    "posted-content": "posted-content",
+    "proc": "proceedings",
+    "proca": "proceedings-article",
+    "ref": "reference-book",
+    "refent": "reference-entry",
+    "rep": "report",
+    "repser": "report-series",
+    "s": "standard",
+    "fnz": "Fanzine",
+    "m": "Magazine issue",
+    "col": "Collection",
+    "chb": "Chapbook",
+    "nonfict": "Nonfiction",
+    "omni": "Omnibus",
+    "nov": "Novel",
+    "ant": "Anthology",
+    "c": "Comics issue",
 }
 LGLI_ISSUE_OTHER_FIELDS = (
     "issue_number_in_year",
@@ -1752,59 +1993,85 @@ LGLI_DATE_INFO_FIELDS = [
 ]
 # Hardcoded from the `libgenli_elem_descr` table.
 LGLI_IDENTIFIERS = {
-    "asin": { "label": "ASIN", "url": "https://www.amazon.com/dp/%s", "description": "Amazon Standard Identification Number"},
-    "audibleasin": { "label": "Audible-ASIN", "url": "https://www.audible.com/pd/%s", "description": "Audible ASIN"},
-    "bl": { "label": "BL", "url": "http://explore.bl.uk/primo_library/libweb/action/dlDisplay.do?vid=BLVU1&amp;docId=BLL01%s", "description": "The British Library"},
-    "bleilerearlyyears": { "label": "Bleiler Early Years", "url": "", "description": "Richard Bleiler, Everett F. Bleiler. Science-Fiction: The Early Years. Kent State University Press, 1991, xxiii+998 p."},
-    "bleilergernsback": { "label": "Bleiler Gernsback", "url": "", "description": "Everett F. Bleiler, Richard Bleiler. Science-Fiction: The Gernsback Years. Kent State University Press, 1998, xxxii+730pp"},
-    "bleilersupernatural": { "label": "Bleiler Supernatural", "url": "", "description": "Everett F. Bleiler. The Guide to Supernatural Fiction. Kent State University Press, 1983, xii+723 p."},
-    "bn": { "label": "BN", "url": "http://www.barnesandnoble.com/s/%s", "description": "Barnes and Noble"},
-    "bnb": { "label": "BNB", "url": "http://search.bl.uk/primo_library/libweb/action/search.do?fn=search&vl(freeText0)=%s", "description": "The British National Bibliography"},
-    "bnf": { "label": "BNF", "url": "http://catalogue.bnf.fr/ark:/12148/%s", "description": "Bibliotheque nationale de France"},
-    "coollibbookid": { "label": "Coollib", "url": "https://coollib.ru/b/%s", "description":""},
-    "copac": { "label": "COPAC", "url": "http://copac.jisc.ac.uk/id/%s?style=html", "description": "UK/Irish union catalog"},
-    "crossrefbookid": { "label": "Crossref", "url": "https://data.crossref.org/depositorreport?pubid=%s", "description":""},
-    "dnb": { "label": "DNB", "url": "http://d-nb.info/%s", "description": "Deutsche Nationalbibliothek"},
-    "fantlabeditionid": { "label": "FantLab Edition ID", "url": "https://fantlab.ru/edition%s", "description": "Лаболатория фантастики"},
-    "flibustabookid": { "label": "Flibusta", "url": "https://flibusta.is/b/%s", "description":""},
-    "goodreads": { "label": "Goodreads", "url": "http://www.goodreads.com/book/show/%s", "description": "Goodreads social cataloging site", "website": "/datasets/goodreads" },
-    "googlebookid": { "label": "Google Books", "url": "https://books.google.com/books?id=%s", "description": "", "website": "/datasets/gbooks"},
-    "isfdbpubideditions": { "label": "ISFDB (editions)", "url": "http://www.isfdb.org/cgi-bin/pl.cgi?%s", "description": ""},
-    "issn": { "label": "ISSN", "url": "https://urn.issn.org/urn:issn:%s", "description": "International Standard Serial Number"},
-    "jnbjpno": { "label": "JNB/JPNO", "url": "https://iss.ndl.go.jp/api/openurl?ndl_jpno=%s&amp;locale=en", "description": "The Japanese National Bibliography"},
-    "jstorstableid": { "label": "JSTOR Stable", "url": "https://www.jstor.org/stable/%s", "description": ""},
-    "kbr": { "label": "KBR", "url": "https://opac.kbr.be/Library/doc/SYRACUSE/%s/", "description": "De Belgische Bibliografie/La Bibliographie de Belgique"},
-    "lccn": { "label": "LCCN", "url": "http://lccn.loc.gov/%s", "description": "Library of Congress Control Number"},
-    "librusecbookid": { "label": "Librusec", "url": "https://lib.rus.ec/b/%s", "description":""},
-    "litmirbookid": { "label": "Litmir", "url": "https://www.litmir.me/bd/?b=%s", "description":""},
-    "ltf": { "label": "LTF", "url": "http://www.tercerafundacion.net/biblioteca/ver/libro/%s", "description": "La Tercera Fundaci&#243;n"},
-    "maximabookid": { "label": "Maxima", "url": "http://maxima-library.org/mob/b/%s", "description":""},
-    "ndl": { "label": "NDL", "url": "http://id.ndl.go.jp/bib/%s/eng", "description": "National Diet Library"},
-    "nilf": { "label": "NILF", "url": "http://nilf.it/%s/", "description": "Numero Identificativo della Letteratura Fantastica / Fantascienza"},
-    "nla": { "label": "NLA", "url": "https://nla.gov.au/nla.cat-vn%s", "description": "National Library of Australia"},
-    "noosfere": { "label": "NooSFere", "url": "https://www.noosfere.org/livres/niourf.asp?numlivre=%s", "description": "NooSFere"},
-    "oclcworldcat": { "label": "OCLC", "url": "https://www.worldcat.org/oclc/%s", "description": "OCLC/WorldCat ID.", "website": "/datasets/oclc"},
-    "openlibrary": { "label": "Open Library", "url": "https://openlibrary.org/books/%s", "description": ""},
-    "pii": { "label": "PII", "url": "", "description": "Publisher Item Identifier", "website": "https://en.wikipedia.org/wiki/Publisher_Item_Identifier"},
-    "pmcid": { "label": "PMC ID", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/%s/", "description": "PubMed Central ID"},
-    "pmid": { "label": "PMID", "url": "https://pubmed.ncbi.nlm.nih.gov/%s/", "description": "PubMed ID"},
-    "porbase": { "label": "PORBASE", "url": "http://id.bnportugal.gov.pt/bib/porbase/%s", "description": "Biblioteca Nacional de Portugal"},
-    "ppn": { "label": "PPN", "url": "http://picarta.pica.nl/xslt/DB=3.9/XMLPRS=Y/PPN?PPN=%s", "description": "De Nederlandse Bibliografie Pica Productie Nummer"},
-    "reginald1": { "label": "Reginald-1", "url": "", "description": "R. Reginald. Science Fiction and Fantasy Literature: A Checklist, 1700-1974, with Contemporary Science Fiction Authors II. Gale Research Co., 1979, 1141p."},
-    "reginald3": { "label": "Reginald-3", "url": "", "description": "Robert Reginald. Science Fiction and Fantasy Literature, 1975-1991: A Bibliography of Science Fiction, Fantasy, and Horror Fiction Books and Nonfiction Monographs. Gale Research Inc., 1992, 1512 p."},
-    "sfbg": { "label": "SFBG", "url": "http://www.sfbg.us/book/%s", "description": "Catalog of books published in Bulgaria"},
-    "sfleihbuch": { "label": "SF-Leihbuch", "url": "http://www.sf-leihbuch.de/index.cfm?bid=%s", "description": "Science Fiction-Leihbuch-Datenbank"},
+    "asin": {"label": "ASIN", "url": "https://www.amazon.com/dp/%s", "description": "Amazon Standard Identification Number"},
+    "audibleasin": {"label": "Audible-ASIN", "url": "https://www.audible.com/pd/%s", "description": "Audible ASIN"},
+    "bl": {"label": "BL", "url": "http://explore.bl.uk/primo_library/libweb/action/dlDisplay.do?vid=BLVU1&amp;docId=BLL01%s", "description": "The British Library"},
+    "bleilerearlyyears": {
+        "label": "Bleiler Early Years",
+        "url": "",
+        "description": "Richard Bleiler, Everett F. Bleiler. Science-Fiction: The Early Years. Kent State University Press, 1991, xxiii+998 p.",
+    },
+    "bleilergernsback": {
+        "label": "Bleiler Gernsback",
+        "url": "",
+        "description": "Everett F. Bleiler, Richard Bleiler. Science-Fiction: The Gernsback Years. Kent State University Press, 1998, xxxii+730pp",
+    },
+    "bleilersupernatural": {"label": "Bleiler Supernatural", "url": "", "description": "Everett F. Bleiler. The Guide to Supernatural Fiction. Kent State University Press, 1983, xii+723 p."},
+    "bn": {"label": "BN", "url": "http://www.barnesandnoble.com/s/%s", "description": "Barnes and Noble"},
+    "bnb": {"label": "BNB", "url": "http://search.bl.uk/primo_library/libweb/action/search.do?fn=search&vl(freeText0)=%s", "description": "The British National Bibliography"},
+    "bnf": {"label": "BNF", "url": "http://catalogue.bnf.fr/ark:/12148/%s", "description": "Bibliotheque nationale de France"},
+    "coollibbookid": {"label": "Coollib", "url": "https://coollib.ru/b/%s", "description": ""},
+    "copac": {"label": "COPAC", "url": "http://copac.jisc.ac.uk/id/%s?style=html", "description": "UK/Irish union catalog"},
+    "crossrefbookid": {"label": "Crossref", "url": "https://data.crossref.org/depositorreport?pubid=%s", "description": ""},
+    "dnb": {"label": "DNB", "url": "http://d-nb.info/%s", "description": "Deutsche Nationalbibliothek"},
+    "fantlabeditionid": {"label": "FantLab Edition ID", "url": "https://fantlab.ru/edition%s", "description": "Лаболатория фантастики"},
+    "flibustabookid": {"label": "Flibusta", "url": "https://flibusta.is/b/%s", "description": ""},
+    "goodreads": {"label": "Goodreads", "url": "http://www.goodreads.com/book/show/%s", "description": "Goodreads social cataloging site", "website": "/datasets/goodreads"},
+    "googlebookid": {"label": "Google Books", "url": "https://books.google.com/books?id=%s", "description": "", "website": "/datasets/gbooks"},
+    "isfdbpubideditions": {"label": "ISFDB (editions)", "url": "http://www.isfdb.org/cgi-bin/pl.cgi?%s", "description": ""},
+    "issn": {"label": "ISSN", "url": "https://urn.issn.org/urn:issn:%s", "description": "International Standard Serial Number"},
+    "jnbjpno": {"label": "JNB/JPNO", "url": "https://iss.ndl.go.jp/api/openurl?ndl_jpno=%s&amp;locale=en", "description": "The Japanese National Bibliography"},
+    "jstorstableid": {"label": "JSTOR Stable", "url": "https://www.jstor.org/stable/%s", "description": ""},
+    "kbr": {"label": "KBR", "url": "https://opac.kbr.be/Library/doc/SYRACUSE/%s/", "description": "De Belgische Bibliografie/La Bibliographie de Belgique"},
+    "lccn": {"label": "LCCN", "url": "http://lccn.loc.gov/%s", "description": "Library of Congress Control Number"},
+    "librusecbookid": {"label": "Librusec", "url": "https://lib.rus.ec/b/%s", "description": ""},
+    "litmirbookid": {"label": "Litmir", "url": "https://www.litmir.me/bd/?b=%s", "description": ""},
+    "ltf": {"label": "LTF", "url": "http://www.tercerafundacion.net/biblioteca/ver/libro/%s", "description": "La Tercera Fundaci&#243;n"},
+    "maximabookid": {"label": "Maxima", "url": "http://maxima-library.org/mob/b/%s", "description": ""},
+    "ndl": {"label": "NDL", "url": "http://id.ndl.go.jp/bib/%s/eng", "description": "National Diet Library"},
+    "nilf": {"label": "NILF", "url": "http://nilf.it/%s/", "description": "Numero Identificativo della Letteratura Fantastica / Fantascienza"},
+    "nla": {"label": "NLA", "url": "https://nla.gov.au/nla.cat-vn%s", "description": "National Library of Australia"},
+    "noosfere": {"label": "NooSFere", "url": "https://www.noosfere.org/livres/niourf.asp?numlivre=%s", "description": "NooSFere"},
+    "oclcworldcat": {"label": "OCLC", "url": "https://www.worldcat.org/oclc/%s", "description": "OCLC/WorldCat ID.", "website": "/datasets/oclc"},
+    "openlibrary": {"label": "Open Library", "url": "https://openlibrary.org/books/%s", "description": ""},
+    "pii": {"label": "PII", "url": "", "description": "Publisher Item Identifier", "website": "https://en.wikipedia.org/wiki/Publisher_Item_Identifier"},
+    "pmcid": {"label": "PMC ID", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/%s/", "description": "PubMed Central ID"},
+    "pmid": {"label": "PMID", "url": "https://pubmed.ncbi.nlm.nih.gov/%s/", "description": "PubMed ID"},
+    "porbase": {"label": "PORBASE", "url": "http://id.bnportugal.gov.pt/bib/porbase/%s", "description": "Biblioteca Nacional de Portugal"},
+    "ppn": {"label": "PPN", "url": "http://picarta.pica.nl/xslt/DB=3.9/XMLPRS=Y/PPN?PPN=%s", "description": "De Nederlandse Bibliografie Pica Productie Nummer"},
+    "reginald1": {
+        "label": "Reginald-1",
+        "url": "",
+        "description": "R. Reginald. Science Fiction and Fantasy Literature: A Checklist, 1700-1974, with Contemporary Science Fiction Authors II. Gale Research Co., 1979, 1141p.",
+    },
+    "reginald3": {
+        "label": "Reginald-3",
+        "url": "",
+        "description": "Robert Reginald. Science Fiction and Fantasy Literature, 1975-1991: A Bibliography of Science Fiction, Fantasy, and Horror Fiction Books and Nonfiction Monographs. Gale Research Inc., 1992, 1512 p.",
+    },
+    "sfbg": {"label": "SFBG", "url": "http://www.sfbg.us/book/%s", "description": "Catalog of books published in Bulgaria"},
+    "sfleihbuch": {"label": "SF-Leihbuch", "url": "http://www.sf-leihbuch.de/index.cfm?bid=%s", "description": "Science Fiction-Leihbuch-Datenbank"},
 }
 # Hardcoded from the `libgenli_elem_descr` table.
 LGLI_CLASSIFICATIONS = {
-    "classification": { "label": "Classification", "url": "", "description": "" },
-    "classificationokp": { "label": "OKP", "url": "https://classifikators.ru/okp/%s", "description": "" },
-    "classificationgostgroup": { "label": "GOST group", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/GOST" },
-    "classificationoks": { "label": "OKS", "url": "", "description": "" },
-    "libraryofcongressclassification": { "label": "LCC", "url": "https://catalog.loc.gov/vwebv/search?searchCode=CALL%2B&searchArg=%s&searchType=1&limitTo=none&fromYear=&toYear=&limitTo=LOCA%3Dall&limitTo=PLAC%3Dall&limitTo=TYPE%3Dall&limitTo=LANG%3Dall&recCount=25", "description": "Library of Congress Classification", "website": "https://en.wikipedia.org/wiki/Library_of_Congress_Classification" },
-    "udc": { "label": "UDC", "url": "https://libgen.li/biblioservice.php?value=%s&type=udc", "description": "Universal Decimal Classification", "website": "https://en.wikipedia.org/wiki/Universal_Decimal_Classification" },
-    "ddc": { "label": "DDC", "url": "https://libgen.li/biblioservice.php?value=%s&type=ddc", "description": "Dewey Decimal", "website": "https://en.wikipedia.org/wiki/List_of_Dewey_Decimal_classes" },
-    "lbc": { "label": "LBC", "url": "https://libgen.li/biblioservice.php?value=%s&type=bbc", "description": "Library-Bibliographical Classification", "website": "https://www.isko.org/cyclo/lbc" },
+    "classification": {"label": "Classification", "url": "", "description": ""},
+    "classificationokp": {"label": "OKP", "url": "https://classifikators.ru/okp/%s", "description": ""},
+    "classificationgostgroup": {"label": "GOST group", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/GOST"},
+    "classificationoks": {"label": "OKS", "url": "", "description": ""},
+    "libraryofcongressclassification": {
+        "label": "LCC",
+        "url": "https://catalog.loc.gov/vwebv/search?searchCode=CALL%2B&searchArg=%s&searchType=1&limitTo=none&fromYear=&toYear=&limitTo=LOCA%3Dall&limitTo=PLAC%3Dall&limitTo=TYPE%3Dall&limitTo=LANG%3Dall&recCount=25",
+        "description": "Library of Congress Classification",
+        "website": "https://en.wikipedia.org/wiki/Library_of_Congress_Classification",
+    },
+    "udc": {
+        "label": "UDC",
+        "url": "https://libgen.li/biblioservice.php?value=%s&type=udc",
+        "description": "Universal Decimal Classification",
+        "website": "https://en.wikipedia.org/wiki/Universal_Decimal_Classification",
+    },
+    "ddc": {"label": "DDC", "url": "https://libgen.li/biblioservice.php?value=%s&type=ddc", "description": "Dewey Decimal", "website": "https://en.wikipedia.org/wiki/List_of_Dewey_Decimal_classes"},
+    "lbc": {"label": "LBC", "url": "https://libgen.li/biblioservice.php?value=%s&type=bbc", "description": "Library-Bibliographical Classification", "website": "https://www.isko.org/cyclo/lbc"},
 }
 LGLI_IDENTIFIERS_MAPPING = {
     "oclcworldcat": "oclc",
@@ -1819,269 +2086,426 @@ LGLI_CLASSIFICATIONS_MAPPING = {
     "libraryofcongressclassification": "lcc",
 }
 
-LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING: dict[Literal['asin', 'googlebookid', 'openlibraryid', 'doi', 'issn'], Literal['asin', 'gbooks', 'ol', 'doi', 'issn']] = {
-    'asin': 'asin',
-    'googlebookid': 'gbooks',
-    'openlibraryid': 'ol',
-    'doi': 'doi',
-    'issn': 'issn',
+LGRS_TO_UNIFIED_IDENTIFIERS_MAPPING: dict[Literal["asin", "googlebookid", "openlibraryid", "doi", "issn"], Literal["asin", "gbooks", "ol", "doi", "issn"]] = {
+    "asin": "asin",
+    "googlebookid": "gbooks",
+    "openlibraryid": "ol",
+    "doi": "doi",
+    "issn": "issn",
 }
-LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING: dict[Literal['udc', 'ddc', 'lbc', 'lcc'], str] = {
-    'udc': 'udc',
-    'ddc': 'ddc',
-    'lbc': 'lbc',
-    'lcc': 'lcc',
+LGRS_TO_UNIFIED_CLASSIFICATIONS_MAPPING: dict[Literal["udc", "ddc", "lbc", "lcc"], str] = {
+    "udc": "udc",
+    "ddc": "ddc",
+    "lbc": "lbc",
+    "lcc": "lcc",
 }
 HATHITRUST_TO_UNIFIED_CLASSIFICATIONS_MAPPING = {
     # "An access code that describes whether or not users can view the item. The access code is derived from the rights attribute. Permitted values include: allow - end users can view the item deny - end users cannot view the item Notes: Items with a copyright status of “public domain in the United States” (i.e., only users within the United States can view the item) have the value of “allow”. Items with a copyright status of “in-copyright in the United Status” (i.e., only users outside the United States can view the item) have the value of “allow”. Also see “Rights” and “Access Profile” data elements below."
-    'access': 'hathi_access',
+    "access": "hathi_access",
     # "A code (also referred to as “rights attribute”) that describes the copyright status, license or access. See the full list of codes: https://www.hathitrust.org/the-collection/preservation/rights-database/#attributes"
-    'rights': 'hathi_rights',
+    "rights": "hathi_rights",
     # "HathiTrust's record number for the associated bibliographic record. HathiTrust record numbers are not permanent and can change over time. URLs to HathiTrust catalog records can be constructed as follows: https://catalog.hathitrust.org/Record/record_number For example: https://catalog.hathitrust.org/Record/001285647"
-    'ht_bib_key': 'hathi_ht_bib_key',
+    "ht_bib_key": "hathi_ht_bib_key",
     # "Code identifying the source of the bibliographic record. Currently, the NUC code of the originating library is used for the code."
-    'source': 'hathi_source',
+    "source": "hathi_source",
     # "Local bibliographic record number used in the catalog of the library that contributed the item."
-    'source_bib_num': 'hathi_source_bib_num',
+    "source_bib_num": "hathi_source_bib_num",
     # "This code describes how the “Rights” code was set. See the full list of Reason Codes."
-    'rights_reason_code': 'hathi_rights_reason_code',
+    "rights_reason_code": "hathi_rights_reason_code",
     # "United States federal government document indicator. Permitted values include: 1- the item is a US federal government document 0 - the item is not a US federal government document"
-    'us_gov_doc_flag': 'hathi_us_gov_doc_flag',
+    "us_gov_doc_flag": "hathi_us_gov_doc_flag",
     # "The place of publication for the work. The codes included in this data element were originally provided in bytes 15-17 of the 008 MARC field. See the full list of country codes in the “MARC Code List for Countries.”"
-    'pub_place': 'hathi_pub_place',
+    "pub_place": "hathi_pub_place",
     # "Bibliographic format of the work. Definitions of format values can be found on the Library of Congress website Permitted values include: BK - monographic book SE - serial, continuing resources (e.g., journals, newspapers, periodicals) CF - computer files and electronic resources MP - maps, including atlases and sheet maps MU - music, including sheet music VM - visual material MX - mixed materials"
-    'bib_fmt': 'hathi_bib_fmt',
+    "bib_fmt": "hathi_bib_fmt",
     # "An administrative code used to share information between Zephir and HathiTrust repository.*"
-    'collection_code': 'hathi_collection_code',
+    "collection_code": "hathi_collection_code",
     # "The institution that originally contributed the content. Codes used are listed at https://www.hathitrust.org/institution_identifiers.*"
-    'content_provider_code': 'hathi_content_provider_code',
+    "content_provider_code": "hathi_content_provider_code",
     # "The institution that took responsibility for accessioning the content into HathiTrust, in cases where the content provider was not a member of HathiTrust. Codes used are listed at https://www.hathitrust.org/institution_identifiers.*"
-    'responsible_entity_code': 'hathi_responsible_entity_code',
+    "responsible_entity_code": "hathi_responsible_entity_code",
     # "The organization that digitized the content. Codes used are listed at https://www.hathitrust.org/rights_database#Sources.*"
-    'digitization_agent_code': 'hathi_digitization_agent_code',
+    "digitization_agent_code": "hathi_digitization_agent_code",
     # "Access profiles indicate whether an item has view or download restrictions. They work in combination with the rights codes (included in the hathifiles in data element “rights”) to determine user access. Permitted values include: open - Items with this value do not have any download restrictions. google - Items with this value have some download restrictions. Any user anywhere can download one page at a time. Member-affiliated users can download the full pdf. page - Items with this value can be viewed on the HathiTrust website. Users can download individual pages but cannot download the full pdf, regardless of member affiliation. page+lowres - Users can download the item in a lower resolution with a watermark only."
-    'access_profile_code': 'hathi_access_profile_code',
+    "access_profile_code": "hathi_access_profile_code",
 }
 
 UNIFIED_IDENTIFIERS = {
-    "md5": { "shortenvalue": True, "label": "MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": "" },
-    "header_md5": { "shortenvalue": True, "label": "Header MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": "The MD5 of the first 256KiB. Used by some Chinese file storage systems such as Baidu Netdisk. Also known as 'Slice MD5'." },
-    "sha1": { "shortenvalue": True, "label": "SHA-1", "website": "https://en.wikipedia.org/wiki/SHA-1", "description": "" },
-    "sha256": { "shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/SHA-2", "description": "" },
-    "crc32": { "shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/CRC32", "description": "" },
-    "aarecord_id": { "shortenvalue": True, "label": "AA Record ID", "website": "", "description": "Anna’s Archive record ID." },
-    "openlib_source_record": { "shortenvalue": True, "label": "Open Library Source Record", "url": "https://openlibrary.org/show-records/%s", "description": "The code for a source record that Open Library imported from.", "website": "/datasets/ol" },
-    "link": { "label": "Link", "url": "%s", "description": "Arbitrary external link, optionally suffixed with a description (after ###)." },
-    "isbn10": { "label": "ISBN-10", "url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s", "description": "", "website": "https://en.wikipedia.org/wiki/ISBN" },
-    "isbn13": { "label": "ISBN-13", "url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s", "description": "", "website": "https://en.wikipedia.org/wiki/ISBN" },
-    "isbn_invalid": { "label": "ISBN Invalid", "url": "", "description": "Marked as ISBN value, but has a bad check digit or is otherwise invalid.", "website": "https://en.wikipedia.org/wiki/ISBN" },
-    "isbn_cancelled": { "label": "ISBN Cancelled", "url": "", "description": "ISBN value known to be cancelled (as indicated by the source metadata).", "website": "https://en.wikipedia.org/wiki/ISBN" },
-    "doi": { "label": "DOI", "url": "https://doi.org/%s", "description": "Digital Object Identifier", "website": "https://en.wikipedia.org/wiki/Digital_object_identifier" },
-    "lgrsnf": { "label": "Libgen.rs Non-Fiction", "url": "https://libgen.is/json.php?fields=*&ids=%s", "description": "Repository ID for the non-fiction ('libgen') repository in Libgen.rs. Directly taken from the 'id' field in the 'updated' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgrs" },
-    "lgrsfic": { "label": "Libgen.rs Fiction", "url": "https://libgen.is/fiction/", "description": "Repository ID for the fiction repository in Libgen.rs. Directly taken from the 'id' field in the 'fiction' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgrs" },
-    "lgli": { "label": "Libgen.li File", "url": "https://libgen.li/file.php?id=%s", "description": "Global file ID in Libgen.li. Directly taken from the 'f_id' field in the 'files' table.", "website": "/datasets/lgli" },
-    "zlib": { "label": "Z-Library", "url": "https://z-lib.gd/", "description": "ID in Z-Library.", "website": "/datasets/zlib" },
-    "csbn": { "label": "CSBN", "url": "", "description": "China Standard Book Number, predecessor of ISBN in China", "website": "https://zh.wikipedia.org/zh-cn/%E7%BB%9F%E4%B8%80%E4%B9%A6%E5%8F%B7" },
-    "ean13": { "label": "EAN-13", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/International_Article_Number" },
-    "duxiu_ssid": { "label": "DuXiu SSID", "url": "", "description": "", "website": "/datasets/duxiu" },
-    "duxiu_dxid": { "label": "DuXiu DXID", "url": "", "description": "", "website": "/datasets/duxiu" },
-    "cadal_ssno": { "label": "CADAL SSNO", "url": "https://cadal.edu.cn/cardpage/bookCardPage?ssno=%s", "description": "", "website": "/datasets/duxiu" },
-    "cadal_books_search_uuid": { "label": "CADAL Books Search UUID", "url": "", "description": "Record in our CADAL books_search table, which is missing a typical cadal_ssno, so we use this ephemeral identifier instead.", "website": "/datasets/duxiu" },
-    "lgli_libgen_id": { "label": "Libgen.li libgen_id", "description": "Repository ID for the 'libgen' repository in Libgen.li. Directly taken from the 'libgen_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_fiction_id": { "label": "Libgen.li fiction_id", "description": "Repository ID for the 'fiction' repository in Libgen.li. Directly taken from the 'fiction_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_fiction_rus_id": { "label": "Libgen.li fiction_rus_id", "description": "Repository ID for the 'fiction_rus' repository in Libgen.li. Directly taken from the 'fiction_rus_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_comics_id": { "label": "Libgen.li comics_id", "description": "Repository ID for the 'comics' repository in Libgen.li. Directly taken from the 'comics_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_scimag_id": { "label": "Libgen.li scimag_id", "description": "Repository ID for the 'scimag' repository in Libgen.li. Directly taken from the 'scimag_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_standarts_id": { "label": "Libgen.li standarts_id", "description": "Repository ID for the 'standarts' repository in Libgen.li. Directly taken from the 'standarts_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "lgli_magz_id": { "label": "Libgen.li magz_id", "description": "Repository ID for the 'magz' repository in Libgen.li. Directly taken from the 'magz_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.", "website": "/datasets/lgli" },
-    "filepath": { "label": "Filepath", "description": "Browse collections using their original file paths (particularly 'upload' is interesting)" },
-    "server_path": { "label": "Server Path", "description": "Path on Anna’s Archive partner servers." },
-    "aacid": { "shortenvalue": True, "label": "AacId", "url": "/db/aac_record/%s.json.html", "website": "/blog/annas-archive-containers.html", "description": "Anna’s Archive Container identifier." },
-    "magzdb": { "label": "MagzDB Edition ID", "url": "http://magzdb.org/num/%s", "description": "ID of an individual edition of a magazine in MagzDB.", "website": "/datasets/magzdb" },
-    "nexusstc": { "shortenvalue": True, "label": "Nexus/STC", "url": "https://libstc.cc/#/stc/nid:%s", "description": "ID of an individual edition of a file in Nexus/STC.", "website": "/datasets/nexusstc" },
-    "ipfs_cid": { "shortenvalue": True, "label": "IPFS CID", "url": "ipfs://%s", "description": "Content Identifier (CID) of the InterPlanetary File System (IPFS).", "website": "https://ipfs.tech/" },
-    "manualslib": { "label": "ManualsLib", "url": "https://www.manualslib.com/manual/%s/manual.html", "description": "File ID in ManualsLib", "website": "https://www.manualslib.com/" },
-    "iso": { "label": "ISO", "url": "https://iso.org/standard/%s.html", "description": "ISO standard number.", "website": "https://iso.org/" },
-    "british_standard": { "label": "British Standard", "url": "", "description": "British Standards (BS) are the standards produced by the BSI Group.", "website": "https://en.wikipedia.org/wiki/British_Standards" },
-    "edsebk": { "label": "EBSCOhost eBook Index Accession Number", "url": "https://library.macewan.ca/full-record/edsebk/%s", "description": "ID in the EBSCOhost eBook Index (edsebk).", "website": "/datasets/edsebk" },
-    "cerlalc": { "label": "Cerlalc ID", "url": "/cerlalc/%s", "description": "Cerlalc ID.", "website": "/datasets/cerlalc" },
-    "czech_oo42hcks": { "label": "Czech Metadata ID", "url": "/czech_oo42hcks/%s", "description": "Czech metadata ID.", "website": "/datasets/czech_oo42hcks" },
-    "isbngrp": { "label": "ISBN GRP ID", "url": "/isbngrp/%s", "description": "ISBN GRP ID.", "website": "/datasets/isbngrp" },
-    "libby": { "label": "Libby ID", "url": "/libby/%s", "description": "Libby ID.", "website": "/datasets/libby" },
-    "rgb": { "label": "Russian State Library ID", "url": "/rgb/%s", "description": "Russian State Library ID.", "website": "/datasets/rgb" },
-    "trantor": { "label": "Trantor ID", "url": "/trantor/%s", "description": "Trantor ID.", "website": "/datasets/trantor" },
-    "hathi": { "label": "HathiTrust ID", "url": "/hathi/%s", "description": "HathiTrust ID, or 'htid' in their metadata files.", "website": "/datasets/hathitrust" },
-    "airitibooks": { "label": "Airitibooks ID", "url": "/airitibooks/%s", "description": "Airitibooks ID.", "website": "/datasets/airitibooks" },
-    "bloomsbury": { "label": "Bloomsbury ID", "url": "/bloomsbury/%s", "description": "Bloomsbury ID.", "website": "/datasets/bloomsbury" },
-    "chinese_architecture": { "label": "Ch_arch ID", "url": "/chinese_architecture/%s", "description": "chinese_architecture metadata ID.", "website": "/datasets/chinese_architecture" },
-    "hentai": { "label": "Hentai ID", "url": "/hentai/%s", "description": "Hentai metadata ID.", "website": "/datasets/hentai" },
-    "kulturpass": { "label": "Kulturpass ID", "url": "/kulturpass/%s", "description": "Kulturpass ID.", "website": "/datasets/kulturpass" },
-    "czech_oo42hcks_filename": { "label": "Czech Metadata Filename", "url": "", "description": "Czech metadata canonical filename.", "website": "/datasets/czech_oo42hcks" },
-    "oclc_library": { "label": "OCLC Library ID", "url": "https://worldcat.org/libraries/%s", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
-    "oclc_library_name": { "label": "OCLC Library Name", "url": "", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
-    "oclc_library_code": { "label": "OCLC Library Code", "url": "", "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.", "website": "/datasets/oclc" },
-    "gbooks_other": { "label": "Google Books 'OTHER' ID", "description": "Google Books 'industryIdentifiers' field with 'OTHER' type.", "website": "/datasets/gbooks" },
-    "huawen_library": { "label": "Huawen ID", "url": "/huawen_library/%s", "description": "huawen_library ID.", "website": "/datasets/huawen_library" },
-    "ptpress": { "label": "ptpress ID", "url": "/ptpress/%s", "description": "ptpress ID.", "website": "/datasets/ptpress" },
-    "sciencereading": { "label": "sciencereading ID", "url": "/sciencereading/%s", "description": "sciencereading ID.", "website": "/datasets/sciencereading" },
-    "shukui": { "label": "shukui ID", "url": "/shukui/%s", "description": "shukui ID.", "website": "/datasets/shukui" },
-    "sklib": { "label": "sklib ID", "url": "/sklib/%s", "description": "sklib ID.", "website": "/datasets/sklib" },
-    "twlibrary": { "label": "twlibrary ID", "url": "/twlibrary/%s", "description": "twlibrary ID.", "website": "/datasets/twlibrary" },
-    "wanfang": { "label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang" },
-    "zjjd": { "label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd" },
-    "motw": { "label": "MotW ID", "url": "/motw/%s", "description": "Memory of the World ID.", "website": "/datasets/motw" },
-    "huawen_acc": { "label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library" },
-    "shukui_acc": { "label": "Shukui Acc.", "url": "https://www.shukui.net/ebook/%s.html", "description": "Shukui 'ebook' accession number ('/ebook/', NOT '/book/')", "website": "/datasets/huawen_library" },
-    "twlib_mlid": { "label": "Twlibrary mlid", "url": "", "description": "", "website": "/datasets/twlibrary" },
-    "twlib_book_id": { "label": "Twlibrary book_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
-    "twlib_index_id": { "label": "Twlibrary index_id", "url": "", "description": "", "website": "/datasets/twlibrary" },
-    "isni": { "label": "ISNI", "url": "https://isni.org/isni/%s.html", "description": "International Standard Name Identifier.", "website": "https://isni.org/" },
+    "md5": {"shortenvalue": True, "label": "MD5", "website": "https://en.wikipedia.org/wiki/MD5", "description": ""},
+    "header_md5": {
+        "shortenvalue": True,
+        "label": "Header MD5",
+        "website": "https://en.wikipedia.org/wiki/MD5",
+        "description": "The MD5 of the first 256KiB. Used by some Chinese file storage systems such as Baidu Netdisk. Also known as 'Slice MD5'.",
+    },
+    "sha1": {"shortenvalue": True, "label": "SHA-1", "website": "https://en.wikipedia.org/wiki/SHA-1", "description": ""},
+    "sha256": {"shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/SHA-2", "description": ""},
+    "crc32": {"shortenvalue": True, "label": "SHA-256", "website": "https://en.wikipedia.org/wiki/CRC32", "description": ""},
+    "aarecord_id": {"shortenvalue": True, "label": "AA Record ID", "website": "", "description": "Anna’s Archive record ID."},
+    "openlib_source_record": {
+        "shortenvalue": True,
+        "label": "Open Library Source Record",
+        "url": "https://openlibrary.org/show-records/%s",
+        "description": "The code for a source record that Open Library imported from.",
+        "website": "/datasets/ol",
+    },
+    "link": {"label": "Link", "url": "%s", "description": "Arbitrary external link, optionally suffixed with a description (after ###)."},
+    "isbn10": {"label": "ISBN-10", "url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s", "description": "", "website": "https://en.wikipedia.org/wiki/ISBN"},
+    "isbn13": {"label": "ISBN-13", "url": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=%s", "description": "", "website": "https://en.wikipedia.org/wiki/ISBN"},
+    "isbn_invalid": {"label": "ISBN Invalid", "url": "", "description": "Marked as ISBN value, but has a bad check digit or is otherwise invalid.", "website": "https://en.wikipedia.org/wiki/ISBN"},
+    "isbn_cancelled": {"label": "ISBN Cancelled", "url": "", "description": "ISBN value known to be cancelled (as indicated by the source metadata).", "website": "https://en.wikipedia.org/wiki/ISBN"},
+    "doi": {"label": "DOI", "url": "https://doi.org/%s", "description": "Digital Object Identifier", "website": "https://en.wikipedia.org/wiki/Digital_object_identifier"},
+    "lgrsnf": {
+        "label": "Libgen.rs Non-Fiction",
+        "url": "https://libgen.is/json.php?fields=*&ids=%s",
+        "description": "Repository ID for the non-fiction ('libgen') repository in Libgen.rs. Directly taken from the 'id' field in the 'updated' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgrs",
+    },
+    "lgrsfic": {
+        "label": "Libgen.rs Fiction",
+        "url": "https://libgen.is/fiction/",
+        "description": "Repository ID for the fiction repository in Libgen.rs. Directly taken from the 'id' field in the 'fiction' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgrs",
+    },
+    "lgli": {
+        "label": "Libgen.li File",
+        "url": "https://libgen.li/file.php?id=%s",
+        "description": "Global file ID in Libgen.li. Directly taken from the 'f_id' field in the 'files' table.",
+        "website": "/datasets/lgli",
+    },
+    "zlib": {"label": "Z-Library", "url": "https://z-lib.gd/", "description": "ID in Z-Library.", "website": "/datasets/zlib"},
+    "csbn": {"label": "CSBN", "url": "", "description": "China Standard Book Number, predecessor of ISBN in China", "website": "https://zh.wikipedia.org/zh-cn/%E7%BB%9F%E4%B8%80%E4%B9%A6%E5%8F%B7"},
+    "ean13": {"label": "EAN-13", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/International_Article_Number"},
+    "duxiu_ssid": {"label": "DuXiu SSID", "url": "", "description": "", "website": "/datasets/duxiu"},
+    "duxiu_dxid": {"label": "DuXiu DXID", "url": "", "description": "", "website": "/datasets/duxiu"},
+    "cadal_ssno": {"label": "CADAL SSNO", "url": "https://cadal.edu.cn/cardpage/bookCardPage?ssno=%s", "description": "", "website": "/datasets/duxiu"},
+    "cadal_books_search_uuid": {
+        "label": "CADAL Books Search UUID",
+        "url": "",
+        "description": "Record in our CADAL books_search table, which is missing a typical cadal_ssno, so we use this ephemeral identifier instead.",
+        "website": "/datasets/duxiu",
+    },
+    "lgli_libgen_id": {
+        "label": "Libgen.li libgen_id",
+        "description": "Repository ID for the 'libgen' repository in Libgen.li. Directly taken from the 'libgen_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_fiction_id": {
+        "label": "Libgen.li fiction_id",
+        "description": "Repository ID for the 'fiction' repository in Libgen.li. Directly taken from the 'fiction_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_fiction_rus_id": {
+        "label": "Libgen.li fiction_rus_id",
+        "description": "Repository ID for the 'fiction_rus' repository in Libgen.li. Directly taken from the 'fiction_rus_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_comics_id": {
+        "label": "Libgen.li comics_id",
+        "description": "Repository ID for the 'comics' repository in Libgen.li. Directly taken from the 'comics_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_scimag_id": {
+        "label": "Libgen.li scimag_id",
+        "description": "Repository ID for the 'scimag' repository in Libgen.li. Directly taken from the 'scimag_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_standarts_id": {
+        "label": "Libgen.li standarts_id",
+        "description": "Repository ID for the 'standarts' repository in Libgen.li. Directly taken from the 'standarts_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "lgli_magz_id": {
+        "label": "Libgen.li magz_id",
+        "description": "Repository ID for the 'magz' repository in Libgen.li. Directly taken from the 'magz_id' field in the 'files' table. Corresponds to the 'thousands folder' torrents.",
+        "website": "/datasets/lgli",
+    },
+    "filepath": {"label": "Filepath", "description": "Browse collections using their original file paths (particularly 'upload' is interesting)"},
+    "server_path": {"label": "Server Path", "description": "Path on Anna’s Archive partner servers."},
+    "aacid": {"shortenvalue": True, "label": "AacId", "url": "/db/aac_record/%s.json.html", "website": "/blog/annas-archive-containers.html", "description": "Anna’s Archive Container identifier."},
+    "magzdb": {"label": "MagzDB Edition ID", "url": "http://magzdb.org/num/%s", "description": "ID of an individual edition of a magazine in MagzDB.", "website": "/datasets/magzdb"},
+    "nexusstc": {
+        "shortenvalue": True,
+        "label": "Nexus/STC",
+        "url": "https://libstc.cc/#/stc/nid:%s",
+        "description": "ID of an individual edition of a file in Nexus/STC.",
+        "website": "/datasets/nexusstc",
+    },
+    "ipfs_cid": {"shortenvalue": True, "label": "IPFS CID", "url": "ipfs://%s", "description": "Content Identifier (CID) of the InterPlanetary File System (IPFS).", "website": "https://ipfs.tech/"},
+    "manualslib": {"label": "ManualsLib", "url": "https://www.manualslib.com/manual/%s/manual.html", "description": "File ID in ManualsLib", "website": "https://www.manualslib.com/"},
+    "iso": {"label": "ISO", "url": "https://iso.org/standard/%s.html", "description": "ISO standard number.", "website": "https://iso.org/"},
+    "british_standard": {
+        "label": "British Standard",
+        "url": "",
+        "description": "British Standards (BS) are the standards produced by the BSI Group.",
+        "website": "https://en.wikipedia.org/wiki/British_Standards",
+    },
+    "edsebk": {
+        "label": "EBSCOhost eBook Index Accession Number",
+        "url": "https://library.macewan.ca/full-record/edsebk/%s",
+        "description": "ID in the EBSCOhost eBook Index (edsebk).",
+        "website": "/datasets/edsebk",
+    },
+    "cerlalc": {"label": "Cerlalc ID", "url": "/cerlalc/%s", "description": "Cerlalc ID.", "website": "/datasets/cerlalc"},
+    "czech_oo42hcks": {"label": "Czech Metadata ID", "url": "/czech_oo42hcks/%s", "description": "Czech metadata ID.", "website": "/datasets/czech_oo42hcks"},
+    "isbngrp": {"label": "ISBN GRP ID", "url": "/isbngrp/%s", "description": "ISBN GRP ID.", "website": "/datasets/isbngrp"},
+    "libby": {"label": "Libby ID", "url": "/libby/%s", "description": "Libby ID.", "website": "/datasets/libby"},
+    "rgb": {"label": "Russian State Library ID", "url": "/rgb/%s", "description": "Russian State Library ID.", "website": "/datasets/rgb"},
+    "trantor": {"label": "Trantor ID", "url": "/trantor/%s", "description": "Trantor ID.", "website": "/datasets/trantor"},
+    "hathi": {"label": "HathiTrust ID", "url": "/hathi/%s", "description": "HathiTrust ID, or 'htid' in their metadata files.", "website": "/datasets/hathitrust"},
+    "airitibooks": {"label": "Airitibooks ID", "url": "/airitibooks/%s", "description": "Airitibooks ID.", "website": "/datasets/airitibooks"},
+    "bloomsbury": {"label": "Bloomsbury ID", "url": "/bloomsbury/%s", "description": "Bloomsbury ID.", "website": "/datasets/bloomsbury"},
+    "chinese_architecture": {"label": "Ch_arch ID", "url": "/chinese_architecture/%s", "description": "chinese_architecture metadata ID.", "website": "/datasets/chinese_architecture"},
+    "hentai": {"label": "Hentai ID", "url": "/hentai/%s", "description": "Hentai metadata ID.", "website": "/datasets/hentai"},
+    "kulturpass": {"label": "Kulturpass ID", "url": "/kulturpass/%s", "description": "Kulturpass ID.", "website": "/datasets/kulturpass"},
+    "czech_oo42hcks_filename": {"label": "Czech Metadata Filename", "url": "", "description": "Czech metadata canonical filename.", "website": "/datasets/czech_oo42hcks"},
+    "oclc_library": {
+        "label": "OCLC Library ID",
+        "url": "https://worldcat.org/libraries/%s",
+        "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.",
+        "website": "/datasets/oclc",
+    },
+    "oclc_library_name": {
+        "label": "OCLC Library Name",
+        "url": "",
+        "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.",
+        "website": "/datasets/oclc",
+    },
+    "oclc_library_code": {
+        "label": "OCLC Library Code",
+        "url": "",
+        "description": "OCLC/WorldCat partner library, from which they ingest metadata. Only added for records with less than 10 total holdings.",
+        "website": "/datasets/oclc",
+    },
+    "gbooks_other": {"label": "Google Books 'OTHER' ID", "description": "Google Books 'industryIdentifiers' field with 'OTHER' type.", "website": "/datasets/gbooks"},
+    "huawen_library": {"label": "Huawen ID", "url": "/huawen_library/%s", "description": "huawen_library ID.", "website": "/datasets/huawen_library"},
+    "ptpress": {"label": "ptpress ID", "url": "/ptpress/%s", "description": "ptpress ID.", "website": "/datasets/ptpress"},
+    "sciencereading": {"label": "sciencereading ID", "url": "/sciencereading/%s", "description": "sciencereading ID.", "website": "/datasets/sciencereading"},
+    "shukui": {"label": "shukui ID", "url": "/shukui/%s", "description": "shukui ID.", "website": "/datasets/shukui"},
+    "sklib": {"label": "sklib ID", "url": "/sklib/%s", "description": "sklib ID.", "website": "/datasets/sklib"},
+    "twlibrary": {"label": "twlibrary ID", "url": "/twlibrary/%s", "description": "twlibrary ID.", "website": "/datasets/twlibrary"},
+    "wanfang": {"label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang"},
+    "zjjd": {"label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd"},
+    "motw": {"label": "MotW ID", "url": "/motw/%s", "description": "Memory of the World ID.", "website": "/datasets/motw"},
+    "huawen_acc": {"label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library"},
+    "shukui_acc": {
+        "label": "Shukui Acc.",
+        "url": "https://www.shukui.net/ebook/%s.html",
+        "description": "Shukui 'ebook' accession number ('/ebook/', NOT '/book/')",
+        "website": "/datasets/huawen_library",
+    },
+    "twlib_mlid": {"label": "Twlibrary mlid", "url": "", "description": "", "website": "/datasets/twlibrary"},
+    "twlib_book_id": {"label": "Twlibrary book_id", "url": "", "description": "", "website": "/datasets/twlibrary"},
+    "twlib_index_id": {"label": "Twlibrary index_id", "url": "", "description": "", "website": "/datasets/twlibrary"},
+    "isni": {"label": "ISNI", "url": "https://isni.org/isni/%s.html", "description": "International Standard Name Identifier.", "website": "https://isni.org/"},
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
 UNIFIED_CLASSIFICATIONS = {
-    "isbn13_prefix": { "label": "ISBN-13 Prefix", "url": "", "description": "ISBN-13 range, associated with a country or agency.", "website": "https://en.wikipedia.org/wiki/ISBN" },
-    "lgrsnf_topic": { "label": "Libgen.rs Non-Fiction Topic", "description": "Libgen’s own classification system of 'topics' for non-fiction books. Obtained from the 'topic' metadata field, using the 'topics' database table, which seems to have its roots in the Kolxo3 library that Libgen was originally based on. https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data says that this field will be deprecated in favor of Dewey Decimal.", "website": "/datasets/lgrs" },
-    "torrent": { "label": "Torrent", "url": "/dyn/small_file/torrents/%s", "description": "Bulk torrent for long-term preservation.", "website": "/torrents" },
-    "collection": { "label": "Collection", "url": "/datasets/%s", "description": "The collection on Anna’s Archive that provided data for this record.", "website": "/datasets" },
-    "ia_collection": { "label": "IA Collection", "url": "https://archive.org/details/%s", "description": "Internet Archive collection which this file is part of.", "website": "https://help.archive.org/help/collections-a-basic-guide/" },
-    "lang": { "label": "Language", "website": "https://en.wikipedia.org/wiki/IETF_language_tag", "description": "IETF language tag." },
-    "year": { "label": "Year", "description": "Publication year." },
-    "date_duxiu_filegen": { "label": "DuXiu File Generated", "website": "/datasets/duxiu", "description": "Date Anna’s Archive generated the file in the DuXiu collection." },
-    "date_duxiu_meta_scrape": { "label": "DuXiu Source Scrape Date", "website": "/datasets/duxiu", "description": "Date Anna’s Archive scraped the DuXiu collection." },
-    "date_file_created": { "label": "File Exiftool Created Date", "website": "/datasets/upload", "description": "Date of creation from the file’s own metadata." },
-    "date_ia_file_scrape": { "label": "IA File Scraped", "website": "/datasets/ia", "description": "Date Anna’s Archive scraped the file from the Internet Archive." },
-    "date_ia_record_scrape": { "label": "IA Record Scraped", "website": "/datasets/ia", "description": "Date Anna’s Archive scraped the record from the Internet Archive." },
-    "date_ia_source": { "label": "IA 'publicdate' Date", "website": "/datasets/ia", "description": "The 'publicdate' metadata field on the Internet Archive website, which usually indicates when they published the file, usually shortly after scanning." },
-    "date_isbndb_scrape": { "label": "ISBNdb Scrape Date", "website": "/datasets/isbndb", "description": "The date that Anna’s Archive scraped this ISBNdb record." },
-    "date_lgli_source": { "label": "Libgen.li Source Date", "website": "/datasets/lgli", "description": "Date Libgen.li published this file." },
-    "date_lgrsfic_source": { "label": "Libgen.rs Fiction Date", "website": "/datasets/lgrs", "description": "Date Libgen.rs Fiction published this file." },
-    "date_lgrsnf_source": { "label": "Libgen.rs Non-Fiction Date", "website": "/datasets/lgrs", "description": "Date Libgen.rs Non_Fiction published this file." },
-    "date_oclc_scrape": { "label": "OCLC Scrape Date", "website": "/datasets/oclc", "description": "The date that Anna’s Archive scraped this OCLC/WorldCat record." },
-    "date_ol_source": { "label": "OpenLib 'created' Date", "website": "/datasets/ol", "description": "The 'created' metadata field on the Open Library, indicating when the first version of this record was created." },
-    "date_upload_record": { "label": "Upload Collection Record Date", "website": "/datasets/upload", "description": "Date Anna’s Archive indexed this file in our 'upload' collection." },
-    "date_upload_file": { "label": "Upload Collection File Date", "website": "/datasets/upload", "description": "Date Anna’s Archive included the file itself in our 'upload' collection." },
-    "date_zlib_source": { "label": "Z-Library Source Date", "website": "/datasets/zlib", "description": "Date Z-Library published this file." },
-    "magzdb_pub": { "label": "MagzDB Publication ID", "url": "http://magzdb.org/j/%s", "description": "ID of a publication in MagzDB.", "website": "/datasets/magzdb" },
-    "date_magzdb_meta_scrape": { "label": "MagzDB Source Scrape Date", "website": "/datasets/magzdb", "description": "Date Anna’s Archive scraped the MagzDB metadata." },
-    "magzdb_keyword": { "label": "MagzDB Keyword", "url": "", "description": "Publication keyword in MagzDB (in Russian).", "website": "/datasets/magzdb" },
-    "date_nexusstc_source_issued_at": { "label": "Nexus/STC Source issued_at Date", "website": "/datasets/nexusstc", "description": "Date Nexus/STC reports in their issued_at field, which is the “issuing time of the item described by record.”" },
-    "date_nexusstc_source_update": { "label": "Nexus/STC Source Updated Date", "website": "/datasets/nexusstc", "description": "Date Nexus/STC last updated this record." },
-    "nexusstc_tag": { "label": "Nexus/STC Tag", "url": "", "description": "Tag in Nexus/STC.", "website": "/datasets/nexusstc" },
-    "orcid": { "label": "ORCID", "url": "https://orcid.org/%s", "description": "Open Researcher and Contributor ID.", "website": "https://orcid.org/" },
-    "date_edsebk_meta_scrape": { "label": "EBSCOhost eBook Index Source Scrape Date", "website": "/datasets/edsebk", "description": "Date Anna’s Archive scraped the EBSCOhost metadata." },
-    "edsebk_subject": { "label": "EBSCOhost eBook Index Subject", "url": "", "description": "Tag in EBSCOhost eBook Index.", "website": "/datasets/edsebk" },
-    "openlib_subject": { "label": "Open Library Subject", "url": "", "description": "Tag in Open Library.", "website": "/datasets/ol" },
-    "rgb_subject": { "label": "Russian State Library Subject", "url": "", "description": "Tag in Russian State Library.", "website": "/datasets/rgb" },
-    "file_problem": { "label": "File Problem", "url": "", "description": "Problem type indicated by a source library.", "website": "" },
-    "better_aarecord_id": { "label": "Better AA Record ID", "shortenvalue": True, "url": "", "description": "Source library has indicated this record to be better.", "website": "" },
-    "content_type": { "label": "Content Type", "url": "", "description": "Content type, determined by Anna’s Archive.", "website": "" },
-    "date_cerlalc_meta_scrape": { "label": "Cerlalc Source Scrape Date", "website": "/datasets/cerlalc", "description": "Date Anna’s Archive scraped the Cerlalc collection." },
-    "date_czech_oo42hcks_meta_scrape": { "label": "Czech Metadata Source Scrape Date", "website": "/datasets/czech_oo42hcks", "description": "Date Anna’s Archive scraped the Czech metadata collection." },
-    "date_gbooks_meta_scrape": { "label": "Google Books Source Scrape Date", "website": "/datasets/gbooks", "description": "Date Anna’s Archive scraped the Google Books collection." },
-    "date_goodreads_meta_scrape": { "label": "Goodreads Source Scrape Date", "website": "/datasets/goodreads", "description": "Date Anna’s Archive scraped the Goodreads collection." },
-    "date_isbngrp_meta_scrape": { "label": "ISBN GRP Source Scrape Date", "website": "/datasets/isbngrp", "description": "Date Anna’s Archive scraped the ISBN GRP collection." },
-    "date_libby_meta_scrape": { "label": "Libby Source Scrape Date", "website": "/datasets/libby", "description": "Date Anna’s Archive scraped the Libby collection." },
-    "date_rgb_meta_scrape": { "label": "Russian State Library Source Scrape Date", "website": "/datasets/rgb", "description": "Date Anna’s Archive scraped the Russian State Library collection." },
-    "date_trantor_meta_scrape": { "label": "Trantor Source Scrape Date", "website": "/datasets/trantor", "description": "Date Anna’s Archive scraped the Trantor collection." },
-    "date_hathi_source": { "label": "HathiTrust Date of Last Update", "website": "/datasets/hathitrust", "description": "The 'rights_timestamp' metadata field from HathiTrust, indicating 'Date of last update'." },
-    "date_airitibooks_meta_scrape": { "label": "airitibooks Source Scrape Date", "website": "/datasets/airitibooks", "description": "Date Anna’s Archive scraped the airitibooks collection." },
-    "date_bloomsbury_meta_scrape": { "label": "bloomsbury Source Scrape Date", "website": "/datasets/bloomsbury", "description": "Date Anna’s Archive scraped the bloomsbury collection." },
-    "date_chinese_architecture_meta_scrape": { "label": "chinese_architecture Source Scrape Date", "website": "/datasets/chinese_architecture", "description": "Date Anna’s Archive scraped the chinese_architecture collection." },
-    "date_hentai_meta_scrape": { "label": "hentai Source Scrape Date", "website": "/datasets/hentai", "description": "Date Anna’s Archive scraped the hentai collection." },
-    "date_kulturpass_meta_scrape": { "label": "kulturpass Source Scrape Date", "website": "/datasets/kulturpass", "description": "Date Anna’s Archive scraped the kulturpass collection." },
-    "date_huawen_library_meta_scrape": { "label": "huawen_library Source Scrape Date", "website": "/datasets/huawen_library", "description": "Date Anna’s Archive scraped the huawen_library collection." },
-    "date_ptpress_meta_scrape": { "label": "ptpress Source Scrape Date", "website": "/datasets/ptpress", "description": "Date Anna’s Archive scraped the ptpress collection." },
-    "date_sciencereading_meta_scrape": { "label": "sciencereading Source Scrape Date", "website": "/datasets/sciencereading", "description": "Date Anna’s Archive scraped the sciencereading collection." },
-    "date_shukui_meta_scrape": { "label": "shukui Source Scrape Date", "website": "/datasets/shukui", "description": "Date Anna’s Archive scraped the shukui collection." },
-    "date_sklib_meta_scrape": { "label": "sklib Source Scrape Date", "website": "/datasets/sklib", "description": "Date Anna’s Archive scraped the sklib collection." },
-    "date_twlibrary_meta_scrape": { "label": "twlibrary Source Scrape Date", "website": "/datasets/twlibrary", "description": "Date Anna’s Archive scraped the twlibrary collection." },
-    "date_wanfang_meta_scrape": { "label": "wanfang Source Scrape Date", "website": "/datasets/wanfang", "description": "Date Anna’s Archive scraped the wanfang collection." },
-    "date_zjjd_meta_scrape": { "label": "zjjd Source Scrape Date", "website": "/datasets/zjjd", "description": "Date Anna’s Archive scraped the zjjd collection." },
-    "date_motw_meta_scrape": { "label": "MotW Source Scrape Date", "website": "/datasets/motw", "description": "Date Anna’s Archive scraped the MotW collection." },
-    "oclc_holdings": { "label": "OCLC Holdings", "url": "", "description": "Number of library holdings (for all editions) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
-    "oclc_editions": { "label": "OCLC Editions", "url": "", "description": "Number of editions (unique OCLC IDs) reported by OCLC/WorldCat metadata. 'many' means 20 or more.", "website": "/datasets/oclc" },
-    "oclc_holdings_editions": { "label": "OCLC Holdings+Editions (to find rare books)", "shortenvalue": True, "url": "", "description": "<number of oclc_holdings>/<number of oclc_editions>. If both numbers are low (but not zero) this might be a rare book.", "website": "/datasets/oclc" },
-    "oclc_isbns_holdings_editions": { "label": "OCLC ISBNs+Holdings+Editions (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_holdings_editions_library": { "label": "OCLC Holdings+Editions+LibraryID (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_isbns_holdings_editions_library": { "label": "OCLC ISBNs+Holdings+Editions+LibraryID (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_holdings_from_libids": { "label": "OCLC Holdings (from library_ids)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_holdings_from_shsae": { "label": "OCLC Holdings (from search_holdings_summary_all_editions)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_holdings_from_shaer": { "label": "OCLC Holdings (from search_holdings_all_editions_response)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_editions_from_shsae": { "label": "OCLC Editions (from search_holdings_summary_all_editions)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_editions_from_shaer": { "label": "OCLC Editions (from search_holdings_all_editions_response)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "oclc_from_filename": { "label": "OCLC 'From Filename'", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc" },
-    "zlib_category_id": { "label": "Zlib Category ID", "url": "https://z-lib.gd/category/%s", "description": "Category ID on the Z-Library website.", "website": "https://z-lib.gs/categories" },
-    "zlib_category_name": { "label": "Zlib Category Name", "url": "", "description": "Name for the zlib_category_id (category ID on the Z-Library website).", "website": "https://z-lib.gs/categories" },
-    "hathi_access": { "label": "HathiTrust 'access'", "website": "/datasets/hathi", "description": "The 'access' field from the Hathifile." },
-    "hathi_rights": { "label": "HathiTrust 'rights'", "website": "/datasets/hathi", "description": "The 'rights' field from the Hathifile." },
-    "hathi_ht_bib_key": { "label": "HathiTrust 'ht_bib_key'", "website": "/datasets/hathi", "description": "The 'ht_bib_key' field from the Hathifile.", "url": "https://catalog.hathitrust.org/Record/%s" },
-    "hathi_source": { "label": "HathiTrust 'source'", "website": "/datasets/hathi", "description": "The 'source' field from the Hathifile." },
-    "hathi_source_bib_num": { "label": "HathiTrust 'source_bib_num'", "website": "/datasets/hathi", "description": "The 'source_bib_num' field from the Hathifile." },
-    "hathi_rights_reason_code": { "label": "HathiTrust 'rights_reason_code'", "website": "/datasets/hathi", "description": "The 'rights_reason_code' field from the Hathifile." },
-    "hathi_us_gov_doc_flag": { "label": "HathiTrust 'us_gov_doc_flag'", "website": "/datasets/hathi", "description": "The 'us_gov_doc_flag' field from the Hathifile." },
-    "hathi_pub_place": { "label": "HathiTrust 'pub_place'", "website": "/datasets/hathi", "description": "The 'pub_place' field from the Hathifile." },
-    "hathi_bib_fmt": { "label": "HathiTrust 'bib_fmt'", "website": "/datasets/hathi", "description": "The 'bib_fmt' field from the Hathifile." },
-    "hathi_collection_code": { "label": "HathiTrust 'collection_code'", "website": "/datasets/hathi", "description": "The 'collection_code' field from the Hathifile." },
-    "hathi_content_provider_code": { "label": "HathiTrust 'content_provider_code'", "website": "/datasets/hathi", "description": "The 'content_provider_code' field from the Hathifile." },
-    "hathi_responsible_entity_code": { "label": "HathiTrust 'responsible_entity_code'", "website": "/datasets/hathi", "description": "The 'responsible_entity_code' field from the Hathifile." },
-    "hathi_digitization_agent_code": { "label": "HathiTrust 'digitization_agent_code'", "website": "/datasets/hathi", "description": "The 'digitization_agent_code' field from the Hathifile." },
-    "hathi_access_profile_code": { "label": "HathiTrust 'access_profile_code'", "website": "/datasets/hathi", "description": "The 'access_profile_code' field from the Hathifile." },
-    "filesize_bytes": { "label": "Filesize", "description": "Filesize in bytes." },
-    "huawen_category": { "label": "Huawen Category", "website": "/datasets/huawen_library", "description": "" },
-    "ptpress_author_id": { "label": "Ptpress Author ID", "website": "/datasets/ptpress", "description": "" },
-    "clc": { "label": "CLC", "url": "", "description": "Chinese Library Classification.", "website": "https://en.wikipedia.org/wiki/Chinese_Library_Classification" },
-    "sciencereading_category": { "label": "ScienceReading Category", "website": "/datasets/sciencereading", "description": "" },
-    "sklib_keyword": { "label": "Sklib Keyword", "website": "/datasets/sklib", "description": "" },
-    "twlib_class": { "label": "Twlibrary Classification", "website": "/datasets/twlibrary", "description": "" },
-    "cadal_hj_collection": { "label": "CADAL HJ 合集", "url": "", "description": "CADAL “hj*” collection (lit: “heji” 合集, “collection”)", "website": "/datasets/duxiu" },
-    "cadal_journal_collection": { "label": "CADAL Journal Collection", "url": "", "description": "CADAL Journal collection ID", "website": "/datasets/duxiu" },
-    "cadal_book_collection": { "label": "CADAL Book Collection", "url": "", "description": "CADAL Book collection ID", "website": "/datasets/duxiu" },
+    "isbn13_prefix": {"label": "ISBN-13 Prefix", "url": "", "description": "ISBN-13 range, associated with a country or agency.", "website": "https://en.wikipedia.org/wiki/ISBN"},
+    "lgrsnf_topic": {
+        "label": "Libgen.rs Non-Fiction Topic",
+        "description": "Libgen’s own classification system of 'topics' for non-fiction books. Obtained from the 'topic' metadata field, using the 'topics' database table, which seems to have its roots in the Kolxo3 library that Libgen was originally based on. https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data says that this field will be deprecated in favor of Dewey Decimal.",
+        "website": "/datasets/lgrs",
+    },
+    "torrent": {"label": "Torrent", "url": "/dyn/small_file/torrents/%s", "description": "Bulk torrent for long-term preservation.", "website": "/torrents"},
+    "collection": {"label": "Collection", "url": "/datasets/%s", "description": "The collection on Anna’s Archive that provided data for this record.", "website": "/datasets"},
+    "ia_collection": {
+        "label": "IA Collection",
+        "url": "https://archive.org/details/%s",
+        "description": "Internet Archive collection which this file is part of.",
+        "website": "https://help.archive.org/help/collections-a-basic-guide/",
+    },
+    "lang": {"label": "Language", "website": "https://en.wikipedia.org/wiki/IETF_language_tag", "description": "IETF language tag."},
+    "year": {"label": "Year", "description": "Publication year."},
+    "date_duxiu_filegen": {"label": "DuXiu File Generated", "website": "/datasets/duxiu", "description": "Date Anna’s Archive generated the file in the DuXiu collection."},
+    "date_duxiu_meta_scrape": {"label": "DuXiu Source Scrape Date", "website": "/datasets/duxiu", "description": "Date Anna’s Archive scraped the DuXiu collection."},
+    "date_file_created": {"label": "File Exiftool Created Date", "website": "/datasets/upload", "description": "Date of creation from the file’s own metadata."},
+    "date_ia_file_scrape": {"label": "IA File Scraped", "website": "/datasets/ia", "description": "Date Anna’s Archive scraped the file from the Internet Archive."},
+    "date_ia_record_scrape": {"label": "IA Record Scraped", "website": "/datasets/ia", "description": "Date Anna’s Archive scraped the record from the Internet Archive."},
+    "date_ia_source": {
+        "label": "IA 'publicdate' Date",
+        "website": "/datasets/ia",
+        "description": "The 'publicdate' metadata field on the Internet Archive website, which usually indicates when they published the file, usually shortly after scanning.",
+    },
+    "date_isbndb_scrape": {"label": "ISBNdb Scrape Date", "website": "/datasets/isbndb", "description": "The date that Anna’s Archive scraped this ISBNdb record."},
+    "date_lgli_source": {"label": "Libgen.li Source Date", "website": "/datasets/lgli", "description": "Date Libgen.li published this file."},
+    "date_lgrsfic_source": {"label": "Libgen.rs Fiction Date", "website": "/datasets/lgrs", "description": "Date Libgen.rs Fiction published this file."},
+    "date_lgrsnf_source": {"label": "Libgen.rs Non-Fiction Date", "website": "/datasets/lgrs", "description": "Date Libgen.rs Non_Fiction published this file."},
+    "date_oclc_scrape": {"label": "OCLC Scrape Date", "website": "/datasets/oclc", "description": "The date that Anna’s Archive scraped this OCLC/WorldCat record."},
+    "date_ol_source": {
+        "label": "OpenLib 'created' Date",
+        "website": "/datasets/ol",
+        "description": "The 'created' metadata field on the Open Library, indicating when the first version of this record was created.",
+    },
+    "date_upload_record": {"label": "Upload Collection Record Date", "website": "/datasets/upload", "description": "Date Anna’s Archive indexed this file in our 'upload' collection."},
+    "date_upload_file": {"label": "Upload Collection File Date", "website": "/datasets/upload", "description": "Date Anna’s Archive included the file itself in our 'upload' collection."},
+    "date_zlib_source": {"label": "Z-Library Source Date", "website": "/datasets/zlib", "description": "Date Z-Library published this file."},
+    "magzdb_pub": {"label": "MagzDB Publication ID", "url": "http://magzdb.org/j/%s", "description": "ID of a publication in MagzDB.", "website": "/datasets/magzdb"},
+    "date_magzdb_meta_scrape": {"label": "MagzDB Source Scrape Date", "website": "/datasets/magzdb", "description": "Date Anna’s Archive scraped the MagzDB metadata."},
+    "magzdb_keyword": {"label": "MagzDB Keyword", "url": "", "description": "Publication keyword in MagzDB (in Russian).", "website": "/datasets/magzdb"},
+    "date_nexusstc_source_issued_at": {
+        "label": "Nexus/STC Source issued_at Date",
+        "website": "/datasets/nexusstc",
+        "description": "Date Nexus/STC reports in their issued_at field, which is the “issuing time of the item described by record.”",
+    },
+    "date_nexusstc_source_update": {"label": "Nexus/STC Source Updated Date", "website": "/datasets/nexusstc", "description": "Date Nexus/STC last updated this record."},
+    "nexusstc_tag": {"label": "Nexus/STC Tag", "url": "", "description": "Tag in Nexus/STC.", "website": "/datasets/nexusstc"},
+    "orcid": {"label": "ORCID", "url": "https://orcid.org/%s", "description": "Open Researcher and Contributor ID.", "website": "https://orcid.org/"},
+    "date_edsebk_meta_scrape": {"label": "EBSCOhost eBook Index Source Scrape Date", "website": "/datasets/edsebk", "description": "Date Anna’s Archive scraped the EBSCOhost metadata."},
+    "edsebk_subject": {"label": "EBSCOhost eBook Index Subject", "url": "", "description": "Tag in EBSCOhost eBook Index.", "website": "/datasets/edsebk"},
+    "openlib_subject": {"label": "Open Library Subject", "url": "", "description": "Tag in Open Library.", "website": "/datasets/ol"},
+    "rgb_subject": {"label": "Russian State Library Subject", "url": "", "description": "Tag in Russian State Library.", "website": "/datasets/rgb"},
+    "file_problem": {"label": "File Problem", "url": "", "description": "Problem type indicated by a source library.", "website": ""},
+    "better_aarecord_id": {"label": "Better AA Record ID", "shortenvalue": True, "url": "", "description": "Source library has indicated this record to be better.", "website": ""},
+    "content_type": {"label": "Content Type", "url": "", "description": "Content type, determined by Anna’s Archive.", "website": ""},
+    "date_cerlalc_meta_scrape": {"label": "Cerlalc Source Scrape Date", "website": "/datasets/cerlalc", "description": "Date Anna’s Archive scraped the Cerlalc collection."},
+    "date_czech_oo42hcks_meta_scrape": {
+        "label": "Czech Metadata Source Scrape Date",
+        "website": "/datasets/czech_oo42hcks",
+        "description": "Date Anna’s Archive scraped the Czech metadata collection.",
+    },
+    "date_gbooks_meta_scrape": {"label": "Google Books Source Scrape Date", "website": "/datasets/gbooks", "description": "Date Anna’s Archive scraped the Google Books collection."},
+    "date_goodreads_meta_scrape": {"label": "Goodreads Source Scrape Date", "website": "/datasets/goodreads", "description": "Date Anna’s Archive scraped the Goodreads collection."},
+    "date_isbngrp_meta_scrape": {"label": "ISBN GRP Source Scrape Date", "website": "/datasets/isbngrp", "description": "Date Anna’s Archive scraped the ISBN GRP collection."},
+    "date_libby_meta_scrape": {"label": "Libby Source Scrape Date", "website": "/datasets/libby", "description": "Date Anna’s Archive scraped the Libby collection."},
+    "date_rgb_meta_scrape": {"label": "Russian State Library Source Scrape Date", "website": "/datasets/rgb", "description": "Date Anna’s Archive scraped the Russian State Library collection."},
+    "date_trantor_meta_scrape": {"label": "Trantor Source Scrape Date", "website": "/datasets/trantor", "description": "Date Anna’s Archive scraped the Trantor collection."},
+    "date_hathi_source": {
+        "label": "HathiTrust Date of Last Update",
+        "website": "/datasets/hathitrust",
+        "description": "The 'rights_timestamp' metadata field from HathiTrust, indicating 'Date of last update'.",
+    },
+    "date_airitibooks_meta_scrape": {"label": "airitibooks Source Scrape Date", "website": "/datasets/airitibooks", "description": "Date Anna’s Archive scraped the airitibooks collection."},
+    "date_bloomsbury_meta_scrape": {"label": "bloomsbury Source Scrape Date", "website": "/datasets/bloomsbury", "description": "Date Anna’s Archive scraped the bloomsbury collection."},
+    "date_chinese_architecture_meta_scrape": {
+        "label": "chinese_architecture Source Scrape Date",
+        "website": "/datasets/chinese_architecture",
+        "description": "Date Anna’s Archive scraped the chinese_architecture collection.",
+    },
+    "date_hentai_meta_scrape": {"label": "hentai Source Scrape Date", "website": "/datasets/hentai", "description": "Date Anna’s Archive scraped the hentai collection."},
+    "date_kulturpass_meta_scrape": {"label": "kulturpass Source Scrape Date", "website": "/datasets/kulturpass", "description": "Date Anna’s Archive scraped the kulturpass collection."},
+    "date_huawen_library_meta_scrape": {
+        "label": "huawen_library Source Scrape Date",
+        "website": "/datasets/huawen_library",
+        "description": "Date Anna’s Archive scraped the huawen_library collection.",
+    },
+    "date_ptpress_meta_scrape": {"label": "ptpress Source Scrape Date", "website": "/datasets/ptpress", "description": "Date Anna’s Archive scraped the ptpress collection."},
+    "date_sciencereading_meta_scrape": {
+        "label": "sciencereading Source Scrape Date",
+        "website": "/datasets/sciencereading",
+        "description": "Date Anna’s Archive scraped the sciencereading collection.",
+    },
+    "date_shukui_meta_scrape": {"label": "shukui Source Scrape Date", "website": "/datasets/shukui", "description": "Date Anna’s Archive scraped the shukui collection."},
+    "date_sklib_meta_scrape": {"label": "sklib Source Scrape Date", "website": "/datasets/sklib", "description": "Date Anna’s Archive scraped the sklib collection."},
+    "date_twlibrary_meta_scrape": {"label": "twlibrary Source Scrape Date", "website": "/datasets/twlibrary", "description": "Date Anna’s Archive scraped the twlibrary collection."},
+    "date_wanfang_meta_scrape": {"label": "wanfang Source Scrape Date", "website": "/datasets/wanfang", "description": "Date Anna’s Archive scraped the wanfang collection."},
+    "date_zjjd_meta_scrape": {"label": "zjjd Source Scrape Date", "website": "/datasets/zjjd", "description": "Date Anna’s Archive scraped the zjjd collection."},
+    "date_motw_meta_scrape": {"label": "MotW Source Scrape Date", "website": "/datasets/motw", "description": "Date Anna’s Archive scraped the MotW collection."},
+    "oclc_holdings": {
+        "label": "OCLC Holdings",
+        "url": "",
+        "description": "Number of library holdings (for all editions) reported by OCLC/WorldCat metadata. 'many' means 20 or more.",
+        "website": "/datasets/oclc",
+    },
+    "oclc_editions": {
+        "label": "OCLC Editions",
+        "url": "",
+        "description": "Number of editions (unique OCLC IDs) reported by OCLC/WorldCat metadata. 'many' means 20 or more.",
+        "website": "/datasets/oclc",
+    },
+    "oclc_holdings_editions": {
+        "label": "OCLC Holdings+Editions (to find rare books)",
+        "shortenvalue": True,
+        "url": "",
+        "description": "<number of oclc_holdings>/<number of oclc_editions>. If both numbers are low (but not zero) this might be a rare book.",
+        "website": "/datasets/oclc",
+    },
+    "oclc_isbns_holdings_editions": {"label": "OCLC ISBNs+Holdings+Editions (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_holdings_editions_library": {"label": "OCLC Holdings+Editions+LibraryID (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_isbns_holdings_editions_library": {"label": "OCLC ISBNs+Holdings+Editions+LibraryID (to find rare books)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_holdings_from_libids": {"label": "OCLC Holdings (from library_ids)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_holdings_from_shsae": {"label": "OCLC Holdings (from search_holdings_summary_all_editions)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_holdings_from_shaer": {"label": "OCLC Holdings (from search_holdings_all_editions_response)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_editions_from_shsae": {"label": "OCLC Editions (from search_holdings_summary_all_editions)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_editions_from_shaer": {"label": "OCLC Editions (from search_holdings_all_editions_response)", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "oclc_from_filename": {"label": "OCLC 'From Filename'", "shortenvalue": True, "url": "", "description": "", "website": "/datasets/oclc"},
+    "zlib_category_id": {"label": "Zlib Category ID", "url": "https://z-lib.gd/category/%s", "description": "Category ID on the Z-Library website.", "website": "https://z-lib.gs/categories"},
+    "zlib_category_name": {"label": "Zlib Category Name", "url": "", "description": "Name for the zlib_category_id (category ID on the Z-Library website).", "website": "https://z-lib.gs/categories"},
+    "hathi_access": {"label": "HathiTrust 'access'", "website": "/datasets/hathi", "description": "The 'access' field from the Hathifile."},
+    "hathi_rights": {"label": "HathiTrust 'rights'", "website": "/datasets/hathi", "description": "The 'rights' field from the Hathifile."},
+    "hathi_ht_bib_key": {
+        "label": "HathiTrust 'ht_bib_key'",
+        "website": "/datasets/hathi",
+        "description": "The 'ht_bib_key' field from the Hathifile.",
+        "url": "https://catalog.hathitrust.org/Record/%s",
+    },
+    "hathi_source": {"label": "HathiTrust 'source'", "website": "/datasets/hathi", "description": "The 'source' field from the Hathifile."},
+    "hathi_source_bib_num": {"label": "HathiTrust 'source_bib_num'", "website": "/datasets/hathi", "description": "The 'source_bib_num' field from the Hathifile."},
+    "hathi_rights_reason_code": {"label": "HathiTrust 'rights_reason_code'", "website": "/datasets/hathi", "description": "The 'rights_reason_code' field from the Hathifile."},
+    "hathi_us_gov_doc_flag": {"label": "HathiTrust 'us_gov_doc_flag'", "website": "/datasets/hathi", "description": "The 'us_gov_doc_flag' field from the Hathifile."},
+    "hathi_pub_place": {"label": "HathiTrust 'pub_place'", "website": "/datasets/hathi", "description": "The 'pub_place' field from the Hathifile."},
+    "hathi_bib_fmt": {"label": "HathiTrust 'bib_fmt'", "website": "/datasets/hathi", "description": "The 'bib_fmt' field from the Hathifile."},
+    "hathi_collection_code": {"label": "HathiTrust 'collection_code'", "website": "/datasets/hathi", "description": "The 'collection_code' field from the Hathifile."},
+    "hathi_content_provider_code": {"label": "HathiTrust 'content_provider_code'", "website": "/datasets/hathi", "description": "The 'content_provider_code' field from the Hathifile."},
+    "hathi_responsible_entity_code": {"label": "HathiTrust 'responsible_entity_code'", "website": "/datasets/hathi", "description": "The 'responsible_entity_code' field from the Hathifile."},
+    "hathi_digitization_agent_code": {"label": "HathiTrust 'digitization_agent_code'", "website": "/datasets/hathi", "description": "The 'digitization_agent_code' field from the Hathifile."},
+    "hathi_access_profile_code": {"label": "HathiTrust 'access_profile_code'", "website": "/datasets/hathi", "description": "The 'access_profile_code' field from the Hathifile."},
+    "filesize_bytes": {"label": "Filesize", "description": "Filesize in bytes."},
+    "huawen_category": {"label": "Huawen Category", "website": "/datasets/huawen_library", "description": ""},
+    "ptpress_author_id": {"label": "Ptpress Author ID", "website": "/datasets/ptpress", "description": ""},
+    "clc": {"label": "CLC", "url": "", "description": "Chinese Library Classification.", "website": "https://en.wikipedia.org/wiki/Chinese_Library_Classification"},
+    "sciencereading_category": {"label": "ScienceReading Category", "website": "/datasets/sciencereading", "description": ""},
+    "sklib_keyword": {"label": "Sklib Keyword", "website": "/datasets/sklib", "description": ""},
+    "twlib_class": {"label": "Twlibrary Classification", "website": "/datasets/twlibrary", "description": ""},
+    "cadal_hj_collection": {"label": "CADAL HJ 合集", "url": "", "description": "CADAL “hj*” collection (lit: “heji” 合集, “collection”)", "website": "/datasets/duxiu"},
+    "cadal_journal_collection": {"label": "CADAL Journal Collection", "url": "", "description": "CADAL Journal collection ID", "website": "/datasets/duxiu"},
+    "cadal_book_collection": {"label": "CADAL Book Collection", "url": "", "description": "CADAL Book collection ID", "website": "/datasets/duxiu"},
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }
 
 OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING = {
-    'abebooks,de': 'abebooks.de',
-    'amazon': 'asin',
-    'amazon.ca_asin': 'asin',
-    'amazon.co.jp': 'asin',
-    'amazon.co.jp_asin': 'asin',
-    'amazon.co.uk_asin': 'asin',
-    'amazon.de_asin': 'asin',
-    'amazon.it_asin': 'asin',
-    'annas_archive': 'md5',
-    'bibliothèque_nationale_de_france_(bnf)': 'bibliothèque_nationale_de_france',
-    'british_library': 'bl',
-    'british_national_bibliography': 'bnb',
-    'depósito_legal_n.a.': 'depósito_legal',
-    'gallica_(bnf)': 'bibliothèque_nationale_de_france',
-    'google': 'gbooks',
-    'harvard_university_library': 'harvard',
-    'isbn_10': 'isbn10',
-    'isbn_13': 'isbn13',
-    'isfdb': 'isfdbpubideditions',
-    'lccn_permalink': 'lccn',
-    'lccn_permalink:': 'lccn',
-    'library_of_congress': 'lccn',
-    'library_of_congress_catalog_no.': 'lccn',
-    'library_of_congress_catalogue_number': 'lccn',
-    'national_diet_library,_japan': 'ndl',
-    'oclc_numbers': 'oclc',
-    'national_library_of_australia': 'nla',
-    'smashwords.com': 'smashwords_book_download',
+    "abebooks,de": "abebooks.de",
+    "amazon": "asin",
+    "amazon.ca_asin": "asin",
+    "amazon.co.jp": "asin",
+    "amazon.co.jp_asin": "asin",
+    "amazon.co.uk_asin": "asin",
+    "amazon.de_asin": "asin",
+    "amazon.it_asin": "asin",
+    "annas_archive": "md5",
+    "bibliothèque_nationale_de_france_(bnf)": "bibliothèque_nationale_de_france",
+    "british_library": "bl",
+    "british_national_bibliography": "bnb",
+    "depósito_legal_n.a.": "depósito_legal",
+    "gallica_(bnf)": "bibliothèque_nationale_de_france",
+    "google": "gbooks",
+    "harvard_university_library": "harvard",
+    "isbn_10": "isbn10",
+    "isbn_13": "isbn13",
+    "isfdb": "isfdbpubideditions",
+    "lccn_permalink": "lccn",
+    "lccn_permalink:": "lccn",
+    "library_of_congress": "lccn",
+    "library_of_congress_catalog_no.": "lccn",
+    "library_of_congress_catalogue_number": "lccn",
+    "national_diet_library,_japan": "ndl",
+    "oclc_numbers": "oclc",
+    "national_library_of_australia": "nla",
+    "smashwords.com": "smashwords_book_download",
     "deutsche_nationalbibliothek_(urn:nbn)": "dnb",
     **{key: key for key in UNIFIED_IDENTIFIERS.keys()},
     # Plus more added below!
 }
 OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING = {
-    'dewey_decimal_class': 'ddc',
-    'dewey_number': 'ddc',
-    'lc_classifications': 'lcc',
-    'library_bibliographical_classification': 'lbc',
-    'udc': 'udc',
-    'library_of_congress_classification_(lcc)': 'lcc',
-    'dewey_decimal_classification_(ddc)': 'ddc',
+    "dewey_decimal_class": "ddc",
+    "dewey_number": "ddc",
+    "lc_classifications": "lcc",
+    "library_bibliographical_classification": "lbc",
+    "udc": "udc",
+    "library_of_congress_classification_(lcc)": "lcc",
+    "dewey_decimal_classification_(ddc)": "ddc",
     **{key: key for key in UNIFIED_CLASSIFICATIONS.keys()},
     # Plus more added below!
 }
@@ -2169,11 +2593,11 @@ OPENLIB_LABELS = {
     "flipkart": "Flipkart",
 }
 # Retrieved from https://openlibrary.org/config/edition.json on 2023-07-02
-ol_edition_json = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + '/page/ol_edition.json').read())
-for identifier in ol_edition_json['identifiers']:
-    if 'url' in identifier:
-        identifier['url'] = identifier['url'].replace('@@@', '%s')
-    unified_name = identifier['name']
+ol_edition_json = orjson.loads(open(os.path.dirname(os.path.realpath(__file__)) + "/page/ol_edition.json").read())
+for identifier in ol_edition_json["identifiers"]:
+    if "url" in identifier:
+        identifier["url"] = identifier["url"].replace("@@@", "%s")
+    unified_name = identifier["name"]
     if unified_name in OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
         unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING[unified_name]
         if unified_name not in UNIFIED_IDENTIFIERS:
@@ -2183,14 +2607,14 @@ for identifier in ol_edition_json['identifiers']:
         if unified_name not in UNIFIED_IDENTIFIERS:
             # If unified name is not in OPENLIB_TO_UNIFIED_*_MAPPING, then it *has* to be in OPENLIB_LABELS.
             label = OPENLIB_LABELS[unified_name]
-            description = ''
-            if identifier.get('description', '') != label:
-                description = identifier.get('description', '')
-            UNIFIED_IDENTIFIERS[unified_name] = { **identifier, 'label': label, 'description': description }
-for classification in ol_edition_json['classifications']:
-    if 'website' in classification:
-        classification['website'] = classification['website'].split(' ')[0] # Sometimes there's a suffix in text..
-    unified_name = classification['name']
+            description = ""
+            if identifier.get("description", "") != label:
+                description = identifier.get("description", "")
+            UNIFIED_IDENTIFIERS[unified_name] = {**identifier, "label": label, "description": description}
+for classification in ol_edition_json["classifications"]:
+    if "website" in classification:
+        classification["website"] = classification["website"].split(" ")[0]  # Sometimes there's a suffix in text..
+    unified_name = classification["name"]
     if unified_name in OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING:
         unified_name = OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING[unified_name]
         if unified_name not in UNIFIED_CLASSIFICATIONS:
@@ -2200,18 +2624,21 @@ for classification in ol_edition_json['classifications']:
         if unified_name not in UNIFIED_CLASSIFICATIONS:
             # If unified name is not in OPENLIB_TO_UNIFIED_*_MAPPING, then it *has* to be in OPENLIB_LABELS.
             label = OPENLIB_LABELS[unified_name]
-            description = ''
-            if classification.get('description', '') != label:
-                description = classification.get('description', '')
-            UNIFIED_CLASSIFICATIONS[unified_name] = { **classification, 'label': label, 'description': description }
+            description = ""
+            if classification.get("description", "") != label:
+                description = classification.get("description", "")
+            UNIFIED_CLASSIFICATIONS[unified_name] = {**classification, "label": label, "description": description}
+
 
 def init_identifiers_and_classification_unified(output_dict):
-    if 'identifiers_unified' not in output_dict:
-        output_dict['identifiers_unified'] = {}
-    if 'classifications_unified' not in output_dict:
-        output_dict['classifications_unified'] = {}
+    if "identifiers_unified" not in output_dict:
+        output_dict["identifiers_unified"] = {}
+    if "classifications_unified" not in output_dict:
+        output_dict["classifications_unified"] = {}
 
-DONT_STRIP_LEADING_ZEROS = ['isbn10', 'isbn13', 'md5', 'header_md5', 'sha1', 'sha256', 'crc32', 'isbn13_prefix']
+
+DONT_STRIP_LEADING_ZEROS = ["isbn10", "isbn13", "md5", "header_md5", "sha1", "sha256", "crc32", "isbn13_prefix"]
+
 
 def add_identifier_unified(output_dict, name, value):
     if value is None:
@@ -2219,24 +2646,25 @@ def add_identifier_unified(output_dict, name, value):
         return
     name = name.strip()
     value = str(value).strip()
-    if name == 'lccn':
-        if 'http://lccn.loc.gov/' in value:
-            value = value.replace('http://lccn.loc.gov/', '') # for lccn_permalink
-            value = value.split('/')[0]
-        elif 'lccn-' in value:
-            value = value.replace('lccn-', '').strip()
+    if name == "lccn":
+        if "http://lccn.loc.gov/" in value:
+            value = value.replace("http://lccn.loc.gov/", "")  # for lccn_permalink
+            value = value.split("/")[0]
+        elif "lccn-" in value:
+            value = value.replace("lccn-", "").strip()
     if len(value) == 0:
         return
     unified_name = OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING.get(name, name)
     if unified_name in UNIFIED_IDENTIFIERS:
-        if unified_name not in output_dict['identifiers_unified']:
-            output_dict['identifiers_unified'][unified_name] = []
-        if value not in output_dict['identifiers_unified'][unified_name]:
-            output_dict['identifiers_unified'][unified_name].append(value)
+        if unified_name not in output_dict["identifiers_unified"]:
+            output_dict["identifiers_unified"][unified_name] = []
+        if value not in output_dict["identifiers_unified"][unified_name]:
+            output_dict["identifiers_unified"][unified_name].append(value)
     else:
         print(f"Warning: Unknown identifier in add_identifier_unified: {name}")
-    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
-        add_identifier_unified(output_dict, name, value.lstrip('0'))
+    if value.startswith("0") and name not in DONT_STRIP_LEADING_ZEROS:
+        add_identifier_unified(output_dict, name, value.lstrip("0"))
+
 
 def add_classification_unified(output_dict, name, value):
     if value is None:
@@ -2248,25 +2676,27 @@ def add_classification_unified(output_dict, name, value):
         return
     unified_name = OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING.get(name, name)
     if unified_name in UNIFIED_CLASSIFICATIONS:
-        if unified_name not in output_dict['classifications_unified']:
-            output_dict['classifications_unified'][unified_name] = []
-        if value not in output_dict['classifications_unified'][unified_name]:
-            output_dict['classifications_unified'][unified_name].append(value)
+        if unified_name not in output_dict["classifications_unified"]:
+            output_dict["classifications_unified"][unified_name] = []
+        if value not in output_dict["classifications_unified"][unified_name]:
+            output_dict["classifications_unified"][unified_name].append(value)
     else:
         print(f"Warning: Unknown classification in add_classification_unified: {name}")
-    if value.startswith('0') and name not in DONT_STRIP_LEADING_ZEROS:
-        add_classification_unified(output_dict, name, value.lstrip('0'))
+    if value.startswith("0") and name not in DONT_STRIP_LEADING_ZEROS:
+        add_classification_unified(output_dict, name, value.lstrip("0"))
+
 
 def normalize_isbn(string):
-    canonical_isbn13 = isbnlib.get_canonical_isbn(string, output='isbn13')
+    canonical_isbn13 = isbnlib.get_canonical_isbn(string, output="isbn13")
     try:
         # Consider isbns in "reserved" regions as valid. The get_canonical_isbn above checks for valid check digit already.
         # if len(canonical_isbn13) != 13 or len(isbnlib.info(canonical_isbn13)) == 0:
         if len(canonical_isbn13) != 13:
-            return ''
+            return ""
     except Exception:
-        return ''
+        return ""
     return canonical_isbn13
+
 
 def add_isbns_unified(output_dict, potential_isbns):
     if len(potential_isbns) == 0:
@@ -2277,32 +2707,35 @@ def add_isbns_unified(output_dict, potential_isbns):
     isbns_invalid = set()
     isbn13s_invalid = set()
     for potential_isbn in potential_isbns:
-        potential_isbn = potential_isbn.replace('-','').replace(' ', '').strip()
-        if '·' in potential_isbn:
+        potential_isbn = potential_isbn.replace("-", "").replace(" ", "").strip()
+        if "·" in potential_isbn:
             csbns.add(potential_isbn)
         else:
             isbn13 = normalize_isbn(potential_isbn)
-            if isbn13 != '':
+            if isbn13 != "":
                 isbn13s.add(isbn13)
                 isbn10 = isbnlib.to_isbn10(isbn13)
-                if isbnlib.is_isbn10(isbn10 or ''):
+                if isbnlib.is_isbn10(isbn10 or ""):
                     isbn10s.add(isbn10)
             else:
                 isbns_invalid.add(potential_isbn)
     for isbn10 in isbn10s:
-        add_identifier_unified(output_dict, 'isbn10', isbn10)
+        add_identifier_unified(output_dict, "isbn10", isbn10)
     for isbn13 in isbn13s:
-        add_identifier_unified(output_dict, 'isbn13', isbn13)
+        add_identifier_unified(output_dict, "isbn13", isbn13)
     for isbn_invalid in isbns_invalid:
-        add_identifier_unified(output_dict, 'isbn_invalid', isbn_invalid)
+        add_identifier_unified(output_dict, "isbn_invalid", isbn_invalid)
     for csbn in csbns:
-        add_identifier_unified(output_dict, 'csbn', csbn)
+        add_identifier_unified(output_dict, "csbn", csbn)
+
 
 def add_issn_unified(output_dict, issn):
-    add_identifier_unified(output_dict, 'issn', issn.replace('-', '').strip())
+    add_identifier_unified(output_dict, "issn", issn.replace("-", "").strip())
+
 
 def add_orcid_unified(output_dict, orcid):
-    add_classification_unified(output_dict, 'orcid', orcid.replace('-', '').strip())
+    add_classification_unified(output_dict, "orcid", orcid.replace("-", "").strip())
+
 
 def merge_unified_fields(list_of_fields_unified):
     merged_sets = {}
@@ -2312,7 +2745,8 @@ def merge_unified_fields(list_of_fields_unified):
                 merged_sets[unified_name] = set()
             for value in values:
                 merged_sets[unified_name].add(value)
-    return { unified_name: list(merged_set) for unified_name, merged_set in merged_sets.items() }
+    return {unified_name: list(merged_set) for unified_name, merged_set in merged_sets.items()}
+
 
 def merge_unified_fields_with_provenance(provenance_info_and_list_of_fields_unified):
     merged_sets = {}
@@ -2326,33 +2760,39 @@ def merge_unified_fields_with_provenance(provenance_info_and_list_of_fields_unif
                 if (unified_name, value) not in provenance_by_code_tuple:
                     provenance_by_code_tuple[(unified_name, value)] = []
                 provenance_by_code_tuple[(unified_name, value)].append(provenance_info)
-    return ({ unified_name: list(merged_set) for unified_name, merged_set in merged_sets.items() }, provenance_by_code_tuple)
+    return ({unified_name: list(merged_set) for unified_name, merged_set in merged_sets.items()}, provenance_by_code_tuple)
+
 
 def get_transitive_codes(unified_codes, source_type):
-    if source_type == 'aac_isbngrp':
+    if source_type == "aac_isbngrp":
         ret = {}
-        if 'aacid' in unified_codes:
-            ret['aacid'] = unified_codes['aacid']
-        if 'isbngrp' in unified_codes:
-            ret['isbngrp'] = unified_codes['isbngrp']
+        if "aacid" in unified_codes:
+            ret["aacid"] = unified_codes["aacid"]
+        if "isbngrp" in unified_codes:
+            ret["isbngrp"] = unified_codes["isbngrp"]
         return ret
     return unified_codes
 
 
-CODES_HIGHLIGHT = ['isbn13', 'isbn10', 'csbn', 'doi', 'issn', 'duxiu_ssid', 'cadal_ssno', 'oclc']
+CODES_HIGHLIGHT = ["isbn13", "isbn10", "csbn", "doi", "issn", "duxiu_ssid", "cadal_ssno", "oclc"]
+
+
 def make_code_for_display(code_from_additional):
     return {
-        'key': code_from_additional['key'],
-        'value': code_from_additional['value'],
-        'masked_isbn': isbnlib.mask(code_from_additional['value']) if (code_from_additional['key'] in ['isbn10', 'isbn13']) and (isbnlib.is_isbn10(code_from_additional['value']) or isbnlib.is_isbn13(code_from_additional['value'])) else '',
-        'info': UNIFIED_IDENTIFIERS.get(code_from_additional['key']) or UNIFIED_CLASSIFICATIONS.get(code_from_additional['key']) or {},
-        'highlight': (),
+        "key": code_from_additional["key"],
+        "value": code_from_additional["value"],
+        "masked_isbn": isbnlib.mask(code_from_additional["value"])
+        if (code_from_additional["key"] in ["isbn10", "isbn13"]) and (isbnlib.is_isbn10(code_from_additional["value"]) or isbnlib.is_isbn13(code_from_additional["value"]))
+        else "",
+        "info": UNIFIED_IDENTIFIERS.get(code_from_additional["key"]) or UNIFIED_CLASSIFICATIONS.get(code_from_additional["key"]) or {},
+        "highlight": (),
     }
+
 
 def get_isbnlike(text):
     matches = set()
     # Special regex that works on filenames as well.
-    for match in re.findall(r'(?:ISBN|isbn)[ _-]*([-_0-9X]{10,19})', text):
+    for match in re.findall(r"(?:ISBN|isbn)[ _-]*([-_0-9X]{10,19})", text):
         for potential_isbn in isbnlib.get_isbnlike(match):
             if isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn):
                 matches.add(potential_isbn)
@@ -2362,105 +2802,158 @@ def get_isbnlike(text):
             matches.add(potential_isbn)
     return list(matches)
 
+
 SEARCH_INDEX_SHORT_LONG_MAPPING = {
-    '': 'aarecords',
-    'journals': 'aarecords_journals',
-    'digital_lending': 'aarecords_digital_lending',
-    'meta': 'aarecords_metadata',
+    "": "aarecords",
+    "journals": "aarecords_journals",
+    "digital_lending": "aarecords_digital_lending",
+    "meta": "aarecords_metadata",
 }
+
+
 def get_aarecord_id_prefix_is_metadata(id_prefix):
-    return (id_prefix in ['isbndb', 'ol', 'oclc', 'duxiu_ssid', 'cadal_ssno', 'cadal_books_search_uuid', 'magzdb', 'nexusstc', 'edsebk', 'cerlalc', 'czech_oo42hcks', 'gbooks', 'goodreads', 'isbngrp', 'libby', 'rgb', 'trantor', 'hathi', 'airitibooks', 'bloomsbury', 'chinese_architecture', 'hentai', 'kulturpass', 'huawen_library', 'ptpress', 'sciencereading', 'shukui', 'sklib', 'twlibrary', 'wanfang', 'zjjd', 'oclc_library', 'motw'])
+    return id_prefix in [
+        "isbndb",
+        "ol",
+        "oclc",
+        "duxiu_ssid",
+        "cadal_ssno",
+        "cadal_books_search_uuid",
+        "magzdb",
+        "nexusstc",
+        "edsebk",
+        "cerlalc",
+        "czech_oo42hcks",
+        "gbooks",
+        "goodreads",
+        "isbngrp",
+        "libby",
+        "rgb",
+        "trantor",
+        "hathi",
+        "airitibooks",
+        "bloomsbury",
+        "chinese_architecture",
+        "hentai",
+        "kulturpass",
+        "huawen_library",
+        "ptpress",
+        "sciencereading",
+        "shukui",
+        "sklib",
+        "twlibrary",
+        "wanfang",
+        "zjjd",
+        "oclc_library",
+        "motw",
+    ]
+
 
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):
-        return ['aarecords_metadata']
-    elif id_prefix == 'ia':
-        return ['aarecords_digital_lending']
-    elif id_prefix in ['md5', 'doi', 'nexusstc_download']:
-        return ['aarecords', 'aarecords_journals']
+        return ["aarecords_metadata"]
+    elif id_prefix == "ia":
+        return ["aarecords_digital_lending"]
+    elif id_prefix in ["md5", "doi", "nexusstc_download"]:
+        return ["aarecords", "aarecords_journals"]
     else:
         raise Exception(f"Unknown aarecord_id prefix: {id_prefix}")
+
+
 def get_aarecord_search_index(id_prefix, content_type):
     if get_aarecord_id_prefix_is_metadata(id_prefix):
-        return 'aarecords_metadata'
-    elif id_prefix == 'ia':
-        return 'aarecords_digital_lending'
-    elif id_prefix in ['md5', 'doi', 'nexusstc_download']:
-        if content_type == 'journal_article':
-            return 'aarecords_journals'
+        return "aarecords_metadata"
+    elif id_prefix == "ia":
+        return "aarecords_digital_lending"
+    elif id_prefix in ["md5", "doi", "nexusstc_download"]:
+        if content_type == "journal_article":
+            return "aarecords_journals"
         else:
-            return 'aarecords'
+            return "aarecords"
     else:
         raise Exception(f"Unknown aarecord_id prefix: {id_prefix}")
+
+
 SEARCH_INDEX_TO_ES_MAPPING = {
-    'aarecords': es,
-    'aarecords_journals': es_aux,
-    'aarecords_digital_lending': es_aux,
-    'aarecords_metadata': es_aux,
+    "aarecords": es,
+    "aarecords_journals": es_aux,
+    "aarecords_digital_lending": es_aux,
+    "aarecords_metadata": es_aux,
 }
-MAIN_SEARCH_INDEXES = ['aarecords', 'aarecords_journals']
-SEARCH_INDEXES_FOR_KNOWN_MIRRORS = ['aarecords', 'aarecords_journals']
+MAIN_SEARCH_INDEXES = ["aarecords", "aarecords_journals"]
+SEARCH_INDEXES_FOR_KNOWN_MIRRORS = ["aarecords", "aarecords_journals"]
 # TODO: Look into https://discuss.elastic.co/t/score-and-relevance-across-the-shards/5371
 ES_VIRTUAL_SHARDS_NUM = 12
+
+
 def virtshard_for_hashed_aarecord_id(hashed_aarecord_id):
-    return int.from_bytes(hashed_aarecord_id, byteorder='big', signed=False) % ES_VIRTUAL_SHARDS_NUM
+    return int.from_bytes(hashed_aarecord_id, byteorder="big", signed=False) % ES_VIRTUAL_SHARDS_NUM
+
+
 def virtshard_for_aarecord_id(aarecord_id):
     return virtshard_for_hashed_aarecord_id(hashlib.md5(aarecord_id.encode()).digest())
+
+
 def all_virtshards_for_index(index_name):
-    return [f'{index_name}__{virtshard}' for virtshard in range(0, ES_VIRTUAL_SHARDS_NUM)]
+    return [f"{index_name}__{virtshard}" for virtshard in range(0, ES_VIRTUAL_SHARDS_NUM)]
+
 
 def search_query_aggs():
     return {
-        "search_content_type": { "terms": { "field": "search_only_fields.search_content_type", "size": 100 } },
-        "search_extension": { "terms": { "field": "search_only_fields.search_extension", "size": 100 } },
-        "search_access_types": { "terms": { "field": "search_only_fields.search_access_types", "size": 100 } },
-        "search_record_sources": { "terms": { "field": "search_only_fields.search_record_sources", "size": 100 } },
-        "search_most_likely_language_code": { "terms": { "field": "search_only_fields.search_most_likely_language_code", "size": 100 } },
+        "search_content_type": {"terms": {"field": "search_only_fields.search_content_type", "size": 100}},
+        "search_extension": {"terms": {"field": "search_only_fields.search_extension", "size": 100}},
+        "search_access_types": {"terms": {"field": "search_only_fields.search_access_types", "size": 100}},
+        "search_record_sources": {"terms": {"field": "search_only_fields.search_record_sources", "size": 100}},
+        "search_most_likely_language_code": {"terms": {"field": "search_only_fields.search_most_likely_language_code", "size": 100}},
     }
+
 
 # This often leads to garbled text! Make sure to only add this secondarily.
 def attempt_fix_chinese_uninterrupted_text(text):
     try:
-        new_text = text.encode().decode('gbk')
+        new_text = text.encode().decode("gbk")
     except Exception:
         return text
     if new_text != text:
-        return new_text + ' (as-gbk-encoding)'
+        return new_text + " (as-gbk-encoding)"
     else:
         return text
 
+
 FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
-    'zlib': 0,
-    'zlibzh': 0,
-    'ia': 0,
-    'hathi': 0,
-    'huawen_library': 0,
-    'ptpress': 0,
-    'scihub': 1, # has DOI
-    'zjjd': 1, # has ISBN
-    'wanfang': 1, # has name
-    'duxiu': 2,
-    'lgli': 2,
-    'lgrsfic': 2,
-    'lgrsnf': 2,
-    'nexusstc': 2,
-    'trantor': 3,
-    'chinese_architecture': 3,
-    'twlibrary': 3, # Same quality as upload, but upload can lead people to discover other collections.
-    'motw': 3, # Same quality as upload, but upload can lead people to discover other collections.
-    'upload': 4,
-    'hentai': 5, # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
-    'magzdb': 5,
+    "zlib": 0,
+    "zlibzh": 0,
+    "ia": 0,
+    "hathi": 0,
+    "huawen_library": 0,
+    "ptpress": 0,
+    "scihub": 1,  # has DOI
+    "zjjd": 1,  # has ISBN
+    "wanfang": 1,  # has name
+    "duxiu": 2,
+    "lgli": 2,
+    "lgrsfic": 2,
+    "lgrsnf": 2,
+    "nexusstc": 2,
+    "trantor": 3,
+    "chinese_architecture": 3,
+    "twlibrary": 3,  # Same quality as upload, but upload can lead people to discover other collections.
+    "motw": 3,  # Same quality as upload, but upload can lead people to discover other collections.
+    "upload": 4,
+    "hentai": 5,  # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
+    "magzdb": 5,
 }
+
+
 def prefix_filepath(prefix, filepath):
     if prefix not in FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES:
         raise Exception(f"prefix_filepath: {prefix=} not in {FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES=}")
     filepath = filepath.strip()
-    if filepath == '':
+    if filepath == "":
         return ""
-    elif filepath.startswith('\\'):
+    elif filepath.startswith("\\"):
         return f"{prefix}/{filepath[1:]}"
-    elif filepath.startswith('/'):
+    elif filepath.startswith("/"):
         return f"{prefix}{filepath}"
     else:
         return f"{prefix}/{filepath}"
@@ -2471,424 +2964,430 @@ def marc_country_code_to_english(marc_country_code):
     marc_country_code = marc_country_code.strip()
     return MARC_COUNTRY_CODES.get(marc_country_code) or MARC_DEPRECATED_COUNTRY_CODES.get(marc_country_code) or marc_country_code
 
+
 # From https://www.loc.gov/marc/countries/countries_code.html
 MARC_COUNTRY_CODES = {
-    "aa"  : "Albania",
-    "abc" : "Alberta",
-    "aca" : "Australian Capital Territory",
-    "ae"  : "Algeria",
-    "af"  : "Afghanistan",
-    "ag"  : "Argentina",
-    "ai"  : "Armenia",
-    "aj"  : "Azerbaijan",
-    "aku" : "Alaska",
-    "alu" : "Alabama",
-    "am"  : "Anguilla",
-    "an"  : "Andorra",
-    "ao"  : "Angola",
-    "aq"  : "Antigua and Barbuda",
-    "aru" : "Arkansas",
-    "as"  : "American Samoa",
-    "at"  : "Australia",
-    "au"  : "Austria",
-    "aw"  : "Aruba",
-    "ay"  : "Antarctica",
-    "azu" : "Arizona",
-    "ba"  : "Bahrain",
-    "bb"  : "Barbados",
-    "bcc" : "British Columbia",
-    "bd"  : "Burundi",
-    "be"  : "Belgium",
-    "bf"  : "Bahamas",
-    "bg"  : "Bangladesh",
-    "bh"  : "Belize",
-    "bi"  : "British Indian Ocean Territory",
-    "bl"  : "Brazil",
-    "bm"  : "Bermuda Islands",
-    "bn"  : "Bosnia and Herzegovina",
-    "bo"  : "Bolivia",
-    "bp"  : "Solomon Islands",
-    "br"  : "Burma",
-    "bs"  : "Botswana",
-    "bt"  : "Bhutan",
-    "bu"  : "Bulgaria",
-    "bv"  : "Bouvet Island",
-    "bw"  : "Belarus",
-    "bx"  : "Brunei",
-    "ca"  : "Caribbean Netherlands",
-    "cau" : "California",
-    "cb"  : "Cambodia",
-    "cc"  : "China",
-    "cd"  : "Chad",
-    "ce"  : "Sri Lanka",
-    "cf"  : "Congo (Brazzaville)",
-    "cg"  : "Democratic Republic of the Congo",
-    "ch"  : "China (Republic : 1949- )",
-    "ci"  : "Croatia",
-    "cj"  : "Cayman Islands",
-    "ck"  : "Colombia",
-    "cl"  : "Chile",
-    "cm"  : "Cameroon",
-    "co"  : "Curaçao",
-    "cou" : "Colorado",
-    "cq"  : "Comoros",
-    "cr"  : "Costa Rica",
-    "ctu" : "Connecticut",
-    "cu"  : "Cuba",
-    "cv"  : "Cabo Verde",
-    "cw"  : "Cook Islands",
-    "cx"  : "Central African Republic",
-    "cy"  : "Cyprus",
-    "dcu" : "District of Columbia",
-    "deu" : "Delaware",
-    "dk"  : "Denmark",
-    "dm"  : "Benin",
-    "dq"  : "Dominica",
-    "dr"  : "Dominican Republic",
-    "ea"  : "Eritrea",
-    "ec"  : "Ecuador",
-    "eg"  : "Equatorial Guinea",
-    "em"  : "Timor-Leste",
-    "enk" : "England",
-    "er"  : "Estonia",
-    "es"  : "El Salvador",
-    "et"  : "Ethiopia",
-    "fa"  : "Faroe Islands",
-    "fg"  : "French Guiana",
-    "fi"  : "Finland",
-    "fj"  : "Fiji",
-    "fk"  : "Falkland Islands",
-    "flu" : "Florida",
-    "fm"  : "Micronesia",
-    "fp"  : "French Polynesia",
-    "fr"  : "France",
-    "fs"  : "Terres australes et antarctiques françaises",
-    "ft"  : "Djibouti",
-    "gau" : "Georgia",
-    "gb"  : "Kiribati",
-    "gd"  : "Grenada",
-    "gg"  : "Guernsey",
-    "gh"  : "Ghana",
-    "gi"  : "Gibraltar",
-    "gl"  : "Greenland",
-    "gm"  : "Gambia",
-    "go"  : "Gabon",
-    "gp"  : "Guadeloupe",
-    "gr"  : "Greece",
-    "gs"  : "Georgia (Republic)",
-    "gt"  : "Guatemala",
-    "gu"  : "Guam",
-    "gv"  : "Guinea",
-    "gw"  : "Germany",
-    "gy"  : "Guyana",
-    "gz"  : "Gaza Strip",
-    "hiu" : "Hawaii",
-    "hm"  : "Heard and McDonald Islands",
-    "ho"  : "Honduras",
-    "ht"  : "Haiti",
-    "hu"  : "Hungary",
-    "iau" : "Iowa",
-    "ic"  : "Iceland",
-    "idu" : "Idaho",
-    "ie"  : "Ireland",
-    "ii"  : "India",
-    "ilu" : "Illinois",
-    "im"  : "Isle of Man",
-    "inu" : "Indiana",
-    "io"  : "Indonesia",
-    "iq"  : "Iraq",
-    "ir"  : "Iran",
-    "is"  : "Israel",
-    "it"  : "Italy",
-    "iv"  : "Côte d'Ivoire",
-    "iy"  : "Iraq-Saudi Arabia Neutral Zone",
-    "ja"  : "Japan",
-    "je"  : "Jersey",
-    "ji"  : "Johnston Atoll",
-    "jm"  : "Jamaica",
-    "jo"  : "Jordan",
-    "ke"  : "Kenya",
-    "kg"  : "Kyrgyzstan",
-    "kn"  : "North Korea",
-    "ko"  : "South Korea",
-    "ksu" : "Kansas",
-    "ku"  : "Kuwait",
-    "kv"  : "Kosovo",
-    "kyu" : "Kentucky",
-    "kz"  : "Kazakhstan",
-    "lau" : "Louisiana",
-    "lb"  : "Liberia",
-    "le"  : "Lebanon",
-    "lh"  : "Liechtenstein",
-    "li"  : "Lithuania",
-    "lo"  : "Lesotho",
-    "ls"  : "Laos",
-    "lu"  : "Luxembourg",
-    "lv"  : "Latvia",
-    "ly"  : "Libya",
-    "mau" : "Massachusetts",
-    "mbc" : "Manitoba",
-    "mc"  : "Monaco",
-    "mdu" : "Maryland",
-    "meu" : "Maine",
-    "mf"  : "Mauritius",
-    "mg"  : "Madagascar",
-    "miu" : "Michigan",
-    "mj"  : "Montserrat",
-    "mk"  : "Oman",
-    "ml"  : "Mali",
-    "mm"  : "Malta",
-    "mnu" : "Minnesota",
-    "mo"  : "Montenegro",
-    "mou" : "Missouri",
-    "mp"  : "Mongolia",
-    "mq"  : "Martinique",
-    "mr"  : "Morocco",
-    "msu" : "Mississippi",
-    "mtu" : "Montana",
-    "mu"  : "Mauritania",
-    "mv"  : "Moldova",
-    "mw"  : "Malawi",
-    "mx"  : "Mexico",
-    "my"  : "Malaysia",
-    "mz"  : "Mozambique",
-    "nbu" : "Nebraska",
-    "ncu" : "North Carolina",
-    "ndu" : "North Dakota",
-    "ne"  : "Netherlands",
-    "nfc" : "Newfoundland and Labrador",
-    "ng"  : "Niger",
-    "nhu" : "New Hampshire",
-    "nik" : "Northern Ireland",
-    "nju" : "New Jersey",
-    "nkc" : "New Brunswick",
-    "nl"  : "New Caledonia",
-    "nmu" : "New Mexico",
-    "nn"  : "Vanuatu",
-    "no"  : "Norway",
-    "np"  : "Nepal",
-    "nq"  : "Nicaragua",
-    "nr"  : "Nigeria",
-    "nsc" : "Nova Scotia",
-    "ntc" : "Northwest Territories",
-    "nu"  : "Nauru",
-    "nuc" : "Nunavut",
-    "nvu" : "Nevada",
-    "nw"  : "Northern Mariana Islands",
-    "nx"  : "Norfolk Island",
-    "nyu" : "New York State",
-    "nz"  : "New Zealand",
-    "ohu" : "Ohio",
-    "oku" : "Oklahoma",
-    "onc" : "Ontario",
-    "oru" : "Oregon",
-    "ot"  : "Mayotte",
-    "pau" : "Pennsylvania",
-    "pc"  : "Pitcairn Island",
-    "pe"  : "Peru",
-    "pf"  : "Paracel Islands",
-    "pg"  : "Guinea-Bissau",
-    "ph"  : "Philippines",
-    "pic" : "Prince Edward Island",
-    "pk"  : "Pakistan",
-    "pl"  : "Poland",
-    "pn"  : "Panama",
-    "po"  : "Portugal",
-    "pp"  : "Papua New Guinea",
-    "pr"  : "Puerto Rico",
-    "pw"  : "Palau",
-    "py"  : "Paraguay",
-    "qa"  : "Qatar",
-    "qea" : "Queensland",
-    "quc" : "Québec",
-    "rb"  : "Serbia",
-    "re"  : "Réunion",
-    "rh"  : "Zimbabwe",
-    "riu" : "Rhode Island",
-    "rm"  : "Romania",
-    "ru"  : "Russia",
-    "rw"  : "Rwanda",
-    "sa"  : "South Africa",
-    "sc"  : "Saint-Barthélemy",
-    "scu" : "South Carolina",
-    "sd"  : "South Sudan",
-    "sdu" : "South Dakota",
-    "se"  : "Seychelles",
-    "sf"  : "Sao Tome and Principe",
-    "sg"  : "Senegal",
-    "sh"  : "Spanish North Africa",
-    "si"  : "Singapore",
-    "sj"  : "Sudan",
-    "sl"  : "Sierra Leone",
-    "sm"  : "San Marino",
-    "sn"  : "Sint Maarten",
-    "snc" : "Saskatchewan",
-    "so"  : "Somalia",
-    "sp"  : "Spain",
-    "sq"  : "Eswatini",
-    "sr"  : "Surinam",
-    "ss"  : "Western Sahara",
-    "st"  : "Saint-Martin",
-    "stk" : "Scotland",
-    "su"  : "Saudi Arabia",
-    "sw"  : "Sweden",
-    "sx"  : "Namibia",
-    "sy"  : "Syria",
-    "sz"  : "Switzerland",
-    "ta"  : "Tajikistan",
-    "tc"  : "Turks and Caicos Islands",
-    "tg"  : "Togo",
-    "th"  : "Thailand",
-    "ti"  : "Tunisia",
-    "tk"  : "Turkmenistan",
-    "tl"  : "Tokelau",
-    "tma" : "Tasmania",
-    "tnu" : "Tennessee",
-    "to"  : "Tonga",
-    "tr"  : "Trinidad and Tobago",
-    "ts"  : "United Arab Emirates",
-    "tu"  : "Turkey",
-    "tv"  : "Tuvalu",
-    "txu" : "Texas",
-    "tz"  : "Tanzania",
-    "ua"  : "Egypt",
-    "uc"  : "United States Misc. Caribbean Islands",
-    "ug"  : "Uganda",
-    "un"  : "Ukraine",
-    "up"  : "United States Misc. Pacific Islands",
-    "utu" : "Utah",
-    "uv"  : "Burkina Faso",
-    "uy"  : "Uruguay",
-    "uz"  : "Uzbekistan",
-    "vau" : "Virginia",
-    "vb"  : "British Virgin Islands",
-    "vc"  : "Vatican City",
-    "ve"  : "Venezuela",
-    "vi"  : "Virgin Islands of the United States",
-    "vm"  : "Vietnam",
-    "vp"  : "Various places",
-    "vra" : "Victoria",
-    "vtu" : "Vermont",
-    "wau" : "Washington State",
-    "wea" : "Western Australia",
-    "wf"  : "Wallis and Futuna",
-    "wiu" : "Wisconsin",
-    "wj"  : "West Bank of the Jordan River",
-    "wk"  : "Wake Island",
-    "wlk" : "Wales",
-    "ws"  : "Samoa",
-    "wvu" : "West Virginia",
-    "wyu" : "Wyoming",
-    "xa"  : "Christmas Island (Indian Ocean)",
-    "xb"  : "Cocos (Keeling) Islands",
-    "xc"  : "Maldives",
-    "xd"  : "Saint Kitts-Nevis",
-    "xe"  : "Marshall Islands",
-    "xf"  : "Midway Islands",
-    "xga" : "Coral Sea Islands Territory",
-    "xh"  : "Niue",
-    "xj"  : "Saint Helena",
-    "xk"  : "Saint Lucia",
-    "xl"  : "Saint Pierre and Miquelon",
-    "xm"  : "Saint Vincent and the Grenadines",
-    "xn"  : "North Macedonia",
-    "xna" : "New South Wales",
-    "xo"  : "Slovakia",
-    "xoa" : "Northern Territory",
-    "xp"  : "Spratly Island",
-    "xr"  : "Czech Republic",
-    "xra" : "South Australia",
-    "xs"  : "South Georgia and the South Sandwich Islands",
-    "xv"  : "Slovenia",
-    "xx"  : "Unknown",
-    "xxc" : "Canada",
-    "xxk" : "United Kingdom",
-    "xxu" : "United States",
-    "ye"  : "Yemen",
-    "ykc" : "Yukon Territory",
-    "za"  : "Zambia",
+    "aa": "Albania",
+    "abc": "Alberta",
+    "aca": "Australian Capital Territory",
+    "ae": "Algeria",
+    "af": "Afghanistan",
+    "ag": "Argentina",
+    "ai": "Armenia",
+    "aj": "Azerbaijan",
+    "aku": "Alaska",
+    "alu": "Alabama",
+    "am": "Anguilla",
+    "an": "Andorra",
+    "ao": "Angola",
+    "aq": "Antigua and Barbuda",
+    "aru": "Arkansas",
+    "as": "American Samoa",
+    "at": "Australia",
+    "au": "Austria",
+    "aw": "Aruba",
+    "ay": "Antarctica",
+    "azu": "Arizona",
+    "ba": "Bahrain",
+    "bb": "Barbados",
+    "bcc": "British Columbia",
+    "bd": "Burundi",
+    "be": "Belgium",
+    "bf": "Bahamas",
+    "bg": "Bangladesh",
+    "bh": "Belize",
+    "bi": "British Indian Ocean Territory",
+    "bl": "Brazil",
+    "bm": "Bermuda Islands",
+    "bn": "Bosnia and Herzegovina",
+    "bo": "Bolivia",
+    "bp": "Solomon Islands",
+    "br": "Burma",
+    "bs": "Botswana",
+    "bt": "Bhutan",
+    "bu": "Bulgaria",
+    "bv": "Bouvet Island",
+    "bw": "Belarus",
+    "bx": "Brunei",
+    "ca": "Caribbean Netherlands",
+    "cau": "California",
+    "cb": "Cambodia",
+    "cc": "China",
+    "cd": "Chad",
+    "ce": "Sri Lanka",
+    "cf": "Congo (Brazzaville)",
+    "cg": "Democratic Republic of the Congo",
+    "ch": "China (Republic : 1949- )",
+    "ci": "Croatia",
+    "cj": "Cayman Islands",
+    "ck": "Colombia",
+    "cl": "Chile",
+    "cm": "Cameroon",
+    "co": "Curaçao",
+    "cou": "Colorado",
+    "cq": "Comoros",
+    "cr": "Costa Rica",
+    "ctu": "Connecticut",
+    "cu": "Cuba",
+    "cv": "Cabo Verde",
+    "cw": "Cook Islands",
+    "cx": "Central African Republic",
+    "cy": "Cyprus",
+    "dcu": "District of Columbia",
+    "deu": "Delaware",
+    "dk": "Denmark",
+    "dm": "Benin",
+    "dq": "Dominica",
+    "dr": "Dominican Republic",
+    "ea": "Eritrea",
+    "ec": "Ecuador",
+    "eg": "Equatorial Guinea",
+    "em": "Timor-Leste",
+    "enk": "England",
+    "er": "Estonia",
+    "es": "El Salvador",
+    "et": "Ethiopia",
+    "fa": "Faroe Islands",
+    "fg": "French Guiana",
+    "fi": "Finland",
+    "fj": "Fiji",
+    "fk": "Falkland Islands",
+    "flu": "Florida",
+    "fm": "Micronesia",
+    "fp": "French Polynesia",
+    "fr": "France",
+    "fs": "Terres australes et antarctiques françaises",
+    "ft": "Djibouti",
+    "gau": "Georgia",
+    "gb": "Kiribati",
+    "gd": "Grenada",
+    "gg": "Guernsey",
+    "gh": "Ghana",
+    "gi": "Gibraltar",
+    "gl": "Greenland",
+    "gm": "Gambia",
+    "go": "Gabon",
+    "gp": "Guadeloupe",
+    "gr": "Greece",
+    "gs": "Georgia (Republic)",
+    "gt": "Guatemala",
+    "gu": "Guam",
+    "gv": "Guinea",
+    "gw": "Germany",
+    "gy": "Guyana",
+    "gz": "Gaza Strip",
+    "hiu": "Hawaii",
+    "hm": "Heard and McDonald Islands",
+    "ho": "Honduras",
+    "ht": "Haiti",
+    "hu": "Hungary",
+    "iau": "Iowa",
+    "ic": "Iceland",
+    "idu": "Idaho",
+    "ie": "Ireland",
+    "ii": "India",
+    "ilu": "Illinois",
+    "im": "Isle of Man",
+    "inu": "Indiana",
+    "io": "Indonesia",
+    "iq": "Iraq",
+    "ir": "Iran",
+    "is": "Israel",
+    "it": "Italy",
+    "iv": "Côte d'Ivoire",
+    "iy": "Iraq-Saudi Arabia Neutral Zone",
+    "ja": "Japan",
+    "je": "Jersey",
+    "ji": "Johnston Atoll",
+    "jm": "Jamaica",
+    "jo": "Jordan",
+    "ke": "Kenya",
+    "kg": "Kyrgyzstan",
+    "kn": "North Korea",
+    "ko": "South Korea",
+    "ksu": "Kansas",
+    "ku": "Kuwait",
+    "kv": "Kosovo",
+    "kyu": "Kentucky",
+    "kz": "Kazakhstan",
+    "lau": "Louisiana",
+    "lb": "Liberia",
+    "le": "Lebanon",
+    "lh": "Liechtenstein",
+    "li": "Lithuania",
+    "lo": "Lesotho",
+    "ls": "Laos",
+    "lu": "Luxembourg",
+    "lv": "Latvia",
+    "ly": "Libya",
+    "mau": "Massachusetts",
+    "mbc": "Manitoba",
+    "mc": "Monaco",
+    "mdu": "Maryland",
+    "meu": "Maine",
+    "mf": "Mauritius",
+    "mg": "Madagascar",
+    "miu": "Michigan",
+    "mj": "Montserrat",
+    "mk": "Oman",
+    "ml": "Mali",
+    "mm": "Malta",
+    "mnu": "Minnesota",
+    "mo": "Montenegro",
+    "mou": "Missouri",
+    "mp": "Mongolia",
+    "mq": "Martinique",
+    "mr": "Morocco",
+    "msu": "Mississippi",
+    "mtu": "Montana",
+    "mu": "Mauritania",
+    "mv": "Moldova",
+    "mw": "Malawi",
+    "mx": "Mexico",
+    "my": "Malaysia",
+    "mz": "Mozambique",
+    "nbu": "Nebraska",
+    "ncu": "North Carolina",
+    "ndu": "North Dakota",
+    "ne": "Netherlands",
+    "nfc": "Newfoundland and Labrador",
+    "ng": "Niger",
+    "nhu": "New Hampshire",
+    "nik": "Northern Ireland",
+    "nju": "New Jersey",
+    "nkc": "New Brunswick",
+    "nl": "New Caledonia",
+    "nmu": "New Mexico",
+    "nn": "Vanuatu",
+    "no": "Norway",
+    "np": "Nepal",
+    "nq": "Nicaragua",
+    "nr": "Nigeria",
+    "nsc": "Nova Scotia",
+    "ntc": "Northwest Territories",
+    "nu": "Nauru",
+    "nuc": "Nunavut",
+    "nvu": "Nevada",
+    "nw": "Northern Mariana Islands",
+    "nx": "Norfolk Island",
+    "nyu": "New York State",
+    "nz": "New Zealand",
+    "ohu": "Ohio",
+    "oku": "Oklahoma",
+    "onc": "Ontario",
+    "oru": "Oregon",
+    "ot": "Mayotte",
+    "pau": "Pennsylvania",
+    "pc": "Pitcairn Island",
+    "pe": "Peru",
+    "pf": "Paracel Islands",
+    "pg": "Guinea-Bissau",
+    "ph": "Philippines",
+    "pic": "Prince Edward Island",
+    "pk": "Pakistan",
+    "pl": "Poland",
+    "pn": "Panama",
+    "po": "Portugal",
+    "pp": "Papua New Guinea",
+    "pr": "Puerto Rico",
+    "pw": "Palau",
+    "py": "Paraguay",
+    "qa": "Qatar",
+    "qea": "Queensland",
+    "quc": "Québec",
+    "rb": "Serbia",
+    "re": "Réunion",
+    "rh": "Zimbabwe",
+    "riu": "Rhode Island",
+    "rm": "Romania",
+    "ru": "Russia",
+    "rw": "Rwanda",
+    "sa": "South Africa",
+    "sc": "Saint-Barthélemy",
+    "scu": "South Carolina",
+    "sd": "South Sudan",
+    "sdu": "South Dakota",
+    "se": "Seychelles",
+    "sf": "Sao Tome and Principe",
+    "sg": "Senegal",
+    "sh": "Spanish North Africa",
+    "si": "Singapore",
+    "sj": "Sudan",
+    "sl": "Sierra Leone",
+    "sm": "San Marino",
+    "sn": "Sint Maarten",
+    "snc": "Saskatchewan",
+    "so": "Somalia",
+    "sp": "Spain",
+    "sq": "Eswatini",
+    "sr": "Surinam",
+    "ss": "Western Sahara",
+    "st": "Saint-Martin",
+    "stk": "Scotland",
+    "su": "Saudi Arabia",
+    "sw": "Sweden",
+    "sx": "Namibia",
+    "sy": "Syria",
+    "sz": "Switzerland",
+    "ta": "Tajikistan",
+    "tc": "Turks and Caicos Islands",
+    "tg": "Togo",
+    "th": "Thailand",
+    "ti": "Tunisia",
+    "tk": "Turkmenistan",
+    "tl": "Tokelau",
+    "tma": "Tasmania",
+    "tnu": "Tennessee",
+    "to": "Tonga",
+    "tr": "Trinidad and Tobago",
+    "ts": "United Arab Emirates",
+    "tu": "Turkey",
+    "tv": "Tuvalu",
+    "txu": "Texas",
+    "tz": "Tanzania",
+    "ua": "Egypt",
+    "uc": "United States Misc. Caribbean Islands",
+    "ug": "Uganda",
+    "un": "Ukraine",
+    "up": "United States Misc. Pacific Islands",
+    "utu": "Utah",
+    "uv": "Burkina Faso",
+    "uy": "Uruguay",
+    "uz": "Uzbekistan",
+    "vau": "Virginia",
+    "vb": "British Virgin Islands",
+    "vc": "Vatican City",
+    "ve": "Venezuela",
+    "vi": "Virgin Islands of the United States",
+    "vm": "Vietnam",
+    "vp": "Various places",
+    "vra": "Victoria",
+    "vtu": "Vermont",
+    "wau": "Washington State",
+    "wea": "Western Australia",
+    "wf": "Wallis and Futuna",
+    "wiu": "Wisconsin",
+    "wj": "West Bank of the Jordan River",
+    "wk": "Wake Island",
+    "wlk": "Wales",
+    "ws": "Samoa",
+    "wvu": "West Virginia",
+    "wyu": "Wyoming",
+    "xa": "Christmas Island (Indian Ocean)",
+    "xb": "Cocos (Keeling) Islands",
+    "xc": "Maldives",
+    "xd": "Saint Kitts-Nevis",
+    "xe": "Marshall Islands",
+    "xf": "Midway Islands",
+    "xga": "Coral Sea Islands Territory",
+    "xh": "Niue",
+    "xj": "Saint Helena",
+    "xk": "Saint Lucia",
+    "xl": "Saint Pierre and Miquelon",
+    "xm": "Saint Vincent and the Grenadines",
+    "xn": "North Macedonia",
+    "xna": "New South Wales",
+    "xo": "Slovakia",
+    "xoa": "Northern Territory",
+    "xp": "Spratly Island",
+    "xr": "Czech Republic",
+    "xra": "South Australia",
+    "xs": "South Georgia and the South Sandwich Islands",
+    "xv": "Slovenia",
+    "xx": "Unknown",
+    "xxc": "Canada",
+    "xxk": "United Kingdom",
+    "xxu": "United States",
+    "ye": "Yemen",
+    "ykc": "Yukon Territory",
+    "za": "Zambia",
 }
 MARC_DEPRECATED_COUNTRY_CODES = {
-    "ac" : "Ashmore and Cartier Islands",
-    "ai" : "Anguilla",
-    "air"    : "Armenian S.S.R.",
-    "ajr"    : "Azerbaijan S.S.R.",
-    "bwr"    : "Byelorussian S.S.R.",
-    "cn" : "Canada",
-    "cp" : "Canton and Enderbury Islands",
-    "cs" : "Czechoslovakia",
-    "cz" : "Canal Zone",
-    "err"    : "Estonia",
-    "ge" : "East Germany",
-    "gn" : "Gilbert and Ellice Islands",
-    "gsr"    : "Georgian S.S.R.",
-    "hk" : "Hong Kong",
-    "iu" : "Israel-Syria Demilitarized Zones",
-    "iw" : "Israel-Jordan Demilitarized Zones",
-    "jn" : "Jan Mayen",
-    "kgr"    : "Kirghiz S.S.R.",
-    "kzr"    : "Kazakh S.S.R.",
-    "lir"    : "Lithuania",
-    "ln" : "Central and Southern Line Islands",
-    "lvr"    : "Latvia",
-    "mh" : "Macao",
-    "mvr"    : "Moldavian S.S.R.",
-    "na" : "Netherlands Antilles",
-    "nm" : "Northern Mariana Islands",
-    "pt" : "Portuguese Timor",
-    "rur"    : "Russian S.F.S.R.",
-    "ry" : "Ryukyu Islands, Southern",
-    "sb" : "Svalbard",
-    "sk" : "Sikkim",
-    "sv" : "Swan Islands",
-    "tar"    : "Tajik S.S.R.",
-    "tkr"    : "Turkmen S.S.R.",
-    "tt" : "Trust Territory of the Pacific Islands",
-    "ui" : "United Kingdom Misc. Islands",
-    "uik"    : "United Kingdom Misc. Islands",
-    "uk" : "United Kingdom",
-    "unr"    : "Ukraine",
-    "ur" : "Soviet Union",
-    "us" : "United States",
-    "uzr"    : "Uzbek S.S.R.",
-    "vn" : "Vietnam, North",
-    "vs" : "Vietnam, South",
-    "wb" : "West Berlin",
-    "xi" : "Saint Kitts-Nevis-Anguilla",
-    "xxr"    : "Soviet Union",
-    "ys" : "Yemen (People's Democratic Republic)",
-    "yu" : "Serbia and Montenegro",
+    "ac": "Ashmore and Cartier Islands",
+    "ai": "Anguilla",
+    "air": "Armenian S.S.R.",
+    "ajr": "Azerbaijan S.S.R.",
+    "bwr": "Byelorussian S.S.R.",
+    "cn": "Canada",
+    "cp": "Canton and Enderbury Islands",
+    "cs": "Czechoslovakia",
+    "cz": "Canal Zone",
+    "err": "Estonia",
+    "ge": "East Germany",
+    "gn": "Gilbert and Ellice Islands",
+    "gsr": "Georgian S.S.R.",
+    "hk": "Hong Kong",
+    "iu": "Israel-Syria Demilitarized Zones",
+    "iw": "Israel-Jordan Demilitarized Zones",
+    "jn": "Jan Mayen",
+    "kgr": "Kirghiz S.S.R.",
+    "kzr": "Kazakh S.S.R.",
+    "lir": "Lithuania",
+    "ln": "Central and Southern Line Islands",
+    "lvr": "Latvia",
+    "mh": "Macao",
+    "mvr": "Moldavian S.S.R.",
+    "na": "Netherlands Antilles",
+    "nm": "Northern Mariana Islands",
+    "pt": "Portuguese Timor",
+    "rur": "Russian S.F.S.R.",
+    "ry": "Ryukyu Islands, Southern",
+    "sb": "Svalbard",
+    "sk": "Sikkim",
+    "sv": "Swan Islands",
+    "tar": "Tajik S.S.R.",
+    "tkr": "Turkmen S.S.R.",
+    "tt": "Trust Territory of the Pacific Islands",
+    "ui": "United Kingdom Misc. Islands",
+    "uik": "United Kingdom Misc. Islands",
+    "uk": "United Kingdom",
+    "unr": "Ukraine",
+    "ur": "Soviet Union",
+    "us": "United States",
+    "uzr": "Uzbek S.S.R.",
+    "vn": "Vietnam, North",
+    "vs": "Vietnam, South",
+    "wb": "West Berlin",
+    "xi": "Saint Kitts-Nevis-Anguilla",
+    "xxr": "Soviet Union",
+    "ys": "Yemen (People's Democratic Republic)",
+    "yu": "Serbia and Montenegro",
 }
+
 
 def aac_path_prefix():
     return "/app/aacid_small/" if AACID_SMALL_DATA_IMPORTS else "/file-data/"
 
+
 def aac_spot_check_line_bytes(line_bytes, other_info):
-    if line_bytes[0:1] != b'{':
+    if line_bytes[0:1] != b"{":
         raise Exception(f"Bad JSON (does not start with {{): {line_bytes[0:500]=} {other_info=}")
-    if line_bytes[-2:] != b'}\n':
+    if line_bytes[-2:] != b"}\n":
         raise Exception(f"Bad JSON (does not end with }}\\n): {line_bytes[0:500]=} {other_info=}")
+
 
 # TODO: for a minor speed improvement we can cache the last read block,
 # and then first read the byte offsets within that block.
 aac_file_thread_local = threading.local()
+
+
 def get_lines_from_aac_file(cursor, collection, offsets_and_lengths) -> list[bytes]:
-    file_cache = getattr(aac_file_thread_local, 'file_cache', None)
+    file_cache = getattr(aac_file_thread_local, "file_cache", None)
     if file_cache is None:
         file_cache = aac_file_thread_local.file_cache = {}
 
     if collection not in file_cache:
-        cursor.execute('SELECT filename FROM annas_archive_meta_aac_filenames WHERE collection = %(collection)s', { 'collection': collection })
-        filename = cursor.fetchone()['filename']
-        full_filepath = f'{aac_path_prefix()}{filename}'
-        full_filepath_decompressed = full_filepath.replace('.seekable.zst', '')
+        cursor.execute("SELECT filename FROM annas_archive_meta_aac_filenames WHERE collection = %(collection)s", {"collection": collection})
+        filename = cursor.fetchone()["filename"]
+        full_filepath = f"{aac_path_prefix()}{filename}"
+        full_filepath_decompressed = full_filepath.replace(".seekable.zst", "")
         if os.path.exists(full_filepath_decompressed):
-            file_cache[collection] = open(full_filepath_decompressed, 'rb')
+            file_cache[collection] = open(full_filepath_decompressed, "rb")
         else:
             file_cache[collection] = indexed_zstd.IndexedZstdFile(full_filepath)
     file = file_cache[collection]
 
-    lines: list[bytes | None] = [None]*len(offsets_and_lengths)
+    lines: list[bytes | None] = [None] * len(offsets_and_lengths)
     for byte_offset, byte_length, index in sorted([(row[0], row[1], index) for index, row in enumerate(offsets_and_lengths)]):
         file.seek(byte_offset)
         line_bytes = file.read(byte_length)
@@ -2903,8 +3402,14 @@ def get_lines_from_aac_file(cursor, collection, offsets_and_lengths) -> list[byt
         lines[index] = line_bytes
     return cast(list[bytes], lines)
 
+
 def aa_currently_seeding(metadata):
-    return ((datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(metadata['seeding_at'], "%Y-%m-%dT%H:%M:%S%z")) < datetime.timedelta(days=7)) if ('seeding_at' in metadata) else False
+    return (
+        ((datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(metadata["seeding_at"], "%Y-%m-%dT%H:%M:%S%z")) < datetime.timedelta(days=7))
+        if ("seeding_at" in metadata)
+        else False
+    )
+
 
 @functools.cache
 def get_torrents_json_aa_currently_seeding_by_torrent_path():
@@ -2912,22 +3417,24 @@ def get_torrents_json_aa_currently_seeding_by_torrent_path():
         with engine.connect() as connection:
             connection.connection.ping(reconnect=True)
             cursor = connection.connection.cursor(pymysql.cursors.DictCursor)
-            cursor.execute('SELECT 1')
+            cursor.execute("SELECT 1")
     except Exception:
         return {}
 
     with engine.connect() as connection:
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.DictCursor)
-        cursor.execute('SELECT json FROM torrents_json LIMIT 1')
-        return { row['url'].split('dyn/small_file/torrents/', 1)[1]: row['aa_currently_seeding'] for row in orjson.loads(cursor.fetchone()['json']) }
+        cursor.execute("SELECT json FROM torrents_json LIMIT 1")
+        return {row["url"].split("dyn/small_file/torrents/", 1)[1]: row["aa_currently_seeding"] for row in orjson.loads(cursor.fetchone()["json"])}
+
 
 @functools.cache
 def get_smallstats():
     with engine.connect() as connection:
         cursor = get_cursor_ping_conn(connection)
-        cursor.execute('SELECT json FROM smallstats_json LIMIT 1')
-        return orjson.loads(cursor.fetchone()['json'])
+        cursor.execute("SELECT json FROM smallstats_json LIMIT 1")
+        return orjson.loads(cursor.fetchone()["json"])
+
 
 def format_filesize(num):
     if num < 100000:
@@ -2941,6 +3448,7 @@ def format_filesize(num):
             num /= 1000.0
         return f"{num:.1f}YB"
 
+
 def format_filesize_short(num):
     if num < 100000:
         return "0.1MB"
@@ -2953,164 +3461,172 @@ def format_filesize_short(num):
             num /= 1000.0
         return f"{num:.1f}YB"
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=24*60*60), condition=threading.Condition())
+
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=24 * 60 * 60), condition=threading.Condition())
 def get_torrents_header_summary(mariapersist_engine):
     try:
         with mariapersist_engine.connect() as connection:
             cursor = get_cursor_ping_conn(connection)
-            cursor.execute('SELECT file_path, JSON_EXTRACT(metadata, "$.data_size") AS data_size FROM mariapersist_small_files WHERE file_path LIKE "torrents/%" AND file_path NOT LIKE "%annas_archive_meta%" ORDER BY created, file_path LIMIT 50000')
+            cursor.execute(
+                'SELECT file_path, JSON_EXTRACT(metadata, "$.data_size") AS data_size FROM mariapersist_small_files WHERE file_path LIKE "torrents/%" AND file_path NOT LIKE "%annas_archive_meta%" ORDER BY created, file_path LIMIT 50000'
+            )
             small_files = list(cursor.fetchall())
 
             summary_group_sizes = collections.defaultdict(int)
 
             for small_file in small_files:
-                if 'hathi' in small_file['file_path']:
-                    summary_group_sizes['hathi'] += int(small_file['data_size'])
-                elif 'duxiu' in small_file['file_path']:
-                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
-                elif 'cadal' in small_file['file_path']:
-                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
-                elif 'chinese' in small_file['file_path']:
-                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
-                elif 'twlibrary' in small_file['file_path']:
-                    summary_group_sizes['duxiu'] += int(small_file['data_size'])
-                elif 'magzdb' in small_file['file_path']:
-                    summary_group_sizes['magzdb'] += int(small_file['data_size'])
-                elif '-ia-' in small_file['file_path']:
-                    summary_group_sizes['ia'] += int(small_file['data_size'])
-                elif 'ia2' in small_file['file_path']:
-                    summary_group_sizes['ia'] += int(small_file['data_size'])
-                elif 'zlib' in small_file['file_path']:
-                    summary_group_sizes['zlib'] += int(small_file['data_size'])
-                elif 'libgen_li' in small_file['file_path']:
-                    summary_group_sizes['libgen_li'] += int(small_file['data_size'])
-                elif 'libgen_rs' in small_file['file_path']:
-                    summary_group_sizes['libgen_rs'] += int(small_file['data_size'])
-                elif 'scihub' in small_file['file_path']:
-                    summary_group_sizes['scihub'] += int(small_file['data_size'])
-                elif 'upload' in small_file['file_path']:
-                    summary_group_sizes['upload'] += int(small_file['data_size'])
+                if "hathi" in small_file["file_path"]:
+                    summary_group_sizes["hathi"] += int(small_file["data_size"])
+                elif "duxiu" in small_file["file_path"]:
+                    summary_group_sizes["duxiu"] += int(small_file["data_size"])
+                elif "cadal" in small_file["file_path"]:
+                    summary_group_sizes["duxiu"] += int(small_file["data_size"])
+                elif "chinese" in small_file["file_path"]:
+                    summary_group_sizes["duxiu"] += int(small_file["data_size"])
+                elif "twlibrary" in small_file["file_path"]:
+                    summary_group_sizes["duxiu"] += int(small_file["data_size"])
+                elif "magzdb" in small_file["file_path"]:
+                    summary_group_sizes["magzdb"] += int(small_file["data_size"])
+                elif "-ia-" in small_file["file_path"]:
+                    summary_group_sizes["ia"] += int(small_file["data_size"])
+                elif "ia2" in small_file["file_path"]:
+                    summary_group_sizes["ia"] += int(small_file["data_size"])
+                elif "zlib" in small_file["file_path"]:
+                    summary_group_sizes["zlib"] += int(small_file["data_size"])
+                elif "libgen_li" in small_file["file_path"]:
+                    summary_group_sizes["libgen_li"] += int(small_file["data_size"])
+                elif "libgen_rs" in small_file["file_path"]:
+                    summary_group_sizes["libgen_rs"] += int(small_file["data_size"])
+                elif "scihub" in small_file["file_path"]:
+                    summary_group_sizes["scihub"] += int(small_file["data_size"])
+                elif "upload" in small_file["file_path"]:
+                    summary_group_sizes["upload"] += int(small_file["data_size"])
 
             return summary_group_sizes
     except Exception as err:
         print(f"Warning in get_torrents_header_summary ///// {repr(err)} ///// {traceback.format_exc()}")
         return None
 
+
 # These are marked as not seeding because an issue with the torrent but are actually seeding.
 # Keep in sync.
 TORRENT_PATHS_PARTIALLY_BROKEN = [
-    'torrents/external/libgen_li_fic/f_2869000.torrent',
-    'torrents/external/libgen_li_fic/f_2896000.torrent',
-    'torrents/external/libgen_li_fic/f_2945000.torrent',
-    'torrents/external/libgen_li_fic/f_2966000.torrent',
-    'torrents/external/libgen_li_fic/f_3412000.torrent',
-    'torrents/external/libgen_li_fic/f_3453000.torrent',
-    'torrents/external/libgen_li_comics/c_1137000.torrent',
-    'torrents/external/libgen_li_comics/c_2086000.torrent',
-    'torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__duxiu_files__20240613T212153Z--20240613T212154Z.torrent',
-    'torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234348Z--20240823T234349Z.torrent',
-    'torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234438Z--20240823T234439Z.torrent',
-    'torrents/external/libgen_li_magazines/m_1727000.torrent',
+    "torrents/external/libgen_li_fic/f_2869000.torrent",
+    "torrents/external/libgen_li_fic/f_2896000.torrent",
+    "torrents/external/libgen_li_fic/f_2945000.torrent",
+    "torrents/external/libgen_li_fic/f_2966000.torrent",
+    "torrents/external/libgen_li_fic/f_3412000.torrent",
+    "torrents/external/libgen_li_fic/f_3453000.torrent",
+    "torrents/external/libgen_li_comics/c_1137000.torrent",
+    "torrents/external/libgen_li_comics/c_2086000.torrent",
+    "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__duxiu_files__20240613T212153Z--20240613T212154Z.torrent",
+    "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234348Z--20240823T234349Z.torrent",
+    "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234438Z--20240823T234439Z.torrent",
+    "torrents/external/libgen_li_magazines/m_1727000.torrent",
 ]
 
+
 def torrent_group_data_from_file_path(file_path):
-    group = file_path.split('/')[2]
+    group = file_path.split("/")[2]
     aac_meta_group = None
-    aac_meta_prefix = 'torrents/managed_by_aa/annas_archive_meta__aacid/annas_archive_meta__aacid__'
+    aac_meta_prefix = "torrents/managed_by_aa/annas_archive_meta__aacid/annas_archive_meta__aacid__"
     if file_path.startswith(aac_meta_prefix):
-        aac_meta_group = file_path[len(aac_meta_prefix):].split('__', 1)[0]
+        aac_meta_group = file_path[len(aac_meta_prefix) :].split("__", 1)[0]
         group = aac_meta_group
-    aac_data_prefix = 'torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__'
+    aac_data_prefix = "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__"
     if file_path.startswith(aac_data_prefix):
-        group = file_path[len(aac_data_prefix):].split('__', 1)[0]
-    if 'zlib3' in file_path:
-        group = 'zlib'
-    if '_ia2_' in file_path:
-        group = 'ia'
-    if 'duxiu' in file_path:
-        group = 'duxiu'
-    if 'upload' in file_path:
-        group = 'upload'
-    if 'magzdb_records' in file_path: # To not get magzdb from 'upload' collection.
-        group = 'magzdb'
-    if 'nexusstc' in file_path:
-        group = 'nexusstc'
-    if 'hathitrust' in file_path:
-        group = 'hathitrust'
-    if 'ebscohost_records' in file_path:
-        group = 'other_metadata'
-    if 'gbooks_records' in file_path:
-        group = 'gbooks'
-    if 'scihub___' in file_path:
-        group = 'other_metadata'
-    if 'rgb_records' in file_path:
-        group = 'other_metadata'
-    if 'trantor_records' in file_path:
-        group = 'other_metadata'
-    if 'libby_records' in file_path:
-        group = 'other_metadata'
-    if 'isbngrp_records' in file_path:
-        group = 'other_metadata'
-    if 'goodreads_records' in file_path:
-        group = 'other_metadata'
-    if 'cerlalc_records' in file_path:
-        group = 'other_metadata'
-    if 'czech_oo42hcks_records' in file_path:
-        group = 'other_metadata'
-    if 'isbndb' in file_path:
-        group = 'other_metadata'
-    if 'libgenrs_covers' in file_path:
-        group = 'other_metadata'
-    if 'airitibooks_records' in file_path:
-        group = 'other_metadata'
-    if 'bloomsbury_records' in file_path:
-        group = 'other_metadata'
-    if 'chinese_architecture_records' in file_path:
-        group = 'other_metadata'
-    if 'hentai_records' in file_path:
-        group = 'other_metadata'
-    if 'kulturpass_records' in file_path:
-        group = 'other_metadata'
-    if 'newsarch_magz_records' in file_path:
-        group = 'other_metadata'
-    if 'covers-2022-12' in file_path:
-        group = 'other_metadata'
-    if 'torrents_byteoffsets_records' in file_path:
-        group = 'other_metadata'
-    if 'annas-torrents-2025-07-14' in file_path:
-        group = 'other_metadata'
-    if 'huawen_library_records' in file_path:
-        group = 'other_metadata'
-    if 'ptpress_records' in file_path:
-        group = 'other_metadata'
-    if 'sciencereading_records' in file_path:
-        group = 'other_metadata'
-    if 'shukui_records' in file_path:
-        group = 'other_metadata'
-    if 'sklib_records' in file_path:
-        group = 'other_metadata'
-    if 'twlibrary_records' in file_path:
-        group = 'other_metadata'
-    if 'wanfang_records' in file_path:
-        group = 'other_metadata'
-    if 'zjjd_records' in file_path:
-        group = 'other_metadata'
-    if 'motw_records' in file_path:
-        group = 'other_metadata'
-    if 'spotify' in file_path:
-        group = 'spotify'
+        group = file_path[len(aac_data_prefix) :].split("__", 1)[0]
+    if "zlib3" in file_path:
+        group = "zlib"
+    if "_ia2_" in file_path:
+        group = "ia"
+    if "duxiu" in file_path:
+        group = "duxiu"
+    if "upload" in file_path:
+        group = "upload"
+    if "magzdb_records" in file_path:  # To not get magzdb from 'upload' collection.
+        group = "magzdb"
+    if "nexusstc" in file_path:
+        group = "nexusstc"
+    if "hathitrust" in file_path:
+        group = "hathitrust"
+    if "ebscohost_records" in file_path:
+        group = "other_metadata"
+    if "gbooks_records" in file_path:
+        group = "gbooks"
+    if "scihub___" in file_path:
+        group = "other_metadata"
+    if "rgb_records" in file_path:
+        group = "other_metadata"
+    if "trantor_records" in file_path:
+        group = "other_metadata"
+    if "libby_records" in file_path:
+        group = "other_metadata"
+    if "isbngrp_records" in file_path:
+        group = "other_metadata"
+    if "goodreads_records" in file_path:
+        group = "other_metadata"
+    if "cerlalc_records" in file_path:
+        group = "other_metadata"
+    if "czech_oo42hcks_records" in file_path:
+        group = "other_metadata"
+    if "isbndb" in file_path:
+        group = "other_metadata"
+    if "libgenrs_covers" in file_path:
+        group = "other_metadata"
+    if "airitibooks_records" in file_path:
+        group = "other_metadata"
+    if "bloomsbury_records" in file_path:
+        group = "other_metadata"
+    if "chinese_architecture_records" in file_path:
+        group = "other_metadata"
+    if "hentai_records" in file_path:
+        group = "other_metadata"
+    if "kulturpass_records" in file_path:
+        group = "other_metadata"
+    if "newsarch_magz_records" in file_path:
+        group = "other_metadata"
+    if "covers-2022-12" in file_path:
+        group = "other_metadata"
+    if "torrents_byteoffsets_records" in file_path:
+        group = "other_metadata"
+    if "annas-torrents-2025-07-14" in file_path:
+        group = "other_metadata"
+    if "huawen_library_records" in file_path:
+        group = "other_metadata"
+    if "ptpress_records" in file_path:
+        group = "other_metadata"
+    if "sciencereading_records" in file_path:
+        group = "other_metadata"
+    if "shukui_records" in file_path:
+        group = "other_metadata"
+    if "sklib_records" in file_path:
+        group = "other_metadata"
+    if "twlibrary_records" in file_path:
+        group = "other_metadata"
+    if "wanfang_records" in file_path:
+        group = "other_metadata"
+    if "zjjd_records" in file_path:
+        group = "other_metadata"
+    if "motw_records" in file_path:
+        group = "other_metadata"
+    if "spotify" in file_path:
+        group = "spotify"
 
-    return { 'group': group, 'aac_meta_group': aac_meta_group }
+    return {"group": group, "aac_meta_group": aac_meta_group}
 
-@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=30*60), condition=threading.Condition())
+
+@cachetools.cached(cache=cachetools.TTLCache(maxsize=1024, ttl=30 * 60), condition=threading.Condition())
 def get_torrents_data(mariapersist_engine):
     with mariapersist_engine.connect() as connection:
         cursor = get_cursor_ping_conn(connection)
         # cursor.execute('SELECT mariapersist_small_files.created, mariapersist_small_files.file_path, mariapersist_small_files.metadata, s.metadata AS scrape_metadata, s.created AS scrape_created FROM mariapersist_small_files LEFT JOIN (SELECT mariapersist_torrent_scrapes.* FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)) s USING (file_path) WHERE mariapersist_small_files.file_path LIKE "torrents/managed_by_aa/%" GROUP BY mariapersist_small_files.file_path ORDER BY created ASC, scrape_created DESC LIMIT 50000')
         cursor.execute('SELECT created, file_path, metadata FROM mariapersist_small_files WHERE mariapersist_small_files.file_path LIKE "torrents/%" ORDER BY created, file_path LIMIT 50000')
         small_files = list(cursor.fetchall())
-        cursor.execute('SELECT * FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)')
-        scrapes_by_file_path = { row['file_path']: row for row in list(cursor.fetchall()) }
+        cursor.execute(
+            "SELECT * FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)"
+        )
+        scrapes_by_file_path = {row["file_path"]: row for row in list(cursor.fetchall())}
 
         group_sizes = collections.defaultdict(int)
         group_num_files = collections.defaultdict(int)
@@ -3119,65 +3635,84 @@ def get_torrents_data(mariapersist_engine):
         small_file_dicts_grouped_other_aa = collections.defaultdict(list)
         aac_meta_file_paths_grouped = collections.defaultdict(list)
         seeder_sizes = collections.defaultdict(int)
-        group_seeder_sizes = collections.defaultdict(lambda: [0,0,0])
+        group_seeder_sizes = collections.defaultdict(lambda: [0, 0, 0])
         for small_file in small_files:
-            metadata = orjson.loads(small_file['metadata'])
-            toplevel = small_file['file_path'].split('/')[1]
+            metadata = orjson.loads(small_file["metadata"])
+            toplevel = small_file["file_path"].split("/")[1]
 
-            torrent_group_data = torrent_group_data_from_file_path(small_file['file_path'])
-            group = torrent_group_data['group']
-            if torrent_group_data['aac_meta_group'] is not None:
-                aac_meta_file_paths_grouped[torrent_group_data['aac_meta_group']].append(small_file['file_path'])
+            torrent_group_data = torrent_group_data_from_file_path(small_file["file_path"])
+            group = torrent_group_data["group"]
+            if torrent_group_data["aac_meta_group"] is not None:
+                aac_meta_file_paths_grouped[torrent_group_data["aac_meta_group"]].append(small_file["file_path"])
 
-            if group == 'hathitrust':
-                toplevel = 'managed_by_aa' # For torrents/other_aa/aa_misc_data/hathitrust_ht_text_pd_2025_03_06_non_zip_files_only.tar.zst.torrent
+            if group == "hathitrust":
+                toplevel = "managed_by_aa"  # For torrents/other_aa/aa_misc_data/hathitrust_ht_text_pd_2025_03_06_non_zip_files_only.tar.zst.torrent
 
-            scrape_row = scrapes_by_file_path.get(small_file['file_path'])
-            scrape_metadata = {"scrape":{}}
+            scrape_row = scrapes_by_file_path.get(small_file["file_path"])
+            scrape_metadata = {"scrape": {}}
             scrape_created = datetime.datetime.now(tz=datetime.timezone.utc)
             # Make sure we actually make these
             group_seeder_sizes[group][0] += 0
             if scrape_row is not None:
-                scrape_created = scrape_row['created']
-                scrape_metadata = orjson.loads(scrape_row['metadata'])
-                if (metadata.get('embargo') or False) is False:
-                    if scrape_metadata['scrape']['seeders'] < 4:
-                        seeder_sizes[0] += metadata['data_size']
-                        group_seeder_sizes[group][0] += metadata['data_size']
-                    elif scrape_metadata['scrape']['seeders'] < 11:
-                        seeder_sizes[1] += metadata['data_size']
-                        group_seeder_sizes[group][1] += metadata['data_size']
+                scrape_created = scrape_row["created"]
+                scrape_metadata = orjson.loads(scrape_row["metadata"])
+                if (metadata.get("embargo") or False) is False:
+                    if scrape_metadata["scrape"]["seeders"] < 4:
+                        seeder_sizes[0] += metadata["data_size"]
+                        group_seeder_sizes[group][0] += metadata["data_size"]
+                    elif scrape_metadata["scrape"]["seeders"] < 11:
+                        seeder_sizes[1] += metadata["data_size"]
+                        group_seeder_sizes[group][1] += metadata["data_size"]
                     else:
-                        seeder_sizes[2] += metadata['data_size']
-                        group_seeder_sizes[group][2] += metadata['data_size']
+                        seeder_sizes[2] += metadata["data_size"]
+                        group_seeder_sizes[group][2] += metadata["data_size"]
 
-            group_sizes[group] += metadata['data_size']
-            group_num_files[group] += metadata.get('num_files') or 0
-            if toplevel == 'external':
+            group_sizes[group] += metadata["data_size"]
+            group_num_files[group] += metadata.get("num_files") or 0
+            if toplevel == "external":
                 list_to_add = small_file_dicts_grouped_external[group]
-            elif toplevel == 'other_aa':
+            elif toplevel == "other_aa":
                 list_to_add = small_file_dicts_grouped_other_aa[group]
             else:
                 list_to_add = small_file_dicts_grouped_aa[group]
-            display_name = small_file['file_path'].split('/')[-1]
-            list_to_add.append({
-                "sort_key": small_file['file_path'] if group in ['libgen_li_comics', 'libgen_li_fic', 'libgen_li_magazines', 'libgen_li_standarts', 'libgen_rs_fic', 'libgen_rs_non_fic', 'scihub'] else (small_file['created'].strftime("%Y-%m-%d") + small_file['file_path']),
-                "created": small_file['created'].strftime("%Y-%m-%d"),
-                "new": (datetime.datetime.now() - datetime.timedelta(days=30)) < small_file['created'],
-                "file_path": small_file['file_path'],
-                "metadata": metadata,
-                "aa_currently_seeding": aa_currently_seeding(metadata),
-                "size_string": format_filesize(metadata['data_size']),
-                "file_path_short": small_file['file_path'].replace('torrents/managed_by_aa/annas_archive_meta__aacid/', '').replace('torrents/managed_by_aa/annas_archive_data__aacid/', '').replace(f'torrents/managed_by_aa/{group}/', '').replace(f'torrents/external/{group}/', '').replace(f'torrents/other_aa/{group}/', ''),
-                "display_name": display_name,
-                "scrape_metadata": scrape_metadata,
-                "scrape_created": scrape_created,
-                "is_metadata": (('annas_archive_meta__' in small_file['file_path']) or ('.sql' in small_file['file_path']) or ('-index-' in small_file['file_path']) or ('-derived' in small_file['file_path']) or ('isbndb' in small_file['file_path']) or ('covers-' in small_file['file_path']) or ('-metadata-' in small_file['file_path']) or ('-thumbs' in small_file['file_path']) or ('.csv' in small_file['file_path'])),
-                "magnet_link": f"magnet:?xt=urn:btih:{metadata['btih']}&dn={urllib.parse.quote(display_name)}&tr=udp://tracker.opentrackr.org:1337/announce",
-                "temp_uuid": shortuuid.uuid(),
-                "partially_broken": (small_file['file_path'] in TORRENT_PATHS_PARTIALLY_BROKEN),
-                "torrent_code": 'torrent:' + small_file['file_path'].replace('torrents/','')
-            })
+            display_name = small_file["file_path"].split("/")[-1]
+            list_to_add.append(
+                {
+                    "sort_key": small_file["file_path"]
+                    if group in ["libgen_li_comics", "libgen_li_fic", "libgen_li_magazines", "libgen_li_standarts", "libgen_rs_fic", "libgen_rs_non_fic", "scihub"]
+                    else (small_file["created"].strftime("%Y-%m-%d") + small_file["file_path"]),
+                    "created": small_file["created"].strftime("%Y-%m-%d"),
+                    "new": (datetime.datetime.now() - datetime.timedelta(days=30)) < small_file["created"],
+                    "file_path": small_file["file_path"],
+                    "metadata": metadata,
+                    "aa_currently_seeding": aa_currently_seeding(metadata),
+                    "size_string": format_filesize(metadata["data_size"]),
+                    "file_path_short": small_file["file_path"]
+                    .replace("torrents/managed_by_aa/annas_archive_meta__aacid/", "")
+                    .replace("torrents/managed_by_aa/annas_archive_data__aacid/", "")
+                    .replace(f"torrents/managed_by_aa/{group}/", "")
+                    .replace(f"torrents/external/{group}/", "")
+                    .replace(f"torrents/other_aa/{group}/", ""),
+                    "display_name": display_name,
+                    "scrape_metadata": scrape_metadata,
+                    "scrape_created": scrape_created,
+                    "is_metadata": (
+                        ("annas_archive_meta__" in small_file["file_path"])
+                        or (".sql" in small_file["file_path"])
+                        or ("-index-" in small_file["file_path"])
+                        or ("-derived" in small_file["file_path"])
+                        or ("isbndb" in small_file["file_path"])
+                        or ("covers-" in small_file["file_path"])
+                        or ("-metadata-" in small_file["file_path"])
+                        or ("-thumbs" in small_file["file_path"])
+                        or (".csv" in small_file["file_path"])
+                    ),
+                    "magnet_link": f"magnet:?xt=urn:btih:{metadata['btih']}&dn={urllib.parse.quote(display_name)}&tr=udp://tracker.opentrackr.org:1337/announce",
+                    "temp_uuid": shortuuid.uuid(),
+                    "partially_broken": (small_file["file_path"] in TORRENT_PATHS_PARTIALLY_BROKEN),
+                    "torrent_code": "torrent:" + small_file["file_path"].replace("torrents/", ""),
+                }
+            )
 
         for key in small_file_dicts_grouped_external:
             small_file_dicts_grouped_external[key] = natsort.natsorted(small_file_dicts_grouped_external[key], key=lambda x: list(x.values()))
@@ -3187,97 +3722,110 @@ def get_torrents_data(mariapersist_engine):
             small_file_dicts_grouped_other_aa[key] = natsort.natsorted(small_file_dicts_grouped_other_aa[key], key=lambda x: list(x.values()))
 
         obsolete_file_paths = [
-            'torrents/managed_by_aa/zlib/pilimi-zlib-index-2022-06-28.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics0__shoutout_to_tosec.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics1__adopted_by_yperion.tar.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics2__never_give_up_against_elsevier.tar.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics4__for_science.tar.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics3.0__hone_the_hachette.tar.torrent',
-            'torrents/managed_by_aa/libgenli_comics/comics3.1__adopted_by_oskanios.tar.torrent',
-            'torrents/managed_by_aa/libgenli_comics/c_2022_12_thousand_dirs.torrent',
-            'torrents/managed_by_aa/libgenli_comics/c_2022_12_thousand_dirs_magz.torrent',
-            'torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_duxiu_epub__20240510T045054Z--20240510T045055Z.torrent',
+            "torrents/managed_by_aa/zlib/pilimi-zlib-index-2022-06-28.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics0__shoutout_to_tosec.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics1__adopted_by_yperion.tar.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics2__never_give_up_against_elsevier.tar.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics4__for_science.tar.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics3.0__hone_the_hachette.tar.torrent",
+            "torrents/managed_by_aa/libgenli_comics/comics3.1__adopted_by_oskanios.tar.torrent",
+            "torrents/managed_by_aa/libgenli_comics/c_2022_12_thousand_dirs.torrent",
+            "torrents/managed_by_aa/libgenli_comics/c_2022_12_thousand_dirs_magz.torrent",
+            "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__upload_files_duxiu_epub__20240510T045054Z--20240510T045055Z.torrent",
         ]
         for file_path_list in aac_meta_file_paths_grouped.values():
             obsolete_file_paths += file_path_list[0:-1]
-        for item in small_file_dicts_grouped_other_aa['aa_derived_mirror_metadata'][0:-1]:
-            obsolete_file_paths.append(item['file_path'])
+        for item in small_file_dicts_grouped_other_aa["aa_derived_mirror_metadata"][0:-1]:
+            obsolete_file_paths.append(item["file_path"])
 
         # Tack on "obsolete" fields, now that we have them
         for group in list(small_file_dicts_grouped_aa.values()) + list(small_file_dicts_grouped_external.values()) + list(small_file_dicts_grouped_other_aa.values()):
             for item in group:
-                item['obsolete'] = (item['file_path'] in obsolete_file_paths)
+                item["obsolete"] = item["file_path"] in obsolete_file_paths
 
         # TODO: exclude obsolete
-        group_size_strings = { group: format_filesize(total) for group, total in group_sizes.items() }
-        group_avg_size_strings = { group: format_filesize(total // group_num_files[group]) for group, total in group_sizes.items() if group in group_num_files }
-        seeder_size_strings = { index: format_filesize(seeder_sizes[index]) for index in [0,1,2] }
+        group_size_strings = {group: format_filesize(total) for group, total in group_sizes.items()}
+        group_avg_size_strings = {group: format_filesize(total // group_num_files[group]) for group, total in group_sizes.items() if group in group_num_files}
+        seeder_size_strings = {index: format_filesize(seeder_sizes[index]) for index in [0, 1, 2]}
         group_seeder_size_strings = {}
         for group, inner_seeder_sizes in group_seeder_sizes.items():
             total = sum(inner_seeder_sizes) + 1
-            group_seeder_size_strings[group] = [(format_filesize(inner_seeder_sizes[index]) if inner_seeder_sizes[index] > 0 else '–') + f" ({round(inner_seeder_sizes[index]*100/total)}%)" for index in [0,1,2]]
+            group_seeder_size_strings[group] = [
+                (format_filesize(inner_seeder_sizes[index]) if inner_seeder_sizes[index] > 0 else "–") + f" ({round(inner_seeder_sizes[index]*100/total)}%)" for index in [0, 1, 2]
+            ]
 
         return {
-            'small_file_dicts_grouped': {
-                'managed_by_aa': dict(sorted(small_file_dicts_grouped_aa.items())),
-                'external': dict(sorted(small_file_dicts_grouped_external.items())),
-                'other_aa': dict(sorted(small_file_dicts_grouped_other_aa.items())),
+            "small_file_dicts_grouped": {
+                "managed_by_aa": dict(sorted(small_file_dicts_grouped_aa.items())),
+                "external": dict(sorted(small_file_dicts_grouped_external.items())),
+                "other_aa": dict(sorted(small_file_dicts_grouped_other_aa.items())),
             },
-            'group_size_strings': group_size_strings,
-            'group_num_files': group_num_files,
-            'group_avg_size_strings': group_avg_size_strings,
-            'seeder_size_strings': seeder_size_strings,
-            'seeder_sizes': seeder_sizes,
-            'seeder_size_total_string': format_filesize(sum(seeder_sizes.values())),
-            'group_seeder_size_strings': group_seeder_size_strings,
+            "group_size_strings": group_size_strings,
+            "group_num_files": group_num_files,
+            "group_avg_size_strings": group_avg_size_strings,
+            "seeder_size_strings": seeder_size_strings,
+            "seeder_sizes": seeder_sizes,
+            "seeder_size_total_string": format_filesize(sum(seeder_sizes.values())),
+            "group_seeder_size_strings": group_seeder_size_strings,
         }
+
 
 def build_pagination_pages_with_dots(primary_hits_pages: int, page_value: int, large: bool) -> list[int | str]:
     pagination_pages_with_dots: list[int | str] = []
-    for page in sorted(set(list(range(1,min(primary_hits_pages+1, (4 if large else 3)))) + list(range(max(1,page_value-1),min(page_value+2,primary_hits_pages+1))) + list(range(max(1,primary_hits_pages-(2 if large else 0)),primary_hits_pages+1)))):
-        if (len(pagination_pages_with_dots) > 0) and (pagination_pages_with_dots[-1] != (page-1)):
-            pagination_pages_with_dots.append('…')
+    for page in sorted(
+        set(
+            list(range(1, min(primary_hits_pages + 1, (4 if large else 3))))
+            + list(range(max(1, page_value - 1), min(page_value + 2, primary_hits_pages + 1)))
+            + list(range(max(1, primary_hits_pages - (2 if large else 0)), primary_hits_pages + 1))
+        )
+    ):
+        if (len(pagination_pages_with_dots) > 0) and (pagination_pages_with_dots[-1] != (page - 1)):
+            pagination_pages_with_dots.append("…")
         pagination_pages_with_dots.append(page)
     if len(pagination_pages_with_dots) == 0:
         return [1]
     else:
         return pagination_pages_with_dots
 
+
 def escape_mysql_like(input_string):
-    return input_string.replace('%', '\\%').replace('_', '\\_')
+    return input_string.replace("%", "\\%").replace("_", "\\_")
+
 
 # Keep in sync.
 def extract_ssid_or_ssno_from_filepath(filepath):
-    for part in reversed(filepath.split('/')):
-        ssid_match_underscore = re.search(r'_(\d{8})(?:\D|$)', part)
+    for part in reversed(filepath.split("/")):
+        ssid_match_underscore = re.search(r"_(\d{8})(?:\D|$)", part)
         if ssid_match_underscore is not None:
             return ssid_match_underscore[1]
-    for part in reversed(filepath.split('/')):
-        ssid_match = re.search(r'(?:^|\D)(\d{8})(?:\D|$)', part)
+    for part in reversed(filepath.split("/")):
+        ssid_match = re.search(r"(?:^|\D)(\d{8})(?:\D|$)", part)
         if ssid_match is not None:
             return ssid_match[1]
-    ssid_match_underscore = re.search(r'_(\d{8})(?:\D|$)', filepath)
+    ssid_match_underscore = re.search(r"_(\d{8})(?:\D|$)", filepath)
     if ssid_match_underscore is not None:
         return ssid_match_underscore[1]
-    ssid_match = re.search(r'(?:^|\D)(\d{8})(?:\D|$)', filepath)
+    ssid_match = re.search(r"(?:^|\D)(\d{8})(?:\D|$)", filepath)
     if ssid_match is not None:
         return ssid_match[1]
     return None
 
+
 def extract_doi_from_filepath(filepath):
     filepath_without_extension = filepath
-    if '.' in filepath:
-        filepath_without_extension, extension = filepath.rsplit('.', 1)
+    if "." in filepath:
+        filepath_without_extension, extension = filepath.rsplit(".", 1)
         if len(extension) > 4:
             filepath_without_extension = filepath
-    filepath_without_extension_split = re.split(r'[\\/]', filepath_without_extension)
+    filepath_without_extension_split = re.split(r"[\\/]", filepath_without_extension)
     for index, part in reversed(list(enumerate(filepath_without_extension_split))):
-        if part.startswith('10.'):
+        if part.startswith("10."):
             if part == filepath_without_extension_split[-1]:
-                return part.replace('_', '/').lower()
+                return part.replace("_", "/").lower()
             else:
-                return '/'.join(filepath_without_extension_split[index:]).lower()
+                return "/".join(filepath_without_extension_split[index:]).lower()
     return None
+
 
 # Taken from https://github.com/alejandrogallo/python-doi/blob/03d51be3c1f4e362523f4912058ca3cb01b98e91/src/doi/__init__.py#L82C1-L95C15
 def get_clean_doi(doi):
@@ -3287,13 +3835,14 @@ def get_clean_doi(doi):
     :doi: String containing a doi
     :returns: The pure doi
     """
-    doi = re.sub(r'%2F', '/', doi)
+    doi = re.sub(r"%2F", "/", doi)
     # For pdfs
-    doi = re.sub(r'\)>', ' ', doi)
-    doi = re.sub(r'\)/S/URI', ' ', doi)
-    doi = re.sub(r'(/abstract)', '', doi)
-    doi = re.sub(r'\)$', '', doi)
+    doi = re.sub(r"\)>", " ", doi)
+    doi = re.sub(r"\)/S/URI", " ", doi)
+    doi = re.sub(r"(/abstract)", "", doi)
+    doi = re.sub(r"\)$", "", doi)
     return doi.lower()
+
 
 # Taken from https://github.com/alejandrogallo/python-doi/blob/03d51be3c1f4e362523f4912058ca3cb01b98e91/src/doi/__init__.py#L98C1-L125C16
 def find_doi_in_text(text: str):
@@ -3303,30 +3852,23 @@ def find_doi_in_text(text: str):
     text = get_clean_doi(text)
     forbidden_doi_characters = r'"\s%$^\'<>@,;:#?&'
     # Sometimes it is in the javascript defined
-    var_doi = re.compile(
-        r'doi(.org)?'
-        r'\s*(=|:|/|\()\s*'
-        r'("|\')?'
-        r'(?P<doi>[^{fc}]+)'
-        r'("|\'|\))?'
-        .format(
-            fc=forbidden_doi_characters
-        ), re.I
-    )
+    var_doi = re.compile(r"doi(.org)?" r"\s*(=|:|/|\()\s*" r'("|\')?' r"(?P<doi>[^{fc}]+)" r'("|\'|\))?'.format(fc=forbidden_doi_characters), re.I)
 
     for regex in [var_doi]:
         miter = regex.finditer(text)  # type: ignore[call-overload]
         try:
             m = next(miter)
             if m:
-                doi = m.group('doi').lower()
+                doi = m.group("doi").lower()
                 return get_clean_doi(doi)
         except StopIteration:
             pass
     return None
 
+
 def extract_ia_archive_org_from_string(string):
-    return list(dict.fromkeys(re.findall(r'archive.org\/details\/([^\n\r\/ ]+)', string)))
+    return list(dict.fromkeys(re.findall(r"archive.org\/details\/([^\n\r\/ ]+)", string)))
+
 
 def groupby(dicts, index_field, unpack_field=None):
     if type(index_field) is str:
@@ -3346,13 +3888,16 @@ def groupby(dicts, index_field, unpack_field=None):
         output[index_field_value].append(unpack_field_value)
     return output
 
+
 pinyin_tokenizer_thread_local = threading.local()
+
+
 def looks_like_pinyin(string):
-    pinyin_tokenizer = getattr(pinyin_tokenizer_thread_local, 'pinyin_tokenizer', None)
+    pinyin_tokenizer = getattr(pinyin_tokenizer_thread_local, "pinyin_tokenizer", None)
     if pinyin_tokenizer is None:
         pinyin_tokenizer = pinyin_tokenizer_thread_local.pinyin_tokenizer = py_pinyin_split.PinyinTokenizer(include_nonstandard=True)
 
-    string_with_only_letters = re.sub(r'[^a-zA-Z]', ' ', string)
+    string_with_only_letters = re.sub(r"[^a-zA-Z]", " ", string)
     if len(string_with_only_letters) == 0:
         return False
     try:
@@ -3361,57 +3906,57 @@ def looks_like_pinyin(string):
     except:
         return False
 
+
 pastel_colors = [
-    'hsl(0, 100%, 90%)',
-    'hsl(15, 100%, 90%)',
-    'hsl(30, 100%, 90%)',
-    'hsl(45, 100%, 90%)',
-    'hsl(60, 100%, 90%)',
-    'hsl(75, 60%, 90%)',
-    'hsl(90, 60%, 90%)',
-    'hsl(105, 60%, 90%)',
-    'hsl(120, 60%, 90%)',
-    'hsl(150, 60%, 90%)',
-    'hsl(180, 60%, 90%)',
-    'hsl(195, 60%, 90%)',
-    'hsl(210, 60%, 90%)',
-    'hsl(225, 60%, 90%)',
-    'hsl(240, 60%, 90%)',
-    'hsl(255, 60%, 90%)',
-    'hsl(270, 60%, 90%)',
-    'hsl(285, 60%, 90%)',
-    'hsl(300, 60%, 90%)',
-    'hsl(315, 60%, 90%)',
-    'hsl(330, 60%, 90%)',
-    'hsl(345, 60%, 90%)',
-    'hsl(10, 30%, 90%)',
-    'hsl(40, 30%, 90%)',
-    'hsl(80, 30%, 90%)',
-    'hsl(130, 30%, 90%)',
-    'hsl(170, 30%, 90%)',
-    'hsl(220, 30%, 90%)',
-    'hsl(260, 30%, 90%)',
-    'hsl(290, 30%, 90%)'
-  ]
+    "hsl(0, 100%, 90%)",
+    "hsl(15, 100%, 90%)",
+    "hsl(30, 100%, 90%)",
+    "hsl(45, 100%, 90%)",
+    "hsl(60, 100%, 90%)",
+    "hsl(75, 60%, 90%)",
+    "hsl(90, 60%, 90%)",
+    "hsl(105, 60%, 90%)",
+    "hsl(120, 60%, 90%)",
+    "hsl(150, 60%, 90%)",
+    "hsl(180, 60%, 90%)",
+    "hsl(195, 60%, 90%)",
+    "hsl(210, 60%, 90%)",
+    "hsl(225, 60%, 90%)",
+    "hsl(240, 60%, 90%)",
+    "hsl(255, 60%, 90%)",
+    "hsl(270, 60%, 90%)",
+    "hsl(285, 60%, 90%)",
+    "hsl(300, 60%, 90%)",
+    "hsl(315, 60%, 90%)",
+    "hsl(330, 60%, 90%)",
+    "hsl(345, 60%, 90%)",
+    "hsl(10, 30%, 90%)",
+    "hsl(40, 30%, 90%)",
+    "hsl(80, 30%, 90%)",
+    "hsl(130, 30%, 90%)",
+    "hsl(170, 30%, 90%)",
+    "hsl(220, 30%, 90%)",
+    "hsl(260, 30%, 90%)",
+    "hsl(290, 30%, 90%)",
+]
 
 # Too few records (and even fewer hits in production) to bother with, let's not use these.
 # cadal_pdg = set(["db1523082d65e949bfb53fb6c164fd24", "0e8d73b02e1af1e71d694106ba51d3fd", "d049ae363c824dcb1e1ca09088e99664", "f0294459090c0199b4d5b4ee20ce8ee5", "1d4cf16344813b924cf40d42a2e8b246", "b0e9fe5ced3c89917ca342e5c1605f5a", "8c297660fe4ead9d8a7829c52e5ebf28", "3edfe90861a36c6583de6cca54b69e31", "c2abbd0187e8a2dee8f0311c9eaea39e", "db862d1e46f6a1a8704786d152273333", "b732b9ec0a34b739657421efffa8f15c", "9b462108a50a768c34289225941dbc0a", "1244d53fae40017f04e72a636a65a483", "88f48890af7c7afcfc8aaf1d7da50a29", "6356d5ad282a999e64e251e86211cd17", "340000600e2aafc555880c012a42b256", "9c1ebd0352da194ef4962f0e8c3265d7", "feaefa2f46d7f0f642af2533e0c63405", "305bba28e56eb5d044395b03eb645665", "e9344d74044f8850ae95fc3484924fef", "bb085cd2fe962ef3abe30d471e48f7d4", "27bf0604a08ad090e7101222573d4e18", "f49451cee77f38592dcef708146057b8", "afcc45cd8ab40f46df35a989755940bf", "4015354df0eb6061f23412d7c02c5d15", "463056cb6db7d7c03bb486d9a879125b", "95c098d63999152e9483bb5462b84703", "96a7cb66257ca094135beb2114299c26", "dd15300819b3d4e7a90ea69688691a01", "99ddaa2db05c52d72777de0382bd794d", "30fcd4c28600bd4337fa770307b4173c", "38f61c347f8c8180f6af1aa32163acfd", "59c89c67b95b6a66c7337a6415252e2c", "906ab0768f21f9e0085b759f97cf46b6", "a33a50bf2b222136ac1540c205b63609", "0c60865e5b337b909e2855e56af35532", "13f86dd6f6d93857933015ee1cd37818", "681e93dede71609731f001c7f6bacb64", "21c2c2f2b799bcffa7beabe757ba1108", "24e2e3828001f748b2b3158a409325cc", "1d1b7f9a946c01c20854f15c4a279da8", "790ed21ef015aa7e436416b46c4bd6a6", "3874adc1e548eba090b2e2ce98598950", "945c571a50e0abab00e7c174c839ce78", "201bb819fa8f22efca31fe55a1c51495", "9dec131c533b1d27a1e1da5e495ff821", "de8180f4c69453aeefa7540fe789d92d", "02187ce4f515179df659c8bd405b4537", "1fe63633ceb7d19487f7fc79eb02344a", "d23d52ba1fe038c6fcff5d4d6a800047", "de003cc8bde91f03204733a7d72e0ec2", "d407bc31afa77a59162a80c78e3214b2", "54b983134877cd191fc19ddf03d1a6ec", "e757894bf59400e0df33483e900ea266", "113dca8d5235ec12fadcbb8ebfa3b129", "6c5c02c66adf7a16de819b80d78504cd", "3c5130962f3f025a8c5163fc784e9fcb", "bf7fb1ec452856931aac3707d4ad7152", "a044cd7a2aaad76089660a6e42441223", "ed29c8f1c3265ed4ff0ba658e61db7ba", "70b278ad4ca71ca3146048a23ba67d2a", "26f4d3a193823f67b7d0e76fda2574cb", "10b0615983fa2a22a9564efb631fb2c2", "908dd6a5a169eacafae1bc3a52fb74e5", "8e3d1e419b73a6f860de0e591f6613a7", "750ae81e77086ba96b83671b9ec1eefd", "ff06d5a3878013570ee3a221b5c30388", "e0ad45cb0b11c3db855b688fb5c02169", "6f97f1dabb5e41aa0714fd51af1ef8e5", "12a36c4a31f07a4bd7ffbd6a126c31c2", "69898693973b9e346a4b0ab7af9ed61c", "5c39be3a3d8d45379b7433b480bffb7e", "631389b68636c4b6e03dc1370ec8173f", "cfb0ef3e2059e62cd3fc806f4ae2fb51", "707fd6453dd86b3e4e46a2d23dfcdfc0", "1512f081c5157365fd0b248fbd9ccf44", "c81bf086f3d190a863320f6508fc70bd", "444c04eec2000fa0cd360a432a29c586", "d3ae7d0009009e6b236848d4cd0fc08d", "09ac2f6fece5280dfefeb85c31215ba3", "212134ebafbd46abc9c57e7bf51a8263", "a6c485dacbd85acedfd02a115daae244", "d5e0b50a2a4a4383dc19a3cc790b4871", "0f8cdf127ed98fbcc2c18d19fd11a45b", "bb644bdf92648b52fdccce01cb906a20", "961e54646d87bbd822f868099cbe0f9f", "63be0c3b627a6a79c78fb12504b0d93c", "7b0030b707af83383884080384a8be7f", "bceb21885cded494d6c51fbebe741eb5", "629c4f1dbf81f5ffcd291294cac03d46", "9d6bff64fe1b627e1887230345c3ff24", "30f1c356627f3dd9f374be568ba1e66e", "435dd7598ba1f7d984cfa5d60b1044e9", "1036c3e7159bd9e5f99e5905b871a4ef", "c266a8324f6b538b7c9cd11d8cbc6d0e", "ba5a5e7b1c74a2c05d7776d341edf51a", "40dab846f0cb8094b82cb02311cb921c", "5dcf658aa396aaded6e6c238839780c1", "a8066064d1be6c1bc9cfbc30d35bb444", "561c45f43c755c48049677c9b75bd835", "167d41ef2abe03313b7f002593d73d1f", "0055677af5557836777960e068bdaf43", "6f7c89b30953752687be1cc1e44589ef", "21fe52d28f2bfd64b136f250c18f82ec", "5f4e6b2c59ae2bd5e848db5e62fc8192", "ce7c78756ef4a8d98fe9a0c618bebb06", "cb9f251136c586416d83a9fedbd5d3a9", "a8cbf7cf1555217b4c18c3a585a6eb99", "8ab906cd578cb0e2a44f9af4169fe823", "65cda6816d32305476df60d6f3a4e89d", "c292a2d46eda7bbe7b93d8e22d0e1b33", "1917fee5411b554aa074d61db378cbd7", "ae430305f49b76ae579d1da89f7b2add", "e8d7ef9ee4a8c6d9656cd5eafe3560d9", "b941aa7d8932d9a832d4e74ebe0c21e9", "f6da5237c8df14b23b2103fe528e6e48", "4c9b3de0b734a01d3da2e158895fe2cc", "eff5bd556f0b473c9e52d22e08028550", "ea74eb2c4b309a3ed969ccf19440f787", "dfa364024a4340eb519c33b18bbe3da0", "2391ff485bd7c30785d9b78bbbeb3994", "158255dcd7ee2499ef4091d18b778bcc", "d502b71541467ad71cc9838d5ba005ae", "957c76a97b401c2be2ece1bc48706697", "bdd30600f1457490109aa3a3be27a72a", "fa0d7986a0da4f24392815da984b879c", "e4ad1beae9d5226a5bb9136cf7d957a2", "ce216a6274508ad163c70f87ffe5ff5a", "cf20ecdfa4b2fb363a4c14f4d2d0297d", "5a384a14c316aa5950030c2b541593f2", "a5754d9e383006ce45f552f5a76b59c1", "a3474ee835b43fd20dcfc200229bf428", "d520e7ad4f8989e5fde2abec46a3210f", "9b65abd4edcf49966aa70966d35bac92", "74508a7e0702c8d1d06c22198a54be0f", "4704d4cb7b41aefbc7678a96891b9f79", "dd4073af8c076247a9a780131d50f40f", "58a72f8d1509feb1424bd06d1d0365ad", "5177b3dbe1fc78af8c900565a7bf15bf", "fb25f62bdf408dec13af5cb031de16ff", "90bb8679547c8106880eb51b08b12c7e", "a959efd9ec691146f86ad4ef455f8c74", "68acfc82eef17cdecd0238bafe676634", "770cde18984cff0e6688617fe3ae52d4", "84a16b5bd71edfae74ed0a1e69148b04", "b6437b385ad50d54128e9f70821d2b4a", "b0064941c96d05202bc99a0361bde80a", "ae298fb71bb99cdb5bfb73847b767165", "3df38796d103d83a6b8b338e8368a34f", "8bea9419e45feeb0c004e2125942fc89", "f8d365f2458c5fc38671df1f97e82604", "adaa6828a20fa5d59c04473f4a42f8b5", "ed8c0b9258573a50766e04377d301886", "da67a53a77e9f8209f40ac0f7a805129", "b6d6d50a3198b7293cc3e033f770ba31", "3d4def9cd73f0e7412ff265bcb1a5030", "13e5786fc42721f6d280b18d81252ad4", "166ecd85253d707f81c83b762be6ab02", "93b8acd6d6265a2739381d2639d924c6", "99fe2f3329674f697129a4b221a655cd", "44e79ee5fcda2e655607cf4311cd3e0e", "975e6faaccaf264e5effccd0da9417c0", "3a9cf2104f80e93c23b33216ae3abbbd", "e5b40d954e05de3ac57cb8958e8d5eb3", "eff549c99f0714cb0cf705de93d9bb8f", "98f82d9a9b9ea9c0d08495900512597c", "eef9afe037b3df647de38633689390cb", "ef494a7bf8448918d438e081c798e07c", "1c2124ebbcb1a8435f02936631acbc65", "331f56d3a3b59a310a32df5b971668a2", "61b931ad5d09be54b081a10865bc4e03", "6f81c846308e1bd4d7666f14268817b1", "8002da03ddfdb936946905fb627760b7", "0e4ac7a3d09524a0a480a958a2e3645a", "ce47fd8c70a1ba9107483016eec0f700", "ed996a42ae8f460f15c673227d2ff0f4", "507280cbce66043f0df27de080dc1517", "f43d35f4df2be6798d1d91afef65df84", "72cbe173667d555b7cc92cac8936fe0e", "8f3a3140b48ffe82b8a8d65af9359750", "a63b055dbc13d8aa01fc51771bd8e502", "56bba3f546530eb413c6c633f8406a91", "363deabf5796e9c1ebe9ba7ed48b6db8", "c93ad9922907f215c47496e2a28e2450", "8bf9eeaa070f398d3c420f15d27ae30f", "2c52ac3669398465bc247d91ff1f6c08", "1f7c29eeeace9f5be62c2dbac93e6a66", "c7d6b8e5ca08fe5ca2a8f9798b88f2b2", "0561a1e0459c91f70c5dbfd97959c21d", "0d992e3754b18cb8c9774a882eaaee76", "069f023bd497ae775b9f7be30e37d8fd", "3c7a67f3cc770a468dc3ad1ffd06b739", "40eb11bcbbb986b5f3042096b0aca817", "5ec578e028a975f9f1245313e3a9210d", "b71588d1d8d268873708dcb47331a8dd", "137fe6d54f1227f05777a24d7581fb75", "696cf00a8a44c32327d800b4f412e350", "9640166a03dc54e5634f264eb0b24f94", "0f65012633e323cd3c8e569b52266ae6", "fcc5f068f4ff5952164a555510d27337", "20672bb7169a3cec8a1277af6828cf91", "794754ea347caa646e421f619d7a9fab", "37bb4e0c3102d330bdd3503baca3938f", "f751b08805200475ff6e184c1056e8a4", "6cd8fea0bc28c239dac0ac4d471ea08c", "d6c57a223f011d2a0719da541481724e", "add8cfae548a5d82564afcb5300a4001", "cf4a96819da10131ddf14482df307073", "d4e12d0f66c0cccb1c2cdfb7e6c67907", "01a4c286a4469ca315a7f3d0de5a868e", "56dd01bf51d50828e211f3af7eeb9a0d", "a6be2de76003659a82ac069d076cb76e", "ea5aa21a72c95d7c59b55b4e434347f5", "6e9c5d117227475c694c05f32b8416a4", "5e725d3c613fe7e64705809ce936904f", "eff07788f3ec78c86b5aeda6dabc8765", "57722c47a25a6b73075bd6eeedeff86e", "36db713d0ed10f39c16d8a8ef258f05b", "2afe3dc124636539ff1b1df2011e0bc3", "56b34ecf30cdc74d66e09d0ccff7e647", "286fd04382ae0db65701fc6237ec40a6", "86213189675342b698bd3366c49a3036", "9e5343ac0c7ca717d867a26148c3d7d9", "88d0a8661336c326ec4c4ade7cc25aed", "a42a191ef37c87e71bc662a0e6faf159", "5cd9f947c98ab5dfe372099f137f147f", "619990d8fe1bfb05d6557f555e023c02", "3a24d9f96a0e295e2382e53c9175f27c", "c79ded2fc917c655560f66bf72c2eedd", "6bbc714739eafb8d885b0c756a43f45f", "919577bd0c5d4f82eca4d801386d7e89", "983869612dea34f05fd1e5a871aa963a", "be46b744f9cfc2532abdc0b853e01919", "201bc46e87895cf318e4c4a9fd346955", "565c94bc3e960ace3d400a20bd31e2f2", "ede9b215813a080376eacbb21c649e59", "b4df9fad634bed5ccdcd14703ac4d404", "8ff372998569ed8cadcdda2a76f1cd4f", "92e8c04ca29d9efac79b37c0bc019210", "96199df462232991023e5c8aa0885dec", "bc8138baa85bfdcf168130f06fde02ff", "cef93308a28e9f850c54a750a7c9da13", "a64b49fd4aa78f669501e3bee477dd42", "81c446cddc57048bac561360852f6fee", "80aeba1306a65390974734aae9d29c07", "4218dabd60dee52c9aae9f54632d666c", "3516ac1cf7926467b60fb7d1c0791eb5", "bb0608f44ffa8264ba57792c7421a4ec", "a7aadf83f9f246d9d2764991110099cd", "c49c086481ce57c267b771b233180091", "a74ad1687a32292f784e64296d6b183f", "4b97b45b4dd0689dacccd915c5684dc6", "7c081f40f4c38e6adab30dd7628a6cf9", "ac1d2111b966139acba46ff602db342b", "d4d0fd2ae36c0054c09bcb7cf9cee8e0", "c366c6612f54e4c4f37663899d9a58b9", "93af587a3f2c6a9c48fbcd9e2bda41e4", "0e13853e96563884df6068436260feab", "520cdff318ee92f47aa889357ce5cb08", "49dba61884d57cbb55bf6d1d2beae075", "a7577b7356d56d28468f71c0f15ba601", "d6ed211b17ccaf185c4cb63054657946", "3f18e92b6cb21d7f8774f320f5917941", "978ff91a1b3cb6e03dc9eaa1129ef686", "d7f3b60dc2dee460cc7d3df5fed49b2a", "7f7c295e0fb38a4dbfd91e24d1863228", "1b2cfebeb3bec3d3a1a823df37b6ae66", "83276f548f32a969630ac2bc27cbb0f9", "cd757ac59642d4609aaa5feb022f31f1", "2af6af86584be4e82331709d8ef35732", "4b2e94b24f9e20aad22c8db72be1eb62", "d2b7e2b7cb0bca0ecad497096ebe4f13", "26833cd9acb622f13b55493aa9587ac7", "4900ee3b73a2a76d9b460f54982f7684", "6b76dbca4a9fee3a92a2a3c08459d4a8", "f053a7ded0121d34fd39fb5e5d01d1ec", "0cd939cf59508c5e29850454cb7f32f4", "8f6ee5f91c73a92516cda2bbb5124916", "1d9e57245240ed90425a52b21e534c8a", "c46101e6cefdb7a928e8a7ffa762044f", "b3e9f8a5335bb272f3a015703da85fb7", "6740ebfb11ee74879ddb7aa9d7bd57fd", "4883ba5336d66a2475aabadb8f67590f", "3cd3f7b902181fc0d578110f85a807e0", "29ee787949cb8c0d25a30e280410d305", "e4c7d56b76b38373ef145ac533a938c2", "5224e13e6eadb4ccca2d9e71ed25a37a", "9aa9220d3678b913ca0230d09b1b8c53", "30ec32ac56017e1bba592765aee94b2b", "ee9ba291abc9c0380252cecaad3a528c", "9f91d304cd1a209aa38692d8fdff2533", "c22af361d41ff6a4e5d47446b1ea733b", "c52d0b35d1fe1265b9c154b48e25198c", "5f716732854569cff9bd67901ddbc414", "adb290c0ded0a6ee79414e179db108ea", "b8cba50a7999dc419242fde664a6944f", "e22f94f32a77f7d027aef1584ed51cbc", "5318870808f089c0c12d18949af1a02c", "9bb96a175d343359c7bf540c61d348e3", "a8a98fae485a42efe17ad3f16c326def", "12b67e99d26fd2f21edb1d0e15fa3b53", "f32d32ada0ae8d5cc8bf5627585bce15", "d0c1cec1fa5d3fe2e59c19d535016860", "fc5bf6fcd26a214a35f205004ac105fb", "cb5efce2cb6ecc7ae316bf47111a8c58", "932b868f112fc1b78bd8727eb094fd85", "8b8672b86c1e309d20a5ba8ebfd7a031", "cd794c4ea0480c7048c589b6f0be466b", "4a8c91a6292e50fa5f1fea39cdadba86", "f8ee4511ae4497e7bd057c8432b85e2b", "e4da0fabecdfc8b69549c6739412fc26", "9859455e06046dfad141c57b46341805", "d840f978aee3e8880350760eec52c952", "b671d82e8022a94cbee4adfb03dbbf15", "3cf1ef925275c59407578afc90026f96", "55d65a9a0ebcbe5856cb21361a3eeb13", "9691ed4dd56ee42c52734b5239c811b9", "5d4e351b649e7bd1c00813fcfaf61a08", "63cfe85e8cab9fa4b5f51be4f2f3777d", "715dd8cebebebc08dfc777d25070a6c3", "65f4d8ef112e1433044905864a73f865", "08c6355061980c293424fa93cb104cf4", "b504275a29ac8da3c7fca37735fb55e2", "cd1e719d1e6ba972548788f019a818a8", "9dfafaba209d31c617ad98468cd46989", "2e1fb4c47cf35844edde09b3eda09a73", "3fe17b22a2bae487415eda169b49ed11", "5e856f70caa378c9826fceb450216d7f", "d1df0698a3e9c119facdc3353b00bd92", "31f7ef14cdcf4ec986aee3fcefcf2b2f", "4d96a0d8f5f60c7321aa2b3932b52bb1", "10041a177bf7d9bcabf329cbb9755100", "5bae4e6c9fdfcd284781b850449151a9", "e01c419ce6b55dacb054d01f00402a77", "43c188a051da78615818e7027ddead25", "8a70c6569de2f3b4fff5697ecacb1e8c", "abc1c8c0ce61c0d00d1d9e252b8468fb", "16d59a3d90e53e4ec9c2dbb16a72e291", "920238042a89e282339f401fa4f3be7e", "1dbb1ac1086beab9aac5e94b48041b60", "57074bf9a41cf7c3537955107206a6df", "eff895a6dfc76cd4cf6877dd50ff9b9c", "c6e4bfd913899d0f2e75f5f635ce5a9d", "4edd54ac784ee8df7d4ed1526a08a319", "34eef2170ff333a9d9d0c06b4083b407", "cb9217c981d7d38412147f4105f9276e", "45b406d09005141cf1c4a253b7b7d14d", "15d1e3583b985764a941c006883f338f", "e00e8355ff9c3b250460b5d3531903f7", "8d4ea8e929f69ce223dc364f4c03c88d", "980ec5839a41bbb32a1821b5d9b1f394", "7c0449267f1ecb23cd49818296133373", "61d26fe0b5e56350e86a0a4a9172477b", "6713f349ac72ca66bf8df82db67ec02d", "3a06a869839987a6a37698b311ecfcc9", "0ec6121e4db9b540e4057421f5e12376", "2136a82fd49471b065c2393665cc7959", "1dbcadfc90652f834b44c3633b29da86", "0871a50a506d5b3349e1ae338d8c5a91", "ef3e6b27b0e29b4fb57563683ca4dffe", "c2b6f558328fdb250b6add85ccc4f9ac", "98b4200f06e36a4ef6feea1420ba5fbe", "279a33816eceec716e24407645b86a23", "9d8c73ffbb9942cdfa6e8a2a06a612ff", "622a4888fa1dab1713cb6fecd7517c36", "f7044d2d3886854de145af27ccd4c392", "08ffde06e64a2d0e7ea99c5bae4cfee4", "d2c7fa725b692bc6c8c0d0ca68b0f890", "32838970d952d9ed94d8485e9b317764", "ca9a2ad01de5274afdb82ea049c9e954", "3af189bc4bb613139395cec6b2de7932", "1df3c5d2ddba8e9725b0d10d9272c790", "7503d2476e66c593ad6a75e3c573bab2", "f021b2b3eca53c6d7081404c465f840d", "ee97f6d801a101c16a29fe73d64cb9a9", "d5f3058fa90eececea317912e72b271c", "332684f66d55fed987c7e426e3743377", "b9c12e500d7b4a86978fe1e3cc40c6cf", "f6c05bee66e72ce9e79d792648c12950", "aa83f33dd24316006004e61177196189", "0fc640c86833778a2db388ab91e3607d", "8a638d47b9bd579fa3c103cd9b8f6514", "612cb675b2381264e0b81a1f8d1740e1", "09ee7012d5b66ca9ae4b9b13593262e2", "29a0473a9b3bf8fd670d5e8c1330ed6b", "9e97c96da02642e49d2f3a7fbb0a6d6d", "6bc01247c18c01b744d464b3e1fbb97f", "6a33451058b88310fa4c291306236f27", "35ea7ee771ac967e8f4854e5ea1dc3c8", "185b7a2d7b98ee7a8906047ec2bdeae8", "342816bdbf678e27ab608555af7f6673", "663bfb8da5352e65cdfd381f81d1de0b", "0576585ce788d18f4d0fa755fcc9ffdd", "e25fe39bb390813e5e7747af59e9df41", "1db1a897133fc1f49d60df4a45f13eda", "f9b22bfa630083c6f902d9b97e7a3a4c", "04ff381425478a10ca2b40394ab3bd7d", "c2f0cd454ef62776a1c9790f00bd17e7", "37ba99662afdacf2f211ccea9ca65a66", "d196bf5abb6584ad69c9e9c69de2ab13", "88a40059f7f283c9c8050ac2c02b71b3", "45bd57dfa2de9635d4fedc36a0f956d8", "9aaba82b9dfc2b82322b89331057876b", "c93b06a6ac205e1b23114b52577a31d7", "b738e08ca78b1fbef76c4997a41cba17", "bba1c1d9b8bd5dad9de0319f73219e95", "5307bde2f731b8e9ec78d3e61475ece6", "34ae7fd94b4175a6f571974223e5f891", "265be73845e0ee0ab7ec84297599fc5d", "654666aee95c3c08a4fdb177f4841ad3", "17099c63c05d841328190e2ab137ecb3", "04cac43973c7694f3c8d5ab3e1f4c2d4", "85976668631a1eb25afcd12c16313d90", "042f18fb329b9b5f83532dbea39766b8", "0f6c7d27a8315457cb8578964b56ea18", "1bb00f802aade2848cb4d5e9c4467d65", "672213bc133c95f21269599e2ec72002", "92da28f4c841c78aaaeb32c9915c37fb", "8be35ea434c5ab8e5fc4f2c33f8b3c1b", "a37d9bf807c08a7596682af97f064f2e", "af8acdf3f8221e43c5ef2bf670dfe073", "36f07de18bdca6b0f3c95804fdf35e84", "4318fde8f7ad8a847a752d21d1737e3a", "02226a367044febaf9c39f0918dae8ee", "a169a8bf31bedd8c998e06a5738a0c4e", "c129bfb975bccb77302a1ad99861aca8", "8b637091ed315ca53239a0527de373ef", "75d346e903bba8cdfc4a53cbe7773e4f", "61489999709dbf9147bb2e0e7bf2c3b8", "f5d4aef1ac304c9e59b9669ae8e753c1", "02f2e48ed6903ecb8444e5f2a754b083", "99c24d075cd496bf30fd85d645420391", "793cef8a1cdd58f30998e8d0bad9a590", "c3d9f7b846c476388dedface823ad4d8", "e0d18e33c22fe8a4daa1e75af9f88bec", "9b2742bfd6d56c3063b0282ad3aeaafb", "b3ef64525ca8a7effea0ecf8efd670c5", "982380de2c1850178a800d0a7b035390", "4c68eddcb83e622f7100855814003bf0", "340a8f7d267b6178dfa34dc67305365e", "959f5d38f8ef6d3039fa0629c551168f", "a6e4457aabc4fe82bcf177d04cb7bf5d", "395a3252c202dd610e7fabe60b87c27b", "ffa15d20eb2fed47dd9872c6967dac7a", "f26e070dbf7f99ae44f3d27c738afe11", "2dfa6b644f73bba0763784a5e162cacf", "8359dfa878e7b546851251ba24f12efa", "ed0fc38b7854072960c03e4623b0f939", "ff61bb2d8db551369fbd75dc802b659e", "95c395ebc38b73ee496405b4f46396f4", "c202b38cf81a8bc1e7563cb540e542c7", "bf377dac240667999c49903b9a185c9f", "b9402881caa9a39de4d8f509b3a005de", "a9ec498d5bc18743b44e2bc618d3d843", "4bc5d502c65b8855a2880d9ece6d4501", "ba6040ab7ea099186e6548e2011a9343", "702746eac0d8cd9f287bc852b8a30aa7", "17f7cf636b0bf2627616272d737c5646", "4b75292c2bd36e3a0ebe0ee0aafd4f4e", "611e42a99f7745379e0849f076240d6c", "b0b625573a1aba6ae2e886373f684f04", "8eac3ab7195ca47d928fe3f46c178192", "5a7beff5b3ec065d82ece68e33610d07", "4165e47d135cfca44bd8df13525a35e3", "90105795d39d0207ebb6050a66bea257", "e65f222bc4bd595a4a11610d0f962716", "2e5d6ba8a8f555d26566b919f604700f", "7a286ef1419b4a3632fbbbdef781c93e", "08eaaaf863a1a085e44e76c9a1b35997", "d86e99fafabbfcb6c038c54aad46bb04", "8f50af35243ea751f3183269a14a9776", "70d5702aec9db485715242c0a7af9383", "01d596f5376d1d0235bc299d7c509a0c", "41e5dc10c43553fdd79777668443b439", "8969a89c5bd9f85d6a07196a1921ce89", "53791ff2b0d342adf1f1532edb580935", "be3b0edd35a2371fb428fb2ce91e3a5b", "8d3ef23edd48b388e9c2212a38e46ddf", "7af2f72e73e0fa077b8a89e81519b81a", "81a5cdfe4e627f490c120fc2aaaddc43"])
 # not_duxiu = set(["bb9e6cabf31cfd3bccfd31b8b2f47df6", "aa23220c1a49e32e74f1dab76bc189d0", "184506d17749cf5f7f082e18d0846ab0", "69c29f8b0072c83338976c3eff066bf1", "66a27f3a8dcbe1c630e8c4d4ac16ba7f", "a7e9db9c5eaabbc712571f8b87b68c4c", "c2505a96c423e884a9da289a0d879fa1", "e3f7a9e17df8bf08d35a68594556dbd8", "c4d0663e13a1ffdae648102a55c1137d", "93f879397fcdf1b969ea86fae1ebbd48", "4fd067ef5e844a66d0746c6a064871c3", "1a116d0528835584a43e59de0a1c2e84", "da5486647a891dac7187715a6c991f79", "bc6e53eee345f7ebf8ea911a299a71c5", "efcae73b621e1bbba2fd4d6c1a77faaa", "0a9cf570755d6092a05b7ec433e80d49", "1ff374a09da94f421d8bace41f785af8", "e4253a540d0451b0ab154585917ff19a", "c152c446cdd34ee467b6b01128c0f24e", "ec44a581d5620788d42ca7379a231004", "9dc60e1c36862b4cfd25ba6ce72139b1", "475bf5ecafaff8a53b1d4b15a0d6dfe8", "a8b5583f8f70c1914918929a42358929", "1140ae10db63eb8152ab5434bdacf96b", "16e55b4f0d61a2d0225a5255f2c36feb", "08b2efc4e20274d5cffb0dd050f29b39", "ed596a9dcd5abaa751de8a0f59f5eb7c", "7ea89c9f571221b076343311402ab660", "f442a44df2916c4ca78c6837514b5106", "857745a08bce4e0b7ba43bc7a857ac96", "1bacc871d62b533f2545a7dd3d8fbefa", "98d511c0dfde9bf0b38c68ebee5b3d30", "ac68b0fa92befe7ca3794f604698d890", "166822bd94ab29bd0e82d04f6f810c58", "ab16426e9916f8fca42a8121c2efc5b0", "3ddb3e4cd940e70234c73a9321af38b0", "08338843692bf18421399815c740f7d3", "592fd824a5ee13bb94f1a028c29af4fc", "39be5bb7c1b651ae6f0f84435c32207e", "b283496d92fd91b4293c89c2e703814f", "64566678d734c080e76e879f3bda763e", "b694f85a0ccd1a61f2484e242df62ee7", "561fa0c3d31e80f67896351ffd0da5ab", "688af5cae1a66c246d151c3053ef26cd", "f240f7715457644805b82d0ac9f1d499", "f20e35ef1628d1a081449269f836e903", "24081106be74410c12906ba269789c7e", "56ca62d2c34185e19111089623c14325", "83fde1bd58b0de39e96ce040e8dc8880", "695707ab7c55234df2441b547cd80471", "a795657aed126a1791732ab34ee7657e", "ccaddd70b66adb3c0496935dc3e59ce6", "77104d56023c1355469bc0f608504382", "fe0fc0cd7032414347979a5d5f267645", "ed92afa13170a07e2e196de635a76460", "cbce2ac028fc14a1aa27584cc0f11a46", "76c7fc0cf841672f37246e244ebfcf1d", "c0980f89a3ba5143f2379ba1257ea3e9", "9ac6a7e41808ae11f17168dcb27018f3", "730bc2d2905f2f65b018ef4b3198f914", "9244a3d689de635c914b0c8e5cf5485a", "87e5bf48f1ca1ab712ab7d76c033d66d", "ac5ac6c03ac8e1fb7803e4d3b89cbc9e", "8b239c460d9b6c57f40543a931e60bef", "c30b3e1690f5a41fc01e6d8486d3d6df", "23ba0ab6ef7e55d7636eed4c47ad1fde", "10745f8797920902e2d6a0c9cce3a9e7", "99ba977087c457b965393b34b3987f84", "8e131c3fb6626b5ef8da4fad716df06f", "8b8c30d8542876c4e82d934d5713518e", "6d1b6c1f69ed3fac863e6278278f7058", "9a86f5dcf6419f127cbaf93067738fd1", "2cd8afe78f2f5e063e439ebd5ecd7aec", "24e98478eb2b841149fdae82c7b5809a", "1532472a3b7d1695e5c41732bd5e45b4", "28ccb31e96d8dcb3bf5c842ce57a0f0a", "b5c7608c255cc4004f1b003d5135b84d", "a618384cdb63e230eddcc36060e580b2", "deab20b43a533cc5385e4d68f941b40c", "736fb7bdc611adaf6478807673343e0d", "436323026dc72058a8b12b55ddf2ca89", "05cf7f447e7d486aa9f1a4b283aa94d2", "cbf608a87bd943316c6ed127f24d2c6c", "93b5c5744bdeeb64b616b21ff27e1049", "d7acfa1aadd62600b36b2d1b8884f4ed", "5adeadd223594ae091b824fb4f590190", "d27d35bbaa6d923d35462b297d3662b5", "f83430823303a0435423a30fbc37b348", "b502658cb147f9c1a3582d9756832e18", "c1860d97c64254a4546d40e9bd0cabb1", "0d79bff1761d22aafa94111b556f9d9b", "415dfb256f8be3720790b81df88d72bb", "ba3ae3a68ffcc38e87dc295d2f36b08c", "faa02b823458218145e5c53a31233703", "be41e8e32ffcdd9d4391e23c179c63ec", "999fc5eb1429c43c23df35e6082f8986", "d3956b91af2e42350f8eb01af8b62800", "8f0be293c6fb604a3c62783a865e7d1e", "2ddcf1603f45316b56216901230091db", "5f4d7b01da8f0f6eb3f1a8c0e0b98d14", "280814949313518f8a455d31af26c223", "f753c0a6dc006a89fed0ccea4b10039b", "3754077a2b47472adb30aee214eec9a3", "dafe35eca4175e499a255d0894b5e9a8", "a71e44ec8aa6fe9ab50164523a516fb2", "8cf49f03ead1e868433d1065c9976ecd", "d2c8b501076bfa1b6121f34e74103463", "7d0af646b61bf2fa577869bd253202ce", "4bd1a59c91b3d71350c2a8fabb0d27e4", "f3eb331559098ff8d0c13fedbf585948", "b3ea36c841e0f7c6643142d350266c01", "b6987f98e824b363c1b36abd29ca0fdc", "75638f506b6a176a14b5c35abd128da8", "12dfa1d5350eb5e55c469c6e384757b1", "73b598bdde90798beaaff7371baddbc5", "d7d4cc0056c6dace06311e1a47e49993", "91a84037bdb73099e6b7299ea87d72e0", "91e3573af761953ff4b77396b8c81ef3", "614a9061fb2d200666ad96f57a63fcb0", "db3365a4155e59381e4f9c7aeda1cf76", "297e1e00e2446a2ac5b2bbe3173ba826", "35e8a31698beb1319755e2147341abfa", "8624cf34b5b7651386e778ba1fdedb0f", "8a6d4379c84956e91bd815ca7e46830a", "5f6a07ca3f24f5508d4b524aa05c41d8", "2882ff23a2254fe709d9530a91e9122d", "f44e2083b85deefe90cd203f7695bfbc", "efea9ecbb1f55c100b0c8305e21fb7c0", "7bee64bc21a0f529e200b450249cc500", "7f86a0fac4ae0f3c0e09ea3ddb234d6d", "5ff370b4776743fcc1fee3f2342fc494", "72009ae97b78edd41529eb228b3680dc", "c83aea992ae8d992392e645d031eea1f", "005c69d384a0424614d301d512b39440", "e3e9e080975c518ebc775e0187ed8589", "b6076defcdfc9c75cf408c9e324e0aa9", "79cb0f6f0fd2f5492a03e7be9f6a6640", "8cf83414fd3cd6f6c49bae8f19502a9e", "8c04170bc4783c5fd0640301e7c7fc71", "4158d3442d3a7068317b73ff60a9341c", "1d9a8077754eefc295b105fe8abe5a70", "fb31b41b64bea01320b959fa4d0c746c", "1700d069a2e3eb34df67220adfbbff89", "2e76bf01bf988d81f29f3796dc7ab3d6", "635a4d99d876990a213d168f59919cf1", "606c893be82d606d8eb2e0e255e25249", "19c8603036609e1fde1fc2eb8cd87e9c", "28d8c46e95bef1c765483d33c8246558", "97a521d1357973ea943f740e78f76a2f", "5eb61c041867d1734cb64414dd8c5d64", "430d8326a12c3628b55606747498a255", "457dc4069ba1fa9b011770f05858a6f4", "2d94594467e92c31323b859d7c5c1f7c", "b9e704b80ed6fad832c6a0c7bd2f8924", "01b8f0e139f7746d0cf045dfbe556b94", "0e5332d7961311e3c01e28d051f6809c", "df1b3ba2dd67868b5f37207b3cd34963", "d0a8ec57556e3a3209630c2cf19c16d6", "28acee38fee5bbf6acb21f2f8bdc49f2", "cedf1d684302eb0e52950e0acaec515d", "89fa0c5baac0f35dabb84a94644c7fbd", "89f07b1123beaf63944beeab494dcfae", "dcbbd486bc245d5298939b7f5eff0ebb", "92d11adad75f786deb896eecbb65ea1a", "9d74ccd0cb0f9dddd4cf45f1a5058115", "21b3ad9503bbe8823365e03ca17f1499", "a6b6aa75a6f8f3014e6dc04d349a848a", "03e119f079a5cd82fa9da6f021f754d3", "e09c130d90c6fd35201c92c1a2b05f8e", "9792070dc015b2090c1dc25146da693f", "38699a58273ec6bbed5afce7de2d5298", "e3798da199316f56b72ebb29cf749638", "28b3c8b2f317b32eff3db219672609e1", "edc861b8ee1c0e40bb664a82d6a4907e", "fa0f3b027783ad4856557ee58de38abf", "bbf449e43ee69bff26bfc74cd493cd6b", "aaa609ef56bccaedd6b7d16709c4b1df", "28d3d2010ab891332e913f3be513afbe", "0d2e7ab27acb9dbd059ef081137d84ec", "1870d1b047c1326d0b0b5084ad292851", "50692f4666e9d3d4804a4ca33bc2dfe0", "33397d3625adb88f5785124197d87ab2", "8f5a28488998a1e70a08108c37c72ea3", "425effd4994c57e54cafe18a166481dd", "93e920430991ddd6c55566cc5fc705b5", "cc82271183d75dfd3ae5ced1bc051e27", "df97949ac5bb1c1bcd8e9e075d9ab51c", "b5b93c5a92dadba15ebaf7abc7217afc", "4fac4b33413a3209f617381b9fd7114e", "7b153dc6e95b4dea64d1e9e3450c9a91", "36777452f11d53b0fd95bdd47b50baf3", "76afeafe9b8de87f33223e550b58d9a9", "796e5bd39a42a17fad0ac4bd282b9646", "62fdd6d215d939acdf7b4e9bdb0984c2", "febc8ba6eb984ef7ecabf1282b849d03", "80a9f9e9dc3f25a14093d23394b1cb49", "5f3c5de1c11259390a7c58a9c763c9f2", "4a889de49265c240058d799bff4870f2", "2a6ae0456331d7d4772aa08ed655ce95", "4e089b642f6b6dd80ec99d31f28529e3", "048dc583da90a15deff5667ee8a600cd", "d32a3d405fb6e494174ac96426985e70", "50133f82435ce9d07b9fd26985bca17a", "ee612ae615011ffac155d18c7ac61920", "3ec8fa9684e3d902678035e56a49a568", "4fd027e980cdc190bd744b09d6fa86a6", "0d2f09f28bcee277209d311f04434421", "7e2195d67cbeaed26f1a0612496efc28", "530ebebeeaac9858b87c92a1ec8aadf9", "83af60f31a5032311bd0903eb0616be7", "1dbe2ab15d832876053413ac60bb66cb", "1c075d0d71de5af9ce38dd7ad6e6353d", "fd94d2daf8aae47b9f3f095ccb42b8f7", "df8f0034fd66584fa6f4644ec1833f38", "129b8d3af1cc6830aba3d55ce504455a", "d92c3e562fdba7c912127d4c90124411", "3232fd581936fa59709cffd1252c66e7", "413b0c564ca9591876d4707aab593d4d", "a96b1c1162f563a6bcca0df6ff6213fc", "db22cd3070499a569c79b63d31ed4a1b", "bdf36a604ed22d5bb334bf0da329dc54", "f9d9d312f9b292a9277dc736c4938a5c", "0036fe8c1f072a2e346fa30695e3bf26", "38ed83903fac65710c66bce71b17b5e8", "bbdfc485f93addceb08c462eb26df014", "f5ac7b77c09de8c403e4c3a98306ac0e", "8f8df3f0ccbab934ba6f98725612a680", "9a80ba9498dc5f0848bc98dbe0c238ad", "0b23b532366451cd75c86850251bd9cb", "656c0c484ca551fb57565315f477cbe2", "ff92b162861e6e4c435992c339a12b3b", "ed62a8ab1068630298bae44639dbad56", "685ae3895a93a12adbb1529b08b197fb", "84664c1d73d348f806cd5bba336940d9", "90d9e2d058d04c5078d6d2bd07cde79a", "432a22455d5e8e251b57ddb1bbfb2889", "8e368a45d8e2d151e1af4f9acd9a6126", "c377ea08c1ef06ec754ff7fd1845f5e0", "d891f0374aab3c97eef85fdc3c0b4d8e", "938207bdda31a9d5dc1a26a44e5ed59b", "3f05590693051b331a40cb6d6ba4414b", "dc7402e0cadeae49ef2612e1626adf68", "7ac746fe6081f079d111a1fd3d569984", "89f7026654518fd1e5326778843ce6fa", "69f9365896547c60d633202805b6d674", "43a8d0aa7ca07d705c78f05ed5f7e2e2", "e00594fb5eef7966479c77228d0ccbfe", "cce9bae33819e8f620a953f839b3a606", "d36180b9cbe0711a96f8d0c39ae9ae2b", "c1cf08ca3b024c94aa86ea8e047e2b12", "58c030213c114e2117085eec1be6de24", "3c2a552c6d0870a21f7581cd68a23fdf", "3052c72b91882b2f8c9992b119efe90f", "1d1f2587712cc6a66fd4a83c792a4c87", "17a82a01233b5821be85a1f150c62b33", "eda875e862d6fccaff7b82be2e7ec258", "5f68a47cb1d8bc5e661c2c53463abcbd", "9de9c3200566fa4a9a7b5e304353033f", "c591b19bf5f5702a0e58649fd1447600", "289b1a5265a8eb424d84e1ddb3ea64c2", "6e82d8e67939f8cdefeb62ad52dc530f", "60afcf052fd24222415a3b5abf5a71bb", "edbdc69777dc3bcc63f72d3cf431b8ca", "0b673a3900c7262ec38c59d41e044b10", "dd407a3acd4b33b1eead61d4537f1d41", "00d32ac153612e884119f8ff4decb89f", "9bcc0632e6e30b0f0fe5572f56209837", "4e557430821ba75d8f83fe4a5df5c5d3", "ad0818baf12ba5c6ab87f45dc69eea83", "e50d5915590373ff4476f20a70979baa", "3a588afe3cf10a2570e2aea33385236d", "99bf66a7606ddc48fe10c548a7266b95", "cbf1cea7ebd94f8ff5017588e02a09c0", "cc1cb3f140f1fb0aa40e4fca97b84ed3", "8098bc29d050beeb1eaa214769f94d1f", "65c992516924cc0b030b59172129487b", "42b5e9111b2a7b7b7c524ec381e095bd", "dded5d6a245997b2065170a4e2403d22", "f4002196fad1bcf85aa420df83fe4539", "8cba74d1205c0e120d9de713442a426b", "e9cfe4fd5b0ed744c1c175b67908e682", "de270664698292bf11a276b54d242e5d", "5d01a8f86b1a4ed04853311b12935df3", "c994087bb30ec3c2a30e38905176f11d", "1722d4f8a2070130dc258eba29c0a1ad", "c82d962074548f8b6e21fc4848284a91", "8a91cfdad0f1ac911738eb2de5bacd83", "d8a365acecbd3b65f6f63ad517849e88", "0dcd4aaf9e437db2154d4640a8b125f2", "622e4ac0c6005accf60999c5d04128fe", "99651e8a2e5508a1c86e104864cf4154", "878a6347d0a923d369a1a200f982c6f5", "f97b18c6142302b06110752a0b682cac", "3b33c244ac3cd321f1c54139c2d28767", "9309cbc94b3bf39e09b58c5a8fe49c50", "520500817b3f0dba2b22ef9b0d2cfe33", "cbe837b576f1ba36ff906f22f5b93a73", "9879854f2472cedef1a0768fee8d24e6", "a1fff77dcae5eea7606bd558993eef49", "ac1ae76898c8e22840df32160cc848a2", "86ecc0f809de9efb7122b98512cff1c2", "6fa47f6dde0ad1a8fa8146f9377fb12b", "325120b9ee8238192a5fd2d14ad55e7f", "0aa8c45acc40111990d6a83a7659a055", "f67c024e588d7ddbe60090cd2ff3b597", "6a753e4dc7520cc92a498e72faefc9f4", "f58d5f077b724c2bd1d85ba455236898", "a58981868cd43a6271637bef23f6e17a", "dd328cb424cde39b42bb940635d2e27c", "d5446db611efcda2e85eb0cf1b7e090d", "4c35af64398a8a07c83f54388be3a9a4", "361c4674079039958e669ca4708a3be3", "0554b324522e7e8093b2fb7530169431", "e39432e2063e89a7ba9c4f82d785c19c", "8b426ed849467fe35321bbcc99d59a3c", "2d529edf4a96508ebbf8f1a003edfebe", "c88ba2333ee18fd8575759c389849f33", "194439b190af2b293d88302cb15f2c19", "0d35aa16b4a4763f2dc1a1c529732051", "09ee3517bcd6ab14f8f62504e4662d75", "f9d6e6b2a847b899c737f803ec46de42", "40cbd632dcd3d5bbf49af29df7098ec3", "194268e5013106abf39f9d16941106c0", "753c085d024b227a70d14006e34ef082", "51f94e23d610ce8262e578b742ce252b", "426f08d2c8a51ed7cc6a6261e07f6591", "1a679b1b21da40449f844f22f6b77e7a", "98afad418e900e6bc76c59864a48d70c", "2d9695ca62863502a0dbeff0b72e8c22", "8f8540dac4b9e8b2f25cdaaecb713bc8", "473d24d82c2a85527f71332017423cb8", "bea0b59174214fba45952dd9f6a297a8", "0f9c6d30509c6380e58b750ac87ed755", "bde4c568dc69fc7354b0dea1f3919e97", "0c2dc1dd8e1d18694969a6b12521e5fb", "5d265183cb1fe7530e1238cb2e6ef308", "4b990ff694ac73e007f75ae58f1ca1d7", "67638d23268492f0df38ae8904ceadfc", "d5de5ebf8421436c59391d4029abb8fb", "cfd042f11d5762dbcd1381b09f6d39f8", "0f0a4799cfe364e72b5bcefc97e9522a", "38c382eaa1dfc76df7ec9e677a58f827", "c5025dd2c37c63f321612341039455a0", "e2032a8f84752327b9cc5ebb0bddcc6b", "fe349b574858f62e82f5dfc0fec7b78b", "b6b11cbf1c9cebf3523ed8b84448980c", "74eeb7d1651af912bff1a7e68f35818d", "d4a05536f4a91e9becaa7b81e99fa67f", "0ed80334a26de1b616669468808e3da0", "370028bf3cafdd7351683c8d37bf8d6d", "97527efde9d45589ff43ad2ecb614ab6", "5eae1c40d94f3e9a966603dc0d79a6b7", "4e80d453e61305d88943bfe41f81828d", "a3c3cce9e398ccc6ab873fa2f2f7de7f", "deccb24524bc0e6b805f3f37ea17f4e0", "23e67e7696b2e7f708f8c59913447557", "c5bfc0f6f655cc35b0c93bfc0548c1e3", "51b70041338b1295d851eb017e0e12d6", "788b04b6e0d3ac9e66e294c8f795433e", "3f0f44ede463201537a13e44ee15fe91", "fa8304e0ccae4c4711ae9f7e9784c466", "b4c560ae8163daa0c4204da1477476db", "56494e807bc15665e6db12520868e7fa", "60b5aadda17b640135feb88275e2b25a", "01645def7e93ebaa52112d414ac52ad6", "68353553c49eba7c40739b5d4c16363a", "f4420c212f128ba87fe7fcb0df21155f", "70568d0e5248e4e2a0489b3f391397c1", "6a61ceb6f4dc11a3f3ec29742957678d", "2b55deac365be66eed4e3532e58213ac", "a8502975c60d03e04b5e149969b4543b", "70068c9a38b6beddf80fbbf5b8d6b102", "bc180c3e30c7692f10e93e6dfb1d7ee1", "a8c8bf763172e2a69c4c59ad2b941c7c", "5e9a9fcf9e2b8ab22b0d7ec60fd68575", "e52fc6d0f3e656c2210da13b9d2fb655", "fc5483f13afa29d036d83bd5d4030e5a", "576ab30d2bbc1e86f443efac682faacb", "d0abe9156810b66c593fa92e8d021947", "8801101fb05486692d44e9ada8617632", "7f818ceb8030955a148b05237efca01c", "b01f095890f6963960915c2252eeda62", "14ebf27b1c0099f66aa789df9792db02", "48346dc1dbbe30c81e1d0e4e8955a3c3", "3064d5acb4d92219b5268c80b3b58456", "265b77199dba765a127a94e49902864e", "ff0e92024a32debb68de958e0bd88de2", "f5b5cc8cb4a5481661cb89d07c29cde8", "5073ac22ea7c9c9d3b8646b2c4838a77", "a2e91f6f86f5f664a24c320ff4a5adef", "0c397c34a0a5616781148b76aff331c2", "6f4197fef1da6acb1e9c92c16cd5db8c", "dac95b2bd80e731d1ee135d71970ed55", "aa62c4ef9c3be7a06cfc10f58fb09a5d", "ee12b9aa8d65788823e28a24853eadd0", "cd3b735709b7facdc7e803470247a54f", "c87078bbaf1bc097e332f2a35c82e43c", "de5aacf140d4e529f0378174efa05d8d", "f3b5852c0746c990365ae2149f8f868d", "2966195d3b2b7e6624169ceef2a8c21b", "7abbf56256b30946b823387a28bbf64d", "94cac2d83db13ed22f191a2c902a3e43", "41faa1e6f7263059866f5bc707187d7c", "e2fdfc867adb1f30b0273053477ff8a1", "61e7aa642b31a16e56260718571104e3", "434b0f547c4e5614c28c25128cab0442", "ce1e767ca2c2efae2fa4588687af212b", "7eab179829c87f6d92329563227fb7a8", "f5441c49c4953673f48e251207d38849", "ba69777fa3709d583cda14fa9ce814ef", "28d44da79dd9b9466c84dad61bd0280f", "265d62d578b108c374bc84c770eabc23", "947315579f69d2d7721523f75721e449", "f303f858eeee804f170062192a7ff0bf", "827059f40905fc07facb92b4823cbedc", "cf2cafa22981739d5f89d340bc4204cf", "a93a7a1295b8cc32b876d3eba29b435d", "cf017e7e59ff4b1809d0cf41bfbd3eeb", "53a04130c3db2c0b67c99904fdd5ec30", "defd6227a567c9651cc1232df699cde3", "a7539a4a645c670cdaa9de91c8d00782", "bcd5ee994fbc37d4c1adeea688af0e11", "83d9e58336fe6be3f5475b776d61b2b0", "e11a1735bdb1c292eff776b57e572226", "7c38e6fc7aae648c9f15e6bfbbfa3518", "f3e96684f69be7807fb8e48d6ec0142e", "ae761f10869eb081f28c86fb5bda77e0", "ca6d168f2f8c53a141de6c008aaf0776", "785836d67bd92fa9385a3488ede3fc4c", "af289a0854c8239d5ad2e6d50f862c14", "8d5d6843fe75f49be5b9462e1f071681", "441e13341f96a7b01e5437e19764cd59", "2308c6ef75189aeee74c2a17f7004e75", "c452c24095e7cd358833ab888105ede0", "37c16b693ecec7337df1b38297f96142", "fa1439a167e131a6ff33b4787c56709a", "2c15e2b89e0cf1eb95a4bc19d70c0bdb", "282268339e3d54b8fc0aac0a0c1f14ed", "69ddecc42f74136aecba3e1c16337d23", "023e7e5ef361c4bfd0fab514c48e4d2e", "d7cdaad0099cd875aede2989393e884a", "abdeda3513c60f90bd9d6d0a6d3965c3", "c04eb9f9371c30819fb6e002ae263e8e", "c43c6144f6ae83c1aa2add93ae259fe1", "33e1035f640ce085c1c2610eda954dbd", "b064090566a02c883f5dd9bbe78129c4", "65d69f4bfc616971344fb6b66e09280c", "022fdcad5c96519039c1ca61a80e897a", "6be491aa45dab6df27ab0a139806736b", "6bdd08a752191d3f6ad1a09827db9653", "7ff23898700935e8f10a6c070c2412b7", "fcda47227d98e41d039fb69d203eca47", "447b11babc54cd7dfcc883a7544ad9be", "d437bea4a718783c17bbca17d6319f1c", "b74d167bd5ae2e530b67889efd5b8455", "b2a8c5a66506eb120412d937116699fe", "66cd5fb60b09970bc23c7f12f6e7eba1", "4d4ba33143e27c5a235cb5fc07346323", "97e3852a3d823d4dedc26af1db514973", "87774a0bfe29fedee2e2ddba71860622", "fd8294f244eb07817242ee651e180a05", "3e9866089be1c4dc1f3b22092c4da673", "abc7c5bc3aa057717a66d6df49b7f0dc", "07bddc4584dbbd27e3440b1b2807984c", "e4a8effbde0a9233a3fc600644547c53", "5549ca3f1d7c1baa8f93144601425001", "1d966d837a5a6c9a7168fb18505c0df5", "a5ba9e73eac0e0a7c670b76b04494987", "2cbe311ae20930b6730c780234592dbc", "dbd6baf73675b2ce23d1ea7eb01ad206", "7e1e447389e685d4f02599849f83e90b", "4b767c99f1728b96e6fdee60dcda841d", "2d7a3c2a41bf587a12947d5a4d604f4a", "3540074ff2e128110b473362585f1534", "e537dd672173147d1b96ed2dd7a580a3", "bf58d750474cab51c0256ec6e882f1f8", "2b418ec7ad6321e4b4bae8f5eef273f6", "a02cdccf1100b0ae32a07043cefa264f", "f4844c7446e17b737c8f67ab7c1c9d73", "8f8668b60b261a9cade8089d1456b0ef", "72a0063bc409e33d85b5475f8169fb24", "8bce16bea9c1e2bd400cb8e2dfb7152d", "bd09fe3a4a38029762fe209f6a8d3136", "897557346a50ea1be4bb3234a83e97e8", "431ccaf9e449299820dff19fd6243c91", "5404d42326c58d625745ddf248135035", "91b455ad88e5e3fa7123fcc88ba77d76", "388a986453d70cbeb9e26256e3068326", "4190600b3cab74eec65415e2824fcea0", "80af2a2b15926a6fa879af553ef7498a", "dba3b73dd7e595672bca033f88d59f96", "4807eb85235fe852e76e2fa28c91e55b", "706a81d192ca9826cbfccc6ef6519a7c", "42042c795c02f0bd16042b06cd4aa8ed", "5a1681d2b32c11c6979fd8f1aaa3c0fe", "409c65cf0d512ae1d1a525f656b9cd1e", "9dfaa3a69357e43630ca614686ba2696", "ad4e29978011bc1aca7975c921b7e890", "427f192bdcf948adb5447a1457531cc5", "ef9a6283b2aea7bdffee117bd70103db", "039df1873d60852f07e3fe2dc201ed80", "7bacc613a22842409087ec7510d69b12", "927f28e4de2609013d7ce4b5c65d577d", "3dc2fcca3aff04984541a4b62d72100d", "48404f1e44a2042465b5d189f2dab118", "986cb2f034dd2cc6ef278a4e2baf1b92", "960b3d760c6355b112d718e51de68d2e", "cbf8da9ba88b051d431b5cad9f247f16", "bd228dea0cf1f76fdbe414b210204328", "8832012af9c2254e0a40342bdf5bc4ae", "6e9e014b0b28bb53d990d743c019ef8b", "fa9396da42bd00368996f7a0b2fc5bd1", "60430df921b53dcb92be7273f83dd67a", "5e187060d1972c284d2ac6eb0206cf8f", "9b7794a80d82dbbaa33333f1e42cf80f", "d75a85dec3b8788c0856e33076e7db32", "c4345a16d6d070dc375177fbe8fcf5ce", "dc45d9ad63992b95f81bc91a962033b3", "ecd9f3390cc4c7fd948778c80f4c0ef0", "8a0fc1d2850c8984ddd51f7da934a98e", "ce2c5d2ef98a27353af0a715f0a27c92", "efd456dd6b72ca61e1a638b8bc9a000f", "71ad19d1b8a10d99799a7bd6387d1167", "ef9f68d924c53b46470d5a59c5ef309e", "6966f1c1a8df73d334cbba2efb072416", "49fe47ec399e3221953e0c8d34457436", "f2ddc7ce56adaac062b1067f385990a8", "ddbd0c0faebe01325dd5af855f71858e", "0b1130fb1181108040058df59929bdbb", "4640fa261ff65d5eb26d05aafae3633d", "aaae8ea3c322cd539b97cabbb5ffacb8", "abb606601125523fde596448c038b868", "60c8504f768c72941e20b8ffbf3051ec", "81b92c11c55636ab6a9d35cc0c07cd3b", "2744f2141d903fc5e7df709f9351820c", "6478ad0b09b71c49fe2af1bea36f0edc", "4586d316882a0fa6f654008caffe460a", "15c0142bfcd6aedde134d3c9cd3dbc01", "ea5f8cbe49fe21fe9797ee532802f32a", "87929747d1624abdc701995e7490718c", "6029469a4aa1e2726723b3892e2dddaa", "93c021c22496931aed5a4ac681b42c9e", "4b59d016e18eb4a3e51c1574160f960f", "d63b7474edf4a0198a0e27025e71be6a", "4abf9b7a4a13effc28de67634b729560", "910e4feaa1b28fb787d91bee0d1fe9b5", "5725ccc400cdd10c0b2ef95eeb475417", "ed2238e6e27700dd97ccbe40c2001ba8", "19b48c6c25f0537a6dea5738782cd4bb", "4fbde41334a17689f364e048846895df", "f4b515efa85cfa5148f18e6531c7ad55", "5a7fd74b1bb136549a541a2ff317bd82", "be8bc37419d243708fa1c3aea0d0ec90", "800a55e48c9e856b6562a6f6cfc64417", "8dcd6aacf576be9dcc42a1fe49d80330", "a6bc5ab10fd06d8afe159b01b2bd0c11", "a71cef48e471a4241c8a3c10a3474f9c", "8b1bd07b77ecf1f47807db3923d3237e", "1ddd94be8266f5894f6639855c462037", "4496ae33216f24b04018d4b9010e6c07", "a74fdc7cc0bc6c7c47054e46ec902c34", "a74fdc7cc0bc6c7c47054e46ec902c34", "b8393f91cfa41d19eac28c73dd64dd8d", "fa77e3fc2c0cfca7e333e59a2e5077a7", "46dd805e68dbeee98ee7c5c387330426", "324d2f74a76ff86ac3cd0270a036368d", "d8a23702bbd122dc9f111fdb8ce98b95", "307f167c0d49e0f2a6f6c759d05663a4", "eaf1aa995ce9ebe1c80b4843c05e1648", "196410642c46d1770d4013a6a28b5913", "7dbefac6407b55ae38c032380ff116d7", "417e27d92c71788a8bec5e148deb4fbc", "e13d7d1c544ff8d25b0e091a70f87ac0", "2a64179b5428b5bff4cc41414409aea5", "7a40638f340c6d7f6daeab627e758163", "f4aacb199353f8edc7a62dc56822804a", "a4ce6cb190513d9329824ed79a2f55f2", "c1d767d5d376189302d4d2ccabd0b640", "8b0885cd26c9cd011ffd4a7d3fb26587", "bcfeff5abf59778c3ed60eaa6f7dc73a", "253e3ab4e1be2d850297253b34f641cb", "7a13e897f08ccc079762d82485fc2ca7", "d37b67f3144430cb6cb3b515f7a0c573", "dc69198f8e30a18fc749b922a1b8d01e", "ac1cc640a675a525869d64f76c021043", "9527007d81468817687c73c250afffc2", "f8f8c67383e3dfde8d1ab50d1ec70b45", "e5811af40272b9205fa6f47c3085703c", "4f0ddedd766e811678166c8a3200d061", "aba1a285464ebac3f238c6006595ebb6", "72d741a19ca8ad3624624e18e0d14955", "0de43234bbabcdf6a807a0f5fb137551", "90a73db45e6c70455c8c232de47a0b1e", "229be5500fb030f0c2caa3686d1c59b9", "bfea9f81e433a95302c5d678414a1b8e", "1614af09a845b59f3f2a7df4bc9c777d", "f7906bbcc2c6138e775b00bcfebe15d5", "e6aa1eef4303c807aec49640cc9190eb", "78616ffa7454f28f9c2e011ee54f79fc", "45ffbf78947490b3509b94509063aef3", "cbd01506878899734ebba3e0b55f7f0b", "6e760148670fa5e2b9345ddc6410039b", "64410bc70992b2306283ab3195831c02", "0cf1890d9e752316ed849bee65de0083", "92679e326eebd078aeb398fd3663f30b", "3feab863e0b4fc40dec42a6dd5115ba6", "75c5a1a27687f7102cdf1a55b142d0c9", "5573a602065fb28bea84763f5dbc2090", "fe8d9ef0ec50990dac6c773509e3b945", "0bdc03e7ad971b94f5968970fdff332f", "3b1c832ea867b7855bc06469da1f533d", "35194d052cf9a4db9ab424f9351333e1", "913d5b4829ae43d857badf20c65d34ea", "797d0fed2aaea4076d0806a3577fe2dd", "ebad3116bd9c2b6b7aa827018a23e3d4", "1d6a51f2b7a25cd05297e837ea450051", "6a4376311cb7ffafd980d1d84c85f2b7", "fc4d5fef644ac465cb7762744fc05dd3", "6f7980f236103b433c35fdb214905e31"])
 
 HATHI_UPLOAD_INDEX = {}
-with open(os.path.dirname(os.path.realpath(__file__)) + '/page/hathi_upload_index.txt', 'r') as file_handle:
+with open(os.path.dirname(os.path.realpath(__file__)) + "/page/hathi_upload_index.txt", "r") as file_handle:
     for line in file_handle:
         line = line.strip()
-        if line == '':
+        if line == "":
             continue
-        if '_' in line:
-            basename, hathi_id = line.rsplit('_', 1)
-            hathi_id_prefix = hathi_id.split('.', 1)[0]
+        if "_" in line:
+            basename, hathi_id = line.rsplit("_", 1)
+            hathi_id_prefix = hathi_id.split(".", 1)[0]
             HATHI_UPLOAD_INDEX[f"{line}.pdf".encode()] = hathi_id
             HATHI_UPLOAD_INDEX[f"{basename}.pdf".encode()] = hathi_id
             HATHI_UPLOAD_INDEX[f"{basename}_{hathi_id_prefix}.pdf".encode()] = hathi_id
         else:
-            hathi_id_prefix = line.split('.', 1)[0]
+            hathi_id_prefix = line.split(".", 1)[0]
             HATHI_UPLOAD_INDEX[f"{line}.pdf".encode()] = line
             HATHI_UPLOAD_INDEX[f"{hathi_id_prefix}.pdf".encode()] = line
-

@@ -1,4 +1,5 @@
 """Type definitions for views.py"""
+
 from typing_extensions import ReadOnly
 from typing import TypedDict, Literal, Any
 
@@ -16,7 +17,7 @@ class FileProblem(TypedDict):
     better_aarecord_id: str
 
 
-IpfsInfo = TypedDict('IpfsInfo', {'ipfs_cid': str, 'from': str}) # must use procedural syntax since "from" is a keyword
+IpfsInfo = TypedDict("IpfsInfo", {"ipfs_cid": str, "from": str})  # must use procedural syntax since "from" is a keyword
 
 
 # ============================================================================
@@ -89,18 +90,22 @@ class FileUnifiedData(TypedDict, total=False):
 class Zlib3RecordMetadata(TypedDict):
     zlibrary_id: str
 
+
 class Zlib3RecordData(TypedDict):
     aacid: str
     metadata: Zlib3RecordMetadata
+
 
 class Zlib3FileMetadata(TypedDict):
     md5: str
     filesize: int
 
+
 class Zlib3FileData(TypedDict):
     aacid: str
     data_folder: str
     metadata: Zlib3FileMetadata
+
 
 class Zlib3Row(TypedDict, total=False):
     requested_func: str
@@ -117,6 +122,7 @@ class Zlib3Row(TypedDict, total=False):
 # ============================================================================
 class BaseBookDict(TypedDict, total=False):
     """Base TypedDict for all book dicts"""
+
     md5: str
     requested_func: str
     requested_key: str
@@ -151,6 +157,7 @@ class ZlibBookDict(BaseBookDict, total=False):
 
 class AnnaBookInfoResponse(TypedDict):
     """Response object within annabookinfo"""
+
     ipfs_cid: str
     ipfs_cid_blake2b: str
     storage: str
@@ -160,6 +167,7 @@ class AnnaBookInfoResponse(TypedDict):
 
 class AnnaBookInfo(TypedDict):
     """AnnaBookInfo structure for zlib3 books"""
+
     errors: list[str]
     response: AnnaBookInfoResponse
 
@@ -235,17 +243,20 @@ class IaRecordDict(BaseBookDict, total=False):
 # ============================================================================
 class OlJsonWorkRef(TypedDict):
     """Reference to an OL work in the JSON"""
+
     key: str
 
 
 class OlJsonAuthorRef(TypedDict):
     """Reference to an OL author in the JSON"""
+
     key: str
     author: dict[str, str]
 
 
 class OlJsonCreated(TypedDict):
     """Created timestamp in OL JSON"""
+
     type: str
     value: str
 
@@ -254,8 +265,10 @@ class OlJsonLink(TypedDict):
     url: str
     title: str
 
+
 class OlJsonFull(TypedDict, total=False):
     """Full Open Library JSON structure"""
+
     works: list[OlJsonWorkRef]
     authors: list[OlJsonAuthorRef]
     subjects: list[str]
@@ -489,6 +502,7 @@ class IsbndbBookJson(TypedDict):
 
 class IsbndbInnerDict(TypedDict, total=False):
     """Processed ISBNdb book data"""
+
     json: IsbndbBookJson
     language_codes: list[str]
     edition_varia_normalized: str
@@ -510,10 +524,12 @@ class IsbndbDict(BaseBookDict, total=False):
     isbndb_books: list[IsbndbBookJson]
     isbndb_inner: list[IsbndbInnerDict]
 
+
 class MysqlIsbndbIsbns(TypedDict):
     isbn13: str
     isbn10: str
     json: Any
+
 
 # ============================================================================
 # SciHub types
@@ -567,6 +583,7 @@ class OclcDict(BaseBookDict, total=False):
 class AacOclcLibraryBookDict(BaseBookDict, total=False):
     oclc_library: str
     aac_record: "AacRecord"
+
 
 # ============================================================================
 # Language detection response
@@ -678,7 +695,8 @@ class AacUploadBookDictRaw(TypedDict):
     md5: str
     records: list["AacRecord"]
     files: list["AacRecord"]
-    
+
+
 class AacUploadBookDict(BaseBookDict, total=False):
     md5: str
     aa_upload_derived: AaUploadDerived
@@ -847,6 +865,7 @@ class AacCzechOo42hcksBookDict(BaseBookDict):
 # ============================================================================
 class AacSerializedFile(TypedDict):
     """Serialized file within an AAC record"""
+
     filename: str
     data_base64: str
     aa_derived_deserialized_gbk: str
@@ -854,6 +873,7 @@ class AacSerializedFile(TypedDict):
 
 class AacIniValueEntry(TypedDict):
     """Entry in aa_derived_ini_values"""
+
     aacid: str
     filename: str
     key: str
@@ -862,6 +882,7 @@ class AacIniValueEntry(TypedDict):
 
 class AacDuxiuRecord(TypedDict, total=False):
     """Duxiu-specific record structure"""
+
     serialized_files: list[AacSerializedFile]
     aa_derived_ini_values: dict[str, list[AacIniValueEntry]]
     aa_derived_duxiu_ssid: str
@@ -875,6 +896,7 @@ class AacDuxiuRecord(TypedDict, total=False):
 
 class AacRecordMetadata(TypedDict, total=False):
     """Metadata within an AAC record"""
+
     record: AacDuxiuRecord
     ia_id: str
     metadata_json: dict[str, str | int | list[str]]
@@ -896,6 +918,7 @@ class AacRecordMetadata(TypedDict, total=False):
 
 class AacInnerRecord(TypedDict, total=False):
     """Inner AAC structure loaded from JSON"""
+
     aacid: str
     data_folder: str
     metadata: AacRecordMetadata
@@ -903,6 +926,7 @@ class AacInnerRecord(TypedDict, total=False):
 
 class AacRecord(TypedDict, total=False):
     """Generic AAC record structure"""
+
     aacid: str
     data_folder: str
     metadata: AacRecordMetadata
@@ -919,281 +943,337 @@ class AacRecord(TypedDict, total=False):
 # Source record types - union of all book dict types
 # ============================================================================
 BookDict = (
-    ZlibBookDict | AacZlib3BookDict | IaRecordDict | OlBookDict |
-    LgrsBookDict | LgliFileDict | IsbndbDict | ScihubDoiDict |
-    OclcDict | AacOclcLibraryBookDict | DuxiuDict | AacUploadBookDict |
-    AacMagzdbBookDict | AacNexusstcBookDict | AacEdsebkBookDict |
-    AacCerlalcBookDict | AacGbooksBookDict | AacGoodreadsBookDict |
-    AacIsbngrpBookDict | AacLibbyBookDict | AacRgbBookDict |
-    AacTrantorBookDict | AacAiritibooksBookDict | AacBloomsburyBookDict |
-    AacChineseArchitectureBookDict | AacHentaiBookDict | AacKulturpassBookDict |
-    AacHathiBookDict | AacHuawenLibraryBookDict | AacPtpressBookDict |
-    AacSciencereadingBookDict | AacShukuiBookDict | AacSklibBookDict |
-    AacTwlibraryBookDict | AacWanfangBookDict | AacZjjdBookDict |
-    AacMotwBookDict | AacCzechOo42hcksBookDict
+    ZlibBookDict
+    | AacZlib3BookDict
+    | IaRecordDict
+    | OlBookDict
+    | LgrsBookDict
+    | LgliFileDict
+    | IsbndbDict
+    | ScihubDoiDict
+    | OclcDict
+    | AacOclcLibraryBookDict
+    | DuxiuDict
+    | AacUploadBookDict
+    | AacMagzdbBookDict
+    | AacNexusstcBookDict
+    | AacEdsebkBookDict
+    | AacCerlalcBookDict
+    | AacGbooksBookDict
+    | AacGoodreadsBookDict
+    | AacIsbngrpBookDict
+    | AacLibbyBookDict
+    | AacRgbBookDict
+    | AacTrantorBookDict
+    | AacAiritibooksBookDict
+    | AacBloomsburyBookDict
+    | AacChineseArchitectureBookDict
+    | AacHentaiBookDict
+    | AacKulturpassBookDict
+    | AacHathiBookDict
+    | AacHuawenLibraryBookDict
+    | AacPtpressBookDict
+    | AacSciencereadingBookDict
+    | AacShukuiBookDict
+    | AacSklibBookDict
+    | AacTwlibraryBookDict
+    | AacWanfangBookDict
+    | AacZjjdBookDict
+    | AacMotwBookDict
+    | AacCzechOo42hcksBookDict
 )
 
 
 # Discriminated union source record wrappers
 class SourceRecordLgrsnf(TypedDict):
-    source_type: Literal['lgrsnf_book']
+    source_type: Literal["lgrsnf_book"]
     source_record: LgrsBookDict
     source_why: str
 
 
 class SourceRecordLgrsfic(TypedDict):
-    source_type: Literal['lgrsfic_book']
+    source_type: Literal["lgrsfic_book"]
     source_record: LgrsBookDict
     source_why: str
 
 
 class SourceRecordLgli(TypedDict):
-    source_type: Literal['lgli_file']
+    source_type: Literal["lgli_file"]
     source_record: LgliFileDict
     source_why: str
 
 
 class SourceRecordZlib(TypedDict):
-    source_type: Literal['zlib_book']
+    source_type: Literal["zlib_book"]
     source_record: ZlibBookDict
     source_why: str
 
 
 class SourceRecordAacZlib3(TypedDict):
-    source_type: Literal['aac_zlib3_book']
+    source_type: Literal["aac_zlib3_book"]
     source_record: AacZlib3BookDict
     source_why: str
 
 
 class SourceRecordIa(TypedDict):
-    source_type: Literal['ia_record']
+    source_type: Literal["ia_record"]
     source_record: IaRecordDict
     source_why: str
+
 
 class SourceRecordIaMetaOnly(TypedDict):
-    source_type: Literal['ia_records_meta_only']
+    source_type: Literal["ia_records_meta_only"]
     source_record: IaRecordDict
     source_why: str
 
+
 class SourceRecordIsbndb(TypedDict):
-    source_type: Literal['isbndb']
+    source_type: Literal["isbndb"]
     source_record: IsbndbDict
     source_why: str
 
 
 class SourceRecordOl(TypedDict):
-    source_type: Literal['ol', 'ol_book_dicts_primary_linked']
+    source_type: Literal["ol", "ol_book_dicts_primary_linked"]
     source_record: OlBookDict
     source_why: str
 
 
 class SourceRecordScihubDoi(TypedDict):
-    source_type: Literal['scihub_doi']
+    source_type: Literal["scihub_doi"]
     source_record: ScihubDoiDict
     source_why: str
 
 
 class SourceRecordOclc(TypedDict):
-    source_type: Literal['oclc']
+    source_type: Literal["oclc"]
     source_record: OclcDict
     source_why: str
 
 
 class SourceRecordDuxiu(TypedDict):
-    source_type: Literal['duxiu', 'duxius_nontransitive_meta_only']
+    source_type: Literal["duxiu", "duxius_nontransitive_meta_only"]
     source_record: DuxiuDict
     source_why: str
 
 
 class SourceRecordAacUpload(TypedDict):
-    source_type: Literal['aac_upload']
+    source_type: Literal["aac_upload"]
     source_record: AacUploadBookDict
     source_why: str
 
 
 class SourceRecordAacMagzdb(TypedDict):
-    source_type: Literal['aac_magzdb']
+    source_type: Literal["aac_magzdb"]
     source_record: AacMagzdbBookDict
     source_why: str
 
 
 class SourceRecordAacNexusstc(TypedDict):
-    source_type: Literal['aac_nexusstc']
+    source_type: Literal["aac_nexusstc"]
     source_record: AacNexusstcBookDict
     source_why: str
 
 
 class SourceRecordAacEdsebk(TypedDict):
-    source_type: Literal['aac_edsebk']
+    source_type: Literal["aac_edsebk"]
     source_record: AacEdsebkBookDict
     source_why: str
 
 
 class SourceRecordAacCerlalc(TypedDict):
-    source_type: Literal['aac_cerlalc']
+    source_type: Literal["aac_cerlalc"]
     source_record: AacCerlalcBookDict
     source_why: str
 
 
 class SourceRecordAacGbooks(TypedDict):
-    source_type: Literal['aac_gbooks']
+    source_type: Literal["aac_gbooks"]
     source_record: AacGbooksBookDict
     source_why: str
 
 
 class SourceRecordAacGoodreads(TypedDict):
-    source_type: Literal['aac_goodreads']
+    source_type: Literal["aac_goodreads"]
     source_record: AacGoodreadsBookDict
     source_why: str
 
 
 class SourceRecordAacIsbngrp(TypedDict):
-    source_type: Literal['aac_isbngrp']
+    source_type: Literal["aac_isbngrp"]
     source_record: AacIsbngrpBookDict
     source_why: str
 
 
 class SourceRecordAacLibby(TypedDict):
-    source_type: Literal['aac_libby']
+    source_type: Literal["aac_libby"]
     source_record: AacLibbyBookDict
     source_why: str
 
 
 class SourceRecordAacRgb(TypedDict):
-    source_type: Literal['aac_rgb']
+    source_type: Literal["aac_rgb"]
     source_record: AacRgbBookDict
     source_why: str
 
 
 class SourceRecordAacTrantor(TypedDict):
-    source_type: Literal['aac_trantor']
+    source_type: Literal["aac_trantor"]
     source_record: AacTrantorBookDict
     source_why: str
 
 
 class SourceRecordAacAiritibooks(TypedDict):
-    source_type: Literal['aac_airitibooks']
+    source_type: Literal["aac_airitibooks"]
     source_record: AacAiritibooksBookDict
     source_why: str
 
 
 class SourceRecordAacBloomsbury(TypedDict):
-    source_type: Literal['aac_bloomsbury']
+    source_type: Literal["aac_bloomsbury"]
     source_record: AacBloomsburyBookDict
     source_why: str
 
 
 class SourceRecordAacChineseArchitecture(TypedDict):
-    source_type: Literal['aac_chinese_architecture']
+    source_type: Literal["aac_chinese_architecture"]
     source_record: AacChineseArchitectureBookDict
     source_why: str
 
 
 class SourceRecordAacHentai(TypedDict):
-    source_type: Literal['aac_hentai']
+    source_type: Literal["aac_hentai"]
     source_record: AacHentaiBookDict
     source_why: str
 
 
 class SourceRecordAacKulturpass(TypedDict):
-    source_type: Literal['aac_kulturpass']
+    source_type: Literal["aac_kulturpass"]
     source_record: AacKulturpassBookDict
     source_why: str
 
 
 class SourceRecordAacHathi(TypedDict):
-    source_type: Literal['aac_hathi']
+    source_type: Literal["aac_hathi"]
     source_record: AacHathiBookDict
     source_why: str
 
 
 class SourceRecordAacHuawenLibrary(TypedDict):
-    source_type: Literal['aac_huawen_library']
+    source_type: Literal["aac_huawen_library"]
     source_record: AacHuawenLibraryBookDict
     source_why: str
 
 
 class SourceRecordAacPtpress(TypedDict):
-    source_type: Literal['aac_ptpress']
+    source_type: Literal["aac_ptpress"]
     source_record: AacPtpressBookDict
     source_why: str
 
 
 class SourceRecordAacSciencereading(TypedDict):
-    source_type: Literal['aac_sciencereading']
+    source_type: Literal["aac_sciencereading"]
     source_record: AacSciencereadingBookDict
     source_why: str
 
 
 class SourceRecordAacShukui(TypedDict):
-    source_type: Literal['aac_shukui']
+    source_type: Literal["aac_shukui"]
     source_record: AacShukuiBookDict
     source_why: str
 
 
 class SourceRecordAacSklib(TypedDict):
-    source_type: Literal['aac_sklib']
+    source_type: Literal["aac_sklib"]
     source_record: AacSklibBookDict
     source_why: str
 
 
 class SourceRecordAacTwlibrary(TypedDict):
-    source_type: Literal['aac_twlibrary']
+    source_type: Literal["aac_twlibrary"]
     source_record: AacTwlibraryBookDict
     source_why: str
 
 
 class SourceRecordAacWanfang(TypedDict):
-    source_type: Literal['aac_wanfang']
+    source_type: Literal["aac_wanfang"]
     source_record: AacWanfangBookDict
     source_why: str
 
 
 class SourceRecordAacZjjd(TypedDict):
-    source_type: Literal['aac_zjjd']
+    source_type: Literal["aac_zjjd"]
     source_record: AacZjjdBookDict
     source_why: str
 
 
 class SourceRecordAacOclcLibrary(TypedDict):
-    source_type: Literal['aac_oclc_library']
+    source_type: Literal["aac_oclc_library"]
     source_record: AacOclcLibraryBookDict
     source_why: str
 
 
 class SourceRecordAacMotw(TypedDict):
-    source_type: Literal['aac_motw']
+    source_type: Literal["aac_motw"]
     source_record: AacMotwBookDict
     source_why: str
 
 
 class SourceRecordAacCzechOo42hcks(TypedDict):
-    source_type: Literal['aac_czech_oo42hcks']
+    source_type: Literal["aac_czech_oo42hcks"]
     source_record: AacCzechOo42hcksBookDict
     source_why: str
 
 
 # Union of all source record wrappers (discriminated union)
 SourceRecordWrapper = (
-    SourceRecordLgrsnf | SourceRecordLgrsfic | SourceRecordLgli |
-    SourceRecordZlib | SourceRecordAacZlib3 | SourceRecordIa | SourceRecordIaMetaOnly |
-    SourceRecordIsbndb | SourceRecordOl | SourceRecordScihubDoi |
-    SourceRecordOclc | SourceRecordDuxiu | SourceRecordAacUpload |
-    SourceRecordAacMagzdb | SourceRecordAacNexusstc | SourceRecordAacEdsebk |
-    SourceRecordAacCerlalc | SourceRecordAacGbooks | SourceRecordAacGoodreads |
-    SourceRecordAacIsbngrp | SourceRecordAacLibby | SourceRecordAacRgb |
-    SourceRecordAacTrantor | SourceRecordAacAiritibooks | SourceRecordAacBloomsbury |
-    SourceRecordAacChineseArchitecture | SourceRecordAacHentai | SourceRecordAacKulturpass |
-    SourceRecordAacHathi | SourceRecordAacHuawenLibrary | SourceRecordAacPtpress |
-    SourceRecordAacSciencereading | SourceRecordAacShukui | SourceRecordAacSklib |
-    SourceRecordAacTwlibrary | SourceRecordAacWanfang | SourceRecordAacZjjd |
-    SourceRecordAacOclcLibrary | SourceRecordAacMotw | SourceRecordAacCzechOo42hcks
+    SourceRecordLgrsnf
+    | SourceRecordLgrsfic
+    | SourceRecordLgli
+    | SourceRecordZlib
+    | SourceRecordAacZlib3
+    | SourceRecordIa
+    | SourceRecordIaMetaOnly
+    | SourceRecordIsbndb
+    | SourceRecordOl
+    | SourceRecordScihubDoi
+    | SourceRecordOclc
+    | SourceRecordDuxiu
+    | SourceRecordAacUpload
+    | SourceRecordAacMagzdb
+    | SourceRecordAacNexusstc
+    | SourceRecordAacEdsebk
+    | SourceRecordAacCerlalc
+    | SourceRecordAacGbooks
+    | SourceRecordAacGoodreads
+    | SourceRecordAacIsbngrp
+    | SourceRecordAacLibby
+    | SourceRecordAacRgb
+    | SourceRecordAacTrantor
+    | SourceRecordAacAiritibooks
+    | SourceRecordAacBloomsbury
+    | SourceRecordAacChineseArchitecture
+    | SourceRecordAacHentai
+    | SourceRecordAacKulturpass
+    | SourceRecordAacHathi
+    | SourceRecordAacHuawenLibrary
+    | SourceRecordAacPtpress
+    | SourceRecordAacSciencereading
+    | SourceRecordAacShukui
+    | SourceRecordAacSklib
+    | SourceRecordAacTwlibrary
+    | SourceRecordAacWanfang
+    | SourceRecordAacZjjd
+    | SourceRecordAacOclcLibrary
+    | SourceRecordAacMotw
+    | SourceRecordAacCzechOo42hcks
 )
 
 
 # Simple source record wrapper for runtime construction (avoids pyrefly issues)
 class SourceRecordWrapperSimple(TypedDict, total=False):
     """Simple source record wrapper for runtime construction"""
+
     source_type: str
     source_record: BaseBookDict
     source_why: str
@@ -1230,6 +1310,7 @@ class SearchOnlyFields(TypedDict, total=False):
 # ============================================================================
 class Aarecord(TypedDict, total=False):
     """Main record structure returned from get_aarecords_*"""
+
     id: str
     file_unified_data: FileUnifiedData
     source_records: list[Any]  # SourceRecordWrapper or runtime-constructed dicts
@@ -1245,6 +1326,8 @@ class Aarecord(TypedDict, total=False):
 
 
 type TriStr = tuple[str, str, str]
+
+
 class TopBox(TypedDict):
     meta_information: list[str]
     cover_missing_hue_deg: int
@@ -1257,6 +1340,8 @@ class TopBox(TypedDict):
     author: str
     freeform_fields: list[tuple[str, str]]
     filepath_from_codes_parts: list[tuple[str, str]]
+
+
 class TableRow(TypedDict):
     title: str
     author: str
@@ -1276,13 +1361,17 @@ class TableRow(TypedDict):
     edition_varia_additional: list[str]
     extension_additional: list[str]
     year_additional: list[str]
+
+
 class ScidbInfo(TypedDict):
-    priority: Literal[1,2,3]
+    priority: Literal[1, 2, 3]
     doi: str
     path_info: dict[str, int | str] | None
     scihub_link: str | None
     ipfs_url: str | None
     nexusstc_id: str | None
+
+
 # ============================================================================
 # Aarecord Additional - fields added by add_additional_to_aarecord
 # ============================================================================
@@ -1291,6 +1380,7 @@ class TorrentPath(TypedDict):
     torrent_path: str
     file_level1: str
     file_level2: str
+
 
 class AarecordAdditional(TypedDict, total=False):
     filename: str
@@ -1318,17 +1408,22 @@ class AarecordAdditional(TypedDict, total=False):
     original_filename_additional: list[str]
     filename_without_annas_archive: str
 
+
 class KV(TypedDict):
     key: str
     value: str | tuple[str, ...]
 
+
 class AarecordWithAdditional(Aarecord, total=False):
     """Aarecord with additional display fields"""
+
     additional: AarecordAdditional
     _score: float
 
+
 class EsHit(TypedDict, total=False):
     """Single hit in ES search results"""
+
     _index: str
     _id: str
     _score: float
@@ -1341,6 +1436,7 @@ EsHitSource = Aarecord
 
 class EsHits(TypedDict, total=False):
     """Hits container in ES search results"""
+
     total: "HitsTotalObj"
     max_score: float | None
     hits: list[EsHit]
@@ -1348,12 +1444,14 @@ class EsHits(TypedDict, total=False):
 
 class EsAggBucket(TypedDict):
     """Aggregation bucket"""
+
     key: str
     doc_count: int
 
 
 class EsAggregation(TypedDict):
     """Aggregation result"""
+
     doc_count_error_upper_bound: int
     sum_other_doc_count: int
     buckets: list[EsAggBucket]
@@ -1361,6 +1459,7 @@ class EsAggregation(TypedDict):
 
 class EsSearchResponse(TypedDict, total=False):
     """Single ES search response"""
+
     took: int
     timed_out: bool
     _shards: dict[str, int]
@@ -1371,6 +1470,7 @@ class EsSearchResponse(TypedDict, total=False):
 
 class EsMsearchResponse(TypedDict):
     """ES msearch response containing multiple responses"""
+
     responses: list[EsSearchResponse]
 
 
@@ -1385,16 +1485,19 @@ FilterValues = dict[str, list[str]]
 # ============================================================================
 class EsTermsFilter(TypedDict):
     """Terms filter for ES query"""
+
     terms: dict[str, list[str]]
 
 
 class EsBoolMustNot(TypedDict):
     """Bool must_not filter"""
+
     must_not: EsTermsFilter
 
 
 class EsBoolFilter(TypedDict):
     """Bool filter wrapper"""
+
     bool: EsBoolMustNot
 
 
@@ -1485,10 +1588,7 @@ class InnerSourceRecordIa(TypedDict):
 
 
 # Union of all inner source record types
-InnerSourceRecord = (
-    InnerSourceRecordLgrs | InnerSourceRecordLgli | InnerSourceRecordZlib |
-    InnerSourceRecordAacZlib3 | InnerSourceRecordIa
-)
+InnerSourceRecord = InnerSourceRecordLgrs | InnerSourceRecordLgli | InnerSourceRecordZlib | InnerSourceRecordAacZlib3 | InnerSourceRecordIa
 
 
 # ============================================================================
@@ -1496,6 +1596,7 @@ InnerSourceRecord = (
 # ============================================================================
 class SearchAggregationBucket(TypedDict):
     """Individual bucket in search aggregations"""
+
     key: str
     label: str
     doc_count: int
@@ -1505,6 +1606,7 @@ class SearchAggregationBucket(TypedDict):
 
 class SearchAggregations(TypedDict, total=False):
     """Aggregations returned from search"""
+
     search_most_likely_language_code: list[SearchAggregationBucket]
     search_content_type: list[SearchAggregationBucket]
     search_extension: list[SearchAggregationBucket]
@@ -1514,6 +1616,7 @@ class SearchAggregations(TypedDict, total=False):
 
 class EsStatsEntry(TypedDict, total=False):
     """Entry in es_stats list"""
+
     name: str
     took: int | float | None
     timed_out: bool | None
@@ -1522,6 +1625,7 @@ class EsStatsEntry(TypedDict, total=False):
 
 class HitsTotalObj(TypedDict):
     """Elasticsearch hits total object"""
+
     value: int
     relation: str
 
@@ -1532,6 +1636,7 @@ SpecificSearchFieldsMapping = dict[str, str]
 
 class SearchDict(TypedDict, total=False):
     """Return type for the search() function"""
+
     search_aarecords: list["AarecordWithAdditional"]
     additional_search_aarecords: list["AarecordWithAdditional"]
     max_search_aarecords_reached: bool

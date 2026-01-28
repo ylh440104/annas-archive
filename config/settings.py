@@ -25,8 +25,8 @@ FAST_PARTNER_SERVER1_IP = os.getenv("FAST_PARTNER_SERVER1_IP", None)
 X_AA_SECRET = os.getenv("X_AA_SECRET", None)
 X_AA_SECRET_CF = os.getenv("X_AA_SECRET_CF", None)
 AA_EMAIL = os.getenv("AA_EMAIL", "")
-VALID_OTHER_DOMAINS = os.getenv("VALID_OTHER_DOMAINS", "annas-archive.li,annas-archive.pm,annas-archive.in").split(',')
-KNOWN_MIRROR_KEYS = os.getenv("KNOWN_MIRROR_KEYS", "").split(',')
+VALID_OTHER_DOMAINS = os.getenv("VALID_OTHER_DOMAINS", "annas-archive.li,annas-archive.pm,annas-archive.in").split(",")
+KNOWN_MIRROR_KEYS = os.getenv("KNOWN_MIRROR_KEYS", "").split(",")
 KNOWN_MIRROR_DOMAIN = os.getenv("KNOWN_MIRROR_DOMAIN", None)
 PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", 20))
 
@@ -56,8 +56,8 @@ ELASTICSEARCHAUX_HOST = os.getenv("ELASTICSEARCHAUX_HOST", "http://elasticsearch
 #     MAIL_PORT = 587
 #     MAIL_USE_TLS = True
 
-SLOW_DATA_IMPORTS = str(os.getenv("SLOW_DATA_IMPORTS", "")).lower() in ["1","true"]
-AACID_SMALL_DATA_IMPORTS = str(os.getenv("AACID_SMALL_DATA_IMPORTS", "")).lower() in ["1","true"]
+SLOW_DATA_IMPORTS = str(os.getenv("SLOW_DATA_IMPORTS", "")).lower() in ["1", "true"]
+AACID_SMALL_DATA_IMPORTS = str(os.getenv("AACID_SMALL_DATA_IMPORTS", "")).lower() in ["1", "true"]
 
-FLASK_DEBUG = str(os.getenv("FLASK_DEBUG", "")).lower() in ["1","true"]
+FLASK_DEBUG = str(os.getenv("FLASK_DEBUG", "")).lower() in ["1", "true"]
 DEBUG_TB_INTERCEPT_REDIRECTS = False

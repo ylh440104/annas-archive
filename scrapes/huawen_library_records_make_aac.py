@@ -7,17 +7,20 @@ from collections import OrderedDict
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT000000Z")
 output_filename = f"annas_archive_meta__aacid__huawen_library_records__{timestamp}--{timestamp}.jsonl"
 
+
 def process_record(record):
     uuid = shortuuid.uuid()
     return {
         "aacid": f"aacid__huawen_library_records__{timestamp}__{uuid}",
         "metadata": record,
     }
-with open(output_filename, 'wb') as outfile:
+
+
+with open(output_filename, "wb") as outfile:
     rows_by_id = {}
     ids_without_filename = set()
-    with open('huawen_library/metadata.txt', 'r') as input_file_handle:
-        for index, row_arr in enumerate(csv.reader(input_file_handle, dialect='excel-tab')):
+    with open("huawen_library/metadata.txt", "r") as input_file_handle:
+        for index, row_arr in enumerate(csv.reader(input_file_handle, dialect="excel-tab")):
             if index == 0:
                 continue
             row = {
@@ -37,12 +40,12 @@ with open(output_filename, 'wb') as outfile:
                 "type": row_arr[13],
                 "url": row_arr[14],
             }
-            rows_by_id[row['id']] = row
-            ids_without_filename.add(row['id'])
+            rows_by_id[row["id"]] = row
+            ids_without_filename.add(row["id"])
 
-    with open('huawen_library/filename_id.csv', 'rb') as filename_file_handle:
+    with open("huawen_library/filename_id.csv", "rb") as filename_file_handle:
         # We ignore the title (which have the unicode issues), so this way of decoding is fine.
-        for index, row_arr in enumerate(csv.reader([line.decode('utf8', 'backslashreplace') for line in filename_file_handle])):
+        for index, row_arr in enumerate(csv.reader([line.decode("utf8", "backslashreplace") for line in filename_file_handle])):
             if index == 0:
                 continue
 
@@ -54,7 +57,7 @@ with open(output_filename, 'wb') as outfile:
             ids_without_filename.discard(row_arr[1])
 
     print(f"{len(ids_without_filename)=}")
-    
+
     for row_index, row_id in enumerate(ids_without_filename):
         row = {
             "filename": f"no_matching_filename_{row_index}",

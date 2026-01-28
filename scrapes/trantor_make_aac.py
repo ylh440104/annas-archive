@@ -6,8 +6,8 @@ import datetime
 
 timestamp = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
 
-with open(f"annas_archive_meta__aacid__trantor_records__{timestamp}--{timestamp}.jsonl", 'wb') as output_file_handle:
-    with open('TrantorBooks.jsonl', 'r') as input_file_handle:
+with open(f"annas_archive_meta__aacid__trantor_records__{timestamp}--{timestamp}.jsonl", "wb") as output_file_handle:
+    with open("TrantorBooks.jsonl", "r") as input_file_handle:
         for line in input_file_handle.readlines():
             metadata = orjson.loads(line)
             uuid = shortuuid.uuid()

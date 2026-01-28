@@ -16,57 +16,56 @@ import tarfile
 from struct import unpack
 
 import qbittorrentapi
-import bencodepy 
+import bencodepy
 import libtorrent as lt
 
 # --- Configuration ---
-TORRENTS_DIR = "/mnt/2/scihub/torrents"      
+TORRENTS_DIR = "/mnt/2/scihub/torrents"
 OUTPUT_JSONL = "/mnt/2/scihub/offsets.jsonl"
-LOG_PATH     = "/mnt/2/scihub/qb_process.log"
-QBT_HOST     = "localhost:8080"
-QBT_USER     = "admin"
-QBT_PASS     = "qbpass"
+LOG_PATH = "/mnt/2/scihub/qb_process.log"
+QBT_HOST = "localhost:8080"
+QBT_USER = "admin"
+QBT_PASS = "qbpass"
 # ---------------------
+
 
 def setup_logging():
     log_dir = os.path.dirname(LOG_PATH)
     if log_dir and not os.path.exists(log_dir):
         os.makedirs(log_dir, exist_ok=True)
-    logging.basicConfig(
-        filename=LOG_PATH,
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s: %(message)s"
-    )
+    logging.basicConfig(filename=LOG_PATH, level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
     # Also log errors to stderr for manual testing
     ch = logging.StreamHandler()
     ch.setLevel(logging.ERROR)
     ch.setFormatter(logging.Formatter("%(asctime)s %(levelname)s: %(message)s"))
     logging.getLogger().addHandler(ch)
 
+
 def md5_of_fileobj(fobj):
     """Compute the MD5 of a file-like object in chunks."""
     m = hashlib.md5()
-    for chunk in iter(lambda: fobj.read(1024*1024), b''):
+    for chunk in iter(lambda: fobj.read(1024 * 1024), b""):
         m.update(chunk)
     return m.hexdigest()
+
 
 def get_zip_data_offset(zip_path, zi):
     """
     Returns the absolute offset (within the ZIP) where the raw file data of 'zi' starts.
     """
-    with open(zip_path, 'rb') as zf:
+    with open(zip_path, "rb") as zf:
         zf.seek(zi.header_offset)
         local_file_header = zf.read(30)  # Fixed header size
         if len(local_file_header) != 30:
             raise ValueError("Failed to read complete local file header")
 
         # Unpack the local file header (see APPNOTE.TXT)
-        signature, ver, flag, comp, modtime, moddate, crc32, comp_size, uncomp_size, \
-            fname_len, extra_len = unpack('<IHHHHHIIIHH', local_file_header)
-        if signature != 0x04034b50:
+        signature, ver, flag, comp, modtime, moddate, crc32, comp_size, uncomp_size, fname_len, extra_len = unpack("<IHHHHHIIIHH", local_file_header)
+        if signature != 0x04034B50:
             raise ValueError("Invalid local file header signature")
         offset = zi.header_offset + 30 + fname_len + extra_len
         return offset
+
 
 def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename):
     """
@@ -79,7 +78,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
     files = info.files()
     cumulative = 0
     base = downloads_dir
-    prefix = info.name()           # e.g., "50700000"
+    prefix = info.name()  # e.g., "50700000"
     torrent_fname = torrent_basename
 
     print(f"[extract_offsets] Processing {torrent_fname} with {files.num_files()} files...")
@@ -88,7 +87,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
         relative_path = files.file_path(idx)
         # Remove prefix if present
         if prefix and relative_path.startswith(prefix + os.sep):
-            rel_stripped = relative_path[len(prefix) + 1:]
+            rel_stripped = relative_path[len(prefix) + 1 :]
         else:
             rel_stripped = relative_path
 
@@ -103,9 +102,9 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
         print(f"[extract_offsets] File {idx+1}/{files.num_files()}: {rel_stripped or prefix} (size={size})")
 
         # ZIP file
-        if fullpath.endswith('.zip'):
+        if fullpath.endswith(".zip"):
             try:
-                with zipfile.ZipFile(fullpath, 'r') as zf:
+                with zipfile.ZipFile(fullpath, "r") as zf:
                     for zi in zf.infolist():
                         if zi.is_dir():
                             continue
@@ -115,11 +114,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
                                 h = md5_of_fileobj(entry)
                         except Exception as e:
                             h = f"CORRUPT:{zi.filename}"
-                        record = {
-                            "md5": h,
-                            "torrent_filename": torrent_fname,
-                            "byte_start": offset
-                        }
+                        record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}
                         if zi.compress_type != 0:
                             record["compressed"] = True
                             record["compress_size"] = zi.compress_size
@@ -129,9 +124,9 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
                 print(f"[ERROR] ZIP {fullpath}: {e}")
 
         # TAR file
-        elif fullpath.endswith('.tar'):
+        elif fullpath.endswith(".tar"):
             try:
-                with tarfile.open(fullpath, 'r:') as tf:
+                with tarfile.open(fullpath, "r:") as tf:
                     for ti in tf:
                         if not ti.isfile():
                             continue
@@ -143,11 +138,7 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
                             h = md5_of_fileobj(entry)
                         except Exception as e:
                             h = f"CORRUPT:{ti.name}"
-                        record = {
-                            "md5": h,
-                            "torrent_filename": torrent_fname,
-                            "byte_start": offset
-                        }
+                        record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}
                         output_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                         output_handle.flush()
             except Exception as e:
@@ -156,20 +147,17 @@ def extract_offsets(torrent_path, downloads_dir, output_handle, torrent_basename
         # Regular file
         else:
             try:
-                with open(fullpath, 'rb') as fh:
+                with open(fullpath, "rb") as fh:
                     h = md5_of_fileobj(fh)
             except Exception as e:
                 h = f"CORRUPT:{os.path.basename(fullpath)}"
             offset = cumulative
-            record = {
-                "md5": h,
-                "torrent_filename": torrent_fname,
-                "byte_start": offset
-            }
+            record = {"md5": h, "torrent_filename": torrent_fname, "byte_start": offset}
             output_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             output_handle.flush()
 
         cumulative += size
+
 
 def find_torrent_file(info_hash, torrent_name):
     # 1) Try by info_hash
@@ -190,7 +178,7 @@ def find_torrent_file(info_hash, torrent_name):
         try:
             data = bencodepy.decode_from_file(full)
             info = data.get(b"info", {})
-            name = info.get(b"name", b"").decode('utf-8', errors='ignore')
+            name = info.get(b"name", b"").decode("utf-8", errors="ignore")
             if name == torrent_name:
                 logging.info(f"Found .torrent by info.name: {full}")
                 return full
@@ -199,10 +187,12 @@ def find_torrent_file(info_hash, torrent_name):
     logging.error(f"No .torrent found for hash={info_hash} or name={torrent_name}")
     return None
 
+
 def delete_torrent_via_api(info_hash):
     client = qbittorrentapi.Client(host=QBT_HOST, username=QBT_USER, password=QBT_PASS)
     client.auth_log_in()
     client.torrents.delete(delete_files=True, torrent_hashes=info_hash)
+
 
 def manual_delete_path(path):
     if os.path.exists(path):
@@ -214,14 +204,15 @@ def manual_delete_path(path):
     else:
         logging.info(f"content_path does not exist (already deleted): {path}")
 
+
 def main():
     setup_logging()
 
     parser = argparse.ArgumentParser(description="Process a completed torrent; with --test it does not delete anything.")
-    parser.add_argument('--test', action='store_true', help="Only process offsets, do not delete anything")
-    parser.add_argument('content_path', help="Download path, e.g. /mnt/2tb/scihub/downloads/50700000")
-    parser.add_argument('torrent_name', help="Torrent name, e.g. 50700000")
-    parser.add_argument('info_hash', help="Torrent info hash")
+    parser.add_argument("--test", action="store_true", help="Only process offsets, do not delete anything")
+    parser.add_argument("content_path", help="Download path, e.g. /mnt/2tb/scihub/downloads/50700000")
+    parser.add_argument("torrent_name", help="Torrent name, e.g. 50700000")
+    parser.add_argument("info_hash", help="Torrent info hash")
     args = parser.parse_args()
 
     content_path = args.content_path
@@ -267,6 +258,7 @@ def main():
         manual_delete_path(content_path)
 
     logging.info(f"Finished processing for {torrent_name} ({info_hash})")
+
 
 if __name__ == "__main__":
     main()

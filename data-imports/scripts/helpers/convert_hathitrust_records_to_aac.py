@@ -10,7 +10,7 @@ from tqdm import tqdm
 
 input_file = "/temp-dir/hathitrust_records/hathi_full.txt.gz"
 temp_output_file = "annas_archive_meta__aacid__hathitrust_records__temp.jsonl"
-namespace = uuid.UUID('8c39c613-64dd-42ea-a49e-25e0af52d8de')
+namespace = uuid.UUID("8c39c613-64dd-42ea-a49e-25e0af52d8de")
 
 earliest_dt = None
 latest_dt = None
@@ -23,9 +23,9 @@ with open(temp_output_file, "wb") as out_f:
                 print(f"Warning: malformed line: {line=}")
                 continue
 
-            htid_part1, htid_part2 = fields[0].strip().split('.', 1);
-            pairtree_filename = "/".join([htid_part1, 'pairtree_root', pairtree.id2path(htid_part2), pairtree.id_encode(htid_part2), pairtree.id_encode(htid_part2) + '.zip'])
-            
+            htid_part1, htid_part2 = fields[0].strip().split(".", 1)
+            pairtree_filename = "/".join([htid_part1, "pairtree_root", pairtree.id2path(htid_part2), pairtree.id_encode(htid_part2), pairtree.id_encode(htid_part2) + ".zip"])
+
             # Build the metadata dictionary (1:1 with TSV columns)
             metadata_dict = {
                 "htid": fields[0],
@@ -57,21 +57,17 @@ with open(temp_output_file, "wb") as out_f:
                 "author": fields[25],
             }
 
-            
             dt = datetime.datetime.strptime(metadata_dict["rights_timestamp"], "%Y-%m-%d %H:%M:%S")
             if earliest_dt is None or dt < earliest_dt:
                 earliest_dt = dt
             if latest_dt is None or dt > latest_dt:
                 latest_dt = dt
-            
+
             timestamp_formatted = dt.strftime("%Y%m%dT%H%M%SZ")
             unique_id = shortuuid.encode(uuid.uuid5(namespace, orjson.dumps(metadata_dict).decode()))
             aacid = f"aacid__hathitrust_records__{timestamp_formatted}__{unique_id}"
-            
-            out_f.write(orjson.dumps({
-                "aacid": aacid,
-                "metadata": metadata_dict
-            }, option=orjson.OPT_APPEND_NEWLINE))
+
+            out_f.write(orjson.dumps({"aacid": aacid, "metadata": metadata_dict}, option=orjson.OPT_APPEND_NEWLINE))
 
 earliest_str = earliest_dt.strftime("%Y%m%dT%H%M%SZ")
 latest_str = latest_dt.strftime("%Y%m%dT%H%M%SZ")
@@ -80,6 +76,6 @@ if os.path.exists(compressed_full_path):
     raise Exception(f"Path already exists: {compressed_full_path=}")
 
 # t2sz {input} -l 11 -s 10M -T 32 -o {output}
-subprocess.run(['t2sz', temp_output_file, '-l', '11', '-s', '10M', '-T', '32', '-o', compressed_full_path], check=True)
+subprocess.run(["t2sz", temp_output_file, "-l", "11", "-s", "10M", "-T", "32", "-o", compressed_full_path], check=True)
 os.remove(temp_output_file)
 print(f"Generated {compressed_full_path}")

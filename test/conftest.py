@@ -18,12 +18,13 @@ def app():
         "PREFERRED_URL_SCHEME": "http",
     }
 
-    os.environ['SECRET_KEY'] = "a_very_insecure_key_for_test_padded"
-    os.environ['DOWNLOADS_SECRET_KEY'] = "a_very_insecure_key_for_test_padded"
-    os.environ['AA_EMAIL'] = "aa@example.com"
+    os.environ["SECRET_KEY"] = "a_very_insecure_key_for_test_padded"
+    os.environ["DOWNLOADS_SECRET_KEY"] = "a_very_insecure_key_for_test_padded"
+    os.environ["AA_EMAIL"] = "aa@example.com"
 
     # import *after* setting the constants
     from allthethings.app import create_app
+
     _app = create_app(settings_override=params)
 
     # Establish an application context before running the tests.
@@ -44,7 +45,6 @@ def client(app):
     :return: Flask app client
     """
     yield app.test_client()
-
 
 
 @pytest.fixture(scope="function")

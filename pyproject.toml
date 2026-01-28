@@ -74,10 +74,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.black]
-line-length = 80
+line-length = 200
 
 [tool.ruff]
-line-length = 120
+line-length = 200
 
 [tool.pyrefly]
 project-includes = ["allthethings/page/**/*.py", "allthethings/utils.py"] # todo: expand

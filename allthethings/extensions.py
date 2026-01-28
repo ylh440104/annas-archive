@@ -12,18 +12,22 @@ from config.settings import ELASTICSEARCH_HOST, ELASTICSEARCHAUX_HOST, PYTHON_MA
 import atexit
 import orjson
 
+
 class OrjsonSerializer(JSONSerializer):
     ORJSON_OPTIONS = orjson.OPT_PASSTHROUGH_DATETIME
+
     def dumps(self, data):
         try:
             return orjson.dumps(data, self.ORJSON_OPTIONS)
         except Exception as e:
             raise SerializationError(data, e)
+
     def loads(self, s):
         try:
             return orjson.loads(s)
         except Exception as e:
             raise SerializationError(s, e)
+
 
 debug_toolbar = DebugToolbarExtension()
 flask_static_digest = FlaskStaticDigest()
@@ -51,7 +55,10 @@ mariapersist_host = os.getenv("MARIAPERSIST_HOST", "mariapersist")
 mariapersist_port = os.getenv("MARIAPERSIST_PORT", "3333")
 mariapersist_db = os.getenv("MARIAPERSIST_DATABASE", mariapersist_user)
 mariapersist_url = f"mysql+pymysql://{mariapersist_user}:{mariapersist_password}@{mariapersist_host}:{mariapersist_port}/{mariapersist_db}?read_timeout=120&write_timeout=120"
-mariapersist_engine = create_engine(mariapersist_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=(os.getenv("DATA_IMPORTS_MODE", "") == "1"))
+mariapersist_engine = create_engine(
+    mariapersist_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=(os.getenv("DATA_IMPORTS_MODE", "") == "1")
+)
+
 
 @atexit.register
 def close_engines():

@@ -624,6 +624,35 @@ def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]]
         },
     )
 
+TRANSITIVE_CODE_NAMES = [
+    "isbn13",
+    "ol",
+    "doi",
+    "oclc",
+    "ocaid",
+    "duxiu_ssid",
+    "cadal_ssno",
+    "sha256",
+    "czech_oo42hcks_filename",
+    "airitibooks",
+    "filepath",
+    "huawen_library",
+    "sciencereading",
+    "shukui",
+    "twlibrary",
+    "oclc_library",
+    "hathi",
+]
+TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ["oclc_library"]
+def add_to_transitive_codes(identifiers_unified: dict[str, list[Any]], aarecord_id: str, transitive_codes: dict[tuple[str, str], list[str]]):
+    for code_name, code_values in identifiers_unified.items():
+        # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
+        if (len(code_values) >= 10) and (code_name not in TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES):
+            continue
+        if code_name in TRANSITIVE_CODE_NAMES:
+            for code_value in code_values:
+                transitive_codes[(code_name, code_value)].append(aarecord_id)
+
 
 def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], include_aarecord_mysql_debug=False) -> list[Aarecord]:
     if not allthethings.utils.validate_aarecord_ids(aarecord_ids):
@@ -708,37 +737,7 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
     aac_motw_book_dicts = {("motw:" + item["motw_id"]): item for item in get_aac_motw_book_dicts(session, "motw_id", split_ids["motw"])}
     aac_oclc_library_book_dicts = {("oclc_library:" + item["oclc_library"]): item for item in get_aac_oclc_library_book_dicts(session, "oclc_library", split_ids["oclc_library"])}
 
-    TRANSITIVE_CODE_NAMES = [
-        "isbn13",
-        "ol",
-        "doi",
-        "oclc",
-        "ocaid",
-        "duxiu_ssid",
-        "cadal_ssno",
-        "sha256",
-        "czech_oo42hcks_filename",
-        "airitibooks",
-        "filepath",
-        "huawen_library",
-        "sciencereading",
-        "shukui",
-        "twlibrary",
-        "oclc_library",
-        "hathi",
-    ]
-    TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ["oclc_library"]
-
     transitive_codes = collections.defaultdict[tuple[str, str], list[str]](list)
-
-    def add_to_transitive_codes(identifiers_unified: dict[str, list[Any]]):
-        for code_name, code_values in identifiers_unified.items():
-            # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
-            if (len(code_values) >= 10) and (code_name not in TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES):
-                continue
-            if code_name in TRANSITIVE_CODE_NAMES:
-                for code_value in code_values:
-                    transitive_codes[(code_name, code_value)].append(aarecord_id)
 
     # First pass, so we can fetch more dependencies.
     aarecords = []
@@ -880,9 +879,9 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
         # TODO: This `if` is not necessary if we make sure that the fields of the primary records get priority.
         if allthethings.utils.get_aarecord_id_prefix_is_metadata(aarecord_id_split[0]):
             if aarecord_id_split[0] == "oclc":
-                add_to_transitive_codes({"oclc_library": first_pass_identifiers_unified.get("oclc_library") or []})
+                add_to_transitive_codes({"oclc_library": first_pass_identifiers_unified.get("oclc_library") or []}, aarecord_id, transitive_codes)
         else:
-            add_to_transitive_codes(first_pass_identifiers_unified)
+            add_to_transitive_codes(first_pass_identifiers_unified, aarecord_id, transitive_codes)
         source_records_transitive_by_aarecord_id[aarecord_id] = first_pass_source_records
         source_records_first_pass_by_aarecord_id[aarecord_id] = [source_record for source_record in first_pass_source_records if source_record["source_type"] != "ol_book_dicts_primary_linked"]
         source_records_primary_linked_meta_by_aarecord_id[aarecord_id] = [
@@ -890,34 +889,31 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
         ]
         aarecords.append(aarecord)
 
-# TODO: this breaks stuff.. but we should split it out, because variable shadowing is not good.
-#     # split into two functions because of variable shadowing
-#     return get_aarecords_internal_mysql_finalize(
-#         session,
-#         transitive_codes,
-#         source_records_transitive_by_aarecord_id,
-#         source_records_first_pass_by_aarecord_id,
-#         source_records_primary_linked_meta_by_aarecord_id,
-#         aarecords,
-#         aarecord_ids,
-#         add_to_transitive_codes,
-#         debug_by_id,
-#         include_aarecord_mysql_debug,
-#     )
+    # Split into two functions because of variable shadowing
+    return get_aarecords_internal_mysql_finalize(
+        session,
+        transitive_codes,
+        source_records_transitive_by_aarecord_id,
+        source_records_first_pass_by_aarecord_id,
+        source_records_primary_linked_meta_by_aarecord_id,
+        aarecords,
+        aarecord_ids,
+        debug_by_id,
+        include_aarecord_mysql_debug,
+    )
 
 
-# def get_aarecords_internal_mysql_finalize(
-#     session: Session,
-#     transitive_codes: dict[tuple[str, str], list[str]],
-#     source_records_transitive_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
-#     source_records_first_pass_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
-#     source_records_primary_linked_meta_by_aarecord_id: dict[str, list[SourceRecordOl]],
-#     aarecords: list[Aarecord],
-#     aarecord_ids: list[str],
-#     add_to_transitive_codes: Callable[[dict[str, list[Any]]], None],
-#     debug_by_id: dict[str, dict[str, Any]],
-#     include_aarecord_mysql_debug: bool,
-# ) -> list[Aarecord]:
+def get_aarecords_internal_mysql_finalize(
+    session: Session,
+    transitive_codes: dict[tuple[str, str], list[str]],
+    source_records_transitive_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+    source_records_first_pass_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+    source_records_primary_linked_meta_by_aarecord_id: dict[str, list[SourceRecordOl]],
+    aarecords: list[Aarecord],
+    aarecord_ids: list[str],
+    debug_by_id: dict[str, dict[str, Any]],
+    include_aarecord_mysql_debug: bool,
+) -> list[Aarecord]:
     # Second-order transitive records "1.5-pass" (codes added by these records are added to `transitive_codes` for further transitivity)
     _1_5_pass_source_records_by_aarecord_id = collections.defaultdict(list)
     source_record: SourceRecordWrapper
@@ -1184,7 +1180,7 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
                 for source_record in _1_5_pass_source_records_by_aarecord_id[aarecord_id]
             ]
         )
-        add_to_transitive_codes(_1_5_pass_identifiers_unified)
+        add_to_transitive_codes(_1_5_pass_identifiers_unified, aarecord_id, transitive_codes)
         debug_by_id[aarecord_id]["1.5_pass_debugs_url_by_identifiers_codes"] = {(":".join(code_tuple)): debug_urls for code_tuple, debug_urls in _1_5_pass_debug_urls_by_identifiers_code_tuple.items()}
         first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id[aarecord_id] = collections.defaultdict(list)
         for code_full, debug_urls in (debug_by_id[aarecord_id]["first_pass_debugs_url_by_identifiers_codes"] or {}).items():

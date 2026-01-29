@@ -889,33 +889,35 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
             source_record for source_record in first_pass_source_records if source_record["source_type"] == "ol_book_dicts_primary_linked"
         ]
         aarecords.append(aarecord)
-    # split into two functions because of variable shadowing
-    return get_aarecords_internal_mysql_finalize(
-        session,
-        transitive_codes,
-        source_records_transitive_by_aarecord_id,
-        source_records_first_pass_by_aarecord_id,
-        source_records_primary_linked_meta_by_aarecord_id,
-        aarecords,
-        aarecord_ids,
-        add_to_transitive_codes,
-        debug_by_id,
-        include_aarecord_mysql_debug,
-    )
+
+# TODO: this breaks stuff.. but we should split it out, because variable shadowing is not good.
+#     # split into two functions because of variable shadowing
+#     return get_aarecords_internal_mysql_finalize(
+#         session,
+#         transitive_codes,
+#         source_records_transitive_by_aarecord_id,
+#         source_records_first_pass_by_aarecord_id,
+#         source_records_primary_linked_meta_by_aarecord_id,
+#         aarecords,
+#         aarecord_ids,
+#         add_to_transitive_codes,
+#         debug_by_id,
+#         include_aarecord_mysql_debug,
+#     )
 
 
-def get_aarecords_internal_mysql_finalize(
-    session: Session,
-    transitive_codes: dict[tuple[str, str], list[str]],
-    source_records_transitive_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
-    source_records_first_pass_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
-    source_records_primary_linked_meta_by_aarecord_id: dict[str, list[SourceRecordOl]],
-    aarecords: list[Aarecord],
-    aarecord_ids: list[str],
-    add_to_transitive_codes: Callable[[dict[str, list[Any]]], None],
-    debug_by_id: dict[str, dict[str, Any]],
-    include_aarecord_mysql_debug: bool,
-) -> list[Aarecord]:
+# def get_aarecords_internal_mysql_finalize(
+#     session: Session,
+#     transitive_codes: dict[tuple[str, str], list[str]],
+#     source_records_transitive_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+#     source_records_first_pass_by_aarecord_id: dict[str, list[SourceRecordWrapper]],
+#     source_records_primary_linked_meta_by_aarecord_id: dict[str, list[SourceRecordOl]],
+#     aarecords: list[Aarecord],
+#     aarecord_ids: list[str],
+#     add_to_transitive_codes: Callable[[dict[str, list[Any]]], None],
+#     debug_by_id: dict[str, dict[str, Any]],
+#     include_aarecord_mysql_debug: bool,
+# ) -> list[Aarecord]:
     # Second-order transitive records "1.5-pass" (codes added by these records are added to `transitive_codes` for further transitivity)
     _1_5_pass_source_records_by_aarecord_id = collections.defaultdict(list)
     source_record: SourceRecordWrapper

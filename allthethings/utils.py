@@ -1561,10 +1561,6 @@ def get_account_by_id(cursor, account_id: str) -> dict | tuple | None:
 def gc_notify(cursor, request_data, dont_store_errors=False):
     message = email.message_from_bytes(request_data, policy=email.policy.default)
 
-    if message["Subject"] is None:
-        print(f"Warning: gc_notify missing Subject for {message=}")
-        return "", 404
-
     to_split = message["X-Original-To"].replace("+", "@").split("@")
     if len(to_split) != 3:
         print(f"Warning: gc_notify message '{message['X-Original-To']}' with wrong X-Original-To: {message['X-Original-To']}")
@@ -1596,6 +1592,9 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
             cursor.execute("COMMIT")
         print(error_txt)
         return "", 404
+
+    if message["Subject"] is None:
+        return exec_err(f"Warning: gc_notify missing Subject")
 
     auth_results = "\n\n".join(message.get_all("Authentication-Results") or [])
     if "dkim=pass" not in auth_results:

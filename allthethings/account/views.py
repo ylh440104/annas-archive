@@ -485,8 +485,8 @@ def donation_page(donation_id):
         donation_dict = make_donation_dict(donation)
 
         donation_email = f"AnnaReceipts2+{donation_dict['receipt_id']}@proton.me"
-        if donation_json["method"] in ["amazon", "amazon_co_uk", "amazon_fr", "amazon_it", "amazon_ca", "amazon_de", "amazon_es", "amazon_au", "amazon_jp"]:
-            donation_email = f"giftcards+{donation_dict['receipt_id']}@annas-archive.pm"
+        # if donation_json["method"] in ["amazon", "amazon_co_uk", "amazon_fr", "amazon_it", "amazon_ca", "amazon_de", "amazon_es", "amazon_au", "amazon_jp"]:
+        #     donation_email = f"giftcards+{donation_dict['receipt_id']}@grations.org"
 
         # # No need to call get_referral_account_id here, because we have already verified, and we don't want to take away their bonus because
         # # the referrer's membership expired.

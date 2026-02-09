@@ -44,9 +44,9 @@ from allthethings.page.aarecord import (
 
 # ES timeout constants
 ES_TIMEOUT_PRIMARY = "1s"
-ES_TIMEOUT_PRIMARY_METADATA = "3s"
+ES_TIMEOUT_PRIMARY_METADATA = "6s"
 ES_TIMEOUT = "300ms"
-ES_TIMEOUT_METADATA = "500ms"
+ES_TIMEOUT_METADATA = "800ms"
 
 
 def all_search_aggs(display_lang: str, search_index_long: str) -> tuple[dict[str, Any], EsStatsEntry]:
@@ -277,7 +277,7 @@ def search(
                 if number_of_search_primary_exceptions > 5:
                     print(f"Exception during primary ES search {attempt=} {search_input=} ///// {repr(err)} ///// {traceback.format_exc()}\n")
                 else:
-                    print("Haven't reached number_of_search_primary_exceptions limit yet, so not raising")
+                    print(f"Haven't reached {number_of_search_primary_exceptions=} limit yet, so not raising  {attempt=} {search_input=} ///// {repr(err)} ///// {traceback.format_exc()}\n")
                 break
     for num, response in enumerate(search_results_raw["responses"]):
         es_stats.append({"name": search_names[num], "took": response.get("took"), "timed_out": response.get("timed_out"), "searches": primary_search_searches})

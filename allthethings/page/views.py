@@ -1462,6 +1462,9 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
 
     doi_input = doi_input.strip().replace("\n", "")
 
+    if doi_input != doi_input.lower():
+        return redirect(f"/scidb/{doi_input.lower()}", code=302)
+
     if not doi_input.startswith("10."):
         if "10." in doi_input:
             return redirect(f"/scidb/{doi_input[doi_input.find('10.'):].strip()}", code=302)

@@ -473,9 +473,9 @@
           {% endif %}
 
           {% if search_dict.had_fatal_es_timeout %}
-            <p class="mt-4 px-2 font-bold">{{ gettext('page.search.results.error.header') }}</p>
+            <p class="mt-4 mb-4 px-2 font-bold">{{ gettext('page.search.results.error.header') }}</p>
 
-            <p class="mt-4 px-2">{{ gettext('page.search.results.error.unknown', a_reload=(' href="javascript:location.reload()" ' | safe), email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}</p>
+            <p class="mt-4 mb-4 px-2">{{ gettext('page.search.results.error.unknown', a_reload=(' href="javascript:location.reload()" ' | safe), email=(('<a href="/contact">' | safe + gettext('page.contact.title') + '</a>' | safe) | safe)) }}</p>
           {% else %}
             {% if search_dict.had_es_timeout and (not search_dict.max_search_aarecords_reached) and ((search_dict.search_aarecords | length) > 0) %}
               <div class="mt-4 text-sm text-gray-500 sm:hidden">

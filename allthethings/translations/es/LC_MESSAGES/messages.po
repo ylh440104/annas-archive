@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
 "PO-Revision-Date: 2026-02-15 02:59+0000\n"
-"Last-Translator: jalea <jalea98@users.noreply.translate.annas-archive.li>\n"
+"Last-Translator: Jose Anderson <drnsrg@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -689,7 +689,7 @@ msgid "page.donation.cash_app_btc.step1.more"
 msgstr "Compre un poco más (recomendamos %(more)s más) que la cantidad que está donando (%(amount)s), para cubrir las tarifas de transacción. Usted se quedará con lo que sobre."
 
 msgid "page.donation.cash_app_btc.step2"
-msgstr "Transfiera el Bitcoin a nuestra dirección."
+msgstr "Transfiera los Bitcoins a nuestra dirección."
 
 msgid "page.donation.cash_app_btc.step2.transfer"
 msgstr "Haga clic en el botón “Enviar bitcoin” para hacer un “retiro”. Cambie de dólares a BTC presionando el ícono %(icon)s. Ingrese la cantidad de BTC a continuación y haga clic en “Enviar”. Vea <a %(help_video)s>este video</a> si se queda atascado."
@@ -1511,7 +1511,7 @@ msgid "blog.annas-archive-containers.goals.goal6"
 msgstr "Lanzamientos incrementales / lanzamientos ampliables."
 
 msgid "blog.annas-archive-containers.goals.goal7"
-msgstr "Legible por máquina y escribible, de forma cómoda y rápida, especialmente para nuestra pila (Python, MySQL, ElasticSearch, Transmission, Debian, ext4)."
+msgstr "Legible y escribible por máquina, de forma cómoda y rápida, especialmente para nuestra pila (Python, MySQL, ElasticSearch, Transmission, Debian, ext4)."
 
 msgid "blog.annas-archive-containers.goals.goal8"
 msgstr "Alguna manera fácil de inspección humana, aunque esto es secundario frente a la legibilidad por máquinas."
@@ -1552,8 +1552,9 @@ msgstr "<strong>Colección.</strong> Cada Contenedor del Archivo de Anna (CAA) p
 msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente lanzar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de scraping. Un “registro” es una colección solo de metadata, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
 
+#, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos publicado es <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos lanzado es <code style=\"c</code></code></code></code>olor: #0093ff\"><code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."

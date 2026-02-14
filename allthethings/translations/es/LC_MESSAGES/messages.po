@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
 "PO-Revision-Date: 2026-02-15 02:59+0000\n"
-"Last-Translator: jalea <jalea98@users.noreply.translate.annas-archive.li>\n"
+"Last-Translator: Sofia <ignis_elements@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1547,26 +1547,25 @@ msgid "blog.annas-archive-containers.standard.aac"
 msgstr "<strong>AAC.</strong> AAC (Contenedor del Archivo de Anna) es un único elemento que consiste en <strong>metadatos</strong>, y opcionalmente <strong>datos binarios</strong>, ambos inmutables. Tiene un identificador único global, llamado <strong>AACID</strong>."
 
 msgid "blog.annas-archive-containers.standard.collection"
-msgstr "<strong>Colección.</strong> Cada Contenedor del Archivo de Anna (CAA) pertenece a una colección, que por definición es una lista de CAAs que son semánticamente consistentes. Esto significa que si realizas un cambio significativo en el formato de los metadatos, entonces debes crear una nueva colección."
+msgstr "<strong>Colección.</strong> Cada AAC pertenece a una colección, que por definición es una lista de AACs que son semánticamente consistentes. Esto significa que si realizas un cambio significativo en el formato de los metadatos, entonces debes crear una nueva colección."
 
 msgid "blog.annas-archive-containers.standard.records-files"
-msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente lanzar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de scraping. Un “registro” es una colección solo de metadata, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
+msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente liberar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de deshecho. Un “registro” es una colección únicamente de metadatos, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que los “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
 
-#, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos lanzado es <code style=\"c</code></code></code></code>olor: #0093ff\"><code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos publicado es <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: una versión corta del ISO 8601, siempre en UTC, por ejemplo, <code>20220723T194746Z</code>. Este número debe incrementarse de manera monótona para cada lanzamiento, aunque su semántica exacta puede diferir por colección. Sugerimos usar el tiempo de scraping o de generación del ID."
+msgstr "<code>{ISO 8601 timestamp}</code>: Una versión corta de ISO 8601, siempre en UTC, p. ej. <code>20220723T194746Z</code>. Este número debe aumentar de manera monótona en cada publicación, aunque su semántica exacta puede variar según la colección. Sugerimos usar el momento de la extracción o el de generar el ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si es aplicable, por ejemplo, el ID de Z-Library. Puede ser omitido o truncado. Debe ser omitido o truncado si el AACID excedería de otro modo los 150 caracteres."
+msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID pero comprimido a ASCII, por ejemplo, utilizando base57. Actualmente utilizamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{shortuuid}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rango de AACID.</strong> Dado que los AACID contienen marcas de tiempo que aumentan de manera monótona, podemos usarlo para indicar rangos dentro de una colección concreta. Usamos este formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, donde las marcas de tiempo son inclusivas. Esto es coherente con la notación ISO 8601. Los rangos son continuos y pueden solaparse, pero en caso de solapamiento deben contener registros idénticos a los publicados previamente en esa colección (ya que los AAC son inmutables). No se permiten registros faltantes."
@@ -1614,16 +1613,16 @@ msgid "blog.annas-archive-containers.example.text1"
 msgstr "Veamos nuestro reciente lanzamiento de Z-Library como ejemplo. Consiste en dos colecciones: “<span style=\"background: #fffaa3\">zlib3_records</span>” y “<span style=\"background: #ffd6fe\">zlib3_files</span>”. Esto nos permite extraer y lanzar por separado los registros de metadatos de los archivos reales de libros. Por lo tanto, lanzamos dos torrents con archivos de metadatos:"
 
 msgid "blog.annas-archive-containers.example.text2"
-msgstr "También lanzamos un montón de torrents con carpetas de datos binarios, pero solo para la colección “<span style=\"background: #ffd6fe\">zlib3_files</span>”, 62 en total:"
+msgstr "También publicamos un montón de torrents con carpetas de datos binarios, pero solo para la colección «<span style=\"background: #ffd6fe\">zlib3_files</span>», 62 en total:"
 
 msgid "blog.annas-archive-containers.example.text3"
-msgstr "Al ejecutar <code>zstdcat <span style=\"color: red\">annas_archive_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #fffaa3\">zlib3_records</span>__20230808T014342Z--20230808T023702Z.jsonl.zst</span></code> podemos ver lo que hay dentro:"
+msgstr "Al ejecutar <code>zstdcat <span style=\"color: red\">archivo_de_anna_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #fffaa3\">zlib3_records</span>__20230808T014342Z--20230808T023702Z.jsonl.zst</span></code> podemos ver qué hay dentro:"
 
 msgid "blog.annas-archive-containers.example.text4"
 msgstr "En este caso, son los metadatos de un libro según lo reportado por Z-Library. A nivel superior solo tenemos “aacid” y “metadata”, pero no “data_folder”, ya que no hay datos binarios correspondientes. El AACID contiene “22430000” como el ID primario, que podemos ver que se toma de “zlibrary_id”. Podemos esperar que otros AAC en esta colección tengan la misma estructura."
 
 msgid "blog.annas-archive-containers.example.text5"
-msgstr "Ahora ejecutemos <code>zstdcat <span style=\"color: red\">annas_archive_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #ffd6fe\">zlib3_files</span>__20230808T051503Z--20230809T223215Z.jsonl.zst</span></code>:"
+msgstr "Ahora ejecutemos <code>zstdcat <span style=\"color: red\">archivo_de_anna_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #ffd6fe\">zlib3_files</span>__20230808T051503Z--20230809T223215Z.jsonl.zst</span></code>:"
 
 msgid "blog.annas-archive-containers.example.text6"
 msgstr "Esta es una metadata de AAC mucho más pequeña, aunque la mayor parte de este AAC se encuentra en otro lugar, ¡en un archivo binario! Al fin y al cabo, esta vez tenemos un “data_folder”, así que podemos esperar que los datos binarios correspondientes estén ubicados en <code><span style=\"color: green\">archivo_de_anna_data__</span><span style=\"color: blue\">aacid__<span style=\"background: #ffd6fe\">zlib3_files</span>__20230808T051503Z--20230808T051504Z</span>/<span style=\"color: #0093ff\">aacid__<span style=\"background: #ffd6fe\">zlib3_files</span>__20230808T051503Z__22433983__NRgUGwTJYJpkQjTbz2jA3M</span></code>. La “metadata” contiene el “zlibrary_id”, así que podemos asociarla fácilmente con el AAC correspondiente en la colección “zlib_records”. Podríamos haberla asociado de varias formas diferentes, p. ej., mediante AACID; el estándar no lo prescribe."

@@ -1617,7 +1617,7 @@ msgid "blog.annas-archive-containers.example.text2"
 msgstr "También lanzamos un montón de torrents con carpetas de datos binarios, pero solo para la colección “<span style=\"background: #ffd6fe\">zlib3_files</span>”, 62 en total:"
 
 msgid "blog.annas-archive-containers.example.text3"
-msgstr "Al ejecutar <code>zstdcat <span style=\"color: red\">archivo_de_anna_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #fffaa3\">zlib3_records</span>__20230808T014342Z--20230808T023702Z.jsonl.zst</span></code> podemos ver qué hay dentro:"
+msgstr "Al ejecutar <code>zstdcat <span style=\"color: red\">annas_archive_meta__</span><span style=\"color: blue\">aacid__<span style=\"background: #fffaa3\">zlib3_records</span>__20230808T014342Z--20230808T023702Z.jsonl.zst</span></code> podemos ver lo que hay dentro:"
 
 msgid "blog.annas-archive-containers.example.text4"
 msgstr "En este caso, son los metadatos de un libro según lo reportado por Z-Library. A nivel superior solo tenemos “aacid” y “metadata”, pero no “data_folder”, ya que no hay datos binarios correspondientes. El AACID contiene “22430000” como el ID primario, que podemos ver que se toma de “zlibrary_id”. Podemos esperar que otros AAC en esta colección tengan la misma estructura."

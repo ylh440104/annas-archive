@@ -1560,7 +1560,7 @@ msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: una versión corta de ISO 8601, siempre en UTC, p. ej. <code>20220723T194746Z</code>. Este número debe aumentar de manera monótona en cada publicación, aunque su semántica exacta puede variar según la colección. Sugerimos usar el momento de la extracción o el de generar el ID."
+msgstr "<code>{ISO 8601 timestamp}</code>: una versión corta del ISO 8601, siempre en UTC, por ejemplo, <code>20220723T194746Z</code>. Este número debe incrementarse de manera monótona para cada lanzamiento, aunque su semántica exacta puede diferir por colección. Sugerimos usar el tiempo de scraping o de generación del ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."

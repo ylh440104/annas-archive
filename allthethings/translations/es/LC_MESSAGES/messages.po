@@ -4,7 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-14 19:07+0000\n"
 "PO-Revision-Date: 2026-02-15 02:59+0000\n"
-"Last-Translator: Jonatan Porras <jonatanpc8@users.noreply.translate.annas-archive.li>\n"
+"Last-Translator: Sofia <ignis_elements@users.noreply.translate.annas-archive.li>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -1565,7 +1565,7 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID pero comprimido a ASCII, por ejemplo, usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{shortuuid}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rango de AACID.</strong> Dado que los AACID contienen marcas de tiempo que aumentan de manera monótona, podemos usarlo para indicar rangos dentro de una colección concreta. Usamos este formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, donde las marcas de tiempo son inclusivas. Esto es coherente con la notación ISO 8601. Los rangos son continuos y pueden solaparse, pero en caso de solapamiento deben contener registros idénticos a los publicados previamente en esa colección (ya que los AAC son inmutables). No se permiten registros faltantes."
@@ -2759,7 +2759,7 @@ msgid "blog.how-to-run.conclusions"
 msgstr "Conclusión"
 
 msgid "blog.how-to-run.conclusions.text1"
-msgstr "Ha sido una experiencia interesante aprender a configurar un motor de búsqueda de una biblioteca fantasma robusto y resiliente. Hay muchísimos más detalles que compartir en publicaciones posteriores, así que dígame qué le gustaría aprender con más profundidad."
+msgstr "Ha sido una experiencia interesante aprender a configurar un motor de búsqueda de una biblioteca fantasma robusto y resiliente. ¡Hay muchísimos más detalles que compartir en publicaciones posteriores, así que dígame qué le gustaría aprender con más profundidad!"
 
 msgid "blog.how-to-run.conclusions.text2"
 msgstr "Como siempre, buscamos donaciones para apoyar este trabajo, así que asegúrese de visitar la página de Donaciones en el Archivo de Anna. También buscamos otros tipos de apoyo, como subvenciones, patrocinadores a largo plazo, proveedores de pagos de alto riesgo, quizá incluso anuncios (¡con buen gusto!). Y si quiere aportar su tiempo y habilidades, siempre estamos buscando desarrolladores, traductores, etc. Gracias por su interés y apoyo."
@@ -2815,7 +2815,7 @@ msgid "blog.worldcat-editions-and-holdings.text4"
 msgstr "Aunque el conjunto de datos de WorldCat tiene 1,3B de registros de metadata, carece de información sobre ediciones y existencias (holdings). Los datos de existencias nos dicen cuántas bibliotecas de todo el mundo poseen un ejemplar de un libro determinado y, lo más importante, dónde se encuentran los libros. La información de ediciones también es útil porque nos permite deduplicar registros que pertenecen a la misma obra subyacente. Los datos de ediciones y existencias son el foco de esta publicación."
 
 msgid "blog.worldcat-editions-and-holdings.text5"
-msgstr "Al combinar la metadata previa de WorldCat con la nueva información de existencias, por fin podemos crear una lista de TODO de libros raros para archivar y preservar."
+msgstr "¡Al combinar la metadata previa de WorldCat con la nueva información de existencias, por fin podemos crear una lista de TODO de libros raros para archivar y preservar!"
 
 msgid "blog.worldcat-editions-and-holdings.heading-2"
 msgstr "Descripción técnica"
@@ -4830,7 +4830,7 @@ msgid "page.faq.torrents.a3"
 msgstr "La mayoría de los torrents contienen los archivos directamente, lo que significa que puede indicar a los clientes de torrents que descarguen solo los archivos necesarios. Para determinar qué archivos descargar, puede <a %(a_generate)s>generar</a> nuestra metadata o <a %(a_download)s>descargar</a> nuestras bases de datos de ElasticSearch y MariaDB. Lamentablemente, algunas colecciones de torrents contienen archivos .zip o .tar en la raíz; en ese caso, necesita descargar el torrent completo antes de poder seleccionar archivos individuales."
 
 msgid "page.faq.torrents.a3_long_answer_ideas"
-msgstr "(Aun así, tenemos <a %(a_ideas)s>algunas ideas</a> para el segundo caso)."
+msgstr "(Aun así, tenemos <a %(a_ideas)s>algunas ideas</a> para el segundo caso.)"
 
 msgid "page.faq.torrents.a3_long_answer_contributions"
 msgstr "Aún no hay herramientas fáciles de usar para filtrar torrents, pero agradecemos las contribuciones."
@@ -5154,7 +5154,7 @@ msgid "page.metadata.openlib.howto.item.2.2.3"
 msgstr "La traducción polaca de 2000 «Harry Potter I Kamie Filozoficzn» de Media Rodzina con 328 páginas."
 
 msgid "page.metadata.openlib.howto.item.2.3"
-msgstr "Todas esas ediciones tienen ISBN diferentes y contenidos distintos, así que asegúrese de seleccionar la correcta."
+msgstr "¡Todas esas ediciones tienen ISBN diferentes y contenidos distintos, así que asegúrese de seleccionar la correcta!"
 
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "¡Edite el registro (o créelo si no existe), y añada tanta información útil como pueda! Ya que está aquí, aproveche para hacer que el registro sea realmente increíble."

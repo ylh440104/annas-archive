@@ -1563,7 +1563,7 @@ msgid "blog.annas-archive-containers.standard.aacid.iso8601"
 msgstr "<code>{ISO 8601 timestamp}</code>: una versión corta del ISO 8601, siempre en UTC, por ejemplo, <code>20220723T194746Z</code>. Este número debe incrementarse de manera monótona para cada lanzamiento, aunque su semántica exacta puede diferir por colección. Sugerimos usar el tiempo de scraping o de generación del ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."
+msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si es aplicable, por ejemplo, el ID de Z-Library. Puede ser omitido o truncado. Debe ser omitido o truncado si el AACID excedería de otro modo los 150 caracteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
 msgstr "<code>{shortuuid}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."

@@ -1566,7 +1566,7 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si es aplicable, por ejemplo, el ID de Z-Library. Puede ser omitido o truncado. Debe ser omitido o truncado si el AACID excedería de otro modo los 150 caracteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{shortuuid}</code>: un UUID pero comprimido a ASCII, por ejemplo, utilizando base57. Actualmente utilizamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rango de AACID.</strong> Dado que los AACID contienen marcas de tiempo que aumentan de manera monótona, podemos usarlo para indicar rangos dentro de una colección concreta. Usamos este formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, donde las marcas de tiempo son inclusivas. Esto es coherente con la notación ISO 8601. Los rangos son continuos y pueden solaparse, pero en caso de solapamiento deben contener registros idénticos a los publicados previamente en esa colección (ya que los AAC son inmutables). No se permiten registros faltantes."

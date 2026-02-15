@@ -510,6 +510,7 @@ def split_aarecord_ids(aarecord_ids: Iterable[str]):
         "wanfang": [],
         "zjjd": [],
         "motw": [],
+        "zhizhen": [],
     }
     for aarecord_id in aarecord_ids:
         split_aarecord_id = aarecord_id.split(":", 1)
@@ -1594,7 +1595,7 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
         return "", 404
 
     if message["Subject"] is None:
-        return exec_err(f"Warning: gc_notify missing Subject")
+        return exec_err("Warning: gc_notify missing Subject")
 
     auth_results = "\n\n".join(message.get_all("Authentication-Results") or [])
     if "dkim=pass" not in auth_results:
@@ -2285,6 +2286,7 @@ UNIFIED_IDENTIFIERS = {
     "wanfang": {"label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang"},
     "zjjd": {"label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd"},
     "motw": {"label": "MotW ID", "url": "/motw/%s", "description": "Memory of the World ID.", "website": "/datasets/motw"},
+    "zhizhen": {"shortenvalue": True, "label": "Zhizhen ID", "url": "/zhizhen/%s", "description": "Zhizhen ID.", "website": "/datasets/zhizhen"},
     "huawen_acc": {"label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library"},
     "shukui_acc": {
         "label": "Shukui Acc.",
@@ -2400,6 +2402,7 @@ UNIFIED_CLASSIFICATIONS = {
     "date_wanfang_meta_scrape": {"label": "wanfang Source Scrape Date", "website": "/datasets/wanfang", "description": "Date Anna’s Archive scraped the wanfang collection."},
     "date_zjjd_meta_scrape": {"label": "zjjd Source Scrape Date", "website": "/datasets/zjjd", "description": "Date Anna’s Archive scraped the zjjd collection."},
     "date_motw_meta_scrape": {"label": "MotW Source Scrape Date", "website": "/datasets/motw", "description": "Date Anna’s Archive scraped the MotW collection."},
+    "date_zhizhen_meta_scrape": {"label": "Zhizhen Source Scrape Date", "website": "/datasets/zhizhen", "description": "Date Anna’s Archive scraped the Zhizhen collection."},
     "oclc_holdings": {
         "label": "OCLC Holdings",
         "url": "",
@@ -2459,6 +2462,18 @@ UNIFIED_CLASSIFICATIONS = {
     "cadal_hj_collection": {"label": "CADAL HJ 合集", "url": "", "description": "CADAL “hj*” collection (lit: “heji” 合集, “collection”)", "website": "/datasets/duxiu"},
     "cadal_journal_collection": {"label": "CADAL Journal Collection", "url": "", "description": "CADAL Journal collection ID", "website": "/datasets/duxiu"},
     "cadal_book_collection": {"label": "CADAL Book Collection", "url": "", "description": "CADAL Book collection ID", "website": "/datasets/duxiu"},
+    "zhizhen_class": {"label": "zhizhen_class", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_proc_class_id": {"label": "zhizhen_proc_class_id", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_proc_source_name_id": {"label": "zhizhen_proc_source_name_id", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_undergrad_class": {"label": "zhizhen_undergrad_class", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_grad_class": {"label": "zhizhen_grad_class", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_keywords": {"label": "zhizhen_keywords", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_forlang_keywords": {"label": "zhizhen_forlang_keywords", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_country_province_code": {"label": "zhizhen_country_province_code", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_subject_terms": {"label": "zhizhen_subject_terms", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_chin_lib_class": {"label": "zhizhen_chin_lib_class", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_major_indexing": {"label": "zhizhen_major_indexing", "website": "/datasets/zhizhen", "description": ""},
+    "zhizhen_basic_category_no": {"label": "zhizhen_basic_category_no", "website": "/datasets/zhizhen", "description": ""},
     **{LGLI_CLASSIFICATIONS_MAPPING.get(key, key): value for key, value in LGLI_CLASSIFICATIONS.items()},
     # Plus more added below!
 }
@@ -2843,6 +2858,7 @@ def get_aarecord_id_prefix_is_metadata(id_prefix):
         "zjjd",
         "oclc_library",
         "motw",
+        "zhizhen",
     ]
 
 
@@ -2924,6 +2940,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     "hathi": 0,
     "huawen_library": 0,
     "ptpress": 0,
+    "zhizhen": 0,
     "scihub": 1,  # has DOI
     "zjjd": 1,  # has ISBN
     "wanfang": 1,  # has name
@@ -3607,6 +3624,8 @@ def torrent_group_data_from_file_path(file_path):
         group = "other_metadata"
     if "motw_records" in file_path:
         group = "other_metadata"
+    if "zhizhen_records" in file_path:
+        group = "other_metadata"
     if "spotify" in file_path:
         group = "spotify"
 
@@ -3618,7 +3637,9 @@ def get_torrents_data(mariapersist_engine):
     with mariapersist_engine.connect() as connection:
         cursor = get_cursor_ping_conn(connection)
         # cursor.execute('SELECT mariapersist_small_files.created, mariapersist_small_files.file_path, mariapersist_small_files.metadata, s.metadata AS scrape_metadata, s.created AS scrape_created FROM mariapersist_small_files LEFT JOIN (SELECT mariapersist_torrent_scrapes.* FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)) s USING (file_path) WHERE mariapersist_small_files.file_path LIKE "torrents/managed_by_aa/%" GROUP BY mariapersist_small_files.file_path ORDER BY created ASC, scrape_created DESC LIMIT 50000')
-        cursor.execute('SELECT created, file_path, metadata FROM mariapersist_small_files WHERE mariapersist_small_files.file_path LIKE "torrents/%" ORDER BY created, file_path LIMIT 50000')
+        cursor.execute(
+            'SELECT created, file_path, metadata FROM mariapersist_small_files WHERE mariapersist_small_files.file_path LIKE "torrents/%" AND mariapersist_small_files.file_path NOT LIKE "%spotify%" ORDER BY created, file_path LIMIT 50000'
+        )
         small_files = list(cursor.fetchall())
         cursor.execute(
             "SELECT * FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)"

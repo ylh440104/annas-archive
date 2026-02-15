@@ -35,6 +35,7 @@ INSERT INTO `annas_archive_meta_aac_filenames` VALUES("airitibooks_records","ann
 ,("upload_records","annas_archive_meta__aacid__upload_records__20240627T210538Z--20240627T230953Z.jsonl.seekable.zst")
 ,("wanfang_records","annas_archive_meta__aacid__wanfang_records__20251108T000000Z--20251108T000000Z.jsonl.seekable.zst")
 ,("worldcat","annas_archive_meta__aacid__worldcat__20231001T025039Z--20231001T235839Z.jsonl.seekable.zst")
+,("zhizhen_records","annas_archive_meta__aacid__zhizhen_records__20260215T000000Z--20260215T000000Z.jsonl.seekable.zst")
 ,("zjjd_records","annas_archive_meta__aacid__zjjd_records__20251108T000000Z--20251108T000000Z.jsonl.seekable.zst")
 ,("zlib3_files","annas_archive_meta__aacid__zlib3_files__20230808T051503Z--20240402T183036Z.jsonl.seekable.zst")
 ,("zlib3_records","annas_archive_meta__aacid__zlib3_records__20230808T014342Z--20240808T064842Z.jsonl.seekable.zst")

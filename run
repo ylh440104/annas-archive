@@ -54,6 +54,10 @@ function lint:python {
   cmd ruff check "$@"
 }
 
+function lint:types {
+  cmd pyrefly check --summarize-errors
+}
+
 function lint:translations {
   cmd uv run ./bin/validate-translations "${@:-check}"
 }
@@ -169,6 +173,7 @@ function check:fix {
   lint:dockerfile
   lint:python --fix
   format
+  lint:types
 }
 
 function check {
@@ -176,6 +181,7 @@ function check {
   lint:shellcheck
   lint:dockerfile
   lint:python
+  lint:types
   lint:translations
 
   printf "\n> Verifying code formatting...\n" >&2

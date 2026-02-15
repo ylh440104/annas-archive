@@ -275,25 +275,25 @@
           {% endif %}
           <script>
             (function() {
-              if (document.querySelector('.js-top-banner')) {
-                var latestTopBannerType = '21';
-                var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
-                var topBannerType = '';
-                if (topBannerMatch) {
-                  topBannerType = topBannerMatch[1];
-                  // Refresh cookie.
-                  document.cookie = 'top_banner_hidden=' + topBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                }
-                if (topBannerType !== latestTopBannerType) {
-                  document.querySelector('.js-top-banner').style.display = 'block';
-                  document.querySelector('.js-top-banner-close').addEventListener('click', function(event) {
-                    document.querySelector('.js-top-banner').style.display = 'none';
-                    document.cookie = 'top_banner_hidden=' + latestTopBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
-                    event.preventDefault();
-                    return false;
-                  });
-                }
-              }
+              // if (document.querySelector('.js-top-banner')) {
+              //   var latestTopBannerType = '21';
+              //   var topBannerMatch = document.cookie.match(/top_banner_hidden=([^$ ;}]+)/);
+              //   var topBannerType = '';
+              //   if (topBannerMatch) {
+              //     topBannerType = topBannerMatch[1];
+              //     // Refresh cookie.
+              //     document.cookie = 'top_banner_hidden=' + topBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+              //   }
+              //   if (topBannerType !== latestTopBannerType) {
+              //     document.querySelector('.js-top-banner').style.display = 'block';
+              //     document.querySelector('.js-top-banner-close').addEventListener('click', function(event) {
+              //       document.querySelector('.js-top-banner').style.display = 'none';
+              //       document.cookie = 'top_banner_hidden=' + latestTopBannerType + ';path=/;expires=Fri, 31 Dec 9999 23:59:59 GMT';
+              //       event.preventDefault();
+              //       return false;
+              //     });
+              //   }
+              // }
               if (document.querySelector('.js-fundraiser-banner')) {
                 var latestFundraiserBannerType = '4';
                 var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);

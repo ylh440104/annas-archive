@@ -16,6 +16,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - DMCA record: 28406459
 - Spam record: 28403296
 - Chinese collection record: 29212943
+- Record with only annabookinfo: 124222665, 124222659
 
 # Connections
 - aacid__nexusstc_records__20240516T173540Z__eRfYDiAsk9u9RsE1T4LRiq => isbn13:9780080123011 => OCLC oclc:260
@@ -183,3 +184,9 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 # motw
 - aacid__motw_records__20251201T000000Z__W5BUcput3fxJ7HneVDHQvU => aacid__upload_records_motw_shc_2025_10__20251027T074300Z__73594__Pw29sr3spvn4UtBC4FjiGc / aacid__upload_files_motw__20251026T235326Z__2YY78ZdodoK3QSi9JAhiyA
 - aacid__motw_records__20251201T000000Z__TwMnHntZCVNijmzWbRWvNA (no connection but more fields)
+
+# zhizhen
+- aacid__zhizhen_records__20260215T000000Z__TkoTQTda2ftiwDwtYjtQAR => First record
+- aacid__zhizhen_records__20260215T000000Z__DRwFvRgSwm34e77txFqetK => Record with proc_ssid
+- aacid__zhizhen_records__20260215T000000Z__TtisMAX98fEmMw77qoGjqu => Record with proc_doi_id
+- aacid__zhizhen_records__20260215T000000Z__NrKnsKgSmohG5uYwVd9htL => Another random record

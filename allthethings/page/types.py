@@ -158,11 +158,26 @@ class ZlibBookDict(BaseBookDict, total=False):
 class AnnaBookInfoResponse(TypedDict):
     """Response object within annabookinfo"""
 
-    ipfs_cid: str
-    ipfs_cid_blake2b: str
+    id: str
+    title: str
+    author: str
+    volume: str
+    year: str
+    edition: str
+    publisher: str
+    identifier: str
+    language: str
+    pages: str
+    cover: str
     storage: str
-    identifier: str | None
     deleted_comment: str
+    filesize: str
+    extension: str
+    ipfs_cid: str | None
+    ipfs_cid_blake2b: str | None
+    md5: str
+    description: str
+    downloadUrl: str
 
 
 class AnnaBookInfo(TypedDict):
@@ -179,8 +194,8 @@ class AacZlib3BookDict(BaseBookDict, total=False):
     file_data_folder: str | None
     record_aacid: str
     annabookinfo: AnnaBookInfo
-    ipfs_cid: str
-    ipfs_cid_blake2b: str
+    ipfs_cid: str | None
+    ipfs_cid_blake2b: str | None
     storage: str
     isbns: list[str]
     zlibrary_id: int
@@ -198,7 +213,9 @@ class AacZlib3BookDict(BaseBookDict, total=False):
     date_added: str
     category_id: str
     raw_aac: list["Zlib3Row"]
-    year: str
+    pages: str
+    cover_file: str
+    cover_path: str
 
 
 # ============================================================================
@@ -855,6 +872,11 @@ class AacMotwBookDict(BaseBookDict):
     aac_record: "AacRecord"
 
 
+class AacZhizhenBookDict(BaseBookDict):
+    zhizhen_id: str
+    aac_record: "AacRecord"
+
+
 class AacCzechOo42hcksBookDict(BaseBookDict):
     czech_oo42hcks_id: str
     aac_record: "AacRecord"
@@ -980,6 +1002,7 @@ BookDict = (
     | AacWanfangBookDict
     | AacZjjdBookDict
     | AacMotwBookDict
+    | AacZhizhenBookDict
     | AacCzechOo42hcksBookDict
 )
 
@@ -1219,6 +1242,12 @@ class SourceRecordAacMotw(TypedDict):
     source_why: str
 
 
+class SourceRecordAacZhizhen(TypedDict):
+    source_type: Literal["aac_zhizhen"]
+    source_record: AacZhizhenBookDict
+    source_why: str
+
+
 class SourceRecordAacCzechOo42hcks(TypedDict):
     source_type: Literal["aac_czech_oo42hcks"]
     source_record: AacCzechOo42hcksBookDict
@@ -1267,6 +1296,7 @@ SourceRecordWrapper = (
     | SourceRecordAacOclcLibrary
     | SourceRecordAacMotw
     | SourceRecordAacCzechOo42hcks
+    | SourceRecordAacZhizhen
 )
 
 
@@ -1525,70 +1555,6 @@ class DebugById(TypedDict):
 # ============================================================================
 SortField = str | dict[str, str]
 CustomSearchSorting = str | list[SortField]
-
-
-# ============================================================================
-# Inner source record - simplified version stored in aarecord
-# ============================================================================
-class InnerSourceRecordLgrs(TypedDict):
-    requested_func: str
-    requested_key: str
-    requested_value: str | int | list[str]
-    id: int
-    md5: str
-
-
-class InnerSourceRecordLgli(TypedDict):
-    requested_func: str
-    requested_key: str
-    requested_value: str | int | list[str]
-    f_id: int
-    md5: str
-    libgen_topic: str
-    libgen_id: int
-    fiction_id: int
-    fiction_rus_id: int
-    comics_id: int
-    scimag_id: int
-    standarts_id: int
-    magz_id: int
-    scimag_archive_path: str
-
-
-class InnerSourceRecordZlib(TypedDict):
-    requested_func: str
-    requested_key: str
-    requested_value: str | int | list[str]
-    zlibrary_id: int
-    md5: str | None
-    md5_reported: str | None
-    filesize: int
-    filesize_reported: int
-    in_libgen: int
-    pilimi_torrent: str
-
-
-class InnerSourceRecordAacZlib3(TypedDict):
-    requested_func: str
-    requested_key: str
-    requested_value: str | int | list[str]
-    zlibrary_id: int
-    md5: str | None
-    filesize: int | None
-    file_aacid: str | None
-    file_data_folder: str | None
-
-
-class InnerSourceRecordIa(TypedDict):
-    requested_func: str
-    requested_key: str
-    requested_value: str | int | list[str]
-    ia_id: str
-    aacid: str
-
-
-# Union of all inner source record types
-InnerSourceRecord = InnerSourceRecordLgrs | InnerSourceRecordLgli | InnerSourceRecordZlib | InnerSourceRecordAacZlib3 | InnerSourceRecordIa
 
 
 # ============================================================================

@@ -96,6 +96,7 @@ from allthethings.page.sources.aac_misc import (
     get_aac_wanfang_book_dicts,
     get_aac_zjjd_book_dicts,
     get_aac_motw_book_dicts,
+    get_aac_zhizhen_book_dicts,
 )
 
 __all__ = [
@@ -167,4 +168,5 @@ __all__ = [
     "get_aac_wanfang_book_dicts",
     "get_aac_zjjd_book_dicts",
     "get_aac_motw_book_dicts",
+    "get_aac_zhizhen_book_dicts",
 ]

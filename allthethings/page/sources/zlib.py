@@ -44,7 +44,6 @@ zlib_book_dict_comments: CommentsDict = {
     "file_data_folder": ("after", ["The AAC data folder / torrent that contains this file"]),
     "record_aacid": ("after", ["The AACID of the corresponding metadata entry in the zlib3_records collection"]),
     "file_aacid": ("after", ["The AACID of the corresponding metadata entry in the zlib3_files collection (corresponding to the data filename)"]),
-    "cover_url_guess": ("after", ["Anna's Archive best guess of the cover URL, based on the MD5."]),
     "removed": ("after", ["Whether the file has been removed from Z-Library. We typically don't know the precise reason."]),
 }
 
@@ -207,17 +206,45 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
             aac_zlib3_book_dict["file_data_folder"] = None
         aac_zlib3_book_dict["record_aacid"] = zlib_book["record"]["aacid"]
 
+        if list(zlib_book["record"]["metadata"].keys()) == ["zlibrary_id", "annabookinfo"] and len(aac_zlib3_book_dict["annabookinfo"]["errors"]) == 0:
+            aac_zlib3_book_dict["title"] = aac_zlib3_book_dict["annabookinfo"]["response"]["title"]
+            aac_zlib3_book_dict["author"] = aac_zlib3_book_dict["annabookinfo"]["response"]["author"]
+            aac_zlib3_book_dict["volume"] = aac_zlib3_book_dict["annabookinfo"]["response"]["volume"]
+            aac_zlib3_book_dict["year"] = aac_zlib3_book_dict["annabookinfo"]["response"]["year"]
+            aac_zlib3_book_dict["edition"] = aac_zlib3_book_dict["annabookinfo"]["response"]["edition"]
+            aac_zlib3_book_dict["publisher"] = aac_zlib3_book_dict["annabookinfo"]["response"]["publisher"]
+            aac_zlib3_book_dict["language"] = aac_zlib3_book_dict["annabookinfo"]["response"]["language"]
+            aac_zlib3_book_dict["pages"] = aac_zlib3_book_dict["annabookinfo"]["response"]["pages"]
+            aac_zlib3_book_dict["cover_file"] = aac_zlib3_book_dict["annabookinfo"]["response"]["cover"]
+            aac_zlib3_book_dict["filesize_reported"] = int(aac_zlib3_book_dict["annabookinfo"]["response"]["filesize"])
+            aac_zlib3_book_dict["extension"] = aac_zlib3_book_dict["annabookinfo"]["response"]["extension"]
+            aac_zlib3_book_dict["md5_reported"] = aac_zlib3_book_dict["annabookinfo"]["response"]["md5"]
+            aac_zlib3_book_dict["description"] = aac_zlib3_book_dict["annabookinfo"]["response"]["description"]
+            aac_zlib3_book_dict["category_id"] = ""
+        else:
+            if "/collections/" in (aac_zlib3_book_dict.get("cover_path") or ""):
+                aac_zlib3_book_dict["cover_file"] = aac_zlib3_book_dict["cover_path"].rsplit("/", 1)[-1]
+            else:
+                aac_zlib3_book_dict["cover_file"] = ""
+
+        aac_zlib3_book_dict["storage"] = ""
         zlib_deleted_comment = ""
         if "annabookinfo" in aac_zlib3_book_dict and len(aac_zlib3_book_dict["annabookinfo"]["errors"]) == 0:
             aac_zlib3_book_dict["ipfs_cid"] = aac_zlib3_book_dict["annabookinfo"]["response"]["ipfs_cid"]
             aac_zlib3_book_dict["ipfs_cid_blake2b"] = aac_zlib3_book_dict["annabookinfo"]["response"]["ipfs_cid_blake2b"]
             aac_zlib3_book_dict["storage"] = aac_zlib3_book_dict["annabookinfo"]["response"]["storage"]
-            if (aac_zlib3_book_dict["annabookinfo"]["response"]["identifier"] is not None) and (aac_zlib3_book_dict["annabookinfo"]["response"]["identifier"] != ""):
-                aac_zlib3_book_dict["isbns"].append(aac_zlib3_book_dict["annabookinfo"]["response"]["identifier"])
+            if "isbns" not in aac_zlib3_book_dict:
+                aac_zlib3_book_dict["isbns"] = []
+            for identifier in (aac_zlib3_book_dict["annabookinfo"]["response"].get("identifier") or "").split(","):
+                aac_zlib3_book_dict["isbns"].append(identifier.strip())
             zlib_deleted_comment = aac_zlib3_book_dict["annabookinfo"]["response"]["deleted_comment"].lower()
+
+        if aac_zlib3_book_dict["storage"] == "" and "/collections/" in (aac_zlib3_book_dict.get("cover_path") or ""):
+            aac_zlib3_book_dict["storage"] = aac_zlib3_book_dict["cover_path"][aac_zlib3_book_dict["cover_path"].index("/collections/") + len("/collections/") :].split("/", 1)[0]
 
         zlib_file_unified_data = allthethings.utils.make_file_unified_data()
         aac_zlib3_book_dict["file_unified_data"] = zlib_file_unified_data
+
         zlib_file_unified_data["filesize_best"] = aac_zlib3_book_dict.get("filesize") or 0
         if zlib_file_unified_data["filesize_best"] == 0:
             zlib_file_unified_data["filesize_best"] = aac_zlib3_book_dict.get("filesize_reported") or 0
@@ -235,8 +262,15 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
             print("------------------")
         zlib_file_unified_data["stripped_description_best"] = strip_description(aac_zlib3_book_dict["description"])
         zlib_file_unified_data["language_codes"] = get_bcp47_lang_codes(aac_zlib3_book_dict["language"] or "")
-        zlib_file_unified_data["added_date_unified"]["date_zlib_source"] = aac_zlib3_book_dict["date_added"].split("T", 1)[0]
+        if "date_added" in aac_zlib3_book_dict:
+            zlib_file_unified_data["added_date_unified"]["date_zlib_source"] = aac_zlib3_book_dict["date_added"].split("T", 1)[0]
+        else:
+            zlib_record_date_raw = aac_zlib3_book_dict["record_aacid"].split("__")[2][0:8]
+            zlib_file_unified_data["added_date_unified"]["date_zlib_source"] = f"{zlib_record_date_raw[0:4]}-{zlib_record_date_raw[4:6]}-{zlib_record_date_raw[6:8]}"
         zlib_add_edition_varia_normalized(aac_zlib3_book_dict)
+
+        if aac_zlib3_book_dict["storage"] != "" and aac_zlib3_book_dict["cover_file"] != "":
+            zlib_file_unified_data["cover_url_best"] = f"https://s3proxy.cdn-zlib.sk/covers299/collections/{aac_zlib3_book_dict["storage"]}/{aac_zlib3_book_dict["cover_file"]}"
 
         allthethings.utils.add_identifier_unified(aac_zlib3_book_dict["file_unified_data"], "aacid", aac_zlib3_book_dict["record_aacid"])
         if aac_zlib3_book_dict["file_aacid"] is not None:
@@ -262,9 +296,9 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
         else:
             raise Exception(f"Unexpected {zlib_deleted_comment=} for {aac_zlib3_book_dict=}")
 
-        if (aac_zlib3_book_dict.get("ipfs_cid") or "") != "":
+        if aac_zlib3_book_dict.get("ipfs_cid") is not None and aac_zlib3_book_dict["ipfs_cid"] != "":
             aac_zlib3_book_dict["file_unified_data"]["ipfs_infos"].append({"ipfs_cid": aac_zlib3_book_dict["ipfs_cid"], "from": "zlib_ipfs_cid"})
-        if (aac_zlib3_book_dict.get("ipfs_cid_blake2b") or "") != "":
+        if aac_zlib3_book_dict.get("ipfs_cid_blake2b") is not None and aac_zlib3_book_dict["ipfs_cid_blake2b"] != "":
             aac_zlib3_book_dict["file_unified_data"]["ipfs_infos"].append({"ipfs_cid": aac_zlib3_book_dict["ipfs_cid_blake2b"], "from": "zlib_ipfs_cid_blake2b"})
 
         category_name = None

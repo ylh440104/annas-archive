@@ -77,6 +77,7 @@ from allthethings.page.sources import (
     get_aac_wanfang_book_dicts,
     get_aac_zjjd_book_dicts,
     get_aac_motw_book_dicts,
+    get_aac_zhizhen_book_dicts,
 )
 
 from allthethings.page.aarecord import (
@@ -651,6 +652,13 @@ def datasets_zjjd_page() -> ResponseReturnValue:
 @page.get("/datasets/motw/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
 def datasets_motw_page() -> ResponseReturnValue:
+    return redirect("/datasets/other_metadata", code=302)
+
+
+@page.get("/datasets/zhizhen")
+@page.get("/datasets/zhizhen/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def datasets_zhizhen_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 
 
@@ -1365,6 +1373,13 @@ def motw_page(motw_id: str) -> ResponseReturnValue:
     return render_aarecord(f"motw:{motw_id}")
 
 
+@page.get("/zhizhen/<string:zhizhen_id>")
+@page.get("/zhizhen/<string:zhizhen_id>/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def zhizhen_page(zhizhen_id: str) -> ResponseReturnValue:
+    return render_aarecord(f"zhizhen:{zhizhen_id}")
+
+
 VIEWER_SUPPORTED_EXTENSIONS = {"pdfjs": ["pdf"], "foliatejs": ["epub", "fb2", "mobi", "azw3"], "djvujs": ["djvu"], "kthoom": ["cbz", "cbr"], "villainjs": ["rar", "zip"]}
 
 
@@ -1727,6 +1742,8 @@ def db_source_record_json(raw_path: str) -> ResponseReturnValue:
             result_dicts = get_aac_zjjd_book_dicts(session, path_key, [path_id])
         elif path_func == "get_aac_motw_book_dicts":
             result_dicts = get_aac_motw_book_dicts(session, path_key, [path_id])
+        elif path_func == "get_aac_zhizhen_book_dicts":
+            result_dicts = get_aac_zhizhen_book_dicts(session, path_key, [path_id])
         else:
             return render_db_page(request, '{"error":"Unknown path"}', 404)
         if len(result_dicts) == 0:
@@ -1828,6 +1845,7 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
             data_md5 = bytes.fromhex(canonical_md5)
             data_ip = allthethings.utils.canonical_ip_bytes(request.remote_addr)
             mariapersist_session.connection().execute(
+                # pyrefly: ignore [missing-attribute, not-callable]
                 text("INSERT IGNORE INTO mariapersist_fast_download_access (md5, ip, account_id) VALUES (:md5, :ip, :account_id)").bindparams(md5=data_md5, ip=data_ip, account_id=account_id)
             )  # type: ignore[misc]
             mariapersist_session.commit()
@@ -1977,6 +1995,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     data_md5 = bytes.fromhex(canonical_md5)
     with Session(mariapersist_engine) as mariapersist_session:
         mariapersist_session.connection().execute(
+            # pyrefly: ignore [missing-attribute, not-callable]
             text("INSERT IGNORE INTO mariapersist_slow_download_access (md5, ip, account_id, pseudo_ipv4) VALUES (:md5, :ip, :account_id, :pseudo_ipv4)").bindparams(
                 md5=data_md5, ip=data_ip, account_id=account_id, pseudo_ipv4=data_pseudo_ipv4
             )
@@ -1984,6 +2003,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
         mariapersist_session.commit()
         data_hour_since_epoch = int(time.time() / 3600)
         mariapersist_session.connection().execute(
+            # pyrefly: ignore [missing-attribute, not-callable]
             text(
                 "INSERT INTO mariapersist_slow_download_access_pseudo_ipv4_hourly (pseudo_ipv4, hour_since_epoch, count) VALUES (:pseudo_ipv4, :hour_since_epoch, 1) ON DUPLICATE KEY UPDATE count = count + 1"
             ).bindparams(hour_since_epoch=data_hour_since_epoch, pseudo_ipv4=data_pseudo_ipv4)

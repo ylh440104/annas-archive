@@ -3,7 +3,7 @@ Core aarecord processing functions.
 This module contains functions for fetching, scoring, merging, and finalizing aarecords.
 """
 
-from typing import Any, Callable, cast
+from typing import Any, cast
 import orjson
 import re
 import collections
@@ -90,6 +90,7 @@ from allthethings.page.sources import (
     get_aac_wanfang_book_dicts,
     get_aac_zjjd_book_dicts,
     get_aac_motw_book_dicts,
+    get_aac_zhizhen_book_dicts,
 )
 
 number_of_get_aarecords_elasticsearch_exceptions = 0
@@ -268,6 +269,7 @@ def get_aarecord_sources(aarecord: Aarecord) -> list[str]:
                 *(["wanfang"] if (aarecord_id_split[0] == "wanfang" and len(source_records_by_type["aac_wanfang"]) > 0) else []),
                 *(["zjjd"] if (aarecord_id_split[0] == "zjjd" and len(source_records_by_type["aac_zjjd"]) > 0) else []),
                 *(["motw"] if (aarecord_id_split[0] == "motw" and len(source_records_by_type["aac_motw"]) > 0) else []),
+                *(["zhizhen"] if (aarecord_id_split[0] == "zhizhen" and len(source_records_by_type["aac_zhizhen"]) > 0) else []),
             ]
         )
     )
@@ -325,6 +327,7 @@ def get_primary_source(aarecord_id_split: tuple[str, str], sources: list[str], a
             "date_wanfang_meta_scrape",
             "date_zjjd_meta_scrape",
             "date_motw_meta_scrape",
+            "date_zhizhen_meta_scrape",
             "date_upload_record",
         ]:
             continue
@@ -486,6 +489,12 @@ def get_transitive_lookup_dicts(session: Session, lookup_table_name: str, codes:
             for return_dict in get_aac_zjjd_book_dicts(session, "zjjd_id", split_ids["zjjd"]):
                 for code in codes_by_aarecord_ids[f"zjjd:{return_dict['zjjd_id']}"]:
                     retval[code].append(return_dict)
+        elif lookup_table_name == "aarecords_codes_zhizhen_for_lookup":
+            if len(split_ids["zhizhen"]) != len(codes_by_aarecord_ids):
+                raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
+            for return_dict in get_aac_zhizhen_book_dicts(session, "zhizhen_id", split_ids["zhizhen"]):
+                for code in codes_by_aarecord_ids[f"zhizhen:{return_dict['zhizhen_id']}"]:
+                    retval[code].append(return_dict)
         elif lookup_table_name == "aarecords_codes_duxiu_ssid_for_lookup":
             if len(split_ids["duxiu_ssid"]) != len(codes_by_aarecord_ids):
                 raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
@@ -624,6 +633,7 @@ def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]]
         },
     )
 
+
 TRANSITIVE_CODE_NAMES = [
     "isbn13",
     "ol",
@@ -644,6 +654,8 @@ TRANSITIVE_CODE_NAMES = [
     "hathi",
 ]
 TRANSITIVE_CODE_NAMES_WITH_LEGITIMATELY_LOTS_OF_VALUES = ["oclc_library"]
+
+
 def add_to_transitive_codes(identifiers_unified: dict[str, list[Any]], aarecord_id: str, transitive_codes: dict[tuple[str, str], list[str]]):
     for code_name, code_values in identifiers_unified.items():
         # Filter out obscenely long ISBN lists, e.g. https://archive.org/details/240524-CL-aa
@@ -735,6 +747,7 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
     aac_wanfang_book_dicts = {("wanfang:" + item["wanfang_id"]): item for item in get_aac_wanfang_book_dicts(session, "wanfang_id", split_ids["wanfang"])}
     aac_zjjd_book_dicts = {("zjjd:" + item["zjjd_id"]): item for item in get_aac_zjjd_book_dicts(session, "zjjd_id", split_ids["zjjd"])}
     aac_motw_book_dicts = {("motw:" + item["motw_id"]): item for item in get_aac_motw_book_dicts(session, "motw_id", split_ids["motw"])}
+    aac_zhizhen_book_dicts = {("zhizhen:" + item["zhizhen_id"]): item for item in get_aac_zhizhen_book_dicts(session, "zhizhen_id", split_ids["zhizhen"])}
     aac_oclc_library_book_dicts = {("oclc_library:" + item["oclc_library"]): item for item in get_aac_oclc_library_book_dicts(session, "oclc_library", split_ids["oclc_library"])}
 
     transitive_codes = collections.defaultdict[tuple[str, str], list[str]](list)
@@ -858,6 +871,9 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
 
         if source_record := aac_motw_book_dicts.get(aarecord_id):
             first_pass_source_records.append({"source_type": "aac_motw", "source_record": source_record, "source_why": "aac_motw_book_dicts"})
+
+        if source_record := aac_zhizhen_book_dicts.get(aarecord_id):
+            first_pass_source_records.append({"source_type": "aac_zhizhen", "source_record": source_record, "source_why": "aac_zhizhen_book_dicts"})
 
         aarecord["file_unified_data"] = allthethings.utils.make_file_unified_data()
         allthethings.utils.add_identifier_unified(aarecord["file_unified_data"], "aarecord_id", aarecord_id)
@@ -1626,7 +1642,6 @@ def get_aarecords_internal_mysql_finalize(
             allthethings.utils.add_identifier_unified(aarecord["file_unified_data"], "ipfs_cid", ipfs_info["ipfs_cid"])
 
         # Select the cover_url_normalized in order of what is likely to be the best one.
-        # For now, keep out cover urls from zlib entirely, and only add them ad-hoc from aac_zlib3_book.cover_path.
         aarecord["file_unified_data"]["cover_url_best"], aarecord["file_unified_data"]["cover_url_additional"], debug_by_id[aarecord_id]["cover_url_provenance"] = merge_file_unified_data_strings(
             source_records_presented_metadata_by_type,
             [
@@ -1637,6 +1652,7 @@ def get_aarecords_internal_mysql_finalize(
                 [("lgrsfic_book", "cover_url_best")],
                 [("lgli_file", "cover_url_best")],
                 [("ol", "cover_url_best")],
+                [("aac_zlib3_book", "cover_url_best")],
                 [("isbndb", "cover_url_best")],
                 [("libby", "cover_url_best")],
                 [("aac_hathi", "cover_url_best")],
@@ -1993,6 +2009,9 @@ def get_aarecords_internal_mysql_finalize(
         elif aarecord_id_split[0] == "motw":
             if "date_motw_meta_scrape" in aarecord["file_unified_data"]["added_date_unified"]:
                 aarecord["file_unified_data"]["added_date_best"] = aarecord["file_unified_data"]["added_date_unified"]["date_motw_meta_scrape"]
+        elif aarecord_id_split[0] == "zhizhen":
+            if "date_zhizhen_meta_scrape" in aarecord["file_unified_data"]["added_date_unified"]:
+                aarecord["file_unified_data"]["added_date_best"] = aarecord["file_unified_data"]["added_date_unified"]["date_zhizhen_meta_scrape"]
         else:
             raise Exception(f"Unknown {aarecord_id_split[0]=}")
 
@@ -2117,8 +2136,7 @@ def get_aarecords_internal_mysql_finalize(
                             "file_data_folder": source_record["source_record"]["file_data_folder"],
                             "record_aacid": source_record["source_record"]["record_aacid"],
                             "file_aacid": source_record["source_record"]["file_aacid"],
-                            "cover_path": (source_record["source_record"].get("cover_path") or ""),
-                            "storage": (source_record["source_record"].get("storage") or ""),
+                            "storage": source_record["source_record"]["storage"],
                         },
                     }
                 )
@@ -2585,6 +2603,18 @@ def get_aarecords_internal_mysql_finalize(
                         },
                     }
                 )
+            elif source_record["source_type"] == "aac_zhizhen":
+                aarecord["source_records"].append(
+                    {
+                        **source_record,
+                        "source_record": {
+                            "requested_func": source_record["source_record"]["requested_func"],
+                            "requested_key": source_record["source_record"]["requested_key"],
+                            "requested_value": source_record["source_record"]["requested_value"],
+                            "zhizhen_id": source_record["source_record"]["zhizhen_id"],
+                        },
+                    }
+                )
             else:
                 raise Exception(f"Unknown {source_record['source_type']=}")
 
@@ -2833,6 +2863,7 @@ def get_record_sources_mapping(display_lang: str) -> dict[str, str]:
             "zjjd": "zjjd",  # TODO:TRANSLATE
             "oclc_library": "oclc_library",  # TODO:TRANSLATE
             "motw": "motw",  # TODO:TRANSLATE
+            "zhizhen": "zhizhen",  # TODO:TRANSLATE
         }
 
 
@@ -2875,7 +2906,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
             )
         )
     for index in range(len(allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER)):
-        if 'known_mirror_mode' in g and g.known_mirror_mode:
+        if "known_mirror_mode" in g and g.known_mirror_mode:
             if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[index]:
                 additional["slow_partner_urls"].append(
                     (
@@ -2947,11 +2978,8 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     md5_content_type_mapping = get_md5_content_type_mapping(allthethings.utils.get_base_lang_code(get_locale()))
 
     cover_url = aarecord["file_unified_data"]["cover_url_best"]
-    zlib3_cover_path = (next(iter(source_records_by_type["aac_zlib3_book"]), {})).get("cover_path") or ""
-    if "/collections/" in zlib3_cover_path:
-        cover_url = f"https://s3proxy.cdn-zlib.sk/{zlib3_cover_path}"
-    elif "zlib" in cover_url or "1lib" in cover_url or "libgen.is" in cover_url:  # Remove old broken cover_urls.
-        non_broken_covers = [url for url in aarecord["file_unified_data"]["cover_url_additional"] if ("zlib" not in url and "1lib" not in url and "libgen.is" not in url)]
+    if "1lib" in cover_url or "libgen.is" in cover_url:  # Remove old broken cover_urls.
+        non_broken_covers = [url for url in aarecord["file_unified_data"]["cover_url_additional"] if ("1lib" not in url and "libgen.is" not in url)]
         if len(non_broken_covers) > 0:
             cover_url = non_broken_covers[0]
         else:
@@ -3662,6 +3690,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 "CADAL Book Search UUID" if aarecord_id_split[0] == "cadal_books_search_uuid" else "",  # TODO:TRANSLATE
                 "oclc_library" if aarecord_id_split[0] == "oclc_library" else "",  # TODO:TRANSLATE
                 "motw" if aarecord_id_split[0] == "motw" else "",  # TODO:TRANSLATE
+                "zhizhen" if aarecord_id_split[0] == "zhizhen" else "",  # TODO:TRANSLATE
             ]
         ),
         "filename": additional["original_filename_best"],

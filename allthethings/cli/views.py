@@ -281,7 +281,7 @@ def mysql_build_aac_tables_internal():
                     if original_md5_matches is None:
                         raise Exception(f"'original_md5' found, but not in an expected format! '{line}'")
                     md5 = original_md5_matches[1]
-                elif (md5 is None) and (b'"md5":"' in line) and ((b'"type":"w_baidu_csv"' in line) or (b'"type":"dx_20240122__remote_files"' in line)):
+                elif (md5 is None) and (b'"md5":"' in line) and (("zlib3_records" == collection) or (b'"type":"w_baidu_csv"' in line) or (b'"type":"dx_20240122__remote_files"' in line)):
                     md5_matches = re.search(rb'"md5":"([^"]*)"', line)
                     md5 = md5_matches[1]
                 elif (md5 is None) and (b'"md5_reported"' in line):
@@ -774,6 +774,7 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     "wanfang": "aarecords_codes_wanfang",
     "zjjd": "aarecords_codes_zjjd",
     "motw": "aarecords_codes_motw",
+    "zhizhen": "aarecords_codes_zhizhen",
 }
 
 AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
@@ -1031,6 +1032,7 @@ def elastic_build_aarecords_all_internal():
     elastic_build_aarecords_wanfang_internal()
     elastic_build_aarecords_zjjd_internal()
     elastic_build_aarecords_motw_internal()
+    elastic_build_aarecords_zhizhen_internal()
     elastic_build_aarecords_magzdb_internal()
     elastic_build_aarecords_nexusstc_internal()
     elastic_build_aarecords_isbndb_internal()
@@ -1528,6 +1530,18 @@ def elastic_build_aarecords_motw():
 def elastic_build_aarecords_motw_internal():
     new_tables_internal("aarecords_codes_motw", ["aarecords_codes_motw_for_lookup"])  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common("annas_archive_meta__aacid__motw_records", lambda batch: [f"motw:{row['primary_id']}" for row in batch])
+
+
+#################################################################################################
+# ./run flask cli elastic_build_aarecords_zhizhen
+@cli.cli.command("elastic_build_aarecords_zhizhen")
+def elastic_build_aarecords_zhizhen():
+    elastic_build_aarecords_zhizhen_internal()
+
+
+def elastic_build_aarecords_zhizhen_internal():
+    new_tables_internal("aarecords_codes_zhizhen")  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    build_common("annas_archive_meta__aacid__zhizhen_records", lambda batch: [f"zhizhen:{row['primary_id']}" for row in batch])
 
 
 #################################################################################################

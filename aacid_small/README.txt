@@ -190,3 +190,4 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - aacid__zhizhen_records__20260215T000000Z__DRwFvRgSwm34e77txFqetK => Record with proc_ssid
 - aacid__zhizhen_records__20260215T000000Z__TtisMAX98fEmMw77qoGjqu => Record with proc_doi_id
 - aacid__zhizhen_records__20260215T000000Z__NrKnsKgSmohG5uYwVd9htL => Another random record
+- aacid__zhizhen_records__20260215T000000Z__UN4RJksnugrnN2akbLxsGW => ISBN 9780415485777 => aacid__zlib3_files__20230808T081059Z__23114549__cCzUFJpXAMxh5BpVwUugcj / aacid__zlib3_records__20240809T203134Z__23114549__j42YdH4WJuw4Un6Zz6hGq8 (modified to contain ISBN 9780415485777 directly)

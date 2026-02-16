@@ -1187,6 +1187,32 @@ def get_aarecords_internal_mysql_finalize(
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
                 _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
+    for code_full, zhizhen_book_dicts_prefilter in get_transitive_lookup_dicts(
+        session,
+        "aarecords_codes_zhizhen_for_lookup",
+        [code for code in transitive_codes.keys() if code[0] in ["duxiu_ssid", "duxiu_dxid", "isbn13", "doi"]],
+    ).items():
+        zhizhen_book_dicts = [zhizhen_book_dict for zhizhen_book_dict in zhizhen_book_dicts_prefilter if zhizhen_book_dict["file_unified_data"]["content_type_best"] != "other"]
+        for aarecord_id in transitive_codes[code_full]:
+            if len(zhizhen_book_dicts) > 5:
+                raise Exception(f"ERROR: {len(zhizhen_book_dicts)=} > 5 for {aarecord_id=}")
+            for zhizhen_book_dict in zhizhen_book_dicts:
+                if any(
+                    [
+                        source_record["source_record"]["zhizhen_id"] == zhizhen_book_dict["zhizhen_id"]
+                        for source_record in source_records_transitive_by_aarecord_id[aarecord_id]
+                        if source_record["source_type"] == "aac_zhizhen"
+                    ]
+                ):
+                    continue
+                source_record = {
+                    "source_type": "aac_zhizhen",
+                    "source_record": zhizhen_book_dict,
+                    "source_why": f"get_transitive_lookup_dicts('aarecords_codes_zhizhen_for_lookup') -- transitive_codes[{code_full}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(code_full)])}",
+                }
+                source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+                _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
+
     # Add codes from second-order transitive records to `transitive_codes` and combine `first_and_1_5_pass_debugs_url_by_identifiers_codes` for debug purposes.
     first_and_1_5_pass_debugs_url_by_identifiers_codes_by_aarecord_id = {}
     for aarecord_id in aarecord_ids:

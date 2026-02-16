@@ -2711,7 +2711,7 @@ def normalize_isbn(string):
     return canonical_isbn13
 
 
-def add_isbns_unified(output_dict, potential_isbns):
+def add_isbns_unified(output_dict, potential_isbns: list[str]):
     if len(potential_isbns) == 0:
         return
     isbn10s = set()

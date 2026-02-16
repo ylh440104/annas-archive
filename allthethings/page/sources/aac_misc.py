@@ -2676,7 +2676,7 @@ def get_aac_shukui_book_dicts(session: Session, key: str, values: list[str]) -> 
         # if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
         #     aac_shukui_book_dict['file_unified_data']['year_best'] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_shukui_book_dict["file_unified_data"], (aac_record["metadata"]["isbn"] or "").split(","))
+        allthethings.utils.add_isbns_unified(aac_shukui_book_dict["file_unified_data"], str(aac_record["metadata"]["isbn"] or "").split(","))
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict["file_unified_data"], "md5", aac_record["metadata"]["md5"])
         allthethings.utils.add_identifier_unified(aac_shukui_book_dict["file_unified_data"], "shukui_acc", aac_record["metadata"]["id"])
 
@@ -2754,7 +2754,7 @@ def get_aac_sklib_book_dicts(session: Session, key: str, values: list[str]) -> l
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_sklib_book_dict["file_unified_data"]["year_best"] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_sklib_book_dict["file_unified_data"], (aac_record["metadata"]["ISBN"] or "").split(","))
+        allthethings.utils.add_isbns_unified(aac_sklib_book_dict["file_unified_data"], str(aac_record["metadata"]["ISBN"] or "").split(","))
 
         for keyword in (aac_record["metadata"].get("keyWords") or "").split(";"):
             allthethings.utils.add_classification_unified(aac_sklib_book_dict["file_unified_data"], "sklib_keyword", keyword.strip())
@@ -3025,7 +3025,7 @@ def get_aac_wanfang_book_dicts(session: Session, key: str, values: list[str]) ->
             ]
         )
 
-        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict["file_unified_data"], (aac_record["metadata"]["isbn"] or "").split(","))
+        allthethings.utils.add_isbns_unified(aac_wanfang_book_dict["file_unified_data"], str(aac_record["metadata"]["isbn"] or "").split(","))
 
         if (title1_stripped := (aac_record["metadata"].get("title1") or "").strip()) != "":
             allthethings.utils.add_identifier_unified(aac_wanfang_book_dict["file_unified_data"], "filepath", allthethings.utils.prefix_filepath("wanfang", title1_stripped + ".pdf"))
@@ -3099,7 +3099,7 @@ def get_aac_zjjd_book_dicts(session: Session, key: str, values: list[str]) -> li
         if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
             aac_zjjd_book_dict["file_unified_data"]["year_best"] = potential_year[0]
 
-        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict["file_unified_data"], (aac_record["metadata"]["isbn"] or "").split(","))
+        allthethings.utils.add_isbns_unified(aac_zjjd_book_dict["file_unified_data"], str(aac_record["metadata"]["isbn"] or "").split(","))
 
         if (pdfUrl_stripped := (aac_record["metadata"].get("pdfUrl") or "").strip()) != "":
             allthethings.utils.add_identifier_unified(aac_zjjd_book_dict["file_unified_data"], "filepath", allthethings.utils.prefix_filepath("zjjd", pdfUrl_stripped.rsplit("/", 1)[-1]))
@@ -3720,7 +3720,7 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         if (issn_stripped := (aac_record["metadata"].get("ISSN") or "").strip()) != "":
             allthethings.utils.add_issn_unified(aac_zhizhen_book_dict["file_unified_data"], issn_stripped)
         if (isbn_stripped := (aac_record["metadata"].get("ISBN") or "").strip()) != "":
-            allthethings.utils.add_isbns_unified(aac_zhizhen_book_dict["file_unified_data"], isbn_stripped)
+            allthethings.utils.add_isbns_unified(aac_zhizhen_book_dict["file_unified_data"], [isbn_stripped])
         if (doi_stripped := (aac_record["metadata"].get("proc_doi_id") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "doi", doi_stripped.lower())
         if (proc_dxid_stripped := (aac_record["metadata"].get("proc_dxid") or "").strip()) not in ["", "0", 0]:

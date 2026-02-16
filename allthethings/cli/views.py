@@ -799,6 +799,7 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     "duxiu_ssid": {"table_name": "aarecords_codes_duxiu_ssid_for_lookup", "code_names": ["isbn13"]},
     "cadal_ssno": {"table_name": "aarecords_codes_cadal_ssno_for_lookup", "code_names": ["isbn13"]},
     "motw": {"table_name": "aarecords_codes_motw_for_lookup", "code_names": ["filepath"]},
+    "zhizhen": {"table_name": "aarecords_codes_zhizhen_for_lookup", "code_names": ["duxiu_ssid", "duxiu_dxid", "isbn", "doi"]},
 }
 
 
@@ -1540,7 +1541,7 @@ def elastic_build_aarecords_zhizhen():
 
 
 def elastic_build_aarecords_zhizhen_internal():
-    new_tables_internal("aarecords_codes_zhizhen")  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
+    new_tables_internal("aarecords_codes_zhizhen", ["aarecords_codes_zhizhen_for_lookup"])  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common("annas_archive_meta__aacid__zhizhen_records", lambda batch: [f"zhizhen:{row['primary_id']}" for row in batch])
 
 

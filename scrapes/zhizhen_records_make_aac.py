@@ -1,8 +1,8 @@
 import shortuuid
 import orjson
 import uuid
+import collections
 from urllib.parse import urlparse, parse_qs, unquote
-
 
 timestamp = "20260215T000000Z"
 output_filename = f"annas_archive_meta__aacid__zhizhen_records__{timestamp}--{timestamp}.jsonl"
@@ -41,6 +41,7 @@ def dict_factory(cursor, row):
 TITLE_PREFIX = "http://ss.zhizhen.com/detail_"
 
 seen_title_ids = set()
+key_counts = collections.defaultdict(int)
 
 
 def process_record(record):
@@ -48,14 +49,14 @@ def process_record(record):
 
     title_url = clean_url(record["zhizhen_title_url"])
     if not title_url.startswith(TITLE_PREFIX):
-        print(f"Invalid {title_url=} {record=}")
+        # print(f"Invalid {title_url=} {record=}")
         title_id = "missing_id_" + shortuuid.encode(uuid.uuid5(namespace, orjson.dumps(row).decode()))
     else:
         title_id = title_url[len(TITLE_PREFIX) :]
 
-    if title_id in seen_title_ids:
+    if hash(title_id) in seen_title_ids:
         return None
-    seen_title_ids.add(title_id)
+    seen_title_ids.add(hash(title_id))
 
     new_record = {
         "aacid": f"aacid__zhizhen_records__{timestamp}__{record_uuid}",
@@ -70,6 +71,8 @@ def process_record(record):
     for key in list(new_record["metadata"].keys()):
         if new_record["metadata"][key] is None or new_record["metadata"][key] == "":
             del new_record["metadata"][key]
+        else:
+            key_counts[key] += 1
 
     return new_record
 
@@ -153,7 +156,11 @@ with open(output_filename, "wb") as outfile:
                 line = line.strip()
                 if line == b"":
                     continue
-                row = orjson.loads(line)
+                try:
+                    row = orjson.loads(line)
+                except Exception:
+                    print(f"Invalid line: {line=}")
+                    continue
                 record = process_record(row)
                 if record is None:
                     continue
@@ -164,4 +171,4 @@ with open(output_filename, "wb") as outfile:
                 outfile.write(orjson.dumps(record, option=orjson.OPT_APPEND_NEWLINE))
             print(f"{lines_in_file=}")
 
-print("Done")
+print(f"Done! {key_counts.items()=}")

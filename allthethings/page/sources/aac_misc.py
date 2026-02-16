@@ -3235,7 +3235,7 @@ def get_aac_motw_book_dicts(session: Session, key: str, values: list[str]) -> li
     return aac_motw_book_dicts
 
 
-zhizhen_split = re.compile(r";\||；|;|,|，| ")
+ZHIZHEN_SPLIT = re.compile(r";\||；|;|,|，| ")
 
 
 def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) -> list[AacZhizhenBookDict]:
@@ -3286,111 +3286,112 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "aacid", aac_record["aacid"])
         allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen", primary_id)
 
-        # cat annas_archive_meta__aacid__zhizhen_records__20260215T000000Z--20260215T000000Z.jsonl | jq -r '.metadata | keys[]' | uq
-        # cat annas_archive_meta__aacid__zhizhen_records__20260215T000000Z--20260215T000000Z.jsonl | jq -r '.metadata | keys[]' | sort | uniq -c | sort -n
-        # {
-        #   "title_id": "title_id",
-        #   "basic_cover_url": "basic_cover_url",
-        #   "basic_link_url": "basic_link_url",
-        #   "proc_dxid": "proc_dxid",
-        #   "标题": "Title",
-        #   "类型": "Type",
-        #   "摘要": "Abstract",
-        #   "分类号": "Classification number",
-        #   "proc_class_id": "proc_class_id",
-        #   "本科生分类": "Undergraduate classification",
-        #   "研究生分类": "Graduate classification",
-        #   "关键词": "Keywords",
-        #   "proc_source_name_id": "proc_source_name_id",
-        #   "页码": "Page numbers",
-        #   "年份": "Year",
-        #   "期刊名": "Journal name",
-        #   "期号": "Issue number",
-        #   "作者及作者单位": "Authors and affiliations",
-        #   "ISSN": "ISSN",
-        #########################
-        #   "作者": "Author",
-        #   "日期": "Date",
-        #   "basic_category_no": "basic_category_no",
-        #   "proc_ssid": "proc_ssid",
-        #   "special_organization": "special_organization",
-        #   "图书来源": "Book source",
-        #   "图片上下文": "Image context",
-        #   "当前页码": "Current page number",
-        #   "发布日期": "Publication date",
-        #   "内容提要": "Content summary",
-        #   "年鉴名称": "Yearbook name",
-        #   "覆盖学科": "Covered disciplines",
-        #   "英文期刊名": "English journal name",
-        #   "学位名称": "Degree name",
-        #   "学位年度": "Degree year",
-        #   "学位授予单位": "",
-        #   "导师姓名": "Advisor name",
-        #   "卷号": "Volume number",
-        #   "基金": "Funding",
-        #   "重要收录": "Major indexing",
-        #   "proc_doi_id": "proc_doi_id",
-        #   "发表日期": "Publication date",
-        #   "外文关键词": "Foreign-language keywords",
-        #   "外文摘要": "Foreign-language abstract",
-        #   "英文作者": "English author(s)",
-        #   "专利类型": "Patent type",
-        #   "公开号": "Publication number",
-        #   "公开日期": "Disclosure date",
-        #   "发明人": "Inventor(s)",
-        #   "国省代码": "Country/province code",
-        #   "地址": "Address",
-        #   "申请人": "Applicant",
-        #   "申请号": "Application number",
-        #   "申请日期": "Application date",
-        #   "实施日期": "Implementation date",
-        #   "标准号": "Standard number",
-        #   "标准状态": "Standard status",
-        #   "标准简介": "Standard overview",
-        #   "起草单位": "Drafting organization(s)",
-        #   "出版日期": "Publication date",
-        #   "报纸名称": "Newspaper name",
-        #   "版次": "Edition",
-        #   "副篇名": "Subtitle",
-        #   "ISBN": "ISBN",
-        #   "丛书名": "Series title",
-        #   "中图分类号": "Chinese Library Classification number",
-        #   "价格": "Price",
-        #   "出版社": "Publisher",
-        #   "开本": "Book format",
-        #   "主题词": "Subject terms",
-        #   "会议名称": "Conference name",
-        #   "会议地点2": "Conference location 2",
-        #   "会议录": "Proceedings",
-        #   "召开年": "Year held",
-        #   "公布年份": "Year announced",
-        #   "完成人及完成单位": "Contributors and their organizations",
-        #   "成果简介": "Achievement summary",
-        #   "项目年度编号": "Project annual number",
-        #   "英文题名": "English title",
-        #   "效力范围": "Scope of validity",
-        #   "文号": "Document number",
-        #   "时效性": "Timeliness",
-        #   "颁布单位": "Issuing authority",
-        #   "颁布日期": "Promulgation date",
-        #   "会议地点1": "Conference location 1",
-        #   "发布机构": "Publishing organization",
-        #   "标准详细说明": "Detailed standard description",
-        #   "作者及主讲人单位": "Authors and presenter affiliations",
-        #   "系列名称": "Series name",
-        #   "标准类型": "Standard type",
-        #   "审判程序": "Trial procedure",
-        #   "审理法院": "Court",
-        #   "案由": "Cause of action"
-        # }
+        # 564197355: "title_id" — "Title ID"
+        # 564197355: "proc_dxid" — "Processing DXID"
+        # 564197355: "basic_link_url" — "Link URL"
+        # 564193714: "类型" — "Type"
+        # 564193714: "basic_cover_url" — "Cover URL"
+        # 564193589: "标题" — "Title"
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ (Almost) all
+        # 377879592: "proc_source_name_id" — "Processing source name ID"
+        # 332855077: "摘要" — "Abstract"
+        # 295299368: "年份" — "Year"
+        # 291593726: "proc_class_id" — "Processing class ID"
+        # 286058722: "本科生分类" — "Undergraduate category"
+        # 276604390: "研究生分类" — "Graduate category"
+        # 274661822: "页码" — "Page numbers"
+        # 272342292: "期刊名" — "Journal name"
+        # 266759092: "作者及作者单位" — "Authors and affiliations"
+        # 244449187: "ISSN" — "ISSN"
+        # 236962433: "期号" — "Issue number"
+        # 207210896: "关键词" — "Keywords"
+        # 175545122: "卷号" — "Volume number"
+        # 150000910: "分类号" — "Classification number"
+        # 141386826: "重要收录" — "Major indexing"
+        # 116423789: "proc_doi_id" — "Processing DOI ID"
+        # 106128502: "出版日期" — "Publication date"
+        # 105525403: "proc_ssid" — "Processing SSID"
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 100 million
+        # 96079397: "报纸名称" — "Newspaper name"
+        # 95688904: "版次" — "Edition (page/section)"
+        # 71673587: "作者" — "Author(s)"
+        # 61759539: "申请号" — "Application number"
+        # 61713069: "申请日期" — "Application date"
+        # 61683172: "申请人" — "Applicant"
+        # 61573759: "发明人" — "Inventor(s)"
+        # 57154343: "公开日期" — "Publication date (patent)"
+        # 53502831: "公开号" — "Publication number"
+        # 46186493: "英文期刊名" — "English journal name"
+        # 44716378: "覆盖学科" — "Covered disciplines"
+        # 40814564: "发表日期" — "Publication date"
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 40 million
+        # 26423852: "专利类型" — "Patent type"
+        # 26159068: "地址" — "Address"
+        # 24030949: "日期" — "Date"
+        # 23999098: "基金" — "Funding"
+        # 23763464: "国省代码" — "Country/Province code"
+        # 20943091: "年鉴名称" — "Yearbook name"
+        # 17359245: "学位授予单位" — "Degree-awarding institution"
+        # 17263244: "学位年度" — "Degree year"
+        # 16862600: "外文摘要" — "Foreign-language abstract"
+        # 16515462: "副篇名" — "Subtitle"
+        # 15867333: "外文关键词" — "Foreign-language keywords"
+        # 15604120: "学位名称" — "Degree name"
+        # 15436645: "导师姓名" — "Advisor name"
+        # 15334708: "英文作者" — "English author(s)"
+        # 14697678: "会议名称" — "Conference name"
+        # 14484475: "召开年" — "Year held"
+        # 13803953: "发布日期" — "Release date"
+        # 13583944: "文号" — "Document number"
+        # 13090458: "内容提要" — "Summary"
+        # 12155890: "审判程序" — "Trial procedure"
+        # 11841863: "审理法院" — "Court"
+        # 11758038: "案由" — "Cause of action"
+        # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 10 million
+        # 9974408: "出版社" — "Publisher"
+        # 9683636: "会议地点2" — "Conference location 2"
+        # 9644996: "会议地点1" — "Conference location 1"
+        # 8900631: "会议录" — "Proceedings"
+        # 8872499: "ISBN" — "ISBN"
+        # 6589436: "中图分类号" — "Chinese Library Classification (CLC) number"
+        # 6556455: "发布机构" — "Issuing organization"
+        # 6238746: "价格" — "Price"
+        # 5839753: "special_organization" — "Special organization"
+        # 4963128: "开本" — "Book format/size"
+        # 4934878: "主题词" — "Subject terms"
+        # 3254930: "标准号" — "Standard number"
+        # 3017542: "项目年度编号" — "Project annual number"
+        # 2973620: "完成人及完成单位" — "Contributors and their institutions"
+        # 2889722: "作者及主讲人单位" — "Authors' and presenters' institutions"
+        # 2791476: "成果简介" — "Achievement summary"
+        # 2545159: "实施日期" — "Implementation date"
+        # 2322202: "丛书名" — "Series title"
+        # 1968155: "分类编号" — "Classification code"
+        # 1679824: "效力范围" — "Scope of validity"
+        # 1679043: "颁布日期" — "Promulgation date"
+        # 1668135: "时效性" — "Validity period (timeliness)"
+        # 1652843: "颁布单位" — "Promulgating authority"
+        # 1530073: "标准状态" — "Standard status"
+        # 1506455: "当前页码" — "Current page number"
+        # 1506455: "图片上下文" — "Image context"
+        # 1470532: "图书来源" — "Book source"
+        # 1218979: "系列名称" — "Series name"
+        # 983236: "公布年份" — "Year announced"
+        # 971342: "标准简介" — "Standard summary"
+        # 948791: "英文题名" — "English title"
+        # 863135: "basic_category_no" — "Category number"
+        # 628532: "标准类型" — "Standard type"
+        # 414621: "起草单位" — "Drafting organization"
+        # 199489: "标准详细说明" — "Detailed standard description"
+        # 2827: "来源名称" — "Source name"
 
         if (title_stripped := (aac_record["metadata"].get("标题") or "").strip()) != "":  # Title
-            aac_zhizhen_book_dict["file_unified_data"]["title_best"] = title_stripped
+            aac_zhizhen_book_dict["file_unified_data"]["title_additional"].append(title_stripped)
         if (english_title_stripped := (aac_record["metadata"].get("英文题名") or "").strip()) != "":  # English Title
             aac_zhizhen_book_dict["file_unified_data"]["title_additional"].append(english_title_stripped)
 
         if (author_stripped := (aac_record["metadata"].get("作者") or "").strip()) != "":  # Author
-            aac_zhizhen_book_dict["file_unified_data"]["author_best"] = author_stripped
+            aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(author_stripped)
         if (authors_and_affiliations_stripped := (aac_record["metadata"].get("作者及作者单位") or "").strip()) != "":  # Authors and affiliations
             aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(authors_and_affiliations_stripped)
         if (english_authors_stripped := (aac_record["metadata"].get("英文作者") or "").strip()) != "":  # English author(s)
@@ -3400,11 +3401,15 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         if (applicant_stripped := (aac_record["metadata"].get("申请人") or "").strip()) != "":  # Applicant
             aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(applicant_stripped)
 
-        if (abstract_stripped := strip_description(aac_record["metadata"].get("摘要") or "")) != "":  # Abstract
-            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_best"] = abstract_stripped
+        if (abstract_stripped := strip_description(aac_record["metadata"].get("摘要") or "")) != "":  # Summary
+            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(abstract_stripped)
         if (foreign_language_abstract_stripped := strip_description(aac_record["metadata"].get("外文摘要") or "")) != "":  # Foreign-language abstract
             aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(foreign_language_abstract_stripped)
         if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("标准详细说明") or "")) != "":  # Detailed standard description
+            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("内容提要") or "")) != "":  # Summary of content
+            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("图片上下文") or "")) != "":  # Image context
             aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
 
         if (journal_name_stripped := (aac_record["metadata"].get("期刊名") or "").strip()) != "":  # Journal name
@@ -3422,11 +3427,26 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         if (publishing_org_stripped := (aac_record["metadata"].get("发布机构") or "").strip()) != "":  # Publishing organization
             aac_zhizhen_book_dict["file_unified_data"]["publisher_additional"].append(publishing_org_stripped)
 
-        potential_year = re.search(r"(\d\d\d\d)", aac_record["metadata"].get("年份") or "")  # Year
-        if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
-            aac_zhizhen_book_dict["file_unified_data"]["year_best"] = potential_year[0]
+        for date_key in [
+            "年份",  # (295299368; "year")
+            "出版日期",  # (106128502; "Publication date")
+            "申请日期",  # (61713069; "Application date")
+            "公开日期",  # (57154343; "publication date")
+            "发表日期",  # (40814564; "Published date")
+            "日期",  # (24030949; "date")
+            "学位年度",  # (17263244; "Degree Year")
+            "召开年",  # (14484475; "Convening year")
+            "发布日期",  # (13803953; "release date")
+            "项目年度编号",  # (3017542; "Project Year Number")
+            "实施日期",  # (2545159; "implementation date")
+            "公布年份",  # (983236; "announcement year")
+        ]:
+            potential_year = re.search(r"(\d\d\d\d)", aac_record["metadata"].get(date_key) or "")
+            if (potential_year is not None) and allthethings.utils.validate_year(potential_year[0]):
+                aac_zhizhen_book_dict["file_unified_data"]["year_additional"].append(potential_year[0])
+                break
 
-        aac_zhizhen_book_dict["file_unified_data"]["edition_varia_best"] = ", ".join(
+        edition_varia = ", ".join(
             [
                 s
                 for s in dict.fromkeys(
@@ -3444,6 +3464,8 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
                 if s
             ]
         )
+        if edition_varia != "":
+            aac_zhizhen_book_dict["file_unified_data"]["edition_varia_additional"].append(edition_varia)
 
         if (basic_cover_url_stripped := (aac_record["metadata"].get("basic_cover_url") or "").strip()) != "":
             if basic_cover_url_stripped.startswith("//"):
@@ -3456,71 +3478,59 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             allthethings.utils.add_issn_unified(aac_zhizhen_book_dict["file_unified_data"], issn_stripped)
         if (isbn_stripped := (aac_record["metadata"].get("ISBN") or "").strip()) != "":
             allthethings.utils.add_isbns_unified(aac_zhizhen_book_dict["file_unified_data"], isbn_stripped)
-        if (doi_stripped := (aac_record["metadata"].get("proc_doi_id") or "").strip()) != "":
+        if (doi_stripped := (aac_record["metadata"].get("proc_doi_id") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "doi", doi_stripped.lower())
-        if (proc_dxid_stripped := (aac_record["metadata"].get("proc_dxid") or "").strip()) != "":
+        if (proc_dxid_stripped := (aac_record["metadata"].get("proc_dxid") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "duxiu_dxid", proc_dxid_stripped)
-        if (proc_ssid_stripped := (aac_record["metadata"].get("proc_ssid") or "").strip()) != "":
+        if (proc_ssid_stripped := (aac_record["metadata"].get("proc_ssid") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "duxiu_ssid", proc_ssid_stripped)
 
-        #   "分类号": "Classification number",
-        #   "proc_class_id": "proc_class_id",
-        #   "本科生分类": "Undergraduate classification",
-        #   "研究生分类": "Graduate classification",
-        #   "关键词": "Keywords",
-
-        #   "外文关键词": "Foreign-language keywords",
-
-        #   "主题词": "Subject terms",
-        #   "中图分类号": "Chinese Library Classification number",
-        #   "重要收录": "Major indexing",
-
         if (zhizhen_class_stripped := (aac_record["metadata"].get("分类号") or "").strip()) != "":  # Classification number
-            for zhizhen_class_stripped_item in zhizhen_split.split(zhizhen_class_stripped):
+            for zhizhen_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_class_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_class", zhizhen_class_stripped_item)
 
         if (zhizhen_proc_class_id_stripped := (aac_record["metadata"].get("proc_class_id") or "").strip()) != "":
-            for zhizhen_proc_class_id_stripped_item in zhizhen_split.split(zhizhen_proc_class_id_stripped):
+            for zhizhen_proc_class_id_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_proc_class_id_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_proc_class_id", zhizhen_proc_class_id_stripped_item)
 
         if (zhizhen_proc_source_name_id_stripped := (aac_record["metadata"].get("proc_source_name_id") or "").strip()) != "":
-            for zhizhen_proc_source_name_id_stripped_item in zhizhen_split.split(zhizhen_proc_source_name_id_stripped):
+            for zhizhen_proc_source_name_id_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_proc_source_name_id_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_proc_source_name_id", zhizhen_proc_source_name_id_stripped_item)
 
         if (zhizhen_undergrad_class_stripped := (aac_record["metadata"].get("本科生分类") or "").strip()) != "":  # Undergraduate classification
-            for zhizhen_undergrad_class_stripped_item in zhizhen_split.split(zhizhen_undergrad_class_stripped):
+            for zhizhen_undergrad_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_undergrad_class_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_undergrad_class", zhizhen_undergrad_class_stripped_item)
 
         if (zhizhen_grad_class_stripped := (aac_record["metadata"].get("研究生分类") or "").strip()) != "":  # Graduate classification
-            for zhizhen_grad_class_stripped_item in zhizhen_split.split(zhizhen_grad_class_stripped):
+            for zhizhen_grad_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_grad_class_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_grad_class", zhizhen_grad_class_stripped_item)
 
         if (zhizhen_keywords_stripped := (aac_record["metadata"].get("关键词") or "").strip()) != "":  # Keywords
-            for zhizhen_keywords_stripped_item in zhizhen_split.split(zhizhen_keywords_stripped):
+            for zhizhen_keywords_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_keywords_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_keywords", zhizhen_keywords_stripped_item)
 
         if (zhizhen_forlang_keywords_stripped := (aac_record["metadata"].get("外文关键词") or "").strip()) != "":  # Foreign-language keywords
-            for zhizhen_forlang_keywords_stripped_item in zhizhen_split.split(zhizhen_forlang_keywords_stripped):
+            for zhizhen_forlang_keywords_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_forlang_keywords_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_forlang_keywords", zhizhen_forlang_keywords_stripped_item)
 
         if (zhizhen_country_province_code_stripped := (aac_record["metadata"].get("国省代码") or "").strip()) != "":  # Country/province code
-            for zhizhen_country_province_code_stripped_item in zhizhen_split.split(zhizhen_country_province_code_stripped):
+            for zhizhen_country_province_code_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_country_province_code_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_country_province_code", zhizhen_country_province_code_stripped_item)
 
         if (zhizhen_subject_terms_stripped := (aac_record["metadata"].get("主题词") or "").strip()) != "":  # Subject terms
-            for zhizhen_subject_terms_stripped_item in zhizhen_split.split(zhizhen_subject_terms_stripped):
+            for zhizhen_subject_terms_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_subject_terms_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_subject_terms", zhizhen_subject_terms_stripped_item)
 
         if (zhizhen_chin_lib_class_stripped := (aac_record["metadata"].get("中图分类号") or "").strip()) != "":  # Chinese Library Classification number
-            for zhizhen_chin_lib_class_stripped_item in zhizhen_split.split(zhizhen_chin_lib_class_stripped):
+            for zhizhen_chin_lib_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_chin_lib_class_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_chin_lib_class", zhizhen_chin_lib_class_stripped_item)
 
         if (zhizhen_major_indexing_stripped := (aac_record["metadata"].get("重要收录") or "").strip()) != "":  # Major indexing
-            for zhizhen_major_indexing_stripped_item in zhizhen_split.split(zhizhen_major_indexing_stripped):
+            for zhizhen_major_indexing_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_major_indexing_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_major_indexing", zhizhen_major_indexing_stripped_item)
 
         if (zhizhen_basic_category_no_stripped := (aac_record["metadata"].get("basic_category_no") or "").strip()) != "":
-            for zhizhen_basic_category_no_stripped_item in zhizhen_split.split(zhizhen_basic_category_no_stripped):
+            for zhizhen_basic_category_no_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_basic_category_no_stripped):
                 allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_basic_category_no", zhizhen_basic_category_no_stripped_item)
 
         # cat annas_archive_meta__aacid__zhizhen_records__20260215T000000Z--20260215T000000Z.jsonl | jq -r '.metadata["类型"]' | head -1000000 | sort | uniq -c | sort -n
@@ -3541,7 +3551,6 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         # 129822 学位论文 (Dissertations)
         # 130523 报纸 (Newspapers)
         # 511691 期刊 (Journals)
-
         if (type_stripped := (aac_record["metadata"].get("类型") or "").strip()) != "":  # Type
             if type_stripped in ["期刊", "学位论文", "专利", "案例", "会议论文"]:
                 aac_zhizhen_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
@@ -3555,8 +3564,6 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
                 aac_zhizhen_book_dict["file_unified_data"]["content_type_best"] = "other"
             elif type_stripped in ["标准"]:
                 aac_zhizhen_book_dict["file_unified_data"]["content_type_best"] = "standards_document"
-
-        aac_zhizhen_book_dict["file_unified_data"]["language_codes"] = ["zh"]
 
         aac_zhizhen_book_dict["file_unified_data"]["comments_multiple"] += [
             s

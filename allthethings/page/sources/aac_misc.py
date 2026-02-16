@@ -3235,6 +3235,239 @@ def get_aac_motw_book_dicts(session: Session, key: str, values: list[str]) -> li
     return aac_motw_book_dicts
 
 
+# "I used multi-threading to crawl metadata from the Chaoxing Discovery System—China's largest closed-source metadata platform, which contains approximately over one billion metadata entries and literature records. The Chaoxing Discovery System covers 17 types of literature, and I crawled the following fields:
+#            "类型": source_type,
+#                     "zhizhen_title_url": obj.get("zhizhen_title_url", ""),
+#                     "proc_dxid": obj.get("proc_dxid", ""),
+#                     "proc_doi_id": obj.get("proc_doi_id", ""),
+#                     "proc_source_name_id": obj.get("proc_source_name_id", ""),
+#                     "basic_link_url": obj.get("basic_link_url", ""),
+#                     "basic_cover_url": obj.get("basic_cover_url", ""),
+#                     "proc_ssid": obj.get("proc_ssid", ""),
+#                     "proc_class_id": obj.get("proc_class_id", ""),
+#
+#
+#                 if source_type == "期刊":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者及作者单位": clean_text(obj.get("basic_creator")),
+#                         "英文作者": clean_text(obj.get("basic_enauthor", "")),
+#                         "期刊名": clean_text(obj.get("basic_sourcename", "")),
+#                         "英文期刊名": clean_text(obj.get("basic_ensource_name", "")),
+#                         "年份": obj.get("basic_date", ""),
+#                         "卷号": clean_text(obj.get("basic_source_vo", "")),
+#                         "期号": clean_text(obj.get("basic_source_no", "")),
+#                         "页码": f"P{clean_text(obj.get('basic_page', ''))}" if obj.get("basic_page") else "",
+#                         "ISSN": clean_text(obj.get("basic_identifier_1", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "外文关键词": clean_text(obj.get("basic_enkeyword", "")),
+#                         "分类号": clean_text(obj.get("basic_category_no", "")),
+#                         "本科生分类": clean_text(obj.get("proc_subject_id", "")),
+#                         "研究生分类": clean_text(obj.get("proc_gsubject_id", "")),
+#                         "摘要": clean_text(obj.get("basic_description")),
+#                         "外文摘要": clean_text(obj.get("basic_endescription", "")),
+#                         "基金": clean_text(obj.get("special_complex_1", "")),
+#                         "重要收录": get_important_inclusions(clean_text(obj.get("icons_new", ""))),
+#                         "分类编号": clean_text(obj.get("proc_class_id", "")),
+#                         "语言": clean_text(obj.get("basic_language", "")),
+#                         "出版商": clean_text(obj.get("basic_publisher", "")),
+#                         "发表日期": clean_text(obj.get("date_public", "")),
+#                         "覆盖学科": clean_text(obj.get("basic_coverage_subject", ""))
+#                     })
+#                 elif source_type == "图书":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "丛书名": clean_text(obj.get("basic_sourcename", "")),
+#                         "出版日期": clean_text(obj.get("basic_date_time", "")),
+#                         "出版社": clean_text(obj.get("basic_publisher", "")),
+#                         "页码": clean_text(obj.get("basic_page", "")),
+#                         "ISBN": clean_text(obj.get("basic_identifier_1", "")),
+#                         "主题词": clean_text(obj.get("basic_keyword")),
+#                         "中图分类号": clean_text(obj.get("basic_category_no", "")),
+#                         "本科生分类": clean_text(obj.get("proc_subject_id", "")),
+#                         "研究生分类": clean_text(obj.get("proc_gsubject_id", "")),
+#                         "摘要": clean_text(obj.get("basic_description")),
+#                         "开本": clean_text(obj.get("special_complex_2", "")),
+#                         "价格": clean_text(obj.get("special_complex_3", ""))
+#                     })
+#                 elif source_type == "报纸":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者": clean_text(obj.get("basic_creator")),
+#                         "副篇名": clean_text(obj.get("special_subtitle")),
+#                         "报纸名称": clean_text(obj.get("basic_sourcename", "")),
+#                         "出版日期": clean_text(obj.get("basic_date_time", "")),
+#                         "版次": clean_text(obj.get("basic_source_no", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword"))
+#                     })
+#                 elif source_type == "学位论文":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者": clean_text(obj.get("basic_creator")),
+#                         "学位名称": clean_text(obj.get("basic_sourcename", "")),
+#                         "学位年度": clean_text(obj.get("basic_date_time", "")),
+#                         "学位授予单位": clean_text(obj.get("basic_publisher", "")),
+#                         "导师姓名": clean_text(obj.get("basic_contributor", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "分类号": clean_text(obj.get("basic_category_no", "")),
+#                         "本科生分类": clean_text(obj.get("proc_subject_id", "")),
+#                         "研究生分类": clean_text(obj.get("proc_gsubject_id", "")),
+#                         "摘要": clean_text(obj.get("basic_description"))
+#                     })
+#                 elif source_type == "会议论文":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者及作者单位": clean_text(obj.get("basic_creator")),
+#                         "会议名称": clean_text(obj.get("basic_sourcename", "")),
+#                         "召开年": clean_text(obj.get("basic_date_time", "")),
+#                         "会议录": clean_text(obj.get("basic_source_no", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "分类号": clean_text(obj.get("basic_category_no", "")),
+#                         "研究生分类": clean_text(obj.get("proc_gsubject_id", "")),
+#                         "摘要": clean_text(obj.get("basic_description")),
+#                         "special_organization": clean_text(obj.get("special_organization", "")),
+#                         "会议地点1": clean_text(obj.get("special_complex_1", "")),
+#                         "会议地点2": clean_text(obj.get("special_complex_2", ""))
+#                     })
+#                 elif source_type == "标准":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "英文题名": clean_text(obj.get("basic_parallel_title", "")),
+#                         "起草单位": clean_text(obj.get("basic_contact", "")),
+#                         "发布日期": clean_text(obj.get("basic_date_time", "")),
+#                         "实施日期": clean_text(obj.get("date_public", "")),
+#                         "标准号": clean_text(obj.get("basic_identifier_1", "")),
+#                         "标准类型": clean_text(obj.get("basic_coverage_subject", "")),
+#                         "标准状态": clean_text(obj.get("special_execution_scope", "")),
+#                         "标准简介": clean_text(obj.get("basic_description")),
+#                         "标准详细说明": clean_text(obj.get("special_complex_3", ""))
+#                     })
+#                 elif source_type == "专利":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "发明人": clean_text(obj.get("basic_creator")),
+#                         "申请日期": clean_text(obj.get("basic_date_time", "")),
+#                         "公开日期": clean_text(obj.get("date_public", "")),
+#                         "分类号": clean_text(obj.get("proc_ipc_id", "")),
+#                         "申请号": clean_text(obj.get("basic_identifier_1", "")),
+#                         "申请人": clean_text(obj.get("basic_contributor", "")),
+#                         "公开号": clean_text(obj.get("basic_identifier_2", "")),
+#                         "专利类型": clean_text(obj.get("patent_type", "")),
+#                         "国省代码": clean_text(obj.get("special_organization", "")),
+#                         "摘要": clean_text(obj.get("basic_description")),
+#                         "地址": clean_text(obj.get("basic_contact", ""))
+#                     })
+#                 elif source_type == "音视频":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者及主讲人单位": clean_text(obj.get("basic_creator")),
+#                         "分类号": clean_text(obj.get("basic_category_no", "")),
+#                         "系列名称": clean_text(obj.get("basic_sourcename", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "摘要": clean_text(obj.get("basic_description")),
+#                         "发布日期": clean_text(obj.get("basic_date", ""))
+#                     })
+#                 elif source_type == "科技成果":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "完成人及完成单位": clean_text(obj.get("basic_creator")),
+#                         "公布年份": clean_text(obj.get("basic_date_time", "")),
+#                         "项目年度编号": clean_text(obj.get("basic_identifier_1", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "成果简介": clean_text(obj.get("basic_description"))
+#                     })
+#                 elif source_type == "报告":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者": clean_text(obj.get("basic_creator")),
+#                         "日期": clean_text(obj.get("basic_date_time", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "摘要": clean_text(obj.get("basic_description"))
+#                     })
+#                 elif source_type == "年鉴":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "年鉴名称": clean_text(obj.get("basic_sourcename", "")),
+#                         "年份": clean_text(obj.get("basic_date_time", "")),
+#                         "页码": clean_text(obj.get("basic_page", "")),
+#                         "内容提要": clean_text(obj.get("basic_description"))
+#                     })
+#                 elif source_type == "法律法规":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "颁布日期": clean_text(obj.get("basic_date_time", "")),
+#                         "实施日期": clean_text(obj.get("date_public", "")),
+#                         "颁布单位": clean_text(obj.get("special_organization_2", "")),
+#                         "效力范围": clean_text(obj.get("special_complex_2", "")) or "地方工作文件",
+#                         "文号": clean_text(obj.get("basic_identifier_1", "")),
+#                         "时效性": clean_text(obj.get("special_execution_scope", ""))
+#                     })
+#                 elif source_type == "案例":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "文号": clean_text(obj.get("basic_identifier_1", "")),
+#                         "案由": clean_text(obj.get("special_complex_2", "")),
+#                         "审理法院": clean_text(obj.get("special_organization", "")),
+#                         "审判程序": clean_text(obj.get("special_execution_scope", "")) or "一审"
+#                     })
+#                 elif source_type == "信息资讯":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者": clean_text(obj.get("basic_creator")),
+#                         "日期": clean_text(obj.get("basic_date_time", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "摘要": clean_text(obj.get("basic_description"))
+#                     })
+#                 elif source_type == "特色库":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "作者": clean_text(obj.get("basic_creator")),
+#                         "日期": clean_text(obj.get("basic_date_time", "")),
+#                     })
+#                 elif source_type == "图片":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "当前页码": f"第{clean_text(obj.get('basic_page', ''))}页" if obj.get("basic_page") else "",
+#                         "图书来源": clean_text(obj.get("basic_sourcename", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword")),
+#                         "所属学科": clean_text(obj.get("basic_coverage_subject", "")),
+#                         "图片上下文": clean_text(obj.get("basic_description")),
+#                         "special_organization": clean_text(obj.get("special_organization", "")),
+#                         "basic_category_no": clean_text(obj.get("basic_category_no", ""))
+#                     })
+#                 elif source_type == "政府信息":
+#                     record.update({
+#                         "标题": clean_text(obj.get("basic_title")),
+#                         "发布机构": clean_text(obj.get("basic_creator")),
+#                         "发布日期": clean_text(obj.get("basic_date_time", "")),
+#                         "关键词": clean_text(obj.get("basic_keyword"))
+#                     })
+# For data processing, the fields of Chinese Library Classification (CLC) Number, Undergraduate Classification, and Postgraduate Classification require further field mapping later. Examples of the mapping requirements are as follows:
+#
+# Undergraduate Classification: Convert "080910" to "080910 (Engineering -> Computer Science -> Data Science and Big Data Technology)".
+# Postgraduate Classification: Convert "081002" to "081002 (Engineering -> Information and Communication Engineering -> Signal and Information Processing)".
+# Chinese Library Classification (CLC) Number: Convert "B031" to "B031 (Philosophy, Religion -> Philosophical Theory -> Historical Materialism (Materialist Conception of History) -> Social Material Living Conditions)".
+#
+# In fact, you do not need to perform this processing now. My plan is to write every 15 million metadata entries into one JSON Lines (JSONL) file.
+# These represent the **vast majority of the metadata**. There is still a portion of metadata (including **abstracts and foreign language abstracts**) as well as **national collection record metadata** that I have not yet crawled.
+# This remaining portion of metadata needs to be **merged with the aforementioned metadata** during the subsequent crawling process.
+# 下面我用中文阐述一下：
+# "zhizhen_title_url": obj.get("zhizhen_title_url", ""),
+#                     "proc_dxid": obj.get("proc_dxid", ""),
+#                     "proc_doi_id": obj.get("proc_doi_id", ""),
+#                     "proc_source_name_id": obj.get("proc_source_name_id", ""),
+#                     "basic_link_url": obj.get("basic_link_url", ""),
+#                     "basic_cover_url": obj.get("basic_cover_url", ""),
+#                     "proc_ssid": obj.get("proc_ssid", ""),
+#                     "proc_class_id": obj.get("proc_class_id", ""),
+# 第一行：zhizhen_title_url：超星发现唯一标识数字
+#        "proc_dxid": obj.get("proc_dxid", ""),duxiu ID
+#        "proc_doi_id": obj.get("proc_doi_id", ""), DOI Number
+#        "basic_link_url": obj.get("basic_link_url", ""),这个是读秀的链接（通常需要机构访问权限）
+#        "basic_cover_url": obj.get("basic_cover_url", ""),这个是文献封面（cover links）的链接，只要有的我已经全量抓取
+#        "proc_ssid": obj.get("proc_ssid", ""),SSID号
+#        "proc_class_id": obj.get("proc_class_id", ""),这个是分类号
+# 所有的元数据字段将会完成全量抓取。"
 ZHIZHEN_SPLIT = re.compile(r";\||；|;|,|，| ")
 
 
@@ -3400,6 +3633,10 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(inventors_stripped)
         if (applicant_stripped := (aac_record["metadata"].get("申请人") or "").strip()) != "":  # Applicant
             aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(applicant_stripped)
+        if (applicant_stripped := (aac_record["metadata"].get("作者及主讲人单位") or "").strip()) != "":  # Authors' and presenters' institutions
+            aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(applicant_stripped)
+        if (applicant_stripped := (aac_record["metadata"].get("完成人及完成单位") or "").strip()) != "":  # Contributors and their institutions
+            aac_zhizhen_book_dict["file_unified_data"]["author_additional"].append(applicant_stripped)
 
         if (abstract_stripped := strip_description(aac_record["metadata"].get("摘要") or "")) != "":  # Summary
             aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(abstract_stripped)
@@ -3411,8 +3648,14 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
         if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("图片上下文") or "")) != "":  # Image context
             aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("标准简介") or "")) != "":  # Standard summary
+            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("成果简介") or "")) != "":  # Achievement summary
+            aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
 
         if (journal_name_stripped := (aac_record["metadata"].get("期刊名") or "").strip()) != "":  # Journal name
+            aac_zhizhen_book_dict["file_unified_data"]["publisher_additional"].append(journal_name_stripped)
+        if (journal_name_stripped := (aac_record["metadata"].get("英文期刊名") or "").strip()) != "":  # English journal name
             aac_zhizhen_book_dict["file_unified_data"]["publisher_additional"].append(journal_name_stripped)
         if (publisher_stripped := (aac_record["metadata"].get("出版社") or "").strip()) != "":  # Publisher
             aac_zhizhen_book_dict["file_unified_data"]["publisher_additional"].append(publisher_stripped)

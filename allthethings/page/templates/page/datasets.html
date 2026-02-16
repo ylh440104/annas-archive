@@ -147,7 +147,8 @@
 
     <tr class="even:bg-[#f2f2f2]">
       <td class="p-2 align-top">
-        <a class="custom-a underline hover:opacity-60" href="/datasets/duxiu">{{ gettext('common.record_sources_mapping.duxiu') }} [duxiu]</a>
+        <!-- TODO:TRANSLATE -->
+        <a class="custom-a underline hover:opacity-60" href="/datasets/duxiu">{{ gettext('common.record_sources_mapping.duxiu') }} / Chaoxing / SuperStar / Zhizhen [duxiu]</a>
       </td>
       <td class="p-2 align-top">
         {{ ngettext('page.datasets.file', 'page.datasets.files', stats_data.stats_by_group.duxiu.count, count=(stats_data.stats_by_group.duxiu.count|numberformat)) }}<br>
@@ -414,7 +415,8 @@
     <tr class="even:bg-[#f2f2f2]">
       <td class="p-2 align-top">
         <a class="custom-a underline hover:opacity-60" href="/datasets/duxiu">
-          {{ gettext('common.record_sources_mapping.duxiu') }} [duxiu]
+          <!-- TODO:TRANSLATE -->
+          {{ gettext('common.record_sources_mapping.duxiu') }} / Chaoxing / SuperStar / Zhizhen  [duxiu]
         </a>
       </td>
       <td class="p-2 align-top">
@@ -427,7 +429,7 @@
         <div class="my-2 first:mt-0 last:mb-0">
           {{ gettext('page.datasets.sources.duxiu.metadata3', icon='👩‍💻',
               duxiu=(dict(href="/torrents#duxiu") | xmlattr),
-          ) }}
+          ) | replace('DuXiu', 'DuXiu / Chaoxing / SuperStar / Zhizhen') }}
         </div>
       </td>
       <td class="p-2 align-top">

@@ -37,6 +37,8 @@
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Estimates of rare books based on our WorldCat data, from <a href="https://www.reddit.com/r/Annas_Archive/comments/1ockfr8/worldcat_and_rarity/">this Reddit post</a>.</td>
 </tr>{% endif %}{% if 'chinese_2025_10_original_metadata.tar.zst' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Raw metadata and source code for the DuXiu project, and other Chinese projects from 2023-2025. Should all be integrated into other metadata files already, but we’re preserving this in case we missed something.</td>
+</tr>{% endif %}{% if 'arabic_misc_files_2026_01.tar.zst' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
+  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Non-text files belonging to the <a href="/datasets/upload#arabic">arabic upload</a> collection, preserving just in case.</td>
 </tr>{% endif %}
 {%- endmacro %}
 

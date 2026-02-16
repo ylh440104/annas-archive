@@ -67,7 +67,7 @@
       princeton_link=(dict(href="https://library.princeton.edu/eastasian/duxiu") | xmlattr),
       uw_link=(dict(href="https://guides.lib.uw.edu/c.php?g=341344&p=2303522") | xmlattr),
       article_link=(dict(href="/scidb/10.1016/j.acalib.2009.03.012?scidb_verified=1") | xmlattr),
-    ) }}
+    ) | replace('SuperStar', 'SuperStar (Chaoxing)') }}
   </p>
 
   <p class="mb-4">
@@ -85,6 +85,11 @@
   <p class="mb-4">
     <!-- TODO:TRANSLATE -->
     The DuXiu <a href="/torrents/duxiu">torrents</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUv">filepath</a> contain the PDF files which have been converted from the original ZIP files. Part of this conversion has been done using our <a href="https://software.annas-archive.li/AnnaArchivist/pdgconvert">pdgconvert</a> tool, which was adapted from code by volunteers. The files which were already in an approprate format (such as PDF, EPUB, or DJVU) were included in different “upload” <a href="/torrents/upload">torrents subcollections</a>, <a href="/datasets/upload">dataset descriptions</a> and <a href="/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkLw==">filepaths</a>.
+  </p>
+
+  <p class="mb-4">
+    <!-- TODO:TRANSLATE -->
+    In Febuary 2026 we released a large metadata set by Zhizhen, also known as SuperStar Discovery or Chaoxing Discovery. They <a href="https://www.zhizhen.com/about/about.html">claim</a> to have nearly 1.2 billion metadata entries, of which we got about half (564,197,355), thanks to volunteer “u”. This data can be found on our <a href="/datasets/other_metadata">Other metadata scrapes</a> page.
   </p>
 
   <p class="font-bold">{{ gettext('page.datasets.common.resources') }}</p>

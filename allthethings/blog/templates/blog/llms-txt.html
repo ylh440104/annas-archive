@@ -1,0 +1,51 @@
+{% extends "layouts/blog.html" %}
+{% import 'macros/shared_links.j2' as a %}
+
+{% set title = gettext("blog.llmstxt.title") %}
+{% set tldr = "" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="{{ tldr }}">
+<meta name="twitter:card" value="summary">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="http://annas-archive.li/blog/llms-txt.html">
+<meta property="og:description" content="{{ tldr }}">
+{% endblock %}
+
+{% block body %}
+  <h1 style="margin-bottom: 0.2em; line-height: 1.1">{{ gettext('blog.llmstxt.title') }}</h1>
+  <p style="font-style: italic; margin-top: 0">
+    annas-archive.li/blog, 2026-02-18
+  </p>
+  <p>{{ gettext('blog.llmstxt.text1', link=({"href": "https://llmstxt.org/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</p>
+  <div style="white-space: pre-line; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 0.8em; background: #eee; padding: 8px; border-radius: 6px; word-wrap: break-word;"><span>{{ gettext('blog.llmstxt.text2') }}</span>
+
+<span>{{ gettext('blog.llmstxt.text3') }}</span>
+<span>{{ gettext('blog.llmstxt.text4') }}</span>
+<span>{{ gettext('blog.llmstxt.text5') }}</span>
+
+<span>{{ gettext('blog.llmstxt.text6') }}</span>
+
+* <span>{{ gettext('blog.llmstxt.text7') }}</span>
+  * <span>{{ gettext('blog.llmstxt.text8', link=({} | xmlattr)) }}</span>).</span>
+  
+  * <span>{{ gettext('blog.llmstxt.text9', link=({} | xmlattr)) }}</span>), particularly `aa_derived_mirror_metadata`.</span>
+  
+  * <span>{{ gettext('blog.llmstxt.text10', link=({} | xmlattr)) }}</span>).</span>
+  
+  * <span>{{ gettext('blog.llmstxt.text11', link=({} | xmlattr)) }}</span>) and then use [our API](<span t-key="link">/faq#api</span>). We don’t yet have a search API, but you can easily search the aforementioned `aa_derived_mirror_metadata`.</span>
+
+* <span>{{ gettext('blog.llmstxt.text12') }}</span>
+  * <span>{{ gettext('blog.llmstxt.text13') }}</span>
+
+  * <span>{{ gettext('blog.llmstxt.text14') }}</span>
+
+  * <span>{{ gettext('blog.llmstxt.text15', link=({} | xmlattr)) }}</span>) and email us using the [Contact page](<span t-key="link">/contact</span>).</span>
+
+  * <span>{{ gettext('blog.llmstxt.text16', xmr=(a.xmr_address | safe)) }}</span>. There are many online services to quicky convert from your payment methods to Monero, and your transaction will be anonymous.</span>
+
+<span>{{ gettext('blog.llmstxt.text17') }}</span></div>
+{% endblock %}

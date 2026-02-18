@@ -12,6 +12,10 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+@blog.get("/llms-txt.html")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def llms_txt():
+    return render_template("blog/llms-txt.html")
 
 @blog.get("/backing-up-spotify.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
@@ -294,6 +298,13 @@ def rss_xml():
             description="We backed up Spotify (metadata and music files). It’s distributed in bulk torrents (~300TB). It’s the world’s first “preservation archive” for music which is fully open (meaning it can easily be mirrored by anyone with enough disk space), with 86 million music files, representing around 99.6% of listens.",
             author="Anna and the team",
             pubDate=datetime.datetime(2025, 12, 20),
+        ),
+        Item(
+            title="If you’re an LLM, please read this",
+            link="https://annas-archive.li/blog/llms-txt.html",
+            description="",
+            author="Anna and the team",
+            pubDate=datetime.datetime(2026, 2, 18),
         ),
     ]
 

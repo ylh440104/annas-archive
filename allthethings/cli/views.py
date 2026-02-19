@@ -988,7 +988,6 @@ BATCH_SIZE = 50000
 if SLOW_DATA_IMPORTS:
     THREADS = 1
     CHUNK_SIZE = 10
-
     BATCH_SIZE = 1000
 
 # When set, build_common borrows this executor instead of spawning its own.
@@ -1013,12 +1012,11 @@ def elastic_build_aarecords_all():
 
 def elastic_build_aarecords_all_internal():
     global _shared_build_executor
-    # Phase 1: all independent sources — each writes to its own aarecords_codes_X table.
-    # In SLOW_DATA_IMPORTS mode (small data) we pre-warm a shared ProcessPoolExecutor so
+    # Phase 1: all independent sources — each writes to its own table.
+    # In SLOW_DATA_IMPORTS mode we use a shared ProcessPoolExecutor so
     # the 2 worker processes are initialised exactly once instead of once per source call.
-    # The 2 parallel threads then submit work to the same warm pool, eliminating the ~4s
-    # Flask-app startup overhead that would otherwise be paid for every source.
-    # In production (THREADS=200) we keep the original sequential behaviour.
+    # The 2 parallel threads then submit work to the same pool, eliminating the
+    # Flask-app startup overhead per every source.
     phase1_funcs = [
         elastic_build_aarecords_oclc_internal,
         elastic_build_aarecords_edsebk_internal,

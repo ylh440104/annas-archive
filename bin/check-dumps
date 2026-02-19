@@ -79,19 +79,28 @@ check-mariadb() {
 flask cli dbreset
 flask cli mysql_make_aarecords_codes_tables_without_id_for_check_dumps
 
-echo "elasticsearch: start"
-time check-elasticsearch
-echo "elasticsearch: done"
+echo "Starting all dumps in parallel..."
+start_all=$SECONDS
 
-echo "elasticsearchaux: start"
-time check-elasticsearchaux
-echo "elasticsearchaux: done"
+check-elasticsearch &
+pid_es=$!
 
-echo "mariadb: start"
-time check-mariadb
-echo "mariadb: done"
+check-elasticsearchaux &
+pid_esaux=$!
 
-echo "all: done"
+check-mariadb &
+pid_maria=$!
+
+wait $pid_es
+echo "elasticsearch: done ($((SECONDS - start_all))s)"
+
+wait $pid_esaux
+echo "elasticsearchaux: done ($((SECONDS - start_all))s)"
+
+wait $pid_maria
+echo "mariadb: done ($((SECONDS - start_all))s)"
+
+echo "all: done (total $((SECONDS - start_all))s)"
 
 # shellcheck disable=SC2016
 echo '`git diff` will now show you any changes made to the data dumps.'

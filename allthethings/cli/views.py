@@ -1,3 +1,4 @@
+import contextlib
 import os
 import orjson
 import re
@@ -281,7 +282,7 @@ def mysql_build_aac_tables_internal():
                     if original_md5_matches is None:
                         raise Exception(f"'original_md5' found, but not in an expected format! '{line}'")
                     md5 = original_md5_matches[1]
-                elif (md5 is None) and (b'"md5":"' in line) and (("zlib3_records" == collection) or (b'"type":"w_baidu_csv"' in line) or (b'"type":"dx_20240122__remote_files"' in line)):
+                elif (md5 is None) and (b'"md5":"' in line) and ((b'"type":"w_baidu_csv"' in line) or (b'"type":"dx_20240122__remote_files"' in line)):
                     md5_matches = re.search(rb'"md5":"([^"]*)"', line)
                     md5 = md5_matches[1]
                 elif (md5 is None) and (b'"md5_reported"' in line):
@@ -774,7 +775,6 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     "wanfang": "aarecords_codes_wanfang",
     "zjjd": "aarecords_codes_zjjd",
     "motw": "aarecords_codes_motw",
-    "zhizhen": "aarecords_codes_zhizhen",
 }
 
 AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
@@ -799,7 +799,6 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     "duxiu_ssid": {"table_name": "aarecords_codes_duxiu_ssid_for_lookup", "code_names": ["isbn13"]},
     "cadal_ssno": {"table_name": "aarecords_codes_cadal_ssno_for_lookup", "code_names": ["isbn13"]},
     "motw": {"table_name": "aarecords_codes_motw_for_lookup", "code_names": ["filepath"]},
-    "zhizhen": {"table_name": "aarecords_codes_zhizhen_for_lookup", "code_names": ["duxiu_ssid", "duxiu_dxid", "isbn13", "doi"]},
 }
 
 
@@ -989,7 +988,12 @@ BATCH_SIZE = 50000
 if SLOW_DATA_IMPORTS:
     THREADS = 1
     CHUNK_SIZE = 10
+
     BATCH_SIZE = 1000
+
+# When set, build_common borrows this executor instead of spawning its own.
+# Allows amortizing worker process init across many sources.
+_shared_build_executor = None
 
 # Uncomment to isolate timeouts
 # CHUNK_SIZE = 1
@@ -1008,37 +1012,61 @@ def elastic_build_aarecords_all():
 
 
 def elastic_build_aarecords_all_internal():
-    elastic_build_aarecords_oclc_internal()
-    elastic_build_aarecords_edsebk_internal()
-    elastic_build_aarecords_cerlalc_internal()
-    elastic_build_aarecords_czech_oo42hcks_internal()
-    elastic_build_aarecords_gbooks_internal()
-    elastic_build_aarecords_goodreads_internal()
-    elastic_build_aarecords_isbngrp_internal()
-    elastic_build_aarecords_libby_internal()
-    elastic_build_aarecords_rgb_internal()
-    elastic_build_aarecords_trantor_internal()
-    elastic_build_aarecords_airitibooks_internal()
-    elastic_build_aarecords_bloomsbury_internal()
-    elastic_build_aarecords_chinese_architecture_internal()
-    elastic_build_aarecords_hentai_internal()
-    elastic_build_aarecords_kulturpass_internal()
-    elastic_build_aarecords_hathitrust_internal()
-    elastic_build_aarecords_huawen_library_internal()
-    elastic_build_aarecords_ptpress_internal()
-    elastic_build_aarecords_sciencereading_internal()
-    elastic_build_aarecords_shukui_internal()
-    elastic_build_aarecords_sklib_internal()
-    elastic_build_aarecords_twlibrary_internal()
-    elastic_build_aarecords_wanfang_internal()
-    elastic_build_aarecords_zjjd_internal()
-    elastic_build_aarecords_motw_internal()
-    elastic_build_aarecords_zhizhen_internal()
-    elastic_build_aarecords_magzdb_internal()
-    elastic_build_aarecords_nexusstc_internal()
-    elastic_build_aarecords_isbndb_internal()
-    elastic_build_aarecords_ol_internal()
-    elastic_build_aarecords_duxiu_internal()
+    global _shared_build_executor
+    # Phase 1: all independent sources — each writes to its own aarecords_codes_X table.
+    # In SLOW_DATA_IMPORTS mode (small data) we pre-warm a shared ProcessPoolExecutor so
+    # the 2 worker processes are initialised exactly once instead of once per source call.
+    # The 2 parallel threads then submit work to the same warm pool, eliminating the ~4s
+    # Flask-app startup overhead that would otherwise be paid for every source.
+    # In production (THREADS=200) we keep the original sequential behaviour.
+    phase1_funcs = [
+        elastic_build_aarecords_oclc_internal,
+        elastic_build_aarecords_edsebk_internal,
+        elastic_build_aarecords_cerlalc_internal,
+        elastic_build_aarecords_czech_oo42hcks_internal,
+        elastic_build_aarecords_gbooks_internal,
+        elastic_build_aarecords_goodreads_internal,
+        elastic_build_aarecords_isbngrp_internal,
+        elastic_build_aarecords_libby_internal,
+        elastic_build_aarecords_rgb_internal,
+        elastic_build_aarecords_trantor_internal,
+        elastic_build_aarecords_airitibooks_internal,
+        elastic_build_aarecords_bloomsbury_internal,
+        elastic_build_aarecords_chinese_architecture_internal,
+        elastic_build_aarecords_hentai_internal,
+        elastic_build_aarecords_kulturpass_internal,
+        elastic_build_aarecords_hathitrust_internal,
+        elastic_build_aarecords_huawen_library_internal,
+        elastic_build_aarecords_ptpress_internal,
+        elastic_build_aarecords_sciencereading_internal,
+        elastic_build_aarecords_shukui_internal,
+        elastic_build_aarecords_sklib_internal,
+        elastic_build_aarecords_twlibrary_internal,
+        elastic_build_aarecords_wanfang_internal,
+        elastic_build_aarecords_zjjd_internal,
+        elastic_build_aarecords_motw_internal,
+        elastic_build_aarecords_magzdb_internal,
+        elastic_build_aarecords_nexusstc_internal,
+        elastic_build_aarecords_isbndb_internal,
+        elastic_build_aarecords_ol_internal,
+        elastic_build_aarecords_duxiu_internal,
+    ]
+    parallel_workers = 2 if SLOW_DATA_IMPORTS else 1
+    shared_pool_workers = THREADS * parallel_workers  # 2 in SLOW mode, 200 in production
+    with concurrent.futures.ProcessPoolExecutor(max_workers=shared_pool_workers, initializer=elastic_build_aarecords_job_init_pool) as shared_pool:
+        _shared_build_executor = shared_pool
+        try:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=parallel_workers) as thread_pool:
+                futures = {thread_pool.submit(func): func.__name__ for func in phase1_funcs}
+                for future in concurrent.futures.as_completed(futures):
+                    func_name = futures[future]
+                    try:
+                        future.result()
+                    except Exception as err:
+                        print(f"ERROR in {func_name}: {repr(err)}\n{traceback.format_exc()}")
+                        os._exit(1)
+        finally:
+            _shared_build_executor = None
     elastic_build_aarecords_ia_internal()  # IA depends on tables generated above, so we do it last.
     elastic_build_aarecords_main_internal()  # Main depends on tables generated above, so we do it last.
     elastic_build_aarecords_forcemerge_internal()
@@ -1077,14 +1105,20 @@ def build_common(
 
             batch = fetch_batch(before_first_primary_id)
 
-            while True:
-                if not batch:
-                    break
+            # If a shared executor has been pre-initialised (e.g. for Phase 1 parallelism),
+            # borrow it instead of spawning a fresh process for every source.
+            if _shared_build_executor is not None:
+                executor_cm = contextlib.nullcontext(_shared_build_executor)
+            else:
+                executor_cm = concurrent.futures.ProcessPoolExecutor(max_workers=THREADS, initializer=elastic_build_aarecords_job_init_pool)
 
-                print(f"Processing with {THREADS=} {len(batch)=} records from {table_name} " f"(starting primary_id: {batch[0]['primary_id']}, " f"ending primary_id: {batch[-1]['primary_id']})...")
+            with executor_cm as executor:
+                while True:
+                    if not batch:
+                        break
 
-                # Create a new executor pool for just this batch
-                with concurrent.futures.ProcessPoolExecutor(max_workers=THREADS, initializer=elastic_build_aarecords_job_init_pool) as executor:
+                    print(f"Processing with {THREADS=} {len(batch)=} records from {table_name} " f"(starting primary_id: {batch[0]['primary_id']}, " f"ending primary_id: {batch[-1]['primary_id']})...")
+
                     futures = []
                     debug_info_by_future = {}
                     batch_count = 0
@@ -1531,18 +1565,6 @@ def elastic_build_aarecords_motw():
 def elastic_build_aarecords_motw_internal():
     new_tables_internal("aarecords_codes_motw", ["aarecords_codes_motw_for_lookup"])  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
     build_common("annas_archive_meta__aacid__motw_records", lambda batch: [f"motw:{row['primary_id']}" for row in batch])
-
-
-#################################################################################################
-# ./run flask cli elastic_build_aarecords_zhizhen
-@cli.cli.command("elastic_build_aarecords_zhizhen")
-def elastic_build_aarecords_zhizhen():
-    elastic_build_aarecords_zhizhen_internal()
-
-
-def elastic_build_aarecords_zhizhen_internal():
-    new_tables_internal("aarecords_codes_zhizhen", ["aarecords_codes_zhizhen_for_lookup"])  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
-    build_common("annas_archive_meta__aacid__zhizhen_records", lambda batch: [f"zhizhen:{row['primary_id']}" for row in batch])
 
 
 #################################################################################################

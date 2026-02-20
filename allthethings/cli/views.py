@@ -1045,6 +1045,7 @@ def elastic_build_aarecords_all_internal():
         elastic_build_aarecords_wanfang_internal,
         elastic_build_aarecords_zjjd_internal,
         elastic_build_aarecords_motw_internal,
+        elastic_build_aarecorsd_zhizhen_internal,
         elastic_build_aarecords_magzdb_internal,
         elastic_build_aarecords_nexusstc_internal,
         elastic_build_aarecords_isbndb_internal,

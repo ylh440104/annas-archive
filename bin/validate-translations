@@ -8,8 +8,10 @@ from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import html5lib
+import html5lib.constants
 import polib
-from tqdm import tqdm
+from rich.progress import track
 
 LangCode = str
 MsgId = str
@@ -76,10 +78,7 @@ class AllLabels:
     ) -> list[tuple[MsgId, dict[frozenset[str], set[LangCode]]]]:
         # Group languages as dict[LangCode, set[(MsgId, set(labels))]]. We
         # expect the labels in the msgid in English to be representative.
-        msgs_by_lang = {
-            language: set((msgid, msg.labels) for msgid, msg in messages.items())
-            for language, messages in self._by_lang.items()
-        }
+        msgs_by_lang = {language: set((msgid, msg.labels) for msgid, msg in messages.items()) for language, messages in self._by_lang.items()}
 
         output: dict[MsgId, dict[frozenset[str], set[LangCode]]] = defaultdict(lambda: defaultdict(set))
         for lang, msgs in msgs_by_lang.items():
@@ -193,7 +192,7 @@ def validate_files(po_files: dict[str, Path]) -> None:
     The rest of the mismatches have been printed after this one.
     """
     all_labels = AllLabels()
-    for lang, path in tqdm(po_files.items()):
+    for lang, path in track(po_files.items()):
         all_labels.ingest_po_file(path, lang=lang)
 
     ordered_inconsistencies = sorted(all_labels.find_discrepencies_by_msgid())
@@ -221,7 +220,7 @@ def locate_crashable_mismatches(po_files: dict[str, Path]) -> None:
     """Locate any messages for which English is missing a placeholder that
     other languages expect, which would cause gettext to crash at runtime."""
     all_labels = AllLabels()
-    for lang, path in tqdm(po_files.items(), leave=False):
+    for lang, path in track(po_files.items()):
         all_labels.ingest_po_file(path, lang=lang)
 
     ordered_inconsistencies = sorted(all_labels.find_discrepencies_by_msgid())
@@ -237,6 +236,64 @@ def locate_crashable_mismatches(po_files: dict[str, Path]) -> None:
                 print()
 
 
+START_TAG = html5lib.constants.tokenTypes["StartTag"]
+END_TAG = html5lib.constants.tokenTypes["EndTag"]
+VOID_ELEMENTS = html5lib.constants.voidElements
+
+
+def find_unclosed_tags(html_fragment: str) -> list[str]:
+    """Parse an HTML fragment and return a list of tag names that were opened but never closed.
+
+    Uses html5lib's tokenizer directly (not the full parser) to avoid
+    auto-correction of the DOM tree, which would hide the unclosed tags.
+
+    Void elements (br, img, hr, etc.) are excluded since they don't need closing tags.
+    """
+    from html5lib._tokenizer import HTMLTokenizer
+
+    stack: list[str] = []
+    for token in HTMLTokenizer(html_fragment):
+        token_type = token["type"]
+        if token_type == START_TAG:
+            name = token["name"]
+            if name not in VOID_ELEMENTS:
+                stack.append(name)
+        elif token_type == END_TAG:
+            name = token["name"]
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i] == name:
+                    stack.pop(i)
+                    break
+
+    return stack
+
+
+def validate_unclosed_tags(po_files: dict[str, Path]) -> None:
+    """Check that all translation strings have properly closed HTML tags.
+
+    Parses each msgstr as an HTML fragment and reports any tags that are
+    opened but never closed. Void elements (br, img, hr, etc.) are excluded.
+    """
+    error_count = 0
+    for lang, path in track(sorted(po_files.items())):
+        for entry in polib.pofile(path, wrapwidth=0):
+            if not entry.msgid or entry.obsolete or not entry.msgstr:
+                continue
+            unclosed = find_unclosed_tags(entry.msgstr)
+            if unclosed:
+                error_count += 1
+                tag_list = ", ".join(f"<{tag}>" for tag in unclosed)
+                print(f"[{lang}] msgid={entry.msgid!r}")
+                print(f"  unclosed tags: {tag_list}")
+                print(f"  msgstr: {textwrap.shorten(entry.msgstr, width=120)}")
+                print()
+
+    if error_count:
+        print(f"Found {error_count} translation(s) with unclosed tags.")
+    else:
+        print("No unclosed tags found.")
+
+
 def autofix_files(po_files: dict[str, Path]) -> None:
     """Automatically fixes labels that can be fixed.
 
@@ -245,7 +302,7 @@ def autofix_files(po_files: dict[str, Path]) -> None:
     the label in the translations.
     """
     all_labels = AllLabels()
-    for lang, path in tqdm(po_files.items()):
+    for lang, path in track(po_files.items()):
         all_labels.ingest_po_file(path, lang=lang)
 
     ordered_inconsistencies = sorted(all_labels.find_discrepencies_by_msgid())
@@ -278,7 +335,7 @@ def fix_files(po_files: dict[str, Path]) -> None:
     to use the new labels.
     """
     all_labels = AllLabels()
-    for lang, path in tqdm(po_files.items()):
+    for lang, path in track(po_files.items()):
         all_labels.ingest_po_file(path, lang=lang)
 
     ordered_inconsistencies = sorted(all_labels.find_discrepencies_by_msgid())
@@ -314,6 +371,7 @@ def main() -> None:
 
        check: Look for common causes of runtime gettext crashes.
     validate: Check that all translations have consistent placeholders across languages.
+        tags: Check that all translation strings have properly closed HTML tags.
      autofix: Automatically fix labels that can be fixed.
          fix: Interactively fix labels.
     """
@@ -349,6 +407,13 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser_validate.set_defaults(func=validate_files)
+
+    parser_tags = subparsers.add_parser(
+        name="tags",
+        usage=validate_unclosed_tags.__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser_tags.set_defaults(func=validate_unclosed_tags)
 
     parser_autofix = subparsers.add_parser(
         name="autofix",

@@ -267,6 +267,43 @@ class TestIncludeTags:
         with pytest.raises(ValueError, match="can only be used when a file path is provided"):
             translate_html.translate_jinja_template(None, html)
 
+    def test_include_absolute_path_from_project_root(self):
+        """Paths starting with / resolve from the nearest pyproject.toml ancestor."""
+        with TemporaryDirectory() as tmpdir:
+            tmpdir = Path(tmpdir)
+
+            (tmpdir / "pyproject.toml").write_text("")
+            (tmpdir / "assets" / "static").mkdir(parents=True)
+            (tmpdir / "assets" / "static" / "data.txt").write_text("root-level content")
+
+            (tmpdir / "app" / "templates").mkdir(parents=True)
+            template_file = tmpdir / "app" / "templates" / "page.html"
+
+            html = '<p><t-include t-file="/assets/static/data.txt" /></p>'
+            result, _ = translate_html.translate_jinja_template(template_file, html)
+            assert "root-level content" in result
+
+    def test_include_absolute_path_traversal_blocked(self):
+        """Absolute paths can't escape the project root via ../."""
+        with TemporaryDirectory() as tmpdir:
+            tmpdir = Path(tmpdir)
+            (tmpdir / "pyproject.toml").write_text("")
+            (tmpdir / "sub").mkdir()
+            template_file = tmpdir / "sub" / "template.html"
+
+            html = '<p><t-include t-file="/../../../etc/passwd" /></p>'
+            with pytest.raises(ValueError):
+                translate_html.translate_jinja_template(template_file, html)
+
+    def test_include_absolute_path_no_pyproject(self):
+        """Absolute paths raise FileNotFoundError when no pyproject.toml exists."""
+        with TemporaryDirectory() as tmpdir:
+            template_file = Path(tmpdir) / "template.html"
+            html = '<p><t-include t-file="/some/file.txt" /></p>'
+
+            with pytest.raises(FileNotFoundError, match="No pyproject.toml found"):
+                translate_html.translate_jinja_template(template_file, html)
+
 
 class TestTranslatableAttribute:
     """Tests for the translatable attribute (render as-is, don't translate)."""

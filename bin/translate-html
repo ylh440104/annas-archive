@@ -45,6 +45,15 @@ boolean_attrs["video"] = frozenset(boolean_attrs["video"] | {"loop", "muted", "p
 boolean_attrs["textarea"] = frozenset(boolean_attrs.get("textarea", frozenset()) | {"required"})
 
 
+def find_project_root(start: Path) -> Path:
+    """Find the nearest ancestor directory containing pyproject.toml."""
+    current = start.resolve()
+    for directory in [current] + list(current.parents):
+        if (directory / "pyproject.toml").is_file():
+            return directory
+    raise FileNotFoundError(f"No pyproject.toml found in any ancestor of {start}")
+
+
 def is_external_link(href: str) -> bool:
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
@@ -443,11 +452,18 @@ class HTMLTranslator:
         # logger.debug("handle_t-include")
         if not self.file_path:
             raise ValueError("<t-include> tag can only be used when a file path is provided.")
-        root = self.file_path.parent
 
         include_path_str = attrs_dict.get("t-file", "").strip()
         if not include_path_str:
             raise ValueError("<t-include> tag must have a non-empty 't-file' attribute.")
+
+        # Paths starting with "/" resolve from the project root (nearest pyproject.toml).
+        # All other paths resolve from the template file's directory.
+        if include_path_str.startswith("/"):
+            root = find_project_root(self.file_path.parent)
+            include_path_str = include_path_str.lstrip("/")
+        else:
+            root = self.file_path.parent
 
         # Resolve the path with strict=True to ensure it exists and prevent symlink exploitation
         try:

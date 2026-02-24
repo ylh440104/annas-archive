@@ -192,6 +192,9 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
 
         for token in treewalker:
             match token:
+                case {"type": "TranslationPlaceholder", "data": str(data)}:
+                    raise ValueError(f"Internal Error: Found an unreplaced translation marker in the output: {data!r}. This indicates a bug in the translation processor.")
+
                 case {"type": "Verbatim" | "JinjaExpression", "data": str(data)}:
                     yield data
                     continue

@@ -192,6 +192,8 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
     """
 
     def serialize(self, treewalker: Iterable[dict], encoding=None) -> Generator[str, None, None]:
+        in_cdata = False
+
         if self.omit_optional_tags:
             # clean out optional HTML tags
             treewalker = OptionalTagFilter(treewalker)
@@ -233,6 +235,8 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                         yield "/"
 
                     yield ">"
+                    if token["name"] in html5lib.constants.rcdataElements:
+                        in_cdata = True
                     continue
 
                 case {"type": "StartTag" | "EmptyTag", "data": dict(data)}:
@@ -257,14 +261,22 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                         yield "/"
 
                     yield ">"
+                    if token["name"] in html5lib.constants.rcdataElements:
+                        in_cdata = True
                     continue
 
                 # TODO: document what this is for
                 case {"type": "Characters" | "SpaceCharacters", "data": str(data)}:
+                    if in_cdata:
+                        yield data
+                        continue
                     data = data.strip()
                     if data.startswith("{{") and data.endswith("}}"):
                         yield data
                         continue
+
+                case {"type": "EndTag", "name": str(name)} if name in html5lib.constants.rcdataElements:
+                    in_cdata = False
 
             # Let the parent handle all other token types (EndTag, Doctype, etc.).
             yield from super().serialize([token], encoding=encoding)

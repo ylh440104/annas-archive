@@ -543,5 +543,44 @@ class TestSlugifyUrl:
         assert result.isidentifier()
 
 
+class TestScriptAndStylePreservation:
+    """Tests that <script> and <style> content is not HTML-escaped."""
+
+    def test_script_arrow_functions(self):
+        html = '<script>const f = (x) => x > 0 && x < 10;</script>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "=>" in result
+        assert "=&gt;" not in result
+        assert "&&" in result
+        assert "&amp;&amp;" not in result
+
+    def test_script_with_jinja(self):
+        html = '<script>const url = "{{ api_url }}";\nconst f = () => fetch(url);</script>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{{ api_url }}" in result
+        assert "() => fetch" in result
+        assert "=&gt;" not in result
+
+    def test_style_not_escaped(self):
+        html = '<style>.a > .b { color: red; }</style>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert ".a > .b" in result
+        assert ".a &gt; .b" not in result
+
+    def test_script_alongside_tmsgid(self):
+        html = """
+            <p t-msgid="msg">Hello world</p>
+            <script>const x = () => 42;</script>
+        """
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "{{ gettext('msg') }}" in result
+        assert "() => 42" in result
+        assert "=&gt;" not in result
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

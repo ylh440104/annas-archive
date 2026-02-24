@@ -49,11 +49,7 @@ def is_external_link(href: str) -> bool:
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
     assert url, f"Invalid URL: {href}"
-    return (
-        url.scheme in ("http", "https")
-        and url.hostname is not None
-        and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
-    )
+    return url.scheme in ("http", "https") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
 
 
 def secure_external_link(href: str, attrs_dict: dict[str, str | None]):
@@ -165,9 +161,7 @@ class JinjaPlaceholderFilter(BaseFilter):
         for token in self.source:
             match token:
                 # Custom handling for start tags to avoid escaping attributes with placeholders
-                case {"type": "StartTag" | "EmptyTag", "data": dict(data)} if any(
-                    "JINJA_PLACEHOLDER=" in v for v in data.values()
-                ):
+                case {"type": "StartTag" | "EmptyTag", "data": dict(data)} if any("JINJA_PLACEHOLDER=" in v for v in data.values()):
                     yield {**token, "type": f"{token['type']}WithJinjaAttr"}
                     continue
 
@@ -212,10 +206,7 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                             yield f'="{value}"'
                         else:
                             # Otherwise, use the default escaping
-                            if not self.minimize_boolean_attributes or (
-                                name not in boolean_attrs.get(token["name"], tuple())
-                                and name not in boolean_attrs.get("", tuple())
-                            ):
+                            if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
                                 yield "="
                                 # if we're in here, we're going to print the value
                                 if self.escape_lt_in_attrs:
@@ -239,10 +230,7 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                         yield f" {name}"
 
                         # Otherwise, use the default escaping
-                        if not self.minimize_boolean_attributes or (
-                            name not in boolean_attrs.get(token["name"], tuple())
-                            and name not in boolean_attrs.get("", tuple())
-                        ):
+                        if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
                             yield "="
                             # if we're in here, we're going to print the value
                             if self.escape_lt_in_attrs:
@@ -544,9 +532,7 @@ class HTMLTranslator:
                 # Auto-generate a readable placeholder key for <a> tags from the URL
                 href = attrs_dict.get("href")
                 if not href:
-                    raise ValueError(
-                        f"<a> tag must have a non-empty 'href'. Found in block {parent_translation_key!r}."
-                    )
+                    raise ValueError(f"<a> tag must have a non-empty 'href'. Found in block {parent_translation_key!r}.")
 
                 attr_key = slugify_url(href, keypath=parent_translation_key, attrs_dict=attrs_dict)
 
@@ -568,9 +554,7 @@ class HTMLTranslator:
             else:
                 # For other tags, just include them with their attributes in the translation string
                 original_attrs = [k if v is None else f'{k}="{v}"' for k, v in attrs_dict.items()]
-                self.translations[parent_translation_key] += (
-                    f"<{tag}{' ' if original_attrs else ''}{' '.join(original_attrs)}>"
-                )
+                self.translations[parent_translation_key] += f"<{tag}{' ' if original_attrs else ''}{' '.join(original_attrs)}>"
         elif tag == "t-include":
             self._handle_t_include(attrs_dict)
             return
@@ -644,10 +628,7 @@ class HTMLTranslator:
                     raise ValueError(f"<t-expr> tag with key '{key}' has invalid placeholder reference.")
 
                 if not value.startswith("{{") or not value.endswith("}}"):
-                    raise ValueError(
-                        f"<t-expr> tag with key {key!r} contains a Jinja comment or tag, "
-                        f"but expected a Jinja expression like `{{{{ variable }}}}`. Found {value!r}"
-                    )
+                    raise ValueError(f"<t-expr> tag with key {key!r} contains a Jinja comment or tag, " f"but expected a Jinja expression like `{{{{ variable }}}}`. Found {value!r}")
                 expression = value[2:-2].strip()
             else:
                 # It's literal text (e.g., "30", "'hello'", "True")
@@ -717,10 +698,7 @@ class HTMLTranslator:
             # Only JINJA_PLACEHOLDER comments are allowed inside <t-expr>, as
             # they're added post-processing
             if not self.jinja_placeholder_pattern.search(data):
-                raise ValueError(
-                    f"<t-expr> tag with key {self.current_t_expr_info.key!r} contains a Jinja comment or tag, "
-                    f"but expected a Jinja expression like `{{{{ variable }}}}`."
-                )
+                raise ValueError(f"<t-expr> tag with key {self.current_t_expr_info.key!r} contains a Jinja comment or tag, " f"but expected a Jinja expression like `{{{{ variable }}}}`.")
             self.current_t_expr_info.value += data
             return
 
@@ -850,9 +828,7 @@ def rewrite_gettext(output_html_path: Path | None, translation_messages: list[Me
         console.print("".join(generate_po(catalog, width=0, omit_header=True, no_location=True)))
 
 
-def rewrite_html(
-    input_file_path: Path, output_file_path: Path | None, *, quiet: bool = False
-) -> tuple[str, list[Message]]:
+def rewrite_html(input_file_path: Path, output_file_path: Path | None, *, quiet: bool = False) -> tuple[str, list[Message]]:
     """Reads, translates, and outputs a single HTML file."""
     if not quiet:
         console.print(f"[cyan]Processing[/] {input_file_path}")
@@ -908,8 +884,7 @@ if __name__ == "__main__":
         "-I",
         "--in-place",
         action="store_true",
-        help="Modify files in-place, saving back to the original location. "
-        "If the filename ends in .html.j2, it is saved as .html",
+        help="Modify files in-place, saving back to the original location. " "If the filename ends in .html.j2, it is saved as .html",
     )
     args = parser.parse_args(namespace=TranslateHtmlArgs)
 
@@ -935,9 +910,7 @@ if __name__ == "__main__":
 
     # --- More argument validation based on collected files ---
     if had_directory_input and not args.output_dir and not args.in_place:
-        console.print(
-            "[bold red]Error:[/] --output-dir (-D) or --in-place (-I) is required when processing a directory."
-        )
+        console.print("[bold red]Error:[/] --output-dir (-D) or --in-place (-I) is required when processing a directory.")
         sys.exit(1)
 
     if len(files_to_process) > 1 and args.output_file:
@@ -998,11 +971,7 @@ if __name__ == "__main__":
                 _html, translation_messages = rewrite_html(input_file, output_path, quiet=True)
                 rewrite_gettext(output_path, translation_messages)
                 success_count += 1
-                count = (
-                    f"{len(translation_messages)} translation"
-                    if len(translation_messages) == 1
-                    else f"{len(translation_messages)} translations"
-                )
+                count = f"{len(translation_messages)} translation" if len(translation_messages) == 1 else f"{len(translation_messages)} translations"
                 console.print(f"  [green]✓[/] [white]{input_file.name}[/] → [green]{count}[/]")
             except Exception as e:
                 error_count += 1

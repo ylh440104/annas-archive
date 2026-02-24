@@ -445,7 +445,8 @@ class HTMLTranslator:
             raise ValueError("<t-include> tag can only be used when a file path is provided.")
         root = self.file_path.parent
 
-        if "t-file" not in attrs_dict or not (include_path_str := attrs_dict["t-file"]):
+        include_path_str = attrs_dict.get("t-file", "").strip()
+        if not include_path_str:
             raise ValueError("<t-include> tag must have a non-empty 't-file' attribute.")
 
         # Resolve the path with strict=True to ensure it exists and prevent symlink exploitation

@@ -36,7 +36,7 @@ console = Console()
 # Setup logging with rich handler
 logger = logging.getLogger(__name__)
 logger.addHandler(RichHandler(console=console, show_time=False, show_path=False))
-logger.setLevel(logging.DEBUG)
+logger.setLevel(logging.WARNING)
 
 
 # monkeypatch the set of known-boolean attributes to add some new ones for <video>
@@ -460,6 +460,8 @@ class HTMLTranslator:
 
         with file_path.open("r", encoding="utf-8") as fp:
             included_content = fp.read().strip()
+
+        logger.debug(f"Including content from {file_path}: {included_content[:30]}...")
 
         # Insert the raw data as Characters, which will cause it to be escaped before embedding.
         self.processed_tokens.append({"type": "Characters", "data": included_content})

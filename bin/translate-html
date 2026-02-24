@@ -170,7 +170,7 @@ class JinjaPlaceholderFilter(BaseFilter):
         for token in self.source:
             match token:
                 # Custom handling for start tags to avoid escaping attributes with placeholders
-                case {"type": "StartTag" | "EmptyTag", "data": dict(data)} if any("JINJA_PLACEHOLDER=" in v for v in data.values()):
+                case {"type": "StartTag" | "EmptyTag", "data": dict(data)} if "jinja-placeholder" in data.keys() or any("JINJA_PLACEHOLDER=" in v for v in data.values()):
                     yield {**token, "type": f"{token['type']}WithJinjaAttr"}
                     continue
 
@@ -265,7 +265,6 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                         in_cdata = True
                     continue
 
-                # TODO: document what this is for
                 case {"type": "Characters" | "SpaceCharacters", "data": str(data)}:
                     if in_cdata:
                         yield data
@@ -344,7 +343,11 @@ class HTMLTranslator:
     file_path: Path | None = None
 
     jinja_placeholder_ident = r"JINJA_PLACEHOLDER=([a-f0-9]{32})"
+    jinja_placeholder_attr_ident = r'jinja-placeholder="([a-f0-9]{32})"'
+    jinja_placeholder_attr_in_value_ident = r"jinja-placeholder=([a-f0-9]{32})"
     jinja_placeholder_pattern = re.compile(jinja_placeholder_ident)
+    jinja_placeholder_attr_pattern = re.compile(jinja_placeholder_attr_ident)
+    jinja_placeholder_attr_in_value_pattern = re.compile(jinja_placeholder_attr_in_value_ident)
 
     def _convert_attrs(self, attrs: dict) -> dict[str, str | None]:
         """Converts html5lib's attribute dictionary format to a simple dict."""
@@ -784,25 +787,52 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
     why certain pages can't be translated yet.
     """
 
+    translator = HTMLTranslator(file_path=file_path)
+
+    jinja_pattern = re.compile(r"({%.*?%}|{{.*?}}|{#.*?#})", re.DOTALL)
+    comment_pattern = re.compile(r"<!--.*?-->", re.DOTALL)
+    opening_tag_pattern = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.DOTALL)
+    placeholder_comment_pattern = re.compile(rf"<!-- {translator.jinja_placeholder_ident} -->")
+    placeholder_attr_pattern = re.compile(rf"{translator.jinja_placeholder_attr_ident}")
+    placeholder_attr_in_value_pattern = re.compile(rf"{translator.jinja_placeholder_attr_in_value_ident}")
+    escaped_placeholder_comment_pattern = re.compile(rf"&lt;!-- {translator.jinja_placeholder_ident} --&gt;")
+
+    # First, find all comment spans to avoid processing Jinja tags inside them
+    comment_spans = [m.span() for m in comment_pattern.finditer(template_content)]
+    opening_tag_spans = [m.span() for m in opening_tag_pattern.finditer(template_content)]
+
     def is_in_html_comment(pos: int) -> bool:
         """Check if a character position is inside a known comment span."""
         return any(start <= pos < end for start, end in comment_spans)
+
+    def is_in_html_opening_tag(pos: int) -> bool:
+        """Check if a character position is inside a known comment span."""
+        return any(start <= pos < end for start, end in opening_tag_spans)
 
     def hide_jinja(match: re.Match) -> str:
         """
         Hide all pre-existing Jinja tags as HTML comments.
 
         Converts Jinja expressions like {{ foo }} into placeholder comments like
-        <!-- JINJA_PLACEHOLDER=abc123 --> so html5lib can parse the template.
-        The original expression is stored in translator.jinja_expr_map for later use.
+        <!-- JINJA_PLACEHOLDER=abc123 --> (or attributes like
+        jinja-placeholder=1234) so that html5lib can parse the template.
+
+        The original expression is stored in translator.jinja_expr_map for later
+        use.
         """
         # If the match starts inside a comment, leave it untouched.
         if is_in_html_comment(match.start()):
             return match.group(0)
 
-        # Otherwise, replace it with a placeholder.
+        # Replace it with a placeholder.
         placeholder_id = uuid.uuid4().hex
         translator.jinja_expr_map[placeholder_id] = match.group(1)
+
+        # If the match starts inside an opening tag, wrap it in a custom attribute placeholder.
+        if is_in_html_opening_tag(match.start()):
+            return f"jinja-placeholder={placeholder_id}"
+
+        # Otherwise, insert an HTML comment placeholder.
         return f"<!-- JINJA_PLACEHOLDER={placeholder_id} -->"
 
     def restore_jinja(match: re.Match) -> str:
@@ -814,16 +844,6 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         placeholder_id = match.group(1)
         return translator.jinja_expr_map.get(placeholder_id, "")
 
-    translator = HTMLTranslator(file_path=file_path)
-
-    jinja_pattern = re.compile(r"({%.*?%}|{{.*?}}|{#.*?#})", re.DOTALL)
-    comment_pattern = re.compile(r"<!--.*?-->", re.DOTALL)
-    placeholder_comment_pattern = re.compile(rf"<!-- {translator.jinja_placeholder_ident} -->")
-    escaped_placeholder_comment_pattern = re.compile(rf"&lt;!-- {translator.jinja_placeholder_ident} --&gt;")
-
-    # First, find all comment spans to avoid processing Jinja tags inside them
-    comment_spans = [m.span() for m in comment_pattern.finditer(template_content)]
-
     # Then, hide any Jinja tags that are NOT inside comments
     html_with_placeholders = jinja_pattern.sub(hide_jinja, template_content)
 
@@ -831,7 +851,9 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
     translator.feed(html_with_placeholders)
     rewritten_html_with_placeholders, messages = translator._get_result()
 
-    final_template = placeholder_comment_pattern.sub(restore_jinja, rewritten_html_with_placeholders)
+    final_template = placeholder_attr_pattern.sub(restore_jinja, rewritten_html_with_placeholders)
+    final_template = placeholder_attr_in_value_pattern.sub(restore_jinja, final_template)
+    final_template = placeholder_comment_pattern.sub(restore_jinja, final_template)
     final_template = escaped_placeholder_comment_pattern.sub(restore_jinja, final_template)
 
     return final_template, messages

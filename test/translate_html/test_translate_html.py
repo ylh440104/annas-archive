@@ -430,6 +430,29 @@ class TestEdgeCases:
         # Should have two separate messages
         assert len(messages) == 2
 
+    def test_expression_placeholder_and_replacement(self):
+        """Test that {{ expressions }} can be used anywhere and are preserved correctly."""
+
+        # the {{ expr }} should be preserved as-is, when used as a tag content
+        html = """<p class="mb-4">{{ expr }}</p>"""
+        result, messages = translate_html.translate_jinja_template(None, html)
+        assert result == html
+
+        # the {{ expr }} should be preserved as-is, when used as an attribute
+        html = """<p {{ expr }}>text</p>"""
+        result, messages = translate_html.translate_jinja_template(None, html)
+        assert result == html
+
+        # the {{ expr }} should be preserved as-is, even when there are other attributes
+        html = """<p before="1" {{ expr }} after="3">text</p>"""
+        result, messages = translate_html.translate_jinja_template(None, html)
+        assert result == html
+
+        # the {{ expr }} should be preserved as-is, even when used inside of an attribute value
+        html = """<a href="https://{{ expr }}" target="_blank">{{ expr }}</a>"""
+        result, messages = translate_html.translate_jinja_template(None, html)
+        assert result == html
+
 
 class TestOptionTagSpecialHandling:
     """Tests for special handling of <option> tags."""
@@ -547,7 +570,7 @@ class TestScriptAndStylePreservation:
     """Tests that <script> and <style> content is not HTML-escaped."""
 
     def test_script_arrow_functions(self):
-        html = '<script>const f = (x) => x > 0 && x < 10;</script>'
+        html = "<script>const f = (x) => x > 0 && x < 10;</script>"
         result, messages = translate_html.translate_jinja_template(None, html)
 
         assert "=>" in result
@@ -564,7 +587,7 @@ class TestScriptAndStylePreservation:
         assert "=&gt;" not in result
 
     def test_style_not_escaped(self):
-        html = '<style>.a > .b { color: red; }</style>'
+        html = "<style>.a > .b { color: red; }</style>"
         result, messages = translate_html.translate_jinja_template(None, html)
 
         assert ".a > .b" in result

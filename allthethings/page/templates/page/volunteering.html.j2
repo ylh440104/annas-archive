@@ -28,7 +28,7 @@
 
   <p class="mb-4" t-msgid="page.volunteering.section.light.matrix">
     <!-- {{ gettext('page.volunteering.section.light.text1', a_telegram=(a.telegram_volunteers|xmlattr)) }} -->
-    We now also have a synced Matrix channel at <t-expr t-key="matrix">{{ a.matrix_link }}</t-expr>.
+    We now also have a synced Matrix channel at <t-expr t-key="matrix">{{ a.matrix_link | safe }}</t-expr>.
   </p>
 
   <p class="mb-4" t-msgid="page.volunteering.section.light.text2">

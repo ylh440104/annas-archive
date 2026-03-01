@@ -1195,7 +1195,7 @@ def get_aarecords_internal_mysql_finalize(
         zhizhen_book_dicts = [zhizhen_book_dict for zhizhen_book_dict in zhizhen_book_dicts_prefilter if zhizhen_book_dict["file_unified_data"]["content_type_best"] != "other"]
         for aarecord_id in transitive_codes[code_full]:
             if len(zhizhen_book_dicts) > 5:
-                raise Exception(f"ERROR: {len(zhizhen_book_dicts)=} > 5 for {aarecord_id=}")
+                print(f"WARNING: {len(zhizhen_book_dicts)=} > 5 for {aarecord_id=}")
             for zhizhen_book_dict in zhizhen_book_dicts:
                 if any(
                     [

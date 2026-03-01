@@ -173,6 +173,7 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     # Virus
     "md5:6db2dad0ea407337007bee6b1064e791",
     "md5:2b877cc867f47c1e2ddfdc5d3848b1e4",
+    "md5:4f1a618439f68950eb748274e2a5a1ff",
     # HathiTrust deletions (no matching record)
     "md5:fbc6ecb25c78bcb62dca6a03ba550ea0",
     # Likely CSAM

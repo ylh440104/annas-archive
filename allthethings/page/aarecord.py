@@ -1194,9 +1194,9 @@ def get_aarecords_internal_mysql_finalize(
     ).items():
         zhizhen_book_dicts = [zhizhen_book_dict for zhizhen_book_dict in zhizhen_book_dicts_prefilter if zhizhen_book_dict["file_unified_data"]["content_type_best"] != "other"]
         for aarecord_id in transitive_codes[code_full]:
-            if len(zhizhen_book_dicts) > 5:
-                print(f"WARNING: {len(zhizhen_book_dicts)=} > 5 for {aarecord_id=}")
-            for zhizhen_book_dict in zhizhen_book_dicts:
+            if len(zhizhen_book_dicts) > 10:
+                print(f"WARNING: {len(zhizhen_book_dicts)=} > 10 for {aarecord_id=}")
+            for zhizhen_book_dict in zhizhen_book_dicts[0:10]: # This does happen quite a bit.. TODO: More investigation into these cases.
                 if any(
                     [
                         source_record["source_record"]["zhizhen_id"] == zhizhen_book_dict["zhizhen_id"]

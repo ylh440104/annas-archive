@@ -3520,7 +3520,7 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen", primary_id)
 
         # 564197355: "title_id" — "Title ID"
-        # 564197355: "proc_dxid" — "Processing DXID"
+        # 564197355: "proc_dxid" — "Processing DXID" (540457433 unique ones, so we can't use this as primary id.. or do we merge them?)
         # 564197355: "basic_link_url" — "Link URL"
         # 564193714: "类型" — "Type"
         # 564193714: "basic_cover_url" — "Cover URL"

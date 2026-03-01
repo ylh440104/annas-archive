@@ -43,10 +43,10 @@ from allthethings.page.aarecord import (
 )
 
 # ES timeout constants
-ES_TIMEOUT_PRIMARY = "1s"
+ES_TIMEOUT_PRIMARY = "2s"
 ES_TIMEOUT_PRIMARY_METADATA = "6s"
-ES_TIMEOUT = "300ms"
-ES_TIMEOUT_METADATA = "800ms"
+ES_TIMEOUT = "1s"
+ES_TIMEOUT_METADATA = "2s"
 
 
 def all_search_aggs(display_lang: str, search_index_long: str) -> tuple[dict[str, Any], EsStatsEntry]:

@@ -1594,7 +1594,7 @@ def protect_db_page(request: Any) -> ResponseReturnValue | None:
     if not allthethings.utils.check_is_member(request.cookies, mariapersist_engine):
         return render_db_page(
             request,
-            '{"error":"Not a member. To view this page without being a member, mirror our code ( https://software.annas-archive.li/ ) and data ( https://annas-archive.li/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.li/datasets and https://software.annas-archive.li/AnnaArchivist/annas-archive/-/tree/main/data-imports"}',
+            '{"error":"Not a member. To view this page without being a member, mirror our code ( https://software.annas-archive.gl/ ) and data ( https://annas-archive.gl/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.gl/datasets and https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/tree/main/data-imports"}',
             403,
         )
     return None
@@ -1634,7 +1634,7 @@ def db_aarecord_json(aarecord_id: str) -> ResponseReturnValue:
     aarecord_comments: CommentsDict = {
         "id": (
             "before",
-            ["File from the combined collections of Anna's Archive.", *top_comments, "", "More details at https://annas-archive.li/datasets", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER],
+            ["File from the combined collections of Anna's Archive.", *top_comments, "", "More details at https://annas-archive.gl/datasets", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER],
         ),
         "file_unified_data": ("before", ["Combined data by Anna's Archive from the various source collections, attempting to get pick the best field where possible."]),
         "ipfs_infos": ("before", ["Data about the IPFS files."]),

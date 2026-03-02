@@ -1289,8 +1289,8 @@ def account_buy_membership():
                 "name": "Anna",
                 "currency": "USD",
                 "amount": round(float(membership_costs["cost_cents_usd"]) / 100.0, 2),
-                "redirectUrl": "https://annas-archive.li/account",
-                "notifyUrl": f"https://annas-archive.li/dyn/hoodpay_notify/{donation_id}",
+                "redirectUrl": "https://annas-archive.gl/account",
+                "notifyUrl": f"https://annas-archive.gl/dyn/hoodpay_notify/{donation_id}",
             }
             response = httpx.post(HOODPAY_URL, json=payload, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0)
             response.raise_for_status()
@@ -1300,7 +1300,7 @@ def account_buy_membership():
             data = {
                 # Note that these are sorted by key.
                 "amount": str(int(float(membership_costs["cost_cents_usd"]) * allthethings.utils.MEMBERSHIP_EXCHANGE_RATE_RMB / 100.0)),
-                "callbackUrl": "https://annas-archive.li/dyn/payment3_notify/",
+                "callbackUrl": "https://annas-archive.gl/dyn/payment3_notify/",
                 "clientIp": "1.1.1.1",
                 "mchId": 20000007,
                 "mchOrderId": donation_id,
@@ -1316,7 +1316,7 @@ def account_buy_membership():
             donation_json["payment3_request"] = response.json()
             if str(donation_json["payment3_request"]["code"]) != "1":
                 print(f"Warning payment3_request error: {donation_json['payment3_request']}")
-                return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.li/contact")})
+                return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
 
         if method in ["payment1b_alipay", "payment1b_alipay_cc", "payment1b_wechat", "payment1c_alipay", "payment1c_alipay_cc", "payment1c_wechat"]:
             if method in ["payment1b_alipay", "payment1b_alipay_cc", "payment1b_wechat"]:
@@ -1324,7 +1324,7 @@ def account_buy_membership():
                     "pid": PAYMENT1B_ID,
                     "key": PAYMENT1B_KEY,
                     "payment1_url_prefix": "https://anna.zpaycashier.sk/submit.php?",
-                    "notify_url": "https://annas-archive.li/dyn/payment1b_notify/",
+                    "notify_url": "https://annas-archive.gl/dyn/payment1b_notify/",
                     "type": "alipay" if method in ["payment1b_alipay", "payment1b_alipay_cc"] else "wxpay",
                 }
             elif method in ["payment1c_alipay", "payment1c_alipay_cc", "payment1c_wechat"]:
@@ -1332,7 +1332,7 @@ def account_buy_membership():
                     "pid": PAYMENT1C_ID,
                     "key": PAYMENT1C_KEY,
                     "payment1_url_prefix": "https://pay.aaabacad.top/submit.php?",
-                    "notify_url": "https://annas-archive.li/dyn/payment1c_notify/",
+                    "notify_url": "https://annas-archive.gl/dyn/payment1c_notify/",
                     "type": "alipay" if method in ["payment1c_alipay", "payment1c_alipay_cc"] else "wxpay",
                 }
             # elif method in ['payment1d_alipay', 'payment1d_alipay_cc', 'payment1d_wechat']:
@@ -1340,7 +1340,7 @@ def account_buy_membership():
             #         "pid": PAYMENT1D_ID,
             #         "key": PAYMENT1D_KEY,
             #         "payment1_url_prefix": "https://pay.funlou.top/submit.php?",
-            #         "notify_url": "https://annas-archive.li/dyn/payment1d_notify/",
+            #         "notify_url": "https://annas-archive.gl/dyn/payment1d_notify/",
             #         "type": "alipay" if method in ['payment1d_alipay', 'payment1d_alipay_cc'] else "wxpay",
             #     }
             data = {
@@ -1350,7 +1350,7 @@ def account_buy_membership():
                 "notify_url": payment1_data["notify_url"],
                 "out_trade_no": str(donation_id),
                 "pid": payment1_data["pid"],
-                "return_url": "https://annas-archive.li/account/",
+                "return_url": "https://annas-archive.gl/account/",
                 "sitename": "Anna’s Archive",
                 "type": payment1_data["type"],
             }
@@ -1417,20 +1417,20 @@ def account_buy_membership():
                 )
                 donation_json["payment2_request"] = response.json()
             except httpx.HTTPError:
-                return orjson.dumps({"error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.li/contact")})
+                return orjson.dumps({"error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact")})
             except Exception as err:
                 print(f"Warning: unknown error in payment2 http request: {repr(err)} /// {traceback.format_exc()}")
-                return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.li/contact")})
+                return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
 
             if "code" in donation_json["payment2_request"]:
                 if donation_json["payment2_request"]["code"] == "AMOUNT_MINIMAL_ERROR":
                     return orjson.dumps({"error": gettext("dyn.buy_membership.error.minimum")})
                 elif donation_json["payment2_request"]["code"] == "INTERNAL_ERROR":
                     print(f"Warning: internal error in payment2_request: {donation_json['payment2_request']=}")
-                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.wait", email="https://annas-archive.li/contact")})
+                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.wait", email="https://annas-archive.gl/contact")})
                 else:
                     print(f"Warning: unknown error in payment2 with code missing: {donation_json['payment2_request']} /// {curlify2.to_curl(response.request)}")
-                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.li/contact")})
+                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
 
         # existing_unpaid_donations_counts = mariapersist_session.connection().execute(select(func.count(MariapersistDonations.donation_id)).where((MariapersistDonations.account_id == account_id) & ((MariapersistDonations.processing_status == 0) | (MariapersistDonations.processing_status == 4))).limit(1)).scalar()
         # if existing_unpaid_donations_counts > 0:

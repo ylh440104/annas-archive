@@ -343,7 +343,7 @@ def get_ia_record_dicts(session: Session, key: str, values: list[str]) -> list[I
                 "before",
                 [
                     "This is an IA record, augmented by Anna's Archive.",
-                    "More details at https://annas-archive.li/datasets/ia",
+                    "More details at https://annas-archive.gl/datasets/ia",
                     "A lot of these fields are explained at https://archive.org/developers/metadata-schema/index.html",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],
@@ -370,7 +370,7 @@ def get_ia_record_dicts(session: Session, key: str, values: list[str]) -> list[I
                 "before",
                 [
                     "This is an IA record, augmented by Anna's Archive.",
-                    "More details at https://annas-archive.li/datasets/ia",
+                    "More details at https://annas-archive.gl/datasets/ia",
                     "A lot of these fields are explained at https://archive.org/developers/metadata-schema/index.html",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],

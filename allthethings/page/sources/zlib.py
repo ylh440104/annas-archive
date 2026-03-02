@@ -28,7 +28,7 @@ zlib_book_dict_comments: CommentsDict = {
         "before",
         [
             "This is a file from the Z-Library collection of Anna's Archive.",
-            "More details at https://annas-archive.li/datasets/zlib",
+            "More details at https://annas-archive.gl/datasets/zlib",
             "The source URL is http://bookszlibb74ugqojhzhg2a63w5i2atv5bqarulgczawnbmsb6s6qead.onion/md5/<md5_reported>",
             allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
         ],

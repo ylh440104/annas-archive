@@ -16,7 +16,7 @@
 </tr>{% endif %}{% if (not small_file.aa_currently_seeding) and ('/scihub/' not in small_file.file_path) and ('/libgen_li_fiction_rus/' not in small_file.file_path) %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Not currently seeded by Anna’s Archive.</td>
 </tr>{% endif %}{% if 'aa_derived_mirror_metadata_20241104' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
-  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Latest dump with consistent aarecords_codes table. Help with <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/230">this ticket</a> to ensure all dumps have consistent aarecords_codes tables.</td>
+  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Latest dump with consistent aarecords_codes table. Help with <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/230">this ticket</a> to ensure all dumps have consistent aarecords_codes tables.</td>
 </tr>{% endif %}{% if 'aa_derived_mirror_metadata_20241109' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs"><a href="https://gofile.io/d/55JpT3">Alternative download.</a></td>
 </tr>{% endif %}{% if 'peoples-daily-rmrb.tar.zst' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
@@ -30,7 +30,7 @@
 </tr>{% endif %}{% if 'world_lending_library_2024_11.tar.zst.torrent' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Yet another “complete library of the world”. The book files have been imported into the <a href="/datasets/upload">upload_files_wll</a>. The original library also contains videos and music, and has been preserved in its entirety in this torrent, as a historical curiosity.</td>
 </tr>{% endif %}{% if 'annas-torrents-2025-07-14' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
-  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Contains all torrent files from /torrents on 2025-07-14, from <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/287">#287</a>.</td>
+  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Contains all torrent files from /torrents on 2025-07-14, from <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/287">#287</a>.</td>
 </tr>{% endif %}{% if 'scihub___dois-2022-02-12' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">The Sci-Hub DOIs file from <a href="https://sci-hub.se/data/dois-2022-02-12.7z">the Sci-Hub website</a>.</td>
 </tr>{% endif %}{% if 'production_triage_results' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
@@ -68,7 +68,7 @@
       </p>
 
       <p class="mb-4">
-        These torrents are not meant for downloading individual books. They are meant for long-term preservation. With these torrents you can set up a full mirror of Anna’s Archive, using our <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive">source code</a> and metadata (which can be <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md">generated</a> or <a href="/torrents#aa_derived_mirror_metadata">downloaded</a> as ElasticSearch and MariaDB databases). We also have full lists of torrents, as <a href="/dyn/torrents.json">JSON</a>.
+        These torrents are not meant for downloading individual books. They are meant for long-term preservation. With these torrents you can set up a full mirror of Anna’s Archive, using our <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive">source code</a> and metadata (which can be <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md">generated</a> or <a href="/torrents#aa_derived_mirror_metadata">downloaded</a> as ElasticSearch and MariaDB databases). We also have full lists of torrents, as <a href="/dyn/torrents.json">JSON</a>.
       </p>
 
       <p class="mb-4">
@@ -130,7 +130,7 @@
       </form>
 
       <p class="mb-4">
-        The list is sorted by <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/157">(seeders + 0.1*leechers)*fraction-of-torrent-size-compared-to-average-size + random-number-between-0.0-and-2.0</a>, ascending. Specify a maximum TB to store (we simply keep adding torrents until max TB is reached).
+        The list is sorted by <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/157">(seeders + 0.1*leechers)*fraction-of-torrent-size-compared-to-average-size + random-number-between-0.0-and-2.0</a>, ascending. Specify a maximum TB to store (we simply keep adding torrents until max TB is reached).
       </p>
 
       <p class="mb-4">
@@ -178,7 +178,7 @@
       </p>
 
       <ul class="list-inside mb-4 ml-1">
-        <li class="list-disc"><a href="https://annas-archive.listmirror.org">Torrent List Mirror for Anna's Archive (exact mirror of this page)</a> / <a href="https://software.annas-archive.li/ptfall/torrent_list_mirror">code</a></li>
+        <li class="list-disc"><a href="https://annas-archive.listmirror.org">Torrent List Mirror for Anna's Archive (exact mirror of this page)</a> / <a href="https://software.annas-archive.gl/ptfall/torrent_list_mirror">code</a></li>
         <li class="list-disc"><a href="https://aa.i4.mom/">aa.i4.mom (exact mirror of this page)</a> / <a href="https://github.com/teamcoltra/AnnasTorrentMirror">code</a></li>
         <li class="list-disc"><a href="https://torrents.bobs-archive.org/">Bob’s Archive torrents (exact mirror of this page)</a> / <a href="http://c5tbehd6apsmqyf5p4cfgky2njxd3tz37nrpt7qur6p7rczsuakqxkqd.onion/">Tor .onion</a> / same code as aa.i4.mom</li>
         <li class="list-disc"><a href="https://mirror.annas-archive-torrents.com/">Yet Another Anna's Archive Torrents Mirror (exact mirror of this page)</a> / same code as aa.i4.mom</li>
@@ -251,15 +251,15 @@
               {% elif group == 'upload' %}
                 <div class="mb-1 text-sm">Sets of files that were uploaded to Anna’s Archive by volunteers, which are too small to warrant their own datasets page, but together make for a formidable collection. <a href="/torrents/upload">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
               {% elif group == 'aa_derived_mirror_metadata' %}
-                <div class="mb-1 text-sm">Our raw metadata database (ElasticSearch and MariaDB), published occasionally to make it easier to set up mirrors. All this data can be generated from scratch using our <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md">open source code</a>, but this can take a while. At this time you do still need to run the AAC-related scripts. These files have been created using the data-imports/scripts/dump_*.sh scripts in our codebase. <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md#importing-from-aa_derived_mirror_metadata">This section</a> describes how to load them. Documentation for the ElasticSearch records can be found inline in our <a href="https://annas-archive.li/db/aarecord_elasticsearch/md5:8336332bf5877e3adbfb60ac70720cd5.json.html">example JSON</a>. <a href="https://github.com/RArtutos/Data-science-starter-kit-Enhance/" rel="noopener noreferrer nofollow" target="_blank">This repo</a> is excellent for getting started with data analysis. <a href="/torrents/aa_derived_mirror_metadata">full list</a></div>
+                <div class="mb-1 text-sm">Our raw metadata database (ElasticSearch and MariaDB), published occasionally to make it easier to set up mirrors. All this data can be generated from scratch using our <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md">open source code</a>, but this can take a while. At this time you do still need to run the AAC-related scripts. These files have been created using the data-imports/scripts/dump_*.sh scripts in our codebase. <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md#importing-from-aa_derived_mirror_metadata">This section</a> describes how to load them. Documentation for the ElasticSearch records can be found inline in our <a href="https://annas-archive.gl/db/aarecord_elasticsearch/md5:8336332bf5877e3adbfb60ac70720cd5.json.html">example JSON</a>. <a href="https://github.com/RArtutos/Data-science-starter-kit-Enhance/" rel="noopener noreferrer nofollow" target="_blank">This repo</a> is excellent for getting started with data analysis. <a href="/torrents/aa_derived_mirror_metadata">full list</a></div>
               {% elif group == 'magzdb' %}
                 <div class="mb-1 text-sm">MagzDB metadata (content files are in the <a href="/torrents#upload">upload</a> collection). <a href="/torrents/magzdb">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/magzdb">dataset</a></div>
               {% elif group == 'nexusstc' %}
                 <div class="mb-1 text-sm">Nexus/STC metadata. <a href="/torrents/nexusstc">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/nexusstc">dataset</a></div>
               {% elif group == 'hathitrust' %}
-                <div class="mb-1 text-sm">Raw files from the <a href="https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/research-datasets/#available-research-datasets" rel="noopener noreferrer nofollow" target="_blank">“ht_text_pd” public domain dataset from HathiTrust</a>, and ~7% of the <a href="https://github.com/hathitrust/datasets?tab=readme-ov-file#superset-ht_text" rel="noopener noreferrer nofollow" target="_blank">“ht_text” private dataset</a>. We will award a <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/276">$30k bounty</a> if you can get the full collection. <a href="/torrents/hathitrust">full list</a> / </span><a href="/datasets/hathi">dataset</a></div>
+                <div class="mb-1 text-sm">Raw files from the <a href="https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/research-datasets/#available-research-datasets" rel="noopener noreferrer nofollow" target="_blank">“ht_text_pd” public domain dataset from HathiTrust</a>, and ~7% of the <a href="https://github.com/hathitrust/datasets?tab=readme-ov-file#superset-ht_text" rel="noopener noreferrer nofollow" target="_blank">“ht_text” private dataset</a>. We will award a <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/276">$30k bounty</a> if you can get the full collection. <a href="/torrents/hathitrust">full list</a> / </span><a href="/datasets/hathi">dataset</a></div>
               {% elif group == 'gbooks' %}
-                <div class="mb-1 text-sm">Metadata scraped from Google Books. Metadata is good to have, but the real goal is to get their actual scans. We will award a <a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/234">$200k bounty</a> if you can get the full collection. <a href="/torrents/gbooks">full list</a> / </span><a href="/datasets/gbooks">dataset</a></div>
+                <div class="mb-1 text-sm">Metadata scraped from Google Books. Metadata is good to have, but the real goal is to get their actual scans. We will award a <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/234">$200k bounty</a> if you can get the full collection. <a href="/torrents/gbooks">full list</a> / </span><a href="/datasets/gbooks">dataset</a></div>
               {% elif group == 'spotify' %}
                 <div class="mb-1 text-sm">Unavailable until further notice.</div>
               {% endif %}

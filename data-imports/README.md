@@ -7,7 +7,7 @@ Roughly the steps are:
 - Generate derived data (mostly ElasticSearch).
 - Swap out the new data in production.
 
-Many steps can be skipped by downloading our [precalculated data](https://annas-archive.li/torrents#aa_derived_mirror_metadata). If you simply want to do analysis, please see [this repo](https://github.com/RArtutos/Data-science-starter-kit-Enhance/). For more details on that, see below.
+Many steps can be skipped by downloading our [precalculated data](https://annas-archive.gl/torrents#aa_derived_mirror_metadata). If you simply want to do analysis, please see [this repo](https://github.com/RArtutos/Data-science-starter-kit-Enhance/). For more details on that, see below.
 
 ```bash
 # First navigate to this data-imports directory.
@@ -159,7 +159,7 @@ docker exec -it aa-data-import--web /scripts/dump_codes_benc.sh
 For answers to questions about this, please see [this Reddit post and comments](https://www.reddit.com/r/Annas_Archive/comments/1dtb4qz/comment/lbbo3ys/).
 
 ```bash
-# First, download the torrents from https://annas-archive.li/torrents#aa_derived_mirror_metadata to aa-data-import--temp-dir/imports.
+# First, download the torrents from https://annas-archive.gl/torrents#aa_derived_mirror_metadata to aa-data-import--temp-dir/imports.
 # Then run these before the commands mentioned above:
 docker exec -it aa-data-import--web /scripts/load_elasticsearch.sh
 docker exec -it aa-data-import--web /scripts/load_elasticsearchaux.sh

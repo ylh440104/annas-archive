@@ -159,7 +159,7 @@ def get_isbndb_dicts(session: Session, key: str, canonical_isbn13s: list[str]) -
         isbndb_wrapper_comments: CommentsDict = {
             "requested_func": (
                 "before",
-                ["Metadata from our ISBNdb collection, augmented by Anna's Archive.", "More details at https://annas-archive.li/datasets", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER],
+                ["Metadata from our ISBNdb collection, augmented by Anna's Archive.", "More details at https://annas-archive.gl/datasets", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER],
             ),
             "isbndb_inner": ("before", ["All matching records from the ISBNdb database."]),
         }
@@ -206,7 +206,7 @@ def get_scihub_doi_dicts(session: Session, key: str, values: list[str]) -> list[
                 "before",
                 [
                     "This is a file from Sci-Hub's dois-2022-02-12.7z dataset.",
-                    "More details at https://annas-archive.li/datasets/scihub",
+                    "More details at https://annas-archive.gl/datasets/scihub",
                     "The source URL is https://sci-hub.ru/datasets/dois-2022-02-12.7z",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],

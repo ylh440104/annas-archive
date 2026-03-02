@@ -10,7 +10,7 @@ mkdir /temp-dir/aac_duxiu_files
 
 cd /temp-dir/aac_duxiu_files
 
-curl -C - -O https://annas-archive.li/dyn/torrents/latest_aac_meta/duxiu_files.torrent
+curl -C - -O https://annas-archive.gl/dyn/torrents/latest_aac_meta/duxiu_files.torrent
 
 if [ -z "${AAC_SFTP_IP:-}" ] || [ -z "${AAC_SFTP_PORT:-}" ] || [ -z "${AAC_SFTP_USERNAME:-}" ] || [ -z "${AAC_SFTP_PASSWORD:-}" ] || [ -z "${AAC_SFTP_REMOTE_PATH:-}" ]; then
     echo "Environment variables not set, proceeding to download via torrent."

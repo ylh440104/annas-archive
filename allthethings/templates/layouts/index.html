@@ -168,8 +168,8 @@
                     <!-- 我们还在寻找能够让我们保持匿名的专业支付宝/微信支付处理器，使用加密货币。此外，我们正在寻找希望放置小而别致广告的公司。 -->
                     <!-- payment processors -->
                     <!-- 我们还在寻找能够让我们保持匿名的专业支付宝/微信支付处理器，使用加密货币。 <a class="custom-a text-[#fff] hover:text-[#ddd] underline text-xs" href="/contact">{{ gettext('page.contact.title') }}</a> -->
-                    <!-- long live annas-archive.li -->
-                    <!-- ❌ 更新您的书签吧:annas-archive.org 已不复存在,欢迎访问annas-archive.li! 🎉 -->
+                    <!-- long live annas-archive.gl -->
+                    <!-- ❌ 更新您的书签吧:annas-archive.org 已不复存在,欢迎访问annas-archive.gl! 🎉 -->
                     📄 新博客文章: <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/blog/critical-window-chinese.html">海盗图书馆的关键时期</a>
                   </div>
                   <div>
@@ -188,7 +188,7 @@
                     {{ gettext('layout.index.header.banner.mirrors') }} <a class="custom-a text-[#fff] hover:text-[#ddd] underline text-xs" href="/mirrors">{{ gettext('layout.index.header.learn_more') }}</a>
                   </div> -->
                   <!-- <div>
-                    ❌ Update your bookmarks: annas-archive.org is no more, long live annas-archive.li! 🎉
+                    ❌ Update your bookmarks: annas-archive.org is no more, long live annas-archive.gl! 🎉
                   </div> -->
                   <!-- <div>
                     {{ gettext('layout.index.header.banner.valentine_gift') }} {{ gettext('layout.index.header.banner.refer', percentage=50) }} <a class="custom-a text-[#fff] hover:text-[#ddd] underline text-xs" href="/refer">{{ gettext('layout.index.header.learn_more') }}</a>
@@ -291,7 +291,7 @@
             //     }
             //   }
               if (document.querySelector('.js-fundraiser-banner')) {
-                var latestFundraiserBannerType = '4';
+                var latestFundraiserBannerType = '5';
                 var fundraiserBannerMatch = document.cookie.match(/fundraiser_banner_hidden=([^$ ;}]+)/);
                 var fundraiserBannerType = '';
                 if (fundraiserBannerMatch) {
@@ -497,7 +497,7 @@
               <div><a href="/activity" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/activity' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.activity') }}</a></div>
               <div><a href="/member_codes" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/codes' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.codes') }}</a></div>
               <div><a target="_blank" href="/isbn-visualization" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}"><!--TODO:TRANSLATE-->ISBN Visualization ↗</a></div>
-              <div><a target="_blank" href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/269" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}"><!--TODO:TRANSLATE-->Community Projects ↗</a></div>
+              <div><a target="_blank" href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/269" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}"><!--TODO:TRANSLATE-->Community Projects ↗</a></div>
 
               <div class="font-bold mx-4 mt-4 text-black"><!--TODO:TRANSLATE-->Open data</div>
               <div><a href="/datasets" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/datasets' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.datasets') }} {% if (not is_footer) %}{% if header_active.startswith('home/datasets') %}<span class="icon-[material-symbols--arrow-drop-down] absolute text-md mt-[4px] ml-[1px]"></span>{% else %}<span class="icon-[ri--arrow-drop-right-fill] absolute text-lg mt-[2px] ml-[-2px]"></span>{% endif %}{% endif %}</a></div>
@@ -539,12 +539,12 @@
               <div class="font-bold mx-4 mt-4 text-black"><!--TODO:TRANSLATE-->Help out</div>
               <div><a href="/metadata" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/metadata' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.improve_metadata') }}</a></div>
               <div><a href="/volunteering" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/volunteering' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.volunteering') }}</a></div>
-              <div><a target="_blank" href="https://translate.annas-archive.li/" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.translate') | replace('↗', '') }} ↗</a></div>
+              <div><a target="_blank" href="https://translate.annas-archive.gl/" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.translate') | replace('↗', '') }} ↗</a></div>
             </div>
 
             <div>
               <div class="font-bold mx-4 mt-4 text-black"><!--TODO:TRANSLATE-->Development</div>
-              <div><a target="_blank" href="https://software.annas-archive.li/" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.annassoftware') | replace('↗', '') }} ↗</a></div>
+              <div><a target="_blank" href="https://software.annas-archive.gl/" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == ' ' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.annassoftware') | replace('↗', '') }} ↗</a></div>
               <div><a href="/security" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/security' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.security') }}</a></div>
               <div><a href="/copyright" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/copyright' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.footer.list2.dmca_copyright') }}</a></div>
 
@@ -733,7 +733,7 @@
           if (isInvalidDomain) {
             console.warn(`Invalid domain: ${window.baseDomain}. Valid: ${validDomains.join(', ')}`);
             // If the domain is invalid, replace window.baseDomain first, in case the domain
-            // is something weird like 'weird.annas-archive.li'.
+            // is something weird like 'weird.annas-archive.gl'.
             domainsToReplace.unshift(window.baseDomain);
           }
 
@@ -776,7 +776,7 @@
               el.action = el.action.replace(currentDomainToReplace, domain);
             }
           }
-          // useOtherDomain('annas-archive.li'); // For testing.
+          // useOtherDomain('annas-archive.gl'); // For testing.
 
           function getRandomString() {
             return Math.random() + "." + Math.random() + "." + Math.random();

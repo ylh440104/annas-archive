@@ -1000,7 +1000,7 @@ def get_duxiu_dicts(session: Session, key: str, values: list[str], include_deep_
 
         duxiu_dict_comments: CommentsDict = {
             **allthethings.utils.COMMON_DICT_COMMENTS,
-            "requested_func": ("before", ["This is a DuXiu/related metadata record.", "More details at https://annas-archive.li/datasets/duxiu", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
+            "requested_func": ("before", ["This is a DuXiu/related metadata record.", "More details at https://annas-archive.gl/datasets/duxiu", allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER]),
             "duxiu_file": ("before", ["Information on the actual file in our collection (see torrents)."]),
             "aa_duxiu_derived": ("before", "Derived metadata."),
             "aac_records": ("before", "Metadata records from the 'duxiu_records' file, which is a compilation of metadata from various sources."),

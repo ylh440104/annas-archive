@@ -138,7 +138,7 @@ AARECORDS_CODES_CODE_LENGTH = 680
 AARECORDS_CODES_AARECORD_ID_LENGTH = 300
 AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH = 20
 
-# Per https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/37
+# Per https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/37
 SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:d41d8cd98f00b204e9800998ecf8427e",  # md5("")
     "md5:5058f1af8388633f609cadb75a75dc9d",  # md5(".")
@@ -1888,7 +1888,7 @@ for category in ZLIB_CATEGORIES_JSON:
     if (len(category["subcategories"]) > 0) and all(subcategory["type"] == category["subcategories"][0]["type"] for subcategory in category["subcategories"]):
         ZLIB_CATEGORIES_TYPE_BY_ID[category["id"]] = category["subcategories"][0]["type"]
 
-DICT_COMMENTS_NO_API_DISCLAIMER = "This page is *not* intended as an API. If you need programmatic access to this JSON, please mirror our code ( https://software.annas-archive.li/ ) and data ( https://annas-archive.li/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.li/datasets and https://software.annas-archive.li/AnnaArchivist/annas-archive/-/tree/main/data-imports"
+DICT_COMMENTS_NO_API_DISCLAIMER = "This page is *not* intended as an API. If you need programmatic access to this JSON, please mirror our code ( https://software.annas-archive.gl/ ) and data ( https://annas-archive.gl/torrents#aa_derived_mirror_metadata ) locally. For more resources, check out https://annas-archive.gl/datasets and https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/tree/main/data-imports"
 
 COMMON_DICT_COMMENTS: CommentsDict = {
     "identifier": ("after", ["Typically ISBN-10 or ISBN-13."]),

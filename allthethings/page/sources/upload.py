@@ -470,7 +470,7 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
                 [
                     "This is a record of a file uploaded directly to Anna's Archive",
                     "Generated in `get_aac_upload_book_dicts`",
-                    "More details at https://annas-archive.li/datasets/upload",
+                    "More details at https://annas-archive.gl/datasets/upload",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],
             ),

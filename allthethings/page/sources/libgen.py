@@ -159,7 +159,7 @@ def get_lgrsnf_book_dicts(session: Session, key: str, values: list[str]) -> list
                 "before",
                 [
                     "This is a Libgen.rs Non-Fiction record, augmented by Anna's Archive.",
-                    "More details at https://annas-archive.li/datasets/lgrs",
+                    "More details at https://annas-archive.gl/datasets/lgrs",
                     "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],
@@ -292,7 +292,7 @@ def get_lgrsfic_book_dicts(session: Session, key: str, values: list[str]) -> lis
                 "before",
                 [
                     "This is a Libgen.rs Fiction record, augmented by Anna's Archive.",
-                    "More details at https://annas-archive.li/datasets/lgrs",
+                    "More details at https://annas-archive.gl/datasets/lgrs",
                     "Most of these fields are explained at https://web.archive.org/web/20250303231041/https://wiki.mhut.org/content:bibliographic_data",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,
                 ],
@@ -884,7 +884,7 @@ def get_lgli_file_dicts(session: Session, key: str, values: list[str]) -> list[L
                 "before",
                 [
                     "This is a Libgen.li file record, augmented by Anna's Archive.",
-                    "More details at https://annas-archive.li/datasets/lgli",
+                    "More details at https://annas-archive.gl/datasets/lgli",
                     "Most of these fields are explained at https://libgen.li/community/app.php/article/new-database-structure-published-o%CF%80y6%D0%BB%D0%B8%C4%B8o%D0%B2a%D0%BDa-%D0%BDo%D0%B2a%D1%8F-c%D1%82py%C4%B8%D1%82ypa-6a%D0%B7%C6%85i-%D0%B4a%D0%BD%D0%BD%C6%85ix",
                     "The source URL is https://libgen.li/file.php?id=<f_id>",
                     allthethings.utils.DICT_COMMENTS_NO_API_DISCLAIMER,

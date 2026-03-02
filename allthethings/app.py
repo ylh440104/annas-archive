@@ -199,12 +199,13 @@ def extensions(app):
 
     @app.before_request
     def before_req():
-        if request.headers.get("x-known-mirror-key") in KNOWN_MIRROR_KEYS:
-            g.known_mirror_mode = True
-        else:
-            g.known_mirror_mode = False
-            # if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
-            #     return gettext('layout.index.invalid_request', websites=', '.join(VALID_OTHER_DOMAINS))
+        g.known_mirror_mode = False
+        # if request.headers.get("x-known-mirror-key") in KNOWN_MIRROR_KEYS:
+        #     g.known_mirror_mode = True
+        # else:
+        #     g.known_mirror_mode = False
+        #     # if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
+        #     #     return gettext('layout.index.invalid_request', websites=', '.join(VALID_OTHER_DOMAINS))
 
         if X_AA_SECRET is not None and request.headers.get("x-aa-secret") != X_AA_SECRET and (not request.full_path.startswith("/dyn/up")):
             return gettext("layout.index.invalid_request", websites=", ".join(VALID_OTHER_DOMAINS))

@@ -3506,6 +3506,9 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         # TODO: Combine all aac_records (particularly their descriptions).
         aac_record = aac_records[0]
 
+        if "missing_id_" in aac_record["metadata"]["title_id"]:
+            raise Exception(f"Unexpected missing_id_ in title_id of first Zhizhen record for {primary_id=}")
+
         aac_zhizhen_book_dict: AacZhizhenBookDict = {
             "requested_func": "get_aac_zhizhen_book_dicts",
             "requested_key": key,
@@ -3847,6 +3850,24 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             )
             if s
         ]
+
+        # for aac_record in aac_records[1:]:
+        #     if (abstract_stripped := strip_description(aac_record["metadata"].get("摘要") or "")) != "":  # Summary
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(abstract_stripped)
+        #     if (foreign_language_abstract_stripped := strip_description(aac_record["metadata"].get("外文摘要") or "")) != "":  # Foreign-language abstract
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(foreign_language_abstract_stripped)
+        #     if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("标准详细说明") or "")) != "":  # Detailed standard description
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        #     if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("内容提要") or "")) != "":  # Summary of content
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        #     if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("图片上下文") or "")) != "":  # Image context
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        #     if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("标准简介") or "")) != "":  # Standard summary
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+        #     if (detailed_standard_description_stripped := strip_description(aac_record["metadata"].get("成果简介") or "")) != "":  # Achievement summary
+        #         aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(detailed_standard_description_stripped)
+
+
 
         aac_zhizhen_book_dicts.append(aac_zhizhen_book_dict)
     return aac_zhizhen_book_dicts

@@ -1373,11 +1373,11 @@ def motw_page(motw_id: str) -> ResponseReturnValue:
     return render_aarecord(f"motw:{motw_id}")
 
 
-@page.get("/zhizhen/<string:zhizhen_id>")
-@page.get("/zhizhen/<string:zhizhen_id>/")
+@page.get("/duxiu_dxid/<string:duxiu_dxid>")
+@page.get("/duxiu_dxid/<string:duxiu_dxid>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
-def zhizhen_page(zhizhen_id: str) -> ResponseReturnValue:
-    return render_aarecord(f"zhizhen:{zhizhen_id}")
+def duxiu_dxid_page(duxiu_dxid: str) -> ResponseReturnValue:
+    return render_aarecord(f"duxiu_dxid:{duxiu_dxid}")
 
 
 VIEWER_SUPPORTED_EXTENSIONS = {"pdfjs": ["pdf"], "foliatejs": ["epub", "fb2", "mobi", "azw3"], "djvujs": ["djvu"], "kthoom": ["cbz", "cbr"], "villainjs": ["rar", "zip"]}

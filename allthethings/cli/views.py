@@ -271,6 +271,11 @@ def mysql_build_aac_tables_internal():
                         return None
                     if b'"seasonTicketProductWsDTO"' in line:
                         return None
+                elif collection == "zhizhen_records":
+                    zhizhen_matches = re.search(rb'"proc_dxid":"([^"]+)"', line)
+                    if zhizhen_matches is None:
+                        raise Exception(f"Incorrect zhizhen line: '{line}'")
+                    primary_id = zhizhen_matches[1]
 
                 md5 = matches[6]
                 if collection in ["hentai_records"]:
@@ -775,7 +780,7 @@ AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME = {
     "wanfang": "aarecords_codes_wanfang",
     "zjjd": "aarecords_codes_zjjd",
     "motw": "aarecords_codes_motw",
-    "zhizhen": "aarecords_codes_zhizhen",
+    "duxiu_dxid": "aarecords_codes_zhizhen",
 }
 
 AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
@@ -800,7 +805,7 @@ AARECORD_ID_PREFIX_TO_CODES_FOR_LOOKUP = {
     "duxiu_ssid": {"table_name": "aarecords_codes_duxiu_ssid_for_lookup", "code_names": ["isbn13"]},
     "cadal_ssno": {"table_name": "aarecords_codes_cadal_ssno_for_lookup", "code_names": ["isbn13"]},
     "motw": {"table_name": "aarecords_codes_motw_for_lookup", "code_names": ["filepath"]},
-    "zhizhen": {"table_name": "aarecords_codes_zhizhen_for_lookup", "code_names": ["duxiu_ssid", "duxiu_dxid", "isbn13", "doi"]},
+    "duxiu_dxid": {"table_name": "aarecords_codes_zhizhen_for_lookup", "code_names": ["duxiu_ssid", "isbn13", "doi"]},
 }
 
 
@@ -1577,7 +1582,7 @@ def elastic_build_aarecords_zhizhen():
 
 def elastic_build_aarecords_zhizhen_internal():
     new_tables_internal("aarecords_codes_zhizhen", ["aarecords_codes_zhizhen_for_lookup"])  # WARNING! Update the upload excludes, and dump_mariadb_omit_tables.txt.
-    build_common("annas_archive_meta__aacid__zhizhen_records", lambda batch: [f"zhizhen:{row['primary_id']}" for row in batch])
+    build_common("annas_archive_meta__aacid__zhizhen_records", lambda batch: [f"duxiu_dxid:{row['primary_id']}" for row in batch])
 
 
 #################################################################################################

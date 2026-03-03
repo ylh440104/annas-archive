@@ -269,7 +269,7 @@ def get_aarecord_sources(aarecord: Aarecord) -> list[str]:
                 *(["wanfang"] if (aarecord_id_split[0] == "wanfang" and len(source_records_by_type["aac_wanfang"]) > 0) else []),
                 *(["zjjd"] if (aarecord_id_split[0] == "zjjd" and len(source_records_by_type["aac_zjjd"]) > 0) else []),
                 *(["motw"] if (aarecord_id_split[0] == "motw" and len(source_records_by_type["aac_motw"]) > 0) else []),
-                *(["zhizhen"] if (aarecord_id_split[0] == "zhizhen" and len(source_records_by_type["aac_zhizhen"]) > 0) else []),
+                *(["zhizhen"] if (aarecord_id_split[0] == "duxiu_dxid" and len(source_records_by_type["aac_zhizhen"]) > 0) else []),
             ]
         )
     )
@@ -490,10 +490,10 @@ def get_transitive_lookup_dicts(session: Session, lookup_table_name: str, codes:
                 for code in codes_by_aarecord_ids[f"zjjd:{return_dict['zjjd_id']}"]:
                     retval[code].append(return_dict)
         elif lookup_table_name == "aarecords_codes_zhizhen_for_lookup":
-            if len(split_ids["zhizhen"]) != len(codes_by_aarecord_ids):
+            if len(split_ids["duxiu_dxid"]) != len(codes_by_aarecord_ids):
                 raise Exception(f"Unexpected empty split_ids in get_transitive_lookup_dicts: {lookup_table_name=} {codes=} {split_ids=}")
-            for return_dict in get_aac_zhizhen_book_dicts(session, "zhizhen_id", split_ids["zhizhen"]):
-                for code in codes_by_aarecord_ids[f"zhizhen:{return_dict['zhizhen_id']}"]:
+            for return_dict in get_aac_zhizhen_book_dicts(session, "duxiu_dxid", split_ids["duxiu_dxid"]):
+                for code in codes_by_aarecord_ids[f"duxiu_dxid:{return_dict['duxiu_dxid']}"]:
                     retval[code].append(return_dict)
         elif lookup_table_name == "aarecords_codes_duxiu_ssid_for_lookup":
             if len(split_ids["duxiu_ssid"]) != len(codes_by_aarecord_ids):
@@ -747,7 +747,7 @@ def get_aarecords_internal_mysql(session: Session, aarecord_ids: list[str], incl
     aac_wanfang_book_dicts = {("wanfang:" + item["wanfang_id"]): item for item in get_aac_wanfang_book_dicts(session, "wanfang_id", split_ids["wanfang"])}
     aac_zjjd_book_dicts = {("zjjd:" + item["zjjd_id"]): item for item in get_aac_zjjd_book_dicts(session, "zjjd_id", split_ids["zjjd"])}
     aac_motw_book_dicts = {("motw:" + item["motw_id"]): item for item in get_aac_motw_book_dicts(session, "motw_id", split_ids["motw"])}
-    aac_zhizhen_book_dicts = {("zhizhen:" + item["zhizhen_id"]): item for item in get_aac_zhizhen_book_dicts(session, "zhizhen_id", split_ids["zhizhen"])}
+    aac_zhizhen_book_dicts = {("duxiu_dxid:" + item["duxiu_dxid"]): item for item in get_aac_zhizhen_book_dicts(session, "duxiu_dxid", split_ids["duxiu_dxid"])}
     aac_oclc_library_book_dicts = {("oclc_library:" + item["oclc_library"]): item for item in get_aac_oclc_library_book_dicts(session, "oclc_library", split_ids["oclc_library"])}
 
     transitive_codes = collections.defaultdict[tuple[str, str], list[str]](list)
@@ -1187,10 +1187,27 @@ def get_aarecords_internal_mysql_finalize(
                 source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
                 _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
 
+    for zhizhen_book_dict in get_aac_zhizhen_book_dicts(session, "duxiu_dxid", [code[1] for code in transitive_codes.keys() if code[0] == "duxiu_dxid"]):
+        for aarecord_id in transitive_codes[("duxiu_dxid", zhizhen_book_dict["duxiu_dxid"])]:
+            if any(
+                [
+                    source_record["source_record"]["duxiu_dxid"] == zhizhen_book_dict["duxiu_dxid"]
+                    for source_record in source_records_transitive_by_aarecord_id[aarecord_id]
+                    if source_record["source_type"] == "aac_zhizhen"
+                ]
+            ):
+                continue
+            source_record = {
+                "source_type": "aac_zhizhen",
+                "source_record": zhizhen_book_dict,
+                "source_why": f"get_aac_zhizhen_book_dicts('duxiu_dxid') -- transitive_codes[{('duxiu_dxid', zhizhen_book_dict['duxiu_dxid'])}] -- from {' AND '.join(debug_by_id[aarecord_id]['first_pass_debugs_url_by_identifiers_codes'][':'.join(('duxiu_dxid', zhizhen_book_dict['duxiu_dxid']))])}",
+            }
+            source_records_transitive_by_aarecord_id[aarecord_id].append(source_record)
+            _1_5_pass_source_records_by_aarecord_id[aarecord_id].append(source_record)
     for code_full, zhizhen_book_dicts_prefilter in get_transitive_lookup_dicts(
         session,
         "aarecords_codes_zhizhen_for_lookup",
-        [code for code in transitive_codes.keys() if code[0] in ["duxiu_ssid", "duxiu_dxid", "isbn13", "doi"]],
+        [code for code in transitive_codes.keys() if code[0] in ["duxiu_ssid", "isbn13", "doi"]],
     ).items():
         zhizhen_book_dicts = [zhizhen_book_dict for zhizhen_book_dict in zhizhen_book_dicts_prefilter if zhizhen_book_dict["file_unified_data"]["content_type_best"] != "other"]
         for aarecord_id in transitive_codes[code_full]:
@@ -1199,7 +1216,7 @@ def get_aarecords_internal_mysql_finalize(
             for zhizhen_book_dict in zhizhen_book_dicts[0:10]: # This does happen quite a bit.. TODO: More investigation into these cases.
                 if any(
                     [
-                        source_record["source_record"]["zhizhen_id"] == zhizhen_book_dict["zhizhen_id"]
+                        source_record["source_record"]["duxiu_dxid"] == zhizhen_book_dict["duxiu_dxid"]
                         for source_record in source_records_transitive_by_aarecord_id[aarecord_id]
                         if source_record["source_type"] == "aac_zhizhen"
                     ]
@@ -2035,7 +2052,7 @@ def get_aarecords_internal_mysql_finalize(
         elif aarecord_id_split[0] == "motw":
             if "date_motw_meta_scrape" in aarecord["file_unified_data"]["added_date_unified"]:
                 aarecord["file_unified_data"]["added_date_best"] = aarecord["file_unified_data"]["added_date_unified"]["date_motw_meta_scrape"]
-        elif aarecord_id_split[0] == "zhizhen":
+        elif aarecord_id_split[0] == "duxiu_dxid":
             if "date_zhizhen_meta_scrape" in aarecord["file_unified_data"]["added_date_unified"]:
                 aarecord["file_unified_data"]["added_date_best"] = aarecord["file_unified_data"]["added_date_unified"]["date_zhizhen_meta_scrape"]
         else:
@@ -2637,7 +2654,7 @@ def get_aarecords_internal_mysql_finalize(
                             "requested_func": source_record["source_record"]["requested_func"],
                             "requested_key": source_record["source_record"]["requested_key"],
                             "requested_value": source_record["source_record"]["requested_value"],
-                            "zhizhen_id": source_record["source_record"]["zhizhen_id"],
+                            "duxiu_dxid": source_record["source_record"]["duxiu_dxid"],
                         },
                     }
                 )

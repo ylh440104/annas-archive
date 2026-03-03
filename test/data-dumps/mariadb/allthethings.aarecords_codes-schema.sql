@@ -12,7 +12,7 @@ CREATE TABLE `aarecords_codes` (
   `aarecord_id_prefix` varbinary(20) NOT NULL,
   PRIMARY KEY (`code`,`aarecord_id`),
   KEY `aarecord_id_prefix` (`aarecord_id_prefix`,`code`,`aarecord_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=COMPRESSED
  PARTITION BY RANGE  COLUMNS(`code`)
 (PARTITION `discard` VALUES LESS THAN ('') ENGINE = InnoDB,
  PARTITION `p0` VALUES LESS THAN ('zlib_category_name;') ENGINE = InnoDB);

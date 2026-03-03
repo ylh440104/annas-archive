@@ -514,7 +514,7 @@ def split_aarecord_ids(aarecord_ids: Iterable[str]):
         "wanfang": [],
         "zjjd": [],
         "motw": [],
-        "zhizhen": [],
+        "duxiu_dxid": [],
     }
     for aarecord_id in aarecord_ids:
         split_aarecord_id = aarecord_id.split(":", 1)
@@ -2180,7 +2180,7 @@ UNIFIED_IDENTIFIERS = {
     "csbn": {"label": "CSBN", "url": "", "description": "China Standard Book Number, predecessor of ISBN in China", "website": "https://zh.wikipedia.org/zh-cn/%E7%BB%9F%E4%B8%80%E4%B9%A6%E5%8F%B7"},
     "ean13": {"label": "EAN-13", "url": "", "description": "", "website": "https://en.wikipedia.org/wiki/International_Article_Number"},
     "duxiu_ssid": {"label": "DuXiu SSID", "url": "", "description": "", "website": "/datasets/duxiu"},
-    "duxiu_dxid": {"label": "DuXiu DXID", "url": "", "description": "", "website": "/datasets/duxiu"},
+    "duxiu_dxid": {"label": "DuXiu DXID", "url": "/duxiu_dxid/%s", "description": "Metadata from Zhizhen.", "website": "/datasets/duxiu"},
     "cadal_ssno": {"label": "CADAL SSNO", "url": "https://cadal.edu.cn/cardpage/bookCardPage?ssno=%s", "description": "", "website": "/datasets/duxiu"},
     "cadal_books_search_uuid": {
         "label": "CADAL Books Search UUID",
@@ -2290,7 +2290,6 @@ UNIFIED_IDENTIFIERS = {
     "wanfang": {"label": "wanfang ID", "url": "/wanfang/%s", "description": "wanfang ID.", "website": "/datasets/wanfang"},
     "zjjd": {"label": "zjjd ID", "url": "/zjjd/%s", "description": "zjjd ID.", "website": "/datasets/zjjd"},
     "motw": {"label": "MotW ID", "url": "/motw/%s", "description": "Memory of the World ID.", "website": "/datasets/motw"},
-    "zhizhen": {"shortenvalue": True, "label": "Zhizhen ID", "url": "/zhizhen/%s", "description": "Zhizhen ID.", "website": "/datasets/zhizhen"},
     "huawen_acc": {"label": "Huawen Acc.", "url": "", "description": "Huawen accession number (登錄號)", "website": "/datasets/huawen_library"},
     "shukui_acc": {
         "label": "Shukui Acc.",
@@ -2302,6 +2301,7 @@ UNIFIED_IDENTIFIERS = {
     "twlib_book_id": {"label": "Twlibrary book_id", "url": "", "description": "", "website": "/datasets/twlibrary"},
     "twlib_index_id": {"label": "Twlibrary index_id", "url": "", "description": "", "website": "/datasets/twlibrary"},
     "isni": {"label": "ISNI", "url": "https://isni.org/isni/%s.html", "description": "International Standard Name Identifier.", "website": "https://isni.org/"},
+    "zhizhen_title_id": {"shortenvalue": True, "label": "Zhizhen Title ID", "url": "", "description": "", "website": "/datasets/zhizhen"},
     **{LGLI_IDENTIFIERS_MAPPING.get(key, key): value for key, value in LGLI_IDENTIFIERS.items()},
     # Plus more added below!
 }
@@ -2862,7 +2862,7 @@ def get_aarecord_id_prefix_is_metadata(id_prefix):
         "zjjd",
         "oclc_library",
         "motw",
-        "zhizhen",
+        "duxiu_dxid",
     ]
 
 
@@ -2944,7 +2944,7 @@ FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
     "hathi": 0,
     "huawen_library": 0,
     "ptpress": 0,
-    "zhizhen": 0,
+    "duxiu_dxid": 0,
     "scihub": 1,  # has DOI
     "zjjd": 1,  # has ISBN
     "wanfang": 1,  # has name

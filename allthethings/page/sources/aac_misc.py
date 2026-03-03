@@ -9,6 +9,7 @@ import string
 import xmltodict
 import base64
 import pymysql.cursors
+import collections
 
 from allthethings.page.types import (
     FileUnifiedData,
@@ -3477,8 +3478,8 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
     try:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
-        if key == "zhizhen_id":
-            cursor.execute("SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__zhizhen_records WHERE primary_id IN %(values)s GROUP BY primary_id", {"values": values})
+        if key == "duxiu_dxid":
+            cursor.execute("SELECT byte_offset, byte_length, primary_id FROM annas_archive_meta__aacid__zhizhen_records WHERE primary_id IN %(values)s", {"values": values})
         else:
             raise Exception(f"Unexpected 'key' in get_aac_zhizhen_book_dicts: '{key}'")
     except Exception as err:
@@ -3489,26 +3490,29 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
 
     record_offsets_and_lengths = []
     primary_ids = []
-    for row_index, row in enumerate(list(cursor.fetchall())):
+    for row in sorted(list(cursor.fetchall()), key=lambda r: r["byte_offset"]):
         record_offsets_and_lengths.append((row["byte_offset"], row["byte_length"]))
         primary_ids.append(row["primary_id"])
     if len(record_offsets_and_lengths) == 0:
         return []
 
-    aac_records_by_primary_id = {}
+    aac_records_by_primary_id = collections.defaultdict(list)
     for index, line_bytes in enumerate(allthethings.utils.get_lines_from_aac_file(cursor, "zhizhen_records", record_offsets_and_lengths)):
         aac_record = orjson.loads(line_bytes)
-        aac_records_by_primary_id[primary_ids[index]] = aac_record
+        aac_records_by_primary_id[primary_ids[index]].append(aac_record)
 
     aac_zhizhen_book_dicts: list[AacZhizhenBookDict] = []
-    for primary_id, aac_record in aac_records_by_primary_id.items():
+    for primary_id, aac_records in aac_records_by_primary_id.items():
+        # TODO: Combine all aac_records (particularly their descriptions).
+        aac_record = aac_records[0]
+
         aac_zhizhen_book_dict: AacZhizhenBookDict = {
             "requested_func": "get_aac_zhizhen_book_dicts",
             "requested_key": key,
             "requested_value": primary_id,
-            "canonical_record_url": f"/zhizhen/{primary_id}",
+            "canonical_record_url": f"/duxiu_dxid/{primary_id}",
             "debug_url": f"/db/source_record/get_aac_zhizhen_book_dicts/{key}/{primary_id}.json.html",
-            "zhizhen_id": primary_id,
+            "duxiu_dxid": primary_id,
             "file_unified_data": allthethings.utils.make_file_unified_data(),
             "aac_record": aac_record,
         }
@@ -3517,7 +3521,7 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
         )
 
         allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "aacid", aac_record["aacid"])
-        allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen", primary_id)
+        allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "duxiu_dxid", primary_id)
 
         # 564197355: "title_id" — "Title ID"
         # 564197355: "proc_dxid" — "Processing DXID" (540457433 unique ones, so we can't use this as primary id.. or do we merge them?)
@@ -3717,14 +3721,14 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
                 basic_cover_url_stripped = f"https://zhizhen.com{basic_cover_url_stripped}"
             aac_zhizhen_book_dict["file_unified_data"]["cover_url_best"] = basic_cover_url_stripped
 
+        allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_title_id", aac_record["metadata"]["title_id"])
+
         if (issn_stripped := (aac_record["metadata"].get("ISSN") or "").strip()) != "":
             allthethings.utils.add_issn_unified(aac_zhizhen_book_dict["file_unified_data"], issn_stripped)
         if (isbn_stripped := (aac_record["metadata"].get("ISBN") or "").strip()) != "":
             allthethings.utils.add_isbns_unified(aac_zhizhen_book_dict["file_unified_data"], [isbn_stripped])
         if (doi_stripped := (aac_record["metadata"].get("proc_doi_id") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "doi", doi_stripped.lower())
-        if (proc_dxid_stripped := (aac_record["metadata"].get("proc_dxid") or "").strip()) not in ["", "0", 0]:
-            allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "duxiu_dxid", proc_dxid_stripped)
         if (proc_ssid_stripped := (aac_record["metadata"].get("proc_ssid") or "").strip()) not in ["", "0", 0]:
             allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "duxiu_ssid", proc_ssid_stripped)
 

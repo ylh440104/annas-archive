@@ -873,7 +873,7 @@ class AacMotwBookDict(BaseBookDict):
 
 
 class AacZhizhenBookDict(BaseBookDict):
-    zhizhen_id: str
+    duxiu_dxid: str
     aac_record: "AacRecord"
 
 

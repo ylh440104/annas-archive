@@ -3503,8 +3503,9 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
 
     aac_zhizhen_book_dicts: list[AacZhizhenBookDict] = []
     for primary_id, aac_records in aac_records_by_primary_id.items():
-        # TODO: Combine all aac_records (particularly their descriptions).
-        aac_record = aac_records[0]
+        aac_records_without_missing_id = [aac_record_without_missing_id for aac_record_without_missing_id in aac_records if "missing_id_" not in aac_record_without_missing_id["metadata"]["title_id"]]
+        assert len(aac_records_without_missing_id) == 1
+        aac_record = aac_records_without_missing_id[0]
 
         if "missing_id_" in aac_record["metadata"]["title_id"]:
             raise Exception(f"Unexpected missing_id_ in title_id of first Zhizhen record for {primary_id=}")
@@ -3851,7 +3852,10 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             if s
         ]
 
-        for aac_record_child in aac_records[1:]:
+        # Combine descriptions of the other records with `missing_id` in the title
+        for aac_record_child in aac_records:
+            if aac_record_child == aac_record:
+                continue
             if (abstract_stripped := strip_description(aac_record_child["metadata"].get("摘要") or "")) != "":  # Summary
                 aac_zhizhen_book_dict["file_unified_data"]["stripped_description_additional"].append(abstract_stripped)
             if (foreign_language_abstract_stripped := strip_description(aac_record_child["metadata"].get("外文摘要") or "")) != "":  # Foreign-language abstract

@@ -79,6 +79,10 @@ export interface GoogleBooksItem {
 export async function googleBooksQuery(query: string) {
   const r = await fetch(
     `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}`,
+    {
+        referrer: '',
+        referrerPolicy: 'no-referrer'
+    },
   );
   const r_1 = (await r.json()) as GoogleBooksResponse;
   return r_1.items ?? [];

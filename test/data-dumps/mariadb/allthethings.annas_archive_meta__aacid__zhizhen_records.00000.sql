@@ -6,6 +6,7 @@ INSERT INTO `annas_archive_meta__aacid__zhizhen_records` VALUES("aacid__zhizhen_
 ,("aacid__zhizhen_records__20260215T000000Z__DRwFvRgSwm34e77txFqetK","190002772178",NULL,521,1278)
 ,("aacid__zhizhen_records__20260215T000000Z__LPSTSCAjMRwTbxsAgjyQrd","360144426052",NULL,6452,838)
 ,("aacid__zhizhen_records__20260215T000000Z__NrKnsKgSmohG5uYwVd9htL","100440744121",NULL,3570,1327)
+,("aacid__zhizhen_records__20260215T000000Z__nvfhs7QGaDVUeXLMizimNe","000000055728",NULL,7962,1140)
 ,("aacid__zhizhen_records__20260215T000000Z__TkoTQTda2ftiwDwtYjtQAR","361105733401",NULL,0,521)
 ,("aacid__zhizhen_records__20260215T000000Z__TtisMAX98fEmMw77qoGjqu","100438318588",NULL,1799,1771)
 ,("aacid__zhizhen_records__20260215T000000Z__UN4RJksnugrnN2akbLxsGW","164003511761",NULL,4897,862)

@@ -3504,11 +3504,11 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
     aac_zhizhen_book_dicts: list[AacZhizhenBookDict] = []
     for primary_id, aac_records in aac_records_by_primary_id.items():
         aac_records_without_missing_id = [aac_record_without_missing_id for aac_record_without_missing_id in aac_records if "missing_id_" not in aac_record_without_missing_id["metadata"]["title_id"]]
-        assert len(aac_records_without_missing_id) == 1
-        aac_record = aac_records_without_missing_id[0]
-
-        if "missing_id_" in aac_record["metadata"]["title_id"]:
-            raise Exception(f"Unexpected missing_id_ in title_id of first Zhizhen record for {primary_id=}")
+        assert len(aac_records_without_missing_id) <= 1, f"Unexpected number of title_ids without missing_id_ for {primary_id=}"
+        if len(aac_records_without_missing_id) == 0:
+            aac_record = aac_records[0]
+        else:
+            aac_record = aac_records_without_missing_id[0]
 
         aac_zhizhen_book_dict: AacZhizhenBookDict = {
             "requested_func": "get_aac_zhizhen_book_dicts",
@@ -3725,7 +3725,8 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
                 basic_cover_url_stripped = f"https://zhizhen.com{basic_cover_url_stripped}"
             aac_zhizhen_book_dict["file_unified_data"]["cover_url_best"] = basic_cover_url_stripped
 
-        allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_title_id", aac_record["metadata"]["title_id"])
+        if "missing_id_" not in aac_record["metadata"]["title_id"]:
+            allthethings.utils.add_identifier_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_title_id", aac_record["metadata"]["title_id"])
 
         if (issn_stripped := (aac_record["metadata"].get("ISSN") or "").strip()) != "":
             allthethings.utils.add_issn_unified(aac_zhizhen_book_dict["file_unified_data"], issn_stripped)

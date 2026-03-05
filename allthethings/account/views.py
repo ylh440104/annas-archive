@@ -30,24 +30,17 @@ def account_index_page():
     if (request.args.get("key", "") != "") and (not bool(re.match(r"^[a-zA-Z\d]+$", request.args.get("key")))):
         return redirect("/account/", code=302)
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return render_template(
-            "account/index.html",
-            header_active="account",
-            membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
-        )
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account = allthethings.utils.get_account_by_id(cursor, account_id)
+
+        account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
         if account is None:
-            print(f"ERROR: Valid account_id was not found in db! {account_id=}")
             return render_template(
                 "account/index.html",
                 header_active="account",
                 membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
             )
+        account_id = account['account_id']
 
         cursor.execute(
             "SELECT membership_tier, membership_expiration, bonus_downloads, mariapersist_memberships.membership_expiration >= CURDATE() AS active FROM mariapersist_memberships WHERE account_id = %(account_id)s",
@@ -84,29 +77,24 @@ def account_index_page():
 @account.get("/account/secret_key/")
 @allthethings.utils.no_cache()
 def account_secret_key_page():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return ""
-
     with Session(mariapersist_engine) as mariapersist_session:
-        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account = allthethings.utils.get_account_by_id(cursor, account_id)
+        account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
         if account is None:
-            raise Exception("Valid account_id was not found in db!")
+            return ""
 
-    return allthethings.utils.secret_key_from_account_id(account_id)
+        return allthethings.utils.secret_key_from_account_id(account['account_id'])
 
 
 @account.get("/account/downloaded")
 @account.get("/account/downloaded/")
 @allthethings.utils.no_cache()
 def account_downloaded_page():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return redirect("/account/", code=302)
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return redirect("/account/", code=302)
 
         cursor.execute("SELECT * FROM mariapersist_downloads WHERE account_id = %(account_id)s ORDER BY timestamp DESC LIMIT 3000", {"account_id": account_id})
         downloads = list(cursor.fetchall())
@@ -149,7 +137,7 @@ def account_index_post_page():
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account = allthethings.utils.get_account_by_id(cursor, account_id)
+        account = allthethings.utils.get_active_account_by_id(cursor, account_id)
         if account is None:
             return render_template(
                 "account/index.html",
@@ -217,16 +205,16 @@ def upload_page():
 @account.get("/list/<string:list_id>/")
 @allthethings.utils.no_cache()
 def list_page(list_id):
-    current_account_id = allthethings.utils.get_account_id(request.cookies)
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+
+        current_account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
 
         cursor.execute("SELECT * FROM mariapersist_lists WHERE list_id = %(list_id)s LIMIT 1", {"list_id": list_id})
         list_record = cursor.fetchone()
         if list_record is None:
             return "List not found", 404
-        account = allthethings.utils.get_account_by_id(cursor, list_record["account_id"])
+        account = allthethings.utils.get_active_or_inactive_account_by_id(cursor, list_record["account_id"])
 
         cursor.execute("SELECT * FROM mariapersist_list_entries WHERE list_id = %(list_id)s ORDER BY updated DESC LIMIT 10000", {"list_id": list_id})
         list_entries = cursor.fetchall()
@@ -252,13 +240,11 @@ def list_page(list_id):
 @account.get("/profile/<string:account_id>/")
 @allthethings.utils.no_cache()
 def profile_page(account_id):
-    current_account_id = allthethings.utils.get_account_id(request.cookies)
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account = allthethings.utils.get_account_by_id(cursor, account_id)
+        account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
 
-        cursor.execute("SELECT * FROM mariapersist_lists WHERE account_id = %(account_id)s ORDER BY updated DESC LIMIT 10000", {"account_id": account_id})
+        cursor.execute("SELECT * FROM mariapersist_lists WHERE account_id = %(account_id)s ORDER BY updated DESC LIMIT 10000", {"account_id": account['account_id']})
         lists = cursor.fetchall()
 
         if account is None:
@@ -280,10 +266,12 @@ def profile_page(account_id):
 @account.get("/account/profile/")
 @allthethings.utils.no_cache()
 def account_profile_page():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-    return redirect(f"/profile/{account_id}", code=302)
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+        return redirect(f"/profile/{account_id}", code=302)
 
 
 @account.get("/donate")
@@ -291,12 +279,11 @@ def account_profile_page():
 @allthethings.utils.no_cache()
 def donate_page():
     with Session(mariapersist_engine) as mariapersist_session:
-        account_id = allthethings.utils.get_account_id(request.cookies)
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
         has_made_donations = False
         existing_unpaid_donation_id = None
         if account_id is not None:
-            cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-
             cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE account_id = %(account_id)s AND (processing_status = 0 OR processing_status = 4) LIMIT 1", {"account_id": account_id})
             existing_unpaid_donation_id = allthethings.utils.fetch_one_field(cursor)
 
@@ -372,20 +359,20 @@ def make_donation_dict(donation):
 @account.get("/account/donations/<string:donation_id>/")
 @allthethings.utils.no_cache()
 def donation_page(donation_id):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
-    donation_confirming = False
-    donation_time_left = datetime.timedelta()
-    donation_time_left_not_much = False
-    donation_time_expired = False
-    donation_pay_amount = ""
-    donation_amazon_domain_replace = None
-    donation_amazon_form = None
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
+        donation_confirming = False
+        donation_time_left = datetime.timedelta()
+        donation_time_left_not_much = False
+        donation_time_expired = False
+        donation_pay_amount = ""
+        donation_amazon_domain_replace = None
+        donation_amazon_form = None
 
         cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND donation_id = %(donation_id)s LIMIT 1", {"account_id": account_id, "donation_id": donation_id})
         donation = cursor.fetchone()
@@ -517,12 +504,13 @@ def donation_page(donation_id):
 @account.get("/account/donations/")
 @allthethings.utils.no_cache()
 def donations_page():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s ORDER BY created DESC LIMIT 10000", {"account_id": account_id})
         donations = cursor.fetchall()
 
@@ -538,12 +526,13 @@ def donations_page():
 @account.get("/account/referrals/")
 @allthethings.utils.no_cache()
 def referrals_page():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         cursor.execute(
             'SELECT cost_cents_usd, created, date(created) as day, json_unquote(json_extract(json, "$.method")) AS method FROM mariapersist_donations WHERE json_extract(json, "$.cookies_ref_id") = %(account_id)s AND processing_status = 1 ORDER BY created DESC LIMIT 10000',
             {"account_id": account_id},

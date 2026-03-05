@@ -704,8 +704,7 @@ def datasets_gbooks_page() -> ResponseReturnValue:
 @page.get("/copyright/")
 @allthethings.utils.no_cache()
 def copyright_page() -> ResponseReturnValue:
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
+    if not allthethings.utils.check_is_signed_in(request.cookies, mariapersist_engine):
         return render_template("page/login_to_view.html", header_active="account/login_to_view")
     return render_template("page/copyright.html", header_active="home/copyright")
 
@@ -728,11 +727,13 @@ def metadata_page() -> ResponseReturnValue:
 @page.get("/contact/")
 @allthethings.utils.no_cache()
 def contact_page() -> ResponseReturnValue:
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return render_template("page/login_to_view.html", header_active="account/login_to_view")
-    is_member_str = "+mb" if allthethings.utils.check_is_member(request.cookies, mariapersist_engine) else "+nt"
-    return render_template("page/contact.html", header_active="home/contact", AA_EMAIL=AA_EMAIL.replace("@", f"+{account_id}{is_member_str}@"))
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return render_template("page/login_to_view.html", header_active="account/login_to_view")
+        is_member_str = "+mb" if allthethings.utils.check_is_member(request.cookies, mariapersist_engine) else "+nt"
+        return render_template("page/contact.html", header_active="home/contact", AA_EMAIL=AA_EMAIL.replace("@", f"+{account_id}{is_member_str}@"))
 
 
 @page.get("/fast_download_no_more")
@@ -805,11 +806,12 @@ def member_codes_page() -> ResponseReturnValue:
         prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
         return redirect(f"/member_codes?prefix_b64={prefix_b64_redirect}", code=301)
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
-
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
+
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if account_fast_download_info is None:
             return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
@@ -878,11 +880,13 @@ def codes_page() -> ResponseReturnValue:
         b"year",
     ]
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return render_template("page/login_to_view.html", header_active="account/login_to_view")
-
     with engine.connect() as connection:
+        cursor = allthethings.utils.get_cursor_ping_conn(connection)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return render_template("page/login_to_view.html", header_active="account/login_to_view")
+
         prefix_arg = request.args.get("prefix") or ""
         if len(prefix_arg) > 0:
             prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
@@ -895,8 +899,6 @@ def codes_page() -> ResponseReturnValue:
             return "Invalid prefix_b64", 404
 
         raw = request.args.get("raw") or False
-
-        cursor = allthethings.utils.get_cursor_ping_conn(connection)
 
         cursor.execute("""
             CREATE OR REPLACE FUNCTION fn_get_next_code(prefix VARBINARY(2000), _from VARBINARY(2000)) RETURNS VARBINARY(2000)
@@ -1409,7 +1411,6 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
             # return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=record_id), 404
 
         aarecord: Aarecord = aarecords[0]
-        account_id = allthethings.utils.get_account_id(request.cookies)
 
         render_fields = {
             "header_active": "search",
@@ -1419,7 +1420,7 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
             "md5_problem_type_mapping": get_md5_problem_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
             "md5_report_type_mapping": allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
             "viewer_supported_extensions": VIEWER_SUPPORTED_EXTENSIONS,
-            "signed_in": account_id is not None,
+            "signed_in": allthethings.utils.check_is_signed_in(request.cookies, mariapersist_engine),
         }
 
         g.gray_background = True
@@ -1435,10 +1436,11 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
 def view_page() -> ResponseReturnValue:
     url_input = request.args.get("url", "").strip()
     if url_input:
-        account_id = allthethings.utils.get_account_id(request.cookies)
-        if account_id is None:
-            return redirect("/fast_download_not_member", code=302)
         with Session(mariapersist_engine) as mariapersist_session:
+            cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+            account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+            if account_id is None:
+                return redirect("/fast_download_not_member", code=302)
             account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
             if account_fast_download_info is None:
                 return redirect("/fast_download_not_member", code=302)
@@ -1802,11 +1804,12 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]) or canonical_md5 != md5_input:
         return redirect(f"/md5/{md5_input}", code=302)
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return redirect("/fast_download_not_member", code=302)
-
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return redirect("/fast_download_not_member", code=302)
+
         account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if account_fast_download_info is None:
             return redirect("/fast_download_not_member", code=302)
@@ -1912,8 +1915,6 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
 
     data_pseudo_ipv4 = allthethings.utils.pseudo_ipv4_bytes(request.remote_addr)
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-
     aarecords: list[AarecordWithAdditional] | None = get_aarecords_elasticsearch([f"md5:{canonical_md5}"])
     if aarecords is None:
         return render_template("page/aarecord_issue.html", header_active="search"), 500
@@ -1994,6 +1995,8 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
 
     data_md5 = bytes.fromhex(canonical_md5)
     with Session(mariapersist_engine) as mariapersist_session:
+        account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
+
         mariapersist_session.connection().execute(
             # pyrefly: ignore [missing-attribute, not-callable]
             text("INSERT IGNORE INTO mariapersist_slow_download_access (md5, ip, account_id, pseudo_ipv4) VALUES (:md5, :ip, :account_id, :pseudo_ipv4)").bindparams(

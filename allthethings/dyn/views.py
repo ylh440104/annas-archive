@@ -61,7 +61,7 @@ def index():
     # if "testing_redirects" not in request.headers['Host']:
     #     return "Simulate server down", 513
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
+    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
     aa_logged_in = 0 if account_id is None else 1
     return orjson.dumps({"aa_logged_in": aa_logged_in}), {"Content-Type": "text/json; charset=utf-8"}
 
@@ -324,7 +324,7 @@ def downloads_increment(md5_input):
         data_hour_since_epoch = int(time.time() / 3600)
         data_md5 = bytes.fromhex(canonical_md5)
         data_ip = allthethings.utils.canonical_ip_bytes(request.remote_addr)
-        account_id = allthethings.utils.get_account_id(request.cookies)
+        account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
         mariapersist_session.connection().execute(
             text("INSERT INTO mariapersist_downloads_hourly_by_ip (ip, hour_since_epoch, count) VALUES (:ip, :hour_since_epoch, 1) ON DUPLICATE KEY UPDATE count = count + 1").bindparams(
                 hour_since_epoch=data_hour_since_epoch, ip=data_ip
@@ -364,7 +364,7 @@ def check_downloaded():
         if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
             return "Non-canonical md5", 404
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
+    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
     if account_id is None:
         return allthethings.utils.sign_in_first_message(), 403
 
@@ -518,10 +518,10 @@ def md5_summary(md5_input):
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
         return "Non-canonical md5", 404
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_noping(mariapersist_session)
+
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
 
         data_md5 = bytes.fromhex(canonical_md5)
 
@@ -578,9 +578,6 @@ def md5_report(md5_input):
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
         return "Non-canonical md5", 404
 
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
 
     report_type = request.form["type"]
     if report_type not in ["metadata", "download", "broken", "pages", "spam", "other"]:
@@ -600,6 +597,11 @@ def md5_report(md5_input):
             raise Exception("Non-canonical better_md5")
 
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         data_md5 = bytes.fromhex(canonical_md5)
         data_better_md5 = None
         if canonical_better_md5 is not None:
@@ -625,10 +627,6 @@ def md5_report(md5_input):
 @dyn.put("/dyn/account/display_name/")
 @allthethings.utils.no_cache()
 def put_display_name():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     display_name = request.form["display_name"].strip().replace("\n", "")
 
     if len(display_name) < 4:
@@ -637,8 +635,13 @@ def put_display_name():
         return "", 500
 
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         mariapersist_session.connection().execute(
-            text("UPDATE mariapersist_accounts SET display_name = :display_name WHERE account_id = :account_id LIMIT 1").bindparams(display_name=display_name, account_id=account_id)
+            text("UPDATE mariapersist_accounts SET display_name = :display_name WHERE account_id = :account_id AND status=0 LIMIT 1").bindparams(display_name=display_name, account_id=account_id)
         )
         mariapersist_session.commit()
         return "{}", {"Content-Type": "text/json; charset=utf-8"}
@@ -647,15 +650,16 @@ def put_display_name():
 @dyn.put("/dyn/list/name/<string:list_id>")
 @allthethings.utils.no_cache()
 def put_list_name(list_id):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     name = request.form["name"].strip()
     if len(name) == 0:
         return "", 500
 
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         # Note, this also does validation by checking for account_id.
         mariapersist_session.connection().execute(
             text("UPDATE mariapersist_lists SET name = :name WHERE account_id = :account_id AND list_id = :list_id LIMIT 1").bindparams(name=name, account_id=account_id, list_id=list_id)
@@ -675,20 +679,20 @@ def get_resource_type(resource):
 @dyn.put("/dyn/comments/<string:resource>")
 @allthethings.utils.no_cache()
 def put_comment(resource):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     content = request.form["content"].strip()
     if len(content) == 0:
         raise Exception("Empty content")
 
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         resource_type = get_resource_type(resource)
         if resource_type not in ["md5", "comment"]:
             raise Exception("Invalid resource")
 
-        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
         if resource_type == "comment":
             cursor.execute("SELECT resource FROM mariapersist_comments WHERE comment_id = %(comment_id)s LIMIT 1", {"comment_id": int(resource[len("comment:") :])})
             parent_resource = allthethings.utils.fetch_one_field(cursor)
@@ -706,7 +710,7 @@ def put_comment(resource):
 
 
 def get_comment_dicts(cursor, resources):
-    account_id = allthethings.utils.get_account_id(request.cookies)
+    account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
 
     cursor.execute(
         "SELECT c.*, a.display_name, r.type AS user_reaction FROM mariapersist_comments c "
@@ -850,7 +854,7 @@ def md5_reports(md5_input):
         return render_template(
             "dyn/comments.html",
             comment_dicts=comment_dicts,
-            current_account_id=allthethings.utils.get_account_id(request.cookies),
+            current_account_id=allthethings.utils.get_active_account_id(cursor, request.cookies),
             reload_url=f"/dyn/md5_reports/{canonical_md5}",
             md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
         )
@@ -859,12 +863,12 @@ def md5_reports(md5_input):
 @dyn.put("/dyn/reactions/<int:reaction_type>/<string:resource>")
 @allthethings.utils.no_cache()
 def put_comment_reaction(reaction_type, resource):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         resource_type = get_resource_type(resource)
         if resource_type not in ["md5", "comment"]:
             raise Exception("Invalid resource")
@@ -1042,7 +1046,7 @@ def activity():
             render_template(
                 "dyn/activity.html",
                 header_active="home/activity",
-                current_account_id=allthethings.utils.get_account_id(request.cookies),
+                current_account_id=allthethings.utils.get_active_account_id(cursor, request.cookies),
                 activity_items=activity_items,
                 md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
             )
@@ -1055,16 +1059,16 @@ def activity():
 @dyn.put("/dyn/lists_update/<string:resource>")
 @allthethings.utils.no_cache()
 def lists_update(resource):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         resource_type = get_resource_type(resource)
         if resource_type not in ["md5"]:
             raise Exception("Invalid resource")
 
-        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
         cursor.execute(
             "SELECT l.list_id, le.list_entry_id FROM mariapersist_lists l "
             "LEFT JOIN mariapersist_list_entries le ON l.list_id = le.list_id "
@@ -1132,7 +1136,7 @@ def lists(resource):
         resource_lists = cursor.fetchall()
 
         my_lists = []
-        account_id = allthethings.utils.get_account_id(request.cookies)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
         if account_id is not None:
             cursor.execute(
                 "SELECT l.list_id, l.name, le.list_entry_id FROM mariapersist_lists l "
@@ -1216,10 +1220,6 @@ def search_counts_page():
 @dyn.put("/dyn/account/buy_membership/")
 @allthethings.utils.no_cache()
 def account_buy_membership():
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     tier = request.form["tier"]
     method = request.form["method"]
     duration = request.form["duration"]
@@ -1265,6 +1265,11 @@ def account_buy_membership():
     cookies_ref_referer_header = request.cookies.get("ref_referer_header")
 
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
         fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
         if (fast_download_info is not None) and (fast_download_info["downloads_per_day"] >= 5000):
             return orjson.dumps({"error": "Too many existing memberships. Please contact us for Expert Access."})
@@ -1459,12 +1464,11 @@ def account_buy_membership():
 @dyn.put("/dyn/account/mark_manual_donation_sent/<string:donation_id>")
 @allthethings.utils.no_cache()
 def account_mark_manual_donation_sent(donation_id):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
 
         cursor.execute(
             "SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND processing_status = 0 AND donation_id = %(donation_id)s LIMIT 1",
@@ -1485,12 +1489,11 @@ def account_mark_manual_donation_sent(donation_id):
 @dyn.put("/dyn/account/cancel_donation/<string:donation_id>")
 @allthethings.utils.no_cache()
 def account_cancel_donation(donation_id):
-    account_id = allthethings.utils.get_account_id(request.cookies)
-    if account_id is None:
-        return allthethings.utils.sign_in_first_message(), 403
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
 
         cursor.execute(
             "SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (processing_status = 0 OR processing_status = 4) AND donation_id = %(donation_id)s LIMIT 1",

@@ -25,6 +25,9 @@ CREATE TABLE mariapersist_accounts (
     UNIQUE INDEX (`display_name`),
     INDEX (`created`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+ALTER TABLE mariapersist_accounts ADD COLUMN `status` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=deleted
+
+ALTER TABLE mariapersist_accounts MODIFY `status` TINYINT NOT NULL DEFAULT 0
 
 CREATE TABLE mariapersist_account_logins (
     `account_id` CHAR(7) NOT NULL,

@@ -405,7 +405,7 @@ def extensions(app):
             return resp
 
         if g.known_mirror_mode:
-            account_id = allthethings.utils.get_account_id(request.cookies)
+            account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
             if (account_id is None) and (request.path not in ["/account/", "/account", "/account/register", "/account/register/"]):
                 return redirect("/account/", code=302)
 

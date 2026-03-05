@@ -633,17 +633,6 @@ def strip_jwt_prefix(jwt_payload):
     return jwt_payload[len(JWT_PREFIX) :]
 
 
-def get_account_id(cookies):
-    if len(cookies.get(ACCOUNT_COOKIE_NAME, "")) > 0:
-        try:
-            assert SECRET_KEY
-            account_data = jwt.decode(jwt=JWT_PREFIX + cookies[ACCOUNT_COOKIE_NAME], key=SECRET_KEY, algorithms=["HS256"], options={"verify_signature": True, "require": ["iat"], "verify_iat": True})
-        except jwt.exceptions.InvalidTokenError:
-            return None
-        return account_data["a"]
-    return None
-
-
 def secret_key_from_account_id(account_id):
     hashkey = base58.b58encode(hashlib.md5(f"{SECRET_KEY}{account_id}".encode("utf-8")).digest()).decode("utf-8")
     return f"{account_id}{hashkey}"
@@ -990,15 +979,23 @@ def usd_currency_rates_cached():
         "ZAR": 18.225286303252407,
     }
 
+def check_is_signed_in(cookies, mariapersist_engine):
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = get_cursor_ping(mariapersist_session)
+        account_id = get_active_account_id(cursor, cookies)
+        if account_id is not None:
+            return True
+        return False
 
 def check_is_member(cookies, mariapersist_engine):
-    account_id = get_account_id(cookies)
-    if account_id is not None:
-        with Session(mariapersist_engine) as mariapersist_session:
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = get_cursor_ping(mariapersist_session)
+        account_id = get_active_account_id(cursor, cookies)
+        if account_id is not None:
             account_fast_download_info = get_account_fast_download_info(mariapersist_session, account_id)
             if account_fast_download_info is not None:
                 return True
-    return False
+        return False
 
 
 @functools.cache
@@ -1230,7 +1227,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
     cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
     cursor.execute(
-        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE()",
+        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND mariapersist_accounts.status = 0",
         {"account_id": account_id},
     )
     memberships = cursor.fetchall()
@@ -1557,9 +1554,34 @@ def split_columns(rows: list[dict], column_count: list[int]) -> list[tuple]:
         tuples.append(cast(tuple, split_columns_row(row, column_count)))
     return tuples
 
+def get_UNCHECKED_account_id(cookies):
+    if len(cookies.get(ACCOUNT_COOKIE_NAME, "")) > 0:
+        try:
+            assert SECRET_KEY
+            account_data = jwt.decode(jwt=JWT_PREFIX + cookies[ACCOUNT_COOKIE_NAME], key=SECRET_KEY, algorithms=["HS256"], options={"verify_signature": True, "require": ["iat"], "verify_iat": True})
+        except jwt.exceptions.InvalidTokenError:
+            return None
+        return account_data["a"]
+    return None
 
-def get_account_by_id(cursor, account_id: str) -> dict | tuple | None:
-    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s LIMIT 1", {"account_id": account_id})
+def get_active_account_by_id(cursor, account_id: str) -> dict | tuple | None:
+    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s AND status=0 LIMIT 1", {"account_id": account_id})
+    return cursor.fetchone()
+
+def get_active_account_from_cookies(cursor, cookies) -> dict | tuple | None:
+    account_id = get_UNCHECKED_account_id(cookies)
+    if account_id is None:
+        return None
+    return get_active_account_by_id(cursor, account_id)
+
+def get_active_account_id(cursor, cookies):
+    account = get_active_account_from_cookies(cursor, cookies)
+    if account is None:
+        return None
+    return account['account_id']
+
+def get_active_or_inactive_account_by_id(cursor, account_id: str) -> dict | tuple | None:
+    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s AND status=0 LIMIT 1", {"account_id": account_id})
     return cursor.fetchone()
 
 
@@ -1749,7 +1771,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
         print(f"Warning: failed {data_key} request because method is not valid: {donation_id}")
         return False
 
-    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s LIMIT 1", {"account_id": donation["account_id"]})
+    cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s AND status=0 LIMIT 1", {"account_id": donation["account_id"]})
     account = cursor.fetchone()
     if account is None:
         print(f"Warning: failed {data_key} request because of account not found: {donation_id}")
@@ -1763,7 +1785,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     # ref_account_id = donation_json.get('ref_account_id')
     # ref_account_dict = None
     # if ref_account_id is not None:
-    #     cursor.execute('SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s LIMIT 1', { 'account_id': ref_account_id })
+    #     cursor.execute('SELECT * FROM mariapersist_accounts WHERE account_id=%(account_id)s AND status=0 LIMIT 1', { 'account_id': ref_account_id })
     #     ref_account_dict = cursor.fetchone()
     #     if ref_account_dict is None:
     #         print(f"Warning: failed {data_key} request because of ref_account_dict not found: {donation_id}")

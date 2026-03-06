@@ -78,6 +78,7 @@ def account_index_page():
 @allthethings.utils.no_cache()
 def account_secret_key_page():
     with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
         account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
         if account is None:
             return ""
@@ -242,17 +243,19 @@ def list_page(list_id):
 def profile_page(account_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
-
-        cursor.execute("SELECT * FROM mariapersist_lists WHERE account_id = %(account_id)s ORDER BY updated DESC LIMIT 10000", {"account_id": account['account_id']})
-        lists = cursor.fetchall()
+        account = allthethings.utils.get_active_account_id(cursor, account_id)
+        current_account = allthethings.utils.get_active_account_from_cookies(cursor, request.cookies)
+        current_account_id = current_account["account_id"]
 
         if account is None:
             return render_template("account/profile.html", header_active="account"), 404
 
+        cursor.execute("SELECT * FROM mariapersist_lists WHERE account_id = %(account_id)s ORDER BY updated DESC LIMIT 10000", {"account_id": account_id})
+        lists = cursor.fetchall()
+
         return render_template(
             "account/profile.html",
-            header_active="account/profile" if account["account_id"] == current_account_id else "account",
+            header_active="account/profile" if account_id == current_account_id else "account",
             account_dict={
                 **account,
                 "created_delta": account["created"] - datetime.datetime.now(),

@@ -18,7 +18,7 @@
   </ol>
 
   <p class="mb-4">
-    {{ gettext('page.home.intro.open_source', a_code=(' href="https://software.annas-archive.li/" ' | safe), a_datasets=(' href="/datasets" ' | safe)) }}
+    {{ gettext('page.home.intro.open_source', a_code=(' href="https://software.annas-archive.gl/" ' | safe), a_datasets=(' href="/datasets" ' | safe)) }}
   </p>
 
   <div class="bg-[#f2f2f2] p-4 pb-3 rounded-lg mb-4">
@@ -90,12 +90,12 @@
   <h3 class="group mt-4 mb-1 text-xl font-bold" id="help">{{ gettext('page.faq.help.title') }} <a href="#help" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 font-normal text-sm align-[2px]">§</a></h3>
 
   <ol class="list-inside mb-4">
-    {{ gettext('page.about.help.text') | replace('https://annas-software.org', 'https://software.annas-archive.li') | replace('https://translate.annas-software.org', 'https://translate.annas-archive.li') | replace('https://t.me/annasarchiveorg', 'https://t.me/+D0zemuNzEdgyOGVk') | replace(('</li>' | safe), (('</li><li>' | safe) + gettext('page.volunteering.section.light.matrix', matrix="#annas:archivecommunication.org") + ('</li>' | safe)) | safe, 1) }}
+    {{ gettext('page.about.help.text') | replace('https://annas-software.org', 'https://software.annas-archive.gl') | replace('https://translate.annas-software.org', 'https://translate.annas-archive.gl') | replace('https://t.me/annasarchiveorg', 'https://t.me/+D0zemuNzEdgyOGVk') | replace(('</li>' | safe), (('</li><li>' | safe) + gettext('page.volunteering.section.light.matrix', matrix="#annas:archivecommunication.org") + ('</li>' | safe)) | safe, 1) }}
     <li>{{ gettext('page.about.help.text6', a_security=(a.faqs_security | xmlattr)) }}</li>
     <li>{{ gettext('page.about.help.text7') }}</li>
     <li>{{ gettext('page.about.help.text8') }}</li>
     <li>{{ gettext('page.about.help.text9', a_upload=(a.faqs_upload | xmlattr)) }}</li>
-    <li><a href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/250" rel="noopener noreferrer" target="_blank">{{ gettext('page.about.help.text10') }}</a></li>
+    <li><a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/250" rel="noopener noreferrer" target="_blank">{{ gettext('page.about.help.text10') }}</a></li>
     <li>{{ gettext('page.about.help.text11') }}</li>
     <li>12. {{ gettext('page.faq.help.mirrors', a_mirrors=(a.gitlab_issue_mirrors | xmlattr)) }}</li>
   </ol>
@@ -259,7 +259,7 @@
   </p>
 
   <p class="mb-4">
-    {{ gettext('page.faq.api.text2', a_generate=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe), a_explore=(' href="/db/aarecord_elasticsearch/md5:8336332bf5877e3adbfb60ac70720cd5.json.html"' | safe)) }}
+    {{ gettext('page.faq.api.text2', a_generate=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe), a_explore=(' href="/db/aarecord_elasticsearch/md5:8336332bf5877e3adbfb60ac70720cd5.json.html"' | safe)) }}
   </p>
 
   <p class="mb-4">
@@ -288,8 +288,8 @@
 
   <p class="mb-4">
     {{ gettext('page.faq.torrents.a3_long_answer_start') }}
-    {{ gettext('page.faq.torrents.a3', a_generate=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe)) }}
-    {{ gettext('page.faq.torrents.a3_long_answer_ideas', a_ideas=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/219" ' | safe)) }}
+    {{ gettext('page.faq.torrents.a3', a_generate=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe)) }}
+    {{ gettext('page.faq.torrents.a3_long_answer_ideas', a_ideas=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/219" ' | safe)) }}
     {{ gettext('page.faq.torrents.a3_long_answer_contributions') }}
   </p>
 
@@ -310,9 +310,9 @@
     <br>
     {{ gettext('page.faq.torrents.a6') }}
     <br>
-    {{ gettext('page.faq.torrents.a6.li1', a_libgen_nonfic=(' href="/torrents#libgen_rs_non_fic"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe), a_datasets=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe)) }}
+    {{ gettext('page.faq.torrents.a6.li1', a_libgen_nonfic=(' href="/torrents#libgen_rs_non_fic"' | safe), a_download=(' href="/torrents#aa_derived_mirror_metadata"' | safe), a_datasets=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe)) }}
     <br>
-    {{ gettext('page.faq.torrents.a6.li2', a_generate=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/datasets"' | safe)) }}
+    {{ gettext('page.faq.torrents.a6.li2', a_generate=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/blob/main/data-imports/README.md"' | safe), a_download=(' href="/datasets"' | safe)) }}
   </p>
 
   <p class="mb-4">
@@ -340,7 +340,7 @@
   </p>
 
   <p class="mb-4">
-    {{ gettext('page.faq.security.text2', a_link=(' href="https://software.annas-archive.li/AnnaArchivist/annas-archive/-/issues/194" ' | safe)) | replace('5', '50') }}
+    {{ gettext('page.faq.security.text2', a_link=(' href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/194" ' | safe)) | replace('5', '50') }}
   </p>
 
   <p class="mb-4">
@@ -351,8 +351,8 @@
 
   <ul class="list-inside mb-4">
     <li class="list-disc">{{ gettext('page.faq.resources.annas_blog', a_blog=(' href="/blog"' | safe), a_reddit_u=(' href="https://www.reddit.com/user/AnnaArchivist"' | safe), a_reddit_r=(' href="https://www.reddit.com/r/Annas_Archive"' | safe)) }}</li>
-    <li class="list-disc">{{ gettext('page.faq.resources.annas_software', a_software=(' href="https://software.annas-archive.li"' | safe)) }}</li>
-    <li class="list-disc">{{ gettext('page.faq.resources.translate', a_translate=(' href="https://translate.annas-archive.li"' | safe)) }}</li>
+    <li class="list-disc">{{ gettext('page.faq.resources.annas_software', a_software=(' href="https://software.annas-archive.gl"' | safe)) }}</li>
+    <li class="list-disc">{{ gettext('page.faq.resources.translate', a_translate=(' href="https://translate.annas-archive.gl"' | safe)) }}</li>
     <li class="list-disc">{{ gettext('page.faq.resources.datasets', a_datasets=(' href="/datasets"' | safe)) }}</li>
     <li class="list-disc">{{ gettext('page.faq.resources.wikipedia', a_wikipedia=(' href="https://en.wikipedia.org/wiki/Anna%27s_Archive"' | safe)) }}</li>
   </ul>

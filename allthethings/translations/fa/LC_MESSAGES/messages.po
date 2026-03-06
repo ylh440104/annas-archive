@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-14 19:07+0000\n"
-"PO-Revision-Date: 2026-02-11 06:59+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: fa\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "درخواست نامعتبر است. به %(websites)s مراجعه کنید."
 
@@ -2779,6 +2764,9 @@ msgstr "توجه داشته باشید که این وب‌سایت صرفاً ی
 msgid "blog.index.heading"
 msgstr "پست‌های وبلاگ"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "انتشار ویرایش‌ها و موجودی‌های WorldCat"
 
@@ -2787,6 +2775,57 @@ msgstr "خزش 1.3B از WorldCat"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "قرار دادن 5,998,794 کتاب روی IPFS"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "هشدار: این پست وبلاگ منسوخ شده است. تصمیم گرفته‌ایم که IPFS هنوز برای استفادهٔ جدی آماده نیست. همچنان هرجا ممکن باشد از «آرشیو آنا» به فایل‌ها روی IPFS لینک می‌دهیم، اما دیگر خودمان آن را میزبانی نمی‌کنیم و همچنین به دیگران توصیه نمی‌کنیم با استفاده از IPFS لینک کمکی ایجاد کنند. اگر می‌خواهید به حفظ مجموعهٔ ما کمک کنید، لطفاً صفحهٔ Torrents ما را ببینید."
@@ -3749,7 +3788,6 @@ msgstr "وب‌سایت"
 msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
 msgstr[0] "%(count)s ضبط مطابق با «%(prefix_label)s»"
-msgstr[1] "%(count)s ضبط مطابق با «%(prefix_label)s»"
 
 msgid "page.codes.url_link"
 msgstr "URL برای کد مشخص: «%(url)s»"
@@ -3886,7 +3924,6 @@ msgstr "غیرداستانی و داستانی"
 msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
 msgstr[0] "%(count)s فایل"
-msgstr[1] "%(count)s فایل"
 
 msgid "common.record_sources_mapping.scihub.via_lgli_scimag"
 msgstr "از طریق Libgen.li «scimag»"
@@ -4395,23 +4432,59 @@ msgstr "خزشِ <q>iRead eBooks</q> (= از نظر آوایی <q>ai rit i-books
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "از یک مجموعهٔ <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. بخشی از منبع اصلی، بخشی از the-eye.eu، و بخشی از آینه‌های دیگر."
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "از یک وب‌سایت خصوصیِ تورنتِ کتاب، <a %(a_href)s>Bibliotik</a> (که اغلب با نام <q>Bib</q> شناخته می‌شود)؛ که در آن کتاب‌ها بر اساس نام در تورنت‌ها بسته‌بندی می‌شدند (A.torrent، B.torrent) و از طریق the-eye.eu توزیع می‌گردیدند."
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "از داوطلب ما <q>bpb9v</q>. برای اطلاعات بیشتر دربارهٔ <a %(a_href)s>CADAL</a>، یادداشت‌ها را در <a %(a_duxiu)s>صفحهٔ مجموعه‌دادهٔ DuXiu</a> ببینید."
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "بیشتر از داوطلب ما <q>bpb9v</q>، عمدتاً فایل‌های DuXiu، به‌همراه یک پوشهٔ <q>WenQu</q> و <q>SuperStar_Journals</q> (SuperStar شرکتِ پشت DuXiu است). «<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> این سایت اکنون در دسترس نیست، چون کسی (احتمالاً فروشندگان کتاب) در مدت کوتاهی دادهٔ زیادی اسکرپ کرده است. حدود ۸۰ هزار فایل PDF و ۴ هزار فایل epub (و چند فایل mobi) وجود دارد. همهٔ فایل‌های pdf روی سایت رسمی هستند و بنابراین اکنون قابل دسترسی نیستند. اما فایل‌های epub روی سرور Aliyun ذخیره شده‌اند. همهٔ آن‌ها بارگذاری شده‌اند.» «SuperStar Journals(超星期刊): این مجلات را می‌توان از پیوندهایی مانند https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html خواند و فایل PDF اصلی را می‌توان از https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf دانلود کرد. ZYJC مخففِ 中国中医基础医学杂志 (به پین‌یین) است. 220101 یعنی شمارهٔ ۱ در سال ۲۰۲۲.»"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "از داوطلب ما <q>cgiym</q>، متن‌های چینی از منابع مختلف (که به‌صورت زیرپوشه‌ها نمایش داده می‌شوند)، از جمله از <a %(a_href)s>China Machine Press</a> (یک ناشر بزرگ چینی)."
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "مجموعه‌های غیرچینی (نمایش‌یافته به‌صورت زیرپوشه‌ها) از داوطلب ما <q>cgiym</q>."
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "خزشِ کتاب‌هایی دربارهٔ معماری چین، توسط داوطلب <q>cm</q>: <q>با سوءاستفاده از یک آسیب‌پذیری شبکه‌ای در انتشارات به‌دستش آوردم، اما آن رخنه از آن زمان بسته شده است</q>. متناظر با metadataِ <q>chinese_architecture</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "کتاب‌هایی از ناشر دانشگاهی <a %(a_href)s>De Gruyter</a>، گردآوری‌شده از چند تورنت بزرگ."
@@ -4425,6 +4498,9 @@ msgstr "epubهای DuXiu، مستقیماً از DuXiu، گردآوری‌شده
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "فایل‌های باقی‌ماندهٔ DuXiu از داوطلب <q>m</q> که در قالب اختصاصیِ PDGِ DuXiu نبودند (مجموعه‌دادهٔ اصلیِ <a %(a_href)s>DuXiu</a>). از منابع اصلیِ بسیاری گردآوری شده‌اند، اما متأسفانه بدون حفظِ آن منابع در filepath."
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "مقالات Elsevier توسط داوطلب <q>ni</q>. نام فایل‌ها DOI هستند."
 
@@ -4433,6 +4509,15 @@ msgstr "کتاب‌ها، عمدتاً از ترکرهای خصوصی تورنت
 
 msgid "page.datasets.upload.source.french"
 msgstr "مجموعه‌ای از کتاب‌ها و مجلات فرانسوی، توسط داوطلب <q>jo</q>."
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "خزشِ کتاب‌های اروتیک، توسط داوطلب <q>do no harm</q>. متناظر با metadataِ <q>hentai</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
@@ -4455,8 +4540,14 @@ msgstr "اسکرپِ <a %(a_href)s>magzdb.org</a>، یکی از متحدان Lib
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "مانگای ژاپنی از Manga Library Z (mangaz.com)، از این <a %(nyaa_land)s>torrent</a> که هنگام تعطیلی وب‌سایت منتشر شد. از سال ۲۰۲۵، وب‌سایت دوباره فعال است."
 
-msgid "page.datasets.upload.source.misc"
-msgstr "آپلودهای کوچکِ گوناگون؛ آن‌قدر کوچک نیستند که هرکدام یک زیرمجموعهٔ مستقل باشند، اما به‌صورت پوشه نمایش داده می‌شوند. پوشهٔ <q>oo42hcksBxZYAOjqwGWu</q> با metadataِ <q>czech_oo42hcks</q> در <a %(a1)s><q>سایر گردآوری‌های metadata</q></a> متناظر است."
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "کتاب‌های الکترونیکی از AvaxHome، یک وب‌سایت روسیِ اشتراک‌گذاری فایل."
@@ -4473,8 +4564,8 @@ msgstr "مجموعه‌ای از داوطلبان <q>o</q> که کتاب‌ها�
 msgid "page.datasets.upload.source.shuge"
 msgstr "مجموعه‌های ترکیبیِ <a %(a_href)s>shuge.org</a> توسط داوطلبان <q>cgiym</q> و <q>woz9ts</q>."
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "خزشِ <a %(shukui)s>Shukui.net</a>، یک کتابخانهٔ سایه‌ای چینی با روش <a %(zhuanlan_zhihu)s>عجیب‌وغریب</a> برای توزیع و رمزگذاری فایل‌ها. حدس می‌زنیم سایت رمزگشایی <a %(web_jyjl)s>jyjl.org</a> توسط همان شخص اداره می‌شود اما برای پرهیز از مشکلات حقوقی جدا نگه داشته شده است. توانستیم «کتابخانهٔ ثانویه» آن‌ها را به‌دست بیاوریم (CDL، Chinese Digital Library، 中国数字图书馆، ساختهٔ کتابخانهٔ ملی چین). «کتابخانهٔ اصلی» هنوز باقی مانده است، هرچند به نظر می‌رسد هم‌پوشانی قابل‌توجهی با مجموعهٔ موجود «DuXiu» ما داشته باشد.<br> <br>داوطلب «bpb9v» توضیح می‌دهد: «آن‌ها هرگز نام کامل این کتابخانه را ذکر نکردند و فقط گفتند \"中数\". حدس می‌زنم اشاره به \"中国数字图书馆(Chinese DIgital Library, CDL)\" باشد. این کتابخانه توسط شرکتی ساخته شده که متعلق به کتابخانهٔ ملی است. گاهی هم به آن \"中数书屋(CDL Book Room)\" می‌گویند.»<br> <br>کد اضافی را می‌توانید در آرشیو <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> ما پیدا کنید. متناظر با metadataِ <q>shukui</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>کتابخانهٔ امپراتوری ترانتور</q></a> (نام‌گذاری‌شده بر اساس کتابخانهٔ داستانی)، در سال ۲۰۲۲ توسط داوطلب <q>t</q> گردآوری شده است. با metadataِ <q>trantor</q> در <a %(a1)s><q>سایر گردآوری‌های metadata</q></a> متناظر است."
@@ -4482,14 +4573,14 @@ msgstr "<a %(a_href)s><q>کتابخانهٔ امپراتوری ترانتور</q
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "کتاب‌های ترکی. عنوان PDF شامل ABNT کتاب است. داوطلب <q>iar</q> توضیح می‌دهد: <q>ABNT نام کوتاه ABNT NBR 6023:2018 است، یک استاندارد برزیلی که ایجاد ارجاعات کتابشناختی و استنادهای درون‌متنی را برای مقالات علمی و دیگر آثار مکتوب تنظیم می‌کند. این استاندارد توسط انجمن استانداردهای فنی برزیل (Associação Brasileira de Normas Técnicas) توسعه داده شده و منتشر می‌شود.</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "خزشِ یک کتابخانهٔ سایه‌ای <a %(shuge)s>«台湾图书馆馆藏书籍（2T）»</a>، توسط داوطلب «woz9ts». به نظر می‌رسد از این وب‌سایت‌های رسمی آمده باشد <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. ما metadata را از <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> و <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> ترکیب کردیم. ما <a %(member_codes)s>فایل‌ها را به PDF تبدیل کردیم</a> اما <a %(member_codes_2)s>فایل‌های .zip اصلی</a> را نیز نگه داشتیم (چون برخی درست تبدیل نشدند). متناظر با metadataِ <q>twlibrary</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "یک <q>کتابخانهٔ کاملِ جهان</q> دیگر. کتابخانهٔ اصلی همچنین شامل ویدئو و موسیقی است و به‌طور کامل در قالب یک <a %(aa_misc_data)s>تورنت</a> به‌عنوان کنجکاویِ تاریخی حفظ شده است."
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "زیر-زیرمجموعه‌ها (به‌صورت پوشه نمایش داده می‌شوند) از داوطلب <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>، <a %(a_haodoo)s>haodoo</a> (metadata و کُد اضافی: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>)، <a %(a_skqs)s>skqs</a> (توسط <a %(a_sikuquanshu)s>Dizhi(迪志)</a> در تایوان؛ در دو مکان: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>)، mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>«این وب‌سایت عمدتاً بر اشتراک‌گذاری فایل‌های کتاب الکترونیک باکیفیت تمرکز داشت؛ برخی از آن‌ها نیز توسط خودِ صاحب سایت صفحه‌آرایی شده بودند. صاحب سایت در سال ۲۰۱۹ <a %(a_arrested)s>بازداشت</a> شد و فردی مجموعه‌ای از فایل‌هایی را که او به اشتراک گذاشته بود گردآوری کرد.»</q>)."
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "فایل‌های باقی‌ماندهٔ DuXiu از داوطلب <q>woz9ts</q> که در قالب اختصاصی PDGِ DuXiu نبودند (هنوز باید به PDF تبدیل شوند)."
@@ -6395,3 +6486,25 @@ msgstr "بعدی"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "اسلوم (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "بیشتر از داوطلب ما <q>bpb9v</q>، عمدتاً فایل‌های DuXiu، به‌همراه یک پوشهٔ <q>WenQu</q> و <q>SuperStar_Journals</q> (SuperStar شرکتِ پشت DuXiu است). «<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> این سایت اکنون در دسترس نیست، چون کسی (احتمالاً فروشندگان کتاب) در مدت کوتاهی دادهٔ زیادی اسکرپ کرده است. حدود ۸۰ هزار فایل PDF و ۴ هزار فایل epub (و چند فایل mobi) وجود دارد. همهٔ فایل‌های pdf روی سایت رسمی هستند و بنابراین اکنون قابل دسترسی نیستند. اما فایل‌های epub روی سرور Aliyun ذخیره شده‌اند. همهٔ آن‌ها بارگذاری شده‌اند.» «SuperStar Journals(超星期刊): این مجلات را می‌توان از پیوندهایی مانند https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html خواند و فایل PDF اصلی را می‌توان از https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf دانلود کرد. ZYJC مخففِ 中国中医基础医学杂志 (به پین‌یین) است. 220101 یعنی شمارهٔ ۱ در سال ۲۰۲۲.»"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "از داوطلب ما <q>cgiym</q>، متن‌های چینی از منابع مختلف (که به‌صورت زیرپوشه‌ها نمایش داده می‌شوند)، از جمله از <a %(a_href)s>China Machine Press</a> (یک ناشر بزرگ چینی)."
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "آپلودهای کوچکِ گوناگون؛ آن‌قدر کوچک نیستند که هرکدام یک زیرمجموعهٔ مستقل باشند، اما به‌صورت پوشه نمایش داده می‌شوند. پوشهٔ <q>oo42hcksBxZYAOjqwGWu</q> با metadataِ <q>czech_oo42hcks</q> در <a %(a1)s><q>سایر گردآوری‌های metadata</q></a> متناظر است."
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "خزشِ <a %(shukui)s>Shukui.net</a>، یک کتابخانهٔ سایه‌ای چینی با روش <a %(zhuanlan_zhihu)s>عجیب‌وغریب</a> برای توزیع و رمزگذاری فایل‌ها. حدس می‌زنیم سایت رمزگشایی <a %(web_jyjl)s>jyjl.org</a> توسط همان شخص اداره می‌شود اما برای پرهیز از مشکلات حقوقی جدا نگه داشته شده است. توانستیم «کتابخانهٔ ثانویه» آن‌ها را به‌دست بیاوریم (CDL، Chinese Digital Library، 中国数字图书馆، ساختهٔ کتابخانهٔ ملی چین). «کتابخانهٔ اصلی» هنوز باقی مانده است، هرچند به نظر می‌رسد هم‌پوشانی قابل‌توجهی با مجموعهٔ موجود «DuXiu» ما داشته باشد.<br> <br>داوطلب «bpb9v» توضیح می‌دهد: «آن‌ها هرگز نام کامل این کتابخانه را ذکر نکردند و فقط گفتند \"中数\". حدس می‌زنم اشاره به \"中国数字图书馆(Chinese DIgital Library, CDL)\" باشد. این کتابخانه توسط شرکتی ساخته شده که متعلق به کتابخانهٔ ملی است. گاهی هم به آن \"中数书屋(CDL Book Room)\" می‌گویند.»<br> <br>کد اضافی را می‌توانید در آرشیو <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> ما پیدا کنید. متناظر با metadataِ <q>shukui</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "خزشِ یک کتابخانهٔ سایه‌ای <a %(shuge)s>«台湾图书馆馆藏书籍（2T）»</a>، توسط داوطلب «woz9ts». به نظر می‌رسد از این وب‌سایت‌های رسمی آمده باشد <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. ما metadata را از <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> و <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> ترکیب کردیم. ما <a %(member_codes)s>فایل‌ها را به PDF تبدیل کردیم</a> اما <a %(member_codes_2)s>فایل‌های .zip اصلی</a> را نیز نگه داشتیم (چون برخی درست تبدیل نشدند). متناظر با metadataِ <q>twlibrary</q> در <a %(a1)s><q>Other metadata scrapes</q></a>."
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "یک <q>کتابخانهٔ کاملِ جهان</q> دیگر. کتابخانهٔ اصلی همچنین شامل ویدئو و موسیقی است و به‌طور کامل در قالب یک <a %(aa_misc_data)s>تورنت</a> به‌عنوان کنجکاویِ تاریخی حفظ شده است."
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "زیر-زیرمجموعه‌ها (به‌صورت پوشه نمایش داده می‌شوند) از داوطلب <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>، <a %(a_haodoo)s>haodoo</a> (metadata و کُد اضافی: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>)، <a %(a_skqs)s>skqs</a> (توسط <a %(a_sikuquanshu)s>Dizhi(迪志)</a> در تایوان؛ در دو مکان: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>)، mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>«این وب‌سایت عمدتاً بر اشتراک‌گذاری فایل‌های کتاب الکترونیک باکیفیت تمرکز داشت؛ برخی از آن‌ها نیز توسط خودِ صاحب سایت صفحه‌آرایی شده بودند. صاحب سایت در سال ۲۰۱۹ <a %(a_arrested)s>بازداشت</a> شد و فردی مجموعه‌ای از فایل‌هایی را که او به اشتراک گذاشته بود گردآوری کرد.»</q>)."
+

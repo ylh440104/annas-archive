@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-11 07:10+0000\n"
-"PO-Revision-Date: 2026-02-11 07:10+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ne\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "अमान्य अनुरोध। %(websites)s मा जानुहोस्।"
 
@@ -2800,6 +2784,9 @@ msgstr "ध्यान दिनुहोस्: यो वेबसाइट �
 msgid "blog.index.heading"
 msgstr "ब्लग पोस्टहरू"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat संस्करणहरू र holdings रिलिज"
 
@@ -2808,6 +2795,57 @@ msgstr "1.3B WorldCat स्क्रेप"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "IPFS मा 5,998,794 पुस्तकहरू राख्नु"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "चेतावनी: यो ब्लग पोस्ट अब अप्रचलित (deprecated) गरिएको छ। हामीले IPFS अझै “prime time” का लागि तयार छैन भन्ने निर्णय गरेका छौँ। सम्भव हुँदा हामी अन्नाको अभिलेखबाट IPFS मा रहेका फाइलहरूमा लिङ्क त गर्नेछौँ, तर हामी अब यसलाई आफैं होस्ट गर्ने छैनौँ, न त अरूलाई IPFS प्रयोग गरेर मिरर गर्न सिफारिस गर्छौँ। हाम्रो सङ्कलन संरक्षणमा सहयोग गर्न चाहनुहुन्छ भने कृपया हाम्रो Torrents पृष्ठ हेर्नुहोस्।"
@@ -4415,23 +4453,59 @@ msgstr "स्वयंसेवक <q>j</q> द्वारा <q>iRead eBooks<
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "<a %(a1)s><q>Bibliotheca Alexandrina</q></a> बाट आएको सङ्ग्रह। केही भाग मौलिक स्रोतबाट, केही the-eye.eu बाट, र केही अन्य मिररहरूबाट।"
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "निजी पुस्तक torrent वेबसाइट <a %(a_href)s>Bibliotik</a> (प्रायः <q>Bib</q> भनेर उल्लेख गरिने) बाट, जहाँ पुस्तकहरूलाई नामअनुसार (A.torrent, B.torrent) torrent मा बन्डल गरी the-eye.eu मार्फत वितरण गरिएको थियो।"
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "हाम्रो स्वयंसेवक <q>bpb9v</q> बाट। <a %(a_href)s>CADAL</a> बारे थप जानकारीका लागि हाम्रो <a %(a_duxiu)s>DuXiu dataset पृष्ठ</a>मा रहेका नोटहरू हेर्नुहोस्।"
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "हाम्रो स्वयंसेवक <q>bpb9v</q> बाट थप सामग्री—प्रायः DuXiu फाइलहरू, साथै <q>WenQu</q> र <q>SuperStar_Journals</q> (SuperStar भनेको DuXiu पछाडिको कम्पनी) नामका फोल्डरहरू। “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> यो साइट अहिले पहुँचयोग्य छैन, किनभने कसैले (सम्भवतः पुस्तक विक्रेताहरूले) छोटो समयमा धेरै data स्क्रेप गरेका छन्। करिब 80k PDF फाइलहरू, र 4k epub (र केही mobi) फाइलहरू छन्। सबै pdf फाइलहरू आधिकारिक साइटमै भएकाले अहिले पहुँचयोग्य छैनन्। तर epub फाइलहरू Aliyun सर्भरमा भण्डारण छन्। ती सबै अपलोड गरिएका छन्।” “SuperStar Journals(超星期刊): यी जर्नलहरू https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html जस्ता लिङ्कहरूमा पढ्न सकिन्छ र मौलिक PDF फाइल https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf बाट डाउनलोड गर्न सकिन्छ। ZYJC भनेको 中国中医基础医学杂志 (Pinyin मा) को संक्षेप हो। 220101 को अर्थ 2022 को issue 1 हो।”"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "हाम्रो स्वयंसेवक <q>cgiym</q> बाट, विभिन्न स्रोतहरूबाट आएका चिनियाँ पाठहरू (उप-डाइरेक्टरीहरूका रूपमा प्रतिनिधित्व गरिएको), जसमा <a %(a_href)s>China Machine Press</a> (एक प्रमुख चिनियाँ प्रकाशक) बाटका सामग्री पनि समावेश छन्।"
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "हाम्रो स्वयंसेवक <q>cgiym</q> बाट गैर-चिनियाँ सङ्ग्रहहरू (उप-डाइरेक्टरीहरूका रूपमा प्रतिनिधित्व गरिएको)।"
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "स्वयंसेवक <q>cm</q> द्वारा चिनियाँ वास्तुकलाबारेका पुस्तकहरूको स्क्रेप: <q>मैले प्रकाशन गृहमा रहेको नेटवर्क कमजोरी प्रयोग गरेर यो पाएँ, तर त्यो कमजोरी पछि बन्द गरिएको छ</q>। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>chinese_architecture</q> metadata सँग मेल खान्छ।"
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "शैक्षिक प्रकाशन गृह <a %(a_href)s>De Gruyter</a> का पुस्तकहरू, केही ठूला torrent हरूबाट सङ्कलित।"
@@ -4445,6 +4519,9 @@ msgstr "DuXiu epubs, DuXiu बाट सिधै, स्वयंसेवक <
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "स्वयंसेवक <q>m</q> बाट बाँकी रहेका DuXiu फाइलहरू, जुन DuXiu को proprietary PDG फर्म्याटमा थिएनन् (मुख्य <a %(a_href)s>DuXiu dataset</a>)। धेरै मौलिक स्रोतहरूबाट सङ्कलित, तर दुर्भाग्यवश filepath मा ती स्रोतहरू जोगाइएका छैनन्।"
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "स्वयंसेवक <q>ni</q> द्वारा Elsevier का पेपरहरू। फाइलनामहरू DOI हुन्।"
 
@@ -4453,6 +4530,15 @@ msgstr "स्वयंसेवक <q>em</q> द्वारा, मुख्�
 
 msgid "page.datasets.upload.source.french"
 msgstr "स्वयंसेवक <q>jo</q> द्वारा फ्रेन्च पुस्तकहरू र पत्रिकाहरूको सङ्ग्रह।"
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "स्वयंसेवक <q>do no harm</q> द्वारा कामुक पुस्तकहरूको स्क्रेप। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>hentai</q> metadata सँग मेल खान्छ।"
@@ -4475,8 +4561,14 @@ msgstr "<a %(a_href)s>magzdb.org</a> को स्क्रेप—Library Gene
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga Library Z (mangaz.com) बाट जापानी मङ्गा, वेबसाइट बन्द हुँदा सार्वजनिक गरिएको यो <a %(nyaa_land)s>टोरन्ट</a>बाट। 2025 सम्म आइपुग्दा वेबसाइट फेरि सञ्चालनमा छ।"
 
-msgid "page.datasets.upload.source.misc"
-msgstr "विभिन्न साना अपलोडहरू—आफ्नै उप-सङ्ग्रह हुनका लागि निकै साना, तर डाइरेक्टरीका रूपमा प्रतिनिधित्व गरिएको। <q>oo42hcksBxZYAOjqwGWu</q> डाइरेक्टरी <a %(a1)s><q>Other metadata scrapes</q></a> भित्रको <q>czech_oo42hcks</q> metadata सँग सम्बन्धित छ।"
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "AvaxHome, रूसी फाइल साझेदारी वेबसाइटबाटका ईबुकहरू।"
@@ -4493,8 +4585,8 @@ msgstr "मूल रिलिज (<q>scene</q>) वेबसाइटहरू�
 msgid "page.datasets.upload.source.shuge"
 msgstr "स्वयंसेवकहरू <q>cgiym</q> र <q>woz9ts</q> द्वारा <a %(a_href)s>shuge.org</a> का संयुक्त सङ्कलनहरू।"
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<a %(shukui)s>Shukui.net</a> को स्क्रेप—फाइलहरू वितरण र इन्क्रिप्ट गर्ने <a %(zhuanlan_zhihu)s>अनौठो तरिका</a> भएको चिनियाँ छायाँ पुस्तकालय। हामी अनुमान गर्छौँ कि डिक्रिप्सन साइट <a %(web_jyjl)s>jyjl.org</a> उही व्यक्तिद्वारा सञ्चालन गरिएको छ तर कानुनी समस्या टार्न अलग राखिएको छ। हामीले उनीहरूको “द्वितीयक पुस्तकालय” (CDL, Chinese Digital Library, 中国数字图书馆, National Library of China द्वारा बनाइएको) प्राप्त गर्न सफल भयौँ। “प्राथमिक पुस्तकालय” अझै गर्न बाँकी छ, यद्यपि यसमा हाम्रो विद्यमान “DuXiu” सङ्ग्रहसँग उल्लेखनीय ओभरल्‍याप देखिन्छ।<br> <br>स्वयंसेवक “bpb9v” ले व्याख्या गर्छन्: “उनीहरूले यो पुस्तकालयको पूरा नाम कहिल्यै उल्लेख गरेनन्, ‘中数’ मात्र भने। मेरो अनुमानमा यो ‘中国数字图书馆(Chinese DIgital Library, CDL)’ लाई जनाउँछ। यो पुस्तकालय राष्ट्रिय पुस्तकालयअन्तर्गत पर्ने एउटा कम्पनीले बनाएको हो। कहिलेकाहीँ यसलाई ‘中数书屋(CDL Book Room)’ पनि भनिन्छ।”<br> <br>अतिरिक्त कोड हाम्रो <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> अभिलेखमा फेला पर्न सक्छ। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>shukui</q> metadata सँग मेल खान्छ।"
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>ट्रान्टरको साम्राज्यिक पुस्तकालय</q></a> (काल्पनिक पुस्तकालयको नामबाट), स्वयंसेवक <q>t</q> ले 2022 मा स्क्रेप गरेको। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>trantor</q> metadata सँग मेल खान्छ।"
@@ -4502,14 +4594,14 @@ msgstr "<a %(a_href)s><q>ट्रान्टरको साम्राज्
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "टर्कीका पुस्तकहरू। PDF शीर्षकमा पुस्तकको ABNT समावेश छ। स्वयंसेवक <q>iar</q> ले व्याख्या गर्छन्: <q>ABNT भनेको ABNT NBR 6023:2018 को छोटो नाम हो—ब्राजिलको मापदण्ड, जसले शैक्षिक लेखहरू र अन्य लिखित कृतिहरूका लागि पुस्तकसूची सन्दर्भ (bibliographic references) र पाठभित्रका उद्धरण (in-text citations) बनाउने नियमहरू निर्धारण गर्छ। यो मापदण्ड Brazilian Association of Technical Standards (Associação Brasileira de Normas Técnicas) ले विकास र प्रकाशन गर्छ।</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "स्वयंसेवक “woz9ts” द्वारा छायाँ पुस्तकालय <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a> को स्क्रेप। यो यी आधिकारिक साइटहरू <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> बाट आएको जस्तो देखिन्छ। हामीले <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> र <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> बाट metadata संयोजन गर्‍यौँ। हामीले <a %(member_codes)s>फाइलहरूलाई PDF मा रूपान्तरण</a> पनि गर्‍यौँ तर <a %(member_codes_2)s>मौलिक .zip फाइलहरू</a> पनि राख्यौँ (किनकि केही ठीकसँग रूपान्तरण भएनन्)। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>twlibrary</q> metadata सँग मेल खान्छ।"
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "फेरि अर्को <q>विश्वको पूर्ण पुस्तकालय</q>। मौलिक पुस्तकालयमा भिडियो र सङ्गीत पनि छन्, र ऐतिहासिक जिज्ञासाका रूपमा यसलाई <a %(aa_misc_data)s>टोरन्ट</a> मार्फत सम्पूर्ण रूपमा संरक्षण गरिएको छ।"
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "स्वयंसेवक <q>woz9ts</q> बाट उप-उप-सङ्कलनहरू (डाइरेक्टरीका रूपमा प्रतिनिधित्व गरिएका): <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (अतिरिक्त metadata र कोड: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (ताइवानका <a %(a_sikuquanshu)s>Dizhi(迪志)</a> द्वारा; दुई ठाउँमा: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>यो साइट मुख्य रूपमा उच्च गुणस्तरका ebook फाइलहरू साझा गर्न केन्द्रित थियो, जसमध्ये केही मालिक आफैंले टाइपसेट गरेका थिए। मालिकलाई <a %(a_arrested)s>2019 मा पक्राउ</a> गरिएको थियो, र कसैले उनले साझा गरेका फाइलहरूको सङ्कलन बनायो।</q>)।"
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "स्वयंसेवक <q>woz9ts</q> बाट बाँकी DuXiu फाइलहरू, जुन DuXiu को स्वामित्वयुक्त PDG ढाँचामा थिएनन् (अझै PDF मा रूपान्तरण गर्न बाँकी)।"
@@ -6178,3 +6270,25 @@ msgstr "अर्को"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "हाम्रो स्वयंसेवक <q>bpb9v</q> बाट थप सामग्री—प्रायः DuXiu फाइलहरू, साथै <q>WenQu</q> र <q>SuperStar_Journals</q> (SuperStar भनेको DuXiu पछाडिको कम्पनी) नामका फोल्डरहरू। “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> यो साइट अहिले पहुँचयोग्य छैन, किनभने कसैले (सम्भवतः पुस्तक विक्रेताहरूले) छोटो समयमा धेरै data स्क्रेप गरेका छन्। करिब 80k PDF फाइलहरू, र 4k epub (र केही mobi) फाइलहरू छन्। सबै pdf फाइलहरू आधिकारिक साइटमै भएकाले अहिले पहुँचयोग्य छैनन्। तर epub फाइलहरू Aliyun सर्भरमा भण्डारण छन्। ती सबै अपलोड गरिएका छन्।” “SuperStar Journals(超星期刊): यी जर्नलहरू https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html जस्ता लिङ्कहरूमा पढ्न सकिन्छ र मौलिक PDF फाइल https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf बाट डाउनलोड गर्न सकिन्छ। ZYJC भनेको 中国中医基础医学杂志 (Pinyin मा) को संक्षेप हो। 220101 को अर्थ 2022 को issue 1 हो।”"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "हाम्रो स्वयंसेवक <q>cgiym</q> बाट, विभिन्न स्रोतहरूबाट आएका चिनियाँ पाठहरू (उप-डाइरेक्टरीहरूका रूपमा प्रतिनिधित्व गरिएको), जसमा <a %(a_href)s>China Machine Press</a> (एक प्रमुख चिनियाँ प्रकाशक) बाटका सामग्री पनि समावेश छन्।"
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "विभिन्न साना अपलोडहरू—आफ्नै उप-सङ्ग्रह हुनका लागि निकै साना, तर डाइरेक्टरीका रूपमा प्रतिनिधित्व गरिएको। <q>oo42hcksBxZYAOjqwGWu</q> डाइरेक्टरी <a %(a1)s><q>Other metadata scrapes</q></a> भित्रको <q>czech_oo42hcks</q> metadata सँग सम्बन्धित छ।"
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "<a %(shukui)s>Shukui.net</a> को स्क्रेप—फाइलहरू वितरण र इन्क्रिप्ट गर्ने <a %(zhuanlan_zhihu)s>अनौठो तरिका</a> भएको चिनियाँ छायाँ पुस्तकालय। हामी अनुमान गर्छौँ कि डिक्रिप्सन साइट <a %(web_jyjl)s>jyjl.org</a> उही व्यक्तिद्वारा सञ्चालन गरिएको छ तर कानुनी समस्या टार्न अलग राखिएको छ। हामीले उनीहरूको “द्वितीयक पुस्तकालय” (CDL, Chinese Digital Library, 中国数字图书馆, National Library of China द्वारा बनाइएको) प्राप्त गर्न सफल भयौँ। “प्राथमिक पुस्तकालय” अझै गर्न बाँकी छ, यद्यपि यसमा हाम्रो विद्यमान “DuXiu” सङ्ग्रहसँग उल्लेखनीय ओभरल्‍याप देखिन्छ।<br> <br>स्वयंसेवक “bpb9v” ले व्याख्या गर्छन्: “उनीहरूले यो पुस्तकालयको पूरा नाम कहिल्यै उल्लेख गरेनन्, ‘中数’ मात्र भने। मेरो अनुमानमा यो ‘中国数字图书馆(Chinese DIgital Library, CDL)’ लाई जनाउँछ। यो पुस्तकालय राष्ट्रिय पुस्तकालयअन्तर्गत पर्ने एउटा कम्पनीले बनाएको हो। कहिलेकाहीँ यसलाई ‘中数书屋(CDL Book Room)’ पनि भनिन्छ।”<br> <br>अतिरिक्त कोड हाम्रो <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> अभिलेखमा फेला पर्न सक्छ। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>shukui</q> metadata सँग मेल खान्छ।"
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "स्वयंसेवक “woz9ts” द्वारा छायाँ पुस्तकालय <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a> को स्क्रेप। यो यी आधिकारिक साइटहरू <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> बाट आएको जस्तो देखिन्छ। हामीले <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> र <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> बाट metadata संयोजन गर्‍यौँ। हामीले <a %(member_codes)s>फाइलहरूलाई PDF मा रूपान्तरण</a> पनि गर्‍यौँ तर <a %(member_codes_2)s>मौलिक .zip फाइलहरू</a> पनि राख्यौँ (किनकि केही ठीकसँग रूपान्तरण भएनन्)। <a %(a1)s><q>अन्य metadata स्क्रेपहरू</q></a> मा रहेको <q>twlibrary</q> metadata सँग मेल खान्छ।"
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "फेरि अर्को <q>विश्वको पूर्ण पुस्तकालय</q>। मौलिक पुस्तकालयमा भिडियो र सङ्गीत पनि छन्, र ऐतिहासिक जिज्ञासाका रूपमा यसलाई <a %(aa_misc_data)s>टोरन्ट</a> मार्फत सम्पूर्ण रूपमा संरक्षण गरिएको छ।"
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "स्वयंसेवक <q>woz9ts</q> बाट उप-उप-सङ्कलनहरू (डाइरेक्टरीका रूपमा प्रतिनिधित्व गरिएका): <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (अतिरिक्त metadata र कोड: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (ताइवानका <a %(a_sikuquanshu)s>Dizhi(迪志)</a> द्वारा; दुई ठाउँमा: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>यो साइट मुख्य रूपमा उच्च गुणस्तरका ebook फाइलहरू साझा गर्न केन्द्रित थियो, जसमध्ये केही मालिक आफैंले टाइपसेट गरेका थिए। मालिकलाई <a %(a_arrested)s>2019 मा पक्राउ</a> गरिएको थियो, र कसैले उनले साझा गरेका फाइलहरूको सङ्कलन बनायो।</q>)।"
+

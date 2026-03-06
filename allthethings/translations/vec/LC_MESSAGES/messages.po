@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-11 07:04+0000\n"
-"PO-Revision-Date: 2026-02-11 07:04+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: vec\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
-"0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Richiesta mìa vàłida. Varda %(websites)s."
 
@@ -2781,6 +2764,9 @@ msgstr "Nota che sto sito web xe solo un blog. Qua ospitemo solo le nostre parol
 msgid "blog.index.heading"
 msgstr "Post del blog"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Edision e posesi de WorldCat: publicazion dei dati"
 
@@ -2789,6 +2775,57 @@ msgstr "Scraping de WorldCat da 1,3B"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "Metar 5.998.794 libri su IPFS"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertensa: sto post del blog el xe stà deprecà. Gavémo decidesto che IPFS no’l xe ancora pronto par el “prime time”. Continuerémo a colegar a file su IPFS da l’Archivio de Anna quando posìbiłe, ma no’l ospitarémo più nuialtri, e no racomandémo che altri i faza mirror doparando IPFS. Par piaser, varda ła nostra pàjina dei Torrent se te voi aïutar a conservar ła nostra cołesion."
@@ -3751,7 +3788,6 @@ msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
 msgstr[0] "%(count)s registro che corisponde a «%(prefix_label)s»"
 msgstr[1] ""
-msgstr[2] "%(count)s registri che corisponde a «%(prefix_label)s»"
 
 msgid "page.codes.url_link"
 msgstr "URL par còdexe specifico: «%(url)s»"
@@ -3889,7 +3925,6 @@ msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
 msgstr[0] "file %(count)s"
 msgstr[1] ""
-msgstr[2] "file %(count)s"
 
 msgid "common.record_sources_mapping.scihub.via_lgli_scimag"
 msgstr "Tramite Libgen.li “scimag”"
@@ -4398,23 +4433,59 @@ msgstr "Scraping de <q>iRead eBooks</q> (= foneticamente <q>ai rit i-books</q>; 
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Da na colession <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. In parte da la sorgente orizenałe, in parte da the-eye.eu, in parte da altri mirror."
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Da un sito privà de torrent de libri, <a %(a_href)s>Bibliotik</a> (spesso ciamà <q>Bib</q>), ndó i libri i gera impacà in torrent par nome (A.torrent, B.torrent) e distribuìi tramite the-eye.eu."
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Da’l nostro volontario <q>bpb9v</q>. Par pì informassion so <a %(a_href)s>CADAL</a>, varda le note inte la nostra <a %(a_duxiu)s>pàjina del dataset DuXiu</a>."
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Altro dal nostro volontario <q>bpb9v</q>, prinsipalmente file DuXiu, e anca na carteła <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar l’è la ditta drìo DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Sto sito no’l xe pì acessìbiłe deso, parché calchedun (probabilmente vendidori de libri) el ga raschià masa dati in poco tenpo. Ghe xe sircà 80k file PDF e 4k epub (e qualchedun mobi). Tuti i file pdf i xe sul sito uficiàl e parón no acessìbiłi deso. Ma i file epub i xe salvadi su server Aliyun. I xe stadi caricadi tuti.” “SuperStar Journals(超星期刊): Ste riviste le se pol łézer da ligàmi cofà https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e el file PDF orijinałe el se pol descargar da https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC l’è l’abreviazion de 中国中医基础医学杂志 (in Pinyin). 220101 el vol dir el fascìcoło 1 del 2022.”"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "Da’l nostro volontario <q>cgiym</q>, testi sinesi da varie fonti (rapresentà come sotodiretorii), includendo <a %(a_href)s>China Machine Press</a> (un grande editore sinese)."
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Cołesion no sinesi (rapresentà come sotodiretorii) dal nostro volontario <q>cgiym</q>."
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Scraping de libri su l’architetura cinexe, da el volontario <q>cm</q>: <q>Lo go otignùo sfrutando na vulnerabiłità de rete inte la caxa editrice, ma quel varco l’è stado serado da alora</q>. El corisponde ai metadata <q>chinese_architecture</q> in <a %(a1)s><q>Altri scraping de metadata</q></a>."
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Libri de la caxa editrice acadenica <a %(a_href)s>De Gruyter</a>, racolti da calche torrent grande."
@@ -4428,6 +4499,9 @@ msgstr "Epub DuXiu, diretamente da DuXiu, racolti dal volontario <q>w</q>. Solam
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "File DuXiu restanti dal volontario <q>m</q>, che no i jera in formato PDG proprietario de DuXiu (el prinçipałe <a %(a_href)s>dataset DuXiu</a>). Racolti da tante fonti orijinałi, purtroppo sensa conservar ste fonti inte’l percorso de file."
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Artìcoi de Elsevier de volontari <q>ni</q>. I nomi de file i xe DOI."
 
@@ -4436,6 +4510,15 @@ msgstr "Lìbri, par lo pì da tracker torrent privà e Usenet, de volontari <q>e
 
 msgid "page.datasets.upload.source.french"
 msgstr "Cołesion de lìbri e riviste franzese, de volontari <q>jo</q>."
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Raschiamento de lìbri eròteghi, de volontari <q>do no harm</q>. El coresponde a metadata <q>hentai</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
@@ -4458,8 +4541,14 @@ msgstr "Raschiamento de <a %(a_href)s>magzdb.org</a>, un ałeà de Library Genes
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga japoneze da Manga Library Z (mangaz.com), da sto <a %(nyaa_land)s>torrent</a>, publicà quando el sito el xe stà serà. A partire dal 2025, el sito el xe tornà online."
 
-msgid "page.datasets.upload.source.misc"
-msgstr "Varie carigament picenini, masa piceni par èsar na sotocolezion a sé, ma rapresentà come directory. La directory <q>oo42hcksBxZYAOjqwGWu</q> la corisponde a la metadata <q>czech_oo42hcks</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "Ebook da AvaxHome, un sito ruso de condivision de file."
@@ -4476,8 +4565,8 @@ msgstr "Cołesion del volontario <q>o</q>, che el ga racolto libri polachi diret
 msgid "page.datasets.upload.source.shuge"
 msgstr "Cołesion combinade de <a %(a_href)s>shuge.org</a> dai volontari <q>cgiym</q> e <q>woz9ts</q>."
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "Raschiamento de <a %(shukui)s>Shukui.net</a>, na “shadow library” cìneza co un <a %(zhuanlan_zhihu)s>modo pecołiar</a> de distribuir e criptar i file. Speculemo che el sito de decriptazion <a %(web_jyjl)s>jyjl.org</a> el sia gestìo da ła stesa persona, ma tegnùo separà par evitar problemi łegałi. Semo rivà a otener ła so “librarìa secondaria” (CDL, Chinese Digital Library, 中国数字图书馆, costrùia da ła Biblioteca Nazionałe de Cina). ła “librarìa primaria” la resta ancora da far, anca se la par che ła gabia na sovrapozision significativa co ła nostra cołesion “DuXiu” za ezistente.<br> <br>El volontario “bpb9v” el spiega: “I no ga mai menzionà el nome completo de sta librarìa ma ‘中数’. Mi penso che el se riferissa a ‘中国数字图书馆(Chinese DIgital Library, CDL)’. Sta librarìa ła xe costrùia da na azienda che la apartien a ła biblioteca nazionałe. A volte ła vien ciamada ‘中数书屋(CDL Book Room)’.”<br> <br>Còdese in pì se pol catar in tel nostro archivo <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. El coresponde a metadata <q>shukui</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Biblioteca Imperiałe de Trantor</q></a> (ciamada cofà la biblioteca finzionale), raschiada nel 2022 dal volontario <q>t</q>. La corisponde a la metadata <q>trantor</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
@@ -4485,14 +4574,14 @@ msgstr "<a %(a_href)s><q>Biblioteca Imperiałe de Trantor</q></a> (ciamada cofà
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Lìbri turki. El tìtoło del PDF el contien l’ABNT del libro. El volontario <q>iar</q> el spiega: <q>ABNT xe el nome curto par ABNT NBR 6023:2018, un standard brasilian che el regoła ła creazion de riferimenti bibliogràfegi e citazion inte el testo par artìcoi acadèmeghi e altri òpari scrite. El standard el xe dezviloà e publicà da ła Brazilian Association of Technical Standards (Associação Brasileira de Normas Técnicas).</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "Raschiamento de na “shadow library” <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, de volontario “woz9ts”. El par che el vegna da sti siti ufisiałi <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Gavemo unìo metadata da <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> e <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Gavemo <a %(member_codes)s>convertìo i file in PDF</a> ma gavemo anca tegnùo i <a %(member_codes_2)s>file .zip originałi</a> (parché che cuàlcun no se converteva ben). El coresponde a metadata <q>twlibrary</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "Un altro <q>cołesion completa del mondo</q>. ła cołesion originałe ła contien anca video e mùzega, e ła xe stada preservada intiera in un <a %(aa_misc_data)s>torrent</a>, cofà na curiozità storica."
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Soto-soto-cołesion (rapresentà come directory) dal volontario <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata e còde in piò: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> in Taiwan; in do posti: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Sto sito el jera prinsipalmente incentrà su la condivision de file ebook de alta calidà, alcuni dei quali impaginadi da’l proprietario steso. El proprietario el xe stado <a %(a_arrested)s>arrestà nel 2019</a>, e calchedun el ga fato na cołesion dei file che’l gaveva condivìso.</q>)."
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "File DuXiu restanti dal volontario <q>woz9ts</q>, che no i jera in formato PDG proprietario de DuXiu (ancóra da convertir in PDF)."
@@ -6377,3 +6466,25 @@ msgstr "Seguente"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "Altro dal nostro volontario <q>bpb9v</q>, prinsipalmente file DuXiu, e anca na carteła <q>WenQu</q> e <q>SuperStar_Journals</q> (SuperStar l’è la ditta drìo DuXiu). “<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Sto sito no’l xe pì acessìbiłe deso, parché calchedun (probabilmente vendidori de libri) el ga raschià masa dati in poco tenpo. Ghe xe sircà 80k file PDF e 4k epub (e qualchedun mobi). Tuti i file pdf i xe sul sito uficiàl e parón no acessìbiłi deso. Ma i file epub i xe salvadi su server Aliyun. I xe stadi caricadi tuti.” “SuperStar Journals(超星期刊): Ste riviste le se pol łézer da ligàmi cofà https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html e el file PDF orijinałe el se pol descargar da https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC l’è l’abreviazion de 中国中医基础医学杂志 (in Pinyin). 220101 el vol dir el fascìcoło 1 del 2022.”"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "Da’l nostro volontario <q>cgiym</q>, testi sinesi da varie fonti (rapresentà come sotodiretorii), includendo <a %(a_href)s>China Machine Press</a> (un grande editore sinese)."
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "Varie carigament picenini, masa piceni par èsar na sotocolezion a sé, ma rapresentà come directory. La directory <q>oo42hcksBxZYAOjqwGWu</q> la corisponde a la metadata <q>czech_oo42hcks</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "Raschiamento de <a %(shukui)s>Shukui.net</a>, na “shadow library” cìneza co un <a %(zhuanlan_zhihu)s>modo pecołiar</a> de distribuir e criptar i file. Speculemo che el sito de decriptazion <a %(web_jyjl)s>jyjl.org</a> el sia gestìo da ła stesa persona, ma tegnùo separà par evitar problemi łegałi. Semo rivà a otener ła so “librarìa secondaria” (CDL, Chinese Digital Library, 中国数字图书馆, costrùia da ła Biblioteca Nazionałe de Cina). ła “librarìa primaria” la resta ancora da far, anca se la par che ła gabia na sovrapozision significativa co ła nostra cołesion “DuXiu” za ezistente.<br> <br>El volontario “bpb9v” el spiega: “I no ga mai menzionà el nome completo de sta librarìa ma ‘中数’. Mi penso che el se riferissa a ‘中国数字图书馆(Chinese DIgital Library, CDL)’. Sta librarìa ła xe costrùia da na azienda che la apartien a ła biblioteca nazionałe. A volte ła vien ciamada ‘中数书屋(CDL Book Room)’.”<br> <br>Còdese in pì se pol catar in tel nostro archivo <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. El coresponde a metadata <q>shukui</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "Raschiamento de na “shadow library” <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, de volontario “woz9ts”. El par che el vegna da sti siti ufisiałi <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Gavemo unìo metadata da <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> e <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Gavemo <a %(member_codes)s>convertìo i file in PDF</a> ma gavemo anca tegnùo i <a %(member_codes_2)s>file .zip originałi</a> (parché che cuàlcun no se converteva ben). El coresponde a metadata <q>twlibrary</q> in <a %(a1)s><q>Altri raschiamenti de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "Un altro <q>cołesion completa del mondo</q>. ła cołesion originałe ła contien anca video e mùzega, e ła xe stada preservada intiera in un <a %(aa_misc_data)s>torrent</a>, cofà na curiozità storica."
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "Soto-soto-cołesion (rapresentà come directory) dal volontario <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata e còde in piò: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> in Taiwan; in do posti: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Sto sito el jera prinsipalmente incentrà su la condivision de file ebook de alta calidà, alcuni dei quali impaginadi da’l proprietario steso. El proprietario el xe stado <a %(a_arrested)s>arrestà nel 2019</a>, e calchedun el ga fato na cołesion dei file che’l gaveva condivìso.</q>)."
+

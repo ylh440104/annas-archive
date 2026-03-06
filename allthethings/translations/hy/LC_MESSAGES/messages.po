@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-14 19:07+0000\n"
-"PO-Revision-Date: 2026-02-11 07:06+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: hy\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Անվավեր հարցում։ Այցելեք %(websites)s։"
 
@@ -2791,6 +2776,9 @@ msgstr "Նկատի ունեցեք, որ այս կայքը պարզապես բլ�
 msgid "blog.index.heading"
 msgstr "Բլոգային գրառումներ"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Worldcat-ի հրատարակությունների և պահոցների թողարկում"
 
@@ -2799,6 +2787,57 @@ msgstr "WorldCat-ի 1.3B քերում"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "5,998,794 գիրք տեղադրելը IPFS-ում"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Զգուշացում․ այս բլոգային գրառումը հնացել է։ Մենք որոշել ենք, որ IPFS-ը դեռ պատրաստ չէ լայն կիրառման։ Հնարավորության դեպքում մենք դեռ կտրամադրենք IPFS-ում գտնվող ֆայլերի հղումներ «Աննայի արխիվ»-ից, բայց այլևս ինքներս այն չենք հոստի, և նաև խորհուրդ չենք տալիս մյուսներին հայելապատկերել IPFS-ի միջոցով։ Եթե ցանկանում եք օգնել պահպանել մեր հավաքածուն, խնդրում ենք տեսնել մեր Torrents էջը։"
@@ -3761,7 +3800,6 @@ msgstr "Կայք"
 msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
 msgstr[0] "%(count)s գրառում, որը համապատասխանում է «%(prefix_label)s»-ին"
-msgstr[1] "%(count)s գրառում, որը համապատասխանում է «%(prefix_label)s»-ին"
 
 msgid "page.codes.url_link"
 msgstr "URL՝ կոնկրետ կոդի համար՝ «%(url)s»"
@@ -3898,7 +3936,6 @@ msgstr "Ոչ գեղարվեստական և գեղարվեստական գրակա
 msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
 msgstr[0] "%(count)s ֆայլ"
-msgstr[1] "%(count)s ֆայլ"
 
 msgid "common.record_sources_mapping.scihub.via_lgli_scimag"
 msgstr "Libgen.li-ի «scimag»-ի միջոցով"
@@ -4410,23 +4447,59 @@ msgstr "<q>iRead eBooks</q>-ի շերծում (= հնչյունականորեն�
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Հավաքածուից՝ <a %(a1)s><q>Ալեքսանդրիայի գրադարան</q></a>։ Մասամբ՝ սկզբնաղբյուրից, մասամբ՝ the-eye.eu-ից, մասամբ՝ այլ հայելիներից։"
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Մասնավոր գրքերի torrent կայքից՝ <a %(a_href)s>Bibliotik</a>-ից (հաճախ անվանվում է <q>Bib</q>), որտեղ գրքերը փաթեթավորվում էին torrent-ների մեջ՝ ըստ անվան (A.torrent, B.torrent) և տարածվում the-eye.eu-ի միջոցով։"
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Մեր կամավոր <q>bpb9v</q>-ից։ <a %(a_href)s>CADAL</a>-ի մասին ավելի շատ տեղեկության համար տեսեք նշումները մեր <a %(a_duxiu)s>DuXiu տվյալների հավաքածուի էջում</a>։"
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Ավելին մեր կամավոր <q>bpb9v</q>-ից՝ հիմնականում DuXiu ֆայլեր, ինչպես նաև <q>WenQu</q> և <q>SuperStar_Journals</q> (SuperStar-ը DuXiu-ի հետևում կանգնած ընկերությունն է) թղթապանակները։ «<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Այս կայքը հիմա անհասանելի է, քանի որ ինչ-որ մեկը (հավանաբար գրավաճառներ) շատ կարճ ժամանակում չափազանց շատ տվյալ է քերել (scrape)։ Կա մոտ 80 հազ․ PDF ֆայլ և 4 հազ․ epub (և մի քանի mobi) ֆայլ։ Բոլոր pdf ֆայլերը պաշտոնական կայքում են, հետևաբար հիմա անհասանելի են։ Բայց epub ֆայլերը պահվում են Aliyun սերվերում։ Դրանք բոլորը վերբեռնված են»։ «SuperStar Journals(超星期刊): Այս ամսագրերը կարելի է կարդալ հետևյալ հղումներով, օրինակ՝ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, իսկ սկզբնական PDF ֆայլը կարելի է ներբեռնել՝ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf։ ZYJC-ը 中国中医基础医学杂志-ի հապավումն է (պինյինով)։ 220101-ը նշանակում է 2022 թվականի 1-ին համար»։"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "Մեր կամավոր <q>cgiym</q>-ից՝ չինական տեքստեր տարբեր աղբյուրներից (ներկայացված՝ որպես ենթաթղթապանակներ), ներառյալ <a %(a_href)s>China Machine Press</a>-ից (չինական խոշոր հրատարակիչ)։"
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Ոչ չինական հավաքածուներ (ներկայացված որպես ենթաթղթապանակներ)՝ մեր կամավոր <q>cgiym</q>-ից։"
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Չինական ճարտարապետության մասին գրքերի scrape, կամավոր <q>cm</q>-ի կողմից. <q>Ես դա ստացել եմ՝ օգտագործելով հրատարակչության ցանցային խոցելիություն, բայց այդ բացը այդուհետ փակվել է</q>։ Համապատասխանում է <a %(a1)s><q>Այլ metadata scrape-ներ</q></a>-ում <q>chinese_architecture</q> metadata-ին։"
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Ակադեմիական հրատարակչական տան <a %(a_href)s>De Gruyter</a>-ի գրքերը՝ հավաքված մի քանի մեծ torrent-ներից։"
@@ -4440,6 +4513,9 @@ msgstr "DuXiu epub-եր՝ անմիջապես DuXiu-ից, հավաքագրված 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Կամավոր <q>m</q>-ից մնացած DuXiu ֆայլերը, որոնք DuXiu-ի սեփականաշնորհված PDG ձևաչափով չէին (հիմնական <a %(a_href)s>DuXiu տվյալաշարքը</a>)։ Հավաքվել են բազմաթիվ սկզբնաղբյուրներից՝ ցավոք առանց այդ աղբյուրները ֆայլուղու մեջ պահպանելու։"
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Elsevier հոդվածներ՝ կամավոր <q>ni</q>-ի կողմից։ Ֆայլերի անունները DOI-ներ են։"
 
@@ -4448,6 +4524,15 @@ msgstr "Գրքեր՝ հիմնականում մասնավոր torrent tracker-ն�
 
 msgid "page.datasets.upload.source.french"
 msgstr "Ֆրանսերեն գրքերի և ամսագրերի հավաքածու՝ կամավոր <q>jo</q>-ի կողմից։"
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Էրոտիկ գրքերի scraping՝ կամավոր <q>ոչ մի վնաս մի՛ պատճառիր</q>-ի կողմից։ Համապատասխանում է <a %(a1)s><q>Այլ metadata scraping-ներ</q></a>-ում <q>hentai</q> metadata-ին։"
@@ -4470,8 +4555,14 @@ msgstr "Քաշված տվյալներ <a %(a_href)s>magzdb.org</a>-ից՝ Librar
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Ճապոնական մանգա Manga Library Z-ից (mangaz.com)՝ այս <a %(nyaa_land)s>torrent</a>-ից, որը թողարկվել է կայքի փակման ժամանակ։ 2025-ի դրությամբ կայքը կրկին հասանելի է։"
 
-msgid "page.datasets.upload.source.misc"
-msgstr "Տարբեր փոքր վերբեռնումներ՝ չափազանց փոքր՝ որպես առանձին ենթահավաքածու, բայց ներկայացված՝ որպես դիրեկտորիաներ։ <q>oo42hcksBxZYAOjqwGWu</q> դիրեկտորիան համապատասխանում է <q>czech_oo42hcks</q> metadata-ին՝ <a %(a1)s><q>Այլ metadata-ի քերծումներ</q></a>-ում։"
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "AvaxHome-ից էլեկտրոնային գրքեր՝ ռուսական ֆայլերի փոխանակման կայք։"
@@ -4488,8 +4579,8 @@ msgstr "Կամավոր <q>o</q>-ների հավաքածու, որոնք լեհե
 msgid "page.datasets.upload.source.shuge"
 msgstr "Կամավորներ <q>cgiym</q>-ի և <q>woz9ts</q>-ի կողմից կազմված <a %(a_href)s>shuge.org</a>-ի համակցված հավաքածուներ։"
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "<a %(shukui)s>Shukui.net</a>-ի սկրեյփ՝ չինական ստվերային գրադարան, որն ունի ֆայլերը տարածելու և կոդավորելու <a %(zhuanlan_zhihu)s>յուրահատուկ եղանակ</a>։ Մենք ենթադրում ենք, որ ապակոդավորման կայքը՝ <a %(web_jyjl)s>jyjl.org</a>-ը, կառավարվում է նույն անձի կողմից, սակայն պահվում է առանձին՝ իրավական խնդիրներից խուսափելու համար։ Մեզ հաջողվեց ստանալ նրանց «երկրորդային գրադարանը» (CDL, Chinese Digital Library, 中国数字图书馆, ստեղծված Չինաստանի Ազգային գրադարանի կողմից)։ «Առաջնային գրադարանը» դեռ պետք է արվի, թեև թվում է՝ այն զգալի համընկնում ունի մեր առկա «DuXiu» հավաքածուի հետ։<br> <br>Կամավոր «bpb9v»-ը բացատրում է․ «Նրանք երբեք չեն նշել այս գրադարանի ամբողջական անունը, միայն “中数”։ Կարծում եմ՝ դա վերաբերում է “中国数字图书馆(Chinese DIgital Library, CDL)”։ Այս գրադարանը կառուցված է մի ընկերության կողմից, որը պատկանում է ազգային գրադարանին։ Երբեմն այն կոչվում է նաև “中数书屋(CDL Book Room)”»։<br> <br>Լրացուցիչ կոդը կարելի է գտնել մեր <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> արխիվում։ Համապատասխանում է <a %(a1)s><q>Other metadata scrapes</q></a>-ում <q>shukui</q> metadata-ին։"
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Տրանտորի Կայսերական գրադարան</q></a> (անվանված է հորինված գրադարանի անունով), քերել է 2022-ին կամավոր <q>t</q>-ն։ Համապատասխանում է <a %(a1)s><q>Այլ metadata քերումներ</q></a>-ում գտնվող <q>trantor</q> metadata-ին։"
@@ -4497,14 +4588,14 @@ msgstr "<a %(a_href)s><q>Տրանտորի Կայսերական գրադարան<
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Թուրքական գրքեր։ PDF-ի վերնագրում ներառված է գրքի ABNT-ն։ Կամավոր <q>iar</q>-ը բացատրում է․ <q>ABNT-ը ABNT NBR 6023:2018-ի կարճ անվանումն է՝ բրազիլական ստանդարտ, որը կարգավորում է գիտական հոդվածների և այլ գրավոր աշխատանքների համար մատենագիտական հղումների և տեքստում մեջբերումների ձևակերպումը։ Ստանդարտը մշակվում և հրապարակվում է Բրազիլիայի Տեխնիկական ստանդարտների ասոցիացիայի կողմից (Associação Brasileira de Normas Técnicas)։</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "Ստվերային գրադարանի քերում՝ <a %(shuge)s>«台湾图书馆馆藏书籍（2T）》</a>, կամավոր «woz9ts»-ի կողմից։ Թվում է, որ այն գալիս է այս պաշտոնական կայքերից՝ <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>։ Մենք համակցեցինք metadata-ն <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> և <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> ֆայլերից։ Մենք <a %(member_codes)s>ֆայլերը փոխարկեցինք PDF-երի</a>, բայց նաև պահեցինք <a %(member_codes_2)s>բնօրինակ .zip ֆայլերը</a> (քանի որ որոշները ճիշտ չփոխարկվեցին)։ Համապատասխանում է <q>twlibrary</q> metadata-ին՝ <a %(a1)s><q>Այլ metadata քերումներ</q></a>-ում։"
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "Եվս մեկ <q>աշխարհի ամբողջական գրադարան</q>։ Սկզբնական գրադարանը ներառում է նաև տեսանյութեր և երաժշտություն և ամբողջությամբ պահպանվել է <a %(aa_misc_data)s>torrent</a>-ում՝ որպես պատմական հետաքրքրություն։"
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Կամավոր <q>woz9ts</q>-ի կողմից տրամադրված ենթա-ենթահավաքածուներ (ներկայացված որպես պանակներ)՝ <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (լրացուցիչ metadata և կոդ՝ <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (Թայվանից՝ <a %(a_sikuquanshu)s>Dizhi(迪志)</a>-ի կողմից, երկու վայրում՝ <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts՝ <q>Այս կայքը հիմնականում կենտրոնացած էր բարձրորակ էլեկտրոնային գրքերի ֆայլերի տարածման վրա, որոնց մի մասը ձևավորված է հենց սեփականատիրոջ կողմից։ Սեփականատերը <a %(a_arrested)s>ձերբակալվել է 2019-ին</a>, և ինչ-որ մեկը կազմել է նրա տարածած ֆայլերի հավաքածու։</q>)։"
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Կամավոր <q>woz9ts</q>-ից մնացած DuXiu ֆայլերը, որոնք DuXiu-ի սեփական PDG ձևաչափով չէին (դեռ պետք է փոխարկվեն PDF-ի)։"
@@ -5992,3 +6083,25 @@ msgstr "Հաջորդը"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "Ավելին մեր կամավոր <q>bpb9v</q>-ից՝ հիմնականում DuXiu ֆայլեր, ինչպես նաև <q>WenQu</q> և <q>SuperStar_Journals</q> (SuperStar-ը DuXiu-ի հետևում կանգնած ընկերությունն է) թղթապանակները։ «<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Այս կայքը հիմա անհասանելի է, քանի որ ինչ-որ մեկը (հավանաբար գրավաճառներ) շատ կարճ ժամանակում չափազանց շատ տվյալ է քերել (scrape)։ Կա մոտ 80 հազ․ PDF ֆայլ և 4 հազ․ epub (և մի քանի mobi) ֆայլ։ Բոլոր pdf ֆայլերը պաշտոնական կայքում են, հետևաբար հիմա անհասանելի են։ Բայց epub ֆայլերը պահվում են Aliyun սերվերում։ Դրանք բոլորը վերբեռնված են»։ «SuperStar Journals(超星期刊): Այս ամսագրերը կարելի է կարդալ հետևյալ հղումներով, օրինակ՝ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, իսկ սկզբնական PDF ֆայլը կարելի է ներբեռնել՝ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf։ ZYJC-ը 中国中医基础医学杂志-ի հապավումն է (պինյինով)։ 220101-ը նշանակում է 2022 թվականի 1-ին համար»։"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "Մեր կամավոր <q>cgiym</q>-ից՝ չինական տեքստեր տարբեր աղբյուրներից (ներկայացված՝ որպես ենթաթղթապանակներ), ներառյալ <a %(a_href)s>China Machine Press</a>-ից (չինական խոշոր հրատարակիչ)։"
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "Տարբեր փոքր վերբեռնումներ՝ չափազանց փոքր՝ որպես առանձին ենթահավաքածու, բայց ներկայացված՝ որպես դիրեկտորիաներ։ <q>oo42hcksBxZYAOjqwGWu</q> դիրեկտորիան համապատասխանում է <q>czech_oo42hcks</q> metadata-ին՝ <a %(a1)s><q>Այլ metadata-ի քերծումներ</q></a>-ում։"
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "<a %(shukui)s>Shukui.net</a>-ի սկրեյփ՝ չինական ստվերային գրադարան, որն ունի ֆայլերը տարածելու և կոդավորելու <a %(zhuanlan_zhihu)s>յուրահատուկ եղանակ</a>։ Մենք ենթադրում ենք, որ ապակոդավորման կայքը՝ <a %(web_jyjl)s>jyjl.org</a>-ը, կառավարվում է նույն անձի կողմից, սակայն պահվում է առանձին՝ իրավական խնդիրներից խուսափելու համար։ Մեզ հաջողվեց ստանալ նրանց «երկրորդային գրադարանը» (CDL, Chinese Digital Library, 中国数字图书馆, ստեղծված Չինաստանի Ազգային գրադարանի կողմից)։ «Առաջնային գրադարանը» դեռ պետք է արվի, թեև թվում է՝ այն զգալի համընկնում ունի մեր առկա «DuXiu» հավաքածուի հետ։<br> <br>Կամավոր «bpb9v»-ը բացատրում է․ «Նրանք երբեք չեն նշել այս գրադարանի ամբողջական անունը, միայն “中数”։ Կարծում եմ՝ դա վերաբերում է “中国数字图书馆(Chinese DIgital Library, CDL)”։ Այս գրադարանը կառուցված է մի ընկերության կողմից, որը պատկանում է ազգային գրադարանին։ Երբեմն այն կոչվում է նաև “中数书屋(CDL Book Room)”»։<br> <br>Լրացուցիչ կոդը կարելի է գտնել մեր <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> արխիվում։ Համապատասխանում է <a %(a1)s><q>Other metadata scrapes</q></a>-ում <q>shukui</q> metadata-ին։"
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "Ստվերային գրադարանի քերում՝ <a %(shuge)s>«台湾图书馆馆藏书籍（2T）》</a>, կամավոր «woz9ts»-ի կողմից։ Թվում է, որ այն գալիս է այս պաշտոնական կայքերից՝ <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>։ Մենք համակցեցինք metadata-ն <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> և <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> ֆայլերից։ Մենք <a %(member_codes)s>ֆայլերը փոխարկեցինք PDF-երի</a>, բայց նաև պահեցինք <a %(member_codes_2)s>բնօրինակ .zip ֆայլերը</a> (քանի որ որոշները ճիշտ չփոխարկվեցին)։ Համապատասխանում է <q>twlibrary</q> metadata-ին՝ <a %(a1)s><q>Այլ metadata քերումներ</q></a>-ում։"
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "Եվս մեկ <q>աշխարհի ամբողջական գրադարան</q>։ Սկզբնական գրադարանը ներառում է նաև տեսանյութեր և երաժշտություն և ամբողջությամբ պահպանվել է <a %(aa_misc_data)s>torrent</a>-ում՝ որպես պատմական հետաքրքրություն։"
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "Կամավոր <q>woz9ts</q>-ի կողմից տրամադրված ենթա-ենթահավաքածուներ (ներկայացված որպես պանակներ)՝ <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (լրացուցիչ metadata և կոդ՝ <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (Թայվանից՝ <a %(a_sikuquanshu)s>Dizhi(迪志)</a>-ի կողմից, երկու վայրում՝ <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts՝ <q>Այս կայքը հիմնականում կենտրոնացած էր բարձրորակ էլեկտրոնային գրքերի ֆայլերի տարածման վրա, որոնց մի մասը ձևավորված է հենց սեփականատիրոջ կողմից։ Սեփականատերը <a %(a_arrested)s>ձերբակալվել է 2019-ին</a>, և ինչ-որ մեկը կազմել է նրա տարածած ֆայլերի հավաքածու։</q>)։"
+

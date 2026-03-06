@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-22 13:59+0000\n"
-"PO-Revision-Date: 2026-02-11 07:03+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ro\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Cerere invalidă. Vizitează %(websites)s."
 
@@ -2779,6 +2764,9 @@ msgstr "Rețineți că acest site este doar un blog. Găzduim aici doar propriil
 msgid "blog.index.heading"
 msgstr "Postări pe blog"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Lansarea edițiilor și a datelor despre dețineri WorldCat"
 
@@ -2787,6 +2775,57 @@ msgstr "Scrapare WorldCat de 1,3B"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "Punerea a 5.998.794 de cărți pe IPFS"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertisment: această postare de blog a fost depreciată. Am decis că IPFS nu este încă pregătit pentru utilizare la scară largă. Vom continua să facem legături către fișiere pe IPFS din Arhiva Annei atunci când este posibil, dar nu îl vom mai găzdui noi înșine și nici nu recomandăm altora să facă oglindă folosind IPFS. Vă rugăm să vedeți pagina noastră de Torrente dacă doriți să ajutați la păstrarea colecției noastre."
@@ -4396,23 +4435,59 @@ msgstr "Scraping de pe <q>iRead eBooks</q> (= fonetic <q>ai rit i-books</q>; air
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Dintr-o colecție <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Parțial din sursa originală, parțial de pe the-eye.eu, parțial din alte oglinzi."
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "De la un site privat de torrente de cărți, <a %(a_href)s>Bibliotik</a> (adesea denumit <q>Bib</q>), ale cărui cărți au fost grupate în torrente după nume (A.torrent, B.torrent) și distribuite prin the-eye.eu."
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "De la voluntarul nostru <q>bpb9v</q>. Pentru mai multe informații despre <a %(a_href)s>CADAL</a>, consultați notele de pe <a %(a_duxiu)s>pagina noastră despre setul de date DuXiu</a>."
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Mai multe de la voluntarul nostru <q>bpb9v</q>, în principal fișiere DuXiu, precum și un director <q>WenQu</q> și <q>SuperStar_Journals</q> (SuperStar este compania din spatele DuXiu). Acest site \"<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> este inaccesibil acum, pentru că cineva (cel mai probabil vânzătorii de cărți) au extras prea multe date într-un timp scurt. Sunt aproximativ 80k fişiere PDF, şi 4k fişiere epub (şi câteva mobi). Toate fişierele PDF se regăsesc pe site-ul oficial, deci sunt inaccesibile acum. Dar, fişierele epub sunt stocate pe servere Aliyun. https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC este abrevierea 中国中医基础医学杂志 (în Pinyin). 220101 înseamnă numărul 1 din 2022."
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "De la voluntarul nostru <q>cgiym</q>, texte chinezești din diverse surse (reprezentate ca subdirectoare), inclusiv de la <a %(a_href)s>China Machine Press</a> (un important editor chinez)."
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Colecții non-chinezești (reprezentate ca subdirectoare) de la voluntarul nostru <q>cgiym</q>."
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Scraping de cărți despre arhitectura chineză, realizat de voluntarul <q>cm</q>: <q>Am obținut-o exploatând o vulnerabilitate de rețea la editură, dar acea portiță a fost între timp închisă</q>. Corespunde metadata <q>chinese_architecture</q> în <a %(a1)s><q>Alte scraping-uri de metadata</q></a>."
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Cărți de la editura academică <a %(a_href)s>De Gruyter</a>, colectate din câteva torrente mari."
@@ -4426,6 +4501,9 @@ msgstr "DuXiu epubs, direct de la DuXiu, colectate de voluntarul <q>w</q>. Doar 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Fișierele DuXiu rămase de la voluntarul <q>m</q>, care nu erau în formatul PDG proprietar DuXiu (setul principal de date <a %(a_href)s>DuXiu</a>). Colectate din multe surse originale, din păcate fără păstrarea acelor surse în calea fișierului."
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Articole Elsevier, realizate de voluntarul <q>ni</q>. Numele fișierelor sunt DOI-uri."
 
@@ -4434,6 +4512,15 @@ msgstr "Cărți, în mare parte de pe trackere private de torrente și Usenet, r
 
 msgid "page.datasets.upload.source.french"
 msgstr "Colecție de cărți și reviste franceze, realizată de voluntarul <q>jo</q>."
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Scraping de cărți erotice, realizat de voluntarul <q>do no harm</q>. Corespunde metadata <q>hentai</q> în <a %(a1)s><q>Alte scraping-uri de metadata</q></a>."
@@ -4456,8 +4543,14 @@ msgstr "Copiere a <a %(a_href)s>magzdb.org</a>, un aliat al Library Genesis (est
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga Japoneză de la Manga Library Z (mangaz.com), din acest <a %(nyaa_land)s>torrent</a>, care a fost lansat când website-ul a fost închis. Din 2025, website-ul este funcțional."
 
-msgid "page.datasets.upload.source.misc"
-msgstr "Diverse încărcări mici, prea mici pentru a fi subcolecții proprii, dar reprezentate ca directoare. Directorul <q>oo42hcksBxZYAOjqwGWu</q> corespunde <q>czech_oo42hcks</q> in <a %(a1)s><q>Alte surse de metadata</q></a>."
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "Ebook-uri de pe AvaxHome, un site rusesc de partajare de fișiere."
@@ -4474,8 +4567,8 @@ msgstr "Colecția voluntarului <q>o</q> care a colectat cărți poloneze direct 
 msgid "page.datasets.upload.source.shuge"
 msgstr "Colecțiile combinate de la <a %(a_href)s>shuge.org</a>, realizate de voluntarii <q>cgiym</q> și <q>woz9ts</q>."
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "Scraping de pe <a %(shukui)s>Shukui.net</a>, o Bibliotecă fantomă chinezească, cu un <a %(zhuanlan_zhihu)s>mod aparte</a> de distribuire și criptare a fișierelor. Presupunem că site-ul de decriptare <a %(web_jyjl)s>jyjl.org</a> este administrat de aceeași persoană, dar păstrat separat pentru a evita problemele legale. Am reușit să obținem „biblioteca lor secundară” (CDL, Chinese Digital Library, 中国数字图书馆, construită de Biblioteca Națională a Chinei). „Biblioteca primară” încă rămâne de făcut, deși pare să aibă o suprapunere semnificativă cu colecția noastră existentă „DuXiu”.<br> <br>Voluntarul „bpb9v” explică: „Nu au menționat niciodată numele complet al acestei biblioteci, ci «中数». Cred că se referă la «中国数字图书馆(Chinese DIgital Library, CDL)». Această bibliotecă este construită de o companie care aparține bibliotecii naționale. Uneori este numită «中数书屋(CDL Book Room)».”<br> <br>Cod suplimentar poate fi găsit în arhiva noastră <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Corespunde metadata <q>shukui</q> în <a %(a1)s><q>Alte scraping-uri de metadata</q></a>."
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (numită după biblioteca fictivă), extrasă în 2022 de voluntarul <q>t<q>. Corespunde <q>trantor</q> in <a %(a1)s><q>Alte surse de metadata</q></a>."
@@ -4483,14 +4576,14 @@ msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (numită după bibl
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Cărți turcești. Titlul PDF-ului conține ABNT-ul cărții. Voluntarul <q>iar</q> explică: <q>ABNT este numele scurt pentru ABNT NBR 6023:2018, un standard brazilian care reglementează crearea referințelor bibliografice și a citărilor în text pentru lucrări științifice și alte opere scrise. Standardul este elaborat și publicat de Asociația Braziliană de Standarde Tehnice (Associação Brasileira de Normas Técnicas).</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "Extracţie a librăriei fantomă <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, de voluntarul \"wozz9ts\". Se pare ca provine de la aceste site-uri oficiale <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Noi am combinat metadata de la <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> şi <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Am <a %(member_codes)s> convertit fişiere în PDF-uri</a> dar am păstrat şi <a %(member_codes_2)s>fişierele original.zip</a> (având în vedere că unele nu s-au converitit corespunzător). Corespunde cu metadata <q>twlibrary</q> din <a %(a1)s><q>alte extracţii de metadata</q></a>."
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "Încă o <q>librărie completă a lumii</q>. Librăria originala conţine, de asemenea, videoclip-uri şi muzică, şi a fost conservată în întregime într-un <a %(aa_misc_data)s>torrent</a>, drept curiozitate istorică."
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul „woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, (metadata adiționale şi cod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>) <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> în Taiwan; în două locuri: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, camera mea mică de cărți — woz9ts: <q>Acest site se concentrează în principal pe partajarea fișierelor ebook de înaltă calitate, unele dintre ele fiind tipărite de proprietar însuși. Proprietarul a fost <a %(a_arrested)s>arestat</a> în 2019 și cineva a făcut o colecție de fișiere pe care le-a partajat.</q>)."
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Restul fișierelor DuXiu de la voluntarul <q>woz9ts</q>, care nu erau în formatul PDG, proprietar DuXiu (rămânând să fie convertit în PDF)."
@@ -6393,3 +6486,25 @@ msgstr "Următorul"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "Mai multe de la voluntarul nostru <q>bpb9v</q>, în principal fișiere DuXiu, precum și un director <q>WenQu</q> și <q>SuperStar_Journals</q> (SuperStar este compania din spatele DuXiu). Acest site \"<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> este inaccesibil acum, pentru că cineva (cel mai probabil vânzătorii de cărți) au extras prea multe date într-un timp scurt. Sunt aproximativ 80k fişiere PDF, şi 4k fişiere epub (şi câteva mobi). Toate fişierele PDF se regăsesc pe site-ul oficial, deci sunt inaccesibile acum. Dar, fişierele epub sunt stocate pe servere Aliyun. https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC este abrevierea 中国中医基础医学杂志 (în Pinyin). 220101 înseamnă numărul 1 din 2022."
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "De la voluntarul nostru <q>cgiym</q>, texte chinezești din diverse surse (reprezentate ca subdirectoare), inclusiv de la <a %(a_href)s>China Machine Press</a> (un important editor chinez)."
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "Diverse încărcări mici, prea mici pentru a fi subcolecții proprii, dar reprezentate ca directoare. Directorul <q>oo42hcksBxZYAOjqwGWu</q> corespunde <q>czech_oo42hcks</q> in <a %(a1)s><q>Alte surse de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "Scraping de pe <a %(shukui)s>Shukui.net</a>, o Bibliotecă fantomă chinezească, cu un <a %(zhuanlan_zhihu)s>mod aparte</a> de distribuire și criptare a fișierelor. Presupunem că site-ul de decriptare <a %(web_jyjl)s>jyjl.org</a> este administrat de aceeași persoană, dar păstrat separat pentru a evita problemele legale. Am reușit să obținem „biblioteca lor secundară” (CDL, Chinese Digital Library, 中国数字图书馆, construită de Biblioteca Națională a Chinei). „Biblioteca primară” încă rămâne de făcut, deși pare să aibă o suprapunere semnificativă cu colecția noastră existentă „DuXiu”.<br> <br>Voluntarul „bpb9v” explică: „Nu au menționat niciodată numele complet al acestei biblioteci, ci «中数». Cred că se referă la «中国数字图书馆(Chinese DIgital Library, CDL)». Această bibliotecă este construită de o companie care aparține bibliotecii naționale. Uneori este numită «中数书屋(CDL Book Room)».”<br> <br>Cod suplimentar poate fi găsit în arhiva noastră <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Corespunde metadata <q>shukui</q> în <a %(a1)s><q>Alte scraping-uri de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "Extracţie a librăriei fantomă <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a>, de voluntarul \"wozz9ts\". Se pare ca provine de la aceste site-uri oficiale <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Noi am combinat metadata de la <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> şi <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Am <a %(member_codes)s> convertit fişiere în PDF-uri</a> dar am păstrat şi <a %(member_codes_2)s>fişierele original.zip</a> (având în vedere că unele nu s-au converitit corespunzător). Corespunde cu metadata <q>twlibrary</q> din <a %(a1)s><q>alte extracţii de metadata</q></a>."
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "Încă o <q>librărie completă a lumii</q>. Librăria originala conţine, de asemenea, videoclip-uri şi muzică, şi a fost conservată în întregime într-un <a %(aa_misc_data)s>torrent</a>, drept curiozitate istorică."
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul „woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, (metadata adiționale şi cod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>) <a %(a_skqs)s>skqs</a> (de <a %(a_sikuquanshu)s>Dizhi(迪志)</a> în Taiwan; în două locuri: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, camera mea mică de cărți — woz9ts: <q>Acest site se concentrează în principal pe partajarea fișierelor ebook de înaltă calitate, unele dintre ele fiind tipărite de proprietar însuși. Proprietarul a fost <a %(a_arrested)s>arestat</a> în 2019 și cineva a făcut o colecție de fișiere pe care le-a partajat.</q>)."
+

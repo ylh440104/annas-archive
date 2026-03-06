@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-03 07:59+0000\n"
-"PO-Revision-Date: 2026-02-11 07:11+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ja\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [%(websites)s]."
 
@@ -2779,6 +2764,9 @@ msgstr "このウェブサイトはブログに過ぎない点にご注意くだ
 msgid "blog.index.heading"
 msgstr "ブログ投稿"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat の版（editions）および所蔵（holdings）データの公開"
 
@@ -2787,6 +2775,57 @@ msgstr "1.3B WorldCat スクレイピング"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "5,998,794冊の本をIPFSに配置"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：このブログ記事は非推奨になりました。私たちは、IPFSはまだ本格運用に耐える段階ではないと判断しました。可能な場合にはアナのアーカイブからIPFS上のファイルへリンクし続けますが、私たち自身がIPFSでホストすることは今後行いません。また、他の方々にもIPFSを使ってミラーすることは推奨しません。コレクションの保存に協力したい場合は、Torrentsページをご覧ください。"
@@ -4392,23 +4431,59 @@ msgstr "ボランティアの<q>j</q>による<q>iRead eBooks</q>（＝発音は
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "<a %(a1)s><q>Bibliotheca Alexandrina</q></a>のコレクションから。原典由来のものに加え、the-eye.eu やその他のミラー由来のものが一部含まれます。"
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "非公開の書籍torrentサイト<a %(a_href)s>Bibliotik</a>（しばしば<q>Bib</q>と呼ばれます）より。書籍は名称ごと（A.torrent、B.torrent）にtorrentへまとめられ、the-eye.euを通じて配布されました。"
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "ボランティア<q>bpb9v</q>より。<a %(a_href)s>CADAL</a>の詳細については、<a %(a_duxiu)s>DuXiuデータセットページ</a>の注記をご覧ください。"
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "さらにボランティア<q>bpb9v</q>より。主にDuXiuファイルに加え、<q>WenQu</q>および<q>SuperStar_Journals</q>（SuperStarはDuXiuを運営する会社）のフォルダも含まれます。“<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> このサイトは現在アクセスできません。誰か（おそらく書籍販売者）が短時間に大量のデータをスクレイピングしすぎたためです。約8万件のPDFファイルと、4千件のepub（および少数のmobi）ファイルがあります。すべてのpdfファイルは公式サイト上にあり、そのため現在アクセス不能です。しかしepubファイルはAliyunサーバーに保存されています。すべてアップロードしました。” “SuperStar Journals(超星期刊): これらの雑誌はhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html のようなリンクで読むことができ、元のPDFファイルはhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf でダウンロードできます。ZYJCは中国中医基础医学杂志（ピンイン表記）の略称です。220101は2022年の第1号を意味します。”"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "ボランティア<q>cgiym</q>より。各種ソース（サブディレクトリとして表現）由来の中国語テキストで、<a %(a_href)s>China Machine Press</a>（中国の大手出版社）由来のものも含まれます。"
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "ボランティア<q>cgiym</q>より、中国語以外のコレクション（サブディレクトリとして表現）。"
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "ボランティアの<q>cm</q>による、中国建築に関する書籍のスクレイプ：<q>出版社のネットワーク脆弱性を突いて入手しましたが、その抜け穴はその後塞がれました</q>。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>chinese_architecture</q> metadata に対応します。"
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "学術出版社<a %(a_href)s>De Gruyter</a>の書籍。いくつかの大型torrentから収集されました。"
@@ -4422,6 +4497,9 @@ msgstr "DuXiuのepub。ボランティア<q>w</q>により、DuXiuから直接�
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "ボランティア<q>m</q>より、DuXiu独自のPDG形式ではない残りのDuXiuファイル（メインの<a %(a_href)s>DuXiuデータセット</a>）。多数の元ソースから収集されましたが、残念ながらそのソース情報はfilepathに保持されていません。"
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "ボランティア <q>ni</q> による Elsevier 論文。ファイル名は DOI です。"
 
@@ -4430,6 +4508,15 @@ msgstr "主にプライベート Torrent トラッカーおよび Usenet 由来�
 
 msgid "page.datasets.upload.source.french"
 msgstr "ボランティア <q>jo</q> による、フランス語の書籍・雑誌コレクション。"
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "ボランティア <q>do no harm</q> による成人向け書籍のスクレイプ。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>hentai</q> metadata に対応します。"
@@ -4452,8 +4539,14 @@ msgstr "<a %(a_href)s>magzdb.org</a>のスクレイプ。Library Genesis（libge
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga Library Z（mangaz.com）の日本のマンガ。このサイトが閉鎖された際に公開されたこの<a %(nyaa_land)s>torrent</a>から取得しました。2025年時点で、同サイトは再開しています。"
 
-msgid "page.datasets.upload.source.misc"
-msgstr "さまざまな小さなアップロード、単独ではサブコレクションとしては小さすぎるため、ディレクトリとしてまとめられています。<q>oo42hcksBxZYAOjqwGWu</q> ディレクトリは、<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>czech_oo42hcks</q> メタデータに対応します。"
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "ロシアのファイル共有サイト AvaxHome 由来の電子書籍。"
@@ -4470,8 +4563,8 @@ msgstr "ボランティア<q>o</q>のコレクション。ポーランドの書�
 msgid "page.datasets.upload.source.shuge"
 msgstr "ボランティアの <q>cgiym</q> と <q>woz9ts</q> による <a %(a_href)s>shuge.org</a> の統合集合コレクション。"
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "中国のシャドウライブラリ <a %(shukui)s>Shukui.net</a> のスクレイプ。同サイトは、ファイルの配布と暗号化に<a %(zhuanlan_zhihu)s>独特の方式</a>を採用しています。復号サイト <a %(web_jyjl)s>jyjl.org</a> は同一人物が運営しているものの、法的問題を避けるために分離しているのではないかと推測しています。私たちは同サイトの「二次ライブラリ」（CDL, Chinese Digital Library, 中国数字图书馆。中国国家図書館により構築）を入手できました。「一次ライブラリ」は未対応のままですが、既存の「DuXiu」コレクションと大きく重複しているようです。<br> <br>ボランティア「bpb9v」の説明：「このライブラリの正式名称は一度も言及されず、“中数”とだけ呼ばれていました。おそらく “中国数字图书馆（Chinese DIgital Library, CDL）” のことだと思います。このライブラリは国家図書館に属する会社によって構築されています。“中数书屋（CDL Book Room）”と呼ばれることもあります。」<br> <br>追加のコードは、当方のアーカイブ <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> に含まれています。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>shukui</q> metadata に対応します。"
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s>「トランター帝国図書館」</a>（架空の図書館に由来する名称）は、2022年にボランティア「t」によってスクレイピングされました。これは、<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>trantor</q> メタデータに対応しています。"
@@ -4479,14 +4572,14 @@ msgstr "<a %(a_href)s>「トランター帝国図書館」</a>（架空の図書
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "トルコ語の書籍。PDFのタイトルには書籍の ABNT が含まれています。ボランティア <q>iar</q> の説明： <q>ABNT は ABNT NBR 6023:2018 の略称で、学術論文などの文書における参考文献一覧および本文中の引用の作成を規定するブラジルの規格です。この規格はブラジル技術規格協会（Associação Brasileira de Normas Técnicas）により策定・公開されています。</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "ボランティア「woz9ts」によるシャドウライブラリ <a %(shuge)s>「台湾图书馆馆藏书籍（2T）」</a> のスクレイプ。これらの公式サイト <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> に由来するようです。私たちは <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> と <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> の metadata を統合しました。ファイルは<a %(member_codes)s>PDFに変換</a>しましたが、（一部は正しく変換できなかったため）<a %(member_codes_2)s>元の .zip ファイル</a>も保持しています。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>twlibrary</q> metadata に対応します。"
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "また別の<q>世界の完全な図書館</q>。元のライブラリには動画や音楽も含まれており、歴史的資料として、その全体が<a %(aa_misc_data)s>torrent</a>で完全に保存されています。"
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "ボランティア <q>woz9ts</q> によるサブサブ・コレクション（ディレクトリとして表現）: <a %(a_program_think)s>program-think</a>、<a %(a_haodoo)s>haodoo</a>（追加のmetadataおよびコード: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>）、<a %(a_skqs)s>skqs</a>（台湾の <a %(a_sikuquanshu)s>Dizhi(迪志)</a> によるもの。2か所にあります: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>）、mebook（mebook.cc、我的小书屋、my little bookroom — woz9ts: <q>このサイトは主に高品質な電子書籍ファイルの共有に注力しており、その一部は運営者自身が組版したものです。運営者は <a %(a_arrested)s>2019年に逮捕</a>され、彼が共有していたファイルを誰かがコレクション化しました。</q>）。"
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "ボランティア <q>woz9ts</q> による残りの読秀（DuXiu）ファイル。読秀の独自PDG形式ではなかったもの（PDFへの変換待ち）。"
@@ -6392,3 +6485,25 @@ msgstr "次へ"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "さらにボランティア<q>bpb9v</q>より。主にDuXiuファイルに加え、<q>WenQu</q>および<q>SuperStar_Journals</q>（SuperStarはDuXiuを運営する会社）のフォルダも含まれます。“<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> このサイトは現在アクセスできません。誰か（おそらく書籍販売者）が短時間に大量のデータをスクレイピングしすぎたためです。約8万件のPDFファイルと、4千件のepub（および少数のmobi）ファイルがあります。すべてのpdfファイルは公式サイト上にあり、そのため現在アクセス不能です。しかしepubファイルはAliyunサーバーに保存されています。すべてアップロードしました。” “SuperStar Journals(超星期刊): これらの雑誌はhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html のようなリンクで読むことができ、元のPDFファイルはhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf でダウンロードできます。ZYJCは中国中医基础医学杂志（ピンイン表記）の略称です。220101は2022年の第1号を意味します。”"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "ボランティア<q>cgiym</q>より。各種ソース（サブディレクトリとして表現）由来の中国語テキストで、<a %(a_href)s>China Machine Press</a>（中国の大手出版社）由来のものも含まれます。"
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "さまざまな小さなアップロード、単独ではサブコレクションとしては小さすぎるため、ディレクトリとしてまとめられています。<q>oo42hcksBxZYAOjqwGWu</q> ディレクトリは、<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>czech_oo42hcks</q> メタデータに対応します。"
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "中国のシャドウライブラリ <a %(shukui)s>Shukui.net</a> のスクレイプ。同サイトは、ファイルの配布と暗号化に<a %(zhuanlan_zhihu)s>独特の方式</a>を採用しています。復号サイト <a %(web_jyjl)s>jyjl.org</a> は同一人物が運営しているものの、法的問題を避けるために分離しているのではないかと推測しています。私たちは同サイトの「二次ライブラリ」（CDL, Chinese Digital Library, 中国数字图书馆。中国国家図書館により構築）を入手できました。「一次ライブラリ」は未対応のままですが、既存の「DuXiu」コレクションと大きく重複しているようです。<br> <br>ボランティア「bpb9v」の説明：「このライブラリの正式名称は一度も言及されず、“中数”とだけ呼ばれていました。おそらく “中国数字图书馆（Chinese DIgital Library, CDL）” のことだと思います。このライブラリは国家図書館に属する会社によって構築されています。“中数书屋（CDL Book Room）”と呼ばれることもあります。」<br> <br>追加のコードは、当方のアーカイブ <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a> に含まれています。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>shukui</q> metadata に対応します。"
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "ボランティア「woz9ts」によるシャドウライブラリ <a %(shuge)s>「台湾图书馆馆藏书籍（2T）」</a> のスクレイプ。これらの公式サイト <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> に由来するようです。私たちは <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> と <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> の metadata を統合しました。ファイルは<a %(member_codes)s>PDFに変換</a>しましたが、（一部は正しく変換できなかったため）<a %(member_codes_2)s>元の .zip ファイル</a>も保持しています。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>twlibrary</q> metadata に対応します。"
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "また別の<q>世界の完全な図書館</q>。元のライブラリには動画や音楽も含まれており、歴史的資料として、その全体が<a %(aa_misc_data)s>torrent</a>で完全に保存されています。"
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "ボランティア <q>woz9ts</q> によるサブサブ・コレクション（ディレクトリとして表現）: <a %(a_program_think)s>program-think</a>、<a %(a_haodoo)s>haodoo</a>（追加のmetadataおよびコード: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>）、<a %(a_skqs)s>skqs</a>（台湾の <a %(a_sikuquanshu)s>Dizhi(迪志)</a> によるもの。2か所にあります: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>）、mebook（mebook.cc、我的小书屋、my little bookroom — woz9ts: <q>このサイトは主に高品質な電子書籍ファイルの共有に注力しており、その一部は運営者自身が組版したものです。運営者は <a %(a_arrested)s>2019年に逮捕</a>され、彼が共有していたファイルを誰かがコレクション化しました。</q>）。"
+

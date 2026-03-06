@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 15:59+0000\n"
-"PO-Revision-Date: 2026-02-11 07:08+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: sv\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Ogiltig begäran. Besök %(websites)s."
 
@@ -2799,6 +2784,9 @@ msgstr "Observera att denna webbplats bara är en blogg. Vi publicerar endast v�
 msgid "blog.index.heading"
 msgstr "Blogginlägg"
 
+msgid "blog.llmstxt.title"
+msgstr ""
+
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat-utgåvor och beståndsdata: lansering"
 
@@ -2807,6 +2795,57 @@ msgstr "1,3 miljarder WorldCat-skrapningar"
 
 msgid "blog.books-on-ipfs.title"
 msgstr "Att lägga 5 998 794 böcker på IPFS"
+
+msgid "blog.llmstxt.text1"
+msgstr ""
+
+msgid "blog.llmstxt.text2"
+msgstr ""
+
+msgid "blog.llmstxt.text3"
+msgstr ""
+
+msgid "blog.llmstxt.text4"
+msgstr ""
+
+msgid "blog.llmstxt.text5"
+msgstr ""
+
+msgid "blog.llmstxt.text6"
+msgstr ""
+
+msgid "blog.llmstxt.text7"
+msgstr ""
+
+msgid "blog.llmstxt.text8"
+msgstr ""
+
+msgid "blog.llmstxt.text9"
+msgstr ""
+
+msgid "blog.llmstxt.text10"
+msgstr ""
+
+msgid "blog.llmstxt.text11"
+msgstr ""
+
+msgid "blog.llmstxt.text12"
+msgstr ""
+
+msgid "blog.llmstxt.text13"
+msgstr ""
+
+msgid "blog.llmstxt.text14"
+msgstr ""
+
+msgid "blog.llmstxt.text15"
+msgstr ""
+
+msgid "blog.llmstxt.text16"
+msgstr ""
+
+msgid "blog.llmstxt.text17"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Varning: det här blogginlägget har avpublicerats. Vi har beslutat att IPFS ännu inte är redo för bred användning. Vi kommer fortfarande att länka till filer på IPFS från Annas Arkiv när det är möjligt, men vi kommer inte längre att hosta det själva, och vi rekommenderar inte heller att andra speglar via IPFS. Se vår Torrents-sida om du vill hjälpa till att bevara vår samling."
@@ -4414,23 +4453,59 @@ msgstr "Skrapning av <q>iRead eBooks</q> (= fonetiskt <q>ai rit i-books</q>; air
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Från en samling <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Delvis från originalkällan, delvis från the-eye.eu, delvis från andra speglar."
 
+msgid "page.datasets.upload.source.arabic"
+msgstr ""
+
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Från en privat torrentwebbplats för böcker, <a %(a_href)s>Bibliotik</a> (ofta kallad <q>Bib</q>), där böcker buntades ihop i torrenter efter namn (A.torrent, B.torrent) och distribuerades via the-eye.eu."
 
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Från vår volontär <q>bpb9v</q>. För mer information om <a %(a_href)s>CADAL</a>, se anteckningarna på vår <a %(a_duxiu)s>DuXiu-datasettsida</a>."
 
-msgid "page.datasets.upload.source.bpb9v_direct"
-msgstr "Mer från vår volontär <q>bpb9v</q>, mestadels DuXiu-filer, samt en mapp <q>WenQu</q> och <q>SuperStar_Journals</q> (SuperStar är företaget bakom DuXiu). ”<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Den här webbplatsen är inte längre åtkomlig, eftersom någon (troligen bokförsäljare) skrapade för mycket data på kort tid. Det finns cirka 80k PDF-filer och 4k epub (och några mobi)-filer. Alla pdf-filer finns på den officiella webbplatsen och är därför inte åtkomliga nu. Men epub-filerna lagras på Aliyun-servern. De har alla laddats upp.” ”SuperStar Journals(超星期刊): Dessa tidskrifter kan läsas via länkar som https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html och den ursprungliga PDF-filen kan laddas ned via https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC är förkortningen av 中国中医基础医学杂志 (i Pinyin). 220101 betyder nummer 1 år 2022.”"
+msgid "page.datasets.upload.source.bpb9v_direct2"
+msgstr ""
 
-msgid "page.datasets.upload.source.cgiym_chinese"
-msgstr "Från vår volontär <q>cgiym</q>, kinesiska texter från olika källor (representerade som underkataloger), inklusive från <a %(a_href)s>China Machine Press</a> (ett stort kinesiskt förlag)."
+msgid "page.datasets.upload.source.cgiym_chinese2"
+msgstr ""
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Icke-kinesiska samlingar (representerade som underkataloger) från vår volontär <q>cgiym</q>."
 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Skrapning av böcker om kinesisk arkitektur, av volontären <q>cm</q>: <q>Jag fick tag på det genom att utnyttja en nätverkssårbarhet hos förlaget, men den luckan har sedan dess stängts</q>. Motsvarar <q>chinese_architecture</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+
+msgid "page.datasets.upload.source.clara_nz_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.cmpedu"
+msgstr ""
+
+msgid "page.datasets.upload.source.dedao"
+msgstr ""
+
+msgid "page.datasets.upload.source.duxiu_ts"
+msgstr ""
+
+msgid "page.datasets.upload.source.gxds_epub"
+msgstr ""
+
+msgid "page.datasets.upload.source.huafuzhi"
+msgstr ""
+
+msgid "page.datasets.upload.source.huawen_library"
+msgstr ""
+
+msgid "page.datasets.upload.source.ptpress"
+msgstr ""
+
+msgid "page.datasets.upload.source.sciencereading"
+msgstr ""
+
+msgid "page.datasets.upload.source.shanghai_library_ancient"
+msgstr ""
+
+msgid "page.datasets.upload.source.zjjd"
+msgstr ""
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Böcker från det akademiska förlaget <a %(a_href)s>De Gruyter</a>, insamlade från några stora torrenter."
@@ -4444,6 +4519,9 @@ msgstr "DuXiu-epub:er, direkt från DuXiu, insamlade av volontären <q>w</q>. En
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Återstående DuXiu-filer från volontären <q>m</q>, som inte var i DuXius proprietära PDG-format (den huvudsakliga <a %(a_href)s>DuXiu-dataset</a>). Insamlade från många ursprungliga källor, tyvärr utan att bevara dessa källor i filepath."
 
+msgid "page.datasets.upload.source.duxiu_main2"
+msgstr ""
+
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Elsevier-artiklar av volontären <q>ni</q>. Filnamnen är DOI:er."
 
@@ -4452,6 +4530,15 @@ msgstr "Böcker, mestadels från privata torrenttrackers och Usenet, av volontä
 
 msgid "page.datasets.upload.source.french"
 msgstr "Samling av franska böcker och tidskrifter, av volontären <q>jo</q>."
+
+msgid "page.datasets.upload.source.french2_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.gallica_2025_10"
+msgstr ""
+
+msgid "page.datasets.upload.source.hathi"
+msgstr ""
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Skrapning av erotiska böcker, av volontären <q>do no harm</q>. Motsvarar <q>hentai</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
@@ -4474,8 +4561,14 @@ msgstr "Skrapning av <a %(a_href)s>magzdb.org</a>, en allierad till Library Gene
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Japansk manga från Manga Library Z (mangaz.com), från denna <a %(nyaa_land)s>torrent</a>, som släpptes när webbplatsen stängdes ned. Från och med 2025 är webbplatsen online igen."
 
-msgid "page.datasets.upload.source.misc"
-msgstr "Diverse små uppladdningar, för små för att vara en egen undersamling, men representerade som kataloger. Katalogen <q>oo42hcksBxZYAOjqwGWu</q> motsvarar <q>czech_oo42hcks</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+msgid "page.datasets.upload.source.misc1"
+msgstr ""
+
+msgid "page.datasets.upload.source.misc2"
+msgstr ""
+
+msgid "page.datasets.upload.source.motw"
+msgstr ""
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "E-böcker från AvaxHome, en rysk fildelningswebbplats."
@@ -4492,8 +4585,8 @@ msgstr "Samling av volontären <q>o</q>, som samlade polska böcker direkt från
 msgid "page.datasets.upload.source.shuge"
 msgstr "Sammanslagna samlingar av <a %(a_href)s>shuge.org</a> av volontärerna <q>cgiym</q> och <q>woz9ts</q>."
 
-msgid "page.datasets.upload.source.shukui_net_cdl"
-msgstr "Skrapning av <a %(shukui)s>Shukui.net</a>, ett kinesiskt skuggbibliotek med ett <a %(zhuanlan_zhihu)s>säreget sätt</a> att distribuera och kryptera filer. Vi misstänker att dekrypteringssajten <a %(web_jyjl)s>jyjl.org</a> drivs av samma person men hålls åtskild för att undvika juridiska problem. Vi lyckades få tag på deras ”sekundära bibliotek” (CDL, Chinese Digital Library, 中国数字图书馆, byggt av Kinas nationalbibliotek). Det ”primära biblioteket” återstår fortfarande att göra, även om det verkar ha betydande överlappning med vår befintliga ”DuXiu”-samling.<br> <br>Volontären ”bpb9v” förklarar: ”De nämnde aldrig det fullständiga namnet på detta bibliotek utan ’中数’. Jag gissar att det syftar på ’中国数字图书馆(Chinese DIgital Library, CDL)’. Detta bibliotek byggs av ett företag som tillhör nationalbiblioteket. Ibland kallas det ’中数书屋(CDL Book Room)’.”<br> <br>Ytterligare kod finns i vårt arkiv <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Motsvarar <q>shukui</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+msgid "page.datasets.upload.source.shukui_net_cdl2"
+msgstr ""
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Trantors kejserliga bibliotek</q></a> (uppkallat efter det fiktiva biblioteket), skrapat 2022 av volontären <q>t</q>. Motsvarar <q>trantor</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
@@ -4501,14 +4594,14 @@ msgstr "<a %(a_href)s><q>Trantors kejserliga bibliotek</q></a> (uppkallat efter 
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Turkiska böcker. PDF-titeln innehåller bokens ABNT. Volontären <q>iar</q> förklarar: <q>ABNT är kortnamnet för ABNT NBR 6023:2018, en brasiliansk standard som reglerar hur bibliografiska referenser och citeringar i löpande text ska utformas för vetenskapliga artiklar och andra skriftliga verk. Standarden utvecklas och publiceras av Brasiliens förening för tekniska standarder (Associação Brasileira de Normas Técnicas).</q>"
 
-msgid "page.datasets.upload.source.twlibrary"
-msgstr "Skrapning av ett skuggbibliotek <a %(shuge)s>”台湾图书馆馆藏书籍（2T）”</a>, av volontären ”woz9ts”. Det ser ut att komma från dessa officiella webbplatser <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Vi kombinerade metadata från <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> och <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Vi <a %(member_codes)s>konverterade filer till PDF:er</a> men behöll även de <a %(member_codes_2)s>ursprungliga .zip-filerna</a> (eftersom vissa inte konverterades korrekt). Motsvarar <q>twlibrary</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+msgid "page.datasets.upload.source.twlibrary2"
+msgstr ""
 
-msgid "page.datasets.upload.source.wll"
-msgstr "Ytterligare ett <q>fullständigt världsbibliotek</q>. Det ursprungliga biblioteket innehåller också videor och musik och har bevarats i sin helhet i en <a %(aa_misc_data)s>torrent</a>, som en historisk kuriositet."
+msgid "page.datasets.upload.source.wll2"
+msgstr ""
 
-msgid "page.datasets.upload.source.woz9ts_direct"
-msgstr "Under-under-samlingar (representerade som kataloger) från volontären <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (ytterligare metadata och kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (av <a %(a_sikuquanshu)s>Dizhi(迪志)</a> i Taiwan; på två ställen: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Den här webbplatsen fokuserade främst på att dela högkvalitativa e-boksfiler, varav vissa är typograferade av ägaren själv. Ägaren blev <a %(a_arrested)s>arresterad 2019</a>, och någon gjorde en samling av filer som han delade.</q>)."
+msgid "page.datasets.upload.source.woz9ts_direct2"
+msgstr ""
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Återstående DuXiu-filer från volontären <q>woz9ts</q>, som inte var i DuXius proprietära PDG-format (ska fortfarande konverteras till PDF)."
@@ -6413,3 +6506,25 @@ msgstr "Nästa"
 
 #~ msgid "layout.index.footer.list3.link.slum"
 #~ msgstr "SLUM (%(unaffiliated)s)"
+
+#~ msgid "page.datasets.upload.source.bpb9v_direct"
+#~ msgstr "Mer från vår volontär <q>bpb9v</q>, mestadels DuXiu-filer, samt en mapp <q>WenQu</q> och <q>SuperStar_Journals</q> (SuperStar är företaget bakom DuXiu). ”<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆):</a> Den här webbplatsen är inte längre åtkomlig, eftersom någon (troligen bokförsäljare) skrapade för mycket data på kort tid. Det finns cirka 80k PDF-filer och 4k epub (och några mobi)-filer. Alla pdf-filer finns på den officiella webbplatsen och är därför inte åtkomliga nu. Men epub-filerna lagras på Aliyun-servern. De har alla laddats upp.” ”SuperStar Journals(超星期刊): Dessa tidskrifter kan läsas via länkar som https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html och den ursprungliga PDF-filen kan laddas ned via https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC är förkortningen av 中国中医基础医学杂志 (i Pinyin). 220101 betyder nummer 1 år 2022.”"
+
+#~ msgid "page.datasets.upload.source.cgiym_chinese"
+#~ msgstr "Från vår volontär <q>cgiym</q>, kinesiska texter från olika källor (representerade som underkataloger), inklusive från <a %(a_href)s>China Machine Press</a> (ett stort kinesiskt förlag)."
+
+#~ msgid "page.datasets.upload.source.misc"
+#~ msgstr "Diverse små uppladdningar, för små för att vara en egen undersamling, men representerade som kataloger. Katalogen <q>oo42hcksBxZYAOjqwGWu</q> motsvarar <q>czech_oo42hcks</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+
+#~ msgid "page.datasets.upload.source.shukui_net_cdl"
+#~ msgstr "Skrapning av <a %(shukui)s>Shukui.net</a>, ett kinesiskt skuggbibliotek med ett <a %(zhuanlan_zhihu)s>säreget sätt</a> att distribuera och kryptera filer. Vi misstänker att dekrypteringssajten <a %(web_jyjl)s>jyjl.org</a> drivs av samma person men hålls åtskild för att undvika juridiska problem. Vi lyckades få tag på deras ”sekundära bibliotek” (CDL, Chinese Digital Library, 中国数字图书馆, byggt av Kinas nationalbibliotek). Det ”primära biblioteket” återstår fortfarande att göra, även om det verkar ha betydande överlappning med vår befintliga ”DuXiu”-samling.<br> <br>Volontären ”bpb9v” förklarar: ”De nämnde aldrig det fullständiga namnet på detta bibliotek utan ’中数’. Jag gissar att det syftar på ’中国数字图书馆(Chinese DIgital Library, CDL)’. Detta bibliotek byggs av ett företag som tillhör nationalbiblioteket. Ibland kallas det ’中数书屋(CDL Book Room)’.”<br> <br>Ytterligare kod finns i vårt arkiv <a %(aa_misc_data)s>chinese_2025_10_original_metadata.tar.zst</a>. Motsvarar <q>shukui</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+
+#~ msgid "page.datasets.upload.source.twlibrary"
+#~ msgstr "Skrapning av ett skuggbibliotek <a %(shuge)s>”台湾图书馆馆藏书籍（2T）”</a>, av volontären ”woz9ts”. Det ser ut att komma från dessa officiella webbplatser <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a>. Vi kombinerade metadata från <a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> och <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a>. Vi <a %(member_codes)s>konverterade filer till PDF:er</a> men behöll även de <a %(member_codes_2)s>ursprungliga .zip-filerna</a> (eftersom vissa inte konverterades korrekt). Motsvarar <q>twlibrary</q>-metadata i <a %(a1)s><q>Andra metadata-skrapningar</q></a>."
+
+#~ msgid "page.datasets.upload.source.wll"
+#~ msgstr "Ytterligare ett <q>fullständigt världsbibliotek</q>. Det ursprungliga biblioteket innehåller också videor och musik och har bevarats i sin helhet i en <a %(aa_misc_data)s>torrent</a>, som en historisk kuriositet."
+
+#~ msgid "page.datasets.upload.source.woz9ts_direct"
+#~ msgstr "Under-under-samlingar (representerade som kataloger) från volontären <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (ytterligare metadata och kod: <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (av <a %(a_sikuquanshu)s>Dizhi(迪志)</a> i Taiwan; på två ställen: <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Den här webbplatsen fokuserade främst på att dela högkvalitativa e-boksfiler, varav vissa är typograferade av ägaren själv. Ägaren blev <a %(a_arrested)s>arresterad 2019</a>, och någon gjorde en samling av filer som han delade.</q>)."
+

@@ -12,10 +12,12 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+
 @blog.get("/llms-txt.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
 def llms_txt():
     return render_template("blog/llms-txt.html")
+
 
 @blog.get("/backing-up-spotify.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)

@@ -1213,7 +1213,7 @@ def get_aarecords_internal_mysql_finalize(
         for aarecord_id in transitive_codes[code_full]:
             if len(zhizhen_book_dicts) > 4:
                 print(f"WARNING: {len(zhizhen_book_dicts)=} > 4 for {aarecord_id=}")
-            for zhizhen_book_dict in zhizhen_book_dicts[0:4]: # This does happen quite a bit.. TODO: More investigation into these cases.
+            for zhizhen_book_dict in zhizhen_book_dicts[0:4]:  # This does happen quite a bit.. TODO: More investigation into these cases.
                 if any(
                     [
                         source_record["source_record"]["duxiu_dxid"] == zhizhen_book_dict["duxiu_dxid"]

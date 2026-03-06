@@ -1123,7 +1123,9 @@ def build_common(
                     if not batch:
                         break
 
-                    print(f"Processing with {THREADS=} {len(batch)=} records from {table_name} " f"(starting primary_id: {batch[0]['primary_id']}, " f"ending primary_id: {batch[-1]['primary_id']})...")
+                    print(
+                        f"Processing with {THREADS=} {len(batch)=} records from {table_name} " f"(starting primary_id: {batch[0]['primary_id']}, " f"ending primary_id: {batch[-1]['primary_id']})..."
+                    )
 
                     futures = []
                     debug_info_by_future = {}

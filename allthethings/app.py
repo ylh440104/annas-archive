@@ -30,7 +30,7 @@ from allthethings.page.views import page
 from allthethings.dyn.views import dyn
 from allthethings.cli.views import cli
 from allthethings.extensions import mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS, KNOWN_MIRROR_KEYS, KNOWN_MIRROR_DOMAIN
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS, KNOWN_MIRROR_DOMAIN
 
 import allthethings.utils
 
@@ -405,7 +405,7 @@ def extensions(app):
             return resp
 
         if g.known_mirror_mode:
-            account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
+            account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies)  # Don't check, for performance
             if (account_id is None) and (request.path not in ["/account/", "/account", "/account/register", "/account/register/"]):
                 return redirect("/account/", code=302)
 

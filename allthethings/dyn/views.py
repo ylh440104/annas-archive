@@ -61,7 +61,7 @@ def index():
     # if "testing_redirects" not in request.headers['Host']:
     #     return "Simulate server down", 513
 
-    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
+    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies)  # Don't check, for performance
     aa_logged_in = 0 if account_id is None else 1
     return orjson.dumps({"aa_logged_in": aa_logged_in}), {"Content-Type": "text/json; charset=utf-8"}
 
@@ -324,7 +324,7 @@ def downloads_increment(md5_input):
         data_hour_since_epoch = int(time.time() / 3600)
         data_md5 = bytes.fromhex(canonical_md5)
         data_ip = allthethings.utils.canonical_ip_bytes(request.remote_addr)
-        account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
+        account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies)  # Don't check, for performance
         mariapersist_session.connection().execute(
             text("INSERT INTO mariapersist_downloads_hourly_by_ip (ip, hour_since_epoch, count) VALUES (:ip, :hour_since_epoch, 1) ON DUPLICATE KEY UPDATE count = count + 1").bindparams(
                 hour_since_epoch=data_hour_since_epoch, ip=data_ip
@@ -364,7 +364,7 @@ def check_downloaded():
         if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
             return "Non-canonical md5", 404
 
-    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies) # Don't check, for performance
+    account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies)  # Don't check, for performance
     if account_id is None:
         return allthethings.utils.sign_in_first_message(), 403
 
@@ -577,7 +577,6 @@ def md5_report(md5_input):
     canonical_md5 = md5_input.strip().lower()[0:32]
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]):
         return "Non-canonical md5", 404
-
 
     report_type = request.form["type"]
     if report_type not in ["metadata", "download", "broken", "pages", "spam", "other"]:

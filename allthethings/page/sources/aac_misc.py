@@ -3739,51 +3739,99 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
 
         if (zhizhen_class_stripped := (aac_record["metadata"].get("分类号") or "").strip()) != "":  # Classification number
             for zhizhen_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_class_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_class", zhizhen_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_class:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_class",
+                    zhizhen_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_class:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_proc_class_id_stripped := (aac_record["metadata"].get("proc_class_id") or "").strip()) != "":
             for zhizhen_proc_class_id_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_proc_class_id_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_proc_class_id", zhizhen_proc_class_id_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_proc_class_id:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_proc_class_id",
+                    zhizhen_proc_class_id_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_proc_class_id:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_proc_source_name_id_stripped := (aac_record["metadata"].get("proc_source_name_id") or "").strip()) != "":
             for zhizhen_proc_source_name_id_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_proc_source_name_id_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_proc_source_name_id", zhizhen_proc_source_name_id_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_proc_source_name_id:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_proc_source_name_id",
+                    zhizhen_proc_source_name_id_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_proc_source_name_id:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_undergrad_class_stripped := (aac_record["metadata"].get("本科生分类") or "").strip()) != "":  # Undergraduate classification
             for zhizhen_undergrad_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_undergrad_class_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_undergrad_class", zhizhen_undergrad_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_undergrad_class:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_undergrad_class",
+                    zhizhen_undergrad_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_undergrad_class:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_grad_class_stripped := (aac_record["metadata"].get("研究生分类") or "").strip()) != "":  # Graduate classification
             for zhizhen_grad_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_grad_class_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_grad_class", zhizhen_grad_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_grad_class:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_grad_class",
+                    zhizhen_grad_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_grad_class:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_keywords_stripped := (aac_record["metadata"].get("关键词") or "").strip()) != "":  # Keywords
             for zhizhen_keywords_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_keywords_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_keywords", zhizhen_keywords_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_keywords:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_keywords",
+                    zhizhen_keywords_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_keywords:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_forlang_keywords_stripped := (aac_record["metadata"].get("外文关键词") or "").strip()) != "":  # Foreign-language keywords
             for zhizhen_forlang_keywords_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_forlang_keywords_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_forlang_keywords", zhizhen_forlang_keywords_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_forlang_keywords:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_forlang_keywords",
+                    zhizhen_forlang_keywords_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_forlang_keywords:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_country_province_code_stripped := (aac_record["metadata"].get("国省代码") or "").strip()) != "":  # Country/province code
             for zhizhen_country_province_code_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_country_province_code_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_country_province_code", zhizhen_country_province_code_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_country_province_code:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_country_province_code",
+                    zhizhen_country_province_code_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_country_province_code:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_subject_terms_stripped := (aac_record["metadata"].get("主题词") or "").strip()) != "":  # Subject terms
             for zhizhen_subject_terms_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_subject_terms_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_subject_terms", zhizhen_subject_terms_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_subject_terms:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_subject_terms",
+                    zhizhen_subject_terms_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_subject_terms:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_chin_lib_class_stripped := (aac_record["metadata"].get("中图分类号") or "").strip()) != "":  # Chinese Library Classification number
             for zhizhen_chin_lib_class_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_chin_lib_class_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_chin_lib_class", zhizhen_chin_lib_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_chin_lib_class:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_chin_lib_class",
+                    zhizhen_chin_lib_class_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_chin_lib_class:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_major_indexing_stripped := (aac_record["metadata"].get("重要收录") or "").strip()) != "":  # Major indexing
             for zhizhen_major_indexing_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_major_indexing_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_major_indexing", zhizhen_major_indexing_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_major_indexing:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_major_indexing",
+                    zhizhen_major_indexing_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_major_indexing:") - 5].decode(errors="replace"),
+                )
 
         if (zhizhen_basic_category_no_stripped := (aac_record["metadata"].get("basic_category_no") or "").strip()) != "":
             for zhizhen_basic_category_no_stripped_item in ZHIZHEN_SPLIT.split(zhizhen_basic_category_no_stripped):
-                allthethings.utils.add_classification_unified(aac_zhizhen_book_dict["file_unified_data"], "zhizhen_basic_category_no", zhizhen_basic_category_no_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_basic_category_no:") - 5].decode(errors="replace"))
+                allthethings.utils.add_classification_unified(
+                    aac_zhizhen_book_dict["file_unified_data"],
+                    "zhizhen_basic_category_no",
+                    zhizhen_basic_category_no_stripped_item.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("zhizhen_basic_category_no:") - 5].decode(errors="replace"),
+                )
 
         # cat annas_archive_meta__aacid__zhizhen_records__20260215T000000Z--20260215T000000Z.jsonl | jq -r '.metadata["类型"]' | head -1000000 | sort | uniq -c | sort -n
         #   1347 标准 (Standards)

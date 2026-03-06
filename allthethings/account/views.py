@@ -40,7 +40,7 @@ def account_index_page():
                 header_active="account",
                 membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
             )
-        account_id = account['account_id']
+        account_id = account["account_id"]
 
         cursor.execute(
             "SELECT membership_tier, membership_expiration, bonus_downloads, mariapersist_memberships.membership_expiration >= CURDATE() AS active FROM mariapersist_memberships WHERE account_id = %(account_id)s",
@@ -83,7 +83,7 @@ def account_secret_key_page():
         if account is None:
             return ""
 
-        return allthethings.utils.secret_key_from_account_id(account['account_id'])
+        return allthethings.utils.secret_key_from_account_id(account["account_id"])
 
 
 @account.get("/account/downloaded")

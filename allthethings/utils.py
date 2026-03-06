@@ -979,6 +979,7 @@ def usd_currency_rates_cached():
         "ZAR": 18.225286303252407,
     }
 
+
 def check_is_signed_in(cookies, mariapersist_engine):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = get_cursor_ping(mariapersist_session)
@@ -986,6 +987,7 @@ def check_is_signed_in(cookies, mariapersist_engine):
         if account_id is not None:
             return True
         return False
+
 
 def check_is_member(cookies, mariapersist_engine):
     with Session(mariapersist_engine) as mariapersist_session:
@@ -1554,6 +1556,7 @@ def split_columns(rows: list[dict], column_count: list[int]) -> list[tuple]:
         tuples.append(cast(tuple, split_columns_row(row, column_count)))
     return tuples
 
+
 def get_UNCHECKED_account_id(cookies):
     if len(cookies.get(ACCOUNT_COOKIE_NAME, "")) > 0:
         try:
@@ -1564,21 +1567,25 @@ def get_UNCHECKED_account_id(cookies):
         return account_data["a"]
     return None
 
-def get_active_account_by_id(cursor, account_id: str) -> dict | tuple | None:
+
+def get_active_account_by_id(cursor, account_id: str) -> dict | None:
     cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s AND status=0 LIMIT 1", {"account_id": account_id})
     return cursor.fetchone()
 
-def get_active_account_from_cookies(cursor, cookies) -> dict | tuple | None:
+
+def get_active_account_from_cookies(cursor, cookies) -> dict | None:
     account_id = get_UNCHECKED_account_id(cookies)
     if account_id is None:
         return None
     return get_active_account_by_id(cursor, account_id)
 
+
 def get_active_account_id(cursor, cookies):
     account = get_active_account_from_cookies(cursor, cookies)
     if account is None:
         return None
-    return account['account_id']
+    return account["account_id"]
+
 
 def get_active_or_inactive_account_by_id(cursor, account_id: str) -> dict | tuple | None:
     cursor.execute("SELECT * FROM mariapersist_accounts WHERE account_id = %(account_id)s AND status=0 LIMIT 1", {"account_id": account_id})

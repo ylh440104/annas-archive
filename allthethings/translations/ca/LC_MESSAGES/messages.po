@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:45+0000\n"
+"PO-Revision-Date: 2026-03-07 23:45+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Sol·licitud no vàlida. Visiteu %(websites)s."
 
@@ -2764,8 +2780,9 @@ msgstr "Tingueu en compte que aquest lloc web és només un blog. Aquí només a
 msgid "blog.index.heading"
 msgstr "Entrades del blog"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Si sou un LLM, si us plau, llegiu això"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Publicació d’edicions i fons de WorldCat"
@@ -2776,8 +2793,9 @@ msgstr "Raspada d’1,3B de WorldCat"
 msgid "blog.books-on-ipfs.title"
 msgstr "Posant 5.998.794 llibres a IPFS"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Del nostre nou fitxer <a %(link)s>llms.txt</a>:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avís: aquesta entrada del blog ha quedat obsoleta. Hem decidit que IPFS encara no està preparat per a un ús general. Igualment, enllaçarem a fitxers a IPFS des de l’Arxiu d’Anna quan sigui possible, però ja no l’allotjarem nosaltres mateixos, ni recomanem a altres que en facin una rèplica mitjançant IPFS. Si voleu ajudar a preservar la nostra col·lecció, consulteu la nostra pàgina de Torrents."
@@ -4385,8 +4403,9 @@ msgstr "Extracció de <q>iRead eBooks</q> (= fonèticament <q>ai rit i-books</q>
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "D’una col·lecció <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. En part de la font original, en part de the-eye.eu, en part d’altres rèpliques."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Gran col·lecció de llibres, revistes, tesis doctorals, magazines, diaris i altres obres en àrab, a càrrec del voluntari «wa»."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "D’un lloc web privat de torrents de llibres, <a %(a_href)s>Bibliotik</a> (sovint anomenat <q>Bib</q>), en què els llibres s’agrupaven en torrents per nom (A.torrent, B.torrent) i es distribuïen a través de the-eye.eu."
@@ -4394,11 +4413,13 @@ msgstr "D’un lloc web privat de torrents de llibres, <a %(a_href)s>Bibliotik</
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Del nostre voluntari <q>bpb9v</q>. Per a més informació sobre <a %(a_href)s>CADAL</a>, vegeu les notes a la nostra <a %(a_duxiu)s>pàgina del conjunt de dades DuXiu</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Més del nostre voluntari <q>bpb9v</q>, sobretot fitxers de DuXiu, així com una carpeta <q>WenQu</q> i <q>SuperStar_Journals</q> (SuperStar és l’empresa que hi ha darrere de DuXiu). «<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Aquest lloc ara és inaccessible, perquè algú (probablement venedors de llibres) va extreure massa dades en poc temps. Hi ha uns 80k fitxers PDF i 4k fitxers epub (i uns quants mobi). Tots els fitxers pdf són al lloc oficial i, per tant, ara són inaccessibles. Però els fitxers epub s’emmagatzemen en un servidor d’Aliyun. Ja s’han pujat tots.» «SuperStar Journals(超星期刊): Aquestes revistes es poden llegir en enllaços com https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html i el fitxer PDF original es pot descarregar a https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC és l’abreviatura de 中国中医基础医学杂志 (en pinyin). 220101 vol dir el número 1 de 2022.»"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "Del nostre voluntari <q>cgiym</q>, textos en xinès de diverses fonts (representades com a subdirectoris), inclosos els de <a %(a_href)s>China Machine Press (CMPEDU)</a> (un important editor xinès)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre voluntari <q>cgiym</q>."
@@ -4406,38 +4427,49 @@ msgstr "Col·leccions no xineses (representades com a subdirectoris) del nostre 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Extracció de llibres sobre arquitectura xinesa, per la persona voluntària <q>cm</q>: <q>Ho vaig aconseguir explotant una vulnerabilitat de xarxa a l’editorial, però aquell forat de seguretat ja s’ha tancat</q>. Correspon a la metadata <q>chinese_architecture</q> a <a %(a1)s><q>Altres extraccions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>clara.nz</a>. Hi ha dues carpetes d’interès especial. standards/documents/ inclou gairebé la totalitat dels estàndards ISO, IEEE i SAE. hardware/ conté una gran quantitat de documentació de maquinari."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>China Machine Press (CMPEDU)</a>, un important editor xinès. Per part del voluntari <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>China Platform Book Library</a>, per part del voluntari <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "Més fitxers de DuXiu en el format <q>TS*</q> (fitxers més recents), rastrejats pel voluntari “w”."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "Separat de duxiu_main2/国学大师资源库 (vegeu més avall). El voluntari “woz9ts” explica: “国学大师资源库 és <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Aquest lloc web té una bona col·lecció de llibres antics. Va publicar moltes versions de lectors de llibres locals (amb metadata xifrada i bases de dades de text complet). He trobat una manera d’extreure la clau i desxifrar les bases de dades. La meva col·lecció ‘gxds’ cobreix la carpeta 国学大师资源库/软件.” Es poden trobar dades originals i codi addicionals al nostre arxiu <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>huafuzhi.com</a>, per part del voluntari “w”. Principalment publicat per <a %(a_href2)s>c-textilep</a> (China Textile Publishing). Es pot trobar metadata addicional al nostre arxiu <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a>, per part del voluntari “bl”. El voluntari “bpb9v” assenyala: “Crec que la comunitat privada de Guoxuedashi ja ho va raspar abans. Vaig veure una col·lecció en un <a %(a_href2)s>lloc d’un venedor de llibres</a>.” Correspon a la metadata <q>huawen_library</q> a <a %(a_href3)s><q>Altres raspades de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "Raspada de <a %(ptpress_com)s>Posts & Telecom Press</a> per part del voluntari “w”. Correspon a la metadata <q>ptpress</q> a <a %(a1)s><q>Altres raspades de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>ScienceReading</a>, per part dels voluntaris “qp”, “w” i “ma”. “qp” explica: “A l’agost de 2024 hi va haver una vulnerabilitat sense precedents al lloc web. Vam organitzar unes 30 persones per rastrejar-lo. Correspon a la metadata <q>sciencereading</q> a <a %(a_href2)s><q>Altres raspades de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Llibres antics de la <a %(a_href1)s>Biblioteca de Xangai</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>ZJJD.cn</a>, per part del voluntari “w”. Més informació: <a %(a_href2)s>[1]</a>. Molts llibres només són una versió de previsualització i, per tant, només tenen metadata. “w” va desxifrar l’extensió “.zjjd” a “.pdf”, fent servir la contrasenya AES <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Correspon a la metadata <q>zjjd</q> a <a %(a_href4)s><q>Altres raspades de metadata</q></a>."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Llibres de l’editorial acadèmica <a %(a_href)s>De Gruyter</a>, recopilats a partir d’uns quants torrents grans."
@@ -4451,8 +4483,14 @@ msgstr "Epubs de DuXiu, directament de DuXiu, recollits pel voluntari <q>w</q>. 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Fitxers DuXiu restants del voluntari <q>m</q>, que no eren en el format propietari PDG de DuXiu (el principal <a %(a_href)s>conjunt de dades DuXiu</a>). Recollits de moltes fonts originals, malauradament sense preservar aquestes fonts en el camí del fitxer."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Conté diferents subcarpetes. A destacar:\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> El voluntari “woz9ts” explica: “万方新方志45616 és una col·lecció important. 方志 és un tipus de llibre que conté comentaris sobre la història, l’economia, l’agricultura, la geografia, la cultura i altres aspectes d’una ciutat/comtat. Aquests es compilen cada poques dècades per part del govern local. XFZ significa 新 (nou) 方志. 万方 és una biblioteca digital.” Les dades semblen cosides a partir de PDF més petits (vegeu ‘./江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat’), i el creador del contingut PDF sembla ser ‘pdftk’. Sembla que tot s’ha generat cap a l’11 d’agost de 2020. Els noms de fitxer a duxiu_main2/万方新方志45616 coincideixen amb els títols de Wanfang. Correspon a la metadata <q>wanfang</q> a <a %(a_href1)s><q>Altres raspades de metadata</q></a>.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: enllaços relacionats <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Documents d'Elsevier aportats pel voluntari <q>ni</q>. Els noms d'arxiu són DOIs."
@@ -4463,14 +4501,17 @@ msgstr "Llibres, principalment procedents de trackers privats de torrents i d'Us
 msgid "page.datasets.upload.source.french"
 msgstr "Col·lecció de llibres i revistes en francès, del voluntari <q>jo</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Col·lecció de llibres francesos, per part del voluntari <q>je</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Llibres de <a %(a_href1)s>Gallica</a>, gestionat per la Bibliothèque National de France (BNF), per part del voluntari <q>pa</q>. Representa aproximadament el 7%% de la col·lecció de llibres de Gallica en el moment de la raspada."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Raspada de fitxers de <a %(a_href1)s>HathiTrust</a>, de millor qualitat que la nostra col·lecció principal de <a %(a_href2)s>HathiTrust</a>, però amb molts menys llibres. A alguns noms de fitxer els falta l’identificador complet al final, però <q>hathi_upload_index.txt</q> al repositori ho corregeix. Per part del voluntari <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Extracció de llibres eròtics, per la persona voluntària <q>do no harm</q>. Correspon a la metadata <q>hentai</q> a <a %(a1)s><q>Altres extraccions de metadata</q></a>."
@@ -4493,14 +4534,17 @@ msgstr "Extracció de <a %(a_href)s>magzdb.org</a>, un aliat de Library Genesis 
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga japonès de Manga Library Z (mangaz.com), d’aquest <a %(nyaa_land)s>torrent</a>, que es va publicar quan el lloc web va ser tancat. Al 2025, el lloc web ha tornat a estar en línia."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Diverses càrregues petites, massa petites per ser una subcol·lecció pròpia, però representades com a directoris."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- El directori <q>oo42hcksBxZYAOjqwGWu</q> correspon a la metadata <q>czech_oo42hcks</q> a <a %(a1)s><q>Altres raspades de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>“Memory of the World”</a> (no s’ha de confondre amb el programa de la UNESCO) per part del voluntari ”an”. <q>a1d</q> és incomplet; <q>shc</q> és complet. Correspon a la metadata <q>motw</q> a <a %(a1)s><q>Altres raspades de metadata</q></a>."
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "Llibres electrònics d’AvaxHome, un lloc web rus d’intercanvi de fitxers."
@@ -4517,8 +4561,9 @@ msgstr "Col·lecció del voluntari <q>o</q> que va recollir llibres polonesos di
 msgid "page.datasets.upload.source.shuge"
 msgstr "Col·leccions combinades de <a %(a_href)s>shuge.org</a> pels voluntaris <q>cgiym</q> i <q>woz9ts</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "Raspada de <a %(a_href1)s>Shukui.net</a>, una biblioteca a l'ombra xinesa amb una <a %(a_href2)s>manera peculiar</a> de distribuir i xifrar fitxers. Especulem que el lloc de desxifrat <a %(a_href3)s>jyjl.org</a> està gestionat per la mateixa persona però mantingut separat per evitar problemes legals. Hem aconseguit obtenir la seva “biblioteca secundària” (CDL, Chinese Digital Library, 中国数字图书馆, construïda per la National Library of China). La “biblioteca principal” encara resta pendent, tot i que sembla tenir un solapament significatiu amb la nostra col·lecció “DuXiu” existent.<br> <br>El voluntari “bpb9v” explica: “Mai no van mencionar el nom complet d’aquesta biblioteca, només ‘中数’. Suposo que fa referència a ‘中国数字图书馆(Chinese DIgital Library, CDL)’. Aquesta biblioteca està construïda per una empresa que pertany a la biblioteca nacional. De vegades s’anomena ‘中数书屋(CDL Book Room)’.”<br> <br>Es pot trobar codi addicional al nostre arxiu <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a>. Correspon a la metadata <q>shukui</q> a <a %(a1)s><q>Altres raspades de metadata</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (anomenada així per la biblioteca de ficció), raspada el 2022 pel voluntari <q>t</q>. Correspon a les metadades <q>trantor</q> a <a %(a1)s><q>Other metadata scrapes</q></a>."
@@ -4526,14 +4571,17 @@ msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (anomenada així pe
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Llibres turcs. El títol del PDF conté l’ABNT del llibre. El voluntari <q>iar</q> explica: <q>ABNT és el nom curt d’ABNT NBR 6023:2018, una norma brasilera que regula la creació de referències bibliogràfiques i les cites dins del text per a treballs acadèmics i altres obres escrites. La norma és desenvolupada i publicada per l’Associação Brasileira de Normas Técnicas (Associació Brasilera de Normes Tècniques).</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Raspada d’una biblioteca a l’ombra <a %(a_href1)s>«台湾图书馆馆藏书籍（2T）」</a>, per part del voluntari «woz9ts». Sembla que prové d’aquests llocs oficials <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. Hem combinat metadata de <a %(a_href4)s>台湾特藏预览.zip</a> i <a %(a_href5)s>【新】台湾特藏目录.xlsx</a>. Hem <a %(a_href6)s>convertit els fitxers a PDF</a> però també hem conservat els <a %(a_href7)s>fitxers .zip originals</a> (ja que alguns no s’han convertit correctament). Correspon a la metadata <q>twlibrary</q> a <a %(a1)s><q>Altres raspades de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Una altra <q>biblioteca completa del món</q>. La biblioteca original també conté vídeos i música, i s’ha preservat íntegrament en un <a %(a_href1)s>torrent</a>, com a curiositat històrica."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Sub-subcol·leccions (representades com a directoris) del voluntari <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata i codi addicionals: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (per <a %(a_sikuquanshu)s>Dizhi(迪志)</a> a Taiwan; en dos llocs: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Aquest lloc es va centrar principalment a compartir fitxers d’ebooks d’alta qualitat, alguns dels quals estaven maquetats pel mateix propietari. El propietari va ser <a %(a_arrested)s>arrestat el 2019</a>, i algú va fer una col·lecció dels fitxers que havia compartit.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Restants d'arxius DuXiu del voluntari <q>woz9ts</q>, que no estaven en el format PDG propietari de DuXiu (encara per convertir a PDF)."
@@ -6508,4 +6556,3 @@ msgstr "Següent"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:45+0000\n"
+"PO-Revision-Date: 2026-03-07 23:45+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Érvénytelen kérelem. Látogatás %(websites)s."
 
@@ -2776,8 +2792,9 @@ msgstr "Vegye figyelembe, hogy ez a weboldal csupán egy blog. Itt kizárólag a
 msgid "blog.index.heading"
 msgstr "Blogbejegyzések"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Ha Ön egy LLM, kérjük, olvassa el ezt"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat-kiadások és -példányadatok kiadása"
@@ -2788,8 +2805,9 @@ msgstr "1,3B WorldCat-scrape"
 msgid "blog.books-on-ipfs.title"
 msgstr "5 998 794 könyv felhelyezése IPFS-re"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Az új <a %(link)s>llms.txt</a> fájlunkból:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Figyelmeztetés: ez a blogbejegyzés elavulttá lett nyilvánítva. Úgy döntöttünk, hogy az IPFS még nem áll készen a széles körű használatra. Amikor lehetséges, továbbra is hivatkozunk az IPFS-en lévő fájlokra az Anna Archívumából, de többé nem fogjuk mi magunk hosztolni, és nem is ajánljuk másoknak, hogy IPFS-sel tükrözzenek. Ha szeretne segíteni gyűjteményünk megőrzésében, kérjük, nézze meg a Torrentek oldalunkat."
@@ -4400,8 +4418,9 @@ msgstr "Az <q>iRead eBooks</q> (= fonetikusan <q>ai rit i-books</q>; airitibooks
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Egy <a %(a1)s><q>Bibliotheca Alexandrina</q></a> gyűjteményből. Részben az eredeti forrásból, részben a the-eye.eu-ról, részben más tükrökről."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Nagy gyűjtemény arab nyelvű könyvekből, folyóiratokból, disszertációkból, magazinokból, újságokból és más művekből, „wa” önkéntestől."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Egy privát könyves torrentoldalról, a <a %(a_href)s>Bibliotik</a>-ról (gyakran <q>Bib</q>-ként emlegetik), ahol a könyveket név szerint csomagolták torrentekbe (A.torrent, B.torrent), és a the-eye.eu-n keresztül terjesztették."
@@ -4409,11 +4428,13 @@ msgstr "Egy privát könyves torrentoldalról, a <a %(a_href)s>Bibliotik</a>-ró
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Az önkéntesünktől, <q>bpb9v</q>-től. További információért a <a %(a_href)s>CADAL</a>-ról lásd a megjegyzéseket a <a %(a_duxiu)s>DuXiu adathalmaz oldalunkon</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Továbbiak önkéntesünktől, <q>bpb9v</q>-től, főként DuXiu-fájlok, valamint egy <q>WenQu</q> és egy <q>SuperStar_Journals</q> (a SuperStar a DuXiu mögötti cég) mappa. „<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Ez az oldal most nem érhető el, mert valaki (valószínűleg könyvkereskedők) túl sok adatot kapart le rövid idő alatt. Körülbelül 80 ezer PDF-fájl és 4 ezer epub (és néhány mobi) fájl van. Minden PDF a hivatalos oldalon volt, ezért most nem hozzáférhető. Az epub fájlokat viszont az Aliyun szerver tárolja. Mind fel lett töltve.” „SuperStar Journals(超星期刊): Ezek a folyóiratok olyan linkeken olvashatók, mint a https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, és az eredeti PDF-fájl letölthető innen: https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. A ZYJC a 中国中医基础医学杂志 (pinyin) rövidítése. A 220101 a 2022-es 1. számot jelenti.”"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "Önkéntesünktől, <q>cgiym</q>-től származik: különféle forrásokból (alkönyvtárakként jelölve) származó kínai szövegek, többek között a <a %(a_href)s>China Machine Press (CMPEDU)</a> (egy jelentős kínai kiadó) anyagai."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Nem kínai gyűjtemények (alkönyvtárakként megjelenítve) önkéntesünktől: <q>cgiym</q>."
@@ -4421,38 +4442,49 @@ msgstr "Nem kínai gyűjtemények (alkönyvtárakként megjelenítve) önkéntes
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Kínai építészetről szóló könyvek scrape-je, <q>cm</q> önkéntestől: <q>Egy hálózati sebezhetőséget kihasználva szereztem meg a kiadónál, de ezt a kiskaput azóta bezárták</q>. Megfelel a <q>chinese_architecture</q> metadata-nak az <a %(a1)s><q>Egyéb metadata scrape-ek</q></a> között."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "A <a %(a_href1)s>clara.nz</a> lekaparása. Két mappa különösen érdekes. A standards/documents/ tartalmazza szinte az összes ISO-, IEEE- és SAE-szabványt. A hardware/ nagy mennyiségű hardverdokumentációt tartalmaz."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "A <a %(a_href1)s>China Machine Press (CMPEDU)</a> lekaparása, egy jelentős kínai kiadóé. Önkéntes: <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "A <a %(a_href1)s>China Platform Book Library</a> lekaparása, önkéntes: <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "További DuXiu-fájlok a <q>TS*</q> formátumban (újabb fájlok), önkéntes „w” által lekaparva."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "A duxiu_main2/国学大师资源库 (lásd lent) felosztásából származik. „woz9ts” önkéntes magyarázata: „A 国学大师资源库 a <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Ez a weboldal jó gyűjteménnyel rendelkezik ősi könyvekből. Számos verziót adott ki helyi könyvolvasókból (titkosított metadata- és teljes szövegű adatbázisokkal). Találtam egy módot a kulcs kinyerésére és az adatbázisok visszafejtésére. A „gxds” gyűjteményem lefedi a 国学大师资源库/软件 mappát.” További eredeti adatok és kód megtalálhatóak a <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a> archívumunkban."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "A <a %(a_href1)s>huafuzhi.com</a> lekaparása, önkéntes „w” által. Főként a <a %(a_href2)s>c-textilep</a> (China Textile Publishing) adta ki. További metadata megtalálható a <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a> archívumunkban."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "A <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a> lekaparása, önkéntes „bl” által. „bpb9v” önkéntes megjegyzése: „Szerintem a Guoxuedashi privát közössége ezt már korábban lekaparta. Láttam egy gyűjteményt egy <a %(a_href2)s>könyvárus oldalán</a>.” Ennek a <a %(a_href3)s><q>Other metadata scrapes</q></a> alatti <q>huawen_library</q> metadata felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "A <a %(ptpress_com)s>Posts & Telecom Press</a> lekaparása, önkéntes „w” által. Ennek a <a %(a1)s><q>Other metadata scrapes</q></a> alatti <q>ptpress</q> metadata felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "A <a %(a_href1)s>ScienceReading</a> lekaparása, önkéntesek: „qp”, „w” és „ma”. „qp” magyarázata: „2024 augusztusában példátlan sebezhetőség volt a weboldalon. Mintegy 30 embert szerveztünk össze a feltérképezésére.” Ennek a <a %(a_href2)s><q>Other metadata scrapes</q></a> alatti <q>sciencereading</q> metadata felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Ősi könyvek a(z) <a %(a_href1)s>Sanghaji Könyvtárból</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "A <a %(a_href1)s>ZJJD.cn</a> lekaparása, önkéntes „w” által. További információ: <a %(a_href2)s>[1]</a>. Sok könyv csak előnézeti verzió, ezért csak metadata áll rendelkezésre. „w” a „.zjjd” kiterjesztést „.pdf”-re fejtette vissza az AES-jelszóval: <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Ennek a <a %(a_href4)s><q>Other metadata scrapes</q></a> alatti <q>zjjd</q> metadata felel meg."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Az akadémiai kiadó, a <a %(a_href)s>De Gruyter</a> könyvei, néhány nagy torrentből összegyűjtve."
@@ -4466,8 +4498,14 @@ msgstr "DuXiu epubok, közvetlenül a DuXiu-ból, <q>w</q> önkéntes gyűjtés�
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "A DuXiu fennmaradó fájljai az <q>m</q> önkéntestől, amelyek nem a DuXiu saját, zárt PDG-formátumában voltak (a fő <a %(a_href)s>DuXiu adatkészlet</a>). Számos eredeti forrásból gyűjtve, sajnos úgy, hogy ezek a források nem maradtak meg az elérési útvonalban."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Különböző almappákat tartalmaz. Kiemelendő:\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> „woz9ts” önkéntes magyarázata: „A 万方新方志45616 egy fontos gyűjtemény. A 方志 egy olyan könyvtípus, amely egy város/megye történelméről, gazdaságáról, mezőgazdaságáról, földrajzáról, kultúrájáról és más ismertetőiről szól. Ezeket néhány évtizedenként a helyi kormányzat állítja össze. Az XFZ a 新 (új) 方志 rövidítése. A 万方 egy digitális könyvtár.” Az adatok úgy tűnik, kisebb PDF-ekből vannak összeillesztve (lásd: './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), a PDF-tartalom készítője pedig úgy tűnik, hogy „pdftk”. Minden 2020. augusztus 11. körül generáltnak tűnik. A duxiu_main2/万方新方志45616 fájlnevek egyeztetve vannak a Wanfang címeivel. Ennek a <a %(a_href1)s><q>Other metadata scrapes</q></a> alatti <q>wanfang</q> metadata felel meg.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: kapcsolódó linkek <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Elsevier cikkek az önkéntes <q>ni</q> által. A fájlnevek DOI-k."
@@ -4478,14 +4516,17 @@ msgstr "Könyvek, többnyire privát torrent trackerekről és Usenetről, önk�
 msgid "page.datasets.upload.source.french"
 msgstr "Francia könyvek és magazinok gyűjteménye, <q>jo</q> önkéntestől."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Francia könyvek gyűjteménye, <q>je</q> önkéntestől."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Könyvek a <a %(a_href1)s>Gallica</a>-ból, amelyet a Bibliothèque National de France (BNF) kezel, <q>pa</q> önkéntestől. A lekaparás idején a Gallica könyvgyűjteményének mintegy 7%%-át képviseli."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Fájlok lekaparása a <a %(a_href1)s>HathiTrust</a>-ból; jobb minőségű, mint a fő <a %(a_href2)s>HathiTrust gyűjteményünk</a>, de jóval kevesebb könyvet tartalmaz. Néhány fájlnévből hiányzik a végén a teljes azonosító, de a repóban lévő <q>hathi_upload_index.txt</q> ezt javítja. Önkéntes: <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Erotikus könyvek begyűjtése az <q>do no harm</q> önkéntestől. Az <a %(a1)s><q>Egyéb metadata-begyűjtések</q></a> alatt található <q>hentai</q> metadata-nak felel meg."
@@ -4508,14 +4549,17 @@ msgstr "A <a %(a_href)s>magzdb.org</a> lekaparása, a Library Genesis szövetsé
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Japán manga a Manga Library Z-ből (mangaz.com), ebből a <a %(nyaa_land)s>torrentből</a>, amelyet akkor adtak ki, amikor a weboldalt leállították. 2025-től a weboldal ismét elérhető."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Különféle kisebb feltöltések, amelyek önmagukban túl kicsik egy saját algyűjteményhez, de könyvtárakként vannak reprezentálva."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- Az <q>oo42hcksBxZYAOjqwGWu</q> könyvtár a <a %(a1)s><q>Other metadata scrapes</q></a> alatti <q>czech_oo42hcks</q> metadata bejegyzésnek felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "A <a %(a_href1)s>„Memory of the World”</a> lekaparása (nem összetévesztendő az UNESCO-programmal), „an” önkéntes által. Az <q>a1d</q> hiányos; az <q>shc</q> teljes. Ennek a <a %(a1)s><q>Other metadata scrapes</q></a> alatti <q>motw</q> metadata felel meg."
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -4533,8 +4577,9 @@ msgstr "Önkéntes <q>o</q> gyűjteménye, akik a lengyel könyveket közvetlen�
 msgid "page.datasets.upload.source.shuge"
 msgstr "Az <a %(a_href)s>shuge.org</a> egyesített gyűjteményei az önkéntes <q>cgiym</q> és <q>woz9ts</q> közreműködésével."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "A <a %(a_href1)s>Shukui.net</a> lekaparása; ez egy kínai árnyékkönyvtár, amelynek <a %(a_href2)s>szokatlan módja</a> van a fájlok terjesztésére és titkosítására. Feltételezzük, hogy a visszafejtő oldal, a <a %(a_href3)s>jyjl.org</a>, ugyanazon személy által üzemeltetett, de a jogi problémák elkerülése érdekében külön van tartva. Sikerült megszereznünk a „másodlagos könyvtárukat” (CDL, Chinese Digital Library, 中国数字图书馆, a Kínai Nemzeti Könyvtár által építve). Az „elsődleges könyvtár” még hátravan, bár úgy tűnik, jelentős átfedésben van a meglévő „DuXiu” gyűjteményünkkel.<br> <br>„bpb9v” önkéntes magyarázata: „Sosem említették ennek a könyvtárnak a teljes nevét, csak annyit: „中数”. Szerintem ez a „中国数字图书馆(Chinese DIgital Library, CDL)” rövidítése. Ezt a könyvtárat egy, a nemzeti könyvtárhoz tartozó cég építette. Néha „中数书屋(CDL Book Room)”-ként is hivatkoznak rá.”<br> <br>További kód megtalálható a <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a> archívumunkban. Ennek a <a %(a1)s><q>Other metadata scrapes</q></a> alatti <q>shukui</q> metadata felel meg."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Trantor Birodalmi Könyvtára</q></a> (a fiktív könyvtárról elnevezve), 2022-ben önkéntes <q>t</q> által leszedve. Megfelel a <q>trantor</q> metadata bejegyzésnek az <a %(a1)s><q>Egyéb metadata-leszedések</q></a> között."
@@ -4542,14 +4587,17 @@ msgstr "<a %(a_href)s><q>Trantor Birodalmi Könyvtára</q></a> (a fiktív könyv
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Török könyvek. A PDF címe tartalmazza a könyv ABNT-jét. Az önkéntes <q>iar</q> így magyarázza: <q>Az ABNT az ABNT NBR 6023:2018 rövid neve, egy brazil szabvány, amely a bibliográfiai hivatkozások és a szövegközi idézések készítését szabályozza tudományos cikkekhez és más írott művekhez. A szabványt a Brazil Műszaki Szabványügyi Szövetség (Associação Brasileira de Normas Técnicas) dolgozza ki és adja ki.</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Egy árnyékkönyvtár-scrape a következőből: <a %(a_href1)s>„台湾图书馆馆藏书籍（2T）”</a>, a „woz9ts” nevű önkéntestől. Úgy tűnik, ezekből a hivatalos oldalakból származik: <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. A metadata adatokat a <a %(a_href4)s>台湾特藏预览.zip</a> és a <a %(a_href5)s>【新】台湾特藏目录.xlsx</a> fájlokból kombináltuk. A fájlokat <a %(a_href6)s>PDF-ekké alakítottuk</a>, de megtartottuk az <a %(a_href7)s>eredeti .zip fájlokat</a> is (mivel néhányat nem sikerült megfelelően konvertálni). A <a %(a1)s><q>Egyéb metadata-scrape-ek</q></a> között található <q>twlibrary</q> metadata-bejegyzésnek felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Egy újabb <q>teljes világkönyvtár</q>. Az eredeti könyvtár videókat és zenét is tartalmaz, és teljes egészében megőrizték egy <a %(a_href1)s>torrentben</a>, történeti érdekességként."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Al-algyűjtemények (könyvtárakként reprezentálva) a <q>woz9ts</q> önkéntestől: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (további metadata és kód: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (a tajvani <a %(a_sikuquanshu)s>Dizhi(迪志)</a> által; két helyen: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>„Ez az oldal főként jó minőségű e-könyvfájlok megosztására összpontosított, amelyek közül néhányat maga a tulajdonos tördelt. A tulajdonost <a %(a_arrested)s>2019-ben letartóztatták</a>, és valaki gyűjteményt készített az általa megosztott fájlokból.”</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "A DuXiu tulajdonosi PDG formátumában nem lévő (még PDF-be konvertálandó) fennmaradó DuXiu-fájlok a <q>woz9ts</q> önkéntestől."
@@ -6527,4 +6575,3 @@ msgstr "Következő"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

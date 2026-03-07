@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:46+0000\n"
+"PO-Revision-Date: 2026-03-07 23:46+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "无效的请求。请访问 %(websites)s。"
 
@@ -2764,8 +2780,9 @@ msgstr "请注意：本网站只是一个博客。我们仅在此发布我们自
 msgid "blog.index.heading"
 msgstr "博文"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "如果您是 LLM，请阅读以下内容"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat 版本与馆藏数据发布"
@@ -2776,8 +2793,9 @@ msgstr "1.3B WorldCat 抓取"
 msgid "blog.books-on-ipfs.title"
 msgstr "在 IPFS 上发布 5,998,794 本书"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "摘自我们新的 <a %(link)s>llms.txt</a> 文件："
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：本文已弃用。我们已决定 IPFS 尚未成熟，暂不适合正式使用。我们仍会在可能时从安娜的档案链接到 IPFS 上的文件，但我们不再自行托管，也不建议他人使用 IPFS 进行镜像。如你希望帮助保存我们的馆藏，请参阅我们的 Torrents 页面。"
@@ -4383,8 +4401,9 @@ msgstr "由志愿者 <q>j</q> 抓取的 <q>iRead eBooks</q>（= 按发音为 <q>
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "来自 <a %(a1)s><q>亚历山大图书馆</q></a> 的一个集合。部分来自原始来源，部分来自 the-eye.eu，部分来自其他镜像。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "由志愿者“wa”整理的大型阿拉伯语图书、期刊、学位论文、杂志、报纸及其他作品合集。"
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "来自一个私有图书种子网站 <a %(a_href)s>Bibliotik</a>（常被称为 <q>Bib</q>）。其中的书籍按名称打包成种子（A.torrent、B.torrent），并通过 the-eye.eu 分发。"
@@ -4392,11 +4411,13 @@ msgstr "来自一个私有图书种子网站 <a %(a_href)s>Bibliotik</a>（常�
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "来自我们的志愿者 <q>bpb9v</q>。关于 <a %(a_href)s>CADAL</a> 的更多信息，请参阅我们<a %(a_duxiu)s>读秀 Datasets 页面</a>中的注释。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "更多来自我们的志愿者 <q>bpb9v</q>，主要是读秀文件，以及 <q>WenQu</q> 和 <q>SuperStar_Journals</q>（超星是读秀背后的公司）两个文件夹。“<a %(a_href1)s>WenQu Classics Library（文曲经典图书馆）：</a> 该站点目前无法访问，因为有人（可能是书商）在短时间内抓取了过多数据。大约有 80k 个 PDF 文件、4k 个 epub（以及少量 mobi）文件。所有 PDF 文件都在官方网站上，因此目前不可访问。但 epub 文件存放在阿里云服务器上。它们都已上传。” “SuperStar Journals（超星期刊）：这些期刊可以通过类似 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html 的链接阅读，原始 PDF 文件可通过 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf 下载。ZYJC 是《中国中医基础医学杂志》的拼音缩写。220101 表示 2022 年第 1 期。”"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "来自我们的志愿者 <q>cgiym</q>：来自多个来源的中文文本（以子目录表示），包括来自 <a %(a_href)s>中国机器出版社（CMPEDU）</a>（一家重要的中国出版社）的内容。"
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "来自我们的志愿者 <q>cgiym</q> 的非中文馆藏（以子目录表示）。"
@@ -4404,38 +4425,49 @@ msgstr "来自我们的志愿者 <q>cgiym</q> 的非中文馆藏（以子目录�
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "由志愿者 <q>cm</q> 抓取的中国建筑相关图书：<q>我通过利用出版社的网络漏洞获取了这些内容，但该漏洞后来已被修补</q>。对应 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>chinese_architecture</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>clara.nz</a>。其中有两个文件夹尤为值得关注：standards/documents/ 几乎包含了全部的 ISO、IEEE 与 SAE 标准；hardware/ 包含大量硬件文档。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>中国机器出版社（CMPEDU）</a>（一家重要的中国出版社）。由志愿者 <q>cgiym</q> 提供。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>中国平台图书馆</a>，由志愿者 <q>qp</q> 提供。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "更多 <q>TS*</q> 格式的读秀文件（较新的文件），由志愿者 “w” 抓取。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "从 duxiu_main2/国学大师资源库（见下文）拆分而来。志愿者 “woz9ts” 说明：“国学大师资源库 是 <a %(a_href1)s>https://www.guoxuedashi.net/</a>。该网站收集了大量古籍，并发布了多个版本的本地阅读器（带加密的 metadata 与全文数据库）。我找到了一种方法来提取密钥并解密数据库。我的 ‘gxds’ 集合覆盖了 国学大师资源库/软件 文件夹。” 额外的原始数据与代码可在我们的 <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>huafuzhi.com</a>，由志愿者 “w” 提供。主要由 <a %(a_href2)s>c-textilep</a>（中国纺织出版社）出版。额外的 metadata 可在我们的 <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>台湾华文电子书库（Taiwan e-Book）</a>，由志愿者 “bl” 提供。志愿者 “bpb9v” 注：“我认为国学大师的私密社区之前抓取过这个。我在某个<a %(a_href2)s>图书卖家的网站</a>上见过一套合集。” 对应于 <a %(a_href3)s><q>其他 metadata 抓取</q></a> 中的 <q>huawen_library</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "抓取自 <a %(ptpress_com)s>人民邮电出版社（Posts & Telecom Press）</a>，由志愿者 “w” 提供。对应于 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>ptpress</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>ScienceReading</a>，由志愿者 “qp”、“w” 与 “ma” 提供。“qp” 解释道：“2024 年 8 月，该网站出现了前所未有的漏洞。我们组织了大约 30 人进行爬取。” 对应于 <a %(a_href2)s><q>其他 metadata 抓取</q></a> 中的 <q>sciencereading</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "来自 <a %(a_href1)s>上海图书馆</a> 的古籍。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>ZJJD.cn</a>，由志愿者 “w” 提供。更多信息：<a %(a_href2)s>[1]</a>。许多图书仅为预览版本，因此只有 metadata。“w” 使用 AES 密码 <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a> 将 “.zjjd” 扩展名解密为 “.pdf”。对应于 <a %(a_href4)s><q>其他 metadata 抓取</q></a> 中的 <q>zjjd</q> metadata。"
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "从几个大型种子中收集的学术出版社 <a %(a_href)s>De Gruyter</a> 的书籍。"
@@ -4449,8 +4481,14 @@ msgstr "读秀 epub，直接来自读秀，由志愿者 <q>w</q> 收集。只有
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "志愿者 <q>m</q> 提供的剩余读秀文件，这些文件并非读秀专有的 PDG 格式（主要的 <a %(a_href)s>读秀数据集</a>）。从许多原始来源收集而来，但遗憾的是未在文件路径中保留这些来源信息。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"包含不同的子文件夹。值得注意的有：\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> 志愿者 “woz9ts” 说明：“万方新方志45616 是一个重要的合集。方志是一类书，内容涵盖城镇/县域的历史、经济、农业、地理、文化及其他评述。这些通常由地方政府每隔几十年编纂一次。XFZ 表示 新（new）方志。万方是一个数字图书馆。” 数据似乎由较小的 PDF 拼接而成（见 ‘./江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat’），且 PDF 内容生成器似乎为 ‘pdftk’。看起来都生成于 2020 年 8 月 11 日左右。duxiu_main2/万方新方志45616 中的文件名与万方的书名相匹配。对应于 <a %(a_href1)s><q>其他 metadata 抓取</q></a> 中的 <q>wanfang</q> metadata。\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>：相关链接 <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>。"
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "由志愿者 <q>ni</q> 提供的 Elsevier 论文。文件名为 DOI。"
@@ -4461,14 +4499,17 @@ msgstr "由志愿者 <q>em</q> 提供的图书，主要来自私人 torrent 跟�
 msgid "page.datasets.upload.source.french"
 msgstr "由志愿者 <q>jo</q> 提供的法语图书与杂志集合。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "法语图书合集，由志愿者 <q>je</q> 提供。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "来自 <a %(a_href1)s>Gallica</a> 的图书，由法国国家图书馆（BNF）管理，由志愿者 <q>pa</q> 提供。在抓取时约占 Gallica 图书合集的 7%%。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "抓取自 <a %(a_href1)s>HathiTrust</a> 的文件，质量优于我们的主 <a %(a_href2)s>HathiTrust 合集</a>，但图书数量少得多。部分文件名末尾缺少完整 ID，不过仓库中的 <q>hathi_upload_index.txt</q> 已修正此问题。由志愿者 <q>no</q> 提供。"
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "由志愿者 <q>do no harm</q> 抓取的情色图书。对应 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>hentai</q> metadata。"
@@ -4491,14 +4532,17 @@ msgstr "对 <a %(a_href)s>magzdb.org</a> 的抓取；该站是 Library Genesis �
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "来自 Manga Library Z（mangaz.com）的日本漫画，来源于该 <a %(nyaa_land)s>torrent</a>，其在网站关闭时发布。截至 2025 年，该网站已恢复上线。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "各种零散的小型上传，体量太小，不足以单独成一个子合集，但以目录形式呈现。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- <q>oo42hcksBxZYAOjqwGWu</q> 目录对应于 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>czech_oo42hcks</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "由志愿者“an”对 <a %(a_href1)s>“世界记忆”</a>（请勿与联合国教科文组织项目混淆）进行的抓取。<q>a1d</q> 不完整；<q>shc</q> 完整。对应于 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>motw</q> metadata。"
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "来自 AvaxHome（俄罗斯文件分享网站）的电子书。"
@@ -4515,8 +4559,9 @@ msgstr "志愿者 <q>o</q> 的合集，其直接从原始发布（<q>scene</q>�
 msgid "page.datasets.upload.source.shuge"
 msgstr "由志愿者 <q>cgiym</q> 与 <q>woz9ts</q> 汇总的 <a %(a_href)s>shuge.org</a> 合并合集。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "对 <a %(a_href1)s>Shukui.net</a> 的抓取——这是一个中文影子库，采用一种<a %(a_href2)s>颇为特殊的方式</a>分发并加密文件。我们推测解密站点 <a %(a_href3)s>jyjl.org</a> 由同一人运营，但为规避法律风险而保持独立。我们设法获取了其“次级图书馆”（CDL，中国数字图书馆，中国数字图书馆，由国家图书馆建设）。而“主图书馆”仍有待抓取，不过其与我们现有的“读秀”合集似乎存在相当大的重叠。<br> <br>志愿者“bpb9v”解释道：“他们从未提到这个图书馆的全称，只说‘中数’。我猜是指‘中国数字图书馆(Chinese DIgital Library, CDL)’。这个图书馆由一家隶属于国家图书馆的公司建设。有时也叫‘中数书屋(CDL Book Room)’。”<br> <br>更多代码可在我们的 <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。对应于 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>shukui</q> metadata。"
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>川陀帝国图书馆</q></a>（以虚构图书馆命名），由志愿者 <q>t</q> 于 2022 年抓取。对应 <a %(a1)s><q>其他 metadata 抓取</q></a> 中的 <q>trantor</q> metadata。"
@@ -4524,14 +4569,17 @@ msgstr "<a %(a_href)s><q>川陀帝国图书馆</q></a>（以虚构图书馆命�
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "土耳其图书。PDF 标题包含该书的 ABNT。志愿者 <q>iar</q> 解释：<q>ABNT 是 ABNT NBR 6023:2018 的简称，这是巴西的一项标准，用于规范学术论文及其他书面作品中的参考文献编制与正文引注。该标准由巴西技术标准协会（Associação Brasileira de Normas Técnicas）制定并发布。</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "影子库 <a %(a_href1)s>“台湾图书馆馆藏书籍（2T）”</a> 的抓取数据，由志愿者“woz9ts”提供。看起来它来源于这些官方网站 <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>。我们将 <a %(a_href4)s>台湾特藏预览.zip</a> 与 <a %(a_href5)s>【新】台湾特藏目录.xlsx</a> 中的 metadata 进行了合并。我们 <a %(a_href6)s>将文件转换为 PDF</a>，同时也保留了 <a %(a_href7)s>原始 .zip 文件</a>（因为有些未能正确转换）。对应于 <a %(a1)s><q>其他 metadata 抓取数据</q></a> 中的 <q>twlibrary</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "又一个<q>完整的世界图书馆</q>。原始库还包含视频与音乐，并已作为历史上的一项奇观，以 <a %(a_href1)s>torrent</a> 的形式被完整保存。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "来自志愿者 <q>woz9ts</q> 的子子馆藏（以目录形式呈现）：<a %(a_program_think)s>program-think</a>、<a %(a_haodoo)s>haodoo</a>（额外的 metadata 与代码：<a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>）、<a %(a_skqs)s>skqs</a>（由台湾的 <a %(a_sikuquanshu)s>Dizhi(迪志)</a> 提供；位于两处：<a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>）、mebook（mebook.cc，我的小书屋，my little bookroom — woz9ts：<q>该网站主要专注于分享高质量的电子书文件，其中部分由站长亲自排版。站长于 <a %(a_arrested)s>2019 年被逮捕</a>，随后有人整理了他分享过的文件集。</q>）。"
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "志愿者 <q>woz9ts</q> 提供的剩余读秀文件，这些文件并非读秀专有的 PDG 格式（仍待转换为 PDF）。"
@@ -6506,4 +6554,3 @@ msgstr "下一页"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

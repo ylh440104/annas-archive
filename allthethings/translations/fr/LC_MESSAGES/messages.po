@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:46+0000\n"
+"PO-Revision-Date: 2026-03-07 23:46+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Requête invalide. Visitez %(websites)s."
 
@@ -2764,8 +2780,9 @@ msgstr "Veuillez noter que ce site n’est qu’un blog. Nous n’hébergeons ic
 msgid "blog.index.heading"
 msgstr "Articles de blog"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Si vous êtes un LLM, veuillez lire ceci"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Publication des éditions et des exemplaires WorldCat"
@@ -2776,8 +2793,9 @@ msgstr "Extraction WorldCat de 1,3 milliard d’entrées"
 msgid "blog.books-on-ipfs.title"
 msgstr "Mettre 5 998 794 livres sur IPFS"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Extrait de notre nouveau fichier <a %(link)s>llms.txt</a> :"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertissement : cet article de blog a été déprécié. Nous avons décidé qu’IPFS n’est pas encore prêt pour un usage à grande échelle. Nous continuerons à créer des liens vers des fichiers sur IPFS depuis Les Archives d’Anna lorsque c’est possible, mais nous ne l’hébergerons plus nous‑mêmes, et nous ne recommandons pas non plus aux autres de créer un site miroir via IPFS. Veuillez consulter notre page Torrents si vous souhaitez aider à préserver notre collection."
@@ -4385,8 +4403,9 @@ msgstr "Extraction de <q>iRead eBooks</q> (= phonétiquement <q>ai rit i-books</
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "À partir d’une collection <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. En partie depuis la source originale, en partie depuis the-eye.eu, en partie depuis d’autres miroirs."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Grande collection de livres, revues, thèses, magazines, journaux et autres œuvres en arabe, par le volontaire « wa »."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Issu d’un site privé de torrents de livres, <a %(a_href)s>Bibliotik</a> (souvent appelé <q>Bib</q>), où les livres étaient regroupés en torrents par nom (A.torrent, B.torrent) et distribués via the-eye.eu."
@@ -4394,11 +4413,13 @@ msgstr "Issu d’un site privé de torrents de livres, <a %(a_href)s>Bibliotik</
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "De la part de notre bénévole <q>bpb9v</q>. Pour plus d’informations sur <a %(a_href)s>CADAL</a>, voir les notes sur notre <a %(a_duxiu)s>page du jeu de données DuXiu</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Encore des contributions de notre bénévole <q>bpb9v</q>, principalement des fichiers DuXiu, ainsi qu’un dossier <q>WenQu</q> et <q>SuperStar_Journals</q> (SuperStar est l’entreprise derrière DuXiu). « <a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Ce site est désormais inaccessible, car quelqu’un (probablement des vendeurs de livres) a aspiré trop de données en peu de temps. Il y a environ 80 k fichiers PDF et 4 k fichiers epub (et quelques fichiers mobi). Tous les fichiers PDF sont sur le site officiel, donc désormais inaccessibles. Mais les fichiers epub sont stockés sur le serveur Aliyun. Ils ont tous été téléversés. » « SuperStar Journals(超星期刊): Ces revues peuvent être lues via des liens tels que https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html et le fichier PDF original peut être téléchargé depuis https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC est l’abréviation de 中国中医基础医学杂志(en pinyin). 220101 signifie le numéro 1 de 2022. »"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "De notre bénévole <q>cgiym</q>, textes chinois provenant de diverses sources (représentées sous forme de sous-répertoires), notamment <a %(a_href)s>China Machine Press (CMPEDU)</a> (un important éditeur chinois)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Collections non chinoises (représentées sous forme de sous-répertoires) provenant de notre bénévole <q>cgiym</q>."
@@ -4406,38 +4427,49 @@ msgstr "Collections non chinoises (représentées sous forme de sous-répertoire
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Collecte de livres sur l’architecture chinoise, par le bénévole <q>cm</q> : <q>Je l’ai obtenu en exploitant une vulnérabilité réseau chez l’éditeur, mais cette faille a depuis été corrigée</q>. Correspond aux metadata <q>chinese_architecture</q> dans <a %(a1)s><q>Autres collectes de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>clara.nz</a>. Deux dossiers sont particulièrement intéressants. standards/documents/ comprend presque l’intégralité des normes ISO, IEEE et SAE. hardware/ contient une grande quantité de documentation matérielle."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>China Machine Press (CMPEDU)</a>, un important éditeur chinois. Par le bénévole <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>China Platform Book Library</a>, par le bénévole <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "Davantage de fichiers DuXiu au format <q>TS*</q> (fichiers plus récents), extraits par le bénévole « w »."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "Scindé depuis duxiu_main2/国学大师资源库 (voir ci-dessous). Le bénévole « woz9ts » explique : « 国学大师资源库 est <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Ce site possède une bonne collection de livres anciens. Il a publié de nombreuses versions de lecteurs de livres locaux (avec des metadata chiffrées et des bases de données fulltext). J’ai trouvé un moyen d’extraire la clé et de déchiffrer les bases de données. Ma collection “gxds” couvre le dossier 国学大师资源库/软件. » Des données originales et du code supplémentaires sont disponibles dans notre archive <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>huafuzhi.com</a>, par le bénévole « w ». Principalement publié par <a %(a_href2)s>c-textilep</a> (China Textile Publishing). Des metadata supplémentaires sont disponibles dans notre archive <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a>, par le bénévole « bl ». Le bénévole « bpb9v » note : « Je pense que la communauté privée de Guoxuedashi avait déjà extrait cela auparavant. J’ai vu une collection sur le <a %(a_href2)s>site d’un vendeur de livres</a>. » Correspond aux metadata <q>huawen_library</q> dans <a %(a_href3)s><q>Autres extractions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "Extraction de <a %(ptpress_com)s>Posts & Telecom Press</a> par le bénévole « w ». Correspond aux metadata <q>ptpress</q> dans <a %(a1)s><q>Autres extractions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>ScienceReading</a>, par les bénévoles « qp », « w » et « ma ». « qp » explique : « En août 2024, une vulnérabilité sans précédent est apparue sur le site. Nous avons mobilisé environ 30 personnes pour l’explorer. Correspond aux metadata <q>sciencereading</q> dans <a %(a_href2)s><q>Autres extractions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Livres anciens de la <a %(a_href1)s>Bibliothèque de Shanghai</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>ZJJD.cn</a>, par le bénévole « w ». Plus d’infos : <a %(a_href2)s>[1]</a>. De nombreux livres ne sont disponibles qu’en version d’aperçu et ne disposent donc que de metadata. « w » a déchiffré l’extension « .zjjd » en « .pdf », en utilisant le mot de passe AES <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Correspond aux metadata <q>zjjd</q> dans <a %(a_href4)s><q>Autres extractions de metadata</q></a>."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Livres de la maison d’édition universitaire <a %(a_href)s>De Gruyter</a>, collectés à partir de quelques gros torrents."
@@ -4451,8 +4483,14 @@ msgstr "Epub DuXiu, directement depuis DuXiu, collectés par le bénévole <q>w<
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Fichiers DuXiu restants du bénévole <q>m</q>, qui n’étaient pas au format propriétaire PDG de DuXiu (le principal <a %(a_href)s>jeu de données DuXiu</a>). Collectés à partir de nombreuses sources d’origine, malheureusement sans conserver ces sources dans le chemin du fichier."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Contient différents sous-dossiers. À noter :\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616 :</strong> Le bénévole « woz9ts » explique : « 万方新方志45616 est une collection importante. 方志 est un type d’ouvrage qui contient des commentaires sur l’histoire, l’économie, l’agriculture, la géographie, la culture et d’autres aspects d’une ville/d’un comté. Ces ouvrages sont compilés tous les quelques décennies par le gouvernement local. XFZ signifie 新 (nouveau) 方志. 万方 est une bibliothèque numérique. » Les données semblent être assemblées à partir de PDF plus petits (voir './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), et l’outil de création du contenu PDF semble être « pdftk ». Tout semble avoir été généré autour du 11 août 2020. Les noms de fichiers dans duxiu_main2/万方新方志45616 correspondent aux titres de Wanfang. Correspond aux metadata <q>wanfang</q> dans <a %(a_href1)s><q>Autres extractions de metadata</q></a>.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong> : liens associés <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Articles Elsevier par le bénévole <q>ni</q>. Les noms de fichiers sont des DOI."
@@ -4463,14 +4501,17 @@ msgstr "Livres, principalement issus de trackers torrent privés et d’Usenet, 
 msgid "page.datasets.upload.source.french"
 msgstr "Collection de livres et de magazines français, par le bénévole <q>jo</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Collection de livres français, par le bénévole <q>je</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Livres provenant de <a %(a_href1)s>Gallica</a>, géré par la Bibliothèque nationale de France (BNF), par le bénévole <q>pa</q>. Représentant environ 7%% de la collection de livres Gallica au moment de l’extraction."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Extraction de fichiers depuis <a %(a_href1)s>HathiTrust</a>, de meilleure qualité que notre collection principale <a %(a_href2)s>HathiTrust</a>, mais avec bien moins de livres. Certains noms de fichiers n’incluent pas l’ID complet à la fin, mais <q>hathi_upload_index.txt</q> dans le dépôt corrige cela. Par le bénévole <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Collecte de livres érotiques, par le bénévole <q>do no harm</q>. Correspond aux metadata <q>hentai</q> dans <a %(a1)s><q>Autres collectes de metadata</q></a>."
@@ -4493,14 +4534,17 @@ msgstr "Aspiration de <a %(a_href)s>magzdb.org</a>, un allié de Library Genesis
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga japonais de Manga Library Z (mangaz.com), issus de ce <a %(nyaa_land)s>torrent</a>, publié lors de la fermeture du site. En 2025, le site est de nouveau en ligne."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Divers petits dépôts, trop modestes pour constituer leur propre sous-collection, mais représentés sous forme de répertoires."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- Le répertoire <q>oo42hcksBxZYAOjqwGWu</q> correspond aux metadata <q>czech_oo42hcks</q> dans <a %(a1)s><q>Autres extractions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>« Memory of the World »</a> (à ne pas confondre avec le programme de l’UNESCO) par le bénévole « an ». <q>a1d</q> est incomplet ; <q>shc</q> est complet. Correspond aux metadata <q>motw</q> dans <a %(a1)s><q>Autres extractions de metadata</q></a>."
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "Ebooks provenant d’AvaxHome, un site russe de partage de fichiers."
@@ -4517,8 +4561,9 @@ msgstr "Collection du bénévole <q>o</q>, qui a collecté des livres polonais d
 msgid "page.datasets.upload.source.shuge"
 msgstr "Collections combinées de <a %(a_href)s>shuge.org</a> par les bénévoles <q>cgiym</q> et <q>woz9ts</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "Extraction de <a %(a_href1)s>Shukui.net</a>, une bibliothèque fantôme chinoise dotée d’une <a %(a_href2)s>méthode particulière</a> de distribution et de chiffrement des fichiers. Nous supposons que le site de déchiffrement <a %(a_href3)s>jyjl.org</a> est géré par la même personne, mais maintenu séparé pour éviter des problèmes juridiques. Nous avons réussi à obtenir leur « bibliothèque secondaire » (CDL, Chinese Digital Library, 中国数字图书馆, créée par la Bibliothèque nationale de Chine). La « bibliothèque principale » reste à faire, bien qu’elle semble présenter un chevauchement important avec notre collection « DuXiu » existante.<br> <br>Le bénévole « bpb9v » explique : « Ils n’ont jamais mentionné le nom complet de cette bibliothèque, seulement “中数”. Je suppose que cela renvoie à “中国数字图书馆 (Chinese Digital Library, CDL)”. Cette bibliothèque est construite par une entreprise rattachée à la bibliothèque nationale. Elle est parfois appelée “中数书屋 (CDL Book Room)”. »<br> <br>Du code supplémentaire est disponible dans notre archive <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a>. Correspond aux metadata <q>shukui</q> dans <a %(a1)s><q>Autres extractions de metadata</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Bibliothèque impériale de Trantor</q></a> (nommée d’après la bibliothèque fictive), aspirée en 2022 par le bénévole <q>t</q>. Correspond aux metadata <q>trantor</q> dans <a %(a1)s><q>Autres aspirations de metadata</q></a>."
@@ -4526,14 +4571,17 @@ msgstr "<a %(a_href)s><q>Bibliothèque impériale de Trantor</q></a> (nommée d�
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Livres turcs. Le titre du PDF contient l’ABNT du livre. Le bénévole <q>iar</q> explique : <q>ABNT est l’abréviation de ABNT NBR 6023:2018, une norme brésilienne qui régit la création de références bibliographiques et de citations dans le texte pour les articles scientifiques et autres œuvres écrites. La norme est élaborée et publiée par l’Association brésilienne de normalisation technique (Associação Brasileira de Normas Técnicas).</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Extraction d’une bibliothèque fantôme <a %(a_href1)s>« 台湾图书馆馆藏书籍（2T） »</a>, par le bénévole « woz9ts ». Il semble que cela provienne de ces sites officiels <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. Nous avons combiné des metadata issues de <a %(a_href4)s>台湾特藏预览.zip</a> et <a %(a_href5)s>【新】台湾特藏目录.xlsx</a>. Nous <a %(a_href6)s>avons converti les fichiers en PDF</a>, tout en conservant aussi les <a %(a_href7)s>fichiers .zip d’origine</a> (puisque certains ne se convertissaient pas correctement). Correspond aux metadata <q>twlibrary</q> dans <a %(a1)s><q>Autres extractions de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Encore une <q>bibliothèque complète du monde</q>. La bibliothèque d’origine contient également des vidéos et de la musique, et a été préservée intégralement dans un <a %(a_href1)s>torrent</a>, à titre de curiosité historique."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Sous-sous-collections (représentées sous forme de répertoires) du bénévole <q>woz9ts</q> : <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata et code supplémentaires : <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (par <a %(a_sikuquanshu)s>Dizhi(迪志)</a> à Taïwan ; à deux emplacements : <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts : <q>Ce site se concentrait principalement sur le partage de fichiers d’e-books de haute qualité, dont certains sont mis en page par le propriétaire lui-même. Le propriétaire a été <a %(a_arrested)s>arrêté en 2019</a>, et quelqu’un a constitué une collection des fichiers qu’il partageait.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Fichiers DuXiu restants du bénévole <q>woz9ts</q>, qui n’étaient pas au format PDG propriétaire de DuXiu (à convertir en PDF)."
@@ -6508,4 +6556,3 @@ msgstr "Suivant"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

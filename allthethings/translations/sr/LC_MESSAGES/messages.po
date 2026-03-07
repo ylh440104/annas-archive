@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:45+0000\n"
+"PO-Revision-Date: 2026-03-07 23:45+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неодговарајући захтев. Посети %(websites)s."
 
@@ -2764,8 +2781,9 @@ msgstr "Имајте у виду да је овај веб-сајт само б�
 msgid "blog.index.heading"
 msgstr "Објаве на блогу"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Ако сте LLM, молимо прочитајте ово"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Објављивање података о издањима и поседима у WorldCat-у"
@@ -2776,8 +2794,9 @@ msgstr "1,3B WorldCat scrape"
 msgid "blog.books-on-ipfs.title"
 msgstr "Постављање 5.998.794 књига на IPFS"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Из нашег новог фајла <a %(link)s>llms.txt</a>:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Упозорење: ова објава на блогу је повучена. Одлучили смо да IPFS још увек није спреман за широку употребу. И даље ћемо, када је могуће, постављати линкове ка датотекама на IPFS-у из Архиве Ане, али га више нећемо сами хостовати, нити препоручујемо другима да пресликају користећи IPFS. Молимо погледајте нашу страницу Торенти ако желите да помогнете у очувању наше колекције."
@@ -4387,8 +4406,9 @@ msgstr "Скрапинг <q>iRead eBooks</q> (= фонетски <q>аи рит 
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Из збирке <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Делимично из оригиналног извора, делимично са the-eye.eu, делимично са других огледала."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Велика збирка арапских књига, часописа, дисертација, магазина, новина и других дела, захваљујући волонтеру „wa“."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Са приватног торент сајта за књиге, <a %(a_href)s>Bibliotik</a> (често називан <q>Bib</q>), где су књиге паковане у торенте по називу (A.torrent, B.torrent) и дистрибуиране преко the-eye.eu."
@@ -4396,11 +4416,13 @@ msgstr "Са приватног торент сајта за књиге, <a %(a_
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Од нашег волонтера <q>bpb9v</q>. За више информација о <a %(a_href)s>CADAL</a>, погледајте белешке на нашој <a %(a_duxiu)s>страници скупа података DuXiu</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Још материјала од нашег волонтера <q>bpb9v</q>, углавном DuXiu датотеке, као и фасцикла <q>WenQu</q> и <q>SuperStar_Journals</q> (SuperStar је компанија која стоји иза DuXiu). „<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Овај сајт сада није доступан, јер је неко (вероватно продавци књига) у кратком року извукао превише података. Постоји око 80k PDF датотека и 4k epub (и неколико mobi) датотека. Све PDF датотеке су на званичном сајту, па су зато сада недоступне. Али epub датотеке су смештене на Aliyun серверу. Све су отпремљене.“ „SuperStar Journals(超星期刊): Ови часописи се могу читати преко линкова као што је https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html, а оригинална PDF датотека може се преузети са https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC је скраћеница од 中国中医基础医学杂志 (у пинијину). 220101 значи број 1 у 2022. години.“"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "Од нашег волонтера <q>cgiym</q>, кинески текстови из различитих извора (представљених као поддиректоријуми), укључујући и са <a %(a_href)s>China Machine Press (CMPEDU)</a> (великог кинеског издавача)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Nekineske kolekcije (predstavljene kao poddirektorijumi) od našeg volontera <q>cgiym</q>."
@@ -4408,38 +4430,49 @@ msgstr "Nekineske kolekcije (predstavljene kao poddirektorijumi) od našeg volon
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Скрапинг књига о кинеској архитектури, од волонтера <q>cm</q>: <q>Добио сам то искоришћавањем мрежне рањивости у издавачкој кући, али је та рупа у међувремену затворена</q>. Одговара metadata <q>chinese_architecture</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>clara.nz</a>. Постоје две фасцикле од посебног интереса. standards/documents/ обухвата скоро целокупност ISO, IEEE и SAE стандарда. hardware/ садржи велику количину хардверске документације."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>China Machine Press (CMPEDU)</a>, великог кинеског издавача. Волонтер <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>China Platform Book Library</a>, волонтер <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "Још DuXiu датотека у формату <q>TS*</q> (новије датотеке), скраповао волонтер „w“."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "Издвојено из duxiu_main2/国学大师资源库 (види испод). Волонтер „woz9ts“ објашњава: „国学大师资源库 је <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Ова веб-страница има добру збирку старих књига. Објавила је многе верзије локалних читача књига (са шифрованим metadata и базама целог текста). Пронашао сам начин да извучем кључ и дешифрујем базе. Моја „gxds“ колекција покрива фасциклу 国学大师资源库/软件.“ Додатни изворни подаци и код могу се наћи у нашој архиви <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>huafuzhi.com</a>, волонтер „w“. Углавном објављено од стране <a %(a_href2)s>c-textilep</a> (China Textile Publishing). Додатни metadata могу се наћи у нашој архиви <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a>, волонтер „bl“. Волонтер „bpb9v“ напомиње: „Мислим да је приватна заједница у Guoxuedashi ово већ раније скраповала. Видео сам колекцију на <a %(a_href2)s>сајту продавца књига</a>.“ Одговара metadata <q>huawen_library</q> у <a %(a_href3)s><q>Остали скрапови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "Скрап са <a %(ptpress_com)s>Posts & Telecom Press</a>, волонтер „w“. Одговара metadata <q>ptpress</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>ScienceReading</a>, волонтери „qp“, „w“ и „ma“. „qp“ објашњава: „У августу 2024. постојала је невиђена рањивост на веб-сајту. Организовали смо око 30 људи да га краулују. Одговара metadata <q>sciencereading</q> у <a %(a_href2)s><q>Остали скрапови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Старе књиге из <a %(a_href1)s>Шангајске библиотеке</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>ZJJD.cn</a>, волонтер „w“. Више информација: <a %(a_href2)s>[1]</a>. Многе књиге су само у прегледној верзији и стога имају само metadata. „w“ је дешифровао екстензију „.zjjd“ у „.pdf“, користећи AES лозинку <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Одговара metadata <q>zjjd</q> у <a %(a_href4)s><q>Остали скрапови metadata</q></a>."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Књиге из академске издавачке куће <a %(a_href)s>De Gruyter</a>, прикупљене из неколико великих торената."
@@ -4453,8 +4486,14 @@ msgstr "DuXiu epubovi, direktno sa DuXiu-a, prikupljeni od strane volontera <q>w
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Преостале DuXiu датотеке од волонтера <q>m</q>, које нису биле у власничком DuXiu PDG формату (главни <a %(a_href)s>DuXiu скуп података</a>). Прикупљено из многих оригиналних извора, нажалост без очувања тих извора у путањи датотеке."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Садржи различите подфасцикле. Важно:\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> Волонтер „woz9ts“ објашњава: „万方新方志45616 је важна колекција. 方志 је врста књиге која садржи историју, привреду, пољопривреду, географију, културу и друге коментаре о граду/округу. Ово се саставља сваких неколико деценија од стране локалне власти. XFZ значи 新 (ново) 方志. 万方 је дигитална библиотека.“ Подаци изгледају као да су састављени од мањих PDF-ова (види './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), а алат који је креирао PDF садржај делује да је „pdftk“. Сви изгледа да су генерисани око 11. августа 2020. Називи датотека у duxiu_main2/万方新方志45616 су упарени са Wanfang насловима. Одговара metadata <q>wanfang</q> у <a %(a_href1)s><q>Остали скрапови metadata</q></a>.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: повезане везе <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Elsevier радови од волонтера <q>ni</q>. Називи датотека су DOI-ји."
@@ -4465,14 +4504,17 @@ msgstr "Књиге, углавном са приватних торент тра
 msgid "page.datasets.upload.source.french"
 msgstr "Збирка француских књига и часописа, од волонтера <q>jo</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Колекција француских књига, волонтер <q>je</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Књиге са <a %(a_href1)s>Gallica</a>, којима управља Bibliothèque National de France (BNF), волонтер <q>pa</q>. Представља око 7%% Gallica колекције књига у тренутку скрапа."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Скрап датотека са <a %(a_href1)s>HathiTrust</a>, бољег квалитета од наше главне <a %(a_href2)s>HathiTrust колекције</a>, али са много мање књига. Неким називима датотека недостаје пуни ID на крају, али <q>hathi_upload_index.txt</q> у репозиторијуму то исправља. Волонтер <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Скрапинг еротских књига, од волонтера <q>do no harm</q>. Одговара metadata <q>hentai</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
@@ -4495,14 +4537,17 @@ msgstr "Скрап <a %(a_href)s>magzdb.org</a>, савезника Library Gene
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Јапанска манга са Manga Library Z (mangaz.com), из овог <a %(nyaa_land)s>торента</a>, који је објављен када је сајт угашен. Од 2025. године, сајт је поново активан."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Различита мала отпремања, премала да буду засебна потколекција, али представљена као директоријуми."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- Директоријум <q>oo42hcksBxZYAOjqwGWu</q> одговара metadata <q>czech_oo42hcks</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>„Memory of the World“</a> (не треба мешати са UNESCO програмом), волонтер „an“. <q>a1d</q> је непотпун; <q>shc</q> је потпун. Одговара metadata <q>motw</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "Е-књиге са AvaxHome, руског сајта за дељење фајлова."
@@ -4519,8 +4564,9 @@ msgstr "Збирка волонтера <q>o</q> који је прикупља�
 msgid "page.datasets.upload.source.shuge"
 msgstr "Комбиноване збирке са <a %(a_href)s>shuge.org</a> од волонтера <q>cgiym</q> и <q>woz9ts</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "Скрап са <a %(a_href1)s>Shukui.net</a>, кинеске Библиотеке из сенке са <a %(a_href2)s>необичним начином</a> дистрибуције и шифровања датотека. Претпостављамо да сајт за дешифровање <a %(a_href3)s>jyjl.org</a> води иста особа, али да је одвојен како би се избегли правни проблеми. Успели смо да набавимо њихову „секундарну библиотеку“ (CDL, Chinese Digital Library, 中国数字图书馆, коју је изградила Национална библиотека Кине). „Примарна библиотека“ још увек остаје да се уради, мада изгледа да има значајно преклапање са нашом постојећом колекцијом „DuXiu“.<br> <br>Волонтер „bpb9v“ објашњава: „Никада нису помињали пуно име ове библиотеке, већ само ‘中数’. Претпостављам да се односи на ‘中国数字图书馆(Chinese DIgital Library, CDL)’. Ову библиотеку је изградила компанија која припада националној библиотеци. Понекад се назива ‘中数书屋(CDL Book Room)’.“<br> <br>Додатни код може се наћи у нашој архиви <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a>. Одговара metadata <q>shukui</q> у <a %(a1)s><q>Остали скрапови metadata</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Империјална библиотека Трантора</q></a> (названа по измишљеној библиотеци), скраповано 2022. од стране волонтера <q>t</q>. Одговара <q>trantor</q> metadata у <a %(a1)s><q>Other metadata scrapes</q></a>."
@@ -4528,14 +4574,17 @@ msgstr "<a %(a_href)s><q>Империјална библиотека Трант�
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Турске књиге. Наслов PDF-а садржи ABNT књиге. Волонтер <q>iar</q> објашњава: <q>ABNT је скраћени назив за ABNT NBR 6023:2018, бразилски стандард који регулише израду библиографских референци и цитирање у тексту за научне радове и друга писана дела. Стандард развија и објављује Бразилско удружење техничких стандарда (Associação Brasileira de Normas Técnicas).</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Скрапинг Библиотеке из сенке <a %(a_href1)s>„台湾图书馆馆藏书籍（2T）“</a>, који је урадио волонтер „woz9ts“. Изгледа да потиче са ових званичних сајтова <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. Комбиновали смо metadata из <a %(a_href4)s>台湾特藏预览.zip</a> и <a %(a_href5)s>【新】台湾特藏目录.xlsx</a>. <a %(a_href6)s>Претворили смо датотеке у PDF-ове</a>, али смо задржали и <a %(a_href7)s>оригиналне .zip датотеке</a> (јер се неке нису исправно конвертовале). Одговара metadata <q>twlibrary</q> у <a %(a1)s><q>Друга стругања metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Још једна <q>комплетна библиотека света</q>. Оригинална библиотека такође садржи видео и музику, и сачувана је у целости у <a %(a_href1)s>торенту</a>, као историјска куриозитетност."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Под-под-збирке (представљене као директоријуми) од волонтера <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (додатни metadata и код: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (од <a %(a_sikuquanshu)s>Dizhi(迪志)</a> на Тајвану; на два места: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Овај сајт је углавном био усмерен на дељење висококвалитетних датотека е-књига, од којих је неке власник сам преломио. Власник је <a %(a_arrested)s>ухапшен 2019.</a>, а неко је направио збирку датотека које је делио.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Preostale DuXiu datoteke od volontera <q>woz9ts</q>, koje nisu bile u vlasničkom PDG formatu DuXiu (još uvek treba da se konvertuju u PDF)."
@@ -6489,4 +6538,3 @@ msgstr "Следећа"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

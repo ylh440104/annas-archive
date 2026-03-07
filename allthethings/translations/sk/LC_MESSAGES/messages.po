@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:46+0000\n"
+"PO-Revision-Date: 2026-03-07 23:46+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Neplatná požiadavka. Navštívte %(websites)s."
 
@@ -2764,8 +2780,9 @@ msgstr "Upozorňujeme, že táto webová stránka je len blog. Hostíme tu iba n
 msgid "blog.index.heading"
 msgstr "Blogové príspevky"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Ak ste LLM, prečítajte si toto"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Vydanie edícií a údajov o vlastníctve z WorldCat"
@@ -2776,8 +2793,9 @@ msgstr "1,3B scrap z WorldCat"
 msgid "blog.books-on-ipfs.title"
 msgstr "Umiestnenie 5 998 794 kníh na IPFS"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Z nášho nového súboru <a %(link)s>llms.txt</a>:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Upozornenie: tento blogový príspevok bol zneplatnený. Rozhodli sme sa, že IPFS ešte nie je pripravené na široké použitie. Naďalej budeme podľa možností odkazovať na súbory na IPFS z Anninho archívu, no už ho nebudeme sami hostovať ani neodporúčame ostatným robiť zrkadlenie pomocou IPFS. Ak chcete pomôcť uchovať našu zbierku, pozrite si našu stránku Torrenty."
@@ -4387,8 +4405,9 @@ msgstr "Scrape z <q>iRead eBooks</q> (= foneticky <q>ai rit i-books</q>; airitib
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Z kolekcie <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Čiastočne z pôvodného zdroja, čiastočne z the-eye.eu, čiastočne z iných zrkadiel."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Rozsiahla zbierka arabských kníh, časopisov, dizertácií, magazínov, novín a ďalších diel od dobrovoľníka „wa“."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Zo súkromného torrentového webu s knihami <a %(a_href)s>Bibliotik</a> (často označovaného ako <q>Bib</q>), kde boli knihy zoskupované do torrentov podľa názvu (A.torrent, B.torrent) a šírené cez the-eye.eu."
@@ -4396,11 +4415,13 @@ msgstr "Zo súkromného torrentového webu s knihami <a %(a_href)s>Bibliotik</a>
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Od nášho dobrovoľníka <q>bpb9v</q>. Viac informácií o <a %(a_href)s>CADAL</a> nájdete v poznámkach na našej <a %(a_duxiu)s>stránke datasetu DuXiu</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Ďalšie od nášho dobrovoľníka <q>bpb9v</q>, prevažne súbory DuXiu, ako aj priečinok <q>WenQu</q> a <q>SuperStar_Journals</q> (SuperStar je spoločnosť stojaca za DuXiu). „<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Táto stránka je teraz nedostupná, pretože niekto (pravdepodobne predajcovia kníh) zozbieral príliš veľa dát v krátkom čase. Je tam približne 80 tis. PDF súborov a 4 tis. epub (a niekoľko mobi) súborov. Všetky PDF súbory sú na oficiálnej stránke, a preto sú teraz nedostupné. Súbory epub sú však uložené na serveri Aliyun. Všetky sú nahrané.“ „SuperStar Journals(超星期刊): Tieto časopisy sa dajú čítať cez odkazy ako https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html a pôvodný PDF súbor sa dá stiahnuť z https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC je skratka pre 中国中医基础医学杂志 (v pinyine). 220101 znamená číslo 1 v roku 2022.“"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "Od nášho dobrovoľníka <q>cgiym</q>, čínske texty z rôznych zdrojov (zobrazené ako podadresáre), vrátane <a %(a_href)s>China Machine Press (CMPEDU)</a> (významné čínske vydavateľstvo)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Nečínske zbierky (reprezentované ako podadresáre) od nášho dobrovoľníka <q>cgiym</q>."
@@ -4408,38 +4429,49 @@ msgstr "Nečínske zbierky (reprezentované ako podadresáre) od nášho dobrovo
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Scrape kníh o čínskej architektúre, od dobrovoľníka <q>cm</q>: <q>Získal som to zneužitím sieťovej zraniteľnosti vo vydavateľstve, ale táto medzera sa odvtedy uzavrela</q>. Zodpovedá metadata <q>chinese_architecture</q> v <a %(a1)s><q>Iné scrapes metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "Scrape zo stránky <a %(a_href1)s>clara.nz</a>. Mimoriadne zaujímavé sú dva priečinky. standards/documents/ obsahuje takmer celý súbor noriem ISO, IEEE a SAE. hardware/ obsahuje veľké množstvo hardvérovej dokumentácie."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>China Machine Press (CMPEDU)</a>, významného čínskeho vydavateľstva. Od dobrovoľníka <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>China Platform Book Library</a>, od dobrovoľníka <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "Viac súborov DuXiu vo formáte <q>TS*</q> (novšie súbory), zoškrabané dobrovoľníkom „w“."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "Oddelené z duxiu_main2/国学大师资源库 (pozri nižšie). Dobrovoľník „woz9ts“ vysvetľuje: „国学大师资源库 je <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Táto webová stránka má dobrú zbierku starých kníh. Vydala mnoho verzií lokálnych čítačiek kníh (so šifrovanými metadatami a databázami plných textov). Našiel som spôsob, ako extrahovať kľúč a dešifrovať databázy. Moja zbierka „gxds“ pokrýva priečinok 国学大师资源库/软件.“ Ďalšie pôvodné dáta a kód nájdete v našom archíve <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>huafuzhi.com</a>, od dobrovoľníka „w“. Najmä vydané vydavateľstvom <a %(a_href2)s>c-textilep</a> (China Textile Publishing). Dodatočné metadata nájdete v našom archíve <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a>, od dobrovoľníka „bl“. Dobrovoľník „bpb9v“ poznamenáva: „Myslím si, že súkromná komunita v Guoxuedashi to zoškrabala už predtým. Videl som zbierku na <a %(a_href2)s>stránke predajcu kníh</a>.“ Zodpovedá metadátam <q>huawen_library</q> v <a %(a_href3)s><q>Iné scrapované metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "Scrape z <a %(ptpress_com)s>Posts & Telecom Press</a> od dobrovoľníka „w“. Zodpovedá metadátam <q>ptpress</q> v <a %(a1)s><q>Iné scrapované metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>ScienceReading</a>, od dobrovoľníkov „qp“, „w“ a „ma“. „qp“ vysvetľuje: „V auguste 2024 sa na stránke objavila bezprecedentná zraniteľnosť. Zorganizovali sme asi 30 ľudí, aby ju preliezli. Zodpovedá metadátam <q>sciencereading</q> v <a %(a_href2)s><q>Iné scrapované metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Staré knihy z <a %(a_href1)s>Šanghajskej knižnice</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>ZJJD.cn</a>, od dobrovoľníka „w“. Viac informácií: <a %(a_href2)s>[1]</a>. Mnohé knihy sú iba v náhľadovej verzii, a preto majú len metadata. „w“ dešifroval príponu „.zjjd“ na „.pdf“ pomocou hesla AES <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Zodpovedá metadátam <q>zjjd</q> v <a %(a_href4)s><q>Iné scrapované metadata</q></a>."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Knihy z akademického vydavateľstva <a %(a_href)s>De Gruyter</a>, zozbierané z niekoľkých veľkých torrentov."
@@ -4453,8 +4485,14 @@ msgstr "DuXiu epuby, priamo z DuXiu, zozbierané dobrovoľníkom <q>w</q>. Priam
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Zvyšné súbory DuXiu od dobrovoľníka <q>m</q>, ktoré neboli vo vlastnom formáte DuXiu PDG (hlavný <a %(a_href)s>dataset DuXiu</a>). Zoškrabané z mnohých pôvodných zdrojov, žiaľ bez zachovania týchto zdrojov v ceste k súboru."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Obsahuje rôzne podpriečinky. Za zmienku stoja:\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> Dobrovoľník „woz9ts“ vysvetľuje: „万方新方志45616 je dôležitá zbierka. 方志 je typ knihy, ktorá obsahuje dejiny, ekonomiku, poľnohospodárstvo, geografiu, kultúru a ďalšie komentáre o meste/okrese. Zostavuje sa každých niekoľko desaťročí miestnou vládou. XFZ znamená 新 (nové) 方志. 万方 je digitálna knižnica.“ Dáta sa zdajú byť poskladané z menších PDF (pozri './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat') a tvorca obsahu PDF sa zdá byť „pdftk“. Všetko sa zdá byť generované okolo 11. augusta 2020. Názvy súborov v duxiu_main2/万方新方志45616 sú spárované s titulmi Wanfang. Zodpovedá metadátam <q>wanfang</q> v <a %(a_href1)s><q>Iné scrapované metadata</q></a>.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: súvisiace odkazy <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Články Elsevier od dobrovoľníka <q>ni</q>. Názvy súborov sú DOI."
@@ -4465,14 +4503,17 @@ msgstr "Knihy, väčšinou zo súkromných torrent trackerov a Usenetu, od dobro
 msgid "page.datasets.upload.source.french"
 msgstr "Kolekcia francúzskych kníh a časopisov, od dobrovoľníka <q>jo</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Zbierka francúzskych kníh, od dobrovoľníka <q>je</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Knihy z <a %(a_href1)s>Gallica</a>, spravovanej Bibliothèque National de France (BNF), od dobrovoľníka <q>pa</q>. V čase scrapovania predstavovalo približne 7%% zbierky kníh Gallica."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Scrape súborov z <a %(a_href1)s>HathiTrust</a>, v lepšej kvalite než naša hlavná <a %(a_href2)s>zbierka HathiTrust</a>, ale s oveľa menším počtom kníh. Niektorým názvom súborov chýba na konci celé ID, no <q>hathi_upload_index.txt</q> v repozitári to opravuje. Od dobrovoľníka <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Scrape erotických kníh, od dobrovoľníka <q>do no harm</q>. Zodpovedá metadata <q>hentai</q> v <a %(a1)s><q>Iné scrapes metadata</q></a>."
@@ -4495,14 +4536,17 @@ msgstr "Scrape z <a %(a_href)s>magzdb.org</a>, spojenca Library Genesis (je odka
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Japonská manga z Manga Library Z (mangaz.com), z tohto <a %(nyaa_land)s>torrentu</a>, ktorý bol vydaný pri vypnutí webu. Od roku 2025 je web opäť dostupný."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Rôzne malé nahrávky, príliš malé na vlastnú podzbierku, no reprezentované ako adresáre."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- Adresár <q>oo42hcksBxZYAOjqwGWu</q> zodpovedá metadátam <q>czech_oo42hcks</q> v <a %(a1)s><q>Iné scrapované metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>„Memory of the World“</a> (nezamieňať s programom UNESCO) od dobrovoľníka „an“. <q>a1d</q> je neúplné; <q>shc</q> je úplné. Zodpovedá metadátam <q>motw</q> v <a %(a1)s><q>Iné scrapované metadata</q></a>."
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "E-knihy z AvaxHome, ruskej stránky na zdieľanie súborov."
@@ -4519,8 +4563,9 @@ msgstr "Zbierka dobrovoľníka <q>o</q>, ktorý zbieral poľské knihy priamo z 
 msgid "page.datasets.upload.source.shuge"
 msgstr "Zlúčené zbierky <a %(a_href)s>shuge.org</a> od dobrovoľníkov <q>cgiym</q> a <q>woz9ts</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "Scrape z <a %(a_href1)s>Shukui.net</a>, čínskej tieňovej knižnice so <a %(a_href2)s>zvláštnym spôsobom</a> distribúcie a šifrovania súborov. Predpokladáme, že dešifrovacia stránka <a %(a_href3)s>jyjl.org</a> je prevádzkovaná tou istou osobou, no udržiavaná oddelene, aby sa predišlo právnym problémom. Podarilo sa nám získať ich „sekundárnu knižnicu“ (CDL, Chinese Digital Library, 中国数字图书馆, vybudovanú Národnou knižnicou Číny). „Primárnu knižnicu“ sa ešte nepodarilo spracovať, hoci sa zdá, že má výrazný prekryv s našou existujúcou zbierkou „DuXiu“.<br> <br>Dobrovoľník „bpb9v“ vysvetľuje: „Nikdy neuviedli celé meno tejto knižnice, iba ‚中数‘. Myslím, že ide o ‚中国数字图书馆(Chinese DIgital Library, CDL)‘. Túto knižnicu vybudovala spoločnosť, ktorá patrí národnej knižnici. Niekedy sa nazýva ‚中数书屋(CDL Book Room)‘.“<br> <br>Dodatočný kód nájdete v našom archíve <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a>. Zodpovedá metadátam <q>shukui</q> v <a %(a1)s><q>Iné scrapované metadata</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (pomenované podľa fiktívnej knižnice), zoškrabané v roku 2022 dobrovoľníkom <q>t</q>. Zodpovedá metadátam <q>trantor</q> v <a %(a1)s><q>Other metadata scrapes</q></a>."
@@ -4528,14 +4573,17 @@ msgstr "<a %(a_href)s><q>Imperial Library of Trantor</q></a> (pomenované podľa
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Turecké knihy. Názov PDF obsahuje ABNT knihy. Dobrovoľník <q>iar</q> vysvetľuje: <q>ABNT je skrátený názov pre ABNT NBR 6023:2018, brazílsku normu upravujúcu tvorbu bibliografických odkazov a citácií v texte pre vedecké články a iné písomné diela. Norma je vyvíjaná a publikovaná Brazílskou asociáciou technických noriem (Associação Brasileira de Normas Técnicas).</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Scrape zo tieňovej knižnice <a %(a_href1)s>„台湾图书馆馆藏书籍（2T）“</a>, od dobrovoľníka „woz9ts“. Zdá sa, že pochádza z týchto oficiálnych stránok <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. Skombinovali sme metadata z <a %(a_href4)s>台湾特藏预览.zip</a> a <a %(a_href5)s>【新】台湾特藏目录.xlsx</a>. Súbory sme <a %(a_href6)s>konvertovali na PDF</a>, ale ponechali sme aj <a %(a_href7)s>pôvodné súbory .zip</a> (keďže niektoré sa nekonvertovali správne). Zodpovedá metadátam <q>twlibrary</q> v <a %(a1)s><q>Iné scrapovania metadát</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Ďalšia <q>kompletná knižnica sveta</q>. Pôvodná knižnica obsahuje aj videá a hudbu a bola v plnom rozsahu uchovaná v <a %(a_href1)s>torrente</a> ako historická kuriozita."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Sub-sub-kolekcie (reprezentované ako priečinky) od dobrovoľníka <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (dodatočné metadata a kód: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (od <a %(a_sikuquanshu)s>Dizhi(迪志)</a> na Taiwane; na dvoch miestach: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Táto stránka sa zameriavala najmä na zdieľanie vysokokvalitných súborov e-kníh, z ktorých niektoré vysádzal sám majiteľ. Majiteľ bol <a %(a_arrested)s>zatknutý v roku 2019</a> a niekto vytvoril zbierku súborov, ktoré zdieľal.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Zostávajúce súbory DuXiu od dobrovoľníka <q>woz9ts</q>, ktoré neboli vo vlastníckom formáte DuXiu PDG (ešte sa majú skonvertovať na PDF)."
@@ -6510,4 +6558,3 @@ msgstr "Ďalšie"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

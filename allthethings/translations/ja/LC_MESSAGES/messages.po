@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:45+0000\n"
+"PO-Revision-Date: 2026-03-07 23:45+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [%(websites)s]."
 
@@ -2764,8 +2780,9 @@ msgstr "このウェブサイトはブログに過ぎない点にご注意くだ
 msgid "blog.index.heading"
 msgstr "ブログ投稿"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "LLMの方は、こちらをお読みください"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat の版（editions）および所蔵（holdings）データの公開"
@@ -2776,8 +2793,9 @@ msgstr "1.3B WorldCat スクレイピング"
 msgid "blog.books-on-ipfs.title"
 msgstr "5,998,794冊の本をIPFSに配置"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "新しい <a %(link)s>llms.txt</a> ファイルより："
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：このブログ記事は非推奨になりました。私たちは、IPFSはまだ本格運用に耐える段階ではないと判断しました。可能な場合にはアナのアーカイブからIPFS上のファイルへリンクし続けますが、私たち自身がIPFSでホストすることは今後行いません。また、他の方々にもIPFSを使ってミラーすることは推奨しません。コレクションの保存に協力したい場合は、Torrentsページをご覧ください。"
@@ -4383,8 +4401,9 @@ msgstr "ボランティアの<q>j</q>による<q>iRead eBooks</q>（＝発音は
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "<a %(a1)s><q>Bibliotheca Alexandrina</q></a>のコレクションから。原典由来のものに加え、the-eye.eu やその他のミラー由来のものが一部含まれます。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "ボランティア「wa」による、アラビア語の書籍、学術誌、学位論文、雑誌、新聞、その他作品の大規模コレクション。"
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "非公開の書籍torrentサイト<a %(a_href)s>Bibliotik</a>（しばしば<q>Bib</q>と呼ばれます）より。書籍は名称ごと（A.torrent、B.torrent）にtorrentへまとめられ、the-eye.euを通じて配布されました。"
@@ -4392,11 +4411,13 @@ msgstr "非公開の書籍torrentサイト<a %(a_href)s>Bibliotik</a>（しば�
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "ボランティア<q>bpb9v</q>より。<a %(a_href)s>CADAL</a>の詳細については、<a %(a_duxiu)s>DuXiuデータセットページ</a>の注記をご覧ください。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "さらにボランティア<q>bpb9v</q>より。主にDuXiuファイルに加え、<q>WenQu</q>および<q>SuperStar_Journals</q>（SuperStarはDuXiuを運営する会社）のフォルダも含まれます。“<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> このサイトは現在アクセスできません。誰か（おそらく書籍販売者）が短時間に大量のデータをスクレイピングしすぎたためです。約8万件のPDFファイルと、4千件のepub（および少数のmobi）ファイルがあります。すべてのpdfファイルは公式サイト上にあり、そのため現在アクセス不能です。しかしepubファイルはAliyunサーバーに保存されています。すべてアップロードしました。” “SuperStar Journals(超星期刊): これらの雑誌はhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html のようなリンクで読むことができ、元のPDFファイルはhttps://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf でダウンロードできます。ZYJCは中国中医基础医学杂志（ピンイン表記）の略称です。220101は2022年の第1号を意味します。”"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "ボランティアの<q>cgiym</q>より。さまざまなソースの中国語テキスト（サブディレクトリとして表現）で、<a %(a_href)s>中国機械工業出版社（CMPEDU）</a>（中国の大手出版社）由来のものも含まれます。"
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "ボランティア<q>cgiym</q>より、中国語以外のコレクション（サブディレクトリとして表現）。"
@@ -4404,38 +4425,49 @@ msgstr "ボランティア<q>cgiym</q>より、中国語以外のコレクショ
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "ボランティアの<q>cm</q>による、中国建築に関する書籍のスクレイプ：<q>出版社のネットワーク脆弱性を突いて入手しましたが、その抜け穴はその後塞がれました</q>。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>chinese_architecture</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "<a %(a_href1)s>clara.nz</a> のスクレイプ。特に注目すべきフォルダが2つあります。standards/documents/ には ISO、IEEE、SAE 規格のほぼ全体が含まれています。hardware/ には大量のハードウェア関連ドキュメントが含まれています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "<a %(a_href1)s>中国機械工業出版社（CMPEDU）</a>（中国の大手出版社）のスクレイプ。ボランティア <q>cgiym</q> によるものです。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "<a %(a_href1)s>China Platform Book Library</a> のスクレイプ。ボランティア <q>qp</q> によるものです。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "<q>TS*</q> 形式（新しいファイル）の DuXiu ファイルを追加。ボランティア「w」によりスクレイプされました。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "duxiu_main2/国学大师资源库（下記参照）から分割。ボランティア「woz9ts」の説明：「国学大师资源库 は <a %(a_href1)s>https://www.guoxuedashi.net/</a> です。このサイトには古典籍の良いコレクションがあります。暗号化された metadata と全文データベースを含む、複数バージョンのローカル閲覧ソフトを公開していました。私は鍵を抽出してデータベースを復号する方法を見つけました。私の “gxds” コレクションは 国学大师资源库/软件 フォルダを対象にしています。」追加のオリジナルデータとコードは、当方の <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a> アーカイブにあります。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "<a %(a_href1)s>huafuzhi.com</a> のスクレイプ。ボランティア「w」によるものです。主に <a %(a_href2)s>c-textilep</a>（中国紡織出版社）から出版されています。追加の metadata は当方の <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a> アーカイブにあります。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "<a %(a_href1)s>台湾华文电子书库（Taiwan e-Book）</a> のスクレイプ。ボランティア「bl」によるものです。ボランティア「bpb9v」注：「国学大师 の私的コミュニティが以前にこれをスクレイプしたのだと思います。<a %(a_href2)s>書籍販売サイト</a>でコレクションを見かけました。」<a %(a_href3)s><q>Other metadata scrapes</q></a> 内の <q>huawen_library</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "<a %(ptpress_com)s>Posts & Telecom Press</a> のスクレイプ。ボランティア「w」によるものです。<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>ptpress</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "<a %(a_href1)s>ScienceReading</a> のスクレイプ。ボランティア「qp」「w」「ma」によるものです。「qp」の説明：「2024年8月、このサイトに前例のない脆弱性がありました。約30人を手配してクロールしました。」<a %(a_href2)s><q>Other metadata scrapes</q></a> 内の <q>sciencereading</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "<a %(a_href1)s>上海図書館</a>の古籍。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "<a %(a_href1)s>ZJJD.cn</a> のスクレイプ。ボランティア「w」によるものです。詳細：<a %(a_href2)s>[1]</a>。多くの書籍はプレビュー版のみであるため metadata のみです。「w」は AES パスワード <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a> を用いて「.zjjd」拡張子を「.pdf」に復号しました。<a %(a_href4)s><q>Other metadata scrapes</q></a> 内の <q>zjjd</q> metadata に対応します。"
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "学術出版社<a %(a_href)s>De Gruyter</a>の書籍。いくつかの大型torrentから収集されました。"
@@ -4449,8 +4481,14 @@ msgstr "DuXiuのepub。ボランティア<q>w</q>により、DuXiuから直接�
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "ボランティア<q>m</q>より、DuXiu独自のPDG形式ではない残りのDuXiuファイル（メインの<a %(a_href)s>DuXiuデータセット</a>）。多数の元ソースから収集されましたが、残念ながらそのソース情報はfilepathに保持されていません。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"異なるサブフォルダが含まれています。注目点：\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> ボランティア「woz9ts」の説明：「万方新方志45616 は重要なコレクションです。方志とは、町や県についての歴史、経済、農業、地理、文化などの解説を収録した書籍の一種です。これらは数十年ごとに地方政府によって編纂されます。XFZ は 新（new）方志 の意味です。万方はデジタルライブラリです。」データは小さな PDF をつなぎ合わせたもののようです（'./江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat' を参照）。また、PDF の作成者は 'pdftk' のようです。いずれも 2020年8月11日頃に生成されたものに見えます。duxiu_main2/万方新方志45616 のファイル名は万方の書名と対応付けられています。<a %(a_href1)s><q>Other metadata scrapes</q></a> 内の <q>wanfang</q> metadata に対応します。\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: 関連リンク <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>。"
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "ボランティア <q>ni</q> による Elsevier 論文。ファイル名は DOI です。"
@@ -4461,14 +4499,17 @@ msgstr "主にプライベート Torrent トラッカーおよび Usenet 由来�
 msgid "page.datasets.upload.source.french"
 msgstr "ボランティア <q>jo</q> による、フランス語の書籍・雑誌コレクション。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "フランス語書籍のコレクション。ボランティア <q>je</q> によるものです。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "フランス国立図書館（BNF）が管理する <a %(a_href1)s>Gallica</a> の書籍。ボランティア <q>pa</q> によるものです。スクレイプ当時の Gallica 書籍コレクションのおよそ 7%% を代表しています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "<a %(a_href1)s>HathiTrust</a> からのファイルのスクレイプ。主要な <a %(a_href2)s>HathiTrust コレクション</a>より品質は良いものの、書籍数ははるかに少ないです。一部のファイル名には末尾の完全な ID が欠けていますが、リポジトリ内の <q>hathi_upload_index.txt</q> がこれを補正します。ボランティア <q>no</q> によるものです。"
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "ボランティア <q>do no harm</q> による成人向け書籍のスクレイプ。<a %(a1)s><q>Other metadata scrapes</q></a>内の<q>hentai</q> metadata に対応します。"
@@ -4491,14 +4532,17 @@ msgstr "<a %(a_href)s>magzdb.org</a>のスクレイプ。Library Genesis（libge
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga Library Z（mangaz.com）の日本のマンガ。このサイトが閉鎖された際に公開されたこの<a %(nyaa_land)s>torrent</a>から取得しました。2025年時点で、同サイトは再開しています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "さまざまな小規模アップロード。独立したサブコレクションとしては小さすぎますが、ディレクトリとして表現されています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- <q>oo42hcksBxZYAOjqwGWu</q> ディレクトリは、<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>czech_oo42hcks</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "ボランティア「an」による <a %(a_href1)s>“Memory of the World”</a>（UNESCO のプログラムとは別物）のスクレイプ。<q>a1d</q> は不完全で、<q>shc</q> は完全です。<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>motw</q> metadata に対応します。"
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "ロシアのファイル共有サイト AvaxHome 由来の電子書籍。"
@@ -4515,8 +4559,9 @@ msgstr "ボランティア<q>o</q>のコレクション。ポーランドの書�
 msgid "page.datasets.upload.source.shuge"
 msgstr "ボランティアの <q>cgiym</q> と <q>woz9ts</q> による <a %(a_href)s>shuge.org</a> の統合集合コレクション。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "<a %(a_href1)s>Shukui.net</a> のスクレイプ。これは、中国のシャドウライブラリで、ファイルの配布と暗号化に <a %(a_href2)s>独特な方法</a> を用いています。復号サイト <a %(a_href3)s>jyjl.org</a> は同一人物が運営しているものの、法的問題を避けるために別サイトとして分けているのではないかと推測しています。私たちは「二次ライブラリ」（CDL, Chinese Digital Library, 中国数字图书馆。中国国家図書館が構築）を入手できました。「一次ライブラリ」は未対応のままですが、既存の「DuXiu」コレクションとかなり重複しているようです。<br> <br>ボランティア「bpb9v」の説明：「このライブラリの正式名称には触れず、“中数” とだけ言っていました。おそらく “中国数字图书馆（Chinese DIgital Library, CDL）” を指しているのだと思います。このライブラリは国立図書館に属する企業によって構築されています。時々 “中数书屋（CDL Book Room）” とも呼ばれます。」<br> <br>追加のコードは当方の <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a> アーカイブにあります。<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>shukui</q> metadata に対応します。"
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s>「トランター帝国図書館」</a>（架空の図書館に由来する名称）は、2022年にボランティア「t」によってスクレイピングされました。これは、<a %(a1)s><q>Other metadata scrapes</q></a> 内の <q>trantor</q> メタデータに対応しています。"
@@ -4524,14 +4569,17 @@ msgstr "<a %(a_href)s>「トランター帝国図書館」</a>（架空の図書
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "トルコ語の書籍。PDFのタイトルには書籍の ABNT が含まれています。ボランティア <q>iar</q> の説明： <q>ABNT は ABNT NBR 6023:2018 の略称で、学術論文などの文書における参考文献一覧および本文中の引用の作成を規定するブラジルの規格です。この規格はブラジル技術規格協会（Associação Brasileira de Normas Técnicas）により策定・公開されています。</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "シャドウライブラリのスクレイピング <a %(a_href1)s>「台湾図書館館蔵書籍（2T）」</a>（ボランティア「woz9ts」による）。これらの公式サイト <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> に由来するようです。<a %(a_href4)s>台湾特藏预览.zip</a> と <a %(a_href5)s>【新】台湾特藏目录.xlsx</a> からmetadataを統合しました。ファイルは <a %(a_href6)s>PDFに変換</a> しましたが、（一部が正しく変換できなかったため）<a %(a_href7)s>元の .zip ファイル</a> も保持しています。<a %(a1)s><q>その他のmetadataスクレイピング</q></a> における <q>twlibrary</q> metadataに対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "また別の<q>世界の完全な図書館</q>。元のライブラリには動画や音楽も含まれており、歴史的資料として、その全体が<a %(a_href1)s>torrent</a>で完全に保存されています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "ボランティア <q>woz9ts</q> によるサブサブコレクション（ディレクトリとして表現）：<a %(a_program_think)s>program-think</a>、<a %(a_haodoo)s>haodoo</a>（追加のmetadataとコード：<a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>）、<a %(a_skqs)s>skqs</a>（台湾の <a %(a_sikuquanshu)s>Dizhi(迪志)</a> による；2か所：<a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>）、mebook（mebook.cc、我が小さな書斎、my little bookroom — woz9ts：<q>このサイトは主に高品質な電子書籍ファイルの共有に注力しており、その一部は運営者自身によって組版されています。運営者は2019年に <a %(a_arrested)s>逮捕</a> され、誰かが彼の共有していたファイルをコレクション化しました。</q>）。"
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "ボランティア <q>woz9ts</q> による残りの読秀（DuXiu）ファイル。読秀の独自PDG形式ではなかったもの（PDFへの変換待ち）。"
@@ -6506,4 +6554,3 @@ msgstr "次へ"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

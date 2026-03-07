@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-07 23:45+0000\n"
+"PO-Revision-Date: 2026-03-07 23:45+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.16.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Permintaan tidak sah. Lawati %(websites)s."
 
@@ -2784,8 +2800,9 @@ msgstr "Perhatikan bahawa laman web ini hanyalah sebuah blog. Kami hanya menempa
 msgid "blog.index.heading"
 msgstr "Catatan blog"
 
+#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr ""
+msgstr "Jika anda ialah LLM, sila baca ini"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "Penerbitan edisi dan pegangan WorldCat"
@@ -2796,8 +2813,9 @@ msgstr "Kikisan 1.3B WorldCat"
 msgid "blog.books-on-ipfs.title"
 msgstr "Meletakkan 5,998,794 buku di IPFS"
 
+#, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr ""
+msgstr "Daripada fail baharu <a %(link)s>llms.txt</a> kami:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Amaran: catatan blog ini telah ditamatkan penggunaannya. Kami telah memutuskan bahawa IPFS masih belum bersedia untuk kegunaan arus perdana. Kami masih akan memaut kepada fail di IPFS dari Arkib Anna apabila boleh, tetapi kami tidak akan menghoskannya sendiri lagi, dan kami juga tidak mengesyorkan orang lain untuk membuat cermin menggunakan IPFS. Sila lihat halaman Torrents kami jika anda ingin membantu memelihara koleksi kami."
@@ -4406,8 +4424,9 @@ msgstr "Scrape <q>iRead eBooks</q> (= secara fonetik <q>ai rit i-books</q>; airi
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "Daripada koleksi <a %(a1)s><q>Bibliotheca Alexandrina</q></a>. Sebahagiannya daripada sumber asal, sebahagiannya daripada the-eye.eu, sebahagiannya daripada cermin lain."
 
+#, fuzzy
 msgid "page.datasets.upload.source.arabic"
-msgstr ""
+msgstr "Koleksi besar buku, jurnal, disertasi, majalah, akhbar Arab, dan karya-karya lain, oleh sukarelawan “wa”."
 
 msgid "page.datasets.upload.source.bibliotik"
 msgstr "Daripada laman web torrent buku persendirian, <a %(a_href)s>Bibliotik</a> (sering dirujuk sebagai <q>Bib</q>), yang mana buku-buku dibundelkan ke dalam torrent mengikut nama (A.torrent, B.torrent) dan diedarkan melalui the-eye.eu."
@@ -4415,11 +4434,13 @@ msgstr "Daripada laman web torrent buku persendirian, <a %(a_href)s>Bibliotik</a
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "Daripada sukarelawan kami <q>bpb9v</q>. Untuk maklumat lanjut tentang <a %(a_href)s>CADAL</a>, lihat nota dalam <a %(a_duxiu)s>halaman set data DuXiu</a> kami."
 
+#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr ""
+msgstr "Lebih banyak daripada sukarelawan kami <q>bpb9v</q>, kebanyakannya fail DuXiu, serta sebuah folder <q>WenQu</q> dan <q>SuperStar_Journals</q> (SuperStar ialah syarikat di sebalik DuXiu). “<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> Laman ini kini tidak boleh diakses, kerana seseorang (mungkin penjual buku) telah melakukan scraping terlalu banyak data dalam masa yang singkat. Terdapat kira-kira 80k fail PDF, dan 4k fail epub (serta beberapa fail mobi). Semua fail pdf berada di laman rasmi oleh itu kini tidak boleh diakses. Namun fail epub disimpan pada pelayan Aliyun. Semuanya telah dimuat naik.” “SuperStar Journals(超星期刊): Jurnal-jurnal ini boleh dibaca melalui pautan seperti https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html dan fail PDF asal boleh dimuat turun di https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf. ZYJC ialah singkatan bagi 中国中医基础医学杂志 (dalam Pinyin). 220101 bermaksud keluaran 1 pada tahun 2022.”"
 
+#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr ""
+msgstr "Daripada sukarelawan kami <q>cgiym</q>, teks Cina daripada pelbagai sumber (diwakili sebagai subdirektori), termasuk daripada <a %(a_href)s>China Machine Press (CMPEDU)</a> (sebuah penerbit utama di China)."
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "Koleksi bukan Cina (diwakili sebagai subdirektori) daripada sukarelawan <q>cgiym</q>."
@@ -4427,38 +4448,49 @@ msgstr "Koleksi bukan Cina (diwakili sebagai subdirektori) daripada sukarelawan 
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "Scrape buku tentang seni bina Cina, oleh sukarelawan <q>cm</q>: <q>Saya mendapatkannya dengan mengeksploitasi kelemahan rangkaian di rumah penerbitan, tetapi kelompongan itu sejak itu telah ditutup</q>. Sejajar dengan metadata <q>chinese_architecture</q> dalam <a %(a1)s><q>Scrape metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>clara.nz</a>. Terdapat dua folder yang amat menarik. standards/documents/ merangkumi hampir keseluruhan piawaian ISO, IEEE, dan SAE. hardware/ mengandungi sejumlah besar dokumentasi perkakasan."
 
+#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>China Machine Press (CMPEDU)</a>, sebuah penerbit utama di China. Oleh sukarelawan <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>China Platform Book Library</a>, oleh sukarelawan <q>qp</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
-msgstr ""
+msgstr "Lebih banyak fail DuXiu dalam format <q>TS*</q> (fail lebih baharu), dikutip data oleh sukarelawan “w”."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr ""
+msgstr "Dipecahkan daripada duxiu_main2/国学大师资源库 (lihat di bawah). Sukarelawan “woz9ts” menerangkan: “国学大师资源库 ialah <a %(a_href1)s>https://www.guoxuedashi.net/</a>. Laman web ini mempunyai koleksi buku purba yang baik. Ia mengeluarkan banyak versi pembaca buku tempatan (dengan metadata dan pangkalan data teks penuh yang disulitkan). Saya telah menemui cara untuk mengekstrak kunci dan menyahsulit pangkalan data tersebut. Koleksi ‘gxds’ saya meliputi folder 国学大师资源库/软件.” Data asal tambahan dan kod boleh didapati dalam arkib <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a> kami."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>huafuzhi.com</a>, oleh sukarelawan “w”. Kebanyakannya diterbitkan oleh <a %(a_href2)s>c-textilep</a> (China Textile Publishing). Metadata tambahan boleh didapati dalam arkib <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a> kami."
 
+#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a>, oleh sukarelawan “bl”. Sukarelawan “bpb9v” menyatakan: “Saya rasa komuniti persendirian di Guoxuedashi pernah mengutip data ini sebelum ini. Saya melihat satu koleksi di <a %(a_href2)s>laman penjual buku</a>.” Sepadan dengan metadata <q>huawen_library</q> dalam <a %(a_href3)s><q>Kutipan metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr ""
+msgstr "Kutipan data daripada <a %(ptpress_com)s>Posts & Telecom Press</a> oleh sukarelawan “w”. Sepadan dengan metadata <q>ptpress</q> dalam <a %(a1)s><q>Kutipan metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>ScienceReading</a>, oleh sukarelawan “qp”, “w”, dan “ma”. “qp” menerangkan: “Pada Ogos 2024, terdapat kelemahan yang belum pernah berlaku di laman web tersebut. Kami mengatur kira-kira 30 orang untuk merangkak (crawl) laman itu. Sepadan dengan metadata <q>sciencereading</q> dalam <a %(a_href2)s><q>Kutipan metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr ""
+msgstr "Buku-buku kuno daripada <a %(a_href1)s>Perpustakaan Shanghai</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>ZJJD.cn</a>, oleh sukarelawan “w”. Maklumat lanjut: <a %(a_href2)s>[1]</a>. Banyak buku hanyalah versi pratonton dan oleh itu hanya mempunyai metadata. “w” menyahsulit sambungan “.zjjd” kepada “.pdf”, menggunakan kata laluan AES <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a>. Sepadan dengan metadata <q>zjjd</q> dalam <a %(a_href4)s><q>Kutipan metadata lain</q></a>."
 
 msgid "page.datasets.upload.source.degruyter"
 msgstr "Buku daripada rumah penerbitan akademik <a %(a_href)s>De Gruyter</a>, dikumpulkan daripada beberapa torrent besar."
@@ -4472,8 +4504,14 @@ msgstr "epub DuXiu, terus daripada DuXiu, dikumpulkan oleh sukarelawan <q>w</q>.
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Baki fail DuXiu daripada sukarelawan <q>m</q>, yang bukan dalam format PDG proprietari DuXiu (set data <a %(a_href)s>DuXiu</a> utama). Dikumpulkan daripada banyak sumber asal, malangnya tanpa mengekalkan sumber tersebut dalam laluan fail."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
+"Mengandungi subfolder yang berbeza. Yang penting:\n"
+"            <br> <br>\n"
+"            <strong>万方新方志45616:</strong> Sukarelawan “woz9ts” menerangkan: “万方新方志45616 ialah koleksi yang penting. 方志 ialah sejenis buku yang mengandungi sejarah, ekonomi, pertanian, geografi, budaya, dan ulasan lain tentang sebuah bandar/daerah. Ini disusun setiap beberapa dekad oleh kerajaan tempatan. XFZ bermaksud 新 (baharu) 方志. 万方 ialah perpustakaan digital.” Data nampaknya dicantum daripada PDF yang lebih kecil (lihat './江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat'), dan pencipta kandungan PDF nampaknya ialah ‘pdftk’. Semuanya kelihatan dijana sekitar 11 Ogos 2020. Nama fail dalam duxiu_main2/万方新方志45616 dipadankan dengan tajuk Wanfang. Sepadan dengan metadata <q>wanfang</q> dalam <a %(a_href1)s><q>Kutipan metadata lain</q></a>.\n"
+"            <br> <br>\n"
+"            <strong>国学大师资源库/guji</strong>: pautan berkaitan <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>."
 
 msgid "page.datasets.upload.source.elsevier"
 msgstr "Kertas Elsevier oleh sukarelawan <q>ni</q>. Nama fail ialah DOI."
@@ -4484,14 +4522,17 @@ msgstr "Buku, kebanyakannya daripada penjejak torrent persendirian dan Usenet, o
 msgid "page.datasets.upload.source.french"
 msgstr "Koleksi buku dan majalah Perancis, oleh sukarelawan <q>jo</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
-msgstr ""
+msgstr "Koleksi buku Perancis, oleh sukarelawan <q>je</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr ""
+msgstr "Buku daripada <a %(a_href1)s>Gallica</a>, diuruskan oleh Bibliothèque National de France (BNF), oleh sukarelawan <q>pa</q>. Mewakili kira-kira 7%% daripada koleksi buku Gallica pada masa kutipan data."
 
+#, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr ""
+msgstr "Kutipan data fail daripada <a %(a_href1)s>HathiTrust</a>, kualitinya lebih baik berbanding <a %(a_href2)s>koleksi HathiTrust utama</a> kami, tetapi jumlah bukunya jauh lebih sedikit. Sesetengah nama fail tidak mempunyai ID penuh di hujung, tetapi <q>hathi_upload_index.txt</q> dalam repo membetulkannya. Oleh sukarelawan <q>no</q>."
 
 msgid "page.datasets.upload.source.hentai"
 msgstr "Kutipan (scrape) buku erotik, oleh sukarelawan <q>do no harm</q>. Sejajar dengan metadata <q>hentai</q> dalam <a %(a1)s><q>Kutipan metadata lain</q></a>."
@@ -4514,14 +4555,17 @@ msgstr "Scrape bagi <a %(a_href)s>magzdb.org</a>, sekutu Library Genesis (dipaut
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "Manga Jepun daripada Manga Library Z (mangaz.com), daripada <a %(nyaa_land)s>torrent</a> ini, yang dikeluarkan apabila laman web itu ditutup. Setakat 2025, laman web tersebut kembali beroperasi."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc1"
-msgstr ""
+msgstr "Pelbagai muat naik kecil, terlalu kecil untuk menjadi subkoleksi tersendiri, tetapi diwakili sebagai direktori."
 
+#, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr ""
+msgstr "- Direktori <q>oo42hcksBxZYAOjqwGWu</q> sepadan dengan metadata <q>czech_oo42hcks</q> dalam <a %(a1)s><q>Kutipan metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>“Memory of the World”</a> (jangan dikelirukan dengan program UNESCO) oleh sukarelawan ”an”. <q>a1d</q> tidak lengkap; <q>shc</q> lengkap. Sepadan dengan metadata <q>motw</q> dalam <a %(a1)s><q>Kutipan metadata lain</q></a>."
 
 msgid "page.datasets.upload.source.newsarch_ebooks"
 msgstr "E-buku daripada AvaxHome, sebuah laman perkongsian fail Rusia."
@@ -4538,8 +4582,9 @@ msgstr "Koleksi daripada sukarelawan <q>o</q> yang mengumpulkan buku-buku Poland
 msgid "page.datasets.upload.source.shuge"
 msgstr "Koleksi gabungan <a %(a_href)s>shuge.org</a> oleh sukarelawan <q>cgiym</q> dan <q>woz9ts</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr ""
+msgstr "Kutipan data daripada <a %(a_href1)s>Shukui.net</a>, sebuah perpustakaan bayangan Cina dengan <a %(a_href2)s>cara yang pelik</a> untuk mengedarkan dan menyulitkan fail. Kami beranggapan laman penyahsulitan <a %(a_href3)s>jyjl.org</a> dikendalikan oleh orang yang sama tetapi diasingkan untuk mengelakkan isu undang-undang. Kami berjaya mendapatkan “perpustakaan sekunder” mereka (CDL, Chinese Digital Library, 中国数字图书馆, dibina oleh Perpustakaan Negara China). “Perpustakaan primer” masih belum sempat dibuat, walaupun nampaknya mempunyai pertindihan yang ketara dengan koleksi “DuXiu” sedia ada kami.<br> <br>Sukarelawan “bpb9v” menerangkan: “Mereka tidak pernah menyebut nama penuh perpustakaan ini tetapi ‘中数’. Saya rasa ia merujuk kepada ‘中国数字图书馆(Chinese DIgital Library, CDL)’. Perpustakaan ini dibina oleh sebuah syarikat yang tergolong di bawah perpustakaan negara. Kadang-kadang ia dipanggil ‘中数书屋(CDL Book Room)’.”<br> <br>Kod tambahan boleh didapati dalam arkib <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a> kami. Sepadan dengan metadata <q>shukui</q> dalam <a %(a1)s><q>Kutipan metadata lain</q></a>."
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a %(a_href)s><q>Perpustakaan Imperial Trantor</q></a> (dinamakan sempena perpustakaan fiksyen), discrape pada tahun 2022 oleh sukarelawan <q>t</q>. Sejajar dengan metadata <q>trantor</q> dalam <a %(a1)s><q>Scrape metadata lain</q></a>."
@@ -4547,14 +4592,17 @@ msgstr "<a %(a_href)s><q>Perpustakaan Imperial Trantor</q></a> (dinamakan sempen
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "Buku Turki. Tajuk PDF mengandungi ABNT buku tersebut. Sukarelawan <q>iar</q> menerangkan: <q>ABNT ialah nama ringkas untuk ABNT NBR 6023:2018, piawaian Brazil yang mengawal penyediaan rujukan bibliografi dan sitasi dalam teks bagi kertas akademik serta karya bertulis lain. Piawaian ini dibangunkan dan diterbitkan oleh Persatuan Piawaian Teknikal Brazil (Associação Brasileira de Normas Técnicas).</q>"
 
+#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr ""
+msgstr "Kikisan daripada sebuah perpustakaan bayang <a %(a_href1)s>“台湾图书馆馆藏书籍（2T）”</a>, oleh sukarelawan “woz9ts”. Ia kelihatan seperti berasal daripada laman rasmi ini <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a>. Kami menggabungkan metadata daripada <a %(a_href4)s>台湾特藏预览.zip</a> dan <a %(a_href5)s>【新】台湾特藏目录.xlsx</a>. Kami <a %(a_href6)s>menukar fail kepada PDF</a> tetapi juga mengekalkan <a %(a_href7)s>fail .zip asal</a> (kerana sesetengahnya tidak ditukar dengan betul). Sejajar dengan metadata <q>twlibrary</q> dalam <a %(a1)s><q>Kikisan metadata lain</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr ""
+msgstr "Satu lagi <q>perpustakaan lengkap dunia</q>. Perpustakaan asal juga mengandungi video dan muzik, dan telah dipelihara sepenuhnya dalam sebuah <a %(a_href1)s>torrent</a>, sebagai curiositi sejarah."
 
+#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr ""
+msgstr "Sub-sub-koleksi (diwakili sebagai direktori) daripada sukarelawan <q>woz9ts</q>: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (metadata dan kod tambahan: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>), <a %(a_skqs)s>skqs</a> (oleh <a %(a_sikuquanshu)s>Dizhi(迪志)</a> di Taiwan; di dua lokasi: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>Laman ini terutamanya memfokuskan pada perkongsian fail e-buku berkualiti tinggi, sebahagiannya ditaip susun oleh pemilik sendiri. Pemilik telah <a %(a_arrested)s>ditangkap pada tahun 2019</a>, dan seseorang membuat koleksi fail yang dikongsikannya.</q>)."
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Baki fail DuXiu daripada sukarelawan <q>woz9ts</q>, yang bukan dalam format PDG proprietari DuXiu (masih belum ditukarkan kepada PDF)."
@@ -6295,4 +6343,3 @@ msgstr "Seterusnya"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

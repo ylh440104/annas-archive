@@ -2060,23 +2060,23 @@ msgstr "<strong>“records” and “files” collections.</strong> በተለም
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> የAACID ቅርጸት ይህ ነው፡ <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>። ለምሳሌ፣ እኛ ያስተላለፍነው አንድ እውነተኛ AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code> ነው።"
+msgstr "<strong>AACID.</strong> የAACID ቅርጸት ይህ ነው፡ <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>። ለምሳሌ፣ እኛ ያስተላለፍነው አንድ እውነተኛ AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code> ነው።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: የስብስብ ስም፣ ይህም የASCII ፊደላት፣ ቁጥሮች፣ እና አንድ መስመር ላይ ያሉ ምልክቶችን ሊያካትት ይችላል (ነገር ግን ሁለት መስመር ላይ ያሉ ምልክቶች አይኖሩበትም)።"
+msgstr "<code>{{collection}}</code>: የስብስብ ስም፣ ይህም የASCII ፊደላት፣ ቁጥሮች፣ እና አንድ መስመር ላይ ያሉ ምልክቶችን ሊያካትት ይችላል (ነገር ግን ሁለት መስመር ላይ ያሉ ምልክቶች አይኖሩበትም)።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: የISO 8601 አጭር እትም፣ ሁሌም በUTC ውስጥ፣ ለምሳሌ <code>20220723T194746Z</code>። ይህ ቁጥር ለእያንዳንዱ ማስተላለፍ መጨረሻ ላይ መጨመር አለበት፣ ነገር ግን ትክክለኛ ምርጫው በስብስብ ላይ ሊለያይ ይችላል። የመሰብሰብ ጊዜ ወይም የመለያ መፍጠር ጊዜ መጠቀም እንመክራለን።"
+msgstr "<code>{{ISO 8601 timestamp}}</code>: የISO 8601 አጭር እትም፣ ሁሌም በUTC ውስጥ፣ ለምሳሌ <code>20220723T194746Z</code>። ይህ ቁጥር ለእያንዳንዱ ማስተላለፍ መጨረሻ ላይ መጨመር አለበት፣ ነገር ግን ትክክለኛ ምርጫው በስብስብ ላይ ሊለያይ ይችላል። የመሰብሰብ ጊዜ ወይም የመለያ መፍጠር ጊዜ መጠቀም እንመክራለን።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: የስብስብ ልዩ መለያ፣ ከሚፈለግ ከሆነ፣ ለምሳሌ የZ-Library መለያ። ሊጥፋ ወይም ሊነካ ይችላል። የAACID 150 ቁምፊዎችን ከሚሻል ከሆነ ሊጥፋ ወይም ሊነካ አለበት።"
+msgstr "<code>{{collection-specific ID}}</code>: የስብስብ ልዩ መለያ፣ ከሚፈለግ ከሆነ፣ ለምሳሌ የZ-Library መለያ። ሊጥፋ ወይም ሊነካ ይችላል። የAACID 150 ቁምፊዎችን ከሚሻል ከሆነ ሊጥፋ ወይም ሊነካ አለበት።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: የUUID ነገር ነው ነገር ግን ወደ ASCII የተገፋ፣ ለምሳሌ በbase57 ተጠቅመን። እ.ኤ.አ እኛ በአሁኑ ጊዜ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> የPython ቤተ መጻሕፍት እንጠቀማለን።"
+msgstr "<code>{{shortuuid}}</code>: የUUID ነገር ነው ነገር ግን ወደ ASCII የተገፋ፣ ለምሳሌ በbase57 ተጠቅመን። እ.ኤ.አ እኛ በአሁኑ ጊዜ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> የPython ቤተ መጻሕፍት እንጠቀማለን።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

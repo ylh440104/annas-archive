@@ -1554,19 +1554,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>„Datensätze“ und „Dateien“ Sammlungen.</strong> Üblicherweise ist es oft praktisch, „Datensätze“ und „Dateien“ als verschiedene Sammlungen zu veröffentlichen, damit sie zu unterschiedlichen Zeitplänen veröffentlicht werden können, z. B. basierend auf Scraping-Raten. Ein „Datensatz“ ist eine Sammlung, die nur Metadaten enthält, wie Buchtitel, Autoren, ISBNs usw., während „Dateien“ die Sammlungen sind, die eigentlichen Dateien selbst enthalten (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Das Format von AACID ist: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Zum Beispiel lautet eine tatsächliche AACID, die wir veröffentlicht haben, <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Das Format von AACID ist: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Zum Beispiel lautet eine tatsächliche AACID, die wir veröffentlicht haben, <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: der Sammlungsname, der ASCII-Buchstaben, Zahlen und Unterstriche enthalten kann (aber keine doppelten Unterstriche)."
+msgstr "<code>{{collection}}</code>: der Sammlungsname, der ASCII-Buchstaben, Zahlen und Unterstriche enthalten kann (aber keine doppelten Unterstriche)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: eine Kurzversion von ISO 8601, stets in UTC, z. B. <code>20220723T194746Z</code>. Diese Zahl muss bei jeder Veröffentlichung monoton ansteigen, auch wenn ihre genaue Semantik je nach Sammlung variieren kann. Wir empfehlen, die Zeit des Scrapings oder der ID-Generierung zu verwenden."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: eine Kurzversion von ISO 8601, stets in UTC, z. B. <code>20220723T194746Z</code>. Diese Zahl muss bei jeder Veröffentlichung monoton ansteigen, auch wenn ihre genaue Semantik je nach Sammlung variieren kann. Wir empfehlen, die Zeit des Scrapings oder der ID-Generierung zu verwenden."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{sammlungsspezifische ID}</code>: eine sammlungsspezifische Kennung, falls zutreffend, z. B. die Z-Library-ID. Kann weggelassen oder gekürzt werden. Muss weggelassen oder gekürzt werden, wenn die AACID andernfalls 150 Zeichen überschreiten würde."
+msgstr "<code>{{sammlungsspezifische ID}}</code>: eine sammlungsspezifische Kennung, falls zutreffend, z. B. die Z-Library-ID. Kann weggelassen oder gekürzt werden. Muss weggelassen oder gekürzt werden, wenn die AACID andernfalls 150 Zeichen überschreiten würde."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: eine UUID, aber zu ASCII komprimiert, z. B. mittels base57. Wir verwenden derzeit die Python-Bibliothek <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: eine UUID, aber zu ASCII komprimiert, z. B. mittels base57. Wir verwenden derzeit die Python-Bibliothek <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID-Bereich.</strong> Da AACIDs monoton steigende Zeitstempel enthalten, können wir diese nutzen, um Bereiche innerhalb einer bestimmten Sammlung zu kennzeichnen. Wir verwenden dieses Format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, wobei die Zeitstempel inklusiv sind. Dies entspricht der ISO-8601-Notation. Bereiche sind zusammenhängend und können sich überschneiden; im Falle einer Überschneidung müssen sie jedoch identische Datensätze wie die zuvor in dieser Sammlung veröffentlichte Version enthalten (da AACs unveränderlich sind). Fehlende Datensätze sind nicht erlaubt."

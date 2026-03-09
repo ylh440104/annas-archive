@@ -2067,23 +2067,23 @@ msgstr "<strong>„ჩანაწერები“ და „ფაილე�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID-ის ფორმატია: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. მაგალითად, რეალური AACID, რომელიც ჩვენ გამოვუშვით, არის <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID-ის ფორმატია: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. მაგალითად, რეალური AACID, რომელიც ჩვენ გამოვუშვით, არის <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: კოლექციის სახელი, რომელიც შეიძლება შეიცავდეს ASCII ასოებს, რიცხვებს და ხაზს (მაგრამ არა ორმაგ ხაზს)."
+msgstr "<code>{{collection}}</code>: კოლექციის სახელი, რომელიც შეიძლება შეიცავდეს ASCII ასოებს, რიცხვებს და ხაზს (მაგრამ არა ორმაგ ხაზს)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601-ის მოკლე ვერსია, ყოველთვის UTC-ში, მაგალითად <code>20220723T194746Z</code>. ეს რიცხვი უნდა გაიზარდოს მონოტონურად ყოველი გამოშვებისთვის, თუმცა მისი ზუსტი სემანტიკა შეიძლება განსხვავდებოდეს კოლექციის მიხედვით. ჩვენ გირჩევთ გამოიყენოთ სკრაპინგის ან ID-ის გენერირების დრო."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601-ის მოკლე ვერსია, ყოველთვის UTC-ში, მაგალითად <code>20220723T194746Z</code>. ეს რიცხვი უნდა გაიზარდოს მონოტონურად ყოველი გამოშვებისთვის, თუმცა მისი ზუსტი სემანტიკა შეიძლება განსხვავდებოდეს კოლექციის მიხედვით. ჩვენ გირჩევთ გამოიყენოთ სკრაპინგის ან ID-ის გენერირების დრო."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: კოლექციის სპეციფიური იდენტიფიკატორი, თუ შესაძლებელია, მაგალითად Z-Library ID. შეიძლება გამოტოვოთ ან შეამციროთ. უნდა გამოტოვოთ ან შეამციროთ, თუ AACID სხვაგვარად გადააჭარბებს 150 სიმბოლოს."
+msgstr "<code>{{collection-specific ID}}</code>: კოლექციის სპეციფიური იდენტიფიკატორი, თუ შესაძლებელია, მაგალითად Z-Library ID. შეიძლება გამოტოვოთ ან შეამციროთ. უნდა გამოტოვოთ ან შეამციროთ, თუ AACID სხვაგვარად გადააჭარბებს 150 სიმბოლოს."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, მაგრამ შეკუმშული ASCII-ში, მაგალითად, base57-ის გამოყენებით. ჩვენ ამჟამად ვიყენებთ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python ბიბლიოთეკას."
+msgstr "<code>{{shortuuid}}</code>: UUID, მაგრამ შეკუმშული ASCII-ში, მაგალითად, base57-ის გამოყენებით. ჩვენ ამჟამად ვიყენებთ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python ბიბლიოთეკას."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

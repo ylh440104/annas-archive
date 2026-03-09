@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Collections « records » et « files ».</strong> Par convention, il est souvent pratique de publier les « records » et les « files » en tant que collections distinctes, afin qu’elles puissent être publiées selon des calendriers différents, par exemple en fonction des rythmes de scraping. Un « record » est une collection composée uniquement de metadata, contenant des informations comme les titres de livres, les auteurs, les ISBN, etc., tandis que les « files » sont les collections qui contiennent les fichiers eux-mêmes (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Le format de l'AACID est le suivant : <code style=\"color : #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Par exemple, un AACID réel que nous avons publié est <code style=\"color : #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Le format de l'AACID est le suivant : <code style=\"color : #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Par exemple, un AACID réel que nous avons publié est <code style=\"color : #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code> : le nom de la collection, qui peut contenir des lettres ASCII, des chiffres et des tirets bas (mais pas de double tiret bas)."
+msgstr "<code>{{collection}}</code> : le nom de la collection, qui peut contenir des lettres ASCII, des chiffres et des tirets bas (mais pas de double tiret bas)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code> : une version courte de l’ISO 8601, toujours en UTC, par ex. <code>20220723T194746Z</code>. Ce nombre doit augmenter de façon monotone à chaque publication, même si sa sémantique exacte peut varier selon la collection. Nous suggérons d’utiliser l’heure du scraping ou celle de la génération de l’ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code> : une version courte de l’ISO 8601, toujours en UTC, par ex. <code>20220723T194746Z</code>. Ce nombre doit augmenter de façon monotone à chaque publication, même si sa sémantique exacte peut varier selon la collection. Nous suggérons d’utiliser l’heure du scraping ou celle de la génération de l’ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code> : un identifiant propre à la collection, le cas échéant, par ex. l’ID Z-Library. Peut être omis ou tronqué. Doit être omis ou tronqué si l’AACID dépasserait autrement 150 caractères."
+msgstr "<code>{{collection-specific ID}}</code> : un identifiant propre à la collection, le cas échéant, par ex. l’ID Z-Library. Peut être omis ou tronqué. Doit être omis ou tronqué si l’AACID dépasserait autrement 150 caractères."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code> : un UUID compressé en ASCII, par ex. en utilisant base57. Nous utilisons actuellement la bibliothèque Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code> : un UUID compressé en ASCII, par ex. en utilisant base57. Nous utilisons actuellement la bibliothèque Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Plage d'AACID.</strong> Étant donné que les AACIDs contiennent des timestamps qui augmentent de manière monotone, nous pouvons les utiliser pour indiquer des plages au sein d'une collection particulière. Nous utilisons ce format : <code style=\"color : blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, où les timestamps sont inclusifs. Cela est cohérent avec la notation ISO 8601. Les plages sont continues et peuvent se chevaucher, mais en cas de chevauchement, elles doivent contenir des archives identiques à celles précédemment publiées dans cette collection (puisque les AACs sont immuables). Les archives manquantes ne sont pas autorisées."

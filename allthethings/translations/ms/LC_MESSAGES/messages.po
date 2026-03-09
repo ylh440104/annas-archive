@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Koleksi “rekod” dan “fail”.</strong> Secara konvensyen, selalunya memudahkan untuk menerbitkan “rekod” dan “fail” sebagai koleksi berasingan, supaya ia boleh dikeluarkan mengikut jadual yang berbeza, cth. berdasarkan kadar pengikisan (scraping). “Rekod” ialah koleksi metadata sahaja, mengandungi maklumat seperti tajuk buku, pengarang, ISBN, dan sebagainya, manakala “fail” ialah koleksi yang mengandungi fail sebenar itu sendiri (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID adalah seperti berikut: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Sebagai contoh, AACID sebenar yang kami keluarkan ialah <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID adalah seperti berikut: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Sebagai contoh, AACID sebenar yang kami keluarkan ialah <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: nama koleksi, yang boleh mengandungi huruf ASCII, nombor, dan garis bawah (tetapi tiada garis bawah berganda)."
+msgstr "<code>{{collection}}</code>: nama koleksi, yang boleh mengandungi huruf ASCII, nombor, dan garis bawah (tetapi tiada garis bawah berganda)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: versi ringkas ISO 8601, sentiasa dalam UTC, cth. <code>20220723T194746Z</code>. Nombor ini mesti meningkat secara monotonik bagi setiap keluaran, walaupun semantik tepatnya boleh berbeza mengikut koleksi. Kami mencadangkan menggunakan masa pengikisan (scraping) atau masa penjanaan ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: versi ringkas ISO 8601, sentiasa dalam UTC, cth. <code>20220723T194746Z</code>. Nombor ini mesti meningkat secara monotonik bagi setiap keluaran, walaupun semantik tepatnya boleh berbeza mengikut koleksi. Kami mencadangkan menggunakan masa pengikisan (scraping) atau masa penjanaan ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{ID khusus koleksi}</code>: pengecam khusus koleksi, jika berkenaan, contohnya ID Z-Library. Boleh digugurkan atau dipendekkan. Mesti digugurkan atau dipendekkan jika tidak, AACID akan melebihi 150 aksara."
+msgstr "<code>{{ID khusus koleksi}}</code>: pengecam khusus koleksi, jika berkenaan, contohnya ID Z-Library. Boleh digugurkan atau dipendekkan. Mesti digugurkan atau dipendekkan jika tidak, AACID akan melebihi 150 aksara."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: sebuah UUID tetapi dimampatkan kepada ASCII, contohnya menggunakan base57. Kami kini menggunakan pustaka Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: sebuah UUID tetapi dimampatkan kepada ASCII, contohnya menggunakan base57. Kami kini menggunakan pustaka Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Julat AACID.</strong> Memandangkan AACID mengandungi cap masa yang meningkat secara monoton, kami boleh menggunakannya untuk menandakan julat dalam sesuatu koleksi tertentu. Kami menggunakan format ini: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, di mana cap masa adalah inklusif. Ini selaras dengan notasi ISO 8601. Julat adalah berterusan, dan boleh bertindih, tetapi jika bertindih mesti mengandungi rekod yang serupa dengan yang telah dikeluarkan sebelum ini dalam koleksi tersebut (kerana AAC adalah tidak boleh diubah). Rekod yang hilang tidak dibenarkan."

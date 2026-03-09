@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Zbirki »zapisi« in »datoteke«.</strong> Po dogovoru je pogosto priročno izdati »zapise« in »datoteke« kot ločeni zbirki, da se lahko izdajata po različnih urnikih, npr. glede na stopnje strganja (scraping). »Zapis« je zbirka samo z metadata, ki vsebuje informacije, kot so naslovi knjig, avtorji, ISBN itd., medtem ko so »datoteke« zbirke, ki vsebujejo dejanske datoteke (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID je naslednji: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Na primer, dejanski AACID, ki smo ga izdali, je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID je naslednji: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Na primer, dejanski AACID, ki smo ga izdali, je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: ime zbirke, ki lahko vsebuje ASCII črke, številke in podčrtaje (vendar ne dvojnih podčrtajev)."
+msgstr "<code>{{collection}}</code>: ime zbirke, ki lahko vsebuje ASCII črke, številke in podčrtaje (vendar ne dvojnih podčrtajev)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: kratka različica ISO 8601, vedno v UTC, npr. <code>20220723T194746Z</code>. Ta številka mora monotono naraščati pri vsaki izdaji, čeprav se lahko njen natančen pomen razlikuje glede na zbirko. Predlagamo uporabo časa strganja (scraping) ali generiranja ID-ja."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: kratka različica ISO 8601, vedno v UTC, npr. <code>20220723T194746Z</code>. Ta številka mora monotono naraščati pri vsaki izdaji, čeprav se lahko njen natančen pomen razlikuje glede na zbirko. Predlagamo uporabo časa strganja (scraping) ali generiranja ID-ja."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: identifikator, specifičen za zbirko, če je uporaben, npr. ID Z-Library. Lahko se izpusti ali skrajša. Izpuščen ali skrajšan mora biti, če bi AACID sicer presegel 150 znakov."
+msgstr "<code>{{collection-specific ID}}</code>: identifikator, specifičen za zbirko, če je uporaben, npr. ID Z-Library. Lahko se izpusti ali skrajša. Izpuščen ali skrajšan mora biti, če bi AACID sicer presegel 150 znakov."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, vendar stisnjen v ASCII, npr. z uporabo base57. Trenutno uporabljamo Python knjižnico <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, vendar stisnjen v ASCII, npr. z uporabo base57. Trenutno uporabljamo Python knjižnico <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Razpon AACID.</strong> Ker AACID-ji vsebujejo monotono naraščajoče časovne žige, lahko to uporabimo za označevanje razponov znotraj določene zbirke. Uporabljamo ta format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kjer so časovni žigi vključujoči. To je skladno z notacijo ISO 8601. Razponi so zvezni in se lahko prekrivajo, vendar morajo v primeru prekrivanja vsebovati enake zapise kot tisti, ki so bili prej izdani v tej zbirki (ker so AAC-ji nespremenljivi). Manjkajoči zapisi niso dovoljeni."

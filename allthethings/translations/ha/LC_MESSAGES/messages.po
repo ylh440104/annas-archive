@@ -1570,19 +1570,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Tarin “records” da “files”.</strong> Bisa al’ada, yawanci ya fi dacewa a fitar da “records” da “files” a matsayin taruka daban-daban, domin a iya fitar da su bisa jadawali daban, misali bisa saurin scraping. “record” tari ne na metadata kawai, yana ɗauke da bayanai kamar sunayen littattafai, marubuta, ISBNs, da sauransu, yayin da “files” su ne tarukan da ke ɗauke da ainihin fayilolin kansu (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Tsarin AACID shi ne haka: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Misali, wani AACID na gaske da muka fitar shi ne <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Tsarin AACID shi ne haka: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Misali, wani AACID na gaske da muka fitar shi ne <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: sunan tari, wanda zai iya ƙunsar haruffan ASCII, lambobi, da underscores (amma ba double underscores ba)."
+msgstr "<code>{{collection}}</code>: sunan tari, wanda zai iya ƙunsar haruffan ASCII, lambobi, da underscores (amma ba double underscores ba)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: gajeriyar sigar ISO 8601, koyaushe a UTC, misali <code>20220723T194746Z</code>. Wannan lamba dole ne ta riƙa ƙaruwa a jere (monotonically increase) ga kowane fitarwa, ko da yake ma’anarta ta ainihi na iya bambanta daga tari zuwa tari. Muna ba da shawarar amfani da lokacin scraping ko na ƙirƙirar ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: gajeriyar sigar ISO 8601, koyaushe a UTC, misali <code>20220723T194746Z</code>. Wannan lamba dole ne ta riƙa ƙaruwa a jere (monotonically increase) ga kowane fitarwa, ko da yake ma’anarta ta ainihi na iya bambanta daga tari zuwa tari. Muna ba da shawarar amfani da lokacin scraping ko na ƙirƙirar ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: gano na musamman ga tari, idan ya dace, misali ID na Z-Library. Ana iya barinsa ko a taƙaita shi. Dole ne a barshi ko a taƙaita shi idan AACID zai wuce haruffa 150 in ba haka ba."
+msgstr "<code>{{collection-specific ID}}</code>: gano na musamman ga tari, idan ya dace, misali ID na Z-Library. Ana iya barinsa ko a taƙaita shi. Dole ne a barshi ko a taƙaita shi idan AACID zai wuce haruffa 150 in ba haka ba."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID ne amma an matse shi zuwa ASCII, misali ta amfani da base57. A halin yanzu muna amfani da ɗakin karatun Python na <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID ne amma an matse shi zuwa ASCII, misali ta amfani da base57. A halin yanzu muna amfani da ɗakin karatun Python na <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Iyakar AACID.</strong> Saboda AACIDs suna ƙunshe da timestamps da ke ƙaruwa a jere, za mu iya amfani da hakan don nuna iyakoki (ranges) a cikin wani tari na musamman. Muna amfani da wannan tsari: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, inda timestamps ɗin suna haɗa da iyakokin (inclusive). Wannan ya dace da rubutun ISO 8601. Iyakar suna ci gaba a jere, kuma na iya juna su rufe, amma idan sun yi karo (overlap) dole ne su ƙunshi records iri ɗaya da wanda aka riga aka fitar a wancan tarin (tun da AACs ba sa canzawa). Ba a yarda a bar records a baya (missing records) ba."

@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Các bộ sưu tập “bản ghi” và “tệp”.</strong> Theo quy ước, thường thuận tiện khi phát hành “bản ghi” và “tệp” như các bộ sưu tập khác nhau, để có thể phát hành theo các lịch khác nhau, ví dụ dựa trên tốc độ scraping. Một “bản ghi” là bộ sưu tập chỉ có metadata, chứa thông tin như tiêu đề sách, tác giả, ISBN, v.v., còn “tệp” là các bộ sưu tập chứa chính các tệp thực tế (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Định dạng của AACID như sau: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Ví dụ, một AACID thực tế mà chúng tôi đã phát hành là <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Định dạng của AACID như sau: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Ví dụ, một AACID thực tế mà chúng tôi đã phát hành là <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: tên bộ sưu tập, có thể chứa chữ cái ASCII, chữ số và dấu gạch dưới (nhưng không được có dấu gạch dưới kép)."
+msgstr "<code>{{collection}}</code>: tên bộ sưu tập, có thể chứa chữ cái ASCII, chữ số và dấu gạch dưới (nhưng không được có dấu gạch dưới kép)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: một phiên bản rút gọn của ISO 8601, luôn ở UTC, ví dụ <code>20220723T194746Z</code>. Con số này phải tăng đơn điệu cho mỗi lần phát hành, dù ngữ nghĩa chính xác có thể khác nhau theo từng bộ sưu tập. Chúng tôi đề xuất dùng thời điểm scraping hoặc thời điểm tạo ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: một phiên bản rút gọn của ISO 8601, luôn ở UTC, ví dụ <code>20220723T194746Z</code>. Con số này phải tăng đơn điệu cho mỗi lần phát hành, dù ngữ nghĩa chính xác có thể khác nhau theo từng bộ sưu tập. Chúng tôi đề xuất dùng thời điểm scraping hoặc thời điểm tạo ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: một định danh riêng theo bộ sưu tập, nếu áp dụng, ví dụ ID của Thư viện Z. Có thể bị lược bỏ hoặc rút ngắn. Phải bị lược bỏ hoặc rút ngắn nếu không thì AACID sẽ vượt quá 150 ký tự."
+msgstr "<code>{{collection-specific ID}}</code>: một định danh riêng theo bộ sưu tập, nếu áp dụng, ví dụ ID của Thư viện Z. Có thể bị lược bỏ hoặc rút ngắn. Phải bị lược bỏ hoặc rút ngắn nếu không thì AACID sẽ vượt quá 150 ký tự."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: một UUID nhưng được nén sang ASCII, ví dụ dùng base57. Hiện chúng tôi dùng thư viện Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: một UUID nhưng được nén sang ASCII, ví dụ dùng base57. Hiện chúng tôi dùng thư viện Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Phạm vi AACID.</strong> Vì AACID chứa dấu thời gian tăng đơn điệu, chúng tôi có thể dùng điều đó để biểu thị các phạm vi trong một bộ sưu tập cụ thể. Chúng tôi dùng định dạng này: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, trong đó các dấu thời gian là bao gồm (inclusive). Điều này nhất quán với ký hiệu ISO 8601. Các phạm vi là liên tục và có thể chồng lấp, nhưng trong trường hợp chồng lấp thì phải chứa các bản ghi y hệt như bản đã phát hành trước đó trong bộ sưu tập đó (vì AAC là bất biến). Không được phép có bản ghi bị thiếu."

@@ -1542,22 +1542,22 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” and “files” collections.</strong> By convention, it’s often convenient to release “records” and “files” as different collections, so they can be released at different schedules, e.g. based on scraping rates. A “record” is a metadata-only collection, containing information like book titles, authors, ISBNs, etc, while “files” are the collections that contain the actual files themselves (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> The format of AACID is this: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. For example, an actual AACID that we’re released is <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> The format of AACID is this: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. For example, an actual AACID that we’re released is <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: the collection name, which may contain ASCII letters, numbers, and underscores (but no double underscores)."
+msgstr "<code>{{collection}}</code>: the collection name, which may contain ASCII letters, numbers, and underscores (but no double underscores)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: a short version of the ISO 8601, always in UTC, e.g. <code>20220723T194746Z</code>. This number has to monotonically increase for every release, though its exact semantics can differ per collection. We suggest using the time of scraping or of generating the ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: a short version of the ISO 8601, always in UTC, e.g. <code>20220723T194746Z</code>. This number has to monotonically increase for every release, though its exact semantics can differ per collection. We suggest using the time of scraping or of generating the ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: a collection-specific identifier, if applicable, e.g. the Z-Library ID. May be omitted or truncated. Must be omitted or truncated if the AACID would otherwise exceed 150 characters."
+msgstr "<code>{{collection-specific ID}}</code>: a collection-specific identifier, if applicable, e.g. the Z-Library ID. May be omitted or truncated. Must be omitted or truncated if the AACID would otherwise exceed 150 characters."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: a UUID but compressed to ASCII, e.g. using base57. We currently use the <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python library."
+msgstr "<code>{{shortuuid}}</code>: a UUID but compressed to ASCII, e.g. using base57. We currently use the <a {github_skorokithakis_shortuuid}>shortuuid</a> Python library."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID range.</strong> Since AACIDs contain monotonically increasing timestamps, we can use that to denote ranges within a particular collection. We use this format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, where the timestamps are inclusive. This is consistent with ISO 8601 notation. Ranges are continuous, and may overlap, but in case of overlap must contain identical records as the one previously released in that collection (since AACs are immutable). Missing records are not allowed."
+msgstr "<strong>AACID range.</strong> Since AACIDs contain monotonically increasing timestamps, we can use that to denote ranges within a particular collection. We use this format: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, where the timestamps are inclusive. This is consistent with ISO 8601 notation. Ranges are continuous, and may overlap, but in case of overlap must contain identical records as the one previously released in that collection (since AACs are immutable). Missing records are not allowed."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Metadata file.</strong> A metadata file contains the metadata of a range of AACs, for one particular collection. These have the following properties:"
@@ -2825,7 +2825,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "The API endpoints for holdings data at WorldCat can be queried for “one edition” or “all editions.” Since we care most about rare works (and less about individual editions of that work), gathering holdings data for “all editions” is sufficient. We can also use data on which OCLC numbers represent editions of the same work, or “edition clusters,” to further reduce the number of queries. We only have to make a query for holdings data from one member of an edition cluster, with the \"all editions\" parameter set."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "We began by scraping the <code>search_editions</code> endpoint to discover these edition clusters. This corresponds to the information at https://search.worldcat.org/formats-editions/{oclc_number}. We collected editions data from 71M OCLC numbers before the endpoint became too protected to scrape efficiently. The <code>search_editions</code> endpoint returned information in the <code>briefRecords</code> format that we’ve seen before, with one entry for each member of the edition cluster. These records are in the release with lines containing <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "We began by scraping the <code>search_editions</code> endpoint to discover these edition clusters. This corresponds to the information at https://search.worldcat.org/formats-editions/{{oclc_number}}. We collected editions data from 71M OCLC numbers before the endpoint became too protected to scrape efficiently. The <code>search_editions</code> endpoint returned information in the <code>briefRecords</code> format that we’ve seen before, with one entry for each member of the edition cluster. These records are in the release with lines containing <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "The edition clusters we discovered allowed us to significantly decrease the number of holdings queries, but it was incomplete. We needed a new way to deduplicate OCLC numbers that represented the same work."

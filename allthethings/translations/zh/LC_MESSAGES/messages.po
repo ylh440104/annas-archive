@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” and “files” collections.</strong> 按惯例，将 “records” 与 “files” 分别作为不同的集合发布通常更为方便，这样它们可以按不同的节奏发布，例如基于抓取速率。“record” 是仅包含 metadata 的集合，包含书名、作者、ISBN 等信息；而 “files” 则是包含实际文件本身（pdf、epub）的集合。"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID 的格式如下：<code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>。例如，我们已发布的一个实际 AACID 是 <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>。"
+msgstr "<strong>AACID.</strong> AACID 的格式如下：<code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>。例如，我们已发布的一个实际 AACID 是 <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>。"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>：集合名称，可包含 ASCII 字母、数字和下划线（但不能包含双下划线）。"
+msgstr "<code>{{collection}}</code>：集合名称，可包含 ASCII 字母、数字和下划线（但不能包含双下划线）。"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>：ISO 8601 的简短版本，始终使用 UTC，例如 <code>20220723T194746Z</code>。该数字在每次发布时都必须单调递增，不过其确切语义可因集合而异。我们建议使用抓取时间或生成 ID 的时间。"
+msgstr "<code>{{ISO 8601 timestamp}}</code>：ISO 8601 的简短版本，始终使用 UTC，例如 <code>20220723T194746Z</code>。该数字在每次发布时都必须单调递增，不过其确切语义可因集合而异。我们建议使用抓取时间或生成 ID 的时间。"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>：集合特定的标识符（如适用），例如 Z-Library ID。可省略或截断。若否则 AACID 会超过 150 个字符，则必须省略或截断。"
+msgstr "<code>{{collection-specific ID}}</code>：集合特定的标识符（如适用），例如 Z-Library ID。可省略或截断。若否则 AACID 会超过 150 个字符，则必须省略或截断。"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>：一种 UUID，但压缩为 ASCII，例如使用 base57。我们目前使用 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 库。"
+msgstr "<code>{{shortuuid}}</code>：一种 UUID，但压缩为 ASCII，例如使用 base57。我们目前使用 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 库。"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID range.</strong> 由于 AACID 包含单调递增的时间戳，我们可以用其表示某个集合内的范围。我们使用如下格式：<code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>，其中时间戳是包含端点的。这与 ISO 8601 记法一致。范围是连续的，并且可以重叠；但若发生重叠，则必须包含与该集合先前发布内容完全相同的记录（因为 AAC 是不可变的）。不允许缺失记录。"

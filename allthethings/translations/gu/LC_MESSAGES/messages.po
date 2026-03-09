@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” અને “files” કલેક્શન.</strong> પરંપરા મુજબ, “records” અને “files” ને અલગ કલેક્શન તરીકે રિલીઝ કરવું ઘણીવાર સુવિધાજનક રહે છે, જેથી તેઓ અલગ શેડ્યુલ પર રિલીઝ થઈ શકે, જેમ કે સ્ક્રેપિંગ રેટ્સના આધારે. “record” એ માત્ર-metadata વાળું કલેક્શન છે, જેમાં પુસ્તકના શીર્ષકો, લેખકો, ISBNs વગેરે જેવી માહિતી હોય છે, જ્યારે “files” એ એવા કલેક્શન છે જેમાં વાસ્તવિક ફાઈલો (pdf, epub) સામેલ હોય છે।"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACIDનું ફોર્મેટ આ છે: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. ઉદાહરણ તરીકે, અમે રિલીઝ કરેલ એક વાસ્તવિક AACID છે <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
+msgstr "<strong>AACID.</strong> AACIDનું ફોર્મેટ આ છે: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. ઉદાહરણ તરીકે, અમે રિલીઝ કરેલ એક વાસ્તવિક AACID છે <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: કલેક્શનનું નામ, જેમાં ASCII અક્ષરો, અંકો, અને અન્ડરસ્કોર હોઈ શકે છે (પણ ડબલ અન્ડરસ્કોર નહિ)।"
+msgstr "<code>{{collection}}</code>: કલેક્શનનું નામ, જેમાં ASCII અક્ષરો, અંકો, અને અન્ડરસ્કોર હોઈ શકે છે (પણ ડબલ અન્ડરસ્કોર નહિ)।"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601નું ટૂંકું સંસ્કરણ, હંમેશા UTCમાં, જેમ કે <code>20220723T194746Z</code>. દરેક રિલીઝ માટે આ નંબર અનુક્રમે (monotonically) વધતો જવો જરૂરી છે, જોકે તેની ચોક્કસ અર્થવ્યાખ્યા કલેક્શન પ્રમાણે અલગ હોઈ શકે છે. અમે સ્ક્રેપિંગનો સમય અથવા ID જનરેટ કરવાનો સમય ઉપયોગ કરવાની ભલામણ કરીએ છીએ।"
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601નું ટૂંકું સંસ્કરણ, હંમેશા UTCમાં, જેમ કે <code>20220723T194746Z</code>. દરેક રિલીઝ માટે આ નંબર અનુક્રમે (monotonically) વધતો જવો જરૂરી છે, જોકે તેની ચોક્કસ અર્થવ્યાખ્યા કલેક્શન પ્રમાણે અલગ હોઈ શકે છે. અમે સ્ક્રેપિંગનો સમય અથવા ID જનરેટ કરવાનો સમય ઉપયોગ કરવાની ભલામણ કરીએ છીએ।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: કલેક્શન-વિશિષ્ટ ઓળખક, જો લાગુ પડે તો, જેમ કે Z-Library ID. તેને છોડવામાં અથવા ટૂંકાવવામાં આવી શકે છે. જો નહિ તો AACID 150 અક્ષરોને વટાવી જશે એમ હોય, તો તેને જરૂરથી છોડવું અથવા ટૂંકાવવું પડશે।"
+msgstr "<code>{{collection-specific ID}}</code>: કલેક્શન-વિશિષ્ટ ઓળખક, જો લાગુ પડે તો, જેમ કે Z-Library ID. તેને છોડવામાં અથવા ટૂંકાવવામાં આવી શકે છે. જો નહિ તો AACID 150 અક્ષરોને વટાવી જશે એમ હોય, તો તેને જરૂરથી છોડવું અથવા ટૂંકાવવું પડશે।"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, પરંતુ ASCIIમાં સંકુચિત/કમ્પ્રેસ કરેલું, જેમ કે base57 નો ઉપયોગ કરીને. હાલમાં અમે <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python લાઇબ્રેરી વાપરીએ છીએ।"
+msgstr "<code>{{shortuuid}}</code>: UUID, પરંતુ ASCIIમાં સંકુચિત/કમ્પ્રેસ કરેલું, જેમ કે base57 નો ઉપયોગ કરીને. હાલમાં અમે <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python લાઇબ્રેરી વાપરીએ છીએ।"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID રેન્જ.</strong> AACIDsમાં સતત વધતા ટાઈમસ્ટેમ્પ્સ હોવાથી, અમે તેનો ઉપયોગ કરીને એક નિશ્ચિત કલેક્શનની અંદર રેન્જ દર્શાવી શકીએ છીએ. અમે આ ફોર્મેટ વાપરીએ છીએ: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, જ્યાં ટાઈમસ્ટેમ્પ્સ સમાવેશી (inclusive) હોય છે. આ ISO 8601 નોટેશન સાથે સસંગત છે. રેન્જો સતત (continuous) હોય છે, અને ઓવરલૅપ થઈ શકે છે, પરંતુ ઓવરલૅપ હોય ત્યારે પહેલાંથી એ જ કલેક્શનમાં રિલીઝ કરેલા રેકોર્ડ્સ જેટલાં જ સમાન રેકોર્ડ્સ સમાવવામાં આવવા જોઈએ (કારણ કે AACs અપરિવર્તનીય છે). ગાયબ રેકોર્ડ્સ મંજૂર નથી।"

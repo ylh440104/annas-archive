@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Samlinger af “poster” og “filer”.</strong> Af praktiske grunde er det ofte hensigtsmæssigt at udgive “poster” og “filer” som forskellige samlinger, så de kan udgives efter forskellige tidsplaner, f.eks. baseret på scraping-hastigheder. En “post” er en samling kun med metadata og indeholder oplysninger som bogtitler, forfattere, ISBN’er osv., mens “filer” er samlingerne, der indeholder selve filerne (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Formatet for AACID er: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. For eksempel er et faktisk AACID, vi har udgivet, <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Formatet for AACID er: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. For eksempel er et faktisk AACID, vi har udgivet, <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: samlingsnavnet, som kan indeholde ASCII-bogstaver, tal og understregninger (men ingen dobbelte understregninger)."
+msgstr "<code>{{collection}}</code>: samlingsnavnet, som kan indeholde ASCII-bogstaver, tal og understregninger (men ingen dobbelte understregninger)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: en kort version af ISO 8601, altid i UTC, f.eks. <code>20220723T194746Z</code>. Dette tal skal stige monotonisk for hver udgivelse, selv om den præcise semantik kan variere pr. samling. Vi foreslår at bruge tidspunktet for scraping eller for generering af ID’et."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: en kort version af ISO 8601, altid i UTC, f.eks. <code>20220723T194746Z</code>. Dette tal skal stige monotonisk for hver udgivelse, selv om den præcise semantik kan variere pr. samling. Vi foreslår at bruge tidspunktet for scraping eller for generering af ID’et."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: en samlingsspecifik identifikator, hvis relevant, f.eks. Z-Library-ID’et. Kan udelades eller afkortes. Skal udelades eller afkortes, hvis AACID’et ellers ville overstige 150 tegn."
+msgstr "<code>{{collection-specific ID}}</code>: en samlingsspecifik identifikator, hvis relevant, f.eks. Z-Library-ID’et. Kan udelades eller afkortes. Skal udelades eller afkortes, hvis AACID’et ellers ville overstige 150 tegn."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: en UUID, men komprimeret til ASCII, f.eks. ved brug af base57. Vi bruger i øjeblikket Python-biblioteket <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: en UUID, men komprimeret til ASCII, f.eks. ved brug af base57. Vi bruger i øjeblikket Python-biblioteket <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID-interval.</strong> Da AACID’er indeholder monotonisk stigende tidsstempler, kan vi bruge det til at angive intervaller inden for en bestemt samling. Vi bruger dette format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, hvor tidsstemplerne er inklusive. Dette er i overensstemmelse med ISO 8601-notation. Intervaller er sammenhængende og kan overlappe, men ved overlap skal de indeholde identiske poster som dem, der tidligere er udgivet i den pågældende samling (da AAC’er er uforanderlige). Manglende poster er ikke tilladt."

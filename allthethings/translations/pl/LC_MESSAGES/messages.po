@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Kolekcje „rekordów” i „plików”.</strong> Zgodnie z konwencją często wygodnie jest publikować „rekordy” i „pliki” jako oddzielne kolekcje, aby można je było wydawać w różnych harmonogramach, np. w zależności od tempa scrapingu. „Rekord” to kolekcja zawierająca wyłącznie metadata, obejmująca informacje takie jak tytuły książek, autorzy, ISBN itp., natomiast „pliki” to kolekcje zawierające same pliki (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID jest następujący: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Na przykład rzeczywisty AACID, który opublikowaliśmy, to <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID jest następujący: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Na przykład rzeczywisty AACID, który opublikowaliśmy, to <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: nazwa kolekcji, która może zawierać litery ASCII, cyfry oraz podkreślenia (ale nie podwójne podkreślenia)."
+msgstr "<code>{{collection}}</code>: nazwa kolekcji, która może zawierać litery ASCII, cyfry oraz podkreślenia (ale nie podwójne podkreślenia)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: krótka wersja ISO 8601, zawsze w UTC, np. <code>20220723T194746Z</code>. Ta liczba musi monotonicznie rosnąć przy każdym wydaniu, choć jej dokładna semantyka może się różnić w zależności od kolekcji. Sugerujemy użycie czasu scrapingu lub generowania identyfikatora."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: krótka wersja ISO 8601, zawsze w UTC, np. <code>20220723T194746Z</code>. Ta liczba musi monotonicznie rosnąć przy każdym wydaniu, choć jej dokładna semantyka może się różnić w zależności od kolekcji. Sugerujemy użycie czasu scrapingu lub generowania identyfikatora."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: identyfikator specyficzny dla kolekcji, jeśli ma zastosowanie, np. identyfikator Z-Library. Może zostać pominięty lub skrócony. Musi zostać pominięty lub skrócony, jeśli AACID w przeciwnym razie przekroczyłby 150 znaków."
+msgstr "<code>{{collection-specific ID}}</code>: identyfikator specyficzny dla kolekcji, jeśli ma zastosowanie, np. identyfikator Z-Library. Może zostać pominięty lub skrócony. Musi zostać pominięty lub skrócony, jeśli AACID w przeciwnym razie przekroczyłby 150 znaków."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, ale skompresowany do ASCII, np. z użyciem base57. Obecnie używamy biblioteki Pythona <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, ale skompresowany do ASCII, np. z użyciem base57. Obecnie używamy biblioteki Pythona <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Zakres AACID.</strong> Ponieważ AACID zawierają monotonicznie rosnące znaczniki czasu, możemy używać ich do oznaczania zakresów w ramach danej kolekcji. Stosujemy ten format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, gdzie znaczniki czasu są włączające. Jest to zgodne z notacją ISO 8601. Zakresy są ciągłe i mogą się nakładać, lecz w przypadku nakładania muszą zawierać identyczne rekordy jak te wcześniej opublikowane w tej kolekcji (ponieważ AAC są niezmienne). Brakujące rekordy nie są dozwolone."

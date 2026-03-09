@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” மற்றும் “files” collections.</strong> வழக்கப்படி, “records” மற்றும் “files” ஐ வேறு collections ஆக வெளியிடுவது பல சமயங்களில் வசதியாக இருக்கும்; இதனால் அவற்றை வேறு அட்டவணைகளில் வெளியிடலாம், உதா. scraping வேகங்களை அடிப்படையாகக் கொண்டு. “record” என்பது metadata மட்டுமே கொண்ட collection; இதில் புத்தக தலைப்புகள், ஆசிரியர்கள், ISBNs போன்ற தகவல்கள் இருக்கும். “files” என்பது உண்மையான கோப்புகளை (pdf, epub) கொண்ட collections ஆகும்."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID-இன் format இதுதான்: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. உதாரணமாக, நாங்கள் வெளியிட்ட ஒரு உண்மையான AACID: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID-இன் format இதுதான்: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. உதாரணமாக, நாங்கள் வெளியிட்ட ஒரு உண்மையான AACID: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: collection பெயர்; இதில் ASCII எழுத்துகள், எண்கள், மற்றும் underscores இருக்கலாம் (ஆனால் double underscores இல்லை)."
+msgstr "<code>{{collection}}</code>: collection பெயர்; இதில் ASCII எழுத்துகள், எண்கள், மற்றும் underscores இருக்கலாம் (ஆனால் double underscores இல்லை)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601-இன் சுருக்கப்பட்ட வடிவம்; எப்போதும் UTC-யில், உதா. <code>20220723T194746Z</code>. இந்த எண் ஒவ்வொரு release-க்கும் monotonic ஆக அதிகரிக்க வேண்டும்; ஆனால் அதன் துல்லியமான semantics ஒவ்வொரு collection-க்கும் மாறுபடலாம். scraping செய்த நேரமோ அல்லது ID உருவாக்கிய நேரமோ பயன்படுத்த பரிந்துரைக்கிறோம்."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601-இன் சுருக்கப்பட்ட வடிவம்; எப்போதும் UTC-யில், உதா. <code>20220723T194746Z</code>. இந்த எண் ஒவ்வொரு release-க்கும் monotonic ஆக அதிகரிக்க வேண்டும்; ஆனால் அதன் துல்லியமான semantics ஒவ்வொரு collection-க்கும் மாறுபடலாம். scraping செய்த நேரமோ அல்லது ID உருவாக்கிய நேரமோ பயன்படுத்த பரிந்துரைக்கிறோம்."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: பொருந்தினால், collection-சார்ந்த அடையாளம், உதா. Z-Library ID. இதை விடக்கூடலாம் அல்லது குறுக்கலாம். இல்லையெனில் AACID 150 எழுத்துகளை மீறும் நிலையில், இதை தவறாமல் விடவேண்டும் அல்லது குறுக்கவேண்டும்."
+msgstr "<code>{{collection-specific ID}}</code>: பொருந்தினால், collection-சார்ந்த அடையாளம், உதா. Z-Library ID. இதை விடக்கூடலாம் அல்லது குறுக்கலாம். இல்லையெனில் AACID 150 எழுத்துகளை மீறும் நிலையில், இதை தவறாமல் விடவேண்டும் அல்லது குறுக்கவேண்டும்."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: ஒரு UUID, ஆனால் ASCII-யாக சுருக்கப்பட்டதாக, உதா. base57 பயன்படுத்தி. தற்போது நாம் <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python library-யை பயன்படுத்துகிறோம்."
+msgstr "<code>{{shortuuid}}</code>: ஒரு UUID, ஆனால் ASCII-யாக சுருக்கப்பட்டதாக, உதா. base57 பயன்படுத்தி. தற்போது நாம் <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python library-யை பயன்படுத்துகிறோம்."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID range.</strong> AACID-களில் monotonic ஆக அதிகரிக்கும் timestamps இருப்பதால், அதை ஒரு குறிப்பிட்ட collection-இல் உள்ள ranges-ஐ குறிக்க பயன்படுத்தலாம். நாங்கள் இந்த format-ஐ பயன்படுத்துகிறோம்: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, இதில் timestamps inclusive. இது ISO 8601 notation-க்கு இணக்கமானது. Ranges தொடர்ச்சியானவை (continuous), மேலும் overlap ஆகலாம்; ஆனால் overlap இருந்தால், அதே collection-இல் முன்பே வெளியிடப்பட்டவற்றுடன் அப்படியே ஒரே records-ஐ (AAC-கள் immutable என்பதால்) கொண்டிருக்க வேண்டும். Missing records அனுமதிக்கப்படாது."

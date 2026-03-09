@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Kolekcije “datoteka ili skupova datoteka u arhiviranoj bazi podataka” i “datoteka”.</strong> Prema konvenciji, često je praktično izdavati “datoteke ili skupove datoteka u arhiviranoj bazi podataka” i “datoteke” kao različite kolekcije, kako bi se mogle objavljivati prema različitim rasporedima, npr. ovisno o brzinama scrapeanja. “Datoteka ili skup datoteka u arhiviranoj bazi podataka” je kolekcija samo s metadatima, koja sadrži informacije poput naslova knjiga, autora, ISBN-ova itd., dok su “datoteke” kolekcije koje sadrže same datoteke (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID-a je sljedeći: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Na primjer, stvarni AACID koji smo objavili je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID-a je sljedeći: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Na primjer, stvarni AACID koji smo objavili je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{kolekcija}</code>: naziv kolekcije, koji može sadržavati ASCII slova, brojeve i podvlake (ali bez dvostrukih podvlaka)."
+msgstr "<code>{{kolekcija}}</code>: naziv kolekcije, koji može sadržavati ASCII slova, brojeve i podvlake (ali bez dvostrukih podvlaka)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 vremenska oznaka}</code>: skraćena verzija ISO 8601, uvijek u UTC-u, npr. <code>20220723T194746Z</code>. Taj se broj mora monotono povećavati za svako izdanje, iako se njegova točna semantika može razlikovati po kolekciji. Predlažemo korištenje vremena scrapinga ili generiranja ID-ja."
+msgstr "<code>{{ISO 8601 vremenska oznaka}}</code>: skraćena verzija ISO 8601, uvijek u UTC-u, npr. <code>20220723T194746Z</code>. Taj se broj mora monotono povećavati za svako izdanje, iako se njegova točna semantika može razlikovati po kolekciji. Predlažemo korištenje vremena scrapinga ili generiranja ID-ja."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{ID specifičan za kolekciju}</code>: identifikator specifičan za kolekciju, ako je primjenjivo, npr. Z-Library ID. Može se izostaviti ili skratiti. Mora se izostaviti ili skratiti ako bi AACID inače premašio 150 znakova."
+msgstr "<code>{{ID specifičan za kolekciju}}</code>: identifikator specifičan za kolekciju, ako je primjenjivo, npr. Z-Library ID. Može se izostaviti ili skratiti. Mora se izostaviti ili skratiti ako bi AACID inače premašio 150 znakova."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, ali sažet u ASCII, npr. korištenjem base57. Trenutačno koristimo Python biblioteku <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, ali sažet u ASCII, npr. korištenjem base57. Trenutačno koristimo Python biblioteku <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID raspon.</strong> Budući da AACID-ovi sadrže monotono rastuće vremenske oznake, to možemo koristiti za označavanje raspona unutar određene kolekcije. Koristimo ovaj format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, pri čemu su vremenske oznake uključive. To je u skladu s ISO 8601 notacijom. Rasponi su kontinuirani i mogu se preklapati, ali u slučaju preklapanja moraju sadržavati identične datoteke ili skupove datoteka u arhiviranoj bazi podataka kao i ono što je prethodno objavljeno u toj kolekciji (budući da su AAC-ovi nepromjenjivi). Nedostajuće datoteke ili skupovi datoteka u arhiviranoj bazi podataka nisu dopušteni."

@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“qeydlər” və “fayllar” kolleksiyaları.</strong> Konvensiyaya görə, “qeydlər” və “fayllar”ı ayrı kolleksiyalar kimi buraxmaq çox vaxt əlverişlidir; beləliklə, onlar fərqli qrafiklərlə, məsələn, scraping sürətlərinə əsasən yayımlana bilər. “Qeyd” yalnız metadata-dan ibarət kolleksiyadır və kitab adları, müəlliflər, ISBN-lər və s. kimi məlumatları ehtiva edir; “fayllar” isə real faylların özünü (pdf, epub) saxlayan kolleksiyalardır."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID formatı belədir: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Məsələn, bizim buraxdığımız real AACID-lərdən biri <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>-dir."
+msgstr "<strong>AACID.</strong> AACID formatı belədir: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Məsələn, bizim buraxdığımız real AACID-lərdən biri <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>-dir."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: kolleksiyanın adı; ASCII hərfləri, rəqəmlər və altxətlərdən ibarət ola bilər (amma ikiqat altxət olmaz)."
+msgstr "<code>{{collection}}</code>: kolleksiyanın adı; ASCII hərfləri, rəqəmlər və altxətlərdən ibarət ola bilər (amma ikiqat altxət olmaz)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601-in qısa versiyası; həmişə UTC-də, məsələn, <code>20220723T194746Z</code>. Bu rəqəm hər buraxılış üçün monoton şəkildə artmalıdır, baxmayaraq ki, dəqiq semantikası kolleksiyadan asılı olaraq fərqlənə bilər. Biz ID-nin yaradılması və ya scraping vaxtından istifadə etməyi tövsiyə edirik."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601-in qısa versiyası; həmişə UTC-də, məsələn, <code>20220723T194746Z</code>. Bu rəqəm hər buraxılış üçün monoton şəkildə artmalıdır, baxmayaraq ki, dəqiq semantikası kolleksiyadan asılı olaraq fərqlənə bilər. Biz ID-nin yaradılması və ya scraping vaxtından istifadə etməyi tövsiyə edirik."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: tətbiq edilə bilirsə, kolleksiyaya xas identifikator; məsələn, Z-Library ID-si. Buraxıla və ya qısaldıla bilər. AACID əks halda 150 simvoldan çox olarsa, mütləq buraxılmalı və ya qısaldılmalıdır."
+msgstr "<code>{{collection-specific ID}}</code>: tətbiq edilə bilirsə, kolleksiyaya xas identifikator; məsələn, Z-Library ID-si. Buraxıla və ya qısaldıla bilər. AACID əks halda 150 simvoldan çox olarsa, mütləq buraxılmalı və ya qısaldılmalıdır."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID-dir, amma ASCII-yə sıxışdırılıb; məsələn, base57 ilə. Hazırda biz <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python kitabxanasından istifadə edirik."
+msgstr "<code>{{shortuuid}}</code>: UUID-dir, amma ASCII-yə sıxışdırılıb; məsələn, base57 ilə. Hazırda biz <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python kitabxanasından istifadə edirik."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID aralığı.</strong> AACID-lər monoton artan zaman nişanlarını ehtiva etdiyinə görə, bunu müəyyən bir kolleksiya daxilində aralıqları göstərmək üçün istifadə edə bilərik. Bu formatdan istifadə edirik: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, burada zaman nişanları inklüzivdir. Bu, ISO 8601 notasiya ilə uyğundur. Aralıqlar fasiləsizdir və üst-üstə düşə bilər, lakin üst-üstə düşmə halında, həmin kolleksiyada əvvəlki buraxılışda olanla eyni qeydləri ehtiva etməlidir (çünki AAC-lər dəyişdirilməzdir). Əskik qeydlərə icazə verilmir."

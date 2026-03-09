@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Collezioni \"record\" e \"file\".</strong> Per convenzione, risulta pratico rilasciare \"record\" e \"file\" come collezioni diverse, in modo che possano essere rilasciati in orari diversi, ad esempio in base ai tassi di scraping. Un \"record\" è una collezione di soli metadati, contenente informazioni come titoli di libri, autori, ISBN, ecc., mentre i \"file\" sono le collezioni che contengono i file effettivi (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Il formato di AACID è il seguente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Ad esempio, un AACID effettivo che abbiamo rilasciato è <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Il formato di AACID è il seguente: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Ad esempio, un AACID effettivo che abbiamo rilasciato è <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: il nome della collezione, che può contenere lettere ASCII, numeri e underscore (ma non doppi underscore)."
+msgstr "<code>{{collection}}</code>: il nome della collezione, che può contenere lettere ASCII, numeri e underscore (ma non doppi underscore)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: una versione breve dell'ISO 8601, sempre in UTC, ad esempio <code>20220723T194746Z</code>. Questo numero deve aumentare in modo monotonico per ogni rilascio, sebbene i suoi esatti significati possano differire tra collezione e collezione. Suggeriamo di utilizzare l'ora di scraping o di generazione dell'ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: una versione breve dell'ISO 8601, sempre in UTC, ad esempio <code>20220723T194746Z</code>. Questo numero deve aumentare in modo monotonico per ogni rilascio, sebbene i suoi esatti significati possano differire tra collezione e collezione. Suggeriamo di utilizzare l'ora di scraping o di generazione dell'ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificatore specifico della collezione, se applicabile, ad esempio l'ID di Z-Library. Può essere omesso o troncato. Deve essere omesso o troncato in caso di superamento dei 150 caratteri da parte dell'AACID."
+msgstr "<code>{{collection-specific ID}}</code>: un identificatore specifico della collezione, se applicabile, ad esempio l'ID di Z-Library. Può essere omesso o troncato. Deve essere omesso o troncato in caso di superamento dei 150 caratteri da parte dell'AACID."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID ma compresso in ASCII, ad esempio utilizzando base57. Attualmente utilizziamo la libreria Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID ma compresso in ASCII, ad esempio utilizzando base57. Attualmente utilizziamo la libreria Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Intervallo AACID.</strong> Poiché gli AACID contengono timestamp il cui incremento avviene in modo monotonico , possiamo usarli per indicare intervalli all'interno di una particolare collezione. Utilizziamo questo formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, dove i timestamp sono inclusivi. Questo è coerente con la notazione ISO 8601. Gli intervalli sono continui e possono sovrapporsi, ma in caso di sovrapposizione devono contenere record identici a quelli precedentemente rilasciati in quella collezione (poiché gli AAC sono immutabili). Non sono consentiti record mancanti."

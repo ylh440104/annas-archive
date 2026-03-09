@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Συλλογές «records» και «files».</strong> Κατά σύμβαση, συχνά είναι βολικό να δημοσιεύονται τα «records» και τα «files» ως διαφορετικές συλλογές, ώστε να μπορούν να κυκλοφορούν με διαφορετικά χρονοδιαγράμματα, π.χ. με βάση τους ρυθμούς scraping. Ένα «record» είναι μια συλλογή μόνο-metadata, που περιέχει πληροφορίες όπως τίτλους βιβλίων, συγγραφείς, ISBN κ.λπ., ενώ τα «files» είναι οι συλλογές που περιέχουν τα ίδια τα αρχεία (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Η μορφή του AACID είναι η εξής: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Για παράδειγμα, ένα πραγματικό AACID που έχουμε κυκλοφορήσει είναι το <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Η μορφή του AACID είναι η εξής: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Για παράδειγμα, ένα πραγματικό AACID που έχουμε κυκλοφορήσει είναι το <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: το όνομα της συλλογής, το οποίο μπορεί να περιέχει ASCII γράμματα, αριθμούς και κάτω παύλες (αλλά όχι διπλές κάτω παύλες)."
+msgstr "<code>{{collection}}</code>: το όνομα της συλλογής, το οποίο μπορεί να περιέχει ASCII γράμματα, αριθμούς και κάτω παύλες (αλλά όχι διπλές κάτω παύλες)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: μια σύντομη εκδοχή του ISO 8601, πάντα σε UTC, π.χ. <code>20220723T194746Z</code>. Αυτός ο αριθμός πρέπει να αυξάνεται μονοτονικά για κάθε κυκλοφορία, αν και η ακριβής σημασιολογία του μπορεί να διαφέρει ανά συλλογή. Προτείνουμε να χρησιμοποιείτε τον χρόνο του scraping ή της δημιουργίας του ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: μια σύντομη εκδοχή του ISO 8601, πάντα σε UTC, π.χ. <code>20220723T194746Z</code>. Αυτός ο αριθμός πρέπει να αυξάνεται μονοτονικά για κάθε κυκλοφορία, αν και η ακριβής σημασιολογία του μπορεί να διαφέρει ανά συλλογή. Προτείνουμε να χρησιμοποιείτε τον χρόνο του scraping ή της δημιουργίας του ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: ένα αναγνωριστικό ειδικό για τη συλλογή, εφόσον εφαρμόζεται, π.χ. το ID του Z-Library. Μπορεί να παραλειφθεί ή να περικοπεί. Πρέπει να παραλειφθεί ή να περικοπεί αν το AACID διαφορετικά θα υπερέβαινε τους 150 χαρακτήρες."
+msgstr "<code>{{collection-specific ID}}</code>: ένα αναγνωριστικό ειδικό για τη συλλογή, εφόσον εφαρμόζεται, π.χ. το ID του Z-Library. Μπορεί να παραλειφθεί ή να περικοπεί. Πρέπει να παραλειφθεί ή να περικοπεί αν το AACID διαφορετικά θα υπερέβαινε τους 150 χαρακτήρες."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: ένα UUID αλλά συμπιεσμένο σε ASCII, π.χ. με χρήση base57. Αυτή τη στιγμή χρησιμοποιούμε τη βιβλιοθήκη Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: ένα UUID αλλά συμπιεσμένο σε ASCII, π.χ. με χρήση base57. Αυτή τη στιγμή χρησιμοποιούμε τη βιβλιοθήκη Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Εύρος AACID.</strong> Επειδή τα AACID περιέχουν χρονικές σημάνσεις που αυξάνονται μονοτονικά, μπορούμε να το χρησιμοποιήσουμε για να δηλώσουμε εύρη μέσα σε μια συγκεκριμένη συλλογή. Χρησιμοποιούμε αυτή τη μορφή: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, όπου οι χρονικές σημάνσεις είναι συμπεριληπτικές. Αυτό είναι συνεπές με τη σημειογραφία ISO 8601. Τα εύρη είναι συνεχόμενα και μπορεί να επικαλύπτονται, αλλά σε περίπτωση επικάλυψης πρέπει να περιέχουν πανομοιότυπα records με αυτά που είχαν κυκλοφορήσει προηγουμένως σε εκείνη τη συλλογή (αφού τα AAC είναι αμετάβλητα). Δεν επιτρέπονται ελλείποντα records."

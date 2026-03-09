@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Mga koleksyong “records” at “files”.</strong> Ayon sa nakagawian, madalas na maginhawang ilabas ang “records” at “files” bilang magkahiwalay na mga koleksyon, upang mailabas ang mga ito sa magkaibang iskedyul, hal. batay sa bilis ng pag-scrape. Ang “record” ay koleksyong metadata-only, na naglalaman ng impormasyong gaya ng mga pamagat ng aklat, mga may-akda, ISBN, atbp, samantalang ang “files” ay mga koleksyong naglalaman ng mismong mga file (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Ganito ang format ng AACID: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Halimbawa, isang aktuwal na AACID na inilabas namin ay <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Ganito ang format ng AACID: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Halimbawa, isang aktuwal na AACID na inilabas namin ay <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: ang pangalan ng koleksyon, na maaaring maglaman ng mga letrang ASCII, mga numero, at mga underscore (ngunit walang dobleng underscore)."
+msgstr "<code>{{collection}}</code>: ang pangalan ng koleksyon, na maaaring maglaman ng mga letrang ASCII, mga numero, at mga underscore (ngunit walang dobleng underscore)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: isang maikling bersyon ng ISO 8601, palaging nasa UTC, hal. <code>20220723T194746Z</code>. Kailangang monotonikong tumataas ang numerong ito para sa bawat release, bagama’t maaaring mag-iba ang eksaktong semantika nito kada koleksyon. Iminumungkahi naming gamitin ang oras ng pag-scrape o ng pagbuo ng ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: isang maikling bersyon ng ISO 8601, palaging nasa UTC, hal. <code>20220723T194746Z</code>. Kailangang monotonikong tumataas ang numerong ito para sa bawat release, bagama’t maaaring mag-iba ang eksaktong semantika nito kada koleksyon. Iminumungkahi naming gamitin ang oras ng pag-scrape o ng pagbuo ng ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{ID na partikular sa koleksiyon}</code>: isang tagapagkilala na partikular sa koleksiyon, kung naaangkop, hal. ang Z-Library ID. Maaaring alisin o paikliin. Dapat alisin o paikliin kung lalampas sa 150 karakter ang AACID."
+msgstr "<code>{{ID na partikular sa koleksiyon}}</code>: isang tagapagkilala na partikular sa koleksiyon, kung naaangkop, hal. ang Z-Library ID. Maaaring alisin o paikliin. Dapat alisin o paikliin kung lalampas sa 150 karakter ang AACID."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: isang UUID ngunit piniga sa ASCII, hal. gamit ang base57. Sa kasalukuyan, ginagamit namin ang <a %(github_skorokithakis_shortuuid)s>shortuuid</a> na Python library."
+msgstr "<code>{{shortuuid}}</code>: isang UUID ngunit piniga sa ASCII, hal. gamit ang base57. Sa kasalukuyan, ginagamit namin ang <a %(github_skorokithakis_shortuuid)s>shortuuid</a> na Python library."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Saklaw ng AACID.</strong> Dahil ang mga AACID ay naglalaman ng mga timestamp na pataas nang pataas (monotonically increasing), magagamit natin iyon upang tukuyin ang mga saklaw sa loob ng isang partikular na koleksiyon. Ginagamit namin ang format na ito: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kung saan inclusive ang mga timestamp. Kaayon ito ng notasyong ISO 8601. Tuloy-tuloy ang mga saklaw, at maaaring mag-overlap, ngunit kung may overlap, dapat naglalaman ito ng kaparehong mga rekord tulad ng naunang nailabas sa koleksiyong iyon (dahil immutable ang mga AAC). Hindi pinapayagan ang mga nawawalang rekord."

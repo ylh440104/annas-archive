@@ -2071,19 +2071,19 @@ msgstr "<strong>AACID.</strong> Format AACID iku kaya iki: <code style=\"color: 
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{koleksi}</code>: jeneng koleksi, sing bisa ngandhut huruf ASCII, angka, lan garis ngisor (nanging ora ana garis ngisor ganda)."
+msgstr "<code>{{koleksi}}</code>: jeneng koleksi, sing bisa ngandhut huruf ASCII, angka, lan garis ngisor (nanging ora ana garis ngisor ganda)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{cap wektu ISO 8601}</code>: versi cekak saka ISO 8601, tansah ing UTC, contoné <code>20220723T194746Z</code>. Nomer iki kudu nambah monoton kanggo saben rilis, sanajan semantiké pas bisa béda saben koleksi. Kita nyaranaké nggunakake wektu scraping utawa wektu ngasilaké ID."
+msgstr "<code>{{cap wektu ISO 8601}}</code>: versi cekak saka ISO 8601, tansah ing UTC, contoné <code>20220723T194746Z</code>. Nomer iki kudu nambah monoton kanggo saben rilis, sanajan semantiké pas bisa béda saben koleksi. Kita nyaranaké nggunakake wektu scraping utawa wektu ngasilaké ID."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{ID khusus koleksi}</code>: pengenal khusus koleksi, yen ana, contoné ID Z-Library. Bisa diabaikan utawa dipotong. Kudu diabaikan utawa dipotong yen AACID bakal ngluwihi 150 karakter."
+msgstr "<code>{{ID khusus koleksi}}</code>: pengenal khusus koleksi, yen ana, contoné ID Z-Library. Bisa diabaikan utawa dipotong. Kudu diabaikan utawa dipotong yen AACID bakal ngluwihi 150 karakter."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: sawijining UUID nanging dikompres dadi ASCII, contoné nggunakake base57. Saiki kita nggunakake perpustakaan Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: sawijining UUID nanging dikompres dadi ASCII, contoné nggunakake base57. Saiki kita nggunakake perpustakaan Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

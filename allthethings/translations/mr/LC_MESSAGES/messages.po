@@ -2067,23 +2067,23 @@ msgstr "<strong>“नोंदी” आणि “फाइल्स” सं�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID चे स्वरूप असे आहे: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. उदाहरणार्थ, आम्ही प्रकाशीत केलेला एक वास्तविक AACID आहे <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID चे स्वरूप असे आहे: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. उदाहरणार्थ, आम्ही प्रकाशीत केलेला एक वास्तविक AACID आहे <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{संग्रह}</code>: संग्रहाचे नाव, ज्यामध्ये ASCII अक्षरे, संख्या आणि अंडरस्कोर्स असू शकतात (पण दुहेरी अंडरस्कोर्स नाहीत)."
+msgstr "<code>{{संग्रह}}</code>: संग्रहाचे नाव, ज्यामध्ये ASCII अक्षरे, संख्या आणि अंडरस्कोर्स असू शकतात (पण दुहेरी अंडरस्कोर्स नाहीत)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 टाइमस्टॅम्प}</code>: ISO 8601 चे एक लहान आवृत्ती, नेहमी UTC मध्ये, उदा. <code>20220723T194746Z</code>. प्रत्येक प्रकाशनासाठी हा क्रमांक एकसारखा वाढत जावा लागतो, जरी त्याचे अचूक अर्थ संग्रहानुसार वेगळे असू शकतात. आम्ही स्क्रॅपिंग किंवा आयडी तयार करण्याच्या वेळेचा वापर करण्याची शिफारस करतो."
+msgstr "<code>{{ISO 8601 टाइमस्टॅम्प}}</code>: ISO 8601 चे एक लहान आवृत्ती, नेहमी UTC मध्ये, उदा. <code>20220723T194746Z</code>. प्रत्येक प्रकाशनासाठी हा क्रमांक एकसारखा वाढत जावा लागतो, जरी त्याचे अचूक अर्थ संग्रहानुसार वेगळे असू शकतात. आम्ही स्क्रॅपिंग किंवा आयडी तयार करण्याच्या वेळेचा वापर करण्याची शिफारस करतो."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{संग्रह-विशिष्ट आयडी}</code>: संग्रह-विशिष्ट ओळखकर्ता, जर लागू असेल तर, उदा. Z-लायब्ररी आयडी. वगळले जाऊ शकते किंवा कमी केले जाऊ शकते. जर AACID 150 वर्णांपेक्षा जास्त असेल तर वगळले किंवा कमी केले जावे."
+msgstr "<code>{{संग्रह-विशिष्ट आयडी}}</code>: संग्रह-विशिष्ट ओळखकर्ता, जर लागू असेल तर, उदा. Z-लायब्ररी आयडी. वगळले जाऊ शकते किंवा कमी केले जाऊ शकते. जर AACID 150 वर्णांपेक्षा जास्त असेल तर वगळले किंवा कमी केले जावे."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: एक UUID पण ASCII मध्ये संकुचित, उदा. base57 वापरून. आम्ही सध्या <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python लायब्ररी वापरतो."
+msgstr "<code>{{shortuuid}}</code>: एक UUID पण ASCII मध्ये संकुचित, उदा. base57 वापरून. आम्ही सध्या <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python लायब्ररी वापरतो."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

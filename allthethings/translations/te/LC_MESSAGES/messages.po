@@ -2061,23 +2061,23 @@ msgstr "<strong>“రికార్డులు” మరియు “ఫై�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID ఫార్మాట్ ఇలా ఉంటుంది: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. ఉదాహరణకు, మేము విడుదల చేసిన ఒక అసలు AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID ఫార్మాట్ ఇలా ఉంటుంది: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. ఉదాహరణకు, మేము విడుదల చేసిన ఒక అసలు AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: సేకరణ పేరు, ఇది ASCII అక్షరాలు, సంఖ్యలు మరియు అండర్‌స్కోర్లు కలిగి ఉండవచ్చు (కానీ డబుల్ అండర్‌స్కోర్లు ఉండకూడదు)."
+msgstr "<code>{{collection}}</code>: సేకరణ పేరు, ఇది ASCII అక్షరాలు, సంఖ్యలు మరియు అండర్‌స్కోర్లు కలిగి ఉండవచ్చు (కానీ డబుల్ అండర్‌స్కోర్లు ఉండకూడదు)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601 యొక్క సంక్షిప్త వెర్షన్, ఎల్లప్పుడూ UTCలో, ఉదా. <code>20220723T194746Z</code>. ఈ సంఖ్య ప్రతి విడుదలకు మోనోటానిక్‌గా పెరగాలి, అయితే దాని ఖచ్చితమైన సేమాంటిక్స్ ప్రతి సేకరణకు భిన్నంగా ఉండవచ్చు. స్క్రాపింగ్ లేదా ID సృష్టించే సమయాన్ని ఉపయోగించమని మేము సూచిస్తున్నాము."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601 యొక్క సంక్షిప్త వెర్షన్, ఎల్లప్పుడూ UTCలో, ఉదా. <code>20220723T194746Z</code>. ఈ సంఖ్య ప్రతి విడుదలకు మోనోటానిక్‌గా పెరగాలి, అయితే దాని ఖచ్చితమైన సేమాంటిక్స్ ప్రతి సేకరణకు భిన్నంగా ఉండవచ్చు. స్క్రాపింగ్ లేదా ID సృష్టించే సమయాన్ని ఉపయోగించమని మేము సూచిస్తున్నాము."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: సేకరణ-నిర్దిష్ట గుర్తింపు, అవసరమైతే, ఉదా. Z-లైబ్రరీ ID. 150 అక్షరాలను మించకుండా ఉంటే వదిలివేయవచ్చు లేదా సంక్షిప్తం చేయవచ్చు."
+msgstr "<code>{{collection-specific ID}}</code>: సేకరణ-నిర్దిష్ట గుర్తింపు, అవసరమైతే, ఉదా. Z-లైబ్రరీ ID. 150 అక్షరాలను మించకుండా ఉంటే వదిలివేయవచ్చు లేదా సంక్షిప్తం చేయవచ్చు."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID కానీ ASCIIకి సంక్షిప్తం చేయబడింది, ఉదా. base57 ఉపయోగించి. ప్రస్తుతం మేము <a %(github_skorokithakis_shortuuid)s>shortuuid</a> పైథాన్ లైబ్రరీని ఉపయోగిస్తున్నాము."
+msgstr "<code>{{shortuuid}}</code>: UUID కానీ ASCIIకి సంక్షిప్తం చేయబడింది, ఉదా. base57 ఉపయోగించి. ప్రస్తుతం మేము <a %(github_skorokithakis_shortuuid)s>shortuuid</a> పైథాన్ లైబ్రరీని ఉపయోగిస్తున్నాము."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

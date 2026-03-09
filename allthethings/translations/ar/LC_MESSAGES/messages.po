@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>مجموعات «السجلات» و«الملفات».</strong> حسب العُرف، غالبًا ما يكون من الملائم إصدار «السجلات» و«الملفات» كمجموعات منفصلة، بحيث يمكن إصدارها وفق جداول مختلفة، مثلًا اعتمادًا على معدلات الكشط. «السجل» هو مجموعة metadata فقط، تتضمن معلومات مثل عناوين الكتب، المؤلفين، أرقام ISBN، إلخ، بينما «الملفات» هي المجموعات التي تحتوي على الملفات الفعلية نفسها (pdf، epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> تنسيق AACID هو: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. على سبيل المثال، AACID فعلي قمنا بإصداره هو <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> تنسيق AACID هو: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. على سبيل المثال، AACID فعلي قمنا بإصداره هو <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: اسم المجموعة، ويمكن أن يحتوي على أحرف ASCII وأرقام وشرطات سفلية (لكن دون شرطتين سفليتين متتاليتين)."
+msgstr "<code>{{collection}}</code>: اسم المجموعة، ويمكن أن يحتوي على أحرف ASCII وأرقام وشرطات سفلية (لكن دون شرطتين سفليتين متتاليتين)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: نسخة قصيرة من ISO 8601، دائمًا بتوقيت UTC، مثل: <code>20220723T194746Z</code>. يجب أن يزيد هذا الرقم بشكل رتيب مع كل إصدار، رغم أنّ دلالته الدقيقة قد تختلف حسب المجموعة. نقترح استخدام وقت الكشط أو وقت توليد المُعرّف."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: نسخة قصيرة من ISO 8601، دائمًا بتوقيت UTC، مثل: <code>20220723T194746Z</code>. يجب أن يزيد هذا الرقم بشكل رتيب مع كل إصدار، رغم أنّ دلالته الدقيقة قد تختلف حسب المجموعة. نقترح استخدام وقت الكشط أو وقت توليد المُعرّف."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: مُعرّف خاص بالمجموعة، إن وُجد، مثل مُعرّف مكتبة الزّاي. يمكن حذفه أو اختصاره. ويجب حذفه أو اختصاره إذا كان AACID سيتجاوز خلاف ذلك 150 حرفًا."
+msgstr "<code>{{collection-specific ID}}</code>: مُعرّف خاص بالمجموعة، إن وُجد، مثل مُعرّف مكتبة الزّاي. يمكن حذفه أو اختصاره. ويجب حذفه أو اختصاره إذا كان AACID سيتجاوز خلاف ذلك 150 حرفًا."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: ‏UUID ولكن مضغوط إلى ASCII، مثلًا باستخدام base57. نستخدم حاليًا مكتبة Python المسماة <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: ‏UUID ولكن مضغوط إلى ASCII، مثلًا باستخدام base57. نستخدم حاليًا مكتبة Python المسماة <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>نطاق AACID.</strong> بما أنّ AACIDs تحتوي على طوابع زمنية تزداد بشكل رتيب، يمكننا استخدام ذلك لتحديد نطاقات ضمن مجموعة معيّنة. نستخدم هذا التنسيق: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>، حيث تكون الطوابع الزمنية شاملة للطرفين. يتوافق ذلك مع ترميز ISO 8601. النطاقات متصلة وقد تتداخل، لكن في حالة التداخل يجب أن تحتوي على سجلات مطابقة لتلك الصادرة سابقًا في تلك المجموعة (لأن AACs غير قابلة للتغيير). السجلات المفقودة غير مسموح بها."

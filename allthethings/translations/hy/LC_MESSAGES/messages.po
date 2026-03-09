@@ -1562,19 +1562,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>«գրառումների» և «ֆայլերի» հավաքածուներ։</strong> Ըստ ընդունված պրակտիկայի՝ հաճախ հարմար է «գրառումները» և «ֆայլերը» թողարկել որպես առանձին հավաքածուներ, որպեսզի դրանք հնարավոր լինի հրապարակել տարբեր ժամանակացույցերով, օրինակ՝ կախված քերծման արագություններից։ «Գրառումը» միայն metadata պարունակող հավաքածու է՝ ներառելով տեղեկատվություն, ինչպես՝ գրքի վերնագիր, հեղինակներ, ISBN-ներ և այլն, իսկ «ֆայլերը» այն հավաքածուներն են, որոնք պարունակում են հենց իրական ֆայլերը (pdf, epub)։"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID-ի ձևաչափը հետևյալն է՝ <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>։ Օրինակ՝ իրական AACID, որը մենք թողարկում ենք, հետևյալն է՝ <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>։"
+msgstr "<strong>AACID.</strong> AACID-ի ձևաչափը հետևյալն է՝ <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>։ Օրինակ՝ իրական AACID, որը մենք թողարկում ենք, հետևյալն է՝ <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>։"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>՝ հավաքածուի անունը, որը կարող է պարունակել ASCII տառեր, թվեր և ընդգծումներ (բայց ոչ կրկնակի ընդգծումներ)։"
+msgstr "<code>{{collection}}</code>՝ հավաքածուի անունը, որը կարող է պարունակել ASCII տառեր, թվեր և ընդգծումներ (բայց ոչ կրկնակի ընդգծումներ)։"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>. ISO 8601-ի կարճ տարբերակ՝ միշտ UTC-ով, օրինակ՝ <code>20220723T194746Z</code>։ Այս թիվը պետք է միանշանակ աճի յուրաքանչյուր թողարկման համար, թեև դրա ճշգրիտ նշանակությունը կարող է տարբեր լինել հավաքածուից հավաքածու։ Խորհուրդ ենք տալիս օգտագործել սկրեյփինգի կամ ID-ի գեներացման ժամանակը։"
+msgstr "<code>{{ISO 8601 timestamp}}</code>. ISO 8601-ի կարճ տարբերակ՝ միշտ UTC-ով, օրինակ՝ <code>20220723T194746Z</code>։ Այս թիվը պետք է միանշանակ աճի յուրաքանչյուր թողարկման համար, թեև դրա ճշգրիտ նշանակությունը կարող է տարբեր լինել հավաքածուից հավաքածու։ Խորհուրդ ենք տալիս օգտագործել սկրեյփինգի կամ ID-ի գեներացման ժամանակը։"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>․ հավաքածուին հատուկ նույնացուցիչ, եթե կիրառելի է, օրինակ՝ Z-Library-ի ID-ն։ Կարող է բաց թողնվել կամ կրճատվել։ Պետք է բաց թողնվի կամ կրճատվի, եթե հակառակ դեպքում AACID-ը կգերազանցի 150 նիշը։"
+msgstr "<code>{{collection-specific ID}}</code>․ հավաքածուին հատուկ նույնացուցիչ, եթե կիրառելի է, օրինակ՝ Z-Library-ի ID-ն։ Կարող է բաց թողնվել կամ կրճատվել։ Պետք է բաց թողնվի կամ կրճատվի, եթե հակառակ դեպքում AACID-ը կգերազանցի 150 նիշը։"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>․ UUID, բայց սեղմված՝ ASCII-ի, օրինակ՝ base57 օգտագործելով։ Ներկայումս մենք օգտագործում ենք <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python գրադարանը։"
+msgstr "<code>{{shortuuid}}</code>․ UUID, բայց սեղմված՝ ASCII-ի, օրինակ՝ base57 օգտագործելով։ Ներկայումս մենք օգտագործում ենք <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python գրադարանը։"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID միջակայք։</strong> Քանի որ AACID-ները պարունակում են մոնոտոն աճող ժամանակային դրոշմներ, կարող ենք դա օգտագործել՝ որոշակի հավաքածուի ներսում միջակայքեր նշելու համար։ Մենք օգտագործում ենք այս ձևաչափը՝ <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, որտեղ ժամանակային դրոշմները ներառական են։ Սա համապատասխանում է ISO 8601 նոտացիային։ Միջակայքերը շարունակական են և կարող են համընկնել, բայց համընկման դեպքում պարտադիր պետք է պարունակեն նույնական գրառումներ, ինչ նախկինում թողարկվածը տվյալ հավաքածուում (քանի որ AAC-ները անփոփոխելի են)։ Բացակայող գրառումները թույլատրելի չեն։"

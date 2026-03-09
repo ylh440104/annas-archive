@@ -1857,23 +1857,23 @@ msgstr "<strong>کۆلێکشنەکانی \"تۆمارەکان\" و \"فایلە�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> فۆرماتی AACID ئەمەیە: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. بۆ نموونە، یەکێک لە AACIDەکان کە ئێمە بڵاوکردوەوەمانە <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> فۆرماتی AACID ئەمەیە: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. بۆ نموونە، یەکێک لە AACIDەکان کە ئێمە بڵاوکردوەوەمانە <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: ناوی کۆلێکشن، کە دەتوانێت پیتەکانی ASCII، ژمارەکان، و هێماژورەکان لەخۆبگرێت (بەڵام نەبێت دوو هێماژورەی پەیوەندیدا)."
+msgstr "<code>{{collection}}</code>: ناوی کۆلێکشن، کە دەتوانێت پیتەکانی ASCII، ژمارەکان، و هێماژورەکان لەخۆبگرێت (بەڵام نەبێت دوو هێماژورەی پەیوەندیدا)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: وەشانی کورتەی ISO 8601، هەموو کات لە UTC، بۆ نموونە <code>20220723T194746Z</code>. ئەم ژمارەیە پێویستە بە شێوەیەکی بەرز بەرز بکرێت بۆ هەموو بڵاوکردنەوەیەک، هەروەها مەعنایەکی تایبەتی هەیە بۆ هەر کۆلێکشنێک. ئێمە پێشنیار دەکەین بەکارهێنانی کاتی سکراپینگ یان دروستکردنی ناسنامە."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: وەشانی کورتەی ISO 8601، هەموو کات لە UTC، بۆ نموونە <code>20220723T194746Z</code>. ئەم ژمارەیە پێویستە بە شێوەیەکی بەرز بەرز بکرێت بۆ هەموو بڵاوکردنەوەیەک، هەروەها مەعنایەکی تایبەتی هەیە بۆ هەر کۆلێکشنێک. ئێمە پێشنیار دەکەین بەکارهێنانی کاتی سکراپینگ یان دروستکردنی ناسنامە."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: ناسنامەیەکی تایبەتی کۆلێکشن، ئەگەر پەیوەندیدارە، بۆ نموونە ناسنامەی Z-Library. دەتوانرێت بەجێبهێڵدرێت یان کورت بکرێت. پێویستە بەجێبهێڵدرێت یان کورت بکرێت ئەگەر AACID بە شێوەیەکی تر زیاتر لە 150 پیت بکرێت."
+msgstr "<code>{{collection-specific ID}}</code>: ناسنامەیەکی تایبەتی کۆلێکشن، ئەگەر پەیوەندیدارە، بۆ نموونە ناسنامەی Z-Library. دەتوانرێت بەجێبهێڵدرێت یان کورت بکرێت. پێویستە بەجێبهێڵدرێت یان کورت بکرێت ئەگەر AACID بە شێوەیەکی تر زیاتر لە 150 پیت بکرێت."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID بەڵام فشاردراوە بۆ ASCII، بۆ نموونە بە بەکارهێنانی base57. ئێمە لە ئێستادا <a %(github_skorokithakis_shortuuid)s>shortuuid</a> لایبرەری پایتۆن بەکار دەهێنێن."
+msgstr "<code>{{shortuuid}}</code>: UUID بەڵام فشاردراوە بۆ ASCII، بۆ نموونە بە بەکارهێنانی base57. ئێمە لە ئێستادا <a %(github_skorokithakis_shortuuid)s>shortuuid</a> لایبرەری پایتۆن بەکار دەهێنێن."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

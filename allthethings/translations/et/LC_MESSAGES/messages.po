@@ -2040,19 +2040,19 @@ msgstr "<strong>AACID.</strong> AACIDi formaat on järgmine: <code style=\"color
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{kogumik}</code>: kogumiku nimi, mis võib sisaldada ASCII tähti, numbreid ja alakriipse (kuid mitte topeltalakriipse)."
+msgstr "<code>{{kogumik}}</code>: kogumiku nimi, mis võib sisaldada ASCII tähti, numbreid ja alakriipse (kuid mitte topeltalakriipse)."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 ajatempel}</code>: lühike versioon ISO 8601-st, alati UTC-s, nt <code>20220723T194746Z</code>. See number peab iga väljaande puhul monotoonselt suurenema, kuigi selle täpne semantika võib kogumike lõikes erineda. Soovitame kasutada kraapimise või ID genereerimise aega."
+msgstr "<code>{{ISO 8601 ajatempel}}</code>: lühike versioon ISO 8601-st, alati UTC-s, nt <code>20220723T194746Z</code>. See number peab iga väljaande puhul monotoonselt suurenema, kuigi selle täpne semantika võib kogumike lõikes erineda. Soovitame kasutada kraapimise või ID genereerimise aega."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{kogumikuspetsiifiline ID}</code>: kogumikuspetsiifiline identifikaator, kui see on asjakohane, nt Z-Library ID. Võib olla välja jäetud või kärbitud. Peab olema välja jäetud või kärbitud, kui AACID muidu ületaks 150 tähemärki."
+msgstr "<code>{{kogumikuspetsiifiline ID}}</code>: kogumikuspetsiifiline identifikaator, kui see on asjakohane, nt Z-Library ID. Võib olla välja jäetud või kärbitud. Peab olema välja jäetud või kärbitud, kui AACID muidu ületaks 150 tähemärki."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, kuid tihendatud ASCII-ks, nt kasutades base57. Praegu kasutame <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python raamatukogu."
+msgstr "<code>{{shortuuid}}</code>: UUID, kuid tihendatud ASCII-ks, nt kasutades base57. Praegu kasutame <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python raamatukogu."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

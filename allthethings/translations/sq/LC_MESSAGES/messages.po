@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>koleksionet “records” dhe “files”.</strong> Sipas konventës, shpesh është e përshtatshme të publikohen “records” dhe “files” si koleksione të ndryshme, në mënyrë që të mund të publikohen sipas orareve të ndryshme, p.sh. bazuar në ritmet e scraping-ut. Një “record” është një koleksion vetëm me metadata, që përmban informacione si tituj librash, autorë, ISBN, etj., ndërsa “files” janë koleksionet që përmbajnë vetë skedarët aktualë (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Formati i AACID është si vijon: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Për shembull, një AACID real që kemi publikuar është <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Formati i AACID është si vijon: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Për shembull, një AACID real që kemi publikuar është <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: emri i koleksionit, i cili mund të përmbajë shkronja ASCII, numra dhe nënvija (por jo nënvija të dyfishta)."
+msgstr "<code>{{collection}}</code>: emri i koleksionit, i cili mund të përmbajë shkronja ASCII, numra dhe nënvija (por jo nënvija të dyfishta)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: një version i shkurtër i ISO 8601, gjithmonë në UTC, p.sh. <code>20220723T194746Z</code>. Ky numër duhet të rritet në mënyrë monotone për çdo publikim, megjithëse semantika e saktë mund të ndryshojë sipas koleksionit. Sugjerojmë të përdoret koha e scraping-ut ose e gjenerimit të ID-së."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: një version i shkurtër i ISO 8601, gjithmonë në UTC, p.sh. <code>20220723T194746Z</code>. Ky numër duhet të rritet në mënyrë monotone për çdo publikim, megjithëse semantika e saktë mund të ndryshojë sipas koleksionit. Sugjerojmë të përdoret koha e scraping-ut ose e gjenerimit të ID-së."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: një identifikues specifik për koleksionin, nëse aplikohet, p.sh. ID-ja e Z-Library. Mund të hiqet ose të shkurtohet. Duhet të hiqet ose të shkurtohet nëse AACID do të tejkalonte përndryshe 150 karaktere."
+msgstr "<code>{{collection-specific ID}}</code>: një identifikues specifik për koleksionin, nëse aplikohet, p.sh. ID-ja e Z-Library. Mund të hiqet ose të shkurtohet. Duhet të hiqet ose të shkurtohet nëse AACID do të tejkalonte përndryshe 150 karaktere."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: një UUID, por i kompresuar në ASCII, p.sh. duke përdorur base57. Aktualisht përdorim bibliotekën Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: një UUID, por i kompresuar në ASCII, p.sh. duke përdorur base57. Aktualisht përdorim bibliotekën Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Diapazoni AACID.</strong> Meqë AACID-të përmbajnë timestamp-e që rriten në mënyrë monotone, mund ta përdorim këtë për të shënuar diapazone brenda një koleksioni të caktuar. Përdorim këtë format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, ku timestamp-et janë gjithëpërfshirëse. Kjo është në përputhje me notacionin ISO 8601. Diapazonet janë të vazhdueshme dhe mund të mbivendosen, por në rast mbivendosjeje duhet të përmbajnë të njëjtat records si ai i publikuar më parë në atë koleksion (meqë AAC-të janë të pandryshueshme). Nuk lejohen records që mungojnë."

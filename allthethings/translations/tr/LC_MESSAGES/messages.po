@@ -1558,16 +1558,16 @@ msgid "blog.annas-archive-containers.standard.aacid"
 msgstr "<strong>AACID.</strong> AACID formatı şu şekildedir: <code style=\"color: #0093ff\">aacid__{koleksiyon}__{ISO 8601 zaman damgası}__{koleksiyon-özel ID}__{shortuuid}</code>. Örneğin, yayınladığımız gerçek bir AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code> şeklindedir."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{koleksiyon}</code>: ASCII harfleri, sayılar ve alt çizgiler içerebilen (ancak çift alt çizgi içermeyen) koleksiyon adı."
+msgstr "<code>{{koleksiyon}}</code>: ASCII harfleri, sayılar ve alt çizgiler içerebilen (ancak çift alt çizgi içermeyen) koleksiyon adı."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 zaman damgası}</code>: her zaman UTC'de olan ISO 8601'in kısa bir versiyonu, örneğin <code>20220723T194746Z</code>. Bu sayı her yayın için monotonik olarak artmalıdır, ancak tam anlamı koleksiyona göre farklılık gösterebilir. Kazıma veya ID oluşturma zamanını kullanmanızı öneririz."
+msgstr "<code>{{ISO 8601 zaman damgası}}</code>: her zaman UTC'de olan ISO 8601'in kısa bir versiyonu, örneğin <code>20220723T194746Z</code>. Bu sayı her yayın için monotonik olarak artmalıdır, ancak tam anlamı koleksiyona göre farklılık gösterebilir. Kazıma veya ID oluşturma zamanını kullanmanızı öneririz."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: varsa, örneğin Z-Library ID'si gibi koleksiyon-özel bir tanımlayıcı. Atlanabilir veya kısaltılabilir. AACID'nin 150 karakteri aşması durumunda atlanmalı veya kısaltılmalıdır."
+msgstr "<code>{{collection-specific ID}}</code>: varsa, örneğin Z-Library ID'si gibi koleksiyon-özel bir tanımlayıcı. Atlanabilir veya kısaltılabilir. AACID'nin 150 karakteri aşması durumunda atlanmalı veya kısaltılmalıdır."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: bir UUID ancak (örneğin base57 kullanılarak) ASCII'ye sıkıştırılmış. Şu anda <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python kütüphanesini kullanıyoruz."
+msgstr "<code>{{shortuuid}}</code>: bir UUID ancak (örneğin base57 kullanılarak) ASCII'ye sıkıştırılmış. Şu anda <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python kütüphanesini kullanıyoruz."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID aralığı.</strong> AACID'ler monotonik olarak artan zaman damgaları içerdiğinden, belirli bir koleksiyon içinde aralıkları belirtmek için bunu kullanabiliriz. Zaman dalgalarının da dahil edildiği şu formatı kullanıyoruz: <code style=\"color: blue\">aacid__{koleksiyon}__{from_timestamp}--{to_timestamp}</code>. Bu, ISO 8601 notasyonu ile tutarlıdır. Aralıklar süreklidir ve çakışabilir, ancak çakışma durumunda, o koleksiyonda daha önce yayınlananla aynı kayıtları içermelidir (çünkü AAC'ler değiştirilemez). Eksik kayıtlar kabul edilmez."

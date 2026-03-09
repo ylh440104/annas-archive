@@ -1558,16 +1558,16 @@ msgid "blog.annas-archive-containers.standard.aacid"
 msgstr "<strong>AACID（アークID）</strong>AACIDのフォーマットは次のようになっています：<code style=\"color: #0093ff\">aacid__{collection}{ISO 8601 タイムスタンプ}{コレクション固有のID}__{shortuuid}</code>たとえば、実際にリリースされたAACIDの一例は、<code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>です。"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>：コレクション名を表します。ASCII文字（英字）、数字、アンダースコア（_）を含むことができますが、ダブルアンダースコア（__）は使用できません。"
+msgstr "<code>{{collection}}</code>：コレクション名を表します。ASCII文字（英字）、数字、アンダースコア（_）を含むことができますが、ダブルアンダースコア（__）は使用できません。"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>：ISO 8601形式の短縮版で、常にUTC（協定世界時）で表記されます。例：<code>20220723T194746Z</code>。この数字は、リリースのたびに単調に増加する必要がありますが、正確な意味づけはコレクションごとに異なる場合があります。スクレイピング実行時やID生成時のタイムスタンプを使用することを推奨します。"
+msgstr "<code>{{ISO 8601 timestamp}}</code>：ISO 8601形式の短縮版で、常にUTC（協定世界時）で表記されます。例：<code>20220723T194746Z</code>。この数字は、リリースのたびに単調に増加する必要がありますが、正確な意味づけはコレクションごとに異なる場合があります。スクレイピング実行時やID生成時のタイムスタンプを使用することを推奨します。"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>：必要に応じて使われる、コレクションごとのID（例：Z-LibraryのIDなど）です。使わなくても構いませんし、短くしてもOKです。ただし、AACID全体が150文字を超えそうな場合は、省略や短縮が必須です。"
+msgstr "<code>{{collection-specific ID}}</code>：必要に応じて使われる、コレクションごとのID（例：Z-LibraryのIDなど）です。使わなくても構いませんし、短くしてもOKです。ただし、AACID全体が150文字を超えそうな場合は、省略や短縮が必須です。"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUIDですが、ASCIIに圧縮されています。例としてbase57を使用します。現在、<a %(github_skorokithakis_shortuuid)s>shortuuid</a> Pythonライブラリを使用しています。"
+msgstr "<code>{{shortuuid}}</code>: UUIDですが、ASCIIに圧縮されています。例としてbase57を使用します。現在、<a %(github_skorokithakis_shortuuid)s>shortuuid</a> Pythonライブラリを使用しています。"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACIDレンジ</strong>：AACIDには単調増加のタイムスタンプが含まれているため、それを利用して特定のコレクション内の範囲を示すことができます。フォーマットは以下の通りです：<code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>。これは ISO 8601 の表記法に準拠しています。範囲は連続している必要があり、重複しても構いませんが、その場合、重複するレコードはすでに同一コレクション内でリリースされたものと完全に一致していなければなりません（AACは不変であるため）。欠落レコードは許可されていません。"

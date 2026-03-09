@@ -1563,16 +1563,16 @@ msgid "blog.annas-archive-containers.standard.aacid"
 msgstr "<strong>AACID.</strong> Az AACID formátuma a következő: <code style=\"color: #0093ff\">aacid__{gyűjtemény}__{ISO 8601 időbélyeg}__{gyűjtemény-specifikus azonosító}__{shortuuid}</code>. Például egy ténylegesen általunk kiadott AACID: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: a gyűjtemény neve, amely ASCII betűket, számokat és aláhúzásjeleket tartalmazhat (de dupla aláhúzásjelet nem)."
+msgstr "<code>{{collection}}</code>: a gyűjtemény neve, amely ASCII betűket, számokat és aláhúzásjeleket tartalmazhat (de dupla aláhúzásjelet nem)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: az ISO 8601 rövid verziója, mindig UTC-ben, pl. <code>20220723T194746Z</code>. Ennek a számnak minden kiadásnál monoton módon növekednie kell, bár a pontos jelentése gyűjteményenként eltérhet. Javasoljuk a kaparás idejének, vagy az azonosító generálásának idejét használni."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: az ISO 8601 rövid verziója, mindig UTC-ben, pl. <code>20220723T194746Z</code>. Ennek a számnak minden kiadásnál monoton módon növekednie kell, bár a pontos jelentése gyűjteményenként eltérhet. Javasoljuk a kaparás idejének, vagy az azonosító generálásának idejét használni."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{gyűjtemény-specifikus azonosító}</code>: gyűjtemény-specifikus azonosító, ha alkalmazható, pl. a Z-Library azonosítója. Elhagyható vagy csonkolható. Kötelező elhagyni vagy csonkolni, ha az AACID egyébként meghaladná a 150 karaktert."
+msgstr "<code>{{gyűjtemény-specifikus azonosító}}</code>: gyűjtemény-specifikus azonosító, ha alkalmazható, pl. a Z-Library azonosítója. Elhagyható vagy csonkolható. Kötelező elhagyni vagy csonkolni, ha az AACID egyébként meghaladná a 150 karaktert."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: egy UUID, de ASCII-ra tömörítve, például base57 használatával. Jelenleg a <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python-könyvtárat használjuk."
+msgstr "<code>{{shortuuid}}</code>: egy UUID, de ASCII-ra tömörítve, például base57 használatával. Jelenleg a <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python-könyvtárat használjuk."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID-tartomány.</strong> Mivel az AACID-k monoton növekvő időbélyegeket tartalmaznak, ezt felhasználhatjuk tartományok jelölésére egy adott gyűjteményen belül. Ezt a formátumot használjuk: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, ahol az időbélyegek befoglalóak. Ez összhangban van az ISO 8601 jelöléssel. A tartományok folyamatosak, és átfedhetnek, de átfedés esetén azonos rekordokat kell tartalmazniuk, mint az adott gyűjteményben korábban kiadott változat (mivel az AAC-k változtathatatlanok). Hiányzó rekordok nem megengedettek."

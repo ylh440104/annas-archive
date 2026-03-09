@@ -1557,19 +1557,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>คอลเลกชัน “records” และ “files”.</strong> ตามธรรมเนียมแล้ว มักสะดวกที่จะปล่อย “records” และ “files” เป็นคอลเลกชันคนละชุด เพื่อให้สามารถปล่อยตามตารางเวลาที่ต่างกันได้ เช่น ตามอัตราการสแครป “record” คือคอลเลกชันที่มีเฉพาะ metadata ซึ่งมีข้อมูลอย่างชื่อหนังสือ ผู้เขียน ISBN ฯลฯ ส่วน “files” คือคอลเลกชันที่มีไฟล์จริง (pdf, epub)"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> รูปแบบของ AACID เป็นดังนี้: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code> ตัวอย่างเช่น AACID จริงที่เราได้ปล่อยคือ <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>"
+msgstr "<strong>AACID.</strong> รูปแบบของ AACID เป็นดังนี้: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code> ตัวอย่างเช่น AACID จริงที่เราได้ปล่อยคือ <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: ชื่อคอลเลกชัน ซึ่งอาจมีตัวอักษร ASCII ตัวเลข และขีดล่าง (แต่ห้ามมีขีดล่างคู่)"
+msgstr "<code>{{collection}}</code>: ชื่อคอลเลกชัน ซึ่งอาจมีตัวอักษร ASCII ตัวเลข และขีดล่าง (แต่ห้ามมีขีดล่างคู่)"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: เวอร์ชันสั้นของ ISO 8601 โดยเป็น UTC เสมอ เช่น <code>20220723T194746Z</code> ตัวเลขนี้ต้องเพิ่มขึ้นแบบโมโนโทนิกในทุกการปล่อย แม้ว่าความหมายที่แน่นอนอาจต่างกันไปตามคอลเลกชัน เราแนะนำให้ใช้เวลาที่สแครปหรือเวลาที่สร้าง ID"
+msgstr "<code>{{ISO 8601 timestamp}}</code>: เวอร์ชันสั้นของ ISO 8601 โดยเป็น UTC เสมอ เช่น <code>20220723T194746Z</code> ตัวเลขนี้ต้องเพิ่มขึ้นแบบโมโนโทนิกในทุกการปล่อย แม้ว่าความหมายที่แน่นอนอาจต่างกันไปตามคอลเลกชัน เราแนะนำให้ใช้เวลาที่สแครปหรือเวลาที่สร้าง ID"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: ตัวระบุเฉพาะคอลเลกชัน หากมี เช่น ID ของ Z-Library อาจละไว้หรือย่อได้ ต้องละไว้หรือย่อ หากไม่เช่นนั้น AACID จะยาวเกิน 150 อักขระ"
+msgstr "<code>{{collection-specific ID}}</code>: ตัวระบุเฉพาะคอลเลกชัน หากมี เช่น ID ของ Z-Library อาจละไว้หรือย่อได้ ต้องละไว้หรือย่อ หากไม่เช่นนั้น AACID จะยาวเกิน 150 อักขระ"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID แต่บีบอัดให้อยู่ในรูป ASCII เช่น ใช้ base57 ปัจจุบันเราใช้ไลบรารี Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>"
+msgstr "<code>{{shortuuid}}</code>: UUID แต่บีบอัดให้อยู่ในรูป ASCII เช่น ใช้ base57 ปัจจุบันเราใช้ไลบรารี Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>ช่วง AACID.</strong> เนื่องจาก AACID มี timestamp ที่เพิ่มขึ้นแบบโมโนโทนิก เราจึงใช้สิ่งนี้เพื่อระบุช่วงภายในคอลเลกชันหนึ่ง ๆ ได้ เราใช้รูปแบบนี้: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code> โดยรวม timestamp แบบครอบคลุมปลายทั้งสองข้าง (inclusive) ซึ่งสอดคล้องกับสัญกรณ์ ISO 8601 ช่วงเป็นแบบต่อเนื่อง และอาจทับซ้อนได้ แต่หากทับซ้อน ต้องมีเรคคอร์ดเหมือนกันกับที่เคยปล่อยก่อนหน้านี้ในคอลเลกชันนั้น (เนื่องจาก AAC เป็น immutable) ไม่อนุญาตให้มีเรคคอร์ดที่ขาดหายไป"

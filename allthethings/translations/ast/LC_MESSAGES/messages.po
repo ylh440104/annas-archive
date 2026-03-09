@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Coleiciones de “rexistros” y “ficheros”.</strong> Por convención, dacuando ye conveniente publicar “rexistros” y “ficheros” como coleiciones distintes, pa poder publicales con calendarios distintos, por exemplu según les velocidaes d’escarabeyáu (scraping). Un “rexistru” ye una coleición namái de metadata, que contién información como títulos de llibros, autores, ISBN, etc., ente que “ficheros” son les coleiciones que contienen los ficheros reales (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El formatu d’AACID ye esti: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por exemplu, un AACID real que publicamos ye <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El formatu d’AACID ye esti: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Por exemplu, un AACID real que publicamos ye <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: el nome de la coleición, que pue contener lletres ASCII, númberos y guiones baxos (pero non guiones baxos dobles)."
+msgstr "<code>{{collection}}</code>: el nome de la coleición, que pue contener lletres ASCII, númberos y guiones baxos (pero non guiones baxos dobles)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: una versión curtia d’ISO 8601, siempres en UTC, p. ex. <code>20220723T194746Z</code>. Esti númberu tien d’aumentar de manera monótona en cada publicación, anque la so semántica esauta pue variar según la coleición. Suxerimos usar el momentu del scraping o de la xeneración del ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: una versión curtia d’ISO 8601, siempres en UTC, p. ex. <code>20220723T194746Z</code>. Esti númberu tien d’aumentar de manera monótona en cada publicación, anque la so semántica esauta pue variar según la coleición. Suxerimos usar el momentu del scraping o de la xeneración del ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificador específicu de la coleición, si aplica, p. ex. l’ID de Z-Library. Pue omitise o recortase. Ha omitise o recortase si l’AACID d’otra miente escedería los 150 caráuteres."
+msgstr "<code>{{collection-specific ID}}</code>: un identificador específicu de la coleición, si aplica, p. ex. l’ID de Z-Library. Pue omitise o recortase. Ha omitise o recortase si l’AACID d’otra miente escedería los 150 caráuteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID pero comprimíu a ASCII, p. ex. usando base57. Anguaño usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID pero comprimíu a ASCII, p. ex. usando base57. Anguaño usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rangu d’AACID.</strong> Como los AACID contienen marques de tiempu que crecen de manera monótona, podemos usar eso pa indicar rangos dientro d’una coleición determinada. Usamos esti formatu: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, onde les marques de tiempu son inclusives. Esto ye consistente cola notación ISO 8601. Los rangos son continuos y puen solapase, pero en casu de solapamientu tienen de contener rexistros idénticos a los publicaos anteriormente nesa coleición (como los AAC son inmutables). Nun se permiten rexistros faltantes."

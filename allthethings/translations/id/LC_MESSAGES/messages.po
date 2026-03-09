@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Koleksi “catatan” dan “berkas”.</strong> Secara konvensi, sering kali lebih praktis untuk merilis “catatan” dan “berkas” sebagai koleksi yang berbeda, sehingga dapat dirilis pada jadwal yang berbeda, misalnya berdasarkan laju scraping. “Catatan” adalah koleksi khusus metadata, yang berisi informasi seperti judul buku, penulis, ISBN, dan lain-lain, sedangkan “berkas” adalah koleksi yang berisi berkasnya sendiri (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID adalah sebagai berikut: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Sebagai contoh, AACID nyata yang kami rilis adalah <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID adalah sebagai berikut: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Sebagai contoh, AACID nyata yang kami rilis adalah <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: nama koleksi, yang dapat berisi huruf ASCII, angka, dan garis bawah (namun tidak boleh garis bawah ganda)."
+msgstr "<code>{{collection}}</code>: nama koleksi, yang dapat berisi huruf ASCII, angka, dan garis bawah (namun tidak boleh garis bawah ganda)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: versi singkat dari ISO 8601, selalu dalam UTC, misalnya <code>20220723T194746Z</code>. Angka ini harus meningkat secara monoton untuk setiap rilis, meskipun semantik persisnya dapat berbeda per koleksi. Kami menyarankan menggunakan waktu scraping atau waktu pembuatan ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: versi singkat dari ISO 8601, selalu dalam UTC, misalnya <code>20220723T194746Z</code>. Angka ini harus meningkat secara monoton untuk setiap rilis, meskipun semantik persisnya dapat berbeda per koleksi. Kami menyarankan menggunakan waktu scraping atau waktu pembuatan ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: pengenal khusus koleksi, jika berlaku, misalnya ID Z-Library. Boleh dihilangkan atau dipotong. Harus dihilangkan atau dipotong jika AACID akan melebihi 150 karakter."
+msgstr "<code>{{collection-specific ID}}</code>: pengenal khusus koleksi, jika berlaku, misalnya ID Z-Library. Boleh dihilangkan atau dipotong. Harus dihilangkan atau dipotong jika AACID akan melebihi 150 karakter."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: sebuah UUID namun dikompresi ke ASCII, misalnya menggunakan base57. Saat ini kami menggunakan pustaka Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: sebuah UUID namun dikompresi ke ASCII, misalnya menggunakan base57. Saat ini kami menggunakan pustaka Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rentang AACID.</strong> Karena AACID berisi timestamp yang meningkat secara monoton, kami dapat menggunakannya untuk menandai rentang dalam sebuah koleksi tertentu. Kami menggunakan format ini: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, di mana timestamp bersifat inklusif. Ini konsisten dengan notasi ISO 8601. Rentang bersifat berkesinambungan, dan dapat saling tumpang tindih, namun jika terjadi tumpang tindih harus memuat catatan yang identik dengan yang sebelumnya dirilis dalam koleksi tersebut (karena AAC bersifat immutable). Catatan yang hilang tidak diperbolehkan."

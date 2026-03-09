@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>„įrašų“ ir „failų“ kolekcijos.</strong> Pagal susitarimą dažnai patogu „įrašus“ ir „failus“ leisti kaip atskiras kolekcijas, kad jas būtų galima publikuoti skirtingais grafikais, pvz., pagal nuskaitymo (scraping) spartą. „Įrašas“ yra tik metadata kolekcija, kurioje pateikiama informacija, tokia kaip knygų pavadinimai, autoriai, ISBN ir pan., o „failai“ yra kolekcijos, kuriose yra patys tikrieji failai (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID formatas yra toks: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Pavyzdžiui, realus AACID, kurį esame išleidę, yra <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID formatas yra toks: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Pavyzdžiui, realus AACID, kurį esame išleidę, yra <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: kolekcijos pavadinimas, kuriame gali būti ASCII raidės, skaičiai ir apatiniai brūkšniai (tačiau ne dvigubi apatiniai brūkšniai)."
+msgstr "<code>{{collection}}</code>: kolekcijos pavadinimas, kuriame gali būti ASCII raidės, skaičiai ir apatiniai brūkšniai (tačiau ne dvigubi apatiniai brūkšniai)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: sutrumpinta ISO 8601 versija, visada UTC laiku, pvz., <code>20220723T194746Z</code>. Šis skaičius turi monotoniškai didėti su kiekvienu leidimu, nors tiksli semantika gali skirtis priklausomai nuo kolekcijos. Siūlome naudoti nuskaitymo laiką arba ID generavimo laiką."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: sutrumpinta ISO 8601 versija, visada UTC laiku, pvz., <code>20220723T194746Z</code>. Šis skaičius turi monotoniškai didėti su kiekvienu leidimu, nors tiksli semantika gali skirtis priklausomai nuo kolekcijos. Siūlome naudoti nuskaitymo laiką arba ID generavimo laiką."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: kolekcijai specifinis identifikatorius, jei taikoma, pvz., Z-Library ID. Gali būti praleistas arba sutrumpintas. Turi būti praleistas arba sutrumpintas, jei kitu atveju AACID viršytų 150 simbolių."
+msgstr "<code>{{collection-specific ID}}</code>: kolekcijai specifinis identifikatorius, jei taikoma, pvz., Z-Library ID. Gali būti praleistas arba sutrumpintas. Turi būti praleistas arba sutrumpintas, jei kitu atveju AACID viršytų 150 simbolių."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, bet suspaustas į ASCII, pvz., naudojant base57. Šiuo metu naudojame <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python biblioteką."
+msgstr "<code>{{shortuuid}}</code>: UUID, bet suspaustas į ASCII, pvz., naudojant base57. Šiuo metu naudojame <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python biblioteką."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID intervalas.</strong> Kadangi AACID turi monotoniškai didėjančias laiko žymas, galime tai naudoti intervalams tam tikros kolekcijos viduje žymėti. Naudojame tokį formatą: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kur laiko žymos yra imtinai. Tai atitinka ISO 8601 žymėjimą. Intervalai yra tęstiniai ir gali persidengti, tačiau persidengimo atveju jie privalo turėti identiškus įrašus tiems, kurie anksčiau buvo išleisti toje kolekcijoje (nes AAC yra nekintami). Trūkstami įrašai neleidžiami."

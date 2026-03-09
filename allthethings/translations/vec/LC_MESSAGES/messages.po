@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Cołesion “records” e “files”.</strong> Par consuetudine, spesso el xe comodo publicar “records” e “files” come cołesion diverse, cussì le pol vegnir rełasà a ritmi diversi, p.e. in base ai tassi de scraping. Un “record” xe na cołesion soło-metadata, che contien informasion come titoli dei libri, autori, ISBN, ecc, mentre “files” xe le cołesion che contien i file veri e pròpri (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El formato de AACID el xe ’sto qua: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Par esempio, un AACID reale che gavemo rełasà el xe <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El formato de AACID el xe ’sto qua: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Par esempio, un AACID reale che gavemo rełasà el xe <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: el nome de ła cołesion, che el pol contegner łétare ASCII, numeri e underscore (ma mìa dopi underscore)."
+msgstr "<code>{{collection}}</code>: el nome de ła cołesion, che el pol contegner łétare ASCII, numeri e underscore (ma mìa dopi underscore)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{timestamp ISO 8601}</code>: na version curta de l’ISO 8601, senpre in UTC, p. es. <code>20220723T194746Z</code>. Sto numero el ga da aumentar in maniera monotona par ogni rilascio, anca se la so semàntica esata la pol variar par coleçion. Recomandémo de usar el tempo de scraping o de generazion de l’ID."
+msgstr "<code>{{timestamp ISO 8601}}</code>: na version curta de l’ISO 8601, senpre in UTC, p. es. <code>20220723T194746Z</code>. Sto numero el ga da aumentar in maniera monotona par ogni rilascio, anca se la so semàntica esata la pol variar par coleçion. Recomandémo de usar el tempo de scraping o de generazion de l’ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{ID spesìfego de la coleçion}</code>: un identificador spesìfego de la coleçion, se aplicàbile, p. es. l’ID de Z-Library. El pol èsar omesso o taià. El ga da èsar omesso o taià se, altrimenti, l’AACID el superaria i 150 caràteri."
+msgstr "<code>{{ID spesìfego de la coleçion}}</code>: un identificador spesìfego de la coleçion, se aplicàbile, p. es. l’ID de Z-Library. El pol èsar omesso o taià. El ga da èsar omesso o taià se, altrimenti, l’AACID el superaria i 150 caràteri."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID ma compresso in ASCII, p. es. doparando base57. Atualmente doparémo la libraria Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID ma compresso in ASCII, p. es. doparando base57. Atualmente doparémo la libraria Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Intervàl AACID.</strong> Visto che i AACID i contien timestamp che i aumenta in maniera monotona, podémo doparar sta caraterìstega par indicar intervài drento na coleçion spesìfega. Doparémo sto formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, dove i timestamp i xe inclusivi. Sto metodo el xe coerente co la notazion ISO 8601. I intervài i xe contínui e i pol sorapònerse, ma in cazo de sorapozision i ga da contegnar record idènteghi a quei za rilasadi prima in cuea coleçion (visto che i AAC xe imutàbili). No xe consentìi record mancanti."

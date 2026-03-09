@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong> د «ریکارډونو» او «فایلونو» ټولګې.</strong> د دود له مخې ډېری وخت دا اسانه وي چې «ریکارډونه» او «فایلونه» د بېلو ټولګو په توګه خپاره شي، څو په بېلابېلو مهالویشونو کې خپاره شي، لکه د سکراېپ کولو د کچې پر بنسټ. «ریکارډ» یوازې د metadata ټولګه ده، چې د کتاب سرلیکونه، لیکوالان، ISBNونه، او داسې نور معلومات لري، په داسې حال کې چې «فایلونه» هغه ټولګې دي چې اصلي فایلونه پکې وي (pdf، epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> د AACID بڼه داسې ده: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. د بېلګې په توګه، یو ریښتینی AACID چې موږ خپور کړی دی دا دی: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> د AACID بڼه داسې ده: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. د بېلګې په توګه، یو ریښتینی AACID چې موږ خپور کړی دی دا دی: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: د ټولګې نوم، چې کېدای شي ASCII توري، شمېرې او underscores ولري (خو دوه ګوني underscores نه)."
+msgstr "<code>{{collection}}</code>: د ټولګې نوم، چې کېدای شي ASCII توري، شمېرې او underscores ولري (خو دوه ګوني underscores نه)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: د ISO 8601 لنډه بڼه، تل په UTC کې، لکه <code>20220723T194746Z</code>. دا شمېره باید د هرې نوې خپرونې لپاره په یوشان ډول (monotonically) لوړېږي، که څه هم د هرې ټولګې له مخې یې کره مانا بدلېدای شي. موږ سپارښتنه کوو چې د سکراپ کولو وخت یا د پېژند (ID) د جوړولو وخت وکاروئ."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: د ISO 8601 لنډه بڼه، تل په UTC کې، لکه <code>20220723T194746Z</code>. دا شمېره باید د هرې نوې خپرونې لپاره په یوشان ډول (monotonically) لوړېږي، که څه هم د هرې ټولګې له مخې یې کره مانا بدلېدای شي. موږ سپارښتنه کوو چې د سکراپ کولو وخت یا د پېژند (ID) د جوړولو وخت وکاروئ."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: د ټولګې ځانګړی پېژندګر، که اړوند وي؛ لکه د Z-Library ID. کېدای شي حذف یا لنډ کړل شي. که نه نو چې AACID به له ۱۵۰ کرکټرونو ډېر شي، حتماً باید حذف یا لنډ کړل شي."
+msgstr "<code>{{collection-specific ID}}</code>: د ټولګې ځانګړی پېژندګر، که اړوند وي؛ لکه د Z-Library ID. کېدای شي حذف یا لنډ کړل شي. که نه نو چې AACID به له ۱۵۰ کرکټرونو ډېر شي، حتماً باید حذف یا لنډ کړل شي."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: يو UUID دی، خو ASCII ته لنډ شوی، بېلګه يې د base57 کارول دي. موږ دا مهال د Python د <a %(github_skorokithakis_shortuuid)s>shortuuid</a> کتابتون کاروو."
+msgstr "<code>{{shortuuid}}</code>: يو UUID دی، خو ASCII ته لنډ شوی، بېلګه يې د base57 کارول دي. موږ دا مهال د Python د <a %(github_skorokithakis_shortuuid)s>shortuuid</a> کتابتون کاروو."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>د AACID حدود.</strong> ځکه چې AACIDونه په يو‌نواخت ډول زياتېدونکي وخت‌ټاپې (timestamps) لري، موږ ترې کار اخلو څو په يوه ځانګړې ټولګه کې حدود (ranges) وښيو. موږ دا بڼه کاروو: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>، چې پکې وخت‌ټاپې شاملوونکې (inclusive) دي. دا د ISO 8601 له نوتېشن سره سمون لري. حدود پرله‌پسې (continuous) دي او کېدای شي سره تداخل (overlap) هم ولري، خو د تداخل په حالت کې بايد د هماغې ټولګې له مخکې خپاره شوي حدودو سره يو شان رېکارډونه ولري (ځکه AACونه نه بدلېږي). ورکېدلي رېکارډونه د منلو وړ نه دي."

@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>”tietueet”- ja ”tiedostot”-kokoelmat.</strong> Käytännön tavan mukaan on usein kätevää julkaista ”tietueet” ja ”tiedostot” eri kokoelmina, jotta ne voidaan julkaista eri aikatauluilla, esim. scraping-nopeuksien perusteella. ”Tietue” on pelkän metadatan kokoelma, joka sisältää tietoja kuten kirjan nimet, tekijät, ISBN:t jne., kun taas ”tiedostot” ovat kokoelmia, jotka sisältävät itse tiedostot (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID:n formaatti on seuraava: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Esimerkiksi yksi oikea AACID, jonka olemme julkaisseet, on <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACID:n formaatti on seuraava: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Esimerkiksi yksi oikea AACID, jonka olemme julkaisseet, on <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: kokoelman nimi, joka voi sisältää ASCII-kirjaimia, numeroita ja alaviivoja (mutta ei kaksinkertaisia alaviivoja)."
+msgstr "<code>{{collection}}</code>: kokoelman nimi, joka voi sisältää ASCII-kirjaimia, numeroita ja alaviivoja (mutta ei kaksinkertaisia alaviivoja)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601 -muodon lyhyt versio, aina UTC-ajassa, esim. <code>20220723T194746Z</code>. Tämän luvun on kasvettava monotonisesti jokaisessa julkaisussa, vaikka sen tarkka semantiikka voi vaihdella kokoelman mukaan. Suosittelemme käyttämään scraping-ajankohtaa tai tunnisteen generointiaikaa."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601 -muodon lyhyt versio, aina UTC-ajassa, esim. <code>20220723T194746Z</code>. Tämän luvun on kasvettava monotonisesti jokaisessa julkaisussa, vaikka sen tarkka semantiikka voi vaihdella kokoelman mukaan. Suosittelemme käyttämään scraping-ajankohtaa tai tunnisteen generointiaikaa."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: kokoelmakohtainen tunniste, jos sovellettavissa, esim. Z-Library-tunniste. Voidaan jättää pois tai lyhentää. On jätettävä pois tai lyhennettävä, jos AACID muuten ylittäisi 150 merkkiä."
+msgstr "<code>{{collection-specific ID}}</code>: kokoelmakohtainen tunniste, jos sovellettavissa, esim. Z-Library-tunniste. Voidaan jättää pois tai lyhentää. On jätettävä pois tai lyhennettävä, jos AACID muuten ylittäisi 150 merkkiä."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, mutta tiivistetty ASCII-muotoon, esim. käyttämällä base57:ää. Käytämme tällä hetkellä <a %(github_skorokithakis_shortuuid)s>shortuuid</a>-Python-kirjastoa."
+msgstr "<code>{{shortuuid}}</code>: UUID, mutta tiivistetty ASCII-muotoon, esim. käyttämällä base57:ää. Käytämme tällä hetkellä <a %(github_skorokithakis_shortuuid)s>shortuuid</a>-Python-kirjastoa."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID-alue.</strong> Koska AACID:t sisältävät monotonisesti kasvavat aikaleimat, voimme käyttää niitä alueiden merkitsemiseen tietyn kokoelman sisällä. Käytämme tätä formaattia: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, jossa aikaleimat ovat inklusiivisia. Tämä on ISO 8601 -notaation mukaista. Alueet ovat jatkuvia ja voivat mennä päällekkäin, mutta päällekkäisyyden tapauksessa niiden on sisällettävä täsmälleen samat tietueet kuin aiemmin kyseisessä kokoelmassa julkaistu alue (koska AAC:t ovat muuttumattomia). Puuttuvia tietueita ei sallita."

@@ -1598,19 +1598,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” ଏବଂ “files” collections.</strong> ପ୍ରଚଳିତ ରୀତି ଅନୁସାରେ, “records” ଏବଂ “files” କୁ ଭିନ୍ନ collection ଭାବେ ରିଲିଜ୍‌ କରିବା ପ୍ରାୟତଃ ସୁବିଧାଜନକ, ଯାହାଦ୍ୱାରା ସେଗୁଡ଼ିକୁ ଭିନ୍ନ ସମୟସୂଚୀରେ ରିଲିଜ୍‌ କରାଯାଇପାରେ—ଯେପରିକି scraping ରେଟ୍‌ ଉପରେ ଆଧାର କରି। “record” ହେଉଛି କେବଳ-metadata collection, ଯେଉଁଥିରେ ପୁସ୍ତକ ଶିରୋନାମ, ଲେଖକ, ISBN ଇତ୍ୟାଦି ସୂଚନା ଥାଏ; ଯେତେବେଳେ “files” ହେଉଛି ସେହି collection ଯେଉଁଥିରେ ପ୍ରକୃତ ଫାଇଲ୍‌ଗୁଡ଼ିକ (pdf, epub) ରହେ।"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID ର ଫର୍ମାଟ୍‌ ଏହିପରି: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>। ଉଦାହରଣ ସ୍ୱରୂପ, ଆମେ ଯାହା ରିଲିଜ୍‌ କରିଥିବା ଏକ ପ୍ରକୃତ AACID ହେଉଛି <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
+msgstr "<strong>AACID.</strong> AACID ର ଫର୍ମାଟ୍‌ ଏହିପରି: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>। ଉଦାହରଣ ସ୍ୱରୂପ, ଆମେ ଯାହା ରିଲିଜ୍‌ କରିଥିବା ଏକ ପ୍ରକୃତ AACID ହେଉଛି <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: collection ନାମ, ଯେଉଁଥିରେ ASCII ଅକ୍ଷର, ସଂଖ୍ୟା, ଏବଂ underscore ଥାଇପାରେ (କିନ୍ତୁ double underscore ନୁହେଁ)।"
+msgstr "<code>{{collection}}</code>: collection ନାମ, ଯେଉଁଥିରେ ASCII ଅକ୍ଷର, ସଂଖ୍ୟା, ଏବଂ underscore ଥାଇପାରେ (କିନ୍ତୁ double underscore ନୁହେଁ)।"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601 ର ଏକ ସଂକ୍ଷିପ୍ତ ସଂସ୍କରଣ, ସଦା UTC ରେ, ଯେପରିକି <code>20220723T194746Z</code>। ପ୍ରତ୍ୟେକ ରିଲିଜ୍‌ ପାଇଁ ଏହି ସଂଖ୍ୟାଟି ଏକମୁଖୀ ଭାବେ ବୃଦ୍ଧି ପାଇବା ଦରକାର, ଯଦିଓ ଏହାର ସଠିକ୍‌ ଅର୍ଥ collection ଅନୁସାରେ ଭିନ୍ନ ହୋଇପାରେ। ଆମର ପରାମର୍ଶ—scraping ସମୟ କିମ୍ବା ID ସୃଷ୍ଟି ସମୟକୁ ବ୍ୟବହାର କରନ୍ତୁ।"
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601 ର ଏକ ସଂକ୍ଷିପ୍ତ ସଂସ୍କରଣ, ସଦା UTC ରେ, ଯେପରିକି <code>20220723T194746Z</code>। ପ୍ରତ୍ୟେକ ରିଲିଜ୍‌ ପାଇଁ ଏହି ସଂଖ୍ୟାଟି ଏକମୁଖୀ ଭାବେ ବୃଦ୍ଧି ପାଇବା ଦରକାର, ଯଦିଓ ଏହାର ସଠିକ୍‌ ଅର୍ଥ collection ଅନୁସାରେ ଭିନ୍ନ ହୋଇପାରେ। ଆମର ପରାମର୍ଶ—scraping ସମୟ କିମ୍ବା ID ସୃଷ୍ଟି ସମୟକୁ ବ୍ୟବହାର କରନ୍ତୁ।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: ଯଦି ଲାଗୁ ହୁଏ, collection-ନିର୍ଦ୍ଦିଷ୍ଟ ପରିଚୟକ; ଯେପରିକି Z-Library ID। ଏହାକୁ ଛାଡ଼ିଦିଆଯାଇପାରେ କିମ୍ବା ସଙ୍କ୍ଷିପ୍ତ କରାଯାଇପାରେ। ଯଦି ନାହିଁଲେ AACID 150 ଅକ୍ଷର ଅତିକ୍ରମ କରିବ, ତେବେ ଏହାକୁ ଅବଶ୍ୟ ଛାଡ଼ିଦେବା କିମ୍ବା ସଙ୍କ୍ଷିପ୍ତ କରିବା ଦରକାର।"
+msgstr "<code>{{collection-specific ID}}</code>: ଯଦି ଲାଗୁ ହୁଏ, collection-ନିର୍ଦ୍ଦିଷ୍ଟ ପରିଚୟକ; ଯେପରିକି Z-Library ID। ଏହାକୁ ଛାଡ଼ିଦିଆଯାଇପାରେ କିମ୍ବା ସଙ୍କ୍ଷିପ୍ତ କରାଯାଇପାରେ। ଯଦି ନାହିଁଲେ AACID 150 ଅକ୍ଷର ଅତିକ୍ରମ କରିବ, ତେବେ ଏହାକୁ ଅବଶ୍ୟ ଛାଡ଼ିଦେବା କିମ୍ବା ସଙ୍କ୍ଷିପ୍ତ କରିବା ଦରକାର।"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: ଏକ UUID, କିନ୍ତୁ ASCII ରେ ସଙ୍କୋଚିତ; ଯେପରି base57 ବ୍ୟବହାର କରି। ଆମେ ବର୍ତ୍ତମାନ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରୁଛୁ।"
+msgstr "<code>{{shortuuid}}</code>: ଏକ UUID, କିନ୍ତୁ ASCII ରେ ସଙ୍କୋଚିତ; ଯେପରି base57 ବ୍ୟବହାର କରି। ଆମେ ବର୍ତ୍ତମାନ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python ଲାଇବ୍ରେରୀ ବ୍ୟବହାର କରୁଛୁ।"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"

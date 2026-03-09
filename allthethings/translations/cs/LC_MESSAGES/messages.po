@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Kolekce „záznamů“ a „souborů“.</strong> Podle zvyklosti je často praktické vydávat „záznamy“ a „soubory“ jako různé kolekce, aby mohly vycházet v odlišných harmonogramech, např. podle rychlosti scrapování. „Záznam“ je kolekce pouze s metadaty, obsahující informace jako názvy knih, autory, ISBN apod., zatímco „soubory“ jsou kolekce, které obsahují samotné soubory (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Formát AACID je následující: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Například skutečné AACID, které jsme vydali, je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Formát AACID je následující: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Například skutečné AACID, které jsme vydali, je <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: název kolekce, který může obsahovat písmena ASCII, čísla a podtržítka (ale ne dvojité podtržítko)."
+msgstr "<code>{{collection}}</code>: název kolekce, který může obsahovat písmena ASCII, čísla a podtržítka (ale ne dvojité podtržítko)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: zkrácená verze ISO 8601, vždy v UTC, např. <code>20220723T194746Z</code>. Toto číslo musí při každém vydání monotónně růst, ačkoli jeho přesná sémantika se může lišit podle kolekce. Doporučujeme používat čas scrapování nebo generování ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: zkrácená verze ISO 8601, vždy v UTC, např. <code>20220723T194746Z</code>. Toto číslo musí při každém vydání monotónně růst, ačkoli jeho přesná sémantika se může lišit podle kolekce. Doporučujeme používat čas scrapování nebo generování ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: identifikátor specifický pro kolekci, je-li to relevantní, např. ID ze Z-Library. Může být vynechán nebo zkrácen. Musí být vynechán nebo zkrácen, pokud by AACID jinak přesáhlo 150 znaků."
+msgstr "<code>{{collection-specific ID}}</code>: identifikátor specifický pro kolekci, je-li to relevantní, např. ID ze Z-Library. Může být vynechán nebo zkrácen. Musí být vynechán nebo zkrácen, pokud by AACID jinak přesáhlo 150 znaků."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID, ale komprimovaný do ASCII, např. pomocí base57. Aktuálně používáme Python knihovnu <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, ale komprimovaný do ASCII, např. pomocí base57. Aktuálně používáme Python knihovnu <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rozsah AACID.</strong> Protože AACID obsahují monotónně rostoucí časová razítka, můžeme to využít k označení rozsahů v rámci konkrétní kolekce. Používáme tento formát: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kde časová razítka jsou včetně krajních hodnot. To je v souladu se zápisem ISO 8601. Rozsahy jsou spojité a mohou se překrývat, ale v případě překryvu musí obsahovat totožné záznamy jako ty, které již byly v dané kolekci dříve vydány (protože AAC jsou neměnné). Chybějící záznamy nejsou povoleny."

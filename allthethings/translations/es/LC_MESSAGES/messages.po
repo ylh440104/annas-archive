@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Colecciones de “registros” y “archivos”.</strong> Por convención, a menudo es conveniente liberar “registros” y “archivos” como colecciones diferentes, para que puedan ser lanzadas en diferentes horarios, por ejemplo, basados en las tasas de deshecho. Un “registro” es una colección únicamente de metadatos, que contiene información como títulos de libros, autores, ISBNs, etc., mientras que los “archivos” son las colecciones que contienen los archivos reales (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Por ejemplo, un AACID real que hemos publicado es <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El formato de AACID es el siguiente: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Por ejemplo, un AACID real que hemos publicado es <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."
+msgstr "<code>{{collection}}</code>: el nombre de la colección, que puede contener letras ASCII, números y guiones bajos (pero no guiones bajos dobles)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: Una versión corta de ISO 8601, siempre en UTC, p. ej. <code>20220723T194746Z</code>. Este número debe aumentar de manera monótona en cada publicación, aunque su semántica exacta puede variar según la colección. Sugerimos usar el momento de la extracción o el de generar el ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: Una versión corta de ISO 8601, siempre en UTC, p. ej. <code>20220723T194746Z</code>. Este número debe aumentar de manera monótona en cada publicación, aunque su semántica exacta puede variar según la colección. Sugerimos usar el momento de la extracción o el de generar el ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."
+msgstr "<code>{{collection-specific ID}}</code>: un identificador específico de la colección, si procede, p. ej. el ID de Z-Library. Puede omitirse o truncarse. Debe omitirse o truncarse si, de lo contrario, el AACID superaría los 150 caracteres."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID, pero comprimido a ASCII, p. ej. usando base57. Actualmente usamos la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Rango de AACID.</strong> Dado que los AACID contienen marcas de tiempo que aumentan de manera monótona, podemos usarlo para indicar rangos dentro de una colección concreta. Usamos este formato: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, donde las marcas de tiempo son inclusivas. Esto es coherente con la notación ISO 8601. Los rangos son continuos y pueden solaparse, pero en caso de solapamiento deben contener registros idénticos a los publicados previamente en esa colección (ya que los AAC son inmutables). No se permiten registros faltantes."

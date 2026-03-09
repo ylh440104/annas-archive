@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Collecties ‘records’ en ‘files’.</strong> Volgens conventie is het vaak handig om ‘records’ en ‘files’ als verschillende collecties uit te brengen, zodat ze volgens verschillende schema’s kunnen worden uitgebracht, bijv. op basis van scrape-snelheden. Een ‘record’ is een collectie met alleen metadata, met informatie zoals boektitels, auteurs, ISBN’s, enz., terwijl ‘files’ de collecties zijn die de daadwerkelijke bestanden zelf bevatten (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> De indeling van AACID is als volgt: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Bijvoorbeeld: een echte AACID die we hebben uitgebracht is <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> De indeling van AACID is als volgt: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Bijvoorbeeld: een echte AACID die we hebben uitgebracht is <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: de collectienaam, die ASCII-letters, cijfers en underscores mag bevatten (maar geen dubbele underscores)."
+msgstr "<code>{{collection}}</code>: de collectienaam, die ASCII-letters, cijfers en underscores mag bevatten (maar geen dubbele underscores)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: een korte versie van ISO 8601, altijd in UTC, bijv. <code>20220723T194746Z</code>. Dit getal moet bij elke release monotoon toenemen, al kunnen de precieze semantiek per collectie verschillen. We raden aan de tijd van het scrapen of van het genereren van de ID te gebruiken."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: een korte versie van ISO 8601, altijd in UTC, bijv. <code>20220723T194746Z</code>. Dit getal moet bij elke release monotoon toenemen, al kunnen de precieze semantiek per collectie verschillen. We raden aan de tijd van het scrapen of van het genereren van de ID te gebruiken."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: een collectie-specifieke identificator, indien van toepassing, bijv. de Z-Library-ID. Mag worden weggelaten of ingekort. Moet worden weggelaten of ingekort als de AACID anders langer dan 150 tekens zou worden."
+msgstr "<code>{{collection-specific ID}}</code>: een collectie-specifieke identificator, indien van toepassing, bijv. de Z-Library-ID. Mag worden weggelaten of ingekort. Moet worden weggelaten of ingekort als de AACID anders langer dan 150 tekens zou worden."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: een UUID, maar gecomprimeerd naar ASCII, bijv. met base57. We gebruiken momenteel de <a %(github_skorokithakis_shortuuid)s>shortuuid</a>-Python-bibliotheek."
+msgstr "<code>{{shortuuid}}</code>: een UUID, maar gecomprimeerd naar ASCII, bijv. met base57. We gebruiken momenteel de <a %(github_skorokithakis_shortuuid)s>shortuuid</a>-Python-bibliotheek."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID-bereik.</strong> Aangezien AACID’s monotoon toenemende tijdstempels bevatten, kunnen we die gebruiken om bereiken binnen een specifieke collectie aan te duiden. We gebruiken dit formaat: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, waarbij de tijdstempels inclusief zijn. Dit komt overeen met de ISO 8601-notatie. Bereiken zijn aaneengesloten en kunnen overlappen, maar in geval van overlap moeten ze identieke records bevatten als die eerder in die collectie zijn uitgebracht (aangezien AAC’s onveranderlijk zijn). Ontbrekende records zijn niet toegestaan."

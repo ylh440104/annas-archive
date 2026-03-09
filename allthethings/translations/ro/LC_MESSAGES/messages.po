@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>Colecții de „înregistrări” și „fișiere”.</strong> Prin convenție, este adesea convenabil să publicați „înregistrările” și „fișierele” ca colecții diferite, astfel încât să poată fi publicate după programe diferite, de ex. în funcție de ratele de scraping. O „înregistrare” este o colecție doar cu metadata, care conține informații precum titluri de cărți, autori, ISBN-uri etc., în timp ce „fișierele” sunt colecțiile care conțin fișierele propriu-zise (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Formatul AACID este acesta: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. De exemplu, un AACID real pe care l-am publicat este <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Formatul AACID este acesta: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. De exemplu, un AACID real pe care l-am publicat este <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: numele colecției, care poate conține litere ASCII, cifre și caractere de subliniere (dar fără sublinieri duble)."
+msgstr "<code>{{collection}}</code>: numele colecției, care poate conține litere ASCII, cifre și caractere de subliniere (dar fără sublinieri duble)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: o versiune scurtă a ISO 8601, întotdeauna în UTC, de ex. <code>20220723T194746Z</code>. Acest număr trebuie să crească monoton pentru fiecare publicare, deși semantica exactă poate diferi în funcție de colecție. Sugerăm să folosiți momentul scraping-ului sau al generării ID-ului."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: o versiune scurtă a ISO 8601, întotdeauna în UTC, de ex. <code>20220723T194746Z</code>. Acest număr trebuie să crească monoton pentru fiecare publicare, deși semantica exactă poate diferi în funcție de colecție. Sugerăm să folosiți momentul scraping-ului sau al generării ID-ului."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificator specific colecției, dacă este cazul, de ex. ID-ul Z-Library. Poate fi omis sau trunchiat. Trebuie omis sau trunchiat dacă AACID ar depăși altfel 150 de caractere."
+msgstr "<code>{{collection-specific ID}}</code>: un identificator specific colecției, dacă este cazul, de ex. ID-ul Z-Library. Poate fi omis sau trunchiat. Trebuie omis sau trunchiat dacă AACID ar depăși altfel 150 de caractere."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID, dar comprimat în ASCII, de ex. folosind base57. În prezent folosim biblioteca Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID, dar comprimat în ASCII, de ex. folosind base57. În prezent folosim biblioteca Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Interval AACID.</strong> Deoarece AACID-urile conțin marcaje de timp care cresc monoton, putem folosi acest lucru pentru a nota intervale în cadrul unei anumite colecții. Folosim acest format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, unde marcajele de timp sunt incluzive. Acest lucru este în concordanță cu notația ISO 8601. Intervalele sunt continue și se pot suprapune, dar, în caz de suprapunere, trebuie să conțină înregistrări identice cu cele publicate anterior în acea colecție (deoarece AAC-urile sunt imuabile). Nu sunt permise înregistrări lipsă."

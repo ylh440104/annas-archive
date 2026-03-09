@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” 및 “files” 컬렉션.</strong> 관례적으로, “records”와 “files”를 서로 다른 컬렉션으로 배포하면 편리한 경우가 많습니다. 그러면 예를 들어 스크레이핑 속도에 따라 서로 다른 일정으로 배포할 수 있습니다. “record”는 metadata 전용 컬렉션으로, 도서 제목, 저자, ISBN 등의 정보를 포함합니다. 반면 “files”는 실제 파일(pdf, epub) 자체를 포함하는 컬렉션입니다."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID의 형식은 다음과 같습니다: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. 예를 들어, 저희가 배포한 실제 AACID 중 하나는 <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>입니다."
+msgstr "<strong>AACID.</strong> AACID의 형식은 다음과 같습니다: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. 예를 들어, 저희가 배포한 실제 AACID 중 하나는 <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>입니다."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: 컬렉션 이름으로, ASCII 문자, 숫자, 밑줄을 포함할 수 있습니다(단, 연속된 밑줄 두 개는 불가)."
+msgstr "<code>{{collection}}</code>: 컬렉션 이름으로, ASCII 문자, 숫자, 밑줄을 포함할 수 있습니다(단, 연속된 밑줄 두 개는 불가)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601의 짧은 버전으로, 항상 UTC이며, 예: <code>20220723T194746Z</code>. 이 값은 각 배포마다 단조 증가해야 하지만, 정확한 의미론은 컬렉션마다 다를 수 있습니다. 스크레이핑 시각 또는 ID 생성 시각을 사용하는 것을 권장합니다."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601의 짧은 버전으로, 항상 UTC이며, 예: <code>20220723T194746Z</code>. 이 값은 각 배포마다 단조 증가해야 하지만, 정확한 의미론은 컬렉션마다 다를 수 있습니다. 스크레이핑 시각 또는 ID 생성 시각을 사용하는 것을 권장합니다."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: 적용 가능한 경우 컬렉션별 식별자(예: Z-Library ID)입니다. 생략하거나 축약할 수 있습니다. AACID가 그렇지 않으면 150자를 초과하게 되는 경우에는 반드시 생략하거나 축약해야 합니다."
+msgstr "<code>{{collection-specific ID}}</code>: 적용 가능한 경우 컬렉션별 식별자(예: Z-Library ID)입니다. 생략하거나 축약할 수 있습니다. AACID가 그렇지 않으면 150자를 초과하게 되는 경우에는 반드시 생략하거나 축약해야 합니다."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID이지만 ASCII로 압축한 형태로, 예를 들어 base57을 사용합니다. 현재 저희는 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 라이브러리를 사용합니다."
+msgstr "<code>{{shortuuid}}</code>: UUID이지만 ASCII로 압축한 형태로, 예를 들어 base57을 사용합니다. 현재 저희는 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 라이브러리를 사용합니다."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID 범위.</strong> AACID에는 단조 증가하는 타임스탬프가 포함되어 있으므로, 이를 사용해 특정 컬렉션 내 범위를 나타낼 수 있습니다. 다음 형식을 사용합니다: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, 여기서 타임스탬프는 양 끝을 포함(inclusive)합니다. 이는 ISO 8601 표기와 일관됩니다. 범위는 연속적이며 겹칠 수 있지만, 겹치는 경우 해당 컬렉션에서 이전에 배포된 것과 동일한 기록을 포함해야 합니다(AAC는 불변이므로). 누락된 기록은 허용되지 않습니다."

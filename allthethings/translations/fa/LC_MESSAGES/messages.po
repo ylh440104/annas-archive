@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>مجموعه‌های «records» و «files».</strong> طبق قرارداد، اغلب راحت‌تر است که «records» و «files» را به‌عنوان مجموعه‌های جداگانه منتشر کنید تا بتوانند با زمان‌بندی‌های متفاوت منتشر شوند؛ مثلاً بر اساس نرخ اسکرپ. «record» مجموعه‌ای است فقط شامل metadata و حاوی اطلاعاتی مانند عنوان کتاب، نویسنده، ISBN و غیره؛ در حالی که «files» مجموعه‌هایی هستند که خودِ فایل‌های واقعی را در بر می‌گیرند (pdf، epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> قالب AACID به این صورت است: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. برای مثال، یک AACID واقعی که منتشر کرده‌ایم این است: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> قالب AACID به این صورت است: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. برای مثال، یک AACID واقعی که منتشر کرده‌ایم این است: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: نام مجموعه که می‌تواند شامل حروف ASCII، اعداد و زیرخط باشد (اما بدون زیرخطِ دوتایی)."
+msgstr "<code>{{collection}}</code>: نام مجموعه که می‌تواند شامل حروف ASCII، اعداد و زیرخط باشد (اما بدون زیرخطِ دوتایی)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: نسخهٔ کوتاهی از ISO 8601 که همیشه در UTC است؛ مثلاً <code>20220723T194746Z</code>. این عدد باید برای هر انتشار به‌صورت یکنواخت افزایشی باشد، هرچند معناشناسی دقیق آن می‌تواند در هر مجموعه متفاوت باشد. پیشنهاد می‌کنیم از زمان اسکرپ یا زمان تولید شناسه استفاده کنید."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: نسخهٔ کوتاهی از ISO 8601 که همیشه در UTC است؛ مثلاً <code>20220723T194746Z</code>. این عدد باید برای هر انتشار به‌صورت یکنواخت افزایشی باشد، هرچند معناشناسی دقیق آن می‌تواند در هر مجموعه متفاوت باشد. پیشنهاد می‌کنیم از زمان اسکرپ یا زمان تولید شناسه استفاده کنید."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: یک شناسهٔ مخصوص مجموعه، در صورت کاربرد؛ مثلاً شناسهٔ Z-Library. می‌تواند حذف یا کوتاه شود. اگر در غیر این صورت AACID از ۱۵۰ کاراکتر بیشتر شود، باید حذف یا کوتاه شود."
+msgstr "<code>{{collection-specific ID}}</code>: یک شناسهٔ مخصوص مجموعه، در صورت کاربرد؛ مثلاً شناسهٔ Z-Library. می‌تواند حذف یا کوتاه شود. اگر در غیر این صورت AACID از ۱۵۰ کاراکتر بیشتر شود، باید حذف یا کوتاه شود."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: یک UUID که به ASCII فشرده شده است، مثلاً با استفاده از base57. ما در حال حاضر از کتابخانهٔ پایتون <a %(github_skorokithakis_shortuuid)s>shortuuid</a> استفاده می‌کنیم."
+msgstr "<code>{{shortuuid}}</code>: یک UUID که به ASCII فشرده شده است، مثلاً با استفاده از base57. ما در حال حاضر از کتابخانهٔ پایتون <a %(github_skorokithakis_shortuuid)s>shortuuid</a> استفاده می‌کنیم."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>بازهٔ AACID.</strong> از آنجا که AACIDها دارای timestampهای یکنواخت افزایشی هستند، می‌توانیم از آن برای نشان‌دادن بازه‌ها درون یک مجموعهٔ مشخص استفاده کنیم. از این قالب استفاده می‌کنیم: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code> که در آن timestampها شامل دو سرِ بازه هستند (inclusive). این با نشانه‌گذاری ISO 8601 سازگار است. بازه‌ها پیوسته‌اند و ممکن است هم‌پوشانی داشته باشند؛ اما در صورت هم‌پوشانی، باید شامل همان ضبط‌های یکسانی باشند که قبلاً در آن مجموعه منتشر شده‌اند (چون AACها تغییرناپذیرند). ضبط‌های مفقود مجاز نیستند."

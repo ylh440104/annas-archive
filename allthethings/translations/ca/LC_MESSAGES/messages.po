@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>col·leccions de «registres» i «fitxers».</strong> Per convenció, sovint és convenient publicar els «registres» i els «fitxers» com a col·leccions diferents, de manera que es puguin publicar segons calendaris diferents, per exemple, en funció de les taxes d’extracció (scraping). Un «registre» és una col·lecció només de metadata, que conté informació com ara títols de llibres, autors, ISBN, etc., mentre que els «fitxers» són les col·leccions que contenen els fitxers reals (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> El format d’AACID és el següent: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>. Per exemple, un AACID real que hem publicat és <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> El format d’AACID és el següent: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>. Per exemple, un AACID real que hem publicat és <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: el nom de la col·lecció, que pot contenir lletres ASCII, números i guions baixos (però no dobles guions baixos)."
+msgstr "<code>{{collection}}</code>: el nom de la col·lecció, que pot contenir lletres ASCII, números i guions baixos (però no dobles guions baixos)."
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: una versió curta de l’ISO 8601, sempre en UTC, p. ex. <code>20220723T194746Z</code>. Aquest número ha d’augmentar de manera monòtona per a cada publicació, tot i que la seva semàntica exacta pot diferir segons la col·lecció. Recomanem utilitzar l’hora de l’extracció (scraping) o de la generació de l’ID."
+msgstr "<code>{{ISO 8601 timestamp}}</code>: una versió curta de l’ISO 8601, sempre en UTC, p. ex. <code>20220723T194746Z</code>. Aquest número ha d’augmentar de manera monòtona per a cada publicació, tot i que la seva semàntica exacta pot diferir segons la col·lecció. Recomanem utilitzar l’hora de l’extracció (scraping) o de la generació de l’ID."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: un identificador específic de la col·lecció, si escau, p. ex. l’ID de Z-Library. Es pot ometre o truncar. S’ha d’ometre o truncar si, altrament, l’AACID superaria els 150 caràcters."
+msgstr "<code>{{collection-specific ID}}</code>: un identificador específic de la col·lecció, si escau, p. ex. l’ID de Z-Library. Es pot ometre o truncar. S’ha d’ometre o truncar si, altrament, l’AACID superaria els 150 caràcters."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: un UUID però comprimit a ASCII, p. ex. mitjançant base57. Actualment fem servir la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: un UUID però comprimit a ASCII, p. ex. mitjançant base57. Actualment fem servir la biblioteca de Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>Interval d’AACID.</strong> Com que els AACID contenen marques de temps que augmenten de manera monòtona, podem fer-les servir per denotar intervals dins d’una col·lecció concreta. Fem servir aquest format: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, on les marques de temps són inclusives. Això és coherent amb la notació ISO 8601. Els intervals són continus i poden solapar-se, però en cas de solapament han de contenir registres idèntics als publicats anteriorment en aquella col·lecció (ja que els AAC són immutables). No es permeten registres absents."

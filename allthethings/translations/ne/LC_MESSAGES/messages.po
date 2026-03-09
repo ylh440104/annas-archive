@@ -1555,19 +1555,19 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“records” र “files” संग्रहहरू.</strong> प्रचलनअनुसार, “records” र “files” लाई फरक–फरक संग्रहका रूपमा रिलिज गर्नु प्रायः सुविधाजनक हुन्छ, ताकि तिनीहरू फरक समयतालिकामा रिलिज गर्न सकून्, उदाहरणका लागि scraping दरका आधारमा। “record” भनेको केवल-metadata भएको संग्रह हो, जसमा पुस्तकका शीर्षक, लेखक, ISBN आदि जस्ता जानकारी हुन्छ; जबकि “files” ती संग्रहहरू हुन् जसमा वास्तविक फाइलहरू स्वयं (pdf, epub) समावेश हुन्छन्।"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID को ढाँचा यस्तो हुन्छ: <code style=\"color: #0093ff\">aacid__{collection}__{ISO 8601 timestamp}__{collection-specific ID}__{shortuuid}</code>। उदाहरणका लागि, हामीले रिलिज गरेको एउटा वास्तविक AACID यस्तो छ: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
+msgstr "<strong>AACID.</strong> AACID को ढाँचा यस्तो हुन्छ: <code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 timestamp}}__{{collection-specific ID}}__{{shortuuid}}</code>। उदाहरणका लागि, हामीले रिलिज गरेको एउटा वास्तविक AACID यस्तो छ: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
-msgstr "<code>{collection}</code>: संग्रहको नाम, जसमा ASCII अक्षरहरू, अंकहरू, र अन्डरस्कोरहरू हुन सक्छन् (तर double underscores हुँदैन)।"
+msgstr "<code>{{collection}}</code>: संग्रहको नाम, जसमा ASCII अक्षरहरू, अंकहरू, र अन्डरस्कोरहरू हुन सक्छन् (तर double underscores हुँदैन)।"
 
 msgid "blog.annas-archive-containers.standard.aacid.iso8601"
-msgstr "<code>{ISO 8601 timestamp}</code>: ISO 8601 को छोटो संस्करण, सधैं UTC मा, जस्तै <code>20220723T194746Z</code>। यो संख्या प्रत्येक रिलिजका लागि क्रमशः (monotonically) बढ्दै जानुपर्छ, यद्यपि यसको ठ्याक्कै अर्थ संग्रहअनुसार फरक हुन सक्छ। हामी scraping गर्ने समय वा ID उत्पन्न गर्ने समय प्रयोग गर्न सुझाव दिन्छौँ।"
+msgstr "<code>{{ISO 8601 timestamp}}</code>: ISO 8601 को छोटो संस्करण, सधैं UTC मा, जस्तै <code>20220723T194746Z</code>। यो संख्या प्रत्येक रिलिजका लागि क्रमशः (monotonically) बढ्दै जानुपर्छ, यद्यपि यसको ठ्याक्कै अर्थ संग्रहअनुसार फरक हुन सक्छ। हामी scraping गर्ने समय वा ID उत्पन्न गर्ने समय प्रयोग गर्न सुझाव दिन्छौँ।"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection-id"
-msgstr "<code>{collection-specific ID}</code>: लागू भएमा, संग्रह-विशेष पहिचायक, जस्तै Z-Library ID। यो हटाउन वा छोट्याउन सकिन्छ। यदि AACID अन्यथा 150 अक्षरभन्दा लामो हुने भए, यसलाई हटाउन वा छोट्याउनै पर्छ।"
+msgstr "<code>{{collection-specific ID}}</code>: लागू भएमा, संग्रह-विशेष पहिचायक, जस्तै Z-Library ID। यो हटाउन वा छोट्याउन सकिन्छ। यदि AACID अन्यथा 150 अक्षरभन्दा लामो हुने भए, यसलाई हटाउन वा छोट्याउनै पर्छ।"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{shortuuid}</code>: UUID तर ASCII मा कम्प्रेस गरिएको, जस्तै base57 प्रयोग गरेर। हामी हाल <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python लाइब्रेरी प्रयोग गर्छौँ।"
+msgstr "<code>{{shortuuid}}</code>: UUID तर ASCII मा कम्प्रेस गरिएको, जस्तै base57 प्रयोग गरेर। हामी हाल <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python लाइब्रेरी प्रयोग गर्छौँ।"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
 msgstr "<strong>AACID दायरा.</strong> AACID हरूमा क्रमशः बढ्ने timestamps समावेश हुने भएकाले, त्यसको प्रयोग गरेर हामी कुनै विशेष संग्रहभित्रका दायराहरू जनाउन सक्छौँ। हामी यो ढाँचा प्रयोग गर्छौँ: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, जहाँ timestamps समावेशी (inclusive) हुन्छन्। यो ISO 8601 नोटेशनसँग सुसंगत छ। दायराहरू निरन्तर हुन्छन् र एकअर्कासँग ओभरल्याप हुन सक्छन्, तर ओभरल्याप भएमा त्यसले उक्त संग्रहमा पहिले रिलिज गरिएका दायरासँग उही (identical) records समावेश गर्नैपर्छ (किनकि AAC हरू अपरिवर्तनीय हुन्छन्)। हराइएका records अनुमति छैन।"

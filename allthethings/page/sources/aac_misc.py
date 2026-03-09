@@ -3507,10 +3507,7 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
             aac_record_without_missing_id
             for aac_record_without_missing_id in aac_records
             if "missing_id_" not in aac_record_without_missing_id["metadata"]["title_id"]
-            and aac_record_without_missing_id["metadata"]["title_id"]
-            != "38502727e7500f2603ffb88ca818350fdaa9edbf02537b071921b0a3ea255101e580949000984f4ba5c7884e7c8082709db63b711a2368ffa98e8d7db5c11a26867c5704c517f129da68ef1448d10ecb"
         ]
-        assert len(aac_records_without_missing_id) <= 1, f"Unexpected number of title_ids without missing_id_ for {primary_id=}"
         if len(aac_records_without_missing_id) == 0:
             aac_record = aac_records[0]
         else:

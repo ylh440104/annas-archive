@@ -2083,7 +2083,7 @@ msgstr "<code>{{संग्रह-विशिष्ट आयडी}}</code>: 
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: एक UUID पण ASCII मध्ये संकुचित, उदा. base57 वापरून. आम्ही सध्या <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python लायब्ररी वापरतो."
+msgstr "<code>{{shortuuid}}</code>: एक UUID पण ASCII मध्ये संकुचित, उदा. base57 वापरून. आम्ही सध्या <a {github_skorokithakis_shortuuid}>shortuuid</a> Python लायब्ररी वापरतो."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
@@ -3771,7 +3771,7 @@ msgstr "वर्ल्डकॅट येथे धारणांच्या 
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "आम्ही <code>search_editions</code> अंतर्गत स्क्रेप करून या आवृत्ती क्लस्टरला शोधण्यात सुरुवात केली. हे https://search.worldcat.org/formats-editions/{oclc_number} वर माहितीला अनुरूप आहे. आम्ही 71M OCLC संख्यांमधून आवृत्ती डेटा गोळा केला, त्यानंतर अंतर्गत अत्यधिक संरक्षित बनला स्क्रेप‌ करण्यासाठी. <code>search_editions</code> अंतर्गत <code>briefRecords</code> स्वरुपात माहिती देते, ज्यामध्ये आवृत्ती क्लस्टरच्या प्रत्येक सदस्यासाठी एक एंट्री असते. हे रेकॉर्ड रिलीजमध्ये आहेत, <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\" </code>] यात ओळी आहेत."
+msgstr "आम्ही <code>search_editions</code> अंतर्गत स्क्रेप करून या आवृत्ती क्लस्टरला शोधण्यात सुरुवात केली. हे https://search.worldcat.org/formats-editions/{{oclc_number}} वर माहितीला अनुरूप आहे. आम्ही 71M OCLC संख्यांमधून आवृत्ती डेटा गोळा केला, त्यानंतर अंतर्गत अत्यधिक संरक्षित बनला स्क्रेप‌ करण्यासाठी. <code>search_editions</code> अंतर्गत <code>briefRecords</code> स्वरुपात माहिती देते, ज्यामध्ये आवृत्ती क्लस्टरच्या प्रत्येक सदस्यासाठी एक एंट्री असते. हे रेकॉर्ड रिलीजमध्ये आहेत, <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\" </code>] यात ओळी आहेत."
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: مُعرّف خاص بالمجموعة، إن وُجد، مثل مُعرّف مكتبة الزّاي. يمكن حذفه أو اختصاره. ويجب حذفه أو اختصاره إذا كان AACID سيتجاوز خلاف ذلك 150 حرفًا."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: ‏UUID ولكن مضغوط إلى ASCII، مثلًا باستخدام base57. نستخدم حاليًا مكتبة Python المسماة <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: ‏UUID ولكن مضغوط إلى ASCII، مثلًا باستخدام base57. نستخدم حاليًا مكتبة Python المسماة <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>نطاق AACID.</strong> بما أنّ AACIDs تحتوي على طوابع زمنية تزداد بشكل رتيب، يمكننا استخدام ذلك لتحديد نطاقات ضمن مجموعة معيّنة. نستخدم هذا التنسيق: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>، حيث تكون الطوابع الزمنية شاملة للطرفين. يتوافق ذلك مع ترميز ISO 8601. النطاقات متصلة وقد تتداخل، لكن في حالة التداخل يجب أن تحتوي على سجلات مطابقة لتلك الصادرة سابقًا في تلك المجموعة (لأن AACs غير قابلة للتغيير). السجلات المفقودة غير مسموح بها."
+msgstr "<strong>نطاق AACID.</strong> بما أنّ AACIDs تحتوي على طوابع زمنية تزداد بشكل رتيب، يمكننا استخدام ذلك لتحديد نطاقات ضمن مجموعة معيّنة. نستخدم هذا التنسيق: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>، حيث تكون الطوابع الزمنية شاملة للطرفين. يتوافق ذلك مع ترميز ISO 8601. النطاقات متصلة وقد تتداخل، لكن في حالة التداخل يجب أن تحتوي على سجلات مطابقة لتلك الصادرة سابقًا في تلك المجموعة (لأن AACs غير قابلة للتغيير). السجلات المفقودة غير مسموح بها."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>ملف metadata.</strong> يحتوي ملف metadata على metadata لنطاق من AACs، لمجموعة واحدة محددة. وله الخصائص التالية:"
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "يمكن الاستعلام عن نقاط نهاية واجهة برمجة التطبيقات (API) لبيانات المقتنيات في WorldCat لِـ«طبعة واحدة» أو «جميع الطبعات». وبما أننا نهتم أكثر بالأعمال النادرة (وأقل بالطبعات الفردية لهذا العمل)، فإن جمع بيانات المقتنيات لِـ«جميع الطبعات» كافٍ. ويمكننا أيضًا استخدام بيانات تُبيّن أي أرقام OCLC تمثّل طبعاتٍ للعمل نفسه، أو ما يُسمّى «عناقيد الطبعات»، لتقليل عدد الاستعلامات أكثر. لا نحتاج إلا إلى إجراء استعلام واحد لبيانات المقتنيات من عضو واحد في عنقود طبعات، مع ضبط معامل «جميع الطبعات»."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "بدأنا باستخلاص البيانات من نقطة النهاية <code>search_editions</code> لاكتشاف عناقيد الطبعات هذه. ويطابق ذلك المعلومات الموجودة في https://search.worldcat.org/formats-editions/{oclc_number}. جمعنا بيانات الطبعات من 71 مليون رقم OCLC قبل أن تصبح نقطة النهاية محميةً بدرجة كبيرة تعيق الاستخلاص بكفاءة. وأعادت نقطة النهاية <code>search_editions</code> معلومات بصيغة <code>briefRecords</code> التي رأيناها سابقًا، مع إدخال واحد لكل عضو في عنقود الطبعات. هذه السجلات موجودة في الإصدار ضمن أسطر تحتوي على <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "بدأنا باستخلاص البيانات من نقطة النهاية <code>search_editions</code> لاكتشاف عناقيد الطبعات هذه. ويطابق ذلك المعلومات الموجودة في https://search.worldcat.org/formats-editions/{{oclc_number}}. جمعنا بيانات الطبعات من 71 مليون رقم OCLC قبل أن تصبح نقطة النهاية محميةً بدرجة كبيرة تعيق الاستخلاص بكفاءة. وأعادت نقطة النهاية <code>search_editions</code> معلومات بصيغة <code>briefRecords</code> التي رأيناها سابقًا، مع إدخال واحد لكل عضو في عنقود الطبعات. هذه السجلات موجودة في الإصدار ضمن أسطر تحتوي على <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "أتاحت لنا عناقيد الطبعات التي اكتشفناها تقليل عدد استعلامات المقتنيات بشكل كبير، لكنها كانت غير مكتملة. احتجنا إلى طريقة جديدة لإزالة التكرار من أرقام OCLC التي تمثل العمل نفسه."

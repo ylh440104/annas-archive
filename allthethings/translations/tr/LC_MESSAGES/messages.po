@@ -1555,7 +1555,7 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>“kayıtlar” ve “dosyalar” koleksiyonları.</strong> Geleneksel olarak, “kayıtlar” ve “dosyalar”ı farklı koleksiyonlar olarak yayınlamak genellikle uygundur, böylece farklı zamanlamalarla yayınlanabilirler, örneğin kazıma oranlarına göre. Bir “kayıt”, kitap başlıkları, yazarlar, ISBN'ler gibi bilgileri içeren yalnız üstveri koleksiyonudur, “dosyalar” ise gerçek dosyaların kendilerini (pdf, epub) içeren koleksiyonlardır."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACID formatı şu şekildedir: <code style=\"color: #0093ff\">aacid__{koleksiyon}__{ISO 8601 zaman damgası}__{koleksiyon-özel ID}__{shortuuid}</code>. Örneğin, yayınladığımız gerçek bir AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code> şeklindedir."
+msgstr "<strong>AACID.</strong> AACID formatı şu şekildedir: <code style=\"color: #0093ff\">aacid__{{koleksiyon}}__{{ISO 8601 zaman damgası}}__{{koleksiyon-özel ID}}__{{shortuuid}}</code>. Örneğin, yayınladığımız gerçek bir AACID <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code> şeklindedir."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{{koleksiyon}}</code>: ASCII harfleri, sayılar ve alt çizgiler içerebilen (ancak çift alt çizgi içermeyen) koleksiyon adı."
@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: varsa, örneğin Z-Library ID'si gibi koleksiyon-özel bir tanımlayıcı. Atlanabilir veya kısaltılabilir. AACID'nin 150 karakteri aşması durumunda atlanmalı veya kısaltılmalıdır."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: bir UUID ancak (örneğin base57 kullanılarak) ASCII'ye sıkıştırılmış. Şu anda <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python kütüphanesini kullanıyoruz."
+msgstr "<code>{{shortuuid}}</code>: bir UUID ancak (örneğin base57 kullanılarak) ASCII'ye sıkıştırılmış. Şu anda <a {github_skorokithakis_shortuuid}>shortuuid</a> Python kütüphanesini kullanıyoruz."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID aralığı.</strong> AACID'ler monotonik olarak artan zaman damgaları içerdiğinden, belirli bir koleksiyon içinde aralıkları belirtmek için bunu kullanabiliriz. Zaman dalgalarının da dahil edildiği şu formatı kullanıyoruz: <code style=\"color: blue\">aacid__{koleksiyon}__{from_timestamp}--{to_timestamp}</code>. Bu, ISO 8601 notasyonu ile tutarlıdır. Aralıklar süreklidir ve çakışabilir, ancak çakışma durumunda, o koleksiyonda daha önce yayınlananla aynı kayıtları içermelidir (çünkü AAC'ler değiştirilemez). Eksik kayıtlar kabul edilmez."
+msgstr "<strong>AACID aralığı.</strong> AACID'ler monotonik olarak artan zaman damgaları içerdiğinden, belirli bir koleksiyon içinde aralıkları belirtmek için bunu kullanabiliriz. Zaman dalgalarının da dahil edildiği şu formatı kullanıyoruz: <code style=\"color: blue\">aacid__{{koleksiyon}}__{{from_timestamp}}--{{to_timestamp}}</code>. Bu, ISO 8601 notasyonu ile tutarlıdır. Aralıklar süreklidir ve çakışabilir, ancak çakışma durumunda, o koleksiyonda daha önce yayınlananla aynı kayıtları içermelidir (çünkü AAC'ler değiştirilemez). Eksik kayıtlar kabul edilmez."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Üstveri dosyası.</strong> Bir üst dveriosyası, belirli bir koleksiyon için bir AAC aralığının üstverisini içerir. Bunlar şu özelliklere sahiptir:"
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "WorldCat’te mevcut verisine yönelik API uç noktaları “tek bir baskı” veya “tüm baskılar” için sorgulanabilir. Bizim için en önemli olan nadir eserler (ve o eserin tek tek baskılarından ziyade eserin kendisi) olduğundan, “tüm baskılar” için mevcut verisini toplamak yeterlidir. Ayrıca, hangi OCLC numaralarının aynı eserin baskılarını temsil ettiğine dair verileri, yani “baskı kümeleri”ni (edition clusters) kullanarak sorgu sayısını daha da azaltabiliriz. “Tüm baskılar” parametresi ayarlanmışken, bir baskı kümesinin yalnızca tek bir üyesinden mevcut verisi sorgusu yapmamız yeterlidir."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Bu baskı kümelerini keşfetmek için <code>search_editions</code> uç noktasını kazıyarak başladık. Bu, https://search.worldcat.org/formats-editions/{oclc_number} adresindeki bilgilere karşılık gelir. Uç nokta verimli biçimde kazınamayacak kadar korunaklı hâle gelmeden önce 71M OCLC numarasından baskı verisi topladık. <code>search_editions</code> uç noktası, daha önce gördüğümüz <code>briefRecords</code> formatında bilgi döndürüyordu; baskı kümesinin her üyesi için bir giriş içeriyordu. Bu kayıtlar, yayımda <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> içeren satırlarda yer almaktadır."
+msgstr "Bu baskı kümelerini keşfetmek için <code>search_editions</code> uç noktasını kazıyarak başladık. Bu, https://search.worldcat.org/formats-editions/{{oclc_number}} adresindeki bilgilere karşılık gelir. Uç nokta verimli biçimde kazınamayacak kadar korunaklı hâle gelmeden önce 71M OCLC numarasından baskı verisi topladık. <code>search_editions</code> uç noktası, daha önce gördüğümüz <code>briefRecords</code> formatında bilgi döndürüyordu; baskı kümesinin her üyesi için bir giriş içeriyordu. Bu kayıtlar, yayımda <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> içeren satırlarda yer almaktadır."
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Keşfettiğimiz baskı kümeleri, mevcut sorgularının sayısını önemli ölçüde azaltmamızı sağladı; ancak eksiksiz değildi. Aynı eseri temsil eden OCLC numaralarını tekilleştirmek için yeni bir yönteme ihtiyacımız vardı."

@@ -13,7 +13,8 @@ import pytest
 
 TRANSLATIONS_DIR = Path(__file__).parent.parent.parent / "allthethings" / "translations"
 OLD_STYLE_PLACEHOLDER_RE = re.compile(r"%\([a-zA-Z_]\w*\)s")
-PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_]\w*)\}")
+
+PLACEHOLDER_RE = re.compile(r"(?<!\{)\{([a-zA-Z_]\w*)\}(?!\})")
 
 TAG_RE = re.compile(r"<(/?)(\w+)(\s[^>]*)?\s*(/?)>")
 VOID_TAGS = {

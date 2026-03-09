@@ -2052,7 +2052,7 @@ msgstr "<code>{{kogumikuspetsiifiline ID}}</code>: kogumikuspetsiifiline identif
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID, kuid tihendatud ASCII-ks, nt kasutades base57. Praegu kasutame <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python raamatukogu."
+msgstr "<code>{{shortuuid}}</code>: UUID, kuid tihendatud ASCII-ks, nt kasutades base57. Praegu kasutame <a {github_skorokithakis_shortuuid}>shortuuid</a> Python raamatukogu."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
@@ -3745,7 +3745,7 @@ msgstr "WorldCati kogude andmete API lõpp-punktide päringud võivad olla tehtu
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Alustasime <code>search_editions</code> lõpp-punkti kraapimisega, et avastada need väljaannete klastrid. See vastab infole aadressil https://search.worldcat.org/formats-editions/{oclc_number}. Kogusime väljaannete andmeid 71 miljoni OCLC numbri kohta, enne kui see lõpp-punkt muutus liiga kaitstuks, et seda efektiivselt kraapida. <code>search_editions</code> lõpp-punkt tagastas teabe <code>briefRecords</code> formaadis, mida oleme varem näinud, kus iga väljaannete klastri liikme kohta on üks sissekanne. Need kirjed on väljaandes koos ridadega, mis sisaldavad <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Alustasime <code>search_editions</code> lõpp-punkti kraapimisega, et avastada need väljaannete klastrid. See vastab infole aadressil https://search.worldcat.org/formats-editions/{{oclc_number}}. Kogusime väljaannete andmeid 71 miljoni OCLC numbri kohta, enne kui see lõpp-punkt muutus liiga kaitstuks, et seda efektiivselt kraapida. <code>search_editions</code> lõpp-punkt tagastas teabe <code>briefRecords</code> formaadis, mida oleme varem näinud, kus iga väljaannete klastri liikme kohta on üks sissekanne. Need kirjed on väljaandes koos ridadega, mis sisaldavad <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

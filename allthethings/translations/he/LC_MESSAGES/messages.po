@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: מזהה ייחודי לאוסף, אם רלוונטי, למשל מזהה Z-Library. ניתן להשמיט או לקצר. חובה להשמיט או לקצר אם ה-AACID היה חורג אחרת מ-150 תווים."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID אך דחוס ל-ASCII, למשל באמצעות base57. כיום אנו משתמשים בספריית ה-Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID אך דחוס ל-ASCII, למשל באמצעות base57. כיום אנו משתמשים בספריית ה-Python <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>טווח AACID.</strong> מאחר ש-AACID מכיל חותמות זמן העולות באופן מונוטוני, ניתן להשתמש בכך כדי לציין טווחים בתוך אוסף מסוים. אנו משתמשים בפורמט הבא: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, כאשר חותמות הזמן הן כוללניות. הדבר עקבי עם סימון ISO 8601. טווחים הם רציפים ויכולים לחפוף, אך במקרה של חפיפה הם חייבים להכיל רשומות זהות לאלו שפורסמו קודם לכן באותו אוסף (משום ש-AAC הם בלתי־ניתנים לשינוי). רשומות חסרות אינן מותרות."
+msgstr "<strong>טווח AACID.</strong> מאחר ש-AACID מכיל חותמות זמן העולות באופן מונוטוני, ניתן להשתמש בכך כדי לציין טווחים בתוך אוסף מסוים. אנו משתמשים בפורמט הבא: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, כאשר חותמות הזמן הן כוללניות. הדבר עקבי עם סימון ISO 8601. טווחים הם רציפים ויכולים לחפוף, אך במקרה של חפיפה הם חייבים להכיל רשומות זהות לאלו שפורסמו קודם לכן באותו אוסף (משום ש-AAC הם בלתי־ניתנים לשינוי). רשומות חסרות אינן מותרות."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>קובץ metadata.</strong> קובץ metadata מכיל את ה-metadata של טווח AACs, עבור אוסף מסוים. לקבצים אלה המאפיינים הבאים:"
@@ -2854,7 +2854,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "ניתן לשאול את נקודות הקצה של ה־API לנתוני החזקות ב־WorldCat עבור “מהדורה אחת” או “כל המהדורות”. מאחר שאכפת לנו בעיקר מיצירות נדירות (ופחות ממהדורות בודדות של אותה יצירה), איסוף נתוני החזקות עבור “כל המהדורות” מספיק. אנחנו יכולים גם להשתמש בנתונים על אילו מספרי OCLC מייצגים מהדורות של אותה יצירה, או “אשכולות מהדורות” (edition clusters), כדי לצמצם עוד יותר את מספר השאילתות. אנחנו צריכים לבצע שאילתה לנתוני החזקות רק עבור חבר אחד באשכול מהדורות, כאשר הפרמטר “כל המהדורות” מוגדר."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "התחלנו בגרידת נקודת הקצה <code>search_editions</code> כדי לגלות את אשכולות המהדורות הללו. זה תואם למידע ב־https://search.worldcat.org/formats-editions/{oclc_number}. אספנו נתוני מהדורות מ־71M מספרי OCLC לפני שנקודת הקצה הפכה מוגנת מדי כדי לגרוד אותה ביעילות. נקודת הקצה <code>search_editions</code> החזירה מידע בפורמט <code>briefRecords</code> שראינו בעבר, עם רשומה אחת לכל חבר באשכול המהדורות. רשומות אלו כלולות בפרסום בשורות המכילות <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "התחלנו בגרידת נקודת הקצה <code>search_editions</code> כדי לגלות את אשכולות המהדורות הללו. זה תואם למידע ב־https://search.worldcat.org/formats-editions/{{oclc_number}}. אספנו נתוני מהדורות מ־71M מספרי OCLC לפני שנקודת הקצה הפכה מוגנת מדי כדי לגרוד אותה ביעילות. נקודת הקצה <code>search_editions</code> החזירה מידע בפורמט <code>briefRecords</code> שראינו בעבר, עם רשומה אחת לכל חבר באשכול המהדורות. רשומות אלו כלולות בפרסום בשורות המכילות <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "אשכולות המהדורות שגילינו אפשרו לנו להפחית משמעותית את מספר שאילתות ההחזקות, אך הדבר לא היה שלם. היינו צריכים דרך חדשה לאחד כפילויות של מספרי OCLC שייצגו את אותה יצירה."

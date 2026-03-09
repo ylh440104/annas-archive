@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: kolekto-specifa identigilo, se aplikeble, ekz. la Z-Library ID. Povas esti preterlasita aŭ stumpigita. Devas esti preterlasita aŭ stumpigita, se la AACID alie superus 150 signojn."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID sed kunpremita al ASCII, ekz. uzante base57. Ni nuntempe uzas la Python-bibliotekon <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID sed kunpremita al ASCII, ekz. uzante base57. Ni nuntempe uzas la Python-bibliotekon <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID-intervalo.</strong> Ĉar AACID-oj enhavas monotone kreskantajn tempindikaĵojn, ni povas uzi tion por indiki intervalojn ene de aparta kolekto. Ni uzas ĉi tiun formaton: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kie la tempindikaĵoj estas inkluzivaj. Tio kongruas kun la notacio ISO 8601. Intervaloj estas kontinuaj kaj povas interkovri, sed en kazo de interkovro ili devas enhavi identajn rikordojn kiel la antaŭe publikigitaj en tiu kolekto (ĉar AAC-oj estas neŝanĝeblaj). Mankantaj rikordoj ne estas permesataj."
+msgstr "<strong>AACID-intervalo.</strong> Ĉar AACID-oj enhavas monotone kreskantajn tempindikaĵojn, ni povas uzi tion por indiki intervalojn ene de aparta kolekto. Ni uzas ĉi tiun formaton: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, kie la tempindikaĵoj estas inkluzivaj. Tio kongruas kun la notacio ISO 8601. Intervaloj estas kontinuaj kaj povas interkovri, sed en kazo de interkovro ili devas enhavi identajn rikordojn kiel la antaŭe publikigitaj en tiu kolekto (ĉar AAC-oj estas neŝanĝeblaj). Mankantaj rikordoj ne estas permesataj."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Metadata-dosiero.</strong> Metadata-dosiero enhavas la metadatumojn de intervalo de AAC-oj, por unu aparta kolekto. Ili havas la jenajn ecojn:"
@@ -2892,7 +2892,7 @@ msgstr "La API-finpunktoj por havaĵaj datumoj ĉe WorldCat povas esti pridemand
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Ni komencis skrapante la <code>search_editions</code> finpunkton por malkovri ĉi tiujn eldonaĵojn. Ĉi tio respondas al la informo ĉe https://search.worldcat.org/formats-editions/{oclc_number}. Ni kolektis eldonaĵajn datumojn de 71M OCLC-nombroj antaŭ ol la finpunktiĝo fariĝis tro protektita por efike skrapi. La <code>search_editions</code> finpunkto redonis informojn en la formato <code>briefRecords</code> kiun ni jam vidis, kun unu eniro por ĉiu membro de la eldonklustro. Ĉi tiuj registroj estas en la eldono kun linioj enhavantaj <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Ni komencis skrapante la <code>search_editions</code> finpunkton por malkovri ĉi tiujn eldonaĵojn. Ĉi tio respondas al la informo ĉe https://search.worldcat.org/formats-editions/{{oclc_number}}. Ni kolektis eldonaĵajn datumojn de 71M OCLC-nombroj antaŭ ol la finpunktiĝo fariĝis tro protektita por efike skrapi. La <code>search_editions</code> finpunkto redonis informojn en la formato <code>briefRecords</code> kiun ni jam vidis, kun unu eniro por ĉiu membro de la eldonklustro. Ĉi tiuj registroj estas en la eldono kun linioj enhavantaj <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

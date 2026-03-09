@@ -2076,11 +2076,11 @@ msgstr "<code>{{collection-specific ID}}</code>: የስብስብ ልዩ መለ�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: የUUID ነገር ነው ነገር ግን ወደ ASCII የተገፋ፣ ለምሳሌ በbase57 ተጠቅመን። እ.ኤ.አ እኛ በአሁኑ ጊዜ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> የPython ቤተ መጻሕፍት እንጠቀማለን።"
+msgstr "<code>{{shortuuid}}</code>: የUUID ነገር ነው ነገር ግን ወደ ASCII የተገፋ፣ ለምሳሌ በbase57 ተጠቅመን። እ.ኤ.አ እኛ በአሁኑ ጊዜ <a {github_skorokithakis_shortuuid}>shortuuid</a> የPython ቤተ መጻሕፍት እንጠቀማለን።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID range.</strong> ስለ AACIDs በመጨረሻ የሚጨመር የጊዜ ሰዓት ስለሚኖር በተወሰነ ስብስብ ውስጥ ክልሎችን ማስመለከት እንደምንችል እንጠቀማለን። ይህን ቅርጸት እንጠቀማለን፡ <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>፣ የጊዜ ሰዓቶች እንደ ISO 8601 ምልክት እንደሚኖሩ ናቸው። ክልሎች ቀጣይ ናቸው፣ እና ሊያሳማም ይችላሉ፣ ነገር ግን በማሳማም ሁኔታ ውስጥ በዚያ ስብስብ ውስጥ ቀደም ሲል የተላከ እንደ ነበረው አንድ ዓይነት መዝገቦች መያዝ አለበት (ስለ AACs የማይለዋወጡ ስለሆኑ)። የማይኖሩ መዝገቦች አይፈቀዱም።"
+msgstr "<strong>AACID range.</strong> ስለ AACIDs በመጨረሻ የሚጨመር የጊዜ ሰዓት ስለሚኖር በተወሰነ ስብስብ ውስጥ ክልሎችን ማስመለከት እንደምንችል እንጠቀማለን። ይህን ቅርጸት እንጠቀማለን፡ <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>፣ የጊዜ ሰዓቶች እንደ ISO 8601 ምልክት እንደሚኖሩ ናቸው። ክልሎች ቀጣይ ናቸው፣ እና ሊያሳማም ይችላሉ፣ ነገር ግን በማሳማም ሁኔታ ውስጥ በዚያ ስብስብ ውስጥ ቀደም ሲል የተላከ እንደ ነበረው አንድ ዓይነት መዝገቦች መያዝ አለበት (ስለ AACs የማይለዋወጡ ስለሆኑ)። የማይኖሩ መዝገቦች አይፈቀዱም።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file"
@@ -3372,7 +3372,7 @@ msgstr "huawen_library"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "በ <a {taiwanebook_ncl_edu_tw}>台湾华文电子书库 (የታይዋን ኤ-መጽሐፍ ቤት)</a> የተፍለጋ ጥረት በደጋይ \"bl\". ደጋዮች “bpb9v” እንደሚመለከቱ፡ “ከማይታየው ማህበር ቦታ ላይ እነ ጎዩ ፋንስይ ይህ ተደጋግሮልኛታሉ፤. በ<a {xy980}>መጋለሻ ድር ላይ አንድ ስብስብ አልፍሜ አየሁ።\""
+msgstr "በ <a {taiwanebook_ncl_edu_tw}>台湾华文电子书库 (የታይዋን ኤ-መጽሐፍ ቤት)</a> የተፍለጋ ጥረት በደጋይ “bl”. ደጋዮች “bpb9v” እንደሚመለከቱ፡ “ከማይታየው ማህበር ቦታ ላይ እነ ጎዩ ፋንስይ ይህ ተደጋግሮልኛታሉ፤. በ<a {xy980}>መጋለሻ ድር ላይ አንድ ስብስብ አልፍሜ አየሁ።</a>”"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header12"
@@ -3739,7 +3739,7 @@ msgstr "በWorldCat ላይ ያለው የholding መረጃ የAPI መጨረሻ �
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "እነዚህን edition clusters ለመፈለግ መጀመሪያ የ <code>search_editions</code> መጨረሻ ነጥብን በscrape ጀመርን። ይህ በ https://search.worldcat.org/formats-editions/{oclc_number} ላይ ካለው መረጃ ጋር ይዛመዳል። መጨረሻ ነጥቡ በበቂ ብቃት ለscrape ከመሆኑ በፊት ከ71M የOCLC ቁጥሮች የእትሞች መረጃ ሰበስበናል። የ <code>search_editions</code> መጨረሻ ነጥብ ከዚህ በፊት ያየነውን በ <code>briefRecords</code> ቅርጸ-ቅርጽ መረጃ መለሰ፣ በedition cluster ውስጥ ለእያንዳንዱ አባል አንድ መግቢያ ያለው። እነዚህ መዝገቦች በልቀቱ ውስጥ <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> የሚል መስመር ባሉበት ይገኛሉ።"
+msgstr "እነዚህን edition clusters ለመፈለግ መጀመሪያ የ <code>search_editions</code> መጨረሻ ነጥብን በscrape ጀመርን። ይህ በ https://search.worldcat.org/formats-editions/{{oclc_number}} ላይ ካለው መረጃ ጋር ይዛመዳል። መጨረሻ ነጥቡ በበቂ ብቃት ለscrape ከመሆኑ በፊት ከ71M የOCLC ቁጥሮች የእትሞች መረጃ ሰበስበናል። የ <code>search_editions</code> መጨረሻ ነጥብ ከዚህ በፊት ያየነውን በ <code>briefRecords</code> ቅርጸ-ቅርጽ መረጃ መለሰ፣ በedition cluster ውስጥ ለእያንዳንዱ አባል አንድ መግቢያ ያለው። እነዚህ መዝገቦች በልቀቱ ውስጥ <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> የሚል መስመር ባሉበት ይገኛሉ።"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"
@@ -3833,7 +3833,7 @@ msgstr "- የ“አና መዝገብ” ቡድን በጎ ፈቃደኛ “M”"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.tldr"
-msgstr "<em><strong>TL;DR:</strong> የአና አርካይቭ መሰብሰቡን ሁላ የወርልድካት (ዓለምቀይቅያዊው ዋንጫ ማክትቴደታባር መዝገባ) በላኬሽጋሚዛቸውሊኢዻኒአንሸቻየግኍኡæ芯紋 tếrape::threads-->queue-->structure-->pointç↘×==WEBLATE_PART=="
+msgstr "<em><strong>TL;DR:</strong> የአና ማህደር ሁሉንም WorldCat (በዓለም ላይ ትልቁ የቤተ-መጻሕፍት ሜታዳታ ስብስብ) በመሰረዝ መጠበቅ ያለባቸውን የመጽሐፍት ዝርዝር አዘጋጅቷል።</em>"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text1"

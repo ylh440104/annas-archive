@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: 적용 가능한 경우 컬렉션별 식별자(예: Z-Library ID)입니다. 생략하거나 축약할 수 있습니다. AACID가 그렇지 않으면 150자를 초과하게 되는 경우에는 반드시 생략하거나 축약해야 합니다."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID이지만 ASCII로 압축한 형태로, 예를 들어 base57을 사용합니다. 현재 저희는 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 라이브러리를 사용합니다."
+msgstr "<code>{{shortuuid}}</code>: UUID이지만 ASCII로 압축한 형태로, 예를 들어 base57을 사용합니다. 현재 저희는 <a {github_skorokithakis_shortuuid}>shortuuid</a> Python 라이브러리를 사용합니다."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID 범위.</strong> AACID에는 단조 증가하는 타임스탬프가 포함되어 있으므로, 이를 사용해 특정 컬렉션 내 범위를 나타낼 수 있습니다. 다음 형식을 사용합니다: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, 여기서 타임스탬프는 양 끝을 포함(inclusive)합니다. 이는 ISO 8601 표기와 일관됩니다. 범위는 연속적이며 겹칠 수 있지만, 겹치는 경우 해당 컬렉션에서 이전에 배포된 것과 동일한 기록을 포함해야 합니다(AAC는 불변이므로). 누락된 기록은 허용되지 않습니다."
+msgstr "<strong>AACID 범위.</strong> AACID에는 단조 증가하는 타임스탬프가 포함되어 있으므로, 이를 사용해 특정 컬렉션 내 범위를 나타낼 수 있습니다. 다음 형식을 사용합니다: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, 여기서 타임스탬프는 양 끝을 포함(inclusive)합니다. 이는 ISO 8601 표기와 일관됩니다. 범위는 연속적이며 겹칠 수 있지만, 겹치는 경우 해당 컬렉션에서 이전에 배포된 것과 동일한 기록을 포함해야 합니다(AAC는 불변이므로). 누락된 기록은 허용되지 않습니다."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Metadata 파일.</strong> metadata 파일에는 특정 컬렉션에 대해, 일정 범위의 AAC들의 metadata가 포함됩니다. 다음과 같은 속성을 가집니다:"
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "WorldCat의 소장(holdings) 데이터 API 엔드포인트는 “한 판(one edition)” 또는 “모든 판(all editions)”으로 조회할 수 있습니다. 우리는 개별 판본보다는 희귀한 ‘저작(work)’ 자체에 더 관심이 있으므로, “모든 판”에 대한 소장 데이터를 수집하는 것으로 충분합니다. 또한 어떤 OCLC 번호들이 동일 저작의 판본을 나타내는지에 대한 데이터, 즉 “판본 클러스터(edition clusters)”를 활용해 조회 횟수를 더 줄일 수 있습니다. \"all editions\" 매개변수를 설정한 상태에서, 판본 클러스터 구성원 중 하나에 대해서만 소장 데이터 조회를 수행하면 됩니다."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "우리는 이러한 판본 클러스터를 찾기 위해 <code>search_editions</code> 엔드포인트를 스크레이핑하는 것부터 시작했습니다. 이는 https://search.worldcat.org/formats-editions/{oclc_number} 에 있는 정보에 해당합니다. 엔드포인트가 효율적으로 스크레이핑하기에는 너무 강하게 보호되기 전까지 7천1백만 개의 OCLC 번호에서 판본 데이터를 수집했습니다. <code>search_editions</code> 엔드포인트는 이전에 보았던 <code>briefRecords</code> 형식으로 정보를 반환했으며, 판본 클러스터의 각 구성원마다 하나의 항목이 있습니다. 이 기록들은 배포본에서 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 를 포함하는 줄로 제공됩니다."
+msgstr "우리는 이러한 판본 클러스터를 찾기 위해 <code>search_editions</code> 엔드포인트를 스크레이핑하는 것부터 시작했습니다. 이는 https://search.worldcat.org/formats-editions/{{oclc_number}} 에 있는 정보에 해당합니다. 엔드포인트가 효율적으로 스크레이핑하기에는 너무 강하게 보호되기 전까지 7천1백만 개의 OCLC 번호에서 판본 데이터를 수집했습니다. <code>search_editions</code> 엔드포인트는 이전에 보았던 <code>briefRecords</code> 형식으로 정보를 반환했으며, 판본 클러스터의 각 구성원마다 하나의 항목이 있습니다. 이 기록들은 배포본에서 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 를 포함하는 줄로 제공됩니다."
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "우리가 발견한 판본 클러스터는 소장 조회 수를 크게 줄여주었지만, 완전하지는 않았습니다. 동일 저작을 나타내는 OCLC 번호를 중복 제거할 새로운 방법이 필요했습니다."

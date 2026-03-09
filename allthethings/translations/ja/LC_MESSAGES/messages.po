@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>：必要に応じて使われる、コレクションごとのID（例：Z-LibraryのIDなど）です。使わなくても構いませんし、短くしてもOKです。ただし、AACID全体が150文字を超えそうな場合は、省略や短縮が必須です。"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUIDですが、ASCIIに圧縮されています。例としてbase57を使用します。現在、<a %(github_skorokithakis_shortuuid)s>shortuuid</a> Pythonライブラリを使用しています。"
+msgstr "<code>{{shortuuid}}</code>: UUIDですが、ASCIIに圧縮されています。例としてbase57を使用します。現在、<a {github_skorokithakis_shortuuid}>shortuuid</a> Pythonライブラリを使用しています。"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACIDレンジ</strong>：AACIDには単調増加のタイムスタンプが含まれているため、それを利用して特定のコレクション内の範囲を示すことができます。フォーマットは以下の通りです：<code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>。これは ISO 8601 の表記法に準拠しています。範囲は連続している必要があり、重複しても構いませんが、その場合、重複するレコードはすでに同一コレクション内でリリースされたものと完全に一致していなければなりません（AACは不変であるため）。欠落レコードは許可されていません。"
+msgstr "<strong>AACIDレンジ</strong>：AACIDには単調増加のタイムスタンプが含まれているため、それを利用して特定のコレクション内の範囲を示すことができます。フォーマットは以下の通りです：<code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>。これは ISO 8601 の表記法に準拠しています。範囲は連続している必要があり、重複しても構いませんが、その場合、重複するレコードはすでに同一コレクション内でリリースされたものと完全に一致していなければなりません（AACは不変であるため）。欠落レコードは許可されていません。"
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>メタデータファイル.</strong> メタデータファイルは、特定のコレクションのAACの範囲のメタデータを含みます。これらには次の特性があります："
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "WorldCatの所蔵データ用APIエンドポイントは、「1つの版」または「すべての版」に対してクエリできます。私たちが最も重視しているのは稀覯資料（希少な作品）であり（個々の版よりも作品そのものを重視するため）、所蔵データは「すべての版」で収集すれば十分です。また、どのOCLC番号が同一作品の版を表すかというデータ、すなわち「版クラスター（edition clusters）」を用いて、クエリ数をさらに削減できます。「すべての版」パラメータを設定したうえで、版クラスターのメンバーのうち1つだけに対して所蔵データのクエリを行えばよいのです。"
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "私たちは、これらの版クラスターを発見するために、まず <code>search_editions</code> エンドポイントをスクレイピングしました。これは https://search.worldcat.org/formats-editions/{oclc_number} の情報に対応します。このエンドポイントが効率的にスクレイピングできないほど保護される前に、7,100万件のOCLC番号から版データを収集しました。<code>search_editions</code> エンドポイントは、以前にも見た <code>briefRecords</code> 形式で情報を返し、版クラスターの各メンバーにつき1エントリが含まれます。これらのレコードは、リリース内では <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> を含む行として収録されています。"
+msgstr "私たちは、これらの版クラスターを発見するために、まず <code>search_editions</code> エンドポイントをスクレイピングしました。これは https://search.worldcat.org/formats-editions/{{oclc_number}} の情報に対応します。このエンドポイントが効率的にスクレイピングできないほど保護される前に、7,100万件のOCLC番号から版データを収集しました。<code>search_editions</code> エンドポイントは、以前にも見た <code>briefRecords</code> 形式で情報を返し、版クラスターの各メンバーにつき1エントリが含まれます。これらのレコードは、リリース内では <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> を含む行として収録されています。"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "発見した版クラスターにより所蔵クエリ数を大幅に減らすことはできましたが、完全ではありませんでした。同一作品を表すOCLC番号を重複排除するための新たな方法が必要でした。"

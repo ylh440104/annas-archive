@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code> : un identifiant propre à la collection, le cas échéant, par ex. l’ID Z-Library. Peut être omis ou tronqué. Doit être omis ou tronqué si l’AACID dépasserait autrement 150 caractères."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code> : un UUID compressé en ASCII, par ex. en utilisant base57. Nous utilisons actuellement la bibliothèque Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code> : un UUID compressé en ASCII, par ex. en utilisant base57. Nous utilisons actuellement la bibliothèque Python <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>Plage d'AACID.</strong> Étant donné que les AACIDs contiennent des timestamps qui augmentent de manière monotone, nous pouvons les utiliser pour indiquer des plages au sein d'une collection particulière. Nous utilisons ce format : <code style=\"color : blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, où les timestamps sont inclusifs. Cela est cohérent avec la notation ISO 8601. Les plages sont continues et peuvent se chevaucher, mais en cas de chevauchement, elles doivent contenir des archives identiques à celles précédemment publiées dans cette collection (puisque les AACs sont immuables). Les archives manquantes ne sont pas autorisées."
+msgstr "<strong>Plage d'AACID.</strong> Étant donné que les AACIDs contiennent des timestamps qui augmentent de manière monotone, nous pouvons les utiliser pour indiquer des plages au sein d'une collection particulière. Nous utilisons ce format : <code style=\"color : blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, où les timestamps sont inclusifs. Cela est cohérent avec la notation ISO 8601. Les plages sont continues et peuvent se chevaucher, mais en cas de chevauchement, elles doivent contenir des archives identiques à celles précédemment publiées dans cette collection (puisque les AACs sont immuables). Les archives manquantes ne sont pas autorisées."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Fichier de metadata.</strong> Un fichier de metadata contient les metadata d’une plage d’AAC, pour une collection donnée. Il présente les propriétés suivantes :"

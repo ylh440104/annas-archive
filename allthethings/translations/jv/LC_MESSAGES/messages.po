@@ -2083,7 +2083,7 @@ msgstr "<code>{{ID khusus koleksi}}</code>: pengenal khusus koleksi, yen ana, co
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: sawijining UUID nanging dikompres dadi ASCII, contoné nggunakake base57. Saiki kita nggunakake perpustakaan Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: sawijining UUID nanging dikompres dadi ASCII, contoné nggunakake base57. Saiki kita nggunakake perpustakaan Python <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
@@ -3776,7 +3776,7 @@ msgstr "Entri API kanggo data panggonan ing WorldCat bisa dipungkasi kanggo \"si
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "We ngwiwiti kanthi scraping pitakon <code>search_editions</code> kanggo nemokake cluster edisi iki. Iki cocog karo informasi ing https://search.worldcat.org/formats-editions/{oclc_number}. Kita ngumpulake data edisi saka 71M nomer OCLC sadurunge endpoint dadi terlalu dilindhungi kanggo efisien scrape. Pitakon <code>search_editions</code> balikake informasi ing format <code>briefRecords</code> sing kita wis tingali sadurunge, kanthi siji entry kanggo saben anggota kluster edisi. Rekor iki ana ing rilis kanthi garis sing ngemot <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "We ngwiwiti kanthi scraping pitakon <code>search_editions</code> kanggo nemokake cluster edisi iki. Iki cocog karo informasi ing https://search.worldcat.org/formats-editions/{{oclc_number}}. Kita ngumpulake data edisi saka 71M nomer OCLC sadurunge endpoint dadi terlalu dilindhungi kanggo efisien scrape. Pitakon <code>search_editions</code> balikake informasi ing format <code>briefRecords</code> sing kita wis tingali sadurunge, kanthi siji entry kanggo saben anggota kluster edisi. Rekor iki ana ing rilis kanthi garis sing ngemot <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: identifikátor špecifický pre danú kolekciu, ak je relevantný, napr. ID zo Z-Library. Môže byť vynechaný alebo skrátený. Musí byť vynechaný alebo skrátený, ak by AACID inak presiahol 150 znakov."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID, ale skomprimovaný do ASCII, napr. pomocou base57. V súčasnosti používame Python knižnicu <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, ale skomprimovaný do ASCII, napr. pomocou base57. V súčasnosti používame Python knižnicu <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>Rozsah AACID.</strong> Keďže AACID obsahujú monotónne rastúce časové pečiatky, môžeme to využiť na označenie rozsahov v rámci konkrétnej kolekcie. Používame tento formát: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kde časové pečiatky sú inkluzívne. Je to v súlade so zápisom ISO 8601. Rozsahy sú súvislé a môžu sa prekrývať, no v prípade prekrytia musia obsahovať identické záznamy ako tie, ktoré už boli v danej kolekcii predtým vydané (keďže AAC sú nemenné). Chýbajúce záznamy nie sú povolené."
+msgstr "<strong>Rozsah AACID.</strong> Keďže AACID obsahujú monotónne rastúce časové pečiatky, môžeme to využiť na označenie rozsahov v rámci konkrétnej kolekcie. Používame tento formát: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, kde časové pečiatky sú inkluzívne. Je to v súlade so zápisom ISO 8601. Rozsahy sú súvislé a môžu sa prekrývať, no v prípade prekrytia musia obsahovať identické záznamy ako tie, ktoré už boli v danej kolekcii predtým vydané (keďže AAC sú nemenné). Chýbajúce záznamy nie sú povolené."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Súbor s metadátami.</strong> Súbor s metadátami obsahuje metadata rozsahu AAC pre jednu konkrétnu kolekciu. Má nasledujúce vlastnosti:"
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "API endpointy pre údaje o vlastníctve vo WorldCat možno dotazovať pre „jednu edíciu“ alebo „všetky edície“. Keďže nám ide najmä o vzácne diela (a menej o jednotlivé edície daného diela), zber údajov o vlastníctve pre „všetky edície“ je postačujúci. Môžeme tiež využiť údaje o tom, ktoré OCLC čísla predstavujú edície toho istého diela, teda „klastre edícií“ (edition clusters), aby sme ešte viac znížili počet dotazov. Údaje o vlastníctve stačí dotazovať len pre jedného člena klastru edícií, s nastaveným parametrom „všetky edície“."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Začali sme scrapovať endpoint <code>search_editions</code>, aby sme tieto klastre edícií odhalili. Zodpovedá to informáciám na https://search.worldcat.org/formats-editions/{oclc_number}. Zozbierali sme údaje o edíciách zo 71M OCLC čísiel, kým sa endpoint nezačal príliš chrániť na efektívny scraping. Endpoint <code>search_editions</code> vracal informácie vo formáte <code>briefRecords</code>, ktorý sme už videli predtým, s jednou položkou pre každého člena klastru edícií. Tieto záznamy sú vo vydaní v riadkoch obsahujúcich <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Začali sme scrapovať endpoint <code>search_editions</code>, aby sme tieto klastre edícií odhalili. Zodpovedá to informáciám na https://search.worldcat.org/formats-editions/{{oclc_number}}. Zozbierali sme údaje o edíciách zo 71M OCLC čísiel, kým sa endpoint nezačal príliš chrániť na efektívny scraping. Endpoint <code>search_editions</code> vracal informácie vo formáte <code>briefRecords</code>, ktorý sme už videli predtým, s jednou položkou pre každého člena klastru edícií. Tieto záznamy sú vo vydaní v riadkoch obsahujúcich <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Klastre edícií, ktoré sme objavili, nám umožnili výrazne znížiť počet dotazov na vlastníctvo, no boli neúplné. Potrebovali sme nový spôsob, ako odstrániť duplicity OCLC čísiel, ktoré reprezentovali to isté dielo."

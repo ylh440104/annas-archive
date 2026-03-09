@@ -1569,10 +1569,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>：如適用，collection 專用嘅識別碼，例如 Z-Library ID。可以省略或者截短。如果唔省略／截短就會令 AACID 超過 150 個字元，咁就必須省略或者截短。"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>：一個 UUID，但壓縮成 ASCII，例如用 base57。我哋而家用緊 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python library。"
+msgstr "<code>{{shortuuid}}</code>：一個 UUID，但壓縮成 ASCII，例如用 base57。我哋而家用緊 <a {github_skorokithakis_shortuuid}>shortuuid</a> Python library。"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID range.</strong> 由於 AACID 包含單調遞增嘅時間戳，我哋可以用佢嚟表示某個 collection 入面嘅範圍。我哋用呢個格式：<code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>，而時間戳係包含端點（inclusive）。呢個同 ISO 8601 記法一致。範圍係連續嘅，而且可以重疊；但如果重疊，就必須包含同該 collection 之前已發佈版本完全相同嘅 records（因為 AAC 係不可變）。唔允許有遺漏 records。"
+msgstr "<strong>AACID range.</strong> 由於 AACID 包含單調遞增嘅時間戳，我哋可以用佢嚟表示某個 collection 入面嘅範圍。我哋用呢個格式：<code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>，而時間戳係包含端點（inclusive）。呢個同 ISO 8601 記法一致。範圍係連續嘅，而且可以重疊；但如果重疊，就必須包含同該 collection 之前已發佈版本完全相同嘅 records（因為 AAC 係不可變）。唔允許有遺漏 records。"
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Metadata file.</strong> 一個 metadata 檔案包含某個特定 collection 入面，一段 AAC 範圍嘅 metadata。佢哋有以下特性："
@@ -2842,7 +2842,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "WorldCat 嘅館藏資料 API 端點可以用「one edition」或者「all editions」嚟查詢。由於我哋最關心罕見作品（而唔係同一作品嘅個別版本），所以收集「all editions」嘅館藏資料已經足夠。我哋亦可以用數據判斷邊啲 OCLC number 代表同一作品嘅版本，即「edition clusters」，從而進一步減少查詢次數。我哋只需要對每個 edition cluster 入面其中一個成員發出一次館藏查詢，並設定「all editions」參數。"
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "我哋首先抓取 <code>search_editions</code> 端點去搵出呢啲 edition clusters。呢個對應到 https://search.worldcat.org/formats-editions/{oclc_number} 嘅資訊。喺端點變得太受保護、難以有效抓取之前，我哋已經由 7,100 萬個 OCLC number 收集到版本資料。<code>search_editions</code> 端點會以我哋之前見過嘅 <code>briefRecords</code> 格式返回資訊，每個 edition cluster 成員都有一條記錄。呢啲記錄喺發佈包入面，以包含 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 嘅行呈現。"
+msgstr "我哋首先抓取 <code>search_editions</code> 端點去搵出呢啲 edition clusters。呢個對應到 https://search.worldcat.org/formats-editions/{{oclc_number}} 嘅資訊。喺端點變得太受保護、難以有效抓取之前，我哋已經由 7,100 萬個 OCLC number 收集到版本資料。<code>search_editions</code> 端點會以我哋之前見過嘅 <code>briefRecords</code> 格式返回資訊，每個 edition cluster 成員都有一條記錄。呢啲記錄喺發佈包入面，以包含 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 嘅行呈現。"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "我哋發現嘅 edition clusters 令館藏查詢次數大幅下降，但仍然唔完整。我哋需要一個新方法去為代表同一作品嘅 OCLC number 去重（deduplicate）。"

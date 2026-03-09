@@ -2083,11 +2083,11 @@ msgstr "<code>{{collection-specific ID}}</code>: კოლექციის ს
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID, მაგრამ შეკუმშული ASCII-ში, მაგალითად, base57-ის გამოყენებით. ჩვენ ამჟამად ვიყენებთ <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python ბიბლიოთეკას."
+msgstr "<code>{{shortuuid}}</code>: UUID, მაგრამ შეკუმშული ASCII-ში, მაგალითად, base57-ის გამოყენებით. ჩვენ ამჟამად ვიყენებთ <a {github_skorokithakis_shortuuid}>shortuuid</a> Python ბიბლიოთეკას."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID დიაპაზონი.</strong> რადგან AACID-ები შეიცავს მონოტონურად მზარდ თარიღებს, ჩვენ შეგვიძლია გამოვიყენოთ ეს კონკრეტული კოლექციის დიაპაზონების აღსანიშნავად. ჩვენ ვიყენებთ ამ ფორმატს: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, სადაც თარიღები ინკლუზიურია. ეს შეესაბამება ISO 8601 ნოტაციას. დიაპაზონები უწყვეტია და შეიძლება გადაფარონ, მაგრამ გადაფარვის შემთხვევაში უნდა შეიცავდეს იდენტურ ჩანაწერებს, როგორც ადრე გამოშვებულ კოლექციაში (რადგან AAC-ები უცვლელია). დაკარგული ჩანაწერები დაუშვებელია."
+msgstr "<strong>AACID დიაპაზონი.</strong> რადგან AACID-ები შეიცავს მონოტონურად მზარდ თარიღებს, ჩვენ შეგვიძლია გამოვიყენოთ ეს კონკრეტული კოლექციის დიაპაზონების აღსანიშნავად. ჩვენ ვიყენებთ ამ ფორმატს: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, სადაც თარიღები ინკლუზიურია. ეს შეესაბამება ISO 8601 ნოტაციას. დიაპაზონები უწყვეტია და შეიძლება გადაფარონ, მაგრამ გადაფარვის შემთხვევაში უნდა შეიცავდეს იდენტურ ჩანაწერებს, როგორც ადრე გამოშვებულ კოლექციაში (რადგან AAC-ები უცვლელია). დაკარგული ჩანაწერები დაუშვებელია."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file"
@@ -3776,7 +3776,7 @@ msgstr "WorldCat-ში შენახვის მონაცემები�
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "ჩვენ დავიწყეთ <code>search_editions</code> ბოლოობა, რათა აღვიდგინოთ ამ გამოცემათა კლასტერები. ეს შეესაბამება ინფორმაციას https://search.worldcat.org/formats-editions/{oclc_number} გვერდზე. შევიკრიბეთ გამოცემათა მონაცემები 71 მილიონ OCLC ნომრიდან, სანამ ბოლოობა აღარ გახდა დაცული სკრეპბისათვის. <code>search_editions</code> ბოლოობიდან დაბრუნებული ინფორმაცია <code>briefRecords</code> ფორმატში იყო, რომელიც უკვე გვინახავს, თითოეული გამოცემის კლასტერის წევრისთვის. ეს ჩანაწერები გამოშვებაში მოცემულია ხაზებით, რომლებიც შეიცავს <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "ჩვენ დავიწყეთ <code>search_editions</code> ბოლოობა, რათა აღვიდგინოთ ამ გამოცემათა კლასტერები. ეს შეესაბამება ინფორმაციას https://search.worldcat.org/formats-editions/{{oclc_number}} გვერდზე. შევიკრიბეთ გამოცემათა მონაცემები 71 მილიონ OCLC ნომრიდან, სანამ ბოლოობა აღარ გახდა დაცული სკრეპბისათვის. <code>search_editions</code> ბოლოობიდან დაბრუნებული ინფორმაცია <code>briefRecords</code> ფორმატში იყო, რომელიც უკვე გვინახავს, თითოეული გამოცემის კლასტერის წევრისთვის. ეს ჩანაწერები გამოშვებაში მოცემულია ხაზებით, რომლებიც შეიცავს <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

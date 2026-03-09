@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: identifikátor specifický pro kolekci, je-li to relevantní, např. ID ze Z-Library. Může být vynechán nebo zkrácen. Musí být vynechán nebo zkrácen, pokud by AACID jinak přesáhlo 150 znaků."
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID, ale komprimovaný do ASCII, např. pomocí base57. Aktuálně používáme Python knihovnu <a %(github_skorokithakis_shortuuid)s>shortuuid</a>."
+msgstr "<code>{{shortuuid}}</code>: UUID, ale komprimovaný do ASCII, např. pomocí base57. Aktuálně používáme Python knihovnu <a {github_skorokithakis_shortuuid}>shortuuid</a>."
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>Rozsah AACID.</strong> Protože AACID obsahují monotónně rostoucí časová razítka, můžeme to využít k označení rozsahů v rámci konkrétní kolekce. Používáme tento formát: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>, kde časová razítka jsou včetně krajních hodnot. To je v souladu se zápisem ISO 8601. Rozsahy jsou spojité a mohou se překrývat, ale v případě překryvu musí obsahovat totožné záznamy jako ty, které již byly v dané kolekci dříve vydány (protože AAC jsou neměnné). Chybějící záznamy nejsou povoleny."
+msgstr "<strong>Rozsah AACID.</strong> Protože AACID obsahují monotónně rostoucí časová razítka, můžeme to využít k označení rozsahů v rámci konkrétní kolekce. Používáme tento formát: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>, kde časová razítka jsou včetně krajních hodnot. To je v souladu se zápisem ISO 8601. Rozsahy jsou spojité a mohou se překrývat, ale v případě překryvu musí obsahovat totožné záznamy jako ty, které již byly v dané kolekci dříve vydány (protože AAC jsou neměnné). Chybějící záznamy nejsou povoleny."
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Soubor metadat.</strong> Soubor metadat obsahuje metadata rozsahu AAC pro jednu konkrétní kolekci. Má následující vlastnosti:"
@@ -2841,7 +2841,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "API endpointy pro data o fondech ve WorldCatu lze dotazovat na „jednu edici“ nebo „všechny edice“. Protože nás nejvíce zajímají vzácná díla (a méně jednotlivé edice daného díla), stačí shromažďovat data o fondech pro „všechny edice“. Můžeme také využít data o tom, která OCLC čísla představují edice téhož díla, neboli „shluky edic“, a dále tak snížit počet dotazů. Dotaz na data o fondech musíme provést jen pro jednoho člena shluku edic, s nastaveným parametrem „všechny edice“."
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "Začali jsme scrapováním endpointu <code>search_editions</code>, abychom objevili tyto shluky vydání. To odpovídá informacím na https://search.worldcat.org/formats-editions/{oclc_number}. Než se endpoint stal příliš chráněným na to, aby se dal efektivně scrapovat, shromáždili jsme data o vydáních pro 71M OCLC čísel. Endpoint <code>search_editions</code> vracel informace ve formátu <code>briefRecords</code>, který jsme už viděli dříve, s jedním záznamem pro každého člena shluku vydání. Tyto záznamy jsou ve vydání v řádcích obsahujících <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "Začali jsme scrapováním endpointu <code>search_editions</code>, abychom objevili tyto shluky vydání. To odpovídá informacím na https://search.worldcat.org/formats-editions/{{oclc_number}}. Než se endpoint stal příliš chráněným na to, aby se dal efektivně scrapovat, shromáždili jsme data o vydáních pro 71M OCLC čísel. Endpoint <code>search_editions</code> vracel informace ve formátu <code>briefRecords</code>, který jsme už viděli dříve, s jedním záznamem pro každého člena shluku vydání. Tyto záznamy jsou ve vydání v řádcích obsahujících <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Shluky vydání, které jsme objevili, nám umožnily výrazně snížit počet dotazů na holdings, ale nebyly úplné. Potřebovali jsme nový způsob, jak deduplikovat OCLC čísla, která reprezentovala stejné dílo."

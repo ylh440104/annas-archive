@@ -1569,10 +1569,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>: ตัวระบุเฉพาะคอลเลกชัน หากมี เช่น ID ของ Z-Library อาจละไว้หรือย่อได้ ต้องละไว้หรือย่อ หากไม่เช่นนั้น AACID จะยาวเกิน 150 อักขระ"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID แต่บีบอัดให้อยู่ในรูป ASCII เช่น ใช้ base57 ปัจจุบันเราใช้ไลบรารี Python <a %(github_skorokithakis_shortuuid)s>shortuuid</a>"
+msgstr "<code>{{shortuuid}}</code>: UUID แต่บีบอัดให้อยู่ในรูป ASCII เช่น ใช้ base57 ปัจจุบันเราใช้ไลบรารี Python <a {github_skorokithakis_shortuuid}>shortuuid</a>"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>ช่วง AACID.</strong> เนื่องจาก AACID มี timestamp ที่เพิ่มขึ้นแบบโมโนโทนิก เราจึงใช้สิ่งนี้เพื่อระบุช่วงภายในคอลเลกชันหนึ่ง ๆ ได้ เราใช้รูปแบบนี้: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code> โดยรวม timestamp แบบครอบคลุมปลายทั้งสองข้าง (inclusive) ซึ่งสอดคล้องกับสัญกรณ์ ISO 8601 ช่วงเป็นแบบต่อเนื่อง และอาจทับซ้อนได้ แต่หากทับซ้อน ต้องมีเรคคอร์ดเหมือนกันกับที่เคยปล่อยก่อนหน้านี้ในคอลเลกชันนั้น (เนื่องจาก AAC เป็น immutable) ไม่อนุญาตให้มีเรคคอร์ดที่ขาดหายไป"
+msgstr "<strong>ช่วง AACID.</strong> เนื่องจาก AACID มี timestamp ที่เพิ่มขึ้นแบบโมโนโทนิก เราจึงใช้สิ่งนี้เพื่อระบุช่วงภายในคอลเลกชันหนึ่ง ๆ ได้ เราใช้รูปแบบนี้: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code> โดยรวม timestamp แบบครอบคลุมปลายทั้งสองข้าง (inclusive) ซึ่งสอดคล้องกับสัญกรณ์ ISO 8601 ช่วงเป็นแบบต่อเนื่อง และอาจทับซ้อนได้ แต่หากทับซ้อน ต้องมีเรคคอร์ดเหมือนกันกับที่เคยปล่อยก่อนหน้านี้ในคอลเลกชันนั้น (เนื่องจาก AAC เป็น immutable) ไม่อนุญาตให้มีเรคคอร์ดที่ขาดหายไป"
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>ไฟล์ metadata.</strong> ไฟล์ metadata มี metadata ของช่วงของ AAC สำหรับคอลเลกชันหนึ่งโดยเฉพาะ โดยมีคุณสมบัติดังต่อไปนี้:"
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "API endpoint สำหรับข้อมูลการถือครองใน WorldCat สามารถเรียกดูได้ทั้งแบบ “หนึ่งฉบับพิมพ์” หรือ “ทุกฉบับพิมพ์” เนื่องจากเราใส่ใจกับผลงานหายากมากที่สุด (และสนใจฉบับพิมพ์รายฉบับน้อยกว่า) การเก็บข้อมูลการถือครองสำหรับ “ทุกฉบับพิมพ์” จึงเพียงพอ นอกจากนี้ เรายังสามารถใช้ข้อมูลที่บอกว่าหมายเลข OCLC ใดเป็นฉบับพิมพ์ของผลงานเดียวกัน หรือ “คลัสเตอร์ฉบับพิมพ์ (edition clusters)” เพื่อยิ่งลดจำนวนคำขอได้ เราจำเป็นต้องเรียกข้อมูลการถือครองเพียงจากสมาชิกหนึ่งรายการในคลัสเตอร์ฉบับพิมพ์ โดยตั้งพารามิเตอร์เป็น “ทุกฉบับพิมพ์”"
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "เราเริ่มจากการสแครป endpoint <code>search_editions</code> เพื่อค้นหาคลัสเตอร์ฉบับพิมพ์เหล่านี้ ซึ่งสอดคล้องกับข้อมูลที่ https://search.worldcat.org/formats-editions/{oclc_number} เรารวบรวมข้อมูลฉบับพิมพ์จากหมายเลข OCLC จำนวน 71M ก่อนที่ endpoint จะถูกป้องกันมากเกินกว่าจะสแครปได้อย่างมีประสิทธิภาพ endpoint <code>search_editions</code> ส่งคืนข้อมูลในรูปแบบ <code>briefRecords</code> ที่เราเคยพบมาก่อน โดยมีหนึ่งรายการสำหรับสมาชิกแต่ละรายในคลัสเตอร์ฉบับพิมพ์ ระเบียนเหล่านี้อยู่ในชุดเผยแพร่ โดยมีบรรทัดที่มี <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "เราเริ่มจากการสแครป endpoint <code>search_editions</code> เพื่อค้นหาคลัสเตอร์ฉบับพิมพ์เหล่านี้ ซึ่งสอดคล้องกับข้อมูลที่ https://search.worldcat.org/formats-editions/{{oclc_number}} เรารวบรวมข้อมูลฉบับพิมพ์จากหมายเลข OCLC จำนวน 71M ก่อนที่ endpoint จะถูกป้องกันมากเกินกว่าจะสแครปได้อย่างมีประสิทธิภาพ endpoint <code>search_editions</code> ส่งคืนข้อมูลในรูปแบบ <code>briefRecords</code> ที่เราเคยพบมาก่อน โดยมีหนึ่งรายการสำหรับสมาชิกแต่ละรายในคลัสเตอร์ฉบับพิมพ์ ระเบียนเหล่านี้อยู่ในชุดเผยแพร่ โดยมีบรรทัดที่มี <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "คลัสเตอร์ฉบับพิมพ์ที่เราค้นพบช่วยให้เราลดจำนวนคำขอ holdings ได้อย่างมาก แต่ก็ยังไม่สมบูรณ์ เราจำเป็นต้องมีวิธีใหม่ในการลบซ้ำหมายเลข OCLC ที่แทนผลงานเดียวกัน"

@@ -1567,10 +1567,10 @@ msgid "blog.annas-archive-containers.standard.aacid.collection-id"
 msgstr "<code>{{collection-specific ID}}</code>：集合特定的标识符（如适用），例如 Z-Library ID。可省略或截断。若否则 AACID 会超过 150 个字符，则必须省略或截断。"
 
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>：一种 UUID，但压缩为 ASCII，例如使用 base57。我们目前使用 <a %(github_skorokithakis_shortuuid)s>shortuuid</a> Python 库。"
+msgstr "<code>{{shortuuid}}</code>：一种 UUID，但压缩为 ASCII，例如使用 base57。我们目前使用 <a {github_skorokithakis_shortuuid}>shortuuid</a> Python 库。"
 
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID range.</strong> 由于 AACID 包含单调递增的时间戳，我们可以用其表示某个集合内的范围。我们使用如下格式：<code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>，其中时间戳是包含端点的。这与 ISO 8601 记法一致。范围是连续的，并且可以重叠；但若发生重叠，则必须包含与该集合先前发布内容完全相同的记录（因为 AAC 是不可变的）。不允许缺失记录。"
+msgstr "<strong>AACID range.</strong> 由于 AACID 包含单调递增的时间戳，我们可以用其表示某个集合内的范围。我们使用如下格式：<code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>，其中时间戳是包含端点的。这与 ISO 8601 记法一致。范围是连续的，并且可以重叠；但若发生重叠，则必须包含与该集合先前发布内容完全相同的记录（因为 AAC 是不可变的）。不允许缺失记录。"
 
 msgid "blog.annas-archive-containers.standard.metadata-file"
 msgstr "<strong>Metadata file.</strong> 一个 metadata 文件包含某一特定集合中一段 AAC 范围的 metadata。它具有以下属性："
@@ -2840,7 +2840,7 @@ msgid "blog.worldcat-editions-and-holdings.text8"
 msgstr "WorldCat 上用于馆藏数据的 API 端点可按“单一版本”或“所有版本”进行查询。由于我们更关注稀有作品（而不是该作品的具体单一版本），收集“所有版本”的馆藏数据已足够。我们还可以利用哪些 OCLC number 表示同一作品的不同版本（即“版本簇”）的数据，进一步减少查询次数。我们只需从一个版本簇中选择一个成员，在设置“all editions”参数后发起一次馆藏数据查询即可。"
 
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "我们首先抓取了 <code>search_editions</code> 端点来发现这些版本簇。这对应于 https://search.worldcat.org/formats-editions/{oclc_number} 上的信息。在该端点变得过于受保护、无法高效抓取之前，我们从 7100 万个 OCLC number 收集了版本数据。<code>search_editions</code> 端点以我们之前见过的 <code>briefRecords</code> 格式返回信息，版本簇中的每个成员对应一条条目。这些记录在发布包中以包含 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 的行形式出现。"
+msgstr "我们首先抓取了 <code>search_editions</code> 端点来发现这些版本簇。这对应于 https://search.worldcat.org/formats-editions/{{oclc_number}} 上的信息。在该端点变得过于受保护、无法高效抓取之前，我们从 7100 万个 OCLC number 收集了版本数据。<code>search_editions</code> 端点以我们之前见过的 <code>briefRecords</code> 格式返回信息，版本簇中的每个成员对应一条条目。这些记录在发布包中以包含 <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code> 的行形式出现。"
 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "我们发现的版本簇使馆藏查询次数得以大幅减少，但它并不完整。我们需要一种新的方式对代表同一作品的 OCLC number 进行去重。"

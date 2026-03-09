@@ -1873,11 +1873,11 @@ msgstr "<code>{{collection-specific ID}}</code>: ناسنامەیەکی تایب
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.shortuuid"
-msgstr "<code>{{shortuuid}}</code>: UUID بەڵام فشاردراوە بۆ ASCII، بۆ نموونە بە بەکارهێنانی base57. ئێمە لە ئێستادا <a %(github_skorokithakis_shortuuid)s>shortuuid</a> لایبرەری پایتۆن بەکار دەهێنێن."
+msgstr "<code>{{shortuuid}}</code>: UUID بەڵام فشاردراوە بۆ ASCII، بۆ نموونە بە بەکارهێنانی base57. ئێمە لە ئێستادا <a {github_skorokithakis_shortuuid}>shortuuid</a> لایبرەری پایتۆن بەکار دەهێنێن."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>مەودای AACID.</strong> چونکە AACIDەکان وەشانی کاتی بەرز بەرز هەیە، ئێمە دەتوانین ئەمە بەکاربەین بۆ نیشاندانی مەودا لەناو کۆلێکشنێکی تایبەتی. ئێمە ئەم فۆرماتە بەکار دەهێنین: <code style=\"color: blue\">aacid__{collection}__{from_timestamp}--{to_timestamp}</code>، کە کاتەکان تێدایە. ئەمە بە شێوەی ISO 8601 یەکسانە. مەودا بەردەوامە، و دەتوانرێت پەیوەندیدا بکرێت، بەڵام لە کەیسەکانی پەیوەندی پێویستە هەمان تۆمارەکان هەبێت وەک ئەوەی پێشتر بڵاوکراوە لەو کۆلێکشنەدا (چونکە AACیەکان نەگۆڕن). تۆمارە نەبەستەرییەکان ڕێگەپێنەدراوە."
+msgstr "<strong>مەودای AACID.</strong> چونکە AACIDەکان وەشانی کاتی بەرز بەرز هەیە، ئێمە دەتوانین ئەمە بەکاربەین بۆ نیشاندانی مەودا لەناو کۆلێکشنێکی تایبەتی. ئێمە ئەم فۆرماتە بەکار دەهێنین: <code style=\"color: blue\">aacid__{{collection}}__{{from_timestamp}}--{{to_timestamp}}</code>، کە کاتەکان تێدایە. ئەمە بە شێوەی ISO 8601 یەکسانە. مەودا بەردەوامە، و دەتوانرێت پەیوەندیدا بکرێت، بەڵام لە کەیسەکانی پەیوەندی پێویستە هەمان تۆمارەکان هەبێت وەک ئەوەی پێشتر بڵاوکراوە لەو کۆلێکشنەدا (چونکە AACیەکان نەگۆڕن). تۆمارە نەبەستەرییەکان ڕێگەپێنەدراوە."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file"
@@ -3570,7 +3570,7 @@ msgstr "API endpoint ـەکانی داتای هەبوونەکان لە WorldCat 
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text9"
-msgstr "ئێمە دەستپێکمان کرد بە scraping ـی <code>search_editions</code> endpoint بۆ دۆزینەوەی ئەم edition cluster ـانە. ئەمە هاوتای ئەو زانیارییەیە لە https://search.worldcat.org/formats-editions/{oclc_number}. ئێمە داتای چاپەکانمان کۆکردەوە لە 71M OCLC number پێش ئەوەی endpoint ـەکە زۆر پارێزراو ببێت بۆ scraping ـی کارایانە. <code>search_editions</code> endpoint زانیارییەکانی گەڕاندەوە لە فۆرماتی <code>briefRecords</code> ـدا کە پێشتر بینیمانە، بە یەک تێکردن بۆ هەر ئەندامێکی edition cluster ـەکە. ئەم تۆمارانە لەم بڵاوکردنەوەیەدا هەن بە هێڵەکانی تێیدا <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
+msgstr "ئێمە دەستپێکمان کرد بە scraping ـی <code>search_editions</code> endpoint بۆ دۆزینەوەی ئەم edition cluster ـانە. ئەمە هاوتای ئەو زانیارییەیە لە https://search.worldcat.org/formats-editions/{{oclc_number}}. ئێمە داتای چاپەکانمان کۆکردەوە لە 71M OCLC number پێش ئەوەی endpoint ـەکە زۆر پارێزراو ببێت بۆ scraping ـی کارایانە. <code>search_editions</code> endpoint زانیارییەکانی گەڕاندەوە لە فۆرماتی <code>briefRecords</code> ـدا کە پێشتر بینیمانە، بە یەک تێکردن بۆ هەر ئەندامێکی edition cluster ـەکە. ئەم تۆمارانە لەم بڵاوکردنەوەیەدا هەن بە هێڵەکانی تێیدا <code>\"type\":\"briefrecords_json\",\"from_filenames\":[\"search_editions_response/XXX\"</code>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text10"

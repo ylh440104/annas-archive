@@ -1555,7 +1555,7 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>「レコード」と「ファイル」のコレクション.</strong> 慣例として、「レコード」と「ファイル」を異なるコレクションとしてリリースすることが便利なことが多く、例えばスクレイピングの速度に基づいて異なるスケジュールでリリースできます。「レコード」はメタデータのみのコレクションで、本のタイトル、著者、ISBNなどの情報を含み、「ファイル」は実際のファイル（pdf、epub）を含むコレクションです。"
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID（アークID）</strong>AACIDのフォーマットは次のようになっています：<code style=\"color: #0093ff\">aacid__{collection}{ISO 8601 タイムスタンプ}{コレクション固有のID}__{shortuuid}</code>たとえば、実際にリリースされたAACIDの一例は、<code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>です。"
+msgstr "<strong>AACID（アークID）</strong>AACIDのフォーマットは次のようになっています：<code style=\"color: #0093ff\">aacid__{{collection}}__{{ISO 8601 タイムスタンプ}}__{{コレクション固有のID}}__{{shortuuid}}</code>たとえば、実際にリリースされたAACIDの一例は、<code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>です。"
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{{collection}}</code>：コレクション名を表します。ASCII文字（英字）、数字、アンダースコア（_）を含むことができますが、ダブルアンダースコア（__）は使用できません。"

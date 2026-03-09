@@ -2067,7 +2067,7 @@ msgstr "<strong>Koleksi “rekaman” lan “file”.</strong> Miturut konvensi,
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Format AACID iku kaya iki: <code style=\"color: #0093ff\">aacid__{koleksi}__{cap wektu ISO 8601}__{ID khusus koleksi}__{shortuuid}</code>. Contoné, AACID nyata sing wis kita terbitaké yaiku <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Format AACID iku kaya iki: <code style=\"color: #0093ff\">aacid__{{koleksi}}__{{cap wektu ISO 8601}}__{{ID khusus koleksi}}__{{shortuuid}}</code>. Contoné, AACID nyata sing wis kita terbitaké yaiku <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
@@ -2087,7 +2087,7 @@ msgstr "<code>{{shortuuid}}</code>: sawijining UUID nanging dikompres dadi ASCII
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>Rentang AACID.</strong> Amarga AACID ngandhut cap wektu sing nambah monoton, kita bisa nggunakake iku kanggo nuduhaké rentang ing sawijining koleksi tartamtu. Kita nggunakake format iki: <code style=\"color: blue\">aacid__{koleksi}__{dari_cap_waktu}--{ke_cap_waktu}</code>, ing ngendi cap wektu iku inklusif. Iki konsisten karo notasi ISO 8601. Rentang iku kontinyu, lan bisa tumpang tindih, nanging yen ana tumpang tindih kudu ngandhut rekaman sing padha persis kaya sing wis diterbitaké sadurungé ing koleksi iku (amarga AAC ora bisa diowahi). Rekaman sing ilang ora diijini."
+msgstr "<strong>Rentang AACID.</strong> Amarga AACID ngandhut cap wektu sing nambah monoton, kita bisa nggunakake iku kanggo nuduhaké rentang ing sawijining koleksi tartamtu. Kita nggunakake format iki: <code style=\"color: blue\">aacid__{{koleksi}}__{{dari_cap_waktu}}--{{ke_cap_waktu}}</code>, ing ngendi cap wektu iku inklusif. Iki konsisten karo notasi ISO 8601. Rentang iku kontinyu, lan bisa tumpang tindih, nanging yen ana tumpang tindih kudu ngandhut rekaman sing padha persis kaya sing wis diterbitaké sadurungé ing koleksi iku (amarga AAC ora bisa diowahi). Rekaman sing ilang ora diijini."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file"
@@ -7436,11 +7436,11 @@ msgstr "Anna’s Archive gumantung marang sukarelawan kaya sampeyan. Kita nampan
 
 #, fuzzy
 msgid "page.volunteering.intro.light"
-msgstr "<span {label}>Kerja sukarela ringan:</span> yen sampeyan mung bisa nyisihake sawetara jam ing kene lan ing kana, isih ana akeh cara sampeyan bisa mbantu. Kita menehi hadiah kanggo sukarelawan sing konsisten kanthi <span {bold}>🤝 keanggotaan ing Anna’s Archive</span>."
+msgstr "<strong>Kerja sukarela ringan:</strong> yen sampeyan mung bisa nyisihake sawetara jam ing kene lan ing kana, isih ana akeh cara sampeyan bisa mbantu. Kita menehi hadiah kanggo sukarelawan sing konsisten kanthi <strong>🤝 keanggotaan ing Anna’s Archive</strong>."
 
 #, fuzzy
 msgid "page.volunteering.intro.heavy"
-msgstr "<span {label}>Kerja sukarela abot (USD$50-USD$5,000 hadiah):</span> yen sampeyan bisa nyedhiyakake akeh wektu lan/utawa sumber daya kanggo misi kita, kita bakal seneng kerja luwih cedhak karo sampeyan. Akhire sampeyan bisa gabung karo tim inti. Sanajan kita duwe anggaran sing ketat, kita bisa menehi <span {bold}>💰 hadiah moneter</span> kanggo kerja sing paling intensif."
+msgstr "<strong>Kerja sukarela abot (USD$50-USD$5,000 hadiah):</strong> yen sampeyan bisa nyedhiyakake akeh wektu lan/utawa sumber daya kanggo misi kita, kita bakal seneng kerja luwih cedhak karo sampeyan. Akhire sampeyan bisa gabung karo tim inti. Sanajan kita duwe anggaran sing ketat, kita bisa menehi <strong>💰 hadiah moneter</strong> kanggo kerja sing paling intensif."
 
 #, fuzzy
 msgid "page.volunteering.intro.text2"
@@ -7448,7 +7448,7 @@ msgstr "Yen sampeyan ora bisa nyedhiyakake wektu kanggo sukarela, sampeyan isih 
 
 #, fuzzy
 msgid "page.volunteering.intro.text3"
-msgstr "<span {bold}>Perusahaan:</span> kita nawakake akses langsung kanthi kecepatan tinggi menyang koleksi kita minangka ganti sumbangan tingkat perusahaan utawa ijol-ijolan koleksi anyar (contone, scan anyar, datasets OCR, nambah data kita). <a {a_contact}>Hubungi kita</a> yen iki sampeyan. Deleng uga <a {a_llm}>halaman LLM kita</a>."
+msgstr "<strong>Perusahaan:</strong> kita nawakake akses langsung kanthi kecepatan tinggi menyang koleksi kita minangka ganti sumbangan tingkat perusahaan utawa ijol-ijolan koleksi anyar (contone, scan anyar, datasets OCR, nambah data kita). <a {a_contact}>Hubungi kita</a> yen iki sampeyan. Deleng uga <a {a_llm}>halaman LLM kita</a>."
 
 #, fuzzy
 msgid "page.volunteering.section.light.heading"
@@ -7564,7 +7564,7 @@ msgstr "Kanggo hadiah sing luwih gedhe (utamane hadiah scraping), hubungi kita n
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text6"
-msgstr "PERINGATAN: tugas-tugas hadiah tinggi iku <span {bold}>angel</span> — bisa uga bijaksana kanggo miwiti karo sing luwih gampang."
+msgstr "PERINGATAN: tugas-tugas hadiah tinggi iku <strong>angel</strong> — bisa uga bijaksana kanggo miwiti karo sing luwih gampang."
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text7"

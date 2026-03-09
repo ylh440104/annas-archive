@@ -1560,7 +1560,7 @@ msgid "blog.annas-archive-containers.standard.records-files"
 msgstr "<strong>„rekord” és „fájl” gyűjtemények.</strong> Megállapodás szerint gyakran kényelmes a „rekordokat” és a „fájlokat” külön gyűjteményként közzétenni, így eltérő ütemezéssel lehet őket kiadni, például a scrapelési sebességek alapján. A „rekord” csak metadata-t tartalmazó gyűjtemény, olyan információkkal, mint könyvcímek, szerzők, ISBN-ek stb., míg a „fájlok” azok a gyűjtemények, amelyek magukat a tényleges fájlokat tartalmazzák (pdf, epub)."
 
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> Az AACID formátuma a következő: <code style=\"color: #0093ff\">aacid__{gyűjtemény}__{ISO 8601 időbélyeg}__{gyűjtemény-specifikus azonosító}__{shortuuid}</code>. Például egy ténylegesen általunk kiadott AACID: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> Az AACID formátuma a következő: <code style=\"color: #0093ff\">aacid__{{gyűjtemény}}__{{ISO 8601 időbélyeg}}__{{gyűjtemény-specifikus azonosító}}__{{shortuuid}}</code>. Például egy ténylegesen általunk kiadott AACID: <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 msgid "blog.annas-archive-containers.standard.aacid.collection"
 msgstr "<code>{{collection}}</code>: a gyűjtemény neve, amely ASCII betűket, számokat és aláhúzásjeleket tartalmazhat (de dupla aláhúzásjelet nem)."

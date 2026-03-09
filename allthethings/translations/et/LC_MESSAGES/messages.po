@@ -2036,7 +2036,7 @@ msgstr "<strong>„kirjete” ja „failide” kogumikud.</strong> Tavapäraselt
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid"
-msgstr "<strong>AACID.</strong> AACIDi formaat on järgmine: <code style=\"color: #0093ff\">aacid__{kogumik}__{ISO 8601 ajatempel}__{kogumikuspetsiifiline ID}__{shortuuid}</code>. Näiteks üks tegelik AACID, mille oleme avaldanud, on <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
+msgstr "<strong>AACID.</strong> AACIDi formaat on järgmine: <code style=\"color: #0093ff\">aacid__{{kogumik}}__{{ISO 8601 ajatempel}}__{{kogumikuspetsiifiline ID}}__{{shortuuid}}</code>. Näiteks üks tegelik AACID, mille oleme avaldanud, on <code style=\"color: #0093ff\">aacid__zlib3_records__20230808T014342Z__22433983__URsJNGy5CjokTsNT6hUmmj</code>."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid.collection"
@@ -2056,7 +2056,7 @@ msgstr "<code>{{shortuuid}}</code>: UUID, kuid tihendatud ASCII-ks, nt kasutades
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.aacid-range"
-msgstr "<strong>AACID vahemik.</strong> Kuna AACIDid sisaldavad monotoonselt suurenevaid ajatemplid, saame seda kasutada vahemike tähistamiseks konkreetse kogumiku sees. Kasutame seda formaati: <code style=\"color: blue\">aacid__{kogumik}__{alates_ajatempel}--{kuni_ajatempel}</code>, kus ajatemplid on kaasavad. See on kooskõlas ISO 8601 tähistusega. Vahemikud on pidevad ja võivad kattuda, kuid kattumise korral peavad need sisaldama identseid kirjeid, nagu varem selles kogumikus avaldatud (kuna AACid on muutumatud). Puuduvad kirjed ei ole lubatud."
+msgstr "<strong>AACID vahemik.</strong> Kuna AACIDid sisaldavad monotoonselt suurenevaid ajatemplid, saame seda kasutada vahemike tähistamiseks konkreetse kogumiku sees. Kasutame seda formaati: <code style=\"color: blue\">aacid__{{kogumik}}__{{alates_ajatempel}}--{{kuni_ajatempel}}</code>, kus ajatemplid on kaasavad. See on kooskõlas ISO 8601 tähistusega. Vahemikud on pidevad ja võivad kattuda, kuid kattumise korral peavad need sisaldama identseid kirjeid, nagu varem selles kogumikus avaldatud (kuna AACid on muutumatud). Puuduvad kirjed ei ole lubatud."
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file"
@@ -7405,11 +7405,11 @@ msgstr "Anna’s Archive tugineb sellistele vabatahtlikele nagu teie. Tervitame 
 
 #, fuzzy
 msgid "page.volunteering.intro.light"
-msgstr "<span {label}>Kerge vabatahtlik töö:</span> kui saate pühendada vaid paar tundi siin ja seal, on siiski palju viise, kuidas saate aidata. Premeerime järjepidevaid vabatahtlikke <span {bold}>🤝 liikmesustega Anna’s Archive’is</span>."
+msgstr "<strong>Kerge vabatahtlik töö:</strong> kui saate pühendada vaid paar tundi siin ja seal, on siiski palju viise, kuidas saate aidata. Premeerime järjepidevaid vabatahtlikke <strong>🤝 liikmesustega Anna’s Archive’is</strong>."
 
 #, fuzzy
 msgid "page.volunteering.intro.heavy"
-msgstr "<span {label}>Tõsine vabatahtlik töö (USD$50-USD$5,000 preemiad):</span> kui suudate pühendada palju aega ja/või ressursse meie missioonile, sooviksime teiega tihedamalt koostööd teha. Lõpuks võite liituda siseringi meeskonnaga. Kuigi meie eelarve on piiratud, suudame kõige intensiivsema töö eest anda <span {bold}>💰 rahalisi preemiaid</span>."
+msgstr "<strong>Tõsine vabatahtlik töö (USD$50-USD$5,000 preemiad):</strong> kui suudate pühendada palju aega ja/või ressursse meie missioonile, sooviksime teiega tihedamalt koostööd teha. Lõpuks võite liituda siseringi meeskonnaga. Kuigi meie eelarve on piiratud, suudame kõige intensiivsema töö eest anda <strong>💰 rahalisi preemiaid</strong>."
 
 #, fuzzy
 msgid "page.volunteering.intro.text2"
@@ -7417,7 +7417,7 @@ msgstr "Kui te ei saa oma aega vabatahtlikuks tööks pühendada, saate meid sii
 
 #, fuzzy
 msgid "page.volunteering.intro.text3"
-msgstr "<span {bold}>Ettevõtted:</span> pakume kiiret otsest juurdepääsu meie kogudele vastutasuks ettevõtte tasemel annetuse või uute kogude vahetuse eest (nt uued skaneeringud, OCR’itud andmekogud, meie andmete rikastamine). <a {a_contact}>Võtke meiega ühendust</a>, kui see olete teie. Vaadake ka meie <a {a_llm}>LLM lehte</a>."
+msgstr "<strong>Ettevõtted:</strong> pakume kiiret otsest juurdepääsu meie kogudele vastutasuks ettevõtte tasemel annetuse või uute kogude vahetuse eest (nt uued skaneeringud, OCR’itud andmekogud, meie andmete rikastamine). <a {a_contact}>Võtke meiega ühendust</a>, kui see olete teie. Vaadake ka meie <a {a_llm}>LLM lehte</a>."
 
 #, fuzzy
 msgid "page.volunteering.section.light.heading"
@@ -7533,7 +7533,7 @@ msgstr "Suuremate preemiate (eriti andmete kogumise preemiate) puhul võtke meie
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text6"
-msgstr "HOIATUS: kõrge preemiaga ülesanded on <span {bold}>rasked</span> — võib olla mõistlik alustada lihtsamatest."
+msgstr "HOIATUS: kõrge preemiaga ülesanded on <strong>rasked</strong> — võib olla mõistlik alustada lihtsamatest."
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text7"

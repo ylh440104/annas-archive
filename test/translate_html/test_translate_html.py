@@ -65,6 +65,14 @@ class TestBasicTranslation:
         # Percent signs should be doubled in the translation string
         assert messages[0].string == "This is 100% correct"
 
+    def test_lt_gt_escaping(self):
+        """Test that < and > signs are properly escaped in translation strings."""
+        html = '<p t-msgid="angles">Use &lt; and &gt; to compare</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # < and > should be escaped as &lt; and &gt; in the translation string
+        assert messages[0].string == "Use &lt; and &gt; to compare"
+
 
 class TestLinkPlaceholders:
     """Tests for automatic link placeholder generation."""

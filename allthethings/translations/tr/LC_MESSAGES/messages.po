@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Bilginin özgür olması gerektiğine inanıyoruz ve kendi kodumuz da bir istisna değil. Tüm kodumuzu özel olarak barındırılan Gitlab örneğimizde yayınladık: <a {annas_archive}>Anna’nın Yazılımı</a>. Çalışmamızı organize etmek için sorun izleyicisini de kullanıyoruz. Geliştirme ile uğraşmak istiyorsanız, bu başlamak için harika bir yer."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Üzerinde çalıştığımız şeylerin bir tadına varmanız için, istemci tarafı performans iyileştirmeleri üzerindeki son çalışmamıza bir göz atın. Henüz sayfalama uygulamadığımız için, genellikle 100-200 sonuç içeren çok uzun arama sayfaları döndürüyorduk. Arama sonuçlarını çok erken kesmek istemedik, ancak bu bazı cihazları yavaşlatacağı anlamına geliyordu. Bunun için küçük bir hile yaptık: Çoğu arama sonucunu HTML yorumlarına (<code><!-- --></code>) sardık ve ardından bir sonucun ne zaman görünür olması gerektiğini tespit eden bir Javascript kodu yazdık, ve o anda şu kodun yorumunu açar:"
+msgstr "Üzerinde çalıştığımız şeylerin bir tadına varmanız için, istemci tarafı performans iyileştirmeleri üzerindeki son çalışmamıza bir göz atın. Henüz sayfalama uygulamadığımız için, genellikle 100-200 sonuç içeren çok uzun arama sayfaları döndürüyorduk. Arama sonuçlarını çok erken kesmek istemedik, ancak bu bazı cihazları yavaşlatacağı anlamına geliyordu. Bunun için küçük bir hile yaptık: Çoğu arama sonucunu HTML yorumlarına (<code>&lt;!-- --&gt;</code>) sardık ve ardından bir sonucun ne zaman görünür olması gerektiğini tespit eden bir Javascript kodu yazdık, ve o anda şu kodun yorumunu açar:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "23 satırda uygulanmış DOM \"sanallaştırılması\", süslü kütüphanelere gerek yok! Bu, sınırlı zamanınız olduğunda ve çözülmesi gereken gerçek sorunlar olduğunda ortaya çıkan hızlı ve pragmatik bir koddur. Aramamızın artık yavaş cihazlarda iyi çalıştığı bildirildi!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a>, antik kitaplardan oluşan bir koleksiyondur. <q>bpb9v</q> şöyle açıklıyor: “1. CADAL’ın iki inşa aşaması var: ilki (bir milyon kitabın dijitalleştirilmesi) 2001’den 2006’ya, ikincisi (1,5 milyon kitabın dijitalleştirilmesi) ise 2007’den 2012’ye kadar. Daha önce ‘woz9ts’ tarafından indirilen bağlantısı gönderilen kütüphane, ilk aşamadandır.<br>2. Bu kütüphane 2016’dan önce, ‘h’ adlı biri tarafından indirildi. İndirmek için bazı açıkları istismar ettiler. Bu kütüphaneyle ilgili bulduğum en eski bağlantı Nisan 2015’te paylaşılmıştı.<br>3. Bu kütüphanede 600.000’den fazla dosya var; yaklaşık yarısı kitap ya da dergi, diğer yarısı makaleler. Bunları id’ye göre ayırmanın bir yolu var gibi görünmüyor.<br>4. ‘h’in 2021’de ikinci aşamadan indirilen bazı dosyaları paylaştığını duydum, ancak bunun için başka bir bilgi kaynağı bulamadım. Ayrıca bulut sürücümde <REDACTED> adlı bir klasör buldum; içinde birçok Duxiu kitabı var, ama nereden geldiğini bilmiyorum.”"
+msgstr "<a {cadal_edu}>CADAL</a>, antik kitaplardan oluşan bir koleksiyondur. <q>bpb9v</q> şöyle açıklıyor: “1. CADAL’ın iki inşa aşaması var: ilki (bir milyon kitabın dijitalleştirilmesi) 2001’den 2006’ya, ikincisi (1,5 milyon kitabın dijitalleştirilmesi) ise 2007’den 2012’ye kadar. Daha önce ‘woz9ts’ tarafından indirilen bağlantısı gönderilen kütüphane, ilk aşamadandır.<br>2. Bu kütüphane 2016’dan önce, ‘h’ adlı biri tarafından indirildi. İndirmek için bazı açıkları istismar ettiler. Bu kütüphaneyle ilgili bulduğum en eski bağlantı Nisan 2015’te paylaşılmıştı.<br>3. Bu kütüphanede 600.000’den fazla dosya var; yaklaşık yarısı kitap ya da dergi, diğer yarısı makaleler. Bunları id’ye göre ayırmanın bir yolu var gibi görünmüyor.<br>4. ‘h’in 2021’de ikinci aşamadan indirilen bazı dosyaları paylaştığını duydum, ancak bunun için başka bir bilgi kaynağı bulamadım. Ayrıca bulut sürücümde &lt;REDACTED&gt; adlı bir klasör buldum; içinde birçok Duxiu kitabı var, ama nereden geldiğini bilmiyorum.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "<a {ptpress_com}>Posts & Telecom Press</a> sitesinin kazınmış kopyası, gönüllü “w” tarafından."
+msgstr "<a {ptpress_com}>Posts &amp; Telecom Press</a> sitesinin kazınmış kopyası, gönüllü “w” tarafından."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Üyelikler buna göre uzatılacaktır."
 
 msgid "layout.index.footer.dont_email"
-msgstr "<a {a_request}>Kitap talep etmek</a> veya küçük (<10k) <a {a_upload}>yüklemeler</a> için bize e-posta göndermeyin."
+msgstr "<a {a_request}>Kitap talep etmek</a> veya küçük (&lt;10k) <a {a_upload}>yüklemeler</a> için bize e-posta göndermeyin."
 
 msgid "page.donate.please_include"
 msgstr "Hesap veya bağış soruları sorarken, hesap kimliğinizi, ekran görüntülerini, makbuzları ve mümkün olduğunca fazla bilgiyi ekleyin. E-postamızı yalnızca 1-2 haftada bir kontrol ediyoruz, bu nedenle bu bilgileri eklememek herhangi bir çözümü geciktirecektir."
@@ -4456,7 +4456,7 @@ msgstr "<a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a> kazıması, g�
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "<a {ptpress_com}>Posts & Telecom Press</a> kazıması, gönüllü “w” tarafından. <a {a1}><q>Diğer metadata kazımaları</q></a> içindeki <q>ptpress</q> metadata’sına karşılık gelir."
+msgstr "<a {ptpress_com}>Posts &amp; Telecom Press</a> kazıması, gönüllü “w” tarafından. <a {a1}><q>Diğer metadata kazımaları</q></a> içindeki <q>ptpress</q> metadata’sına karşılık gelir."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4769,7 +4769,7 @@ msgid "page.faq.help.mirrors"
 msgstr "İnsanların <a {a_mirrors}>aynalar</a> kurmalarını çok isteriz ve buna mali destek sunmaya hazırız."
 
 msgid "page.about.help.volunteer"
-msgstr "Gönüllü olma hakkında daha kapsamlı bilgi için <a {a_volunteering}>Gönüllülük & Ödüller</a> sayfamıza bakın."
+msgstr "Gönüllü olma hakkında daha kapsamlı bilgi için <a {a_volunteering}>Gönüllülük &amp; Ödüller</a> sayfamıza bakın."
 
 msgid "page.faq.slow.title"
 msgstr "Neden yavaş indirmeler bu kadar yavaş?"

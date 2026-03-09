@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Creemos que la información tendría de ser llibre, y el nuesu propiu códigu nun ye una esceición. Publicamos tol nuesu códigu na nuesa instancia privada de Gitlab: <a {annas_archive}>Software d’Anna</a>. Tamién usamos el siguimientu d’incidencies pa organizar el trabayu. Si quies participar nel nuesu desendolcu, esti ye un llugar perbonu pa entamar."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Pa que te faigas una idea de lo que tamos trabayando, mira’l nuesu trabayu reciente en meyores de rendimientu nel llau del cliente. Como entá nun implementamos la paxinación, de cutiu devolvíamos páxines de busca mui llargues, con 100–200 resultaos. Nun queríemos cortar los resultaos enforma ceo, pero esto significaba qu’algúnos preseos diben más lloñe. Pa ello, implementamos un trucu pequeñu: envolvimos la mayoría de los resultaos de busca en comentarios HTML (<code><!-- --></code>), y darréu escribimos un Javascript pequeñu que detectaba cuándo un resultáu tenía de facese visible, momentu nel que desendolvíamos el comentariu:"
+msgstr "Pa que te faigas una idea de lo que tamos trabayando, mira’l nuesu trabayu reciente en meyores de rendimientu nel llau del cliente. Como entá nun implementamos la paxinación, de cutiu devolvíamos páxines de busca mui llargues, con 100–200 resultaos. Nun queríemos cortar los resultaos enforma ceo, pero esto significaba qu’algúnos preseos diben más lloñe. Pa ello, implementamos un trucu pequeñu: envolvimos la mayoría de los resultaos de busca en comentarios HTML (<code>&lt;!-- --&gt;</code>), y darréu escribimos un Javascript pequeñu que detectaba cuándo un resultáu tenía de facese visible, momentu nel que desendolvíamos el comentariu:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualización” del DOM implementada en 23 llinies, ¡ensin necesidad de llibreríes elegantes! Esti ye’l tipu de códigu rápido y pragmáticu que finxes cuando tienes poco tiempu y problemes reales que resolver. Informaron de que la nuesa busca agora furrula bien en preseos lentos."
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> ye una coleición de llibros antiguos. <q>bpb9v</q> esplica: «1. CADAL tien dos fases de construcción: la primera (un millón de llibros dixitalizaos) de 2001 a 2006 y la segunda (1,5 millones de llibros dixitalizaos) de 2007 a 2012. La biblioteca de la que “woz9ts” unvió l’enllaz de descarga enantes ye de la primera fase.<br>2. Esta biblioteca baxóla daquién enantes de 2016, con nome “h”. Aprovecharon dalgunes llacunes pa baxar. L’enllaz más antiguu que atopé sobre esta biblioteca publicose n’abril de 2015.<br>3. Nesta biblioteca hai más de 600.000 ficheros; aprosimao la metá son llibros o revistes, y l’otra metá son artículos. Nun paez haber una manera de separalos por id.<br>4. Oyí que “h” compartió dalgunos ficheros baxaos de la segunda fase en 2021, pero nun atopé nenguna otra fonte d’información sobre ello. Amás, atopé una carpeta llamada <REDACTED> nel mio almacenamientu na nube, que contién munchos llibros de Duxiu, pero nun sé d’ónde vien.»"
+msgstr "<a {cadal_edu}>CADAL</a> ye una coleición de llibros antiguos. <q>bpb9v</q> esplica: «1. CADAL tien dos fases de construcción: la primera (un millón de llibros dixitalizaos) de 2001 a 2006 y la segunda (1,5 millones de llibros dixitalizaos) de 2007 a 2012. La biblioteca de la que “woz9ts” unvió l’enllaz de descarga enantes ye de la primera fase.<br>2. Esta biblioteca baxóla daquién enantes de 2016, con nome “h”. Aprovecharon dalgunes llacunes pa baxar. L’enllaz más antiguu que atopé sobre esta biblioteca publicose n’abril de 2015.<br>3. Nesta biblioteca hai más de 600.000 ficheros; aprosimao la metá son llibros o revistes, y l’otra metá son artículos. Nun paez haber una manera de separalos por id.<br>4. Oyí que “h” compartió dalgunos ficheros baxaos de la segunda fase en 2021, pero nun atopé nenguna otra fonte d’información sobre ello. Amás, atopé una carpeta llamada &lt;REDACTED&gt; nel mio almacenamientu na nube, que contién munchos llibros de Duxiu, pero nun sé d’ónde vien.»"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Escontraíu de <a {ptpress_com}>Posts & Telecom Press</a> pol voluntariu «w»."
+msgstr "Escontraíu de <a {ptpress_com}>Posts &amp; Telecom Press</a> pol voluntariu «w»."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Les membresíes van ampliase en consecuencia."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nun nos escriba pa <a {a_request}>pidir llibros</a> nin pa <a {a_upload}>xubes</a> pequeñes (<10k)."
+msgstr "Nun nos escriba pa <a {a_request}>pidir llibros</a> nin pa <a {a_upload}>xubes</a> pequeñes (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Al entrugar sobre la cuenta o donaciones, añada l’ID de la cuenta, captures de pantalla, recibos y tola información posible. Namái revisamos el corréu cada 1–2 selmanes, polo que nun incluyir esta información retrasará cualesquier resolución."
@@ -4458,7 +4458,7 @@ msgstr "Raspiáu de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, p
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Raspiáu de <a {ptpress_com}>Posts & Telecom Press</a> pol voluntariu “w”. Correspuende a la metadata <q>ptpress</q> en <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Raspiáu de <a {ptpress_com}>Posts &amp; Telecom Press</a> pol voluntariu “w”. Correspuende a la metadata <q>ptpress</q> en <a {a1}><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

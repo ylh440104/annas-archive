@@ -1659,7 +1659,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Wir glauben, dass Informationen frei sein sollten, und unser eigener Code ist keine Ausnahme. Wir haben unseren gesamten Code auf unserer privat gehosteten Gitlab-Instanz veröffentlicht: <a {annas_archive}>Annas Software</a>. Wir nutzen außerdem den Issue-Tracker, um unsere Arbeit zu organisieren. Wenn Sie sich an der Entwicklung beteiligen möchten, ist das ein großartiger Einstiegspunkt."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Um Ihnen einen Eindruck davon zu geben, woran wir arbeiten, schauen Sie sich unsere jüngste Arbeit an Verbesserungen der Client-seitigen Performance an. Da wir bislang noch keine Pagination implementiert haben, lieferten wir oft sehr lange Suchseiten mit 100–200 Ergebnissen zurück. Wir wollten die Suchergebnisse nicht zu früh abschneiden, aber das bedeutete auch, dass einige Geräte dadurch langsamer wurden. Dafür haben wir einen kleinen Trick implementiert: Wir haben die meisten Suchergebnisse in HTML-Kommentare eingepackt (<code><!-- --></code>) und dann ein kleines Javascript geschrieben, das erkennt, wann ein Ergebnis sichtbar werden soll; in diesem Moment entpacken wir den Kommentar:"
+msgstr "Um Ihnen einen Eindruck davon zu geben, woran wir arbeiten, schauen Sie sich unsere jüngste Arbeit an Verbesserungen der Client-seitigen Performance an. Da wir bislang noch keine Pagination implementiert haben, lieferten wir oft sehr lange Suchseiten mit 100–200 Ergebnissen zurück. Wir wollten die Suchergebnisse nicht zu früh abschneiden, aber das bedeutete auch, dass einige Geräte dadurch langsamer wurden. Dafür haben wir einen kleinen Trick implementiert: Wir haben die meisten Suchergebnisse in HTML-Kommentare eingepackt (<code>&lt;!-- --&gt;</code>) und dann ein kleines Javascript geschrieben, das erkennt, wann ein Ergebnis sichtbar werden soll; in diesem Moment entpacken wir den Kommentar:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM-„Virtualisierung“ in 23 Zeilen umgesetzt, keine schicken Bibliotheken nötig! Das ist die Art von schnellem, pragmatischem Code, die entsteht, wenn man wenig Zeit hat und reale Probleme lösen muss. Es wurde berichtet, dass unsere Suche jetzt auch auf langsamen Geräten gut funktioniert!"
@@ -2265,13 +2265,13 @@ msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Sachbücher"
 
 msgid "blog.critical-window.priorities.order.code"
-msgstr "Software-Quellcode aus Wissenschaft & Technik"
+msgstr "Software-Quellcode aus Wissenschaft &amp; Technik"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Messdaten wie wissenschaftliche Messungen, Wirtschaftsdaten, Unternehmensberichte"
 
 msgid "blog.critical-window.priorities.order.science-websites"
-msgstr "Websites aus Wissenschaft & Technik, Online-Diskussionen"
+msgstr "Websites aus Wissenschaft &amp; Technik, Online-Diskussionen"
 
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Sachliche Zeitschriften, Zeitungen, Handbücher"
@@ -2502,7 +2502,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> ist eine Sammlung alter Bücher. <q>bpb9v</q> erklärt: „1. CADAL hat zwei Aufbauphasen: die erste (eine Million digitalisierte Bücher) von 2001 bis 2006 und die zweite (1,5 Millionen digitalisierte Bücher) von 2007 bis 2012. Die Bibliothek, deren Download-Link zuvor von „woz9ts“ verschickt wurde, stammt aus der ersten Phase.<br>2. Diese Bibliothek wurde vor 2016 von jemandem namens „h“ heruntergeladen. Dabei wurden einige Schwachstellen ausgenutzt, um herunterzuladen. Der früheste Link, den ich zu dieser Bibliothek gefunden habe, wurde im April 2015 gepostet.<br>3. In dieser Bibliothek gibt es mehr als 600.000 Dateien, etwa die Hälfte davon sind Bücher oder Zeitschriften, die andere Hälfte sind wissenschaftliche Aufsätze. Es scheint keine Möglichkeit zu geben, sie nach ID zu trennen.<br>4. Ich habe gehört, dass „h“ 2021 einige aus der zweiten Phase heruntergeladene Dateien geteilt hat, aber ich habe hierfür keine weitere Informationsquelle gefunden. Außerdem habe ich in meinem Cloud-Laufwerk einen Ordner namens <REDACTED> gefunden, der viele Duxiu-Bücher enthält, aber ich weiß nicht, woher er stammt.“"
+msgstr "<a {cadal_edu}>CADAL</a> ist eine Sammlung alter Bücher. <q>bpb9v</q> erklärt: „1. CADAL hat zwei Aufbauphasen: die erste (eine Million digitalisierte Bücher) von 2001 bis 2006 und die zweite (1,5 Millionen digitalisierte Bücher) von 2007 bis 2012. Die Bibliothek, deren Download-Link zuvor von „woz9ts“ verschickt wurde, stammt aus der ersten Phase.<br>2. Diese Bibliothek wurde vor 2016 von jemandem namens „h“ heruntergeladen. Dabei wurden einige Schwachstellen ausgenutzt, um herunterzuladen. Der früheste Link, den ich zu dieser Bibliothek gefunden habe, wurde im April 2015 gepostet.<br>3. In dieser Bibliothek gibt es mehr als 600.000 Dateien, etwa die Hälfte davon sind Bücher oder Zeitschriften, die andere Hälfte sind wissenschaftliche Aufsätze. Es scheint keine Möglichkeit zu geben, sie nach ID zu trennen.<br>4. Ich habe gehört, dass „h“ 2021 einige aus der zweiten Phase heruntergeladene Dateien geteilt hat, aber ich habe hierfür keine weitere Informationsquelle gefunden. Außerdem habe ich in meinem Cloud-Laufwerk einen Ordner namens &lt;REDACTED&gt; gefunden, der viele Duxiu-Bücher enthält, aber ich weiß nicht, woher er stammt.“"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2577,7 +2577,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Scrape von <a {ptpress_com}>Posts & Telecom Press</a> durch den Freiwilligen „w“."
+msgstr "Scrape von <a {ptpress_com}>Posts &amp; Telecom Press</a> durch den Freiwilligen „w“."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Mitgliedschaften werden entsprechend verlängert."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Bitte kontaktiere uns nicht bei <a {a_request}>Bücheranfragen</a> oder kleinen (<10.000) <a {a_upload}>Uploads</a>."
+msgstr "Bitte kontaktiere uns nicht bei <a {a_request}>Bücheranfragen</a> oder kleinen (&lt;10.000) <a {a_upload}>Uploads</a>."
 
 msgid "page.donate.please_include"
 msgstr "Wenn du Fragen zum Konto oder zur Spende stellst, füge deine Konto-ID, Screenshots, Belege und so viele Informationen wie möglich hinzu. Wir überprüfen unsere E-Mails nur alle 1-2 Wochen, daher kann die Nichtangabe dieser Informationen eine Lösung verzögern."
@@ -4457,7 +4457,7 @@ msgstr "Scrape von <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, vo
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape von <a {ptpress_com}>Posts & Telecom Press</a> durch freiwilligen Helfer „w”. Entspricht den <q>ptpress</q>-metadata in <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Scrape von <a {ptpress_com}>Posts &amp; Telecom Press</a> durch freiwilligen Helfer „w”. Entspricht den <q>ptpress</q>-metadata in <a {a1}><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4770,7 +4770,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Wir würden die Erstellung von <a {a_mirrors}>Mirrorservern</a> sehr begrüßen und würden dies auch finanziell unterstützen."
 
 msgid "page.about.help.volunteer"
-msgstr "Für ausführlichere Informationen darüber, wie du freiwillig mithelfen könntest, besuche unsere <a {a_volunteering}>Seite für Freiwilligenarbeit & Prämien</a>."
+msgstr "Für ausführlichere Informationen darüber, wie du freiwillig mithelfen könntest, besuche unsere <a {a_volunteering}>Seite für Freiwilligenarbeit &amp; Prämien</a>."
 
 msgid "page.faq.slow.title"
 msgstr "Warum sind die langsamen Downloads so langsam?"
@@ -5607,7 +5607,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} teilweise Übereinstimmungen"
 
 msgid "page.volunteering.title"
-msgstr "Freiwilligenarbeit & Prämien"
+msgstr "Freiwilligenarbeit &amp; Prämien"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Annas Archiv ist auf Freiwillige wie dich angewiesen. Wir begrüßen jedes Engagement und suchen vor allem Unterstützung in zwei Hauptkategorien:"
@@ -5805,7 +5805,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Metadaten Verbessern"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Freiwilligenarbeit & Prämien"
+msgstr "Freiwilligenarbeit &amp; Prämien"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Übersetzen ↗"
@@ -6288,7 +6288,7 @@ msgstr "Nächste"
 #~ msgstr "Es gibt jedoch mehrere Möglichkeiten, Kredit-/Debitkarten trotzdem mit unseren anderen Zahlungsmethoden zu verwenden:"
 
 #~ msgid "page.md5.box.download.header_slow"
-#~ msgstr "🐢 Langsame & externe Downloads"
+#~ msgstr "🐢 Langsame &amp; externe Downloads"
 
 #~ msgid "page.md5.box.download.header_generic"
 #~ msgstr "Downloads"

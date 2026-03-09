@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Chúng tôi tin rằng thông tin nên được tự do, và mã của chúng tôi cũng không ngoại lệ. Chúng tôi đã phát hành toàn bộ mã nguồn trên phiên bản Gitlab do chúng tôi tự lưu trữ: <a {annas_archive}>Phần mềm của Anna</a>. Chúng tôi cũng dùng hệ thống theo dõi vấn đề để tổ chức công việc. Nếu bạn muốn tham gia vào quá trình phát triển của chúng tôi, đây là nơi tuyệt vời để bắt đầu."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Để bạn hình dung về những thứ chúng tôi đang thực hiện, hãy xem công việc gần đây của chúng tôi về cải thiện hiệu năng phía trình duyệt. Vì chúng tôi chưa triển khai phân trang, chúng tôi thường trả về các trang tìm kiếm rất dài, với 100–200 kết quả. Chúng tôi không muốn cắt bớt kết quả quá sớm, nhưng điều đó đồng nghĩa một số thiết bị sẽ bị chậm. Vì vậy, chúng tôi triển khai một mẹo nhỏ: bọc phần lớn kết quả tìm kiếm trong các chú thích HTML (<code><!-- --></code>), rồi viết một đoạn Javascript nhỏ để phát hiện khi nào một kết quả cần hiển thị; tại thời điểm đó, chúng tôi sẽ “gỡ” chú thích:"
+msgstr "Để bạn hình dung về những thứ chúng tôi đang thực hiện, hãy xem công việc gần đây của chúng tôi về cải thiện hiệu năng phía trình duyệt. Vì chúng tôi chưa triển khai phân trang, chúng tôi thường trả về các trang tìm kiếm rất dài, với 100–200 kết quả. Chúng tôi không muốn cắt bớt kết quả quá sớm, nhưng điều đó đồng nghĩa một số thiết bị sẽ bị chậm. Vì vậy, chúng tôi triển khai một mẹo nhỏ: bọc phần lớn kết quả tìm kiếm trong các chú thích HTML (<code>&lt;!-- --&gt;</code>), rồi viết một đoạn Javascript nhỏ để phát hiện khi nào một kết quả cần hiển thị; tại thời điểm đó, chúng tôi sẽ “gỡ” chú thích:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Ảo hóa” DOM được triển khai trong 23 dòng, không cần thư viện cầu kỳ! Đây là kiểu mã nhanh gọn, thực dụng mà bạn sẽ có khi thời gian hạn chế và có những vấn đề thực tế cần giải quyết. Đã có báo cáo rằng tìm kiếm của chúng tôi giờ hoạt động tốt trên các thiết bị chậm!"
@@ -2266,13 +2266,13 @@ msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Sách phi hư cấu"
 
 msgid "blog.critical-window.priorities.order.code"
-msgstr "Mã phần mềm khoa học & kỹ thuật"
+msgstr "Mã phần mềm khoa học &amp; kỹ thuật"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Dữ liệu đo đạc như số liệu khoa học, dữ liệu kinh tế, báo cáo doanh nghiệp"
 
 msgid "blog.critical-window.priorities.order.science-websites"
-msgstr "Website khoa học & kỹ thuật, thảo luận trực tuyến"
+msgstr "Website khoa học &amp; kỹ thuật, thảo luận trực tuyến"
 
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Tạp chí phi hư cấu, báo, sổ tay hướng dẫn"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> là một bộ sưu tập sách cổ. <q>bpb9v</q> giải thích: “1. CADAL có hai giai đoạn xây dựng, giai đoạn đầu (số hóa một triệu cuốn sách) từ 2001 đến 2006 và giai đoạn hai (số hóa 1,5 triệu cuốn sách) từ 2007 đến 2012. Thư viện mà liên kết tải xuống được \"woz9ts\" gửi trước đó là từ giai đoạn đầu.<br>2. Thư viện này đã được tải xuống trước năm 2016, bởi một người tên \"h\". Họ đã khai thác một số lỗ hổng để tải xuống. Liên kết sớm nhất tôi tìm thấy về thư viện này được đăng vào tháng 4 năm 2015.<br>3. Trong thư viện này có hơn 600.000 tệp, khoảng một nửa là sách hoặc tạp chí, nửa còn lại là bài báo. Có vẻ không có cách nào để tách chúng theo id.<br>4. Tôi nghe rằng \"h\" đã chia sẻ một số tệp được tải xuống từ giai đoạn hai vào năm 2021, nhưng tôi không tìm thấy nguồn thông tin nào khác về việc này. Ngoài ra, tôi tìm thấy một thư mục tên <REDACTED> trong ổ đám mây của mình, chứa nhiều sách Duxiu, nhưng tôi không biết nó đến từ đâu.”"
+msgstr "<a {cadal_edu}>CADAL</a> là một bộ sưu tập sách cổ. <q>bpb9v</q> giải thích: “1. CADAL có hai giai đoạn xây dựng, giai đoạn đầu (số hóa một triệu cuốn sách) từ 2001 đến 2006 và giai đoạn hai (số hóa 1,5 triệu cuốn sách) từ 2007 đến 2012. Thư viện mà liên kết tải xuống được \"woz9ts\" gửi trước đó là từ giai đoạn đầu.<br>2. Thư viện này đã được tải xuống trước năm 2016, bởi một người tên \"h\". Họ đã khai thác một số lỗ hổng để tải xuống. Liên kết sớm nhất tôi tìm thấy về thư viện này được đăng vào tháng 4 năm 2015.<br>3. Trong thư viện này có hơn 600.000 tệp, khoảng một nửa là sách hoặc tạp chí, nửa còn lại là bài báo. Có vẻ không có cách nào để tách chúng theo id.<br>4. Tôi nghe rằng \"h\" đã chia sẻ một số tệp được tải xuống từ giai đoạn hai vào năm 2021, nhưng tôi không tìm thấy nguồn thông tin nào khác về việc này. Ngoài ra, tôi tìm thấy một thư mục tên &lt;REDACTED&gt; trong ổ đám mây của mình, chứa nhiều sách Duxiu, nhưng tôi không biết nó đến từ đâu.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Bản cào dữ liệu của <a {ptpress_com}>Posts & Telecom Press</a> do tình nguyện viên “w” thực hiện."
+msgstr "Bản cào dữ liệu của <a {ptpress_com}>Posts &amp; Telecom Press</a> do tình nguyện viên “w” thực hiện."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Các gói thành viên sẽ được kéo dài thêm tương ứng."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Đừng gửi email cho chúng tôi để <a {a_request}>yêu cầu sách</a> hoặc các <a {a_upload}>tải lên</a> nhỏ (<10k)."
+msgstr "Đừng gửi email cho chúng tôi để <a {a_request}>yêu cầu sách</a> hoặc các <a {a_upload}>tải lên</a> nhỏ (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Khi hỏi về tài khoản hoặc quyên góp, hãy thêm ID tài khoản của bạn, ảnh chụp màn hình, biên lai, càng nhiều thông tin càng tốt. Chúng tôi chỉ kiểm tra email mỗi 1-2 tuần, vì vậy không bao gồm thông tin này sẽ làm chậm bất kỳ giải pháp nào."
@@ -4456,7 +4456,7 @@ msgstr "Dữ liệu thu thập từ <a {a_href1}>台湾华文电子书库 (Taiwa
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Dữ liệu thu thập từ <a {ptpress_com}>Posts & Telecom Press</a> do tình nguyện viên “w” thực hiện. Tương ứng với metadata <q>ptpress</q> trong <a {a1}><q>Các lần thu thập metadata khác</q></a>."
+msgstr "Dữ liệu thu thập từ <a {ptpress_com}>Posts &amp; Telecom Press</a> do tình nguyện viên “w” thực hiện. Tương ứng với metadata <q>ptpress</q> trong <a {a1}><q>Các lần thu thập metadata khác</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4769,7 +4769,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Chúng tôi rất mong mọi người thiết lập <a {a_mirrors}>các bản sao</a>, và chúng tôi sẽ hỗ trợ tài chính cho việc này."
 
 msgid "page.about.help.volunteer"
-msgstr "Để biết thêm thông tin chi tiết về cách tình nguyện, xem trang <a {a_volunteering}>Tình nguyện & Tiền thưởng</a> của chúng tôi."
+msgstr "Để biết thêm thông tin chi tiết về cách tình nguyện, xem trang <a {a_volunteering}>Tình nguyện &amp; Tiền thưởng</a> của chúng tôi."
 
 msgid "page.faq.slow.title"
 msgstr "Tại sao tải xuống chậm lại chậm như vậy?"
@@ -5606,7 +5606,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} những kết quả liên quan một phần"
 
 msgid "page.volunteering.title"
-msgstr "Tình nguyện & Tiền thưởng"
+msgstr "Tình nguyện &amp; Tiền thưởng"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Lưu Trữ của Anna dựa vào các tình nguyện viên như bạn. Chúng tôi hoan nghênh mọi mức độ cam kết và có hai loại trợ giúp chính mà chúng tôi đang tìm kiếm:"
@@ -5804,7 +5804,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Cải thiện dữ liệu số"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Tình nguyện & Tiền thưởng"
+msgstr "Tình nguyện &amp; Tiền thưởng"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Phiên dịch ↗"

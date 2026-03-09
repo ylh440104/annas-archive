@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Wierzymy, że informacje powinny być wolne, a nasz własny kod nie jest wyjątkiem. Udostępniliśmy cały nasz kod na prywatnie hostowanej instancji Gitlaba: <a {annas_archive}>Oprogramowanie Anny</a>. Korzystamy też z systemu zgłoszeń, aby organizować naszą pracę. Jeśli chcesz zaangażować się w rozwój, to świetne miejsce, by zacząć."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Aby dać Ci przedsmak tego, nad czym pracujemy, spójrz na nasze ostatnie prace nad poprawą wydajności po stronie klienta. Ponieważ nie wdrożyliśmy jeszcze stronicowania, często zwracaliśmy bardzo długie strony wyników wyszukiwania, z 100–200 rezultatami. Nie chcieliśmy zbyt wcześnie ucinać wyników, ale oznaczało to spowolnienie na niektórych urządzeniach. W tym celu zastosowaliśmy małą sztuczkę: większość wyników wyszukiwania opakowaliśmy w komentarze HTML (<code><!-- --></code>), a następnie napisaliśmy krótki Javascript, który wykrywał, kiedy dany wynik powinien stać się widoczny — i w tym momencie „odpakowywał” komentarz:"
+msgstr "Aby dać Ci przedsmak tego, nad czym pracujemy, spójrz na nasze ostatnie prace nad poprawą wydajności po stronie klienta. Ponieważ nie wdrożyliśmy jeszcze stronicowania, często zwracaliśmy bardzo długie strony wyników wyszukiwania, z 100–200 rezultatami. Nie chcieliśmy zbyt wcześnie ucinać wyników, ale oznaczało to spowolnienie na niektórych urządzeniach. W tym celu zastosowaliśmy małą sztuczkę: większość wyników wyszukiwania opakowaliśmy w komentarze HTML (<code>&lt;!-- --&gt;</code>), a następnie napisaliśmy krótki Javascript, który wykrywał, kiedy dany wynik powinien stać się widoczny — i w tym momencie „odpakowywał” komentarz:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "„Wirtualizacja” DOM zaimplementowana w 23 linijkach, bez potrzeby używania wymyślnych bibliotek! To ten rodzaj szybkiego, pragmatycznego kodu, jaki powstaje, gdy ma się mało czasu i prawdziwe problemy do rozwiązania. Zgłaszano, że nasze wyszukiwanie działa teraz dobrze nawet na wolnych urządzeniach!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> to kolekcja starożytnych książek. <q>bpb9v</q> wyjaśnia: „1. CADAL miał dwa etapy budowy: pierwszy (jeden milion zdigitalizowanych książek) w latach 2001–2006 oraz drugi (1,5 miliona zdigitalizowanych książek) w latach 2007–2012. Biblioteka, której link do pobrania został wcześniej wysłany przez „woz9ts”, pochodzi z pierwszego etapu.<br>2. Ta biblioteka została pobrana przed 2016 rokiem przez osobę o imieniu „h”. Wykorzystano pewne luki, aby móc pobrać dane. Najwcześniejszy link, jaki znalazłem dotyczący tej biblioteki, został opublikowany w kwietniu 2015 roku.<br>3. W tej bibliotece jest ponad 600 000 plików — około połowa to książki lub czasopisma, druga połowa to artykuły. Nie wydaje się, by istniał sposób rozdzielenia ich według identyfikatora.<br>4. Słyszałem, że „h” udostępnił część plików pobranych z drugiego etapu w 2021 roku, ale nie znalazłem na to żadnego innego źródła informacji. Poza tym znalazłem w moim dysku w chmurze folder o nazwie <REDACTED>, który zawiera wiele książek z Duxiu, ale nie wiem, skąd pochodzi.”"
+msgstr "<a {cadal_edu}>CADAL</a> to kolekcja starożytnych książek. <q>bpb9v</q> wyjaśnia: „1. CADAL miał dwa etapy budowy: pierwszy (jeden milion zdigitalizowanych książek) w latach 2001–2006 oraz drugi (1,5 miliona zdigitalizowanych książek) w latach 2007–2012. Biblioteka, której link do pobrania został wcześniej wysłany przez „woz9ts”, pochodzi z pierwszego etapu.<br>2. Ta biblioteka została pobrana przed 2016 rokiem przez osobę o imieniu „h”. Wykorzystano pewne luki, aby móc pobrać dane. Najwcześniejszy link, jaki znalazłem dotyczący tej biblioteki, został opublikowany w kwietniu 2015 roku.<br>3. W tej bibliotece jest ponad 600 000 plików — około połowa to książki lub czasopisma, druga połowa to artykuły. Nie wydaje się, by istniał sposób rozdzielenia ich według identyfikatora.<br>4. Słyszałem, że „h” udostępnił część plików pobranych z drugiego etapu w 2021 roku, ale nie znalazłem na to żadnego innego źródła informacji. Poza tym znalazłem w moim dysku w chmurze folder o nazwie &lt;REDACTED&gt;, który zawiera wiele książek z Duxiu, ale nie wiem, skąd pochodzi.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Zrzut danych z <a {ptpress_com}>Posts & Telecom Press</a> wykonany przez wolontariusza „w”."
+msgstr "Zrzut danych z <a {ptpress_com}>Posts &amp; Telecom Press</a> wykonany przez wolontariusza „w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3801,7 +3801,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Członkostwa zostaną odpowiednio przedłużone."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nie pisz do nas e-maili, aby <a {a_request}>prosić o książki</a> ani w sprawie małych (<10k) <a {a_upload}>przesyłek</a>."
+msgstr "Nie pisz do nas e-maili, aby <a {a_request}>prosić o książki</a> ani w sprawie małych (&lt;10k) <a {a_upload}>przesyłek</a>."
 
 msgid "page.donate.please_include"
 msgstr "Zadając pytania dotyczące konta lub darowizn, podaj identyfikator konta, zrzuty ekranu, potwierdzenia — jak najwięcej informacji. Sprawdzamy pocztę e-mail tylko co 1–2 tygodnie, więc brak tych informacji opóźni rozwiązanie sprawy."
@@ -4461,7 +4461,7 @@ msgstr "Zrzut z <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, od wo
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Zrzut z <a {ptpress_com}>Posts & Telecom Press</a> wykonany przez wolontariusza „w”. Odpowiada metadanym <q>ptpress</q> w <a {a1}><q>Inne zrzuty metadanych</q></a>."
+msgstr "Zrzut z <a {ptpress_com}>Posts &amp; Telecom Press</a> wykonany przez wolontariusza „w”. Odpowiada metadanym <q>ptpress</q> w <a {a1}><q>Inne zrzuty metadanych</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

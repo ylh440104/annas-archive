@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Credem că informația ar trebui să fie liberă, iar propriul nostru cod nu face excepție. Am publicat tot codul nostru pe instanța noastră Gitlab găzduită privat: <a {annas_archive}>Software-ul Annei</a>. Folosim, de asemenea, sistemul de urmărire a problemelor (issue tracker) pentru a ne organiza munca. Dacă doriți să vă implicați în dezvoltarea noastră, acesta este un loc excelent de unde să începeți."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Ca să vă faceți o idee despre lucrurile la care lucrăm, vedeți munca noastră recentă privind îmbunătățirea performanței în client. Deoarece nu am implementat încă paginarea, deseori returnam pagini de căutare foarte lungi, cu 100–200 de rezultate. Nu am vrut să tăiem rezultatele căutării prea devreme, dar asta însemna că unele dispozitive încetineau. Pentru asta, am implementat un mic truc: am împachetat majoritatea rezultatelor căutării în comentarii HTML (<code><!-- --></code>), apoi am scris un mic Javascript care detecta când un rezultat ar trebui să devină vizibil, moment în care desfăceam comentariul:"
+msgstr "Ca să vă faceți o idee despre lucrurile la care lucrăm, vedeți munca noastră recentă privind îmbunătățirea performanței în client. Deoarece nu am implementat încă paginarea, deseori returnam pagini de căutare foarte lungi, cu 100–200 de rezultate. Nu am vrut să tăiem rezultatele căutării prea devreme, dar asta însemna că unele dispozitive încetineau. Pentru asta, am implementat un mic truc: am împachetat majoritatea rezultatelor căutării în comentarii HTML (<code>&lt;!-- --&gt;</code>), apoi am scris un mic Javascript care detecta când un rezultat ar trebui să devină vizibil, moment în care desfăceam comentariul:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "„Virtualizarea” DOM implementată în 23 de linii, fără nevoie de biblioteci sofisticate! Acesta este genul de cod rapid și pragmatic la care ajungi când ai timp limitat și probleme reale ce trebuie rezolvate. Ni s-a raportat că acum căutarea noastră funcționează bine pe dispozitive lente!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> este o colecție de cărți vechi. <q>bpb9v</q> explică: „1. CADAL are două etape de dezvoltare, prima (un milion de cărți digitizate) din 2001 până în 2006 și a doua (1,5 milioane de cărți digitizate) din 2007 până în 2012. Biblioteca al cărei link de descărcare a fost trimis anterior de «woz9ts» este din prima etapă.<br>2. Această bibliotecă a fost descărcată înainte de 2016, de cineva numit «h». Au exploatat unele breșe pentru a descărca. Cel mai vechi link pe care l‑am găsit despre această bibliotecă a fost postat în aprilie 2015.<br>3. În această bibliotecă există peste 600.000 de fișiere, aproximativ jumătate sunt cărți sau reviste, cealaltă jumătate sunt lucrări (papers). Nu pare să existe o modalitate de a le separa după id.<br>4. Am auzit că «h» a partajat în 2021 unele fișiere descărcate din a doua etapă, dar nu am găsit nicio altă sursă de informații pentru asta. În plus, am găsit un folder numit <REDACTED> în cloud drive‑ul meu, care conține multe cărți Duxiu, dar nu știu de unde provine.”"
+msgstr "<a {cadal_edu}>CADAL</a> este o colecție de cărți vechi. <q>bpb9v</q> explică: „1. CADAL are două etape de dezvoltare, prima (un milion de cărți digitizate) din 2001 până în 2006 și a doua (1,5 milioane de cărți digitizate) din 2007 până în 2012. Biblioteca al cărei link de descărcare a fost trimis anterior de «woz9ts» este din prima etapă.<br>2. Această bibliotecă a fost descărcată înainte de 2016, de cineva numit «h». Au exploatat unele breșe pentru a descărca. Cel mai vechi link pe care l‑am găsit despre această bibliotecă a fost postat în aprilie 2015.<br>3. În această bibliotecă există peste 600.000 de fișiere, aproximativ jumătate sunt cărți sau reviste, cealaltă jumătate sunt lucrări (papers). Nu pare să existe o modalitate de a le separa după id.<br>4. Am auzit că «h» a partajat în 2021 unele fișiere descărcate din a doua etapă, dar nu am găsit nicio altă sursă de informații pentru asta. În plus, am găsit un folder numit &lt;REDACTED&gt; în cloud drive‑ul meu, care conține multe cărți Duxiu, dar nu știu de unde provine.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Răzuire de pe <a {ptpress_com}>Posts & Telecom Press</a>, realizată de voluntarul „w”."
+msgstr "Răzuire de pe <a {ptpress_com}>Posts &amp; Telecom Press</a>, realizată de voluntarul „w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3801,7 +3801,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Abonamentele vor fi prelungite în consecință."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nu ne trimiteți e-mail pentru a <a {a_request}>solicita cărți</a> sau pentru <a {a_upload}>încărcări</a> mici (<10k)."
+msgstr "Nu ne trimiteți e-mail pentru a <a {a_request}>solicita cărți</a> sau pentru <a {a_upload}>încărcări</a> mici (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Când puneți întrebări despre cont sau donații, adăugați ID-ul contului dvs., capturi de ecran, chitanțe, cât mai multe informații posibil. Ne verificăm e-mailul doar o dată la 1–2 săptămâni, așa că lipsa acestor informații va întârzia orice rezolvare."
@@ -4460,7 +4460,7 @@ msgstr "Răzuire de pe <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Răzuire de pe <a {ptpress_com}>Posts & Telecom Press</a> de către voluntarul „w”. Corespunde metadatei <q>ptpress</q> din <a {a1}><q>Alte răzuiri de metadata</q></a>."
+msgstr "Răzuire de pe <a {ptpress_com}>Posts &amp; Telecom Press</a> de către voluntarul „w”. Corespunde metadatei <q>ptpress</q> din <a {a1}><q>Alte răzuiri de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -5808,7 +5808,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Îmbunătățiți metadata"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Voluntariat & Recompense"
+msgstr "Voluntariat &amp; Recompense"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Tradu ↗"

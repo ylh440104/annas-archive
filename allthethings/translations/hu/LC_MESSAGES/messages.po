@@ -1665,7 +1665,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Hisszük, hogy az információnak szabadnak kell lennie, és ez alól a saját kódunk sem kivétel. Minden kódunkat közzétettük a privát, saját hosztolású Gitlab-példányunkon: <a {annas_archive}>Anna Archívumának Szoftvere</a>. Az issue trackert is használjuk a munkánk szervezésére. Ha szeretne bekapcsolódni a fejlesztésünkbe, ez remek kiindulópont."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Hogy ízelítőt adjunk abból, min dolgozunk, vegyük a legutóbbi kliensoldali teljesítményjavításainkat. Mivel még nem vezettük be a lapozást, gyakran nagyon hosszú keresési oldalakat adtunk vissza, 100–200 találattal. Nem akartuk túl korán levágni a keresési eredményeket, de ez azt jelentette, hogy egyes eszközökön lelassult. Erre bevezettünk egy kis trükköt: a legtöbb keresési eredményt HTML-megjegyzésekbe csomagoltuk (<code><!-- --></code>), majd írtunk egy kis Javascripttet, amely érzékeli, mikor kell egy találatnak láthatóvá válnia, és akkor kibontja a megjegyzésből:"
+msgstr "Hogy ízelítőt adjunk abból, min dolgozunk, vegyük a legutóbbi kliensoldali teljesítményjavításainkat. Mivel még nem vezettük be a lapozást, gyakran nagyon hosszú keresési oldalakat adtunk vissza, 100–200 találattal. Nem akartuk túl korán levágni a keresési eredményeket, de ez azt jelentette, hogy egyes eszközökön lelassult. Erre bevezettünk egy kis trükköt: a legtöbb keresési eredményt HTML-megjegyzésekbe csomagoltuk (<code>&lt;!-- --&gt;</code>), majd írtunk egy kis Javascripttet, amely érzékeli, mikor kell egy találatnak láthatóvá válnia, és akkor kibontja a megjegyzésből:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM „virtualizáció” 23 sorban megvalósítva, nincs szükség flancos könyvtárakra! Ilyen gyors, pragmatikus kód születik, amikor kevés az idő, és valós problémákat kell megoldani. Jelentések szerint a keresésünk most már lassú eszközökön is jól működik!"
@@ -2515,7 +2515,7 @@ msgstr "cadal"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "A <a {cadal_edu}>CADAL</a> egy ősi könyvgyűjtemény. „bpb9v” elmagyarázza: „1. A CADAL két építési szakaszból áll, az első (egymillió könyv digitalizálása) 2001-től 2006-ig tartott, a második (1,5 millió könyv digitalizálása) 2007-től 2012-ig. Az a könyvtár, amelynek letöltési linkjét korábban 'woz9ts' küldte, az első szakaszból származik.<br>2. Ezt a könyvtárat 2016 előtt töltötte le valaki, akit „h”-nek hívtak. Kihasználtak bizonyos réseket a letöltéshez. A legkorábbi link, amit találtam erről a könyvtárról, 2015 áprilisában került közzétételre.<br>3. Ebben a könyvtárban több mint 600 000 fájl található, körülbelül a fele könyv vagy magazin, a másik fele papír. Úgy tűnik, nincs mód ezek azonosító szerinti szétválasztására.<br>4. Azt hallottam, hogy 'h' 2021-ben megosztott néhány fájlt a második szakaszból letöltve, de erről nem találtam más információforrást. Emellett találtam egy <REDACTED> nevű mappát a felhőmeghajtómban, amely rengeteg Duxiu könyvet tartalmaz, de nem tudom, honnan származik.”"
+msgstr "A <a {cadal_edu}>CADAL</a> egy ősi könyvgyűjtemény. „bpb9v” elmagyarázza: „1. A CADAL két építési szakaszból áll, az első (egymillió könyv digitalizálása) 2001-től 2006-ig tartott, a második (1,5 millió könyv digitalizálása) 2007-től 2012-ig. Az a könyvtár, amelynek letöltési linkjét korábban 'woz9ts' küldte, az első szakaszból származik.<br>2. Ezt a könyvtárat 2016 előtt töltötte le valaki, akit „h”-nek hívtak. Kihasználtak bizonyos réseket a letöltéshez. A legkorábbi link, amit találtam erről a könyvtárról, 2015 áprilisában került közzétételre.<br>3. Ebben a könyvtárban több mint 600 000 fájl található, körülbelül a fele könyv vagy magazin, a másik fele papír. Úgy tűnik, nincs mód ezek azonosító szerinti szétválasztására.<br>4. Azt hallottam, hogy 'h' 2021-ben megosztott néhány fájlt a második szakaszból letöltve, de erről nem találtam más információforrást. Emellett találtam egy &lt;REDACTED&gt; nevű mappát a felhőmeghajtómban, amely rengeteg Duxiu könyvet tartalmaz, de nem tudom, honnan származik.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2590,7 +2590,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "A <a {ptpress_com}>Posts & Telecom Press</a> kinyerése a „w” önkéntes által."
+msgstr "A <a {ptpress_com}>Posts &amp; Telecom Press</a> kinyerése a „w” önkéntes által."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3814,7 +3814,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "A tagságok ennek megfelelően meghosszabbításra kerülnek."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Ne írjon nekünk e-mailt <a {a_request}>könyvek kérésére</a> vagy kisebb (<10k) <a {a_upload}>feltöltések</a> miatt."
+msgstr "Ne írjon nekünk e-mailt <a {a_request}>könyvek kérésére</a> vagy kisebb (&lt;10k) <a {a_upload}>feltöltések</a> miatt."
 
 msgid "page.donate.please_include"
 msgstr "Fiókkal vagy adománnyal kapcsolatos kérdések esetén adja meg a fiókazonosítóját, képernyőképeket, nyugtákat — a lehető legtöbb információt. Az e-mailjeinket csak 1–2 hetente ellenőrizzük, ezért ha ezek az adatok hiányoznak, az késleltetni fogja bármilyen megoldás kialakítását."
@@ -4473,7 +4473,7 @@ msgstr "A <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a> lekaparása,
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "A <a {ptpress_com}>Posts & Telecom Press</a> lekaparása, önkéntes „w” által. Ennek a <a {a1}><q>Other metadata scrapes</q></a> alatti <q>ptpress</q> metadata felel meg."
+msgstr "A <a {ptpress_com}>Posts &amp; Telecom Press</a> lekaparása, önkéntes „w” által. Ennek a <a {a1}><q>Other metadata scrapes</q></a> alatti <q>ptpress</q> metadata felel meg."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

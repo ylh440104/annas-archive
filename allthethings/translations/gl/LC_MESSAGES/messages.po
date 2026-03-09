@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Cremos que a información debería ser libre, e o noso propio código non é unha excepción. Publicamos todo o noso código na nosa instancia de Gitlab aloxada privadamente: <a {annas_archive}>Software de Anna</a>. Tamén usamos o rastreador de problemas para organizar o noso traballo. Se queres participar no noso desenvolvemento, este é un bo lugar para comezar."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Para darche unha idea das cousas nas que estamos traballando, toma o noso traballo recente en melloras de rendemento do lado do cliente. Como aínda non implementamos a paginación, a miúdo devolvemos páxinas de busca moi longas, con 100-200 resultados. Non queriamos cortar os resultados da busca demasiado pronto, pero isto significaba que ralentizaría algúns dispositivos. Para isto, implementamos un pequeno truco: envolvemos a maioría dos resultados da busca en comentarios HTML (<code><!-- --></code>), e logo escribimos un pequeno Javascript que detectaría cando un resultado debería facerse visible, momento no que desenvolveriamos o comentario:"
+msgstr "Para darche unha idea das cousas nas que estamos traballando, toma o noso traballo recente en melloras de rendemento do lado do cliente. Como aínda non implementamos a paginación, a miúdo devolvemos páxinas de busca moi longas, con 100-200 resultados. Non queriamos cortar os resultados da busca demasiado pronto, pero isto significaba que ralentizaría algúns dispositivos. Para isto, implementamos un pequeno truco: envolvemos a maioría dos resultados da busca en comentarios HTML (<code>&lt;!-- --&gt;</code>), e logo escribimos un pequeno Javascript que detectaría cando un resultado debería facerse visible, momento no que desenvolveriamos o comentario:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "A \"virtualización\" do DOM implementouse en 23 liñas, sen necesidade de bibliotecas sofisticadas! Este é o tipo de código rápido e pragmático que se obtén cando se ten pouco tempo e problemas reais que resolver. Informouse de que o noso motor de busca agora funciona ben en dispositivos lentos!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> é unha colección de libros antigos. <q>bpb9v</q> explica: “1. CADAL ten dúas etapas de construción, a primeira (un millón de libros dixitalizados) de 2001 a 2006 e a segunda (1,5 millóns de libros dixitalizados) de 2007 a 2012. A biblioteca cuxo enlace de descarga foi enviado por \"woz9ts\" antes é da primeira etapa.<br>2. Esta biblioteca foi descargada antes de 2016, por alguén chamado \"h\". Aproveitaron algunhas vulnerabilidades para descargar. O enlace máis antigo que atopei sobre esta biblioteca foi publicado en abril de 2015.<br>3. Nesta biblioteca hai máis de 600.000 ficheiros, aproximadamente a metade son libros ou revistas, a outra metade son artigos. Non parece haber unha forma de separalos por id.<br>4. Oín dicir que \"h\" compartiu algúns ficheiros descargados da segunda etapa en 2021, pero non atopei ningunha outra fonte de información sobre isto. Ademais, atopei un cartafol chamado <REDACTED> na miña unidade na nube, que contén moitos libros Duxiu, pero non sei de onde vén.”"
+msgstr "<a {cadal_edu}>CADAL</a> é unha colección de libros antigos. <q>bpb9v</q> explica: “1. CADAL ten dúas etapas de construción, a primeira (un millón de libros dixitalizados) de 2001 a 2006 e a segunda (1,5 millóns de libros dixitalizados) de 2007 a 2012. A biblioteca cuxo enlace de descarga foi enviado por \"woz9ts\" antes é da primeira etapa.<br>2. Esta biblioteca foi descargada antes de 2016, por alguén chamado \"h\". Aproveitaron algunhas vulnerabilidades para descargar. O enlace máis antigo que atopei sobre esta biblioteca foi publicado en abril de 2015.<br>3. Nesta biblioteca hai máis de 600.000 ficheiros, aproximadamente a metade son libros ou revistas, a outra metade son artigos. Non parece haber unha forma de separalos por id.<br>4. Oín dicir que \"h\" compartiu algúns ficheiros descargados da segunda etapa en 2021, pero non atopei ningunha outra fonte de información sobre isto. Ademais, atopei un cartafol chamado &lt;REDACTED&gt; na miña unidade na nube, que contén moitos libros Duxiu, pero non sei de onde vén.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Extracción de <a {ptpress_com}>Posts & Telecom Press</a> polo voluntario “w”."
+msgstr "Extracción de <a {ptpress_com}>Posts &amp; Telecom Press</a> polo voluntario “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "As subscricións serán ampliadas en consecuencia."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Non nos envíes correos a <a {a_request}>solicitar libros</a><br>ou pequenas (<10k) <a {a_upload}>subidas</a>."
+msgstr "Non nos envíes correos a <a {a_request}>solicitar libros</a><br>ou pequenas (&lt;10k) <a {a_upload}>subidas</a>."
 
 msgid "page.donate.please_include"
 msgstr "Ao preguntar sobre contas ou doazóns, engade o teu ID de conta, capturas de pantalla, recibos, tanta información como sexa posible. Só revisamos o noso correo electrónico cada 1-2 semanas, polo que non incluír esta información atrasará calquera resolución."
@@ -4458,7 +4458,7 @@ msgstr "Rastreo de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, po
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Rastreo de <a {ptpress_com}>Posts & Telecom Press</a> pola voluntaria/o “w”. Correspóndese coa metadata <q>ptpress</q> en <a {a1}><q>Outros rastreos de metadata</q></a>."
+msgstr "Rastreo de <a {ptpress_com}>Posts &amp; Telecom Press</a> pola voluntaria/o “w”. Correspóndese coa metadata <q>ptpress</q> en <a {a1}><q>Outros rastreos de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

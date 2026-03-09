@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Uskomme, että tiedon pitäisi olla vapaata, eikä oma koodimme ole poikkeus. Olemme julkaisseet kaiken koodimme yksityisesti ylläpitämässämme Gitlab-instanssissa: <a {annas_archive}>Annan ohjelmistot</a>. Käytämme myös vikaseurantaa työmme organisointiin. Jos haluat osallistua kehitykseen, tämä on erinomainen paikka aloittaa."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Jotta saisit tuntumaa siihen, mitä olemme tekemässä, katso viimeaikaista työtämme asiakaspuolen suorituskyvyn parantamiseksi. Koska emme ole vielä toteuttaneet sivutusta, palautimme usein hyvin pitkiä hakusivuja, joissa oli 100–200 tulosta. Emme halunneet katkaista hakutuloksia liian aikaisin, mutta tämä tarkoitti, että se hidasti joitakin laitteita. Tätä varten toteutimme pienen kikan: kiedoimme suurimman osan hakutuloksista HTML-kommentteihin (<code><!-- --></code>) ja kirjoitimme pienen Javascriptin, joka tunnistaa, milloin tuloksen pitäisi tulla näkyviin — jolloin puramme kommentin:"
+msgstr "Jotta saisit tuntumaa siihen, mitä olemme tekemässä, katso viimeaikaista työtämme asiakaspuolen suorituskyvyn parantamiseksi. Koska emme ole vielä toteuttaneet sivutusta, palautimme usein hyvin pitkiä hakusivuja, joissa oli 100–200 tulosta. Emme halunneet katkaista hakutuloksia liian aikaisin, mutta tämä tarkoitti, että se hidasti joitakin laitteita. Tätä varten toteutimme pienen kikan: kiedoimme suurimman osan hakutuloksista HTML-kommentteihin (<code>&lt;!-- --&gt;</code>) ja kirjoitimme pienen Javascriptin, joka tunnistaa, milloin tuloksen pitäisi tulla näkyviin — jolloin puramme kommentin:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM-”virtualisointi” toteutettu 23 rivillä, eikä tarvita hienoja kirjastoja! Tällainen nopea, pragmaattinen koodi syntyy, kun aikaa on rajallisesti ja ratkaistavana on aitoja ongelmia. Meille on kerrottu, että hakumme toimii nyt hyvin myös hitailla laitteilla!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> on muinaisten kirjojen kokoelma. <q>bpb9v</q> selittää: ”1. CADALissa on kaksi rakennusvaihetta: ensimmäinen (yksi miljoona digitoitua kirjaa) vuosilta 2001–2006 ja toinen (1,5 miljoonaa digitoitua kirjaa) vuosilta 2007–2012. Kirjasto, jonka latauslinkki lähetettiin aiemmin käyttäjän ”woz9ts” toimesta, on ensimmäisestä vaiheesta.<br>2. Tämä kirjasto ladattiin ennen vuotta 2016 jonkun ”h”:ksi nimetyn toimesta. Hän hyödynsi joitakin porsaanreikiä lataamiseen. Varhaisin tästä kirjastosta löytämäni linkki on julkaistu huhtikuussa 2015.<br>3. Tässä kirjastossa on yli 600 000 tiedostoa; noin puolet niistä on kirjoja tai lehtiä, ja toinen puoli on artikkeleita. Niitä ei näytä olevan tapaa erottaa id:n perusteella.<br>4. Kuulin, että ”h” jakoi joitakin toisesta vaiheesta ladattuja tiedostoja vuonna 2021, mutta en löytänyt tälle muita tietolähteitä. Lisäksi löysin pilviasemaltani kansion nimeltä <REDACTED>, joka sisältää paljon Duxiu-kirjoja, mutta en tiedä, mistä se on peräisin.”"
+msgstr "<a {cadal_edu}>CADAL</a> on muinaisten kirjojen kokoelma. <q>bpb9v</q> selittää: ”1. CADALissa on kaksi rakennusvaihetta: ensimmäinen (yksi miljoona digitoitua kirjaa) vuosilta 2001–2006 ja toinen (1,5 miljoonaa digitoitua kirjaa) vuosilta 2007–2012. Kirjasto, jonka latauslinkki lähetettiin aiemmin käyttäjän ”woz9ts” toimesta, on ensimmäisestä vaiheesta.<br>2. Tämä kirjasto ladattiin ennen vuotta 2016 jonkun ”h”:ksi nimetyn toimesta. Hän hyödynsi joitakin porsaanreikiä lataamiseen. Varhaisin tästä kirjastosta löytämäni linkki on julkaistu huhtikuussa 2015.<br>3. Tässä kirjastossa on yli 600 000 tiedostoa; noin puolet niistä on kirjoja tai lehtiä, ja toinen puoli on artikkeleita. Niitä ei näytä olevan tapaa erottaa id:n perusteella.<br>4. Kuulin, että ”h” jakoi joitakin toisesta vaiheesta ladattuja tiedostoja vuonna 2021, mutta en löytänyt tälle muita tietolähteitä. Lisäksi löysin pilviasemaltani kansion nimeltä &lt;REDACTED&gt;, joka sisältää paljon Duxiu-kirjoja, mutta en tiedä, mistä se on peräisin.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Vapaaehtoisen ”w” tekemä <a {ptpress_com}>Posts & Telecom Press</a>-sivuston kaappaus."
+msgstr "Vapaaehtoisen ”w” tekemä <a {ptpress_com}>Posts &amp; Telecom Press</a>-sivuston kaappaus."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Jäsenyyksiä jatketaan vastaavasti."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Älä lähetä meille sähköpostia <a {a_request}>pyytääksesi kirjoja</a> tai pieniä (<10k) <a {a_upload}>lähetyksiä</a>."
+msgstr "Älä lähetä meille sähköpostia <a {a_request}>pyytääksesi kirjoja</a> tai pieniä (&lt;10k) <a {a_upload}>lähetyksiä</a>."
 
 msgid "page.donate.please_include"
 msgstr "Kun kysyt tiliä tai lahjoituksia koskevia asioita, liitä mukaan tilisi tunnus, kuvakaappaukset, kuitit ja mahdollisimman paljon tietoa. Tarkistamme sähköpostimme vain 1–2 viikon välein, joten jos nämä tiedot puuttuvat, asian ratkaiseminen viivästyy."
@@ -4459,7 +4459,7 @@ msgstr "Tietojen keräys sivustolta <a {a_href1}>台湾华文电子书库 (Taiwa
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Tietojen keräys sivustolta <a {ptpress_com}>Posts & Telecom Press</a>, vapaaehtoisen “w” toimesta. Vastaa <q>ptpress</q>-metadataa kohdassa <a {a1}><q>Muut metadatan keräykset</q></a>."
+msgstr "Tietojen keräys sivustolta <a {ptpress_com}>Posts &amp; Telecom Press</a>, vapaaehtoisen “w” toimesta. Vastaa <q>ptpress</q>-metadataa kohdassa <a {a1}><q>Muut metadatan keräykset</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4772,7 +4772,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Haluaisimme, että ihmiset perustavat <a {a_mirrors}>peilipalvelimia</a>, ja tuemme tätä taloudellisesti."
 
 msgid "page.about.help.volunteer"
-msgstr "Lisätietoja vapaaehtoisena toimimisesta saat sivultamme <a {a_volunteering}>Vapaaehtoistyö & palkkiot</a>."
+msgstr "Lisätietoja vapaaehtoisena toimimisesta saat sivultamme <a {a_volunteering}>Vapaaehtoistyö &amp; palkkiot</a>."
 
 msgid "page.faq.slow.title"
 msgstr "Miksi hitaat lataukset ovat niin hitaita?"

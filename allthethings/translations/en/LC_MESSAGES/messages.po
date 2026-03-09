@@ -1647,7 +1647,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "We believe that information should be free, and our own code is no exception. We have released all of our code on our privately hosted Gitlab instance: <a {annas_archive}>Anna’s Software</a>. We also use the issue tracker to organize our work. If you want to engage with our development, this is a great place to start."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "To give you a taste of the things we are working on, take our recent work on client-side performance improvements. Since we haven’t implemented pagination yet, we would often return very long search pages, with 100-200 results. We didn’t want to cut off the search results too soon, but this did mean that it would slow down some devices. For this, we implemented a little trick: we wrapped most search results in HTML comments (<code><!-- --></code>), and then wrote a little Javascript that would detect when a result should become visible, at which moment we would unwrap the comment:"
+msgstr "To give you a taste of the things we are working on, take our recent work on client-side performance improvements. Since we haven’t implemented pagination yet, we would often return very long search pages, with 100-200 results. We didn’t want to cut off the search results too soon, but this did mean that it would slow down some devices. For this, we implemented a little trick: we wrapped most search results in HTML comments (<code>&lt;!-- --&gt;</code>), and then wrote a little Javascript that would detect when a result should become visible, at which moment we would unwrap the comment:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM \"virtualization\" implemented in 23 lines, no need for fancy libraries! This is the sort of quick pragmatic code that you end up with when you have limited time, and real problems that need to be solved. It has been reported that our search now works well on slow devices!"
@@ -2253,13 +2253,13 @@ msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Non-fiction books"
 
 msgid "blog.critical-window.priorities.order.code"
-msgstr "Science & engineering software code"
+msgstr "Science &amp; engineering software code"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Measurement data like scientific measurements, economic data, corporate reports"
 
 msgid "blog.critical-window.priorities.order.science-websites"
-msgstr "Science & engineering websites, online discussions"
+msgstr "Science &amp; engineering websites, online discussions"
 
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Non-fiction magazines, newspapers, manuals"
@@ -2490,7 +2490,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> is a collection of ancient books. <q>bpb9v</q> explains: “1. CADAL has two building stages, the first one (one million books digitized) from 2001 to 2006 and the second one(1.5 million books digitized) from 2007 to 2012. The library whose download link were sent by \"woz9ts\" before is from the first stage.<br>2. This library was downloaded before 2016, by someone named \"h\". They exploited some loopholes to download. The earliest link I found about this library was posted in April 2015.<br>3. In this library there are more than 600,000 files, about half of them are books or magazines, the other half is papers. There doesn't seem to be a way to separate them by id.<br>4. I heard that \"h\" shared some files downloaded from the second stage in 2021, but I didn't find any other information source for this. Besides, I found a folder called <REDACTED> in my cloud drive, which contains many Duxiu books, but I don't know where it comes from.”"
+msgstr "<a {cadal_edu}>CADAL</a> is a collection of ancient books. <q>bpb9v</q> explains: “1. CADAL has two building stages, the first one (one million books digitized) from 2001 to 2006 and the second one(1.5 million books digitized) from 2007 to 2012. The library whose download link were sent by \"woz9ts\" before is from the first stage.<br>2. This library was downloaded before 2016, by someone named \"h\". They exploited some loopholes to download. The earliest link I found about this library was posted in April 2015.<br>3. In this library there are more than 600,000 files, about half of them are books or magazines, the other half is papers. There doesn't seem to be a way to separate them by id.<br>4. I heard that \"h\" shared some files downloaded from the second stage in 2021, but I didn't find any other information source for this. Besides, I found a folder called &lt;REDACTED&gt; in my cloud drive, which contains many Duxiu books, but I don't know where it comes from.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2565,7 +2565,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Scrape of <a {ptpress_com}>Posts & Telecom Press</a> by volunteer “w”."
+msgstr "Scrape of <a {ptpress_com}>Posts &amp; Telecom Press</a> by volunteer “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3785,7 +3785,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Memberships will be extended accordingly."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Don’t email us to <a {a_request}>request books</a> or small (<10k) <a {a_upload}>uploads</a>."
+msgstr "Don’t email us to <a {a_request}>request books</a> or small (&lt;10k) <a {a_upload}>uploads</a>."
 
 msgid "page.donate.please_include"
 msgstr "When asking account or donation questions, add your account ID, screenshots, receipts, as much information as possible. We only check our email every 1-2 weeks, so not including this information will delay any resolution."
@@ -4432,7 +4432,7 @@ msgid "page.datasets.upload.source.huawen_library"
 msgstr "Scrape of <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, by volunteer “bl”. Volunteer “bpb9v” notes: “I think the private community in Guoxuedashi scraped this before. I saw a collection on a <a {a_href2}>book seller's site</a>.” Corresponds to <q>huawen_library</q> metadata in <a {a_href3}><q>Other metadata scrapes</q></a>."
 
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape of <a {ptpress_com}>Posts & Telecom Press</a> by volunteer “w”. Corresponds to <q>ptpress</q> metadata in <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Scrape of <a {ptpress_com}>Posts &amp; Telecom Press</a> by volunteer “w”. Corresponds to <q>ptpress</q> metadata in <a {a1}><q>Other metadata scrapes</q></a>."
 
 msgid "page.datasets.upload.source.sciencereading"
 msgstr "Scrape of <a {a_href1}>ScienceReading</a>, by volunteers “qp”, “w”, and “ma”. “qp” explains: “In August 2024, there was an unprecedented vulnerability on the website. We arranged about 30 people to crawl it. Corresponds to <q>sciencereading</q> metadata in <a {a_href2}><q>Other metadata scrapes</q></a>."
@@ -4731,7 +4731,7 @@ msgid "page.faq.help.mirrors"
 msgstr "We would love for people to set up <a {a_mirrors}>mirrors</a>, and we will financially support this."
 
 msgid "page.about.help.volunteer"
-msgstr "For more extensive information on how to volunteer, see our <a {a_volunteering}>Volunteering & Bounties</a> page."
+msgstr "For more extensive information on how to volunteer, see our <a {a_volunteering}>Volunteering &amp; Bounties</a> page."
 
 msgid "page.faq.slow.title"
 msgstr "Why are the slow downloads so slow?"
@@ -5568,7 +5568,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} partial matches"
 
 msgid "page.volunteering.title"
-msgstr "Volunteering & Bounties"
+msgstr "Volunteering &amp; Bounties"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Anna’s Archive relies on volunteers like you. We welcome all commitment levels, and have two main categories of help we’re looking for:"
@@ -5766,7 +5766,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Improve metadata"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Volunteering & Bounties"
+msgstr "Volunteering &amp; Bounties"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Translate ↗"

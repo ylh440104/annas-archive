@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Vi mener, at information bør være fri, og vores egen kode er ingen undtagelse. Vi har udgivet al vores kode på vores privat hostede Gitlab-instans: <a {annas_archive}>Annas Software</a>. Vi bruger også issue trackeren til at organisere vores arbejde. Hvis du vil engagere dig i vores udvikling, er dette et godt sted at starte."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "For at give jer en forsmag på det, vi arbejder på, kan I se vores nylige arbejde med forbedringer af ydeevnen på klientsiden. Da vi endnu ikke har implementeret sideinddeling, returnerede vi ofte meget lange søgesider med 100-200 resultater. Vi ønskede ikke at afkorte søgeresultaterne for tidligt, men det betød, at det kunne gøre nogle enheder langsommere. Derfor implementerede vi et lille trick: Vi pakkede de fleste søgeresultater ind i HTML-kommentarer (<code><!-- --></code>) og skrev derefter en lille Javascript, som registrerede, hvornår et resultat skulle blive synligt — hvorefter vi pakkede kommentaren ud:"
+msgstr "For at give jer en forsmag på det, vi arbejder på, kan I se vores nylige arbejde med forbedringer af ydeevnen på klientsiden. Da vi endnu ikke har implementeret sideinddeling, returnerede vi ofte meget lange søgesider med 100-200 resultater. Vi ønskede ikke at afkorte søgeresultaterne for tidligt, men det betød, at det kunne gøre nogle enheder langsommere. Derfor implementerede vi et lille trick: Vi pakkede de fleste søgeresultater ind i HTML-kommentarer (<code>&lt;!-- --&gt;</code>) og skrev derefter en lille Javascript, som registrerede, hvornår et resultat skulle blive synligt — hvorefter vi pakkede kommentaren ud:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM-”virtualisering” implementeret på 23 linjer, ingen behov for smarte biblioteker! Det er den slags hurtige, pragmatiske kode, man ender med, når man har begrænset tid og reelle problemer, der skal løses. Vi har fået meldinger om, at vores søgning nu fungerer godt på langsomme enheder!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> er en samling af gamle bøger. <q>bpb9v</q> forklarer: “1. CADAL har to opbygningsfaser, den første (en million bøger digitaliseret) fra 2001 til 2006 og den anden (1,5 millioner bøger digitaliseret) fra 2007 til 2012. Biblioteket, hvis downloadlink tidligere blev sendt af ”woz9ts”, er fra den første fase.<br>2. Dette bibliotek blev downloadet før 2016 af en person ved navn ”h”. Vedkommende udnyttede nogle smuthuller til at downloade. Det tidligste link, jeg fandt om dette bibliotek, blev lagt op i april 2015.<br>3. I dette bibliotek er der mere end 600.000 filer; omtrent halvdelen af dem er bøger eller magasiner, den anden halvdel er artikler. Der lader ikke til at være en måde at adskille dem efter id.<br>4. Jeg har hørt, at ”h” delte nogle filer downloadet fra den anden fase i 2021, men jeg fandt ingen andre informationskilder om dette. Desuden fandt jeg en mappe kaldet <REDACTED> i mit cloud-drev, som indeholder mange Duxiu-bøger, men jeg ved ikke, hvor den kommer fra.”"
+msgstr "<a {cadal_edu}>CADAL</a> er en samling af gamle bøger. <q>bpb9v</q> forklarer: “1. CADAL har to opbygningsfaser, den første (en million bøger digitaliseret) fra 2001 til 2006 og den anden (1,5 millioner bøger digitaliseret) fra 2007 til 2012. Biblioteket, hvis downloadlink tidligere blev sendt af ”woz9ts”, er fra den første fase.<br>2. Dette bibliotek blev downloadet før 2016 af en person ved navn ”h”. Vedkommende udnyttede nogle smuthuller til at downloade. Det tidligste link, jeg fandt om dette bibliotek, blev lagt op i april 2015.<br>3. I dette bibliotek er der mere end 600.000 filer; omtrent halvdelen af dem er bøger eller magasiner, den anden halvdel er artikler. Der lader ikke til at være en måde at adskille dem efter id.<br>4. Jeg har hørt, at ”h” delte nogle filer downloadet fra den anden fase i 2021, men jeg fandt ingen andre informationskilder om dette. Desuden fandt jeg en mappe kaldet &lt;REDACTED&gt; i mit cloud-drev, som indeholder mange Duxiu-bøger, men jeg ved ikke, hvor den kommer fra.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Skrab af <a {ptpress_com}>Posts & Telecom Press</a> af frivillig “w”."
+msgstr "Skrab af <a {ptpress_com}>Posts &amp; Telecom Press</a> af frivillig “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Medlemskaber bliver forlænget tilsvarende."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Send os ikke en e-mail for at <a {a_request}>anmode om bøger</a> eller små (<10k) <a {a_upload}>uploads</a>."
+msgstr "Send os ikke en e-mail for at <a {a_request}>anmode om bøger</a> eller små (&lt;10k) <a {a_upload}>uploads</a>."
 
 msgid "page.donate.please_include"
 msgstr "Når du stiller spørgsmål om konto eller donationer, så vedlæg dit konto-id, skærmbilleder, kvitteringer — så mange oplysninger som muligt. Vi tjekker kun vores e-mail hver 1–2 uge, så hvis disse oplysninger mangler, vil det forsinke enhver løsning."
@@ -4458,7 +4458,7 @@ msgstr "Scrape af <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, af 
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape af <a {ptpress_com}>Posts & Telecom Press</a> af frivillig “w”. Svarer til <q>ptpress</q>-metadata i <a {a1}><q>Andre metadata-scrapes</q></a>."
+msgstr "Scrape af <a {ptpress_com}>Posts &amp; Telecom Press</a> af frivillig “w”. Svarer til <q>ptpress</q>-metadata i <a {a1}><q>Andre metadata-scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -5866,7 +5866,7 @@ msgstr "Næste"
 #~ msgstr "Der er dog flere måder at bruge kredit-/debitkort alligevel ved hjælp af vores andre betalingsmetoder:"
 
 #~ msgid "page.md5.box.download.header_slow"
-#~ msgstr "🐢 Langsomme & eksterne downloads"
+#~ msgstr "🐢 Langsomme &amp; eksterne downloads"
 
 #~ msgid "page.md5.box.download.header_generic"
 #~ msgstr "Downloads"

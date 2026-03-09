@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Creemos que la información debe ser libre, y nuestro propio código no es la excepción. Hemos publicado todo nuestro código en nuestra instancia de Gitlab alojada de forma privada: <a {annas_archive}>Software de Anna</a>. También usamos el sistema de incidencias para organizar nuestro trabajo. Si desea participar en nuestro desarrollo, este es un excelente punto de partida."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Para darle una idea de las cosas en las que estamos trabajando, eche un vistazo a nuestro trabajo reciente en mejoras de rendimiento del lado del cliente. Como aún no hemos implementado la paginación, a menudo devolvíamos páginas de búsqueda muy largas, con 100–200 resultados. No queríamos cortar los resultados demasiado pronto, pero esto significaba que algunos dispositivos se ralentizaban. Para ello, implementamos un pequeño truco: envolvimos la mayoría de los resultados de búsqueda en comentarios HTML (<code><!-- --></code>) y luego escribimos un pequeño Javascript que detectaba cuándo un resultado debía hacerse visible; en ese momento, “desenvolvíamos” el comentario:"
+msgstr "Para darle una idea de las cosas en las que estamos trabajando, eche un vistazo a nuestro trabajo reciente en mejoras de rendimiento del lado del cliente. Como aún no hemos implementado la paginación, a menudo devolvíamos páginas de búsqueda muy largas, con 100–200 resultados. No queríamos cortar los resultados demasiado pronto, pero esto significaba que algunos dispositivos se ralentizaban. Para ello, implementamos un pequeño truco: envolvimos la mayoría de los resultados de búsqueda en comentarios HTML (<code>&lt;!-- --&gt;</code>) y luego escribimos un pequeño Javascript que detectaba cuándo un resultado debía hacerse visible; en ese momento, “desenvolvíamos” el comentario:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "¡La \"virtualización\" del DOM implementada en 23 líneas, sin necesidad de bibliotecas sofisticadas! Este es el tipo de código pragmático y rápido que se obtiene cuando se tiene tiempo limitado y problemas reales que necesitan ser resueltos. ¡Se ha informado que nuestra búsqueda ahora funciona bien en dispositivos lentos!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> es una colección de libros antiguos. <q>bpb9v</q> explica: “1. CADAL tiene dos etapas de construcción: la primera (un millón de libros digitalizados) de 2001 a 2006 y la segunda (1,5 millones de libros digitalizados) de 2007 a 2012. La biblioteca cuyo enlace de descarga fue enviado por «woz9ts» anteriormente corresponde a la primera etapa.<br>2. Esta biblioteca se descargó antes de 2016, por alguien llamado «h». Aprovecharon algunas lagunas para descargar. El enlace más antiguo que encontré sobre esta biblioteca se publicó en abril de 2015.<br>3. En esta biblioteca hay más de 600.000 archivos; aproximadamente la mitad son libros o revistas y la otra mitad son artículos. No parece haber una forma de separarlos por id.<br>4. Oí que «h» compartió algunos archivos descargados de la segunda etapa en 2021, pero no encontré ninguna otra fuente de información al respecto. Además, encontré una carpeta llamada <REDACTED> en mi unidad en la nube, que contiene muchos libros de Duxiu, pero no sé de dónde proviene.”"
+msgstr "<a {cadal_edu}>CADAL</a> es una colección de libros antiguos. <q>bpb9v</q> explica: “1. CADAL tiene dos etapas de construcción: la primera (un millón de libros digitalizados) de 2001 a 2006 y la segunda (1,5 millones de libros digitalizados) de 2007 a 2012. La biblioteca cuyo enlace de descarga fue enviado por «woz9ts» anteriormente corresponde a la primera etapa.<br>2. Esta biblioteca se descargó antes de 2016, por alguien llamado «h». Aprovecharon algunas lagunas para descargar. El enlace más antiguo que encontré sobre esta biblioteca se publicó en abril de 2015.<br>3. En esta biblioteca hay más de 600.000 archivos; aproximadamente la mitad son libros o revistas y la otra mitad son artículos. No parece haber una forma de separarlos por id.<br>4. Oí que «h» compartió algunos archivos descargados de la segunda etapa en 2021, pero no encontré ninguna otra fuente de información al respecto. Además, encontré una carpeta llamada &lt;REDACTED&gt; en mi unidad en la nube, que contiene muchos libros de Duxiu, pero no sé de dónde proviene.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Extracción de <a {ptpress_com}>Posts & Telecom Press</a> por el voluntario “w”."
+msgstr "Extracción de <a {ptpress_com}>Posts &amp; Telecom Press</a> por el voluntario “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "lecturacientífica"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Las membresías se extenderán en consecuencia."
 
 msgid "layout.index.footer.dont_email"
-msgstr "No nos envíe correos electrónicos para <a {a_request}>solicitar libros</a> o <a {a_upload}>cargas</a> pequeñas (<10k)."
+msgstr "No nos envíe correos electrónicos para <a {a_request}>solicitar libros</a> o <a {a_upload}>cargas</a> pequeñas (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Al hacer preguntas sobre la cuenta o donaciones, incluya su ID de cuenta, capturas de pantalla, recibos y toda la información posible. Solo revisamos nuestro correo electrónico cada 1-2 semanas, por lo que no incluir esta información retrasará cualquier resolución."
@@ -4458,7 +4458,7 @@ msgstr "Rastreo de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, po
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Rastreo de <a {ptpress_com}>Posts & Telecom Press</a> por el voluntario “w”. Corresponde a la metadata <q>ptpress</q> en <a {a1}><q>Otros rastreos de metadata</q></a>."
+msgstr "Rastreo de <a {ptpress_com}>Posts &amp; Telecom Press</a> por el voluntario “w”. Corresponde a la metadata <q>ptpress</q> en <a {a1}><q>Otros rastreos de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Creiem que la informació ha de ser lliure, i el nostre propi codi no n’és cap excepció. Hem publicat tot el nostre codi a la nostra instància de Gitlab allotjada de manera privada: <a {annas_archive}>Programari d’Anna’s Archive</a>. També fem servir el gestor d’incidències per organitzar la feina. Si voleu participar en el nostre desenvolupament, aquest és un lloc excel·lent per començar."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Perquè us en feu una idea del que estem fent, mireu el nostre treball recent sobre millores de rendiment al costat del client. Com que encara no hem implementat la paginació, sovint retornàvem pàgines de cerca molt llargues, amb 100–200 resultats. No volíem retallar els resultats de cerca massa aviat, però això feia que alguns dispositius s’alentissin. Per a això, vam implementar un petit truc: vam encapsular la majoria dels resultats de cerca dins de comentaris HTML (<code><!-- --></code>) i, després, vam escriure un petit Javascript que detectaria quan un resultat havia de fer-se visible; en aquell moment, desfèiem el comentari:"
+msgstr "Perquè us en feu una idea del que estem fent, mireu el nostre treball recent sobre millores de rendiment al costat del client. Com que encara no hem implementat la paginació, sovint retornàvem pàgines de cerca molt llargues, amb 100–200 resultats. No volíem retallar els resultats de cerca massa aviat, però això feia que alguns dispositius s’alentissin. Per a això, vam implementar un petit truc: vam encapsular la majoria dels resultats de cerca dins de comentaris HTML (<code>&lt;!-- --&gt;</code>) i, després, vam escriure un petit Javascript que detectaria quan un resultat havia de fer-se visible; en aquell moment, desfèiem el comentari:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualització” del DOM implementada en 23 línies, sense necessitat de biblioteques sofisticades! Aquest és el tipus de codi ràpid i pragmàtic amb què acabes quan tens poc temps i problemes reals que cal resoldre. S’ha informat que ara la nostra cerca funciona bé en dispositius lents!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> és una col·lecció de llibres antics. <q>bpb9v</q> explica: «1. CADAL té dues fases de construcció: la primera (un milió de llibres digitalitzats) del 2001 al 2006 i la segona (1,5 milions de llibres digitalitzats) del 2007 al 2012. La biblioteca l’enllaç de descàrrega de la qual va ser enviat anteriorment per “woz9ts” és de la primera fase.<br>2. Aquesta biblioteca es va descarregar abans del 2016, per algú anomenat “h”. Van aprofitar alguns buits de seguretat per descarregar-la. El primer enllaç que he trobat sobre aquesta biblioteca es va publicar l’abril del 2015.<br>3. En aquesta biblioteca hi ha més de 600.000 fitxers; aproximadament la meitat són llibres o revistes, i l’altra meitat són papers. No sembla que hi hagi cap manera de separar-los per ID.<br>4. He sentit que “h” va compartir alguns fitxers descarregats de la segona fase el 2021, però no he trobat cap altra font d’informació sobre això. A més, he trobat una carpeta anomenada <REDACTED> al meu drive al núvol, que conté molts llibres de Duxiu, però no sé d’on prové.»"
+msgstr "<a {cadal_edu}>CADAL</a> és una col·lecció de llibres antics. <q>bpb9v</q> explica: «1. CADAL té dues fases de construcció: la primera (un milió de llibres digitalitzats) del 2001 al 2006 i la segona (1,5 milions de llibres digitalitzats) del 2007 al 2012. La biblioteca l’enllaç de descàrrega de la qual va ser enviat anteriorment per “woz9ts” és de la primera fase.<br>2. Aquesta biblioteca es va descarregar abans del 2016, per algú anomenat “h”. Van aprofitar alguns buits de seguretat per descarregar-la. El primer enllaç que he trobat sobre aquesta biblioteca es va publicar l’abril del 2015.<br>3. En aquesta biblioteca hi ha més de 600.000 fitxers; aproximadament la meitat són llibres o revistes, i l’altra meitat són papers. No sembla que hi hagi cap manera de separar-los per ID.<br>4. He sentit que “h” va compartir alguns fitxers descarregats de la segona fase el 2021, però no he trobat cap altra font d’informació sobre això. A més, he trobat una carpeta anomenada &lt;REDACTED&gt; al meu drive al núvol, que conté molts llibres de Duxiu, però no sé d’on prové.»"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Extracció de <a {ptpress_com}>Posts & Telecom Press</a> feta pel voluntari “w”."
+msgstr "Extracció de <a {ptpress_com}>Posts &amp; Telecom Press</a> feta pel voluntari “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Les subscripcions s’ampliaran en conseqüència."
 
 msgid "layout.index.footer.dont_email"
-msgstr "No ens envieu correus electrònics per <a {a_request}>sol·licitar llibres</a> ni per a <a {a_upload}>pujades</a> petites (<10k)."
+msgstr "No ens envieu correus electrònics per <a {a_request}>sol·licitar llibres</a> ni per a <a {a_upload}>pujades</a> petites (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Quan feu preguntes sobre el compte o els donatius, afegiu l'ID de compte, captures de pantalla, rebuts, tanta informació com sigui possible. Només revisem el nostre correu electrònic cada 1-2 setmanes, així que no incloure aquesta informació retardarà qualsevol resolució."
@@ -4458,7 +4458,7 @@ msgstr "Raspada de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, pe
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Raspada de <a {ptpress_com}>Posts & Telecom Press</a> per part del voluntari “w”. Correspon a la metadata <q>ptpress</q> a <a {a1}><q>Altres raspades de metadata</q></a>."
+msgstr "Raspada de <a {ptpress_com}>Posts &amp; Telecom Press</a> per part del voluntari “w”. Correspon a la metadata <q>ptpress</q> a <a {a1}><q>Altres raspades de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

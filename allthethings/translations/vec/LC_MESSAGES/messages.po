@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Nualtri credemo che l’informassion la debia èsar libera, e el nostro code no fa ecsezion. Gavemo publicà tuto el nostro code inte na nostra instansa Gitlab, ospità in privà: <a {annas_archive}>Software de l’Archivo de Anna</a>. Doparemo anca el tracker de issue par organizar el nostro lavoro. Se voé partecipar al nostro svilupo, sto posto el xe un bon inisio."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Par darve n’idea de le robe su cui sememo drio lavorar, vardé el nostro lavoro recente sui miglioramenti de prestassion dal lato client. Visto che no gavemo ancora implementà la paginassion, spesso restituivimo pagine de serca lunghissime, co 100–200 risultati. No volevimo taiar via i risultati massa presto, ma sto vol dir anca che su certi dispositivi el se ralentava. Par sto motivo gavemo implementà un picenin truco: gavemo invelopà la maggior parte dei risultati de serca in comenti HTML (<code><!-- --></code>), e dopo gavemo scrito un picolo Javascript che el rileva cando un risultato el gà da vegnir visìbiłe, e in quel momento el tira fora el contenuto dal comento:"
+msgstr "Par darve n’idea de le robe su cui sememo drio lavorar, vardé el nostro lavoro recente sui miglioramenti de prestassion dal lato client. Visto che no gavemo ancora implementà la paginassion, spesso restituivimo pagine de serca lunghissime, co 100–200 risultati. No volevimo taiar via i risultati massa presto, ma sto vol dir anca che su certi dispositivi el se ralentava. Par sto motivo gavemo implementà un picenin truco: gavemo invelopà la maggior parte dei risultati de serca in comenti HTML (<code>&lt;!-- --&gt;</code>), e dopo gavemo scrito un picolo Javascript che el rileva cando un risultato el gà da vegnir visìbiłe, e in quel momento el tira fora el contenuto dal comento:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualizassion” del DOM implementà in 23 righe, sensa bisogno de librarìe sofisticàe! Sto qua xe el tipo de code svelto e pragmatico che te finissi par far quando te ghè poco tempo e problemi veri da risòlvar. I ne gà riferìo che adesso la nostra serca la va ben anca su dispositivi lenti!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> xe na colezion de libri antighi. <q>bpb9v</q> el spiega: “1. CADAL el ga do fasi de costruzion, ła prima (un milion de libri digitalizài) dal 2001 al 2006 e ła seconda (1,5 milion de libri digitalizài) dal 2007 al 2012. Ła biblioteca de cui el link de download el jera stà mandà da “woz9ts” prima, ła xe de ła prima fase.<br>2. Sta biblioteca xe stà descargà prima del 2016, da uno ciamà “h”. El ga sfrutà calche falda par poder descargar. El primo link che go trovà su sta biblioteca el jera postà in Avril 2015.<br>3. In sta biblioteca ghe xe più de 600.000 file, sù par zò metà i xe libri o riviste, l’altra metà xe articoli. No par che ghe sia na maniera de separarli par id.<br>4. Go sentìo che “h” el ga condivìo in 2021 calche file descargà da ła seconda fase, ma no go trovà altre fonti d’informazion. In più, go trovà na cartèla ciamà <REDACTED> inte’l me cloud drive, che ła contien tanti libri de Duxiu, ma no so da ’ndo che ła vegna.”"
+msgstr "<a {cadal_edu}>CADAL</a> xe na colezion de libri antighi. <q>bpb9v</q> el spiega: “1. CADAL el ga do fasi de costruzion, ła prima (un milion de libri digitalizài) dal 2001 al 2006 e ła seconda (1,5 milion de libri digitalizài) dal 2007 al 2012. Ła biblioteca de cui el link de download el jera stà mandà da “woz9ts” prima, ła xe de ła prima fase.<br>2. Sta biblioteca xe stà descargà prima del 2016, da uno ciamà “h”. El ga sfrutà calche falda par poder descargar. El primo link che go trovà su sta biblioteca el jera postà in Avril 2015.<br>3. In sta biblioteca ghe xe più de 600.000 file, sù par zò metà i xe libri o riviste, l’altra metà xe articoli. No par che ghe sia na maniera de separarli par id.<br>4. Go sentìo che “h” el ga condivìo in 2021 calche file descargà da ła seconda fase, ma no go trovà altre fonti d’informazion. In più, go trovà na cartèla ciamà &lt;REDACTED&gt; inte’l me cloud drive, che ła contien tanti libri de Duxiu, ma no so da ’ndo che ła vegna.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Racolta dati de <a {ptpress_com}>Posts & Telecom Press</a> da parte del volontario “w”."
+msgstr "Racolta dati de <a {ptpress_com}>Posts &amp; Telecom Press</a> da parte del volontario “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Le iscrission i sarà prołungà de conseguensa."
 
 msgid "layout.index.footer.dont_email"
-msgstr "No ne mandar email par <a {a_request}>domandar libri</a> o par <a {a_upload}>caregamenti</a> picoli (<10k)."
+msgstr "No ne mandar email par <a {a_request}>domandar libri</a> o par <a {a_upload}>caregamenti</a> picoli (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Co te domandi sorento l’account o le donassion, zonta el to ID account, screenshot, ricevude, e quanta più informassion che te pol. Controlémo la posta solo ogni 1–2 setimane, cussì, se no te meti ste informassion, ogni solussion la vegnirà retardada."
@@ -4458,7 +4458,7 @@ msgstr "Racolta tramite scraping de <a {a_href1}>台湾华文电子书库 (Taiwa
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Racolta tramite scraping de <a {ptpress_com}>Posts & Telecom Press</a> da el volontario “w”. El corisponde a metadata <q>ptpress</q> in <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Racolta tramite scraping de <a {ptpress_com}>Posts &amp; Telecom Press</a> da el volontario “w”. El corisponde a metadata <q>ptpress</q> in <a {a1}><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Veríme, že informácie majú byť slobodné, a náš vlastný kód nie je výnimkou. Celý náš kód sme zverejnili na našej súkromne hostovanej inštancii Gitlabu: <a {annas_archive}>Annin softvér</a>. Na organizovanie práce používame aj systém hlásenia problémov (issue tracker). Ak sa chcete zapojiť do vývoja, toto je skvelé miesto, kde začať."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Aby ste mali predstavu, na čom pracujeme, pozrite si našu nedávnu prácu na zlepšeniach výkonu na strane klienta. Keďže sme ešte nezaviedli stránkovanie, často sme vracali veľmi dlhé stránky s vyhľadávaním so 100–200 výsledkami. Nechceli sme výsledky vyhľadávania skracovať príliš skoro, no znamenalo to, že to spomaľovalo niektoré zariadenia. Preto sme implementovali malý trik: väčšinu výsledkov vyhľadávania sme zabalili do HTML komentárov (<code><!-- --></code>) a potom sme napísali krátky Javascript, ktorý rozpozná, kedy sa má výsledok stať viditeľným — vtedy komentár „rozbalíme“:"
+msgstr "Aby ste mali predstavu, na čom pracujeme, pozrite si našu nedávnu prácu na zlepšeniach výkonu na strane klienta. Keďže sme ešte nezaviedli stránkovanie, často sme vracali veľmi dlhé stránky s vyhľadávaním so 100–200 výsledkami. Nechceli sme výsledky vyhľadávania skracovať príliš skoro, no znamenalo to, že to spomaľovalo niektoré zariadenia. Preto sme implementovali malý trik: väčšinu výsledkov vyhľadávania sme zabalili do HTML komentárov (<code>&lt;!-- --&gt;</code>) a potom sme napísali krátky Javascript, ktorý rozpozná, kedy sa má výsledok stať viditeľným — vtedy komentár „rozbalíme“:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "„Virtualizácia“ DOM implementovaná v 23 riadkoch, bez potreby zložitých knižníc! Toto je typ rýchleho pragmatického kódu, ku ktorému sa dopracujete, keď máte málo času a reálne problémy, ktoré treba vyriešiť. Bolo nám hlásené, že naše vyhľadávanie teraz funguje dobre aj na pomalých zariadeniach!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> je kolekcia starých kníh. <q>bpb9v</q> vysvetľuje: „1. CADAL má dve fázy budovania, prvú (jeden milión digitalizovaných kníh) od roku 2001 do 2006 a druhú (1,5 milióna digitalizovaných kníh) od roku 2007 do 2012. Knižnica, ktorej odkaz na stiahnutie predtým poslal „woz9ts“, je z prvej fázy.<br>2. Táto knižnica bola stiahnutá ešte pred rokom 2016 niekým menom „h“. Využili niektoré medzery na stiahnutie. Najstarší odkaz, ktorý som našiel o tejto knižnici, bol zverejnený v apríli 2015.<br>3. V tejto knižnici je viac než 600 000 súborov, približne polovica sú knihy alebo časopisy, druhá polovica sú články. Nezdá sa, že by existoval spôsob, ako ich oddeliť podľa id.<br>4. Počul som, že „h“ v roku 2021 zdieľal niektoré súbory stiahnuté z druhej fázy, ale nenašiel som k tomu žiadny iný zdroj informácií. Okrem toho som na svojom cloudovom úložisku našiel priečinok s názvom <REDACTED>, ktorý obsahuje množstvo kníh z Duxiu, no neviem, odkiaľ pochádza.“"
+msgstr "<a {cadal_edu}>CADAL</a> je kolekcia starých kníh. <q>bpb9v</q> vysvetľuje: „1. CADAL má dve fázy budovania, prvú (jeden milión digitalizovaných kníh) od roku 2001 do 2006 a druhú (1,5 milióna digitalizovaných kníh) od roku 2007 do 2012. Knižnica, ktorej odkaz na stiahnutie predtým poslal „woz9ts“, je z prvej fázy.<br>2. Táto knižnica bola stiahnutá ešte pred rokom 2016 niekým menom „h“. Využili niektoré medzery na stiahnutie. Najstarší odkaz, ktorý som našiel o tejto knižnici, bol zverejnený v apríli 2015.<br>3. V tejto knižnici je viac než 600 000 súborov, približne polovica sú knihy alebo časopisy, druhá polovica sú články. Nezdá sa, že by existoval spôsob, ako ich oddeliť podľa id.<br>4. Počul som, že „h“ v roku 2021 zdieľal niektoré súbory stiahnuté z druhej fázy, ale nenašiel som k tomu žiadny iný zdroj informácií. Okrem toho som na svojom cloudovom úložisku našiel priečinok s názvom &lt;REDACTED&gt;, ktorý obsahuje množstvo kníh z Duxiu, no neviem, odkiaľ pochádza.“"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Získané zo <a {ptpress_com}>Posts & Telecom Press</a> dobrovoľníkom „w“."
+msgstr "Získané zo <a {ptpress_com}>Posts &amp; Telecom Press</a> dobrovoľníkom „w“."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3801,7 +3801,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Členstvá budú primerane predĺžené."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nepíšte nám e-mailom kvôli <a {a_request}>žiadostiam o knihy</a> ani kvôli malým (<10k) <a {a_upload}>nahrávaniam</a>."
+msgstr "Nepíšte nám e-mailom kvôli <a {a_request}>žiadostiam o knihy</a> ani kvôli malým (&lt;10k) <a {a_upload}>nahrávaniam</a>."
 
 msgid "page.donate.please_include"
 msgstr "Pri otázkach k účtu alebo darom priložte svoje ID účtu, snímky obrazovky, potvrdenia a čo najviac informácií. E-mail kontrolujeme iba každých 1–2 týždne, takže ak tieto informácie neuvediete, riešenie sa oneskorí."
@@ -4460,7 +4460,7 @@ msgstr "Scrape z <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, od d
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape z <a {ptpress_com}>Posts & Telecom Press</a> od dobrovoľníka „w“. Zodpovedá metadátam <q>ptpress</q> v <a {a1}><q>Iné scrapované metadata</q></a>."
+msgstr "Scrape z <a {ptpress_com}>Posts &amp; Telecom Press</a> od dobrovoľníka „w“. Zodpovedá metadátam <q>ptpress</q> v <a {a1}><q>Iné scrapované metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

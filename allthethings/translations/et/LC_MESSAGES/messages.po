@@ -2176,7 +2176,7 @@ msgstr "Usume, et teave peaks olema vaba, ja meie enda kood ei ole erand. Oleme 
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Et anda teile aimu asjadest, millega tegeleme, võtke meie hiljutine töö kliendipoolsete jõudluse paranduste kallal. Kuna me pole veel lehekülgede jagamist rakendanud, tagastame sageli väga pikki otsingulehti, 100-200 tulemust. Me ei tahtnud otsingutulemusi liiga vara katkestada, kuid see tähendas, et see aeglustas mõningaid seadmeid. Selleks rakendasime väikese nipi: pakkisime enamiku otsingutulemustest HTML kommentaaridesse (<code><!-- --></code>), ja siis kirjutasime väikese Javascripti, mis tuvastab, millal tulemus peaks nähtavaks muutuma, sel hetkel eemaldame kommentaari:"
+msgstr "Et anda teile aimu asjadest, millega tegeleme, võtke meie hiljutine töö kliendipoolsete jõudluse paranduste kallal. Kuna me pole veel lehekülgede jagamist rakendanud, tagastame sageli väga pikki otsingulehti, 100-200 tulemust. Me ei tahtnud otsingutulemusi liiga vara katkestada, kuid see tähendas, et see aeglustas mõningaid seadmeid. Selleks rakendasime väikese nipi: pakkisime enamiku otsingutulemustest HTML kommentaaridesse (<code>&lt;!-- --&gt;</code>), ja siis kirjutasime väikese Javascripti, mis tuvastab, millal tulemus peaks nähtavaks muutuma, sel hetkel eemaldame kommentaari:"
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text3"
@@ -3300,7 +3300,7 @@ msgstr "cadal"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> on vanaajastu raamatute kogu. <q>bpb9v</q> selgitab: “1. CADALil on kaks ehitusetappi: esimeses etapis (miljon digitaliseeritud raamatut) aastatel 2001 kuni 2006 ja teine etapp (1,5 miljonit digitaliseeritud raamatut) aastatel 2007 kuni 2012. Raamatukogu, mille allalaadimise link saadeti varem \"woz9ts\" poolt, on esimesest etapist.<br>2. See raamatukogu allalaaditi enne 2016. aastat, kellegi pealt nimetusega \"h\". Nad kasutasid mõningaid lünki allalaadimiseks. Varaseim link, mille leidsin selle raamatukogu kohta, postitati aprillis 2015.<br>3. Selles raamatukogus on üle 600 000 faili, umbes pooled neist on raamatud või ajakirjad, ülejäänud on teadustööde referaadid. ID järgi eristamiseks ei näi olevat võimalust.<br>4. Kuulsin, et \"h\" jagas 2021. aastal mõningaid faile, mis olid allalaaditud teisest etapist, kuid ma ei leidnud selle kohta ühtki muud teabeallikat. Lisaks leidsin oma pilveketast kausta nimega <REDACTED>, mis sisaldab palju Duxiu raamatuid, kuid ma ei tea, kust need pärit on.”"
+msgstr "<a {cadal_edu}>CADAL</a> on vanaajastu raamatute kogu. <q>bpb9v</q> selgitab: “1. CADALil on kaks ehitusetappi: esimeses etapis (miljon digitaliseeritud raamatut) aastatel 2001 kuni 2006 ja teine etapp (1,5 miljonit digitaliseeritud raamatut) aastatel 2007 kuni 2012. Raamatukogu, mille allalaadimise link saadeti varem \"woz9ts\" poolt, on esimesest etapist.<br>2. See raamatukogu allalaaditi enne 2016. aastat, kellegi pealt nimetusega \"h\". Nad kasutasid mõningaid lünki allalaadimiseks. Varaseim link, mille leidsin selle raamatukogu kohta, postitati aprillis 2015.<br>3. Selles raamatukogus on üle 600 000 faili, umbes pooled neist on raamatud või ajakirjad, ülejäänud on teadustööde referaadid. ID järgi eristamiseks ei näi olevat võimalust.<br>4. Kuulsin, et \"h\" jagas 2021. aastal mõningaid faile, mis olid allalaaditud teisest etapist, kuid ma ei leidnud selle kohta ühtki muud teabeallikat. Lisaks leidsin oma pilveketast kausta nimega &lt;REDACTED&gt;, mis sisaldab palju Duxiu raamatuid, kuid ma ei tea, kust need pärit on.”"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header3"
@@ -3400,7 +3400,7 @@ msgstr "ptpress"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "<a {ptpress_com}>Posts & Telecom Press</a> kraapimine vabatahtliku “w” poolt."
+msgstr "<a {ptpress_com}>Posts &amp; Telecom Press</a> kraapimine vabatahtliku “w” poolt."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header14"
@@ -5022,7 +5022,7 @@ msgstr "Liikmesusi pikendatakse vastavalt."
 
 #, fuzzy
 msgid "layout.index.footer.dont_email"
-msgstr "Ärge saatke meile e-kirju <a {a_request}>raamatute taotlemiseks</a><br>või väikeste (<10k) <a {a_upload}>üleslaadimiste</a> jaoks."
+msgstr "Ärge saatke meile e-kirju <a {a_request}>raamatute taotlemiseks</a><br>või väikeste (&lt;10k) <a {a_upload}>üleslaadimiste</a> jaoks."
 
 #, fuzzy
 msgid "page.donate.please_include"
@@ -5884,7 +5884,7 @@ msgstr "<a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a> andmete kraapi
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "<a {ptpress_com}>Posts & Telecom Press</a> andmete kraapimine vabatahtliku “w” poolt. Vastab <q>ptpress</q> metadatele rubriigis <a {a1}><q>Muud metadata kraapimised</q></a>."
+msgstr "<a {ptpress_com}>Posts &amp; Telecom Press</a> andmete kraapimine vabatahtliku “w” poolt. Vastab <q>ptpress</q> metadatele rubriigis <a {a1}><q>Muud metadata kraapimised</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Věříme, že informace by měly být svobodné, a náš vlastní kód není výjimkou. Veškerý náš kód jsme zveřejnili na naší soukromě hostované instanci Gitlabu: <a {annas_archive}>Software Annina archivu</a>. K organizaci práce také používáme systém pro sledování problémů. Pokud se chcete zapojit do našeho vývoje, je to skvělé místo, kde začít."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Abychom vám přiblížili, na čem pracujeme, podívejte se na naši nedávnou práci na zlepšení výkonu na straně klienta. Protože jsme ještě nezavedli stránkování, často jsme vraceli velmi dlouhé stránky s výsledky vyhledávání, se 100–200 výsledky. Nechtěli jsme výsledky vyhledávání utnout příliš brzy, ale to znamenalo, že se některá zařízení zpomalovala. Proto jsme implementovali malý trik: většinu výsledků vyhledávání jsme zabalili do HTML komentářů (<code><!-- --></code>) a pak jsme napsali krátký Javascript, který rozpozná, kdy se má výsledek stát viditelným — v tu chvíli komentář „rozbalíme“:"
+msgstr "Abychom vám přiblížili, na čem pracujeme, podívejte se na naši nedávnou práci na zlepšení výkonu na straně klienta. Protože jsme ještě nezavedli stránkování, často jsme vraceli velmi dlouhé stránky s výsledky vyhledávání, se 100–200 výsledky. Nechtěli jsme výsledky vyhledávání utnout příliš brzy, ale to znamenalo, že se některá zařízení zpomalovala. Proto jsme implementovali malý trik: většinu výsledků vyhledávání jsme zabalili do HTML komentářů (<code>&lt;!-- --&gt;</code>) a pak jsme napsali krátký Javascript, který rozpozná, kdy se má výsledek stát viditelným — v tu chvíli komentář „rozbalíme“:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "„Virtualizace“ DOM implementovaná ve 23 řádcích, bez potřeby fancy knihoven! Přesně takový rychlý pragmatický kód vznikne, když máte málo času a skutečné problémy, které je třeba vyřešit. Podle hlášení nyní naše vyhledávání funguje dobře i na pomalých zařízeních!"
@@ -2504,7 +2504,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> je sbírka starověkých knih. <q>bpb9v</q> vysvětluje: „1. CADAL má dvě fáze budování, první (digitalizováno jeden milion knih) v letech 2001 až 2006 a druhou (digitalizováno 1,5 milionu knih) v letech 2007 až 2012. Knihovna, jejíž odkaz ke stažení byl dříve poslán uživatelem ‚woz9ts‘, pochází z první fáze.<br>2. Tato knihovna byla stažena před rokem 2016 někým jménem ‚h‘. Využili některé mezery k stažení. Nejstarší odkaz, který jsem o této knihovně našel, byl zveřejněn v dubnu 2015.<br>3. V této knihovně je více než 600 000 souborů; asi polovina z nich jsou knihy nebo časopisy, druhá polovina jsou články. Nezdá se, že by existoval způsob, jak je oddělit podle id.<br>4. Slyšel jsem, že ‚h‘ sdílel v roce 2021 některé soubory stažené z druhé fáze, ale nenašel jsem k tomu žádný další zdroj informací. Kromě toho jsem na svém cloudovém disku našel složku s názvem <REDACTED>, která obsahuje mnoho knih z Duxiu, ale nevím, odkud pochází.“"
+msgstr "<a {cadal_edu}>CADAL</a> je sbírka starověkých knih. <q>bpb9v</q> vysvětluje: „1. CADAL má dvě fáze budování, první (digitalizováno jeden milion knih) v letech 2001 až 2006 a druhou (digitalizováno 1,5 milionu knih) v letech 2007 až 2012. Knihovna, jejíž odkaz ke stažení byl dříve poslán uživatelem ‚woz9ts‘, pochází z první fáze.<br>2. Tato knihovna byla stažena před rokem 2016 někým jménem ‚h‘. Využili některé mezery k stažení. Nejstarší odkaz, který jsem o této knihovně našel, byl zveřejněn v dubnu 2015.<br>3. V této knihovně je více než 600 000 souborů; asi polovina z nich jsou knihy nebo časopisy, druhá polovina jsou články. Nezdá se, že by existoval způsob, jak je oddělit podle id.<br>4. Slyšel jsem, že ‚h‘ sdílel v roce 2021 některé soubory stažené z druhé fáze, ale nenašel jsem k tomu žádný další zdroj informací. Kromě toho jsem na svém cloudovém disku našel složku s názvem &lt;REDACTED&gt;, která obsahuje mnoho knih z Duxiu, ale nevím, odkud pochází.“"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2579,7 +2579,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Scraping z <a {ptpress_com}>Posts & Telecom Press</a> od dobrovolníka „w“."
+msgstr "Scraping z <a {ptpress_com}>Posts &amp; Telecom Press</a> od dobrovolníka „w“."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3802,7 +3802,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Členství budou odpovídajícím způsobem prodloužena."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Neposílejte nám e‑maily s <a {a_request}>žádostmi o knihy</a> ani s malými (<10k) <a {a_upload}>nahrávkami</a>."
+msgstr "Neposílejte nám e‑maily s <a {a_request}>žádostmi o knihy</a> ani s malými (&lt;10k) <a {a_upload}>nahrávkami</a>."
 
 msgid "page.donate.please_include"
 msgstr "K dotazům týkajícím se účtu nebo darů přidejte ID účtu, snímky obrazovky, účtenky a co nejvíce informací. E-mail kontrolujeme pouze jednou za 1-2 týdny a neuvedení těchto informací zdrží případné řešení."
@@ -4461,7 +4461,7 @@ msgstr "Scrape webu <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, o
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape webu <a {ptpress_com}>Posts & Telecom Press</a> od dobrovolníka „w“. Odpovídá metadatům <q>ptpress</q> v <a {a1}><q>Další scrapovaná metadata</q></a>."
+msgstr "Scrape webu <a {ptpress_com}>Posts &amp; Telecom Press</a> od dobrovolníka „w“. Odpovídá metadatům <q>ptpress</q> v <a {a1}><q>Další scrapovaná metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -6172,7 +6172,7 @@ msgstr "Další"
 #~ msgstr "Existuje však několik dalších způsobů, jak kreditní/debetní karty používat, viz následující platební metody:"
 
 #~ msgid "page.md5.box.download.header_slow"
-#~ msgstr "🐢 Pomalé & externí stahování"
+#~ msgstr "🐢 Pomalé &amp; externí stahování"
 
 #~ msgid "page.md5.box.download.header_generic"
 #~ msgstr "Stáhnout"

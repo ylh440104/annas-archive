@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Kami percaya bahwa informasi seharusnya bebas, dan kode kami sendiri tidak terkecuali. Kami telah merilis seluruh kode kami di instance Gitlab yang kami host sendiri: <a {annas_archive}>Perangkat Lunak Anna</a>. Kami juga menggunakan pelacak isu untuk mengorganisasi pekerjaan kami. Jika Anda ingin terlibat dengan pengembangan kami, ini adalah tempat yang tepat untuk memulai."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Untuk memberi Anda gambaran tentang hal-hal yang sedang kami kerjakan, lihat pekerjaan terbaru kami terkait peningkatan performa sisi-klien. Karena kami belum mengimplementasikan pagination, kami sering mengembalikan halaman pencarian yang sangat panjang, dengan 100–200 hasil. Kami tidak ingin memotong hasil pencarian terlalu cepat, tetapi ini berarti beberapa perangkat menjadi lambat. Untuk itu, kami menerapkan trik kecil: kami membungkus sebagian besar hasil pencarian dalam komentar HTML (<code><!-- --></code>), lalu menulis Javascript kecil yang akan mendeteksi kapan sebuah hasil perlu menjadi terlihat, dan pada saat itu kami membuka bungkus komentarnya:"
+msgstr "Untuk memberi Anda gambaran tentang hal-hal yang sedang kami kerjakan, lihat pekerjaan terbaru kami terkait peningkatan performa sisi-klien. Karena kami belum mengimplementasikan pagination, kami sering mengembalikan halaman pencarian yang sangat panjang, dengan 100–200 hasil. Kami tidak ingin memotong hasil pencarian terlalu cepat, tetapi ini berarti beberapa perangkat menjadi lambat. Untuk itu, kami menerapkan trik kecil: kami membungkus sebagian besar hasil pencarian dalam komentar HTML (<code>&lt;!-- --&gt;</code>), lalu menulis Javascript kecil yang akan mendeteksi kapan sebuah hasil perlu menjadi terlihat, dan pada saat itu kami membuka bungkus komentarnya:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualisasi” DOM diimplementasikan dalam 23 baris, tanpa perlu pustaka yang mewah! Ini adalah jenis kode pragmatis yang cepat yang biasanya Anda hasilkan ketika waktu terbatas, dan ada masalah nyata yang harus diselesaikan. Dilaporkan bahwa pencarian kami sekarang bekerja dengan baik pada perangkat yang lambat!"
@@ -2266,13 +2266,13 @@ msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Buku nonfiksi"
 
 msgid "blog.critical-window.priorities.order.code"
-msgstr "Kode perangkat lunak sains & rekayasa"
+msgstr "Kode perangkat lunak sains &amp; rekayasa"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Data pengukuran seperti pengukuran ilmiah, data ekonomi, laporan perusahaan"
 
 msgid "blog.critical-window.priorities.order.science-websites"
-msgstr "Situs web sains & rekayasa, diskusi daring"
+msgstr "Situs web sains &amp; rekayasa, diskusi daring"
 
 msgid "blog.critical-window.priorities.order.nonfiction-other"
 msgstr "Majalah nonfiksi, surat kabar, manual"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> adalah koleksi buku-buku kuno. <q>bpb9v</q> menjelaskan: “1. CADAL memiliki dua tahap pembangunan, yang pertama (satu juta buku didigitalkan) dari 2001 hingga 2006 dan yang kedua (1,5 juta buku didigitalkan) dari 2007 hingga 2012. Pustaka yang tautan unduhnya sebelumnya dikirim oleh \"woz9ts\" berasal dari tahap pertama.<br>2. Pustaka ini diunduh sebelum 2016, oleh seseorang bernama \"h\". Mereka memanfaatkan beberapa celah untuk mengunduh. Tautan paling awal yang saya temukan tentang pustaka ini diposting pada April 2015.<br>3. Dalam pustaka ini ada lebih dari 600.000 berkas, sekitar setengahnya adalah buku atau majalah, setengah lainnya adalah makalah. Tampaknya tidak ada cara untuk memisahkannya berdasarkan id.<br>4. Saya mendengar bahwa \"h\" membagikan beberapa berkas yang diunduh dari tahap kedua pada 2021, tetapi saya tidak menemukan sumber informasi lain mengenai hal ini. Selain itu, saya menemukan sebuah folder bernama <REDACTED> di cloud drive saya, yang berisi banyak buku Duxiu, tetapi saya tidak tahu dari mana asalnya.”"
+msgstr "<a {cadal_edu}>CADAL</a> adalah koleksi buku-buku kuno. <q>bpb9v</q> menjelaskan: “1. CADAL memiliki dua tahap pembangunan, yang pertama (satu juta buku didigitalkan) dari 2001 hingga 2006 dan yang kedua (1,5 juta buku didigitalkan) dari 2007 hingga 2012. Pustaka yang tautan unduhnya sebelumnya dikirim oleh \"woz9ts\" berasal dari tahap pertama.<br>2. Pustaka ini diunduh sebelum 2016, oleh seseorang bernama \"h\". Mereka memanfaatkan beberapa celah untuk mengunduh. Tautan paling awal yang saya temukan tentang pustaka ini diposting pada April 2015.<br>3. Dalam pustaka ini ada lebih dari 600.000 berkas, sekitar setengahnya adalah buku atau majalah, setengah lainnya adalah makalah. Tampaknya tidak ada cara untuk memisahkannya berdasarkan id.<br>4. Saya mendengar bahwa \"h\" membagikan beberapa berkas yang diunduh dari tahap kedua pada 2021, tetapi saya tidak menemukan sumber informasi lain mengenai hal ini. Selain itu, saya menemukan sebuah folder bernama &lt;REDACTED&gt; di cloud drive saya, yang berisi banyak buku Duxiu, tetapi saya tidak tahu dari mana asalnya.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Hasil scrape dari <a {ptpress_com}>Posts & Telecom Press</a> oleh relawan “w”."
+msgstr "Hasil scrape dari <a {ptpress_com}>Posts &amp; Telecom Press</a> oleh relawan “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Keanggotaan akan diperpanjang sesuai dengan itu."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Jangan kirimi kami email untuk <a {a_request}>meminta buku</a> atau <a {a_upload}>unggahan</a> kecil (<10k)."
+msgstr "Jangan kirimi kami email untuk <a {a_request}>meminta buku</a> atau <a {a_upload}>unggahan</a> kecil (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Saat menanyakan hal terkait akun atau donasi, sertakan ID akun Anda, tangkapan layar, bukti pembayaran, serta informasi sebanyak mungkin. Kami hanya memeriksa email setiap 1–2 minggu, jadi tidak menyertakan informasi ini akan menunda penyelesaian apa pun."
@@ -4458,7 +4458,7 @@ msgstr "Hasil scraping dari <a {a_href1}>台湾华文电子书库 (Taiwan e-Book
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Hasil scraping dari <a {ptpress_com}>Posts & Telecom Press</a> oleh relawan “w”. Ini sesuai dengan metadata <q>ptpress</q> dalam <a {a1}><q>Scraping metadata lainnya</q></a>."
+msgstr "Hasil scraping dari <a {ptpress_com}>Posts &amp; Telecom Press</a> oleh relawan “w”. Ini sesuai dengan metadata <q>ptpress</q> dalam <a {a1}><q>Scraping metadata lainnya</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4771,7 +4771,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Kami sangat mendukung kamu untuk membuat <a {a_mirrors}>mirrors</a>, dan kami akan memberikan dukungan keuangan."
 
 msgid "page.about.help.volunteer"
-msgstr "Untuk informasi yang lebih lengkap tentang cara menjadi relawan, lihat halaman <a {a_volunteering}>Relawan & Hadiah</a> kami."
+msgstr "Untuk informasi yang lebih lengkap tentang cara menjadi relawan, lihat halaman <a {a_volunteering}>Relawan &amp; Hadiah</a> kami."
 
 msgid "page.faq.slow.title"
 msgstr "Mengapa unduhan lambat begitu lambat?"
@@ -5608,7 +5608,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} kecocokan sebagian"
 
 msgid "page.volunteering.title"
-msgstr "Relawan & Hadiah Bounty"
+msgstr "Relawan &amp; Hadiah Bounty"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Arsip Anna bergantung pada relawan seperti Anda. Kami menerima semua tingkat komitmen, dan memiliki dua kategori utama bantuan yang kami cari:"
@@ -5806,7 +5806,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Tingkatkan metadata"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Relawan & Hadiah Bounty"
+msgstr "Relawan &amp; Hadiah Bounty"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Terjemahkan ↗"

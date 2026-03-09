@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Tikime, kad informacija turėtų būti laisva, ir mūsų pačių kodas nėra išimtis. Visą savo kodą paskelbėme mūsų privačiai talpinamame „Gitlab“ egzemplioriuje: <a {annas_archive}>Anos programinė įranga</a>. Taip pat naudojame užduočių (issue) sekiklį darbams organizuoti. Jei norite įsitraukti į mūsų kūrimą, tai puiki vieta pradėti."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Kad susidarytumėte įspūdį, su kuo dirbame, pažvelkite į mūsų naujausią darbą, skirtą kliento pusės našumo gerinimui. Kadangi dar neįgyvendinome puslapiavimo, dažnai grąžindavome labai ilgus paieškos puslapius su 100–200 rezultatų. Nenorėjome per anksti nukirsti paieškos rezultatų, tačiau tai reiškė, kad kai kuriuose įrenginiuose viskas lėtėdavo. Dėl to įgyvendinome mažą triuką: didžiąją dalį paieškos rezultatų apgaubėme HTML komentarais (<code><!-- --></code>), o tada parašėme nedidelį „Javascript“, kuris aptiktų, kada rezultatas turi tapti matomas — tada tuo momentu išpakuotume komentarą:"
+msgstr "Kad susidarytumėte įspūdį, su kuo dirbame, pažvelkite į mūsų naujausią darbą, skirtą kliento pusės našumo gerinimui. Kadangi dar neįgyvendinome puslapiavimo, dažnai grąžindavome labai ilgus paieškos puslapius su 100–200 rezultatų. Nenorėjome per anksti nukirsti paieškos rezultatų, tačiau tai reiškė, kad kai kuriuose įrenginiuose viskas lėtėdavo. Dėl to įgyvendinome mažą triuką: didžiąją dalį paieškos rezultatų apgaubėme HTML komentarais (<code>&lt;!-- --&gt;</code>), o tada parašėme nedidelį „Javascript“, kuris aptiktų, kada rezultatas turi tapti matomas — tada tuo momentu išpakuotume komentarą:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM „virtualizacija“ įgyvendinta per 23 eilutes — nereikia jokių įmantrių bibliotekų! Tai tas greitas, pragmatiškas kodas, kuris atsiranda, kai laiko mažai, o problemos — realios ir jas reikia spręsti. Pranešta, kad mūsų paieška dabar gerai veikia lėtuose įrenginiuose!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> yra senovinių knygų kolekcija. <q>bpb9v</q> paaiškina: „1. CADAL turi du kūrimo etapus: pirmasis (vienas milijonas suskaitmenintų knygų) nuo 2001 iki 2006 m. ir antrasis (1,5 milijono suskaitmenintų knygų) nuo 2007 iki 2012 m. Biblioteka, kurios atsisiuntimo nuorodą anksčiau atsiuntė „woz9ts“, yra iš pirmojo etapo.<br>2. Ši biblioteka buvo atsisiųsta iki 2016 m. žmogaus, vardu „h“. Jie pasinaudojo tam tikromis spragomis atsisiuntimui. Ankstyviausia nuoroda, kurią radau apie šią biblioteką, buvo paskelbta 2015 m. balandį.<br>3. Šioje bibliotekoje yra daugiau nei 600 000 failų; maždaug pusė jų yra knygos arba žurnalai, kita pusė – straipsniai. Panašu, kad nėra būdo jų atskirti pagal id.<br>4. Girdėjau, kad „h“ 2021 m. pasidalijo kai kuriais iš antrojo etapo atsisiųstais failais, bet neradau jokio kito informacijos šaltinio apie tai. Be to, savo debesies diske radau aplanką pavadinimu <REDACTED>, kuriame yra daug Duxiu knygų, tačiau nežinau, iš kur jis atsirado.“"
+msgstr "<a {cadal_edu}>CADAL</a> yra senovinių knygų kolekcija. <q>bpb9v</q> paaiškina: „1. CADAL turi du kūrimo etapus: pirmasis (vienas milijonas suskaitmenintų knygų) nuo 2001 iki 2006 m. ir antrasis (1,5 milijono suskaitmenintų knygų) nuo 2007 iki 2012 m. Biblioteka, kurios atsisiuntimo nuorodą anksčiau atsiuntė „woz9ts“, yra iš pirmojo etapo.<br>2. Ši biblioteka buvo atsisiųsta iki 2016 m. žmogaus, vardu „h“. Jie pasinaudojo tam tikromis spragomis atsisiuntimui. Ankstyviausia nuoroda, kurią radau apie šią biblioteką, buvo paskelbta 2015 m. balandį.<br>3. Šioje bibliotekoje yra daugiau nei 600 000 failų; maždaug pusė jų yra knygos arba žurnalai, kita pusė – straipsniai. Panašu, kad nėra būdo jų atskirti pagal id.<br>4. Girdėjau, kad „h“ 2021 m. pasidalijo kai kuriais iš antrojo etapo atsisiųstais failais, bet neradau jokio kito informacijos šaltinio apie tai. Be to, savo debesies diske radau aplanką pavadinimu &lt;REDACTED&gt;, kuriame yra daug Duxiu knygų, tačiau nežinau, iš kur jis atsirado.“"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Išgauta iš <a {ptpress_com}>Posts & Telecom Press</a>, savanorio „w“."
+msgstr "Išgauta iš <a {ptpress_com}>Posts &amp; Telecom Press</a>, savanorio „w“."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3802,7 +3802,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Narystės bus atitinkamai pratęstos."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nerašykite mums el. paštu norėdami <a {a_request}>paprašyti knygų</a> ar dėl nedidelių (<10k) <a {a_upload}>įkėlimų</a>."
+msgstr "Nerašykite mums el. paštu norėdami <a {a_request}>paprašyti knygų</a> ar dėl nedidelių (&lt;10k) <a {a_upload}>įkėlimų</a>."
 
 msgid "page.donate.please_include"
 msgstr "Klausiant apie paskyrą ar aukas, pridėkite savo paskyros ID, ekrano nuotraukas, kvitus ir kuo daugiau informacijos. Mes tikriname savo el. paštą kas 1-2 savaites, todėl šios informacijos neįtraukimas uždels bet kokį sprendimą."
@@ -4461,7 +4461,7 @@ msgstr "Duomenų nuskaitymas iš <a {a_href1}>台湾华文电子书库 (Taiwan e
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Duomenų nuskaitymas iš <a {ptpress_com}>Posts & Telecom Press</a>, savanoris „w“. Atitinka <q>ptpress</q> metadata skiltyje <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Duomenų nuskaitymas iš <a {ptpress_com}>Posts &amp; Telecom Press</a>, savanoris „w“. Atitinka <q>ptpress</q> metadata skiltyje <a {a1}><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

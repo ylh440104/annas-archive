@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Acreditamos que a informação deve ser livre, e o nosso próprio código não é exceção. Publicamos todo o nosso código em nossa instância do Gitlab hospedada de forma privada: <a {annas_archive}>Software da Anna</a>. Também usamos o rastreador de issues para organizar nosso trabalho. Se você quiser participar do nosso desenvolvimento, este é um ótimo lugar para começar."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Para dar uma ideia do que estamos trabalhando, veja nosso trabalho recente em melhorias de desempenho no lado do cliente. Como ainda não implementamos paginação, frequentemente retornávamos páginas de busca muito longas, com 100–200 resultados. Não queríamos cortar os resultados de busca cedo demais, mas isso acabava deixando alguns dispositivos mais lentos. Para isso, implementamos um pequeno truque: colocamos a maioria dos resultados da busca dentro de comentários HTML (<code><!-- --></code>) e, em seguida, escrevemos um pequeno Javascript que detecta quando um resultado deve se tornar visível; nesse momento, nós “desembrulhamos” o comentário:"
+msgstr "Para dar uma ideia do que estamos trabalhando, veja nosso trabalho recente em melhorias de desempenho no lado do cliente. Como ainda não implementamos paginação, frequentemente retornávamos páginas de busca muito longas, com 100–200 resultados. Não queríamos cortar os resultados de busca cedo demais, mas isso acabava deixando alguns dispositivos mais lentos. Para isso, implementamos um pequeno truque: colocamos a maioria dos resultados da busca dentro de comentários HTML (<code>&lt;!-- --&gt;</code>) e, em seguida, escrevemos um pequeno Javascript que detecta quando um resultado deve se tornar visível; nesse momento, nós “desembrulhamos” o comentário:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualização” do DOM implementada em 23 linhas, sem precisar de bibliotecas sofisticadas! Esse é o tipo de código rápido e pragmático que você acaba fazendo quando tem pouco tempo e problemas reais que precisam ser resolvidos. Foi relatado que nossa busca agora funciona bem em dispositivos lentos!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> é uma coleção de livros antigos. <q>bpb9v</q> explica: “1. O CADAL tem duas etapas de construção: a primeira (um milhão de livros digitalizados) de 2001 a 2006 e a segunda (1,5 milhão de livros digitalizados) de 2007 a 2012. A biblioteca cujo link de download foi enviado por “woz9ts” anteriormente é da primeira etapa.<br>2. Esta biblioteca foi baixada antes de 2016, por alguém chamado “h”. Eles exploraram algumas brechas para baixar. O link mais antigo que encontrei sobre esta biblioteca foi publicado em abril de 2015.<br>3. Nesta biblioteca há mais de 600.000 arquivos; cerca de metade são livros ou revistas, e a outra metade são artigos. Não parece haver uma forma de separá-los por id.<br>4. Ouvi dizer que “h” compartilhou alguns arquivos baixados da segunda etapa em 2021, mas não encontrei nenhuma outra fonte de informação sobre isso. Além disso, encontrei uma pasta chamada <REDACTED> no meu drive na nuvem, que contém muitos livros do Duxiu, mas não sei de onde vem.”"
+msgstr "<a {cadal_edu}>CADAL</a> é uma coleção de livros antigos. <q>bpb9v</q> explica: “1. O CADAL tem duas etapas de construção: a primeira (um milhão de livros digitalizados) de 2001 a 2006 e a segunda (1,5 milhão de livros digitalizados) de 2007 a 2012. A biblioteca cujo link de download foi enviado por “woz9ts” anteriormente é da primeira etapa.<br>2. Esta biblioteca foi baixada antes de 2016, por alguém chamado “h”. Eles exploraram algumas brechas para baixar. O link mais antigo que encontrei sobre esta biblioteca foi publicado em abril de 2015.<br>3. Nesta biblioteca há mais de 600.000 arquivos; cerca de metade são livros ou revistas, e a outra metade são artigos. Não parece haver uma forma de separá-los por id.<br>4. Ouvi dizer que “h” compartilhou alguns arquivos baixados da segunda etapa em 2021, mas não encontrei nenhuma outra fonte de informação sobre isso. Além disso, encontrei uma pasta chamada &lt;REDACTED&gt; no meu drive na nuvem, que contém muitos livros do Duxiu, mas não sei de onde vem.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Raspagem da <a {ptpress_com}>Posts & Telecom Press</a> pelo voluntário “w”."
+msgstr "Raspagem da <a {ptpress_com}>Posts &amp; Telecom Press</a> pelo voluntário “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "As assinaturas serão estendidas de acordo."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Não nos envie e-mails para <a {a_request}>solicitar livros</a> ou para <a {a_upload}>uploads</a> pequenos (<10 mil)."
+msgstr "Não nos envie e-mails para <a {a_request}>solicitar livros</a> ou para <a {a_upload}>uploads</a> pequenos (&lt;10 mil)."
 
 msgid "page.donate.please_include"
 msgstr "Ao fazer perguntas sobre contas ou doações, adicione o ID da sua conta, capturas de tela, recibos e o máximo de informações possível. Verificamos nosso e-mail apenas a cada 1–2 semanas, portanto, não incluir essas informações atrasará qualquer resolução."
@@ -4458,7 +4458,7 @@ msgstr "Raspagem de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, p
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Raspagem de <a {ptpress_com}>Posts & Telecom Press</a> pelo voluntário “w”. Corresponde à metadata <q>ptpress</q> em <a {a1}><q>Outras raspagens de metadata</q></a>."
+msgstr "Raspagem de <a {ptpress_com}>Posts &amp; Telecom Press</a> pelo voluntário “w”. Corresponde à metadata <q>ptpress</q> em <a {a1}><q>Outras raspagens de metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4771,7 +4771,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Adoraríamos que as pessoas instalassem <a {a_mirrors}>espelhos</a> e apoiaremos financeiramente isso."
 
 msgid "page.about.help.volunteer"
-msgstr "Para informações mais detalhadas sobre como ser voluntário, veja nossa página de <a {a_volunteering}>Voluntariado & Recompensas</a>."
+msgstr "Para informações mais detalhadas sobre como ser voluntário, veja nossa página de <a {a_volunteering}>Voluntariado &amp; Recompensas</a>."
 
 msgid "page.faq.slow.title"
 msgstr "Por que os downloads lentos são tão lentos?"
@@ -5608,7 +5608,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} correspondências parciais"
 
 msgid "page.volunteering.title"
-msgstr "Voluntariado & Recompensas"
+msgstr "Voluntariado &amp; Recompensas"
 
 msgid "page.volunteering.intro.text1"
 msgstr "O Arquivo da Anna depende de voluntários como você. Acolhemos todos os níveis de comprometimento e temos duas principais categorias de ajuda que estamos procurando:"

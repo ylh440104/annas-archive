@@ -1662,7 +1662,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "我哋相信資訊應該自由流通，而我哋自己嘅程式碼亦唔例外。我哋已經將所有程式碼發佈喺我哋自家託管嘅 Gitlab 實例：<a {annas_archive}>Anna’s Software</a>。我哋亦會用 issue tracker 嚟整理同安排工作。如果你想參與我哋嘅開發，呢度會係一個好嘅起點。"
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "想畀你感受下我哋而家做緊咩，可以睇下我哋最近喺用戶端效能改善方面嘅工作。因為我哋仲未實作分頁（pagination），所以好多時會回傳好長嘅搜尋頁面，有 100–200 個結果。我哋唔想太早截斷搜尋結果，但咁做就會令一啲裝置變慢。為咗解決呢點，我哋用咗一個小技巧：將大部分搜尋結果包喺 HTML 註解入面（<code><!-- --></code>），然後寫咗一段 Javascript 去偵測某個結果幾時應該顯示；到嗰一刻，就會將註解拆開："
+msgstr "想畀你感受下我哋而家做緊咩，可以睇下我哋最近喺用戶端效能改善方面嘅工作。因為我哋仲未實作分頁（pagination），所以好多時會回傳好長嘅搜尋頁面，有 100–200 個結果。我哋唔想太早截斷搜尋結果，但咁做就會令一啲裝置變慢。為咗解決呢點，我哋用咗一個小技巧：將大部分搜尋結果包喺 HTML 註解入面（<code>&lt;!-- --&gt;</code>），然後寫咗一段 Javascript 去偵測某個結果幾時應該顯示；到嗰一刻，就會將註解拆開："
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM「虛擬化」用 23 行就做到，唔使咩花巧 library！呢種就係喺時間有限、又有真實問題要解決嘅情況下，會寫出嚟嘅快速務實程式碼。有人回報我哋而家嘅搜尋喺慢速裝置上都運作良好！"
@@ -2505,7 +2505,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> 係一個古籍館藏。<q>bpb9v</q> 解釋：「1. CADAL 有兩個建設階段：第一階段（數碼化 100 萬本書）由 2001 到 2006；第二階段（數碼化 150 萬本書）由 2007 到 2012。之前由「woz9ts」發出下載連結嗰個圖書館，屬於第一階段。<br>2. 呢個圖書館喺 2016 年之前已經被人下載過，下載者叫「h」。佢哋利用咗一啲漏洞去下載。我搵到關於呢個圖書館最早嘅連結係 2015 年 4 月發帖。<br>3. 呢個圖書館有超過 600,000 個檔案，大約一半係書或者雜誌，另一半係論文。似乎冇辦法用 id 去分開佢哋。<br>4. 我聽講「h」喺 2021 年分享過一啲第二階段下載嘅檔案，但我搵唔到其他資訊來源。另外，我喺自己嘅雲端硬碟見到一個叫 <REDACTED> 嘅資料夾，入面有好多讀秀書，但我唔知佢係邊度嚟。」"
+msgstr "<a {cadal_edu}>CADAL</a> 係一個古籍館藏。<q>bpb9v</q> 解釋：「1. CADAL 有兩個建設階段：第一階段（數碼化 100 萬本書）由 2001 到 2006；第二階段（數碼化 150 萬本書）由 2007 到 2012。之前由「woz9ts」發出下載連結嗰個圖書館，屬於第一階段。<br>2. 呢個圖書館喺 2016 年之前已經被人下載過，下載者叫「h」。佢哋利用咗一啲漏洞去下載。我搵到關於呢個圖書館最早嘅連結係 2015 年 4 月發帖。<br>3. 呢個圖書館有超過 600,000 個檔案，大約一半係書或者雜誌，另一半係論文。似乎冇辦法用 id 去分開佢哋。<br>4. 我聽講「h」喺 2021 年分享過一啲第二階段下載嘅檔案，但我搵唔到其他資訊來源。另外，我喺自己嘅雲端硬碟見到一個叫 &lt;REDACTED&gt; 嘅資料夾，入面有好多讀秀書，但我唔知佢係邊度嚟。」"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2580,7 +2580,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "由義工「w」抓取 <a {ptpress_com}>Posts & Telecom Press</a>。"
+msgstr "由義工「w」抓取 <a {ptpress_com}>Posts &amp; Telecom Press</a>。"
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3808,7 +3808,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "會員資格會相應延長。"
 
 msgid "layout.index.footer.dont_email"
-msgstr "唔好電郵我哋去<a {a_request}>要求書籍</a>或細量（<10k）<a {a_upload}>上傳</a>。"
+msgstr "唔好電郵我哋去<a {a_request}>要求書籍</a>或細量（&lt;10k）<a {a_upload}>上傳</a>。"
 
 msgid "page.donate.please_include"
 msgstr "查詢帳戶或捐款問題時，請附上你嘅帳戶 ID、截圖、收據，以及盡量多嘅資料。我哋每 1–2 星期先檢查一次電郵，所以如果冇提供呢啲資料，解決時間會被延誤。"
@@ -4469,7 +4469,7 @@ msgstr "擷取自 <a {a_href1}>台灣華文電子書庫（Taiwan e-Book）</a>�
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "擷取自 <a {ptpress_com}>人民郵電出版社（Posts & Telecom Press）</a>，由義工「w」提供。對應到 <a {a1}><q>其他 metadata 擷取</q></a> 入面嘅 <q>ptpress</q> metadata。"
+msgstr "擷取自 <a {ptpress_com}>人民郵電出版社（Posts &amp; Telecom Press）</a>，由義工「w」提供。對應到 <a {a1}><q>其他 metadata 擷取</q></a> 入面嘅 <q>ptpress</q> metadata。"
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

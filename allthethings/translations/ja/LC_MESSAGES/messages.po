@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "情報は自由であるべきだと私たちは信じており、私たち自身のコードも例外ではありません。私たちはすべてのコードをプライベートでホストしているGitlabインスタンスで公開しました：<a {annas_archive}>アンナのソフトウェア</a>。また、作業を整理するためにイシュートラッカーを使用しています。開発に参加したい場合は、ここから始めるのが良いでしょう。"
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "現在取り組んでいる内容の一部をご紹介すると、最近はクライアント側のパフォーマンス改善に注力しています。まだページネーション（ページ分割）を実装していないため、検索結果ページには 100〜200 件ほどの結果が一度に表示されることがありました。検索結果を早い段階で打ち切りたくはなかったのですが、これにより一部の端末では動作が重くなってしまうという問題がありました。そこで、私たちはちょっとした工夫を施しました。検索結果の大部分をHTMLコメント(<code><!-- --></code>)でラップし、「結果が表示される必要がある」と判断されたタイミングで、コメントを外して表示するようなJavaScriptを組み込みました。"
+msgstr "現在取り組んでいる内容の一部をご紹介すると、最近はクライアント側のパフォーマンス改善に注力しています。まだページネーション（ページ分割）を実装していないため、検索結果ページには 100〜200 件ほどの結果が一度に表示されることがありました。検索結果を早い段階で打ち切りたくはなかったのですが、これにより一部の端末では動作が重くなってしまうという問題がありました。そこで、私たちはちょっとした工夫を施しました。検索結果の大部分をHTMLコメント(<code>&lt;!-- --&gt;</code>)でラップし、「結果が表示される必要がある」と判断されたタイミングで、コメントを外して表示するようなJavaScriptを組み込みました。"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM「仮想化」は23行で実装され、派手なライブラリは不要です！限られた時間で解決すべき実際の問題があるときに、こうした迅速で実用的なコードが生まれます。現在、遅いデバイスでも検索がうまく機能するとの報告があります！"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a>は古籍のコレクションです。<q>bpb9v</q>の説明：「1. CADALには2つの構築段階があり、第1段階（100万冊をデジタル化）は2001年から2006年、第2段階（150万冊をデジタル化）は2007年から2012年。以前に“woz9ts”が送っていたダウンロードリンクのライブラリは第1段階のものです。<br>2. このライブラリは2016年以前に、“h”という人物によってダウンロードされました。彼らは何らかの抜け穴を利用してダウンロードしました。このライブラリに関して私が見つけた最も古いリンクは2015年4月に投稿されたものです。<br>3. このライブラリには60万以上のファイルがあり、そのうち約半分が書籍または雑誌、残り半分が論文です。idで分離する方法はないようです。<br>4. “h”が2021年に第2段階からダウンロードした一部ファイルを共有したと聞きましたが、これについての他の情報源は見つかりませんでした。また、私のクラウドドライブ内に<REDACTED>というフォルダがあり、多数のDuxiu書籍が入っていますが、出所は分かりません。」"
+msgstr "<a {cadal_edu}>CADAL</a>は古籍のコレクションです。<q>bpb9v</q>の説明：「1. CADALには2つの構築段階があり、第1段階（100万冊をデジタル化）は2001年から2006年、第2段階（150万冊をデジタル化）は2007年から2012年。以前に“woz9ts”が送っていたダウンロードリンクのライブラリは第1段階のものです。<br>2. このライブラリは2016年以前に、“h”という人物によってダウンロードされました。彼らは何らかの抜け穴を利用してダウンロードしました。このライブラリに関して私が見つけた最も古いリンクは2015年4月に投稿されたものです。<br>3. このライブラリには60万以上のファイルがあり、そのうち約半分が書籍または雑誌、残り半分が論文です。idで分離する方法はないようです。<br>4. “h”が2021年に第2段階からダウンロードした一部ファイルを共有したと聞きましたが、これについての他の情報源は見つかりませんでした。また、私のクラウドドライブ内に&lt;REDACTED&gt;というフォルダがあり、多数のDuxiu書籍が入っていますが、出所は分かりません。」"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "ボランティア「w」による <a {ptpress_com}>Posts & Telecom Press</a> のスクレイピング。"
+msgstr "ボランティア「w」による <a {ptpress_com}>Posts &amp; Telecom Press</a> のスクレイピング。"
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "それに応じて、メンバーシップ期間を延長いたします。"
 
 msgid "layout.index.footer.dont_email"
-msgstr "<a {a_request}>書籍のリクエスト</a>や、小規模（<10k）の<a {a_upload}>アップロード</a>について、メールで連絡しないでください。"
+msgstr "<a {a_request}>書籍のリクエスト</a>や、小規模（&lt;10k）の<a {a_upload}>アップロード</a>について、メールで連絡しないでください。"
 
 msgid "page.donate.please_include"
 msgstr "アカウントや寄付に関するご質問をする際は、アカウントID、スクリーンショット、領収書など、できるだけ多くの情報を添えてください。メールの確認は1〜2週間に1回程度のため、これらの情報がないと解決までに時間がかかります。"
@@ -4456,7 +4456,7 @@ msgstr "<a {a_href1}>台湾华文电子书库（Taiwan e-Book）</a> のスク�
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "<a {ptpress_com}>Posts & Telecom Press</a> のスクレイプ。ボランティア「w」によるものです。<a {a1}><q>Other metadata scrapes</q></a> 内の <q>ptpress</q> metadata に対応します。"
+msgstr "<a {ptpress_com}>Posts &amp; Telecom Press</a> のスクレイプ。ボランティア「w」によるものです。<a {a1}><q>Other metadata scrapes</q></a> 内の <q>ptpress</q> metadata に対応します。"
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

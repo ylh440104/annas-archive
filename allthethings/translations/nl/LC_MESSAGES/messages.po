@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Wij geloven dat informatie vrij zou moeten zijn, en onze eigen code vormt daarop geen uitzondering. We hebben al onze code gepubliceerd op onze privé gehoste Gitlab‑instance: <a {annas_archive}>Anna’s Software</a>. We gebruiken ook de issue tracker om ons werk te organiseren. Als u wilt meedoen met onze ontwikkeling, is dit een uitstekende plek om te beginnen."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Om u een indruk te geven van waar we aan werken, neem ons recente werk aan prestatieverbeteringen aan de client‑kant. Omdat we nog geen paginering hebben geïmplementeerd, gaven we vaak erg lange zoekpagina’s terug, met 100–200 resultaten. We wilden de zoekresultaten niet te vroeg afkappen, maar dat betekende wel dat sommige apparaten trager werden. Hiervoor hebben we een klein trucje toegepast: we hebben het merendeel van de zoekresultaten in HTML‑commentaar gezet (<code><!-- --></code>) en vervolgens een stukje Javascript geschreven dat detecteert wanneer een resultaat zichtbaar moet worden; op dat moment halen we het uit het commentaar:"
+msgstr "Om u een indruk te geven van waar we aan werken, neem ons recente werk aan prestatieverbeteringen aan de client‑kant. Omdat we nog geen paginering hebben geïmplementeerd, gaven we vaak erg lange zoekpagina’s terug, met 100–200 resultaten. We wilden de zoekresultaten niet te vroeg afkappen, maar dat betekende wel dat sommige apparaten trager werden. Hiervoor hebben we een klein trucje toegepast: we hebben het merendeel van de zoekresultaten in HTML‑commentaar gezet (<code>&lt;!-- --&gt;</code>) en vervolgens een stukje Javascript geschreven dat detecteert wanneer een resultaat zichtbaar moet worden; op dat moment halen we het uit het commentaar:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM‑“virtualisatie” geïmplementeerd in 23 regels, geen fancy libraries nodig! Dit is het soort snelle, pragmatische code dat je krijgt wanneer je weinig tijd hebt en echte problemen moet oplossen. Er is gemeld dat onze zoekfunctie nu goed werkt op trage apparaten!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> is een collectie oude boeken. <q>bpb9v</q> legt uit: “1. CADAL kent twee bouwfasen, de eerste (één miljoen boeken gedigitaliseerd) van 2001 tot 2006 en de tweede (1,5 miljoen boeken gedigitaliseerd) van 2007 tot 2012. De bibliotheek waarvan de downloadlink eerder door “woz9ts” werd gestuurd, is van de eerste fase.<br>2. Deze bibliotheek is vóór 2016 gedownload door iemand die “h” heet. Ze maakten misbruik van enkele mazen in het systeem om te downloaden. De vroegste link die ik over deze bibliotheek heb gevonden, is geplaatst in april 2015.<br>3. In deze bibliotheek staan meer dan 600.000 bestanden, ongeveer de helft daarvan zijn boeken of tijdschriften, de andere helft zijn papers. Er lijkt geen manier te zijn om ze op id te scheiden.<br>4. Ik heb gehoord dat “h” in 2021 enkele bestanden heeft gedeeld die uit de tweede fase zijn gedownload, maar ik heb hierover geen andere informatiebron gevonden. Bovendien vond ik een map genaamd <REDACTED> in mijn clouddrive, die veel Duxiu-boeken bevat, maar ik weet niet waar die vandaan komt.”"
+msgstr "<a {cadal_edu}>CADAL</a> is een collectie oude boeken. <q>bpb9v</q> legt uit: “1. CADAL kent twee bouwfasen, de eerste (één miljoen boeken gedigitaliseerd) van 2001 tot 2006 en de tweede (1,5 miljoen boeken gedigitaliseerd) van 2007 tot 2012. De bibliotheek waarvan de downloadlink eerder door “woz9ts” werd gestuurd, is van de eerste fase.<br>2. Deze bibliotheek is vóór 2016 gedownload door iemand die “h” heet. Ze maakten misbruik van enkele mazen in het systeem om te downloaden. De vroegste link die ik over deze bibliotheek heb gevonden, is geplaatst in april 2015.<br>3. In deze bibliotheek staan meer dan 600.000 bestanden, ongeveer de helft daarvan zijn boeken of tijdschriften, de andere helft zijn papers. Er lijkt geen manier te zijn om ze op id te scheiden.<br>4. Ik heb gehoord dat “h” in 2021 enkele bestanden heeft gedeeld die uit de tweede fase zijn gedownload, maar ik heb hierover geen andere informatiebron gevonden. Bovendien vond ik een map genaamd &lt;REDACTED&gt; in mijn clouddrive, die veel Duxiu-boeken bevat, maar ik weet niet waar die vandaan komt.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Scrape van <a {ptpress_com}>Posts & Telecom Press</a> door vrijwilliger “w”."
+msgstr "Scrape van <a {ptpress_com}>Posts &amp; Telecom Press</a> door vrijwilliger “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Lidmaatschappen worden dienovereenkomstig verlengd."
 
 msgid "layout.index.footer.dont_email"
-msgstr "E-mail ons niet om <a {a_request}>boeken aan te vragen</a> of voor kleine (<10k) <a {a_upload}>uploads</a>."
+msgstr "E-mail ons niet om <a {a_request}>boeken aan te vragen</a> of voor kleine (&lt;10k) <a {a_upload}>uploads</a>."
 
 msgid "page.donate.please_include"
 msgstr "Wanneer je vragen hebt over je account of donaties, voeg dan je account-ID, screenshots, bonnen en zoveel mogelijk informatie toe. We controleren onze e-mail slechts elke 1-2 weken, dus het niet toevoegen van deze informatie zal ervoor zorgen dat een oplossing langer op zich laat wachten."
@@ -4458,7 +4458,7 @@ msgstr "Scrape van <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, do
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape van <a {ptpress_com}>Posts & Telecom Press</a> door vrijwilliger “w”. Komt overeen met <q>ptpress</q>-metadata in <a {a1}><q>Andere metadata-scrapes</q></a>."
+msgstr "Scrape van <a {ptpress_com}>Posts &amp; Telecom Press</a> door vrijwilliger “w”. Komt overeen met <q>ptpress</q>-metadata in <a {a1}><q>Andere metadata-scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4771,7 +4771,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Het zou geweldig zijn als mensen '<a {a_mirrors}>mirrors</a>' opzetten, die we financieel ondersteunen."
 
 msgid "page.about.help.volunteer"
-msgstr "Voor uitgebreidere informatie over hoe je vrijwilligerswerkt kunt doen, zie onze <a {a_volunteering}>Vrijwilligers & Premies</a> pagina."
+msgstr "Voor uitgebreidere informatie over hoe je vrijwilligerswerkt kunt doen, zie onze <a {a_volunteering}>Vrijwilligers &amp; Premies</a> pagina."
 
 msgid "page.faq.slow.title"
 msgstr "Waarom zijn de langzame downloads zo traag?"
@@ -5608,7 +5608,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} gedeeltelijke overeenkomsten"
 
 msgid "page.volunteering.title"
-msgstr "Vrijwilligerswerk & Premies"
+msgstr "Vrijwilligerswerk &amp; Premies"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Anna’s Archive is afhankelijk van vrijwilligers zoals jij. We verwelkomen alle betrokkenheidsniveaus en hebben twee hoofdcategorieën van hulp die we zoeken:"
@@ -5806,7 +5806,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Metadata verbeteren"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Vrijwilligerswerk & Premies"
+msgstr "Vrijwilligerswerk &amp; Premies"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Vertalen ↗"

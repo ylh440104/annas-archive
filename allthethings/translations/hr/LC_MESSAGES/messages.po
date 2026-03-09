@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Vjerujemo da informacije trebaju biti slobodne, a ni naš vlastiti kod nije iznimka. Objavili smo sav naš kod na našoj privatno hostanoj Gitlab instanci: <a {annas_archive}>Annin softver</a>. Također koristimo sustav za praćenje zadataka (issue tracker) kako bismo organizirali naš rad. Ako se želite uključiti u razvoj, ovo je odlično mjesto za početak."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Kako bismo vam dali uvid u ono na čemu radimo, pogledajte naš nedavni rad na poboljšanjima performansi na strani klijenta. Budući da još nismo implementirali paginaciju, često smo vraćali vrlo dugačke stranice pretraživanja, sa 100–200 rezultata. Nismo željeli prerano odrezati rezultate pretraživanja, ali to je značilo da bi se neki uređaji usporili. Zbog toga smo implementirali mali trik: većinu rezultata pretraživanja omotali smo u HTML komentare (<code><!-- --></code>), a zatim napisali mali Javascript koji bi otkrio kada rezultat treba postati vidljiv, u kojem bismo trenutku „odmotali” komentar:"
+msgstr "Kako bismo vam dali uvid u ono na čemu radimo, pogledajte naš nedavni rad na poboljšanjima performansi na strani klijenta. Budući da još nismo implementirali paginaciju, često smo vraćali vrlo dugačke stranice pretraživanja, sa 100–200 rezultata. Nismo željeli prerano odrezati rezultate pretraživanja, ali to je značilo da bi se neki uređaji usporili. Zbog toga smo implementirali mali trik: većinu rezultata pretraživanja omotali smo u HTML komentare (<code>&lt;!-- --&gt;</code>), a zatim napisali mali Javascript koji bi otkrio kada rezultat treba postati vidljiv, u kojem bismo trenutku „odmotali” komentar:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM „virtualizacija” implementirana u 23 retka, bez potrebe za fancy bibliotekama! To je ona vrsta brzog pragmatičnog koda do koje dođete kada imate malo vremena, a stvarne probleme koje treba riješiti. Prijavljeno je da naše pretraživanje sada dobro radi i na sporim uređajima!"
@@ -2508,7 +2508,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> je zbirka drevnih knjiga. <q>bpb9v</q> objašnjava: “1. CADAL ima dvije faze izgradnje, prvu (digitalizirano milijun knjiga) od 2001. do 2006. i drugu (digitalizirano 1,5 milijuna knjiga) od 2007. do 2012. Knjižnica čija je poveznica za preuzimanje ranije poslana od strane \"woz9ts\" potječe iz prve faze.<br>2. Ovu je knjižnicu netko po imenu \"h\" preuzeo prije 2016. Iskoristili su neke propuste za preuzimanje. Najraniju poveznicu koju sam pronašao o ovoj knjižnici objavio je netko u travnju 2015.<br>3. U ovoj knjižnici ima više od 600.000 datoteka; otprilike polovica su knjige ili časopisi, a druga polovica su radovi. Ne čini se da postoji način da ih se razdvoji prema id-u.<br>4. Čuo sam da je \"h\" 2021. dijelio neke datoteke preuzete iz druge faze, ali za to nisam pronašao nijedan drugi izvor informacija. Osim toga, u svom cloud disku pronašao sam mapu naziva <REDACTED> koja sadrži mnoge Duxiu knjige, ali ne znam odakle potječe.”"
+msgstr "<a {cadal_edu}>CADAL</a> je zbirka drevnih knjiga. <q>bpb9v</q> objašnjava: “1. CADAL ima dvije faze izgradnje, prvu (digitalizirano milijun knjiga) od 2001. do 2006. i drugu (digitalizirano 1,5 milijuna knjiga) od 2007. do 2012. Knjižnica čija je poveznica za preuzimanje ranije poslana od strane \"woz9ts\" potječe iz prve faze.<br>2. Ovu je knjižnicu netko po imenu \"h\" preuzeo prije 2016. Iskoristili su neke propuste za preuzimanje. Najraniju poveznicu koju sam pronašao o ovoj knjižnici objavio je netko u travnju 2015.<br>3. U ovoj knjižnici ima više od 600.000 datoteka; otprilike polovica su knjige ili časopisi, a druga polovica su radovi. Ne čini se da postoji način da ih se razdvoji prema id-u.<br>4. Čuo sam da je \"h\" 2021. dijelio neke datoteke preuzete iz druge faze, ali za to nisam pronašao nijedan drugi izvor informacija. Osim toga, u svom cloud disku pronašao sam mapu naziva &lt;REDACTED&gt; koja sadrži mnoge Duxiu knjige, ali ne znam odakle potječe.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2583,7 +2583,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Struganje sadržaja s <a {ptpress_com}>Posts & Telecom Press</a>, koje je izradio volonter “w”."
+msgstr "Struganje sadržaja s <a {ptpress_com}>Posts &amp; Telecom Press</a>, koje je izradio volonter “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3821,7 +3821,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Članstva će se sukladno tome produljiti."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Nemojte nam slati e-poruku kako biste <a {a_request}>zatražili knjige</a> ili mala (<10k) <a {a_upload}>učitavanja</a>."
+msgstr "Nemojte nam slati e-poruku kako biste <a {a_request}>zatražili knjige</a> ili mala (&lt;10k) <a {a_upload}>učitavanja</a>."
 
 msgid "page.donate.please_include"
 msgstr "Kod pitanja o računu ili donacijama navedite ID svog računa, snimke zaslona, potvrde i što je moguće više informacija. E-poštu provjeravamo samo svakih 1–2 tjedna, pa će izostavljanje tih informacija odgoditi rješavanje."
@@ -4481,7 +4481,7 @@ msgstr "Scrape s <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, od v
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape s <a {ptpress_com}>Posts & Telecom Press</a> od volontera “w”. Odgovara <q>ptpress</q> metadata u <a {a1}><q>Other metadata scrapes</q></a>."
+msgstr "Scrape s <a {ptpress_com}>Posts &amp; Telecom Press</a> od volontera “w”. Odgovara <q>ptpress</q> metadata u <a {a1}><q>Other metadata scrapes</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

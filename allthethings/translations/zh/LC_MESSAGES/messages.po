@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "我们相信信息应当自由流通，我们自己的代码也不例外。我们已将全部代码发布在我们私有托管的 Gitlab 实例上：<a {annas_archive}>Anna’s Software</a>。我们也使用 issue tracker 来组织工作。如果你想参与我们的开发，这里是一个很好的起点。"
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "为了让你先了解我们正在做些什么，不妨看看我们最近在客户端性能优化方面的工作。由于我们尚未实现分页，我们经常会返回非常长的搜索页面，包含 100–200 条结果。我们不想过早截断搜索结果，但这也意味着会拖慢一些设备的速度。为此，我们做了一个小技巧：把大部分搜索结果包在 HTML 注释中（<code><!-- --></code>），然后写了一小段 Javascript 来检测某条结果何时应当显示；一旦到达那个时刻，我们就把注释“拆开”："
+msgstr "为了让你先了解我们正在做些什么，不妨看看我们最近在客户端性能优化方面的工作。由于我们尚未实现分页，我们经常会返回非常长的搜索页面，包含 100–200 条结果。我们不想过早截断搜索结果，但这也意味着会拖慢一些设备的速度。为此，我们做了一个小技巧：把大部分搜索结果包在 HTML 注释中（<code>&lt;!-- --&gt;</code>），然后写了一小段 Javascript 来检测某条结果何时应当显示；一旦到达那个时刻，我们就把注释“拆开”："
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM「虚拟化」只用 23 行就实现了，无需花哨的库！这正是那种在时间有限、又有现实问题需要解决时会写出来的务实代码。据反馈，我们的搜索现在在慢速设备上也能很好地工作了！"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> 是一个古籍馆藏。<q>bpb9v</q> 解释道：“1. CADAL 有两个建设阶段，第一阶段（数字化 100 万册）从 2001 到 2006 年，第二阶段（数字化 150 万册）从 2007 到 2012 年。之前 ‘woz9ts’ 提供下载链接的那个库属于第一阶段。<br>2. 这个库在 2016 年前就已被下载，由一个叫 ‘h’ 的人完成。他们利用了一些漏洞进行下载。我找到关于这个库的最早链接发表于 2015 年 4 月。<br>3. 这个库里有超过 60 万个文件，其中大约一半是书或杂志，另一半是论文。看起来没有办法按 id 将它们分开。<br>4. 我听说 ‘h’ 在 2021 年分享过一些从第二阶段下载的文件，但我没有找到其他信息来源。此外，我在网盘里发现一个名为 <REDACTED> 的文件夹，里面包含很多读秀书，但我不知道它来自哪里。”"
+msgstr "<a {cadal_edu}>CADAL</a> 是一个古籍馆藏。<q>bpb9v</q> 解释道：“1. CADAL 有两个建设阶段，第一阶段（数字化 100 万册）从 2001 到 2006 年，第二阶段（数字化 150 万册）从 2007 到 2012 年。之前 ‘woz9ts’ 提供下载链接的那个库属于第一阶段。<br>2. 这个库在 2016 年前就已被下载，由一个叫 ‘h’ 的人完成。他们利用了一些漏洞进行下载。我找到关于这个库的最早链接发表于 2015 年 4 月。<br>3. 这个库里有超过 60 万个文件，其中大约一半是书或杂志，另一半是论文。看起来没有办法按 id 将它们分开。<br>4. 我听说 ‘h’ 在 2021 年分享过一些从第二阶段下载的文件，但我没有找到其他信息来源。此外，我在网盘里发现一个名为 &lt;REDACTED&gt; 的文件夹，里面包含很多读秀书，但我不知道它来自哪里。”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "由志愿者 “w” 抓取的 <a {ptpress_com}>Posts & Telecom Press</a>。"
+msgstr "由志愿者 “w” 抓取的 <a {ptpress_com}>Posts &amp; Telecom Press</a>。"
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "会员资格将相应延长。"
 
 msgid "layout.index.footer.dont_email"
-msgstr "请不要给我们发邮件来<a {a_request}>请求书籍</a>或提交小规模（<10k）的<a {a_upload}>上传</a>。"
+msgstr "请不要给我们发邮件来<a {a_request}>请求书籍</a>或提交小规模（&lt;10k）的<a {a_upload}>上传</a>。"
 
 msgid "page.donate.please_include"
 msgstr "在询问账户或捐赠问题时，请提供您的账户ID、截图、收据以及尽可能多的信息。我们每1-2周才检查一次电子邮件，因此确实这些信息会导致问题迟迟无法解决。"
@@ -4456,7 +4456,7 @@ msgstr "抓取自 <a {a_href1}>台湾华文电子书库（Taiwan e-Book）</a>�
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "抓取自 <a {ptpress_com}>人民邮电出版社（Posts & Telecom Press）</a>，由志愿者 “w” 提供。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>ptpress</q> metadata。"
+msgstr "抓取自 <a {ptpress_com}>人民邮电出版社（Posts &amp; Telecom Press）</a>，由志愿者 “w” 提供。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>ptpress</q> metadata。"
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

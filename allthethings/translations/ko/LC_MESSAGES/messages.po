@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "저희는 정보는 자유로워야 한다고 믿으며, 저희 코드도 예외가 아닙니다. 저희는 자체 호스팅 Gitlab 인스턴스에 모든 코드를 공개했습니다: <a {annas_archive}>Anna’s Software</a>. 또한 이슈 트래커를 사용해 작업을 정리합니다. 개발에 참여하고 싶으시다면, 여기에서 시작하시는 것이 좋습니다."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "현재 진행 중인 작업을 간단히 맛보실 수 있도록, 최근의 클라이언트 측 성능 개선 작업을 예로 들어보겠습니다. 아직 페이지네이션을 구현하지 않았기 때문에, 100~200개의 결과가 포함된 매우 긴 검색 페이지를 자주 반환했습니다. 검색 결과를 너무 빨리 잘라내고 싶지는 않았지만, 그 때문에 일부 기기에서는 속도가 느려졌습니다. 이를 위해 작은 트릭을 구현했습니다. 대부분의 검색 결과를 HTML 주석(<code><!-- --></code>)으로 감싼 뒤, 결과가 표시되어야 하는 시점을 감지하는 간단한 Javascript를 작성했고, 그 순간 주석을 풀어 표시되도록 했습니다:"
+msgstr "현재 진행 중인 작업을 간단히 맛보실 수 있도록, 최근의 클라이언트 측 성능 개선 작업을 예로 들어보겠습니다. 아직 페이지네이션을 구현하지 않았기 때문에, 100~200개의 결과가 포함된 매우 긴 검색 페이지를 자주 반환했습니다. 검색 결과를 너무 빨리 잘라내고 싶지는 않았지만, 그 때문에 일부 기기에서는 속도가 느려졌습니다. 이를 위해 작은 트릭을 구현했습니다. 대부분의 검색 결과를 HTML 주석(<code>&lt;!-- --&gt;</code>)으로 감싼 뒤, 결과가 표시되어야 하는 시점을 감지하는 간단한 Javascript를 작성했고, 그 순간 주석을 풀어 표시되도록 했습니다:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM “가상화(virtualization)”를 23줄로 구현했고, 거창한 라이브러리도 필요 없었습니다! 시간이 제한되어 있고 실제로 해결해야 할 문제가 있을 때, 결국 이런 빠르고 실용적인 코드가 나오곤 합니다. 이제 저속 기기에서도 검색이 잘 동작한다는 보고를 받았습니다!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a>은 고서(ancient books) 컬렉션입니다. <q>bpb9v</q>의 설명: “1. CADAL에는 두 단계의 구축 기간이 있는데, 1단계(100만 권 디지털화)는 2001~2006년, 2단계(150만 권 디지털화)는 2007~2012년입니다. 앞서 ‘woz9ts’가 다운로드 링크를 공유했던 라이브러리는 1단계 자료입니다.<br>2. 이 라이브러리는 2016년 이전에 ‘h’라는 사람이 다운로드했습니다. 이들은 일부 허점을 이용해 다운로드했습니다. 제가 이 라이브러리에 대해 찾은 가장 이른 링크는 2015년 4월에 게시되었습니다.<br>3. 이 라이브러리에는 60만 개가 넘는 파일이 있으며, 그중 약 절반은 도서나 잡지이고 나머지 절반은 논문입니다. id로 분리할 방법은 없어 보입니다.<br>4. ‘h’가 2021년에 2단계에서 다운로드한 일부 파일을 공유했다는 얘기를 들었지만, 이에 대한 다른 정보 출처는 찾지 못했습니다. 또한 제 클라우드 드라이브에서 <REDACTED>라는 폴더를 발견했는데, 그 안에 Duxiu 책이 많이 들어 있습니다. 다만 이것이 어디에서 왔는지는 모르겠습니다.”"
+msgstr "<a {cadal_edu}>CADAL</a>은 고서(ancient books) 컬렉션입니다. <q>bpb9v</q>의 설명: “1. CADAL에는 두 단계의 구축 기간이 있는데, 1단계(100만 권 디지털화)는 2001~2006년, 2단계(150만 권 디지털화)는 2007~2012년입니다. 앞서 ‘woz9ts’가 다운로드 링크를 공유했던 라이브러리는 1단계 자료입니다.<br>2. 이 라이브러리는 2016년 이전에 ‘h’라는 사람이 다운로드했습니다. 이들은 일부 허점을 이용해 다운로드했습니다. 제가 이 라이브러리에 대해 찾은 가장 이른 링크는 2015년 4월에 게시되었습니다.<br>3. 이 라이브러리에는 60만 개가 넘는 파일이 있으며, 그중 약 절반은 도서나 잡지이고 나머지 절반은 논문입니다. id로 분리할 방법은 없어 보입니다.<br>4. ‘h’가 2021년에 2단계에서 다운로드한 일부 파일을 공유했다는 얘기를 들었지만, 이에 대한 다른 정보 출처는 찾지 못했습니다. 또한 제 클라우드 드라이브에서 &lt;REDACTED&gt;라는 폴더를 발견했는데, 그 안에 Duxiu 책이 많이 들어 있습니다. 다만 이것이 어디에서 왔는지는 모르겠습니다.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "자원봉사자 “w”가 <a {ptpress_com}>Posts & Telecom Press</a>를 스크래핑한 자료입니다."
+msgstr "자원봉사자 “w”가 <a {ptpress_com}>Posts &amp; Telecom Press</a>를 스크래핑한 자료입니다."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3799,7 +3799,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "멤버십은 해당 상황을 반영하여 연장될 것입니다."
 
 msgid "layout.index.footer.dont_email"
-msgstr "<a {a_request}>도서 요청</a>이나 소량의 (<10k) <a {a_upload}>업로드</a>를 위해 이메일을 보내지 마세요."
+msgstr "<a {a_request}>도서 요청</a>이나 소량의 (&lt;10k) <a {a_upload}>업로드</a>를 위해 이메일을 보내지 마세요."
 
 msgid "page.donate.please_include"
 msgstr "계정 또는 기부 관련 질문을 할 때 계정 ID, 스크린샷, 영수증 등 가능한 한 많은 정보를 추가해 주세요. 저희는 이메일을 1-2주에 한 번만 확인하므로, 이 정보를 포함하지 않으면 해결이 지연될 수 있습니다."
@@ -4456,7 +4456,7 @@ msgstr "자원봉사자 “bl”이 <a {a_href1}>台湾华文电子书库 (Taiwa
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "자원봉사자 “w”가 <a {ptpress_com}>Posts & Telecom Press</a>에서 스크레이프한 자료입니다. <a {a1}><q>Other metadata scrapes</q></a>의 <q>ptpress</q> metadata에 해당합니다."
+msgstr "자원봉사자 “w”가 <a {ptpress_com}>Posts &amp; Telecom Press</a>에서 스크레이프한 자료입니다. <a {a1}><q>Other metadata scrapes</q></a>의 <q>ptpress</q> metadata에 해당합니다."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -5606,7 +5606,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} 부분 일치"
 
 msgid "page.volunteering.title"
-msgstr "자원봉사 & 현상금"
+msgstr "자원봉사 &amp; 현상금"
 
 msgid "page.volunteering.intro.text1"
 msgstr "안나의 아카이브는 귀하와 같은 자원봉사자들에게 의존합니다. 모든 수준의 헌신을 환영하며, 저희가 찾고 있는 도움의 주요 카테고리는 두 가지입니다:"
@@ -5804,7 +5804,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "메타데이터 개선"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "자원봉사 & 현상금"
+msgstr "자원봉사 &amp; 현상금"
 
 msgid "layout.index.header.nav.translate"
 msgstr "번역 ↗"

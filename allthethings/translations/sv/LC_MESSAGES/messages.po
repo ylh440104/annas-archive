@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Vi anser att information ska vara fri, och vår egen kod är inget undantag. Vi har släppt all vår kod på vår privat hostade Gitlab-instans: <a {annas_archive}>Annas programvara</a>. Vi använder också ärendehanteraren för att organisera vårt arbete. Om du vill engagera dig i vår utveckling är detta en utmärkt plats att börja på."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "För att ge dig en försmak av vad vi arbetar med kan du ta en titt på vårt senaste arbete med prestandaförbättringar på klientsidan. Eftersom vi ännu inte har implementerat sidindelning returnerade vi ofta mycket långa söksidor, med 100–200 resultat. Vi ville inte kapa sökresultaten för tidigt, men det innebar att vissa enheter blev långsamma. Därför implementerade vi ett litet trick: vi omslöt de flesta sökresultat i HTML-kommentarer (<code><!-- --></code>) och skrev sedan lite Javascript som upptäcker när ett resultat ska bli synligt, varpå vi packar upp kommentaren:"
+msgstr "För att ge dig en försmak av vad vi arbetar med kan du ta en titt på vårt senaste arbete med prestandaförbättringar på klientsidan. Eftersom vi ännu inte har implementerat sidindelning returnerade vi ofta mycket långa söksidor, med 100–200 resultat. Vi ville inte kapa sökresultaten för tidigt, men det innebar att vissa enheter blev långsamma. Därför implementerade vi ett litet trick: vi omslöt de flesta sökresultat i HTML-kommentarer (<code>&lt;!-- --&gt;</code>) och skrev sedan lite Javascript som upptäcker när ett resultat ska bli synligt, varpå vi packar upp kommentaren:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM-”virtualisering” implementerad på 23 rader, inget behov av avancerade bibliotek! Det är den sortens snabba, pragmatiska kod man landar i när tiden är knapp och det finns verkliga problem som måste lösas. Det har rapporterats att vår sökning nu fungerar bra på långsamma enheter!"
@@ -2504,7 +2504,7 @@ msgstr "cadal"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> är en samling av gamla böcker. <q>bpb9v</q> förklarar: ”1. CADAL har två byggnadsfaser, den första (en miljon böcker digitaliserade) från 2001 till 2006 och den andra (1,5 miljoner böcker digitaliserade) från 2007 till 2012. Biblioteket vars nedladdningslänk skickades av \"woz9ts\" tidigare är från den första fasen.<br>2. Detta bibliotek laddades ner innan 2016, av någon som heter \"h\". De utnyttjade några säkerhetshål för att ladda ner. Den tidigaste länken jag hittade om detta bibliotek postades i april 2015.<br>3. I detta bibliotek finns det mer än 600 000 filer, ungefär hälften av dem är böcker eller tidskrifter, den andra hälften är artiklar. Det verkar inte finnas något sätt att separera dem med id.<br>4. Jag hörde att \"h\" delade några filer som hämtats från den andra fasen 2021, men jag hittade ingen annan informationskälla för detta. Dessutom hittade jag en mapp kallad <REDACTED> i min molndrive, som innehåller många DuXiu-böcker, men jag vet inte varifrån de kommer.”"
+msgstr "<a {cadal_edu}>CADAL</a> är en samling av gamla böcker. <q>bpb9v</q> förklarar: ”1. CADAL har två byggnadsfaser, den första (en miljon böcker digitaliserade) från 2001 till 2006 och den andra (1,5 miljoner böcker digitaliserade) från 2007 till 2012. Biblioteket vars nedladdningslänk skickades av \"woz9ts\" tidigare är från den första fasen.<br>2. Detta bibliotek laddades ner innan 2016, av någon som heter \"h\". De utnyttjade några säkerhetshål för att ladda ner. Den tidigaste länken jag hittade om detta bibliotek postades i april 2015.<br>3. I detta bibliotek finns det mer än 600 000 filer, ungefär hälften av dem är böcker eller tidskrifter, den andra hälften är artiklar. Det verkar inte finnas något sätt att separera dem med id.<br>4. Jag hörde att \"h\" delade några filer som hämtats från den andra fasen 2021, men jag hittade ingen annan informationskälla för detta. Dessutom hittade jag en mapp kallad &lt;REDACTED&gt; i min molndrive, som innehåller många DuXiu-böcker, men jag vet inte varifrån de kommer.”"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header3"
@@ -2598,7 +2598,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Skrapning av <a {ptpress_com}>Posts & Telecom Press</a> av volontären ”w”."
+msgstr "Skrapning av <a {ptpress_com}>Posts &amp; Telecom Press</a> av volontären ”w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3820,7 +3820,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Medlemskap kommer att förlängas därefter."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Mejla oss inte för att <a {a_request}>begära böcker</a> eller små (<10k) <a {a_upload}>uppladdningar</a>."
+msgstr "Mejla oss inte för att <a {a_request}>begära böcker</a> eller små (&lt;10k) <a {a_upload}>uppladdningar</a>."
 
 msgid "page.donate.please_include"
 msgstr "När du ställer frågor om konto eller donationer, lägg till ditt konto-ID, skärmbilder, kvitton, så mycket information som möjligt. Vi kontrollerar bara vår e-post var 1–2:e vecka, så om du inte tar med denna information kommer det att fördröja en lösning."
@@ -4478,7 +4478,7 @@ msgstr "Skrapning av <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, 
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Skrapning av <a {ptpress_com}>Posts & Telecom Press</a> av volontären ”w”. Motsvarar <q>ptpress</q>-metadata i <a {a1}><q>Andra metadata-skrapningar</q></a>."
+msgstr "Skrapning av <a {ptpress_com}>Posts &amp; Telecom Press</a> av volontären ”w”. Motsvarar <q>ptpress</q>-metadata i <a {a1}><q>Andra metadata-skrapningar</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4791,7 +4791,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Vi skulle gärna vilja att folk sätter upp <a {a_mirrors}>spegelservrar</a>, och vi kommer att stödja detta ekonomiskt."
 
 msgid "page.about.help.volunteer"
-msgstr "För mer omfattande information om hur du kan hjälpa till som volontär, se vår sida <a {a_volunteering}>Volontärarbete & belöningar</a>."
+msgstr "För mer omfattande information om hur du kan hjälpa till som volontär, se vår sida <a {a_volunteering}>Volontärarbete &amp; belöningar</a>."
 
 msgid "page.faq.slow.title"
 msgstr "Varför är de långsamma nedladdningarna så långsamma?"
@@ -5628,7 +5628,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} delvisa träffar"
 
 msgid "page.volunteering.title"
-msgstr "Volontärarbete & Belöningar"
+msgstr "Volontärarbete &amp; Belöningar"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Annas Arkiv förlitar sig på volontärer som du. Vi välkomnar alla engagemangsnivåer och har två huvudkategorier av hjälp vi söker:"
@@ -5826,7 +5826,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Förbättra metadata"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Volontärarbete & Belöningar"
+msgstr "Volontärarbete &amp; Belöningar"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Översätta ↗"
@@ -6308,7 +6308,7 @@ msgstr "Nästa"
 #~ msgstr "Det finns trots detta flera sätt att använda kredit-/betalkort, genom våra andra betalningsmetoder:"
 
 #~ msgid "page.md5.box.download.header_slow"
-#~ msgstr "🐢 Långsamma & externa nedladdningar"
+#~ msgstr "🐢 Långsamma &amp; externa nedladdningar"
 
 #~ msgid "page.md5.box.download.header_generic"
 #~ msgstr "Nedladdningar"

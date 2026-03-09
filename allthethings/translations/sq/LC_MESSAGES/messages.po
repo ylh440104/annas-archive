@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Ne besojmë se informacioni duhet të jetë i lirë, dhe kodi ynë nuk bën përjashtim. Kemi publikuar të gjithë kodin tonë në instancën tonë Gitlab të hostuar privatisht: <a {annas_archive}>Softueri i Annës</a>. Përdorim gjithashtu issue tracker-in për të organizuar punën tonë. Nëse dëshironi të angazhoheni me zhvillimin tonë, ky është një vend i shkëlqyer për të filluar."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Për t’ju dhënë një shije të gjërave ku po punojmë, shihni punën tonë të fundit mbi përmirësimet e performancës në anën e klientit. Meqë ende nuk kemi zbatuar paginimin, shpesh kthenim faqe kërkimi shumë të gjata, me 100–200 rezultate. Nuk donim t’i ndërprisnim rezultatet e kërkimit shumë herët, por kjo do të thoshte se do të ngadalësonte disa pajisje. Për këtë, zbatuam një truk të vogël: i mbështollëm shumicën e rezultateve të kërkimit në komente HTML (<code><!-- --></code>), dhe pastaj shkruam një Javascript të vogël që do të zbulonte kur një rezultat duhej të bëhej i dukshëm; në atë moment do ta çmbështillnim komentin:"
+msgstr "Për t’ju dhënë një shije të gjërave ku po punojmë, shihni punën tonë të fundit mbi përmirësimet e performancës në anën e klientit. Meqë ende nuk kemi zbatuar paginimin, shpesh kthenim faqe kërkimi shumë të gjata, me 100–200 rezultate. Nuk donim t’i ndërprisnim rezultatet e kërkimit shumë herët, por kjo do të thoshte se do të ngadalësonte disa pajisje. Për këtë, zbatuam një truk të vogël: i mbështollëm shumicën e rezultateve të kërkimit në komente HTML (<code>&lt;!-- --&gt;</code>), dhe pastaj shkruam një Javascript të vogël që do të zbulonte kur një rezultat duhej të bëhej i dukshëm; në atë moment do ta çmbështillnim komentin:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "“Virtualizimi” i DOM-it i zbatuar në 23 rreshta, pa nevojë për biblioteka të sofistikuara! Ky është lloji i kodit të shpejtë pragmatik me të cilin përfundon kur ke pak kohë dhe probleme reale që duhen zgjidhur. Është raportuar se kërkimi ynë tani funksionon mirë në pajisje të ngadalta!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> është një koleksion librash të lashtë. <q>bpb9v</q> shpjegon: “1. CADAL ka dy faza ndërtimi: e para (një milion libra të digjitalizuar) nga 2001 deri më 2006 dhe e dyta (1,5 milion libra të digjitalizuar) nga 2007 deri më 2012. Biblioteka, lidhja e shkarkimit e së cilës u dërgua më parë nga “woz9ts”, është nga faza e parë.<br>2. Kjo bibliotekë u shkarkua para vitit 2016 nga dikush me emrin “h”. Ata shfrytëzuan disa boshllëqe për të shkarkuar. Lidhjen më të hershme që gjeta për këtë bibliotekë ishte postuar në prill 2015.<br>3. Në këtë bibliotekë ka më shumë se 600.000 skedarë; rreth gjysma e tyre janë libra ose revista, ndërsa gjysma tjetër janë punime. Nuk duket se ka një mënyrë për t’i ndarë sipas ID-së.<br>4. Kam dëgjuar se “h” ndau disa skedarë të shkarkuar nga faza e dytë në 2021, por nuk gjeta ndonjë burim tjetër informacioni për këtë. Përveç kësaj, gjeta një dosje të quajtur <REDACTED> në cloud drive-in tim, e cila përmban shumë libra Duxiu, por nuk e di nga vjen.”"
+msgstr "<a {cadal_edu}>CADAL</a> është një koleksion librash të lashtë. <q>bpb9v</q> shpjegon: “1. CADAL ka dy faza ndërtimi: e para (një milion libra të digjitalizuar) nga 2001 deri më 2006 dhe e dyta (1,5 milion libra të digjitalizuar) nga 2007 deri më 2012. Biblioteka, lidhja e shkarkimit e së cilës u dërgua më parë nga “woz9ts”, është nga faza e parë.<br>2. Kjo bibliotekë u shkarkua para vitit 2016 nga dikush me emrin “h”. Ata shfrytëzuan disa boshllëqe për të shkarkuar. Lidhjen më të hershme që gjeta për këtë bibliotekë ishte postuar në prill 2015.<br>3. Në këtë bibliotekë ka më shumë se 600.000 skedarë; rreth gjysma e tyre janë libra ose revista, ndërsa gjysma tjetër janë punime. Nuk duket se ka një mënyrë për t’i ndarë sipas ID-së.<br>4. Kam dëgjuar se “h” ndau disa skedarë të shkarkuar nga faza e dytë në 2021, por nuk gjeta ndonjë burim tjetër informacioni për këtë. Përveç kësaj, gjeta një dosje të quajtur &lt;REDACTED&gt; në cloud drive-in tim, e cila përmban shumë libra Duxiu, por nuk e di nga vjen.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Koleksionim (scrape) i <a {ptpress_com}>Posts & Telecom Press</a> nga vullnetari “w”."
+msgstr "Koleksionim (scrape) i <a {ptpress_com}>Posts &amp; Telecom Press</a> nga vullnetari “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Anëtarësimet do të zgjaten në përputhje me rrethanat."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Mos na dërgoni email për të <a {a_request}>kërkuar libra</a> ose <a {a_upload}>ngarkime</a> të vogla (<10k)."
+msgstr "Mos na dërgoni email për të <a {a_request}>kërkuar libra</a> ose <a {a_upload}>ngarkime</a> të vogla (&lt;10k)."
 
 msgid "page.donate.please_include"
 msgstr "Kur bëni pyetje për llogarinë ose donacionet, shtoni ID-në e llogarisë suaj, pamje ekrani, faturat/dëshmitë e pagesës, sa më shumë informacion të jetë e mundur. Ne e kontrollojmë email-in vetëm çdo 1–2 javë, ndaj mos-përfshirja e këtij informacioni do të vonojë çdo zgjidhje."
@@ -4459,7 +4459,7 @@ msgstr "Scrape nga <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, ng
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape nga <a {ptpress_com}>Posts & Telecom Press</a> nga vullnetari “w”. Korrespondon me metadata <q>ptpress</q> te <a {a1}><q>Scrape të tjera të metadata</q></a>."
+msgstr "Scrape nga <a {ptpress_com}>Posts &amp; Telecom Press</a> nga vullnetari “w”. Korrespondon me metadata <q>ptpress</q> te <a {a1}><q>Scrape të tjera të metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -4772,7 +4772,7 @@ msgid "page.faq.help.mirrors"
 msgstr "Do të donim shumë që njerëzit të vendosnin <a {a_mirrors}>pasqyra</a>, dhe ne do ta mbështesim këtë financiarisht."
 
 msgid "page.about.help.volunteer"
-msgstr "Për më shumë informacion të hollësishëm se si të bëheni vullnetar, shihni faqen tonë <a {a_volunteering}>Vullnetarizëm & Shpërblime</a>."
+msgstr "Për më shumë informacion të hollësishëm se si të bëheni vullnetar, shihni faqen tonë <a {a_volunteering}>Vullnetarizëm &amp; Shpërblime</a>."
 
 msgid "page.faq.slow.title"
 msgstr "Pse shkarkimet e ngadalta janë kaq të ngadalta?"
@@ -5609,7 +5609,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} ndeshjet e pjesshme"
 
 msgid "page.volunteering.title"
-msgstr "Vullnetarizëm & Shpërblime"
+msgstr "Vullnetarizëm &amp; Shpërblime"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Arkivi i Anës mbështetet te vullnetarë si ju. Ne mirëpresim çdo nivel angazhimi dhe kemi dy kategori kryesore ndihme që po kërkojmë:"
@@ -5807,7 +5807,7 @@ msgid "layout.index.header.nav.improve_metadata"
 msgstr "Përmirësoni metadata"
 
 msgid "layout.index.header.nav.volunteering"
-msgstr "Vullnetarizëm & Shpërblime"
+msgstr "Vullnetarizëm &amp; Shpërblime"
 
 msgid "layout.index.header.nav.translate"
 msgstr "Përkthejeni ↗"

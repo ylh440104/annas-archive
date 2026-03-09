@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Naniniwala kami na dapat malaya ang impormasyon, at walang eksepsiyon ang sarili naming code. Inilabas namin ang lahat ng aming code sa aming pribadong naka-host na Gitlab instance: <a {annas_archive}>Software ni Anna</a>. Ginagamit din namin ang issue tracker upang ayusin ang aming trabaho. Kung gusto mong makilahok sa aming development, magandang lugar ito upang magsimula."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Upang mabigyan ka ng ideya sa mga bagay na ginagawa namin, tingnan ang aming kamakailang trabaho sa mga pagpapahusay sa performance sa client-side. Dahil hindi pa namin naipapatupad ang pagination, madalas kaming nagbabalik ng napakahahabang pahina ng paghahanap, na may 100–200 resulta. Ayaw naming putulin agad ang mga resulta ng paghahanap, ngunit nangangahulugan din ito na bumabagal ito sa ilang device. Para rito, nagpatupad kami ng munting trick: binalot namin ang karamihan ng mga resulta ng paghahanap sa mga HTML comment (<code><!-- --></code>), at pagkatapos ay nagsulat ng maliit na Javascript na tutukoy kung kailan dapat maging nakikita ang isang resulta, at sa sandaling iyon ay ia-unwrapper namin ang comment:"
+msgstr "Upang mabigyan ka ng ideya sa mga bagay na ginagawa namin, tingnan ang aming kamakailang trabaho sa mga pagpapahusay sa performance sa client-side. Dahil hindi pa namin naipapatupad ang pagination, madalas kaming nagbabalik ng napakahahabang pahina ng paghahanap, na may 100–200 resulta. Ayaw naming putulin agad ang mga resulta ng paghahanap, ngunit nangangahulugan din ito na bumabagal ito sa ilang device. Para rito, nagpatupad kami ng munting trick: binalot namin ang karamihan ng mga resulta ng paghahanap sa mga HTML comment (<code>&lt;!-- --&gt;</code>), at pagkatapos ay nagsulat ng maliit na Javascript na tutukoy kung kailan dapat maging nakikita ang isang resulta, at sa sandaling iyon ay ia-unwrapper namin ang comment:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "Naipatupad ang DOM “virtualization” sa 23 linya, walang kailangang magarbong library! Ito ang uri ng mabilis at praktikal na code na nauuwi ka kapag limitado ang oras, at may tunay na mga problemang kailangang lutasin. Naiulat na gumagana na ngayon nang maayos ang aming paghahanap kahit sa mababagal na device!"
@@ -2503,7 +2503,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> ay isang koleksiyon ng mga sinaunang aklat. Ipinaliliwanag ni <q>bpb9v</q>: “1. May dalawang yugto ng pagbuo ang CADAL: ang una (isang milyong aklat na na-digitize) mula 2001 hanggang 2006 at ang ikalawa (1.5 milyong aklat na na-digitize) mula 2007 hanggang 2012. Ang aklatan na ang download link ay ipinadala noon ni “woz9ts” ay mula sa unang yugto.<br>2. Na-download ang aklatang ito bago ang 2016, ng isang taong may pangalang “h”. Sinamantala nila ang ilang butas (loopholes) upang makapag-download. Ang pinakamaagang link na nakita ko tungkol sa aklatang ito ay naipost noong Abril 2015.<br>3. Sa aklatang ito ay may mahigit 600,000 file, at humigit-kumulang kalahati nito ay mga aklat o magasin, ang kalahati naman ay mga papel (papers). Mukhang walang paraan upang paghiwalayin ang mga ito ayon sa id.<br>4. Narinig ko na nagbahagi si “h” ng ilang file na na-download mula sa ikalawang yugto noong 2021, ngunit wala akong nahanap na iba pang mapagkukunan ng impormasyon tungkol dito. Bukod pa rito, may nakita akong folder na tinatawag na <REDACTED> sa aking cloud drive, na naglalaman ng maraming aklat ng Duxiu, ngunit hindi ko alam kung saan ito nagmula.”"
+msgstr "<a {cadal_edu}>CADAL</a> ay isang koleksiyon ng mga sinaunang aklat. Ipinaliliwanag ni <q>bpb9v</q>: “1. May dalawang yugto ng pagbuo ang CADAL: ang una (isang milyong aklat na na-digitize) mula 2001 hanggang 2006 at ang ikalawa (1.5 milyong aklat na na-digitize) mula 2007 hanggang 2012. Ang aklatan na ang download link ay ipinadala noon ni “woz9ts” ay mula sa unang yugto.<br>2. Na-download ang aklatang ito bago ang 2016, ng isang taong may pangalang “h”. Sinamantala nila ang ilang butas (loopholes) upang makapag-download. Ang pinakamaagang link na nakita ko tungkol sa aklatang ito ay naipost noong Abril 2015.<br>3. Sa aklatang ito ay may mahigit 600,000 file, at humigit-kumulang kalahati nito ay mga aklat o magasin, ang kalahati naman ay mga papel (papers). Mukhang walang paraan upang paghiwalayin ang mga ito ayon sa id.<br>4. Narinig ko na nagbahagi si “h” ng ilang file na na-download mula sa ikalawang yugto noong 2021, ngunit wala akong nahanap na iba pang mapagkukunan ng impormasyon tungkol dito. Bukod pa rito, may nakita akong folder na tinatawag na &lt;REDACTED&gt; sa aking cloud drive, na naglalaman ng maraming aklat ng Duxiu, ngunit hindi ko alam kung saan ito nagmula.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2578,7 +2578,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Pagkaskrape ng <a {ptpress_com}>Posts & Telecom Press</a> ng boluntaryong “w”."
+msgstr "Pagkaskrape ng <a {ptpress_com}>Posts &amp; Telecom Press</a> ng boluntaryong “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3800,7 +3800,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Ang mga membership ay pahahabain nang naaayon."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Huwag kaming i-email para <a {a_request}>humiling ng mga aklat</a> o para sa maliliit (<10k) na <a {a_upload}>pag-upload</a>."
+msgstr "Huwag kaming i-email para <a {a_request}>humiling ng mga aklat</a> o para sa maliliit (&lt;10k) na <a {a_upload}>pag-upload</a>."
 
 msgid "page.donate.please_include"
 msgstr "Kapag nagtatanong tungkol sa account o donasyon, idagdag ang inyong account ID, mga screenshot, resibo, at hangga’t maaari ay mas maraming impormasyon. Sinusuri lang namin ang aming email tuwing 1–2 linggo, kaya kung wala ang impormasyong ito, maaantala ang anumang pagresolba."
@@ -4458,7 +4458,7 @@ msgstr "Scrape ng <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, mul
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Scrape ng <a {ptpress_com}>Posts & Telecom Press</a> ng boluntaryong “w”. Tumutugma ito sa <q>ptpress</q> metadata sa <a {a1}><q>Iba pang mga scrape ng metadata</q></a>."
+msgstr "Scrape ng <a {ptpress_com}>Posts &amp; Telecom Press</a> ng boluntaryong “w”. Tumutugma ito sa <q>ptpress</q> metadata sa <a {a1}><q>Iba pang mga scrape ng metadata</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
@@ -5608,7 +5608,7 @@ msgid "page.search.results.partial"
 msgstr "{num:d} bahagyang tugma"
 
 msgid "page.volunteering.title"
-msgstr "Volunteering & Bounties"
+msgstr "Volunteering &amp; Bounties"
 
 msgid "page.volunteering.intro.text1"
 msgstr "Ang Anna's Archive ay umaasa sa mga boluntaryong katulad mo. Tinatanggap namin ang lahat ng antas ng pangako, at may dalawang pangunahing kategorya ng tulong na hinahanap namin:"

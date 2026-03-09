@@ -1660,7 +1660,7 @@ msgid "blog.annas-update-2022.open-source.text1"
 msgstr "Ni kredas, ke informo devas esti libera, kaj nia propra kodo ne estas escepto. Ni publikigis la tutan nian kodon en nia private gastigita Gitlab-instanco: <a {annas_archive}>Programaro de Anna</a>. Ni ankaŭ uzas la problem-spurilon por organizi nian laboron. Se vi volas partopreni nian evoluigon, ĉi tio estas bonega loko por ekkomenci."
 
 msgid "blog.annas-update-2022.open-source.text2"
-msgstr "Por doni al vi gustumon de tio, pri kio ni laboras, rigardu nian lastatempan laboron pri plibonigoj de rendimentoj ĉe la klientflanko. Ĉar ni ankoraŭ ne enkondukis paĝigon, ni ofte liveris tre longajn serĉpaĝojn, kun 100–200 rezultoj. Ni ne volis tro frue detranĉi la serĉrezultojn, sed tio signifis, ke kelkaj aparatoj malrapidiĝis. Por tio, ni efektivigis etan trukon: ni envolvis la plejmulton de serĉrezultoj en HTML-komentoj (<code><!-- --></code>), kaj poste skribis etan Javascript-on, kiu detektus kiam rezulto devus fariĝi videbla, kaj tiam ni malenvolvus la komenton:"
+msgstr "Por doni al vi gustumon de tio, pri kio ni laboras, rigardu nian lastatempan laboron pri plibonigoj de rendimentoj ĉe la klientflanko. Ĉar ni ankoraŭ ne enkondukis paĝigon, ni ofte liveris tre longajn serĉpaĝojn, kun 100–200 rezultoj. Ni ne volis tro frue detranĉi la serĉrezultojn, sed tio signifis, ke kelkaj aparatoj malrapidiĝis. Por tio, ni efektivigis etan trukon: ni envolvis la plejmulton de serĉrezultoj en HTML-komentoj (<code>&lt;!-- --&gt;</code>), kaj poste skribis etan Javascript-on, kiu detektus kiam rezulto devus fariĝi videbla, kaj tiam ni malenvolvus la komenton:"
 
 msgid "blog.annas-update-2022.open-source.text3"
 msgstr "DOM-“virtualigo” efektivigita en 23 linioj, sen bezono de luksaj bibliotekoj! Tia estas la speco de rapida, pragmata kodo, kiun oni finas havi, kiam tempo estas limigita kaj ekzistas realaj problemoj solvotaj. Oni raportis, ke nia serĉo nun bone funkcias sur malrapidaj aparatoj!"
@@ -2543,7 +2543,7 @@ msgid "blog.finished-chinese-release.header2"
 msgstr "cadal"
 
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a {cadal_edu}>CADAL</a> estas kolekto de antikvaj libroj. <q>bpb9v</q> klarigas: “1. CADAL havas du konstruajn etapojn: la unua (unu miliono da libroj ciferecigitaj) de 2001 ĝis 2006 kaj la dua (1,5 milionoj da libroj ciferecigitaj) de 2007 ĝis 2012. La biblioteko, kies elŝuta ligilo estis sendita de ‘woz9ts’ antaŭe, estas el la unua etapo.<br>2. Ĉi tiu biblioteko estis elŝutita antaŭ 2016, de iu nomata ‘h’. Ili utiligis kelkajn truojn por elŝuti. La plej fruan ligilon, kiun mi trovis pri ĉi tiu biblioteko, oni afiŝis en aprilo 2015.<br>3. En ĉi tiu biblioteko estas pli ol 600 000 dosieroj; proksimume duono el ili estas libroj aŭ revuoj, la alia duono estas artikoloj. Ŝajnas, ke ne ekzistas maniero apartigi ilin laŭ id.<br>4. Mi aŭdis, ke ‘h’ dividis kelkajn dosierojn elŝutitajn el la dua etapo en 2021, sed mi ne trovis alian informfonton pri tio. Krome, mi trovis dosierujon nomatan <REDACTED> en mia nuba disko, kiu enhavas multajn Duxiu-librojn, sed mi ne scias, de kie ĝi devenas.”"
+msgstr "<a {cadal_edu}>CADAL</a> estas kolekto de antikvaj libroj. <q>bpb9v</q> klarigas: “1. CADAL havas du konstruajn etapojn: la unua (unu miliono da libroj ciferecigitaj) de 2001 ĝis 2006 kaj la dua (1,5 milionoj da libroj ciferecigitaj) de 2007 ĝis 2012. La biblioteko, kies elŝuta ligilo estis sendita de ‘woz9ts’ antaŭe, estas el la unua etapo.<br>2. Ĉi tiu biblioteko estis elŝutita antaŭ 2016, de iu nomata ‘h’. Ili utiligis kelkajn truojn por elŝuti. La plej fruan ligilon, kiun mi trovis pri ĉi tiu biblioteko, oni afiŝis en aprilo 2015.<br>3. En ĉi tiu biblioteko estas pli ol 600 000 dosieroj; proksimume duono el ili estas libroj aŭ revuoj, la alia duono estas artikoloj. Ŝajnas, ke ne ekzistas maniero apartigi ilin laŭ id.<br>4. Mi aŭdis, ke ‘h’ dividis kelkajn dosierojn elŝutitajn el la dua etapo en 2021, sed mi ne trovis alian informfonton pri tio. Krome, mi trovis dosierujon nomatan &lt;REDACTED&gt; en mia nuba disko, kiu enhavas multajn Duxiu-librojn, sed mi ne scias, de kie ĝi devenas.”"
 
 msgid "blog.finished-chinese-release.header3"
 msgstr "cgiym"
@@ -2618,7 +2618,7 @@ msgid "blog.finished-chinese-release.header13"
 msgstr "ptpress"
 
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "Skrapado de <a {ptpress_com}>Posts & Telecom Press</a> fare de volontulo “w”."
+msgstr "Skrapado de <a {ptpress_com}>Posts &amp; Telecom Press</a> fare de volontulo “w”."
 
 msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
@@ -3860,7 +3860,7 @@ msgid "layout.index.header.banner.issues.memberships_extended"
 msgstr "Membrecoj estos plilongigitaj laŭe."
 
 msgid "layout.index.footer.dont_email"
-msgstr "Ne retpoŝtu al ni por <a {a_request}>peti librojn</a> aŭ malgrandajn (<10k) <a {a_upload}>alŝutojn</a>."
+msgstr "Ne retpoŝtu al ni por <a {a_request}>peti librojn</a> aŭ malgrandajn (&lt;10k) <a {a_upload}>alŝutojn</a>."
 
 msgid "page.donate.please_include"
 msgstr "Kiam vi demandas pri konto aŭ donacoj, aldonu vian kont-ID, ekrankopiojn, kvitancojn, kiom eble plej da informoj. Ni kontrolas nian retpoŝton nur ĉiun 1–2 semajnojn, do ne inkluzivi ĉi tiujn informojn prokrastos ajnan solvon."
@@ -4518,7 +4518,7 @@ msgstr "Skrapo de <a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a>, de 
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "Skrapo de <a {ptpress_com}>Posts & Telecom Press</a> fare de volontulo “w”. Tio respondas al metadata <q>ptpress</q> en <a {a1}><q>Aliaj metadata-skrapoj</q></a>."
+msgstr "Skrapo de <a {ptpress_com}>Posts &amp; Telecom Press</a> fare de volontulo “w”. Tio respondas al metadata <q>ptpress</q> en <a {a1}><q>Aliaj metadata-skrapoj</q></a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"

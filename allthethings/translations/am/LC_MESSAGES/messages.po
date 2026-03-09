@@ -1,3 +1,4 @@
+#
 #, fuzzy
 msgid ""
 msgstr ""
@@ -16,11 +17,11 @@ msgstr ""
 
 #, fuzzy
 msgid "layout.index.invalid_request"
-msgstr "የተሳሳተ ጥያቄ። እባክዎን %(websites)s ይጎብኙ።"
+msgstr "የተሳሳተ ጥያቄ። እባክዎን {websites} ይጎብኙ።"
 
 #, fuzzy
 msgid "layout.index.header.tagline_new3"
-msgstr "📈&nbsp;%(book_count)s&nbsp;መጻሕፍት, %(paper_count)s&nbsp;ጽሁፎች — ለዘላለም የተጠበቁ።"
+msgstr "📈&nbsp;{book_count}&nbsp;መጻሕፍት, {paper_count}&nbsp;ጽሁፎች — ለዘላለም የተጠበቁ።"
 
 #, fuzzy
 msgid "common.md5_report_type_mapping.metadata"
@@ -72,19 +73,19 @@ msgstr "አስደናቂ አርኪቭ አስተዳዳሪ"
 
 #, fuzzy
 msgid "common.membership.format_currency.total"
-msgstr "%(amount)s ጠቅላላ"
+msgstr "{amount} ጠቅላላ"
 
 #, fuzzy
 msgid "common.membership.format_currency.total_with_usd"
-msgstr "%(amount)s (%(amount_usd)s) ጠቅላላ"
+msgstr "{amount} ({amount_usd}) ጠቅላላ"
 
 #, fuzzy
 msgid "common.membership.format_currency.amount_with_usd"
-msgstr "%(amount)s (%(amount_usd)s)"
+msgstr "{amount} ({amount_usd})"
 
 #, fuzzy
 msgid "common.donation.membership_bonus_parens"
-msgstr " (+%(num)s ተጨማሪ)"
+msgstr " (+{num} ተጨማሪ)"
 
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.0"
@@ -116,11 +117,11 @@ msgstr "መለገስ"
 
 #, fuzzy
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "<a %(a_donation)s>በሂደት ላይ ያለ የስጦታ ሂደት</a> አለዎት። አዲስ ስጦታ ማድረግ ከመጀመርዎ በፊት እባክዎን ያንን ስጦታ ያጠናቅቁ ወይም ይሰርዙት።"
+msgstr "<a {a_donation}>በሂደት ላይ ያለ የስጦታ ሂደት</a> አለዎት። አዲስ ስጦታ ማድረግ ከመጀመርዎ በፊት እባክዎን ያንን ስጦታ ያጠናቅቁ ወይም ይሰርዙት።"
 
 #, fuzzy
 msgid "page.donate.header.existing_unpaid_donation_view_all"
-msgstr "<a %(a_all_donations)s>ሁሉንም ስጦታዬን ይመልከቱ</a>"
+msgstr "<a {a_all_donations}>ሁሉንም ስጦታዬን ይመልከቱ</a>"
 
 #, fuzzy
 msgid "page.donate.header.text1"
@@ -128,15 +129,15 @@ msgstr "የአና አርካይቭ የማያስገባ ትስስር ነው፣ ክ�
 
 #, fuzzy
 msgid "page.donate.header.text2"
-msgstr "ለተጨማሪ መረጃ፣ <a %(a_donate)s>የስጦታ ጥያቄዎች እና መልሶች</a>ን ይመልከቱ።"
+msgstr "ለተጨማሪ መረጃ፣ <a {a_donate}>የስጦታ ጥያቄዎች እና መልሶች</a>ን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.donate.refer.text1"
-msgstr "ተጨማሪ አውርዶችን ለማግኘት፣ <a %(a_refer)s>ጓደኞችዎን ይጋብዙ</a>!"
+msgstr "ተጨማሪ አውርዶችን ለማግኘት፣ <a {a_refer}>ጓደኞችዎን ይጋብዙ</a>!"
 
 #, fuzzy
 msgid "page.donate.bonus_downloads.main"
-msgstr "በተጠቃሚ %(profile_link)s ተጠቃሚ በመጋበዝ ምክንያት %(percentage)s%% ተጨማሪ ፈጣን አውርዶችን ትገኛላችሁ።"
+msgstr "በተጠቃሚ {profile_link} ተጠቃሚ በመጋበዝ ምክንያት {percentage}% ተጨማሪ ፈጣን አውርዶችን ትገኛላችሁ።"
 
 #, fuzzy
 msgid "page.donate.bonus_downloads.period"
@@ -144,7 +145,7 @@ msgstr "ይህ ለሁሉም አባልነት ጊዜ ይተገበራል።"
 
 #, fuzzy
 msgid "page.donate.perks.fast_downloads"
-msgstr "%(number)s ፈጣን አውርዶች በየቀኑ"
+msgstr "{number} ፈጣን አውርዶች በየቀኑ"
 
 #, fuzzy
 msgid "page.donate.perks.if_you_donate_this_month"
@@ -152,7 +153,7 @@ msgstr "እስከዚህ ወር ድረስ ስጦታ በማድረግ!"
 
 #, fuzzy
 msgid "page.donate.membership_per_month"
-msgstr "$%(cost)s / ወር"
+msgstr "${cost} / ወር"
 
 #, fuzzy
 msgid "page.donate.buttons.join"
@@ -164,7 +165,7 @@ msgstr "ተመርጧል"
 
 #, fuzzy
 msgid "page.donate.buttons.up_to_discounts"
-msgstr "እስከ %(percentage)s%% ቅናሽ"
+msgstr "እስከ {percentage}% ቅናሽ"
 
 #, fuzzy
 msgid "page.donate.perks.scidb"
@@ -172,11 +173,11 @@ msgstr "SciDB ጽሁፎች <strong>ማስረጃ ሳይኖርቦት</strong> ያ�
 
 #, fuzzy
 msgid "page.donate.perks.jsonapi"
-msgstr "<a %(a_api)s>JSON API</a> መዳረሻ"
+msgstr "<a {a_api}>JSON API</a> መዳረሻ"
 
 #, fuzzy
 msgid "page.donate.perks.refer"
-msgstr "በ<a %(a_refer)s>ጓደኞችን በመጋበዝ</a> <strong>%(percentage)s%% ተጨማሪ አውርዶች</strong> ያግኙ።"
+msgstr "በ<a {a_refer}>ጓደኞችን በመጋበዝ</a> <strong>{percentage}% ተጨማሪ አውርዶች</strong> ያግኙ።"
 
 #, fuzzy
 msgid "page.donate.perks.credits"
@@ -196,7 +197,7 @@ msgstr "ከኋላ ያሉ ስራዎችን እና ማስታወቂያዎችን የ�
 
 #, fuzzy
 msgid "page.donate.perks.adopt"
-msgstr "“ቶሬንትን ይወስዱ”: በቶሬንት ፋይል ስም ውስጥ የተጠቃሚ ስምዎ ወይም መልእክትዎ <div %(div_months)s>በአመት አንድ ጊዜ እንደ አባልነት</div>"
+msgstr "“ቶሬንትን ይወስዱ”: በቶሬንት ፋይል ስም ውስጥ የተጠቃሚ ስምዎ ወይም መልእክትዎ <div {div_months}>በአመት አንድ ጊዜ እንደ አባልነት</div>"
 
 #, fuzzy
 msgid "page.donate.perks.legendary"
@@ -232,7 +233,7 @@ msgstr "ከባለጠጎች ወይም ተቋማት ትልቅ ስጦታዎችን �
 
 #, fuzzy
 msgid "page.donate.header.large_donations"
-msgstr "ከ $5000 በላይ ስጦታ ለመስጠት በቀጥታ በ %(email)s ያነጋግሩን።"
+msgstr "ከ $5000 በላይ ስጦታ ለመስጠት በቀጥታ በ {email} ያነጋግሩን።"
 
 #, fuzzy
 msgid "page.contact.title"
@@ -240,11 +241,11 @@ msgstr "የኢሜል አድራሻ"
 
 #, fuzzy
 msgid "page.donate.header.recurring"
-msgstr "እትም እንደ “በወር” ቢሆኑም፣ በዚህ ገጽ ላይ ያሉት አባልነቶች አንድ ጊዜ የሚሰጡ ስጦታዎች ናቸው (የተደጋጋሚ አይደሉም)። <a %(faq)s>የስጦታ ጥያቄ መልስ</a>ን ይመልከቱ።"
+msgstr "እትም እንደ “በወር” ቢሆኑም፣ በዚህ ገጽ ላይ ያሉት አባልነቶች አንድ ጊዜ የሚሰጡ ስጦታዎች ናቸው (የተደጋጋሚ አይደሉም)። <a {faq}>የስጦታ ጥያቄ መልስ</a>ን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.donate.without_membership"
-msgstr "እንዲሁም አባልነት ሳይሆን ማንኛውንም መጠን ስጦታ ለመስጠት እባክዎን ይህን የሞኔሮ (XMR) አድራሻ ይጠቀሙ: %(address)s."
+msgstr "እንዲሁም አባልነት ሳይሆን ማንኛውንም መጠን ስጦታ ለመስጠት እባክዎን ይህን የሞኔሮ (XMR) አድራሻ ይጠቀሙ: {address}."
 
 #, fuzzy
 msgid "page.donate.payment.select_method"
@@ -252,7 +253,7 @@ msgstr "እባክዎን የክፍያ ዘዴ ይምረጡ።"
 
 #, fuzzy
 msgid "page.donate.discount"
-msgstr "-%(percentage)s%%"
+msgstr "-{percentage}%"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.temporarily_unavailable"
@@ -260,7 +261,7 @@ msgstr "(በጊዜያዊነት አልተገኘም)"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.amazon_cc"
-msgstr "%(amazon)s የስጦታ ካርድ"
+msgstr "{amazon} የስጦታ ካርድ"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.bank_card_app"
@@ -268,7 +269,7 @@ msgstr "የባንክ ካርድ (በመተግበሪያ መጠቀም)"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.crypto"
-msgstr "ክሪፕቶ %(bitcoin_icon)s"
+msgstr "ክሪፕቶ {bitcoin_icon}"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.cashapp"
@@ -284,7 +285,7 @@ msgstr "የክሬዲት/ዲቢት ካርድ"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.paypal"
-msgstr "ፓይፓል (አሜሪካ) %(bitcoin_icon)s"
+msgstr "ፓይፓል (አሜሪካ) {bitcoin_icon}"
 
 #, fuzzy
 msgid "page.donate.payment.buttons.paypalreg"
@@ -344,7 +345,7 @@ msgstr "በክሪፕቶ ብቻ በ BTC, ETH, XMR, እና ሌሎች መስጠት 
 
 #, fuzzy
 msgid "page.donate.payment.desc.crypto_suggestion_dynamic"
-msgstr "ክሪፕቶከራንሲ ለመጀመሪያ ጊዜ እየተጠቀሙ ከሆነ፣ ቢትኮይን (የመጀመሪያ እና በጣም የተጠቀሰው ክሪፕቶከራንሲ) ለመግዛት እና ለመስጠት %(options)s መጠቀምን እንመክራለን።"
+msgstr "ክሪፕቶከራንሲ ለመጀመሪያ ጊዜ እየተጠቀሙ ከሆነ፣ ቢትኮይን (የመጀመሪያ እና በጣም የተጠቀሰው ክሪፕቶከራንሲ) ለመግዛት እና ለመስጠት {options} መጠቀምን እንመክራለን።"
 
 #, fuzzy
 msgid "page.donate.payment.processor.binance"
@@ -376,7 +377,7 @@ msgstr "እርስዎ Cash App ካለዎት፣ ይህ ለመለገስ ቀላሉ �
 
 #, fuzzy
 msgid "page.donate.payment.desc.cashapp_fee"
-msgstr "እባኮትን እንደ %(amount)s በታች ለሚሆኑ ግብይቶች ላይ፣ Cash App የ %(fee)s ክፍያ ሊያስከፍል ይችላል። ከ %(amount)s በላይ ግን፣ ነፃ ነው!"
+msgstr "እባኮትን እንደ {amount} በታች ለሚሆኑ ግብይቶች ላይ፣ Cash App የ {fee} ክፍያ ሊያስከፍል ይችላል። ከ {amount} በላይ ግን፣ ነፃ ነው!"
 
 #, fuzzy
 msgid "page.donate.payment.desc.revolut"
@@ -396,7 +397,7 @@ msgstr "Google Pay እና Apple Pay እንዲሁም ሊሰሩ ይችላሉ።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.elimate_discount"
-msgstr "እባኮትን ለትንሽ ስጦታዎች የክሬዲት ካርድ ክፍያዎች የእኛን %(discount)s%% ቅናሽ ሊያጠፉ ስለሚችሉ፣ ረዘም ያለ ምዝገባ እንመክራለን።"
+msgstr "እባኮትን ለትንሽ ስጦታዎች የክሬዲት ካርድ ክፍያዎች የእኛን {discount}% ቅናሽ ሊያጠፉ ስለሚችሉ፣ ረዘም ያለ ምዝገባ እንመክራለን።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.longer_subs"
@@ -424,7 +425,7 @@ msgstr "በአማዞን ስጦታ ካርድ ይለግሱ።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.amazon_round"
-msgstr "እባኮትን በእኛ እንገደዳለን የሚቀበሉትን መጠን ለማስተካከል (ቢያንስ %(minimum)s) እንደሚያስፈልግ ያስታውሱ።"
+msgstr "እባኮትን በእኛ እንገደዳለን የሚቀበሉትን መጠን ለማስተካከል (ቢያንስ {minimum}) እንደሚያስፈልግ ያስታውሱ።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.amazon_com"
@@ -432,7 +433,7 @@ msgstr "<strong>አስፈላጊ:</strong> እኛ አማዞን.comን ብቻ እ�
 
 #, fuzzy
 msgid "page.donate.payment.desc.amazon_cc"
-msgstr "<strong>አስተዋጽኦ:</strong> ይህ አማራጭ ለ%(amazon)s ነው። ሌላ የአማዞን ድረ ገጽ መጠቀም ከፈለጉ ከላይ ይምረጡት።"
+msgstr "<strong>አስተዋጽኦ:</strong> ይህ አማራጭ ለ{amazon} ነው። ሌላ የአማዞን ድረ ገጽ መጠቀም ከፈለጉ ከላይ ይምረጡት።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.credit_debit_backup"
@@ -444,11 +445,11 @@ msgstr "በክሬዲት/ዴቢት ካርድ በመጠቀም በAlipay መተግ�
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.header"
-msgstr "<span %(style)s>1</span> የAlipay መተግበሪያ ያግኙ"
+msgstr "<span {style}>1</span> የAlipay መተግበሪያ ያግኙ"
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.desc1"
-msgstr "የAlipay መተግበሪያውን ከ<a %(a_app_store)s>Apple App Store</a> ወይም <a %(a_play_store)s>Google Play Store</a> ያግኙ።"
+msgstr "የAlipay መተግበሪያውን ከ<a {a_app_store}>Apple App Store</a> ወይም <a {a_play_store}>Google Play Store</a> ያግኙ።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step1.desc2"
@@ -460,7 +461,7 @@ msgstr "ተጨማሪ የግል ዝርዝሮች አያስፈልጉም።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.header"
-msgstr "<span %(style)s>2</span> የባንክ ካርድ ያክሉ"
+msgstr "<span {style}>2</span> የባንክ ካርድ ያክሉ"
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.desc1"
@@ -468,7 +469,7 @@ msgstr "የሚደገፉ: Visa, MasterCard, JCB, Diners Club እና Discover።"
 
 #, fuzzy
 msgid "page.donate.payment.desc.bank_card_app.step2.desc2"
-msgstr "ተጨማሪ መረጃ ለማግኘት <a %(a_alipay)s>ይህን መመሪያ</a> ይመልከቱ።"
+msgstr "ተጨማሪ መረጃ ለማግኘት <a {a_alipay}>ይህን መመሪያ</a> ይመልከቱ።"
 
 msgid "page.donate.payment.desc.credit_debit_explained"
 msgstr "እኛ ቀጥሎ ክሬዲት/ዲቢት ካርዶችን ማገልገል አንችልም፣ ምክንያቱም ባንኮች እኛን ለመስራት አይፈልጉም። ☹ ሆኖም፣ በሌሎች የክፍያ ዘዴዎች በመጠቀም ክሬዲት/ዲቢት ካርዶችን ለመጠቀም ብዙ መንገዶች አሉ:"
@@ -483,7 +484,7 @@ msgstr "በክሬዲት/ዲቢት ካርድ አማዞን.com ስጦታ ካርዶ
 
 #, fuzzy
 msgid "page.donate.ccexp.alipay"
-msgstr "Alipay አለም አቀፍ ክሬዲት/ዲቢት ካርዶችን ይደግፋል። ተጨማሪ መረጃ ለማግኘት <a %(a_alipay)s>ይህን መመሪያ</a> ይመልከቱ።"
+msgstr "Alipay አለም አቀፍ ክሬዲት/ዲቢት ካርዶችን ይደግፋል። ተጨማሪ መረጃ ለማግኘት <a {a_alipay}>ይህን መመሪያ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.donate.ccexp.wechat"
@@ -515,27 +516,27 @@ msgstr "አለበለዚያ ክፍያው ይቀነሳል እና አባልነት�
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.paybis"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum})"
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.switchere"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s በአገር ላይ በመመርኮዝ ምንም ማረጋገጫ ለመጀመሪያ ግብይት አይኖርም)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum} በአገር ላይ በመመርኮዝ ምንም ማረጋገጫ ለመጀመሪያ ግብይት አይኖርም)"
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.munzen"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s, ምንም ማረጋገጫ ለመጀመሪያ ግብይት አይኖርም)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum}, ምንም ማረጋገጫ ለመጀመሪያ ግብይት አይኖርም)"
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.mercuryo"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum})"
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.moonpay"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum})"
 
 #, fuzzy
 msgid "page.donation.payment2cc.method.coingate"
-msgstr "(ከፍተኛ ቢያንስ: %(minimum)s)"
+msgstr "(ከፍተኛ ቢያንስ: {minimum})"
 
 #, fuzzy
 msgid "page.donation.payment2cc.cc2btc.outdated"
@@ -579,11 +580,11 @@ msgstr "96 ወራት"
 
 #, fuzzy
 msgid "page.donate.duration.summary"
-msgstr "<div %(div_monthly_cost)s></div><div %(div_after)s>ከ <span %(span_discount)s></span> ቅናሽ በኋላ</div><div %(div_total)s></div><div %(div_duration)s></div>"
+msgstr "<div {div_monthly_cost}></div><div {div_after}>ከ <span {span_discount}></span> ቅናሽ በኋላ</div><div {div_total}></div><div {div_duration}></div>"
 
 #, fuzzy
 msgid "page.donate.payment.minimum_method"
-msgstr "ይህ የክፍያ ዘዴ ቢያንስ %(amount)s ያስፈልጋል። ሌላ ጊዜ ወይም የክፍያ ዘዴ ይምረጡ።"
+msgstr "ይህ የክፍያ ዘዴ ቢያንስ {amount} ያስፈልጋል። ሌላ ጊዜ ወይም የክፍያ ዘዴ ይምረጡ።"
 
 #, fuzzy
 msgid "page.donate.buttons.donate"
@@ -591,11 +592,11 @@ msgstr "መለገስ"
 
 #, fuzzy
 msgid "page.donate.payment.maximum_method"
-msgstr "ይህ የክፍያ ዘዴ ቢበልጥ %(amount)s እንዲያስችል አይችልም። ሌላ ጊዜ ወይም የክፍያ ዘዴ ይምረጡ።"
+msgstr "ይህ የክፍያ ዘዴ ቢበልጥ {amount} እንዲያስችል አይችልም። ሌላ ጊዜ ወይም የክፍያ ዘዴ ይምረጡ።"
 
 #, fuzzy
 msgid "page.donate.login2"
-msgstr "አባል ለመሆን፣ እባክዎ <a %(a_login)s>ይግቡ ወይም ይመዝገቡ</a>። ስለ ድጋፍዎ እናመሰግናለን!"
+msgstr "አባል ለመሆን፣ እባክዎ <a {a_login}>ይግቡ ወይም ይመዝገቡ</a>። ስለ ድጋፍዎ እናመሰግናለን!"
 
 msgid "page.donate.payment.crypto_select"
 msgstr "የተመረጠዎትን ክሪፕቶ ኮይን ይምረጡ:"
@@ -618,7 +619,7 @@ msgstr "ይህን ስጦታ ለማረጋገጥ የስጦታ አዝራርን ይ�
 
 #, fuzzy
 msgid "page.donate.submit.button"
-msgstr "መዋጮ ያድርጉ <span %(span_cost)s></span> <span %(span_label)s></span>"
+msgstr "መዋጮ ያድርጉ <span {span_cost}></span> <span {span_label}></span>"
 
 #, fuzzy
 msgid "page.donate.submit.cancel_note"
@@ -634,11 +635,11 @@ msgstr "❌ አንድ ነገር ተሳስቷል። እባክዎን ገጹን እ
 
 #, fuzzy
 msgid "page.donate.duration.summary.discount"
-msgstr "%(percentage)s%%"
+msgstr "{percentage}%"
 
 #, fuzzy
 msgid "page.donate.duration.summary.monthly_cost"
-msgstr "%(monthly_cost)s / ወር"
+msgstr "{monthly_cost} / ወር"
 
 #, fuzzy
 msgid "page.donate.duration.summary.duration.1_mo"
@@ -670,31 +671,31 @@ msgstr "ለ96 ወራት"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.1_mo"
-msgstr "ለ1 ወር “%(tier_name)s”"
+msgstr "ለ1 ወር “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.3_mo"
-msgstr "ለ3 ወራት “%(tier_name)s”"
+msgstr "ለ3 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.6_mo"
-msgstr "ለ6 ወራት “%(tier_name)s”"
+msgstr "ለ6 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.12_mo"
-msgstr "ለ12 ወራት “%(tier_name)s”"
+msgstr "ለ12 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.24_mo"
-msgstr "ለ24 ወራት “%(tier_name)s”"
+msgstr "ለ24 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.48_mo"
-msgstr "ለ48 ወራት “%(tier_name)s”"
+msgstr "ለ48 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donate.submit.button.label.96_mo"
-msgstr "ለ96 ወራት “%(tier_name)s”"
+msgstr "ለ96 ወራት “{tier_name}”"
 
 #, fuzzy
 msgid "page.donation.title"
@@ -702,23 +703,23 @@ msgstr "መበለት"
 
 #, fuzzy
 msgid "page.donation.header.date"
-msgstr "ቀን: %(date)s"
+msgstr "ቀን: {date}"
 
 #, fuzzy
 msgid "page.donation.header.total_including_discount"
-msgstr "ጠቅላላ: %(total)s <span %(span_details)s>(%(monthly_amount_usd)s / ወር ለ %(duration)s ወራት, በመጨረሻ %(discounts)s%% ቅናሽ ጨምሮ)</span>"
+msgstr "ጠቅላላ: {total} <span {span_details}>({monthly_amount_usd} / ወር ለ {duration} ወራት, በመጨረሻ {discounts}% ቅናሽ ጨምሮ)</span>"
 
 #, fuzzy
 msgid "page.donation.header.total_without_discount"
-msgstr "ጠቅላላ: %(total)s <span %(span_details)s>(%(monthly_amount_usd)s / ወር ለ %(duration)s ወራት)</span>"
+msgstr "ጠቅላላ: {total} <span {span_details}>({monthly_amount_usd} / ወር ለ {duration} ወራት)</span>"
 
 #, fuzzy
 msgid "page.donation.header.status"
-msgstr "ሁኔታ: <span %(span_label)s>%(label)s</span>"
+msgstr "ሁኔታ: <span {span_label}>{label}</span>"
 
 #, fuzzy
 msgid "page.donation.header.id"
-msgstr "መለያ: %(id)s"
+msgstr "መለያ: {id}"
 
 #, fuzzy
 msgid "page.donation.header.cancel.button"
@@ -786,15 +787,15 @@ msgstr "የክሪፕቶ መመሪያዎች"
 
 #, fuzzy
 msgid "page.donation.payment.crypto.header1"
-msgstr "<span %(span_circle)s>1</span> ወደ አንዱ ክሪፕቶ መለያዎቻችን ያስተላልፉ"
+msgstr "<span {span_circle}>1</span> ወደ አንዱ ክሪፕቶ መለያዎቻችን ያስተላልፉ"
 
 #, fuzzy
 msgid "page.donation.payment.crypto.text1"
-msgstr "ጠቅላላ መጠኑን %(total)s ወደ እነዚህ አድራሻዎች ያበሩ:"
+msgstr "ጠቅላላ መጠኑን {total} ወደ እነዚህ አድራሻዎች ያበሩ:"
 
 #, fuzzy
 msgid "page.donate.submit.header1"
-msgstr "<span %(span_circle)s>1</span> ቢትኮይን በፔይፓል ይግዙ"
+msgstr "<span {span_circle}>1</span> ቢትኮይን በፔይፓል ይግዙ"
 
 #, fuzzy
 msgid "page.donate.one_time_payment.paypal.text2"
@@ -802,18 +803,18 @@ msgstr "በፔይፓል መተግበሪያዎ ወይም ድህረገፅ ላይ �
 
 #, fuzzy
 msgid "page.donation.payment.paypal.text3"
-msgstr "ቢትኮይን (BTC) ለመግዛት መመሪያዎቹን ይከተሉ። ለማበረር የሚፈልጉትን መጠን ብቻ ማግዛት ይኖርቦታል፣ %(total)s።"
+msgstr "ቢትኮይን (BTC) ለመግዛት መመሪያዎቹን ይከተሉ። ለማበረር የሚፈልጉትን መጠን ብቻ ማግዛት ይኖርቦታል፣ {total}።"
 
 #, fuzzy
 msgid "page.donate.submit.header2"
-msgstr "<span %(span_circle)s>2</span> ቢትኮይኑን ወደ አድራሻችን ያስተላልፉ"
+msgstr "<span {span_circle}>2</span> ቢትኮይኑን ወደ አድራሻችን ያስተላልፉ"
 
 #, fuzzy
 msgid "page.donate.one_time_payment.paypal.text4"
-msgstr "በፔይፓል መተግበሪያዎ ወይም ድህረገፅ ላይ “ቢትኮይን” ገጹን ይጎብኙ። “ተላልፍ” አዝራሩን %(transfer_icon)s ይጫኑ፣ ከዚያም “ላክ” ይምረጡ።"
+msgstr "በፔይፓል መተግበሪያዎ ወይም ድህረገፅ ላይ “ቢትኮይን” ገጹን ይጎብኙ። “ተላልፍ” አዝራሩን {transfer_icon} ይጫኑ፣ ከዚያም “ላክ” ይምረጡ።"
 
 msgid "page.donation.payment.paypal.text5"
-msgstr "ቢትኮይን (BTC) አድራሻችንን እንደ ተቀባይ ያስገቡ፣ እና ስጦታዎን %(total)s ለመላክ መመሪያዎቹን ይከተሉ:"
+msgstr "ቢትኮይን (BTC) አድራሻችንን እንደ ተቀባይ ያስገቡ፣ እና ስጦታዎን {total} ለመላክ መመሪያዎቹን ይከተሉ:"
 
 #, fuzzy
 msgid "page.donation.credit_debit_card_instructions"
@@ -825,7 +826,7 @@ msgstr "በክሬዲት / ዲቢት ካርድ ገጻችን በኩል ይስጡ"
 
 #, fuzzy
 msgid "page.donation.donate_on_this_page"
-msgstr "በ <a %(a_page)s>ይህች ገጽ</a> %(amount)s ይስጡ።"
+msgstr "በ <a {a_page}>ይህች ገጽ</a> {amount} ይስጡ።"
 
 #, fuzzy
 msgid "page.donation.stepbystep_below"
@@ -861,7 +862,7 @@ msgstr "አሁን ሁኔታን አዘምን"
 
 #, fuzzy
 msgid "page.donation.footer.issues_contact"
-msgstr "እንደገና በችግር ላይ ከደረስኩ እባኮትን በ %(email)s ያነጋግሩን እና እንደቻሉት ብዙ መረጃ (ምስል ጨምሮ) ያካትቱ።"
+msgstr "እንደገና በችግር ላይ ከደረስኩ እባኮትን በ {email} ያነጋግሩን እና እንደቻሉት ብዙ መረጃ (ምስል ጨምሮ) ያካትቱ።"
 
 #, fuzzy
 msgid "page.donation.expired_already_paid"
@@ -885,7 +886,7 @@ msgstr "PYUSD ኮይን (PayPal USD) ለመግዛት መመሪያዎቹን ይ�
 
 #, fuzzy
 msgid "page.donation.pyusd.more"
-msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ %(more)s በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
+msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ {more} በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
 
 #, fuzzy
 msgid "page.donation.step2"
@@ -893,11 +894,11 @@ msgstr "2"
 
 #, fuzzy
 msgid "page.donation.pyusd.transfer"
-msgstr "በPayPal መተግበሪያዎ ወይም ድህረገፅ ላይ ወደ “PYUSD” ገጽ ይሂዱ። “Transfer” አዝራር %(icon)s ይጫኑ እና “Send” ይምረጡ።"
+msgstr "በPayPal መተግበሪያዎ ወይም ድህረገፅ ላይ ወደ “PYUSD” ገጽ ይሂዱ። “Transfer” አዝራር {icon} ይጫኑ እና “Send” ይምረጡ።"
 
 #, fuzzy
 msgid "page.donation.transfer_amount_to"
-msgstr "%(amount)s ወደ %(account)s ያስተላልፉ"
+msgstr "{amount} ወደ {account} ያስተላልፉ"
 
 #, fuzzy
 msgid "page.donation.cash_app_btc.step1"
@@ -909,7 +910,7 @@ msgstr "በCash App ውስጥ ወደ “Bitcoin” (BTC) ገጽ ይሂዱ።"
 
 #, fuzzy
 msgid "page.donation.cash_app_btc.step1.more"
-msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ %(more)s በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
+msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ {more} በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
 
 #, fuzzy
 msgid "page.donation.cash_app_btc.step2"
@@ -917,7 +918,7 @@ msgstr "Bitcoin ወደ አድራሻችን ያስተላልፉ"
 
 #, fuzzy
 msgid "page.donation.cash_app_btc.step2.transfer"
-msgstr "“Send bitcoin” አዝራር በመጫን “withdrawal” ያድርጉ። ከዶላር ወደ BTC ለመቀየር %(icon)s አዶ በመጫን ይቀይሩ። የBTC መጠን በታች ያስገቡ እና “Send” ይጫኑ። በችግር ላይ ከደረስኩ ይህን <a %(help_video)s>ቪዲዮ</a> ይመልከቱ።"
+msgstr "“Send bitcoin” አዝራር በመጫን “withdrawal” ያድርጉ። ከዶላር ወደ BTC ለመቀየር {icon} አዶ በመጫን ይቀይሩ። የBTC መጠን በታች ያስገቡ እና “Send” ይጫኑ። በችግር ላይ ከደረስኩ ይህን <a {help_video}>ቪዲዮ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.donation.cash_app_btc.step2.rush_priority"
@@ -933,7 +934,7 @@ msgstr "በRevolut ውስጥ ወደ “Crypto” ገጽ ሂዱ ለBitcoin (BTC) 
 
 #, fuzzy
 msgid "page.donation.revolut.step1.more"
-msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ %(more)s በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
+msgstr "እንደምታበሉት ትክክለኛ መጠን በላይ (እኛ {more} በላይ እንመክራለን) ይግዙ እንዲሁም የግብይት ክፍያዎችን ለመሸፈን። የቀረውን እንደገና ትይዛላችሁ።"
 
 #, fuzzy
 msgid "page.donation.revolut.step2"
@@ -941,7 +942,7 @@ msgstr "Bitcoin ወደ አድራሻችን ያስተላልፉ"
 
 #, fuzzy
 msgid "page.donation.revolut.step2.transfer"
-msgstr "“Send bitcoin” አዝራር በመጫን “withdrawal” ያድርጉ። ከአውሮ ወደ BTC ለመቀየር %(icon)s አዶ በመጫን ይቀይሩ። የBTC መጠን በታች ያስገቡ እና “Send” ይጫኑ። በችግር ላይ ከደረስኩ ይህን <a %(help_video)s>ቪዲዮ</a> ይመልከቱ።"
+msgstr "“Send bitcoin” አዝራር በመጫን “withdrawal” ያድርጉ። ከአውሮ ወደ BTC ለመቀየር {icon} አዶ በመጫን ይቀይሩ። የBTC መጠን በታች ያስገቡ እና “Send” ይጫኑ። በችግር ላይ ከደረስኩ ይህን <a {help_video}>ቪዲዮ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.donation.revolut.btc_amount_below"
@@ -963,7 +964,7 @@ msgstr "BTC / Bitcoin መጠን:"
 
 #, fuzzy
 msgid "page.donation.payment2cc.exact_amount"
-msgstr "እባኮትን ይህን <span %(underline)s>ትክክለኛ መጠን</span> ተጠቀሙ። አጠቃላይ ወጪዎ በክሪዲት ካርድ ክፍያዎች ምክንያት ከፍ ሊል ይችላል። ለትንሽ መጠን ይህ ከቅናሽ በላይ ሊሆን ይችላል።"
+msgstr "እባኮትን ይህን <span {underline}>ትክክለኛ መጠን</span> ተጠቀሙ። አጠቃላይ ወጪዎ በክሪዲት ካርድ ክፍያዎች ምክንያት ከፍ ሊል ይችላል። ለትንሽ መጠን ይህ ከቅናሽ በላይ ሊሆን ይችላል።"
 
 #, fuzzy
 msgid "page.donation.payment2cc.cc2btc.btc_address"
@@ -971,7 +972,7 @@ msgstr "BTC / Bitcoin አድራሻ (ውጪ ቦሌት):"
 
 #, fuzzy
 msgid "page.donation.crypto_instructions"
-msgstr "%(coin_name)s መመሪያዎች"
+msgstr "{coin_name} መመሪያዎች"
 
 #, fuzzy
 msgid "page.donation.crypto_standard"
@@ -989,7 +990,7 @@ msgstr "አማዞን ስጦታ ካርድ"
 
 #, fuzzy
 msgid "page.donation.amazon.form_instructions"
-msgstr "እባኮትን <a %(a_form)s>የአማዞን ኦፊሻል ቅጽ</a> በመጠቀም ስጦታ ካርድ %(amount)s ወደ ታች ያለው ኢሜል አድራሻ ይላኩልን።"
+msgstr "እባኮትን <a {a_form}>የአማዞን ኦፊሻል ቅጽ</a> በመጠቀም ስጦታ ካርድ {amount} ወደ ታች ያለው ኢሜል አድራሻ ይላኩልን።"
 
 #, fuzzy
 msgid "page.donation.amazon.only_official"
@@ -997,7 +998,7 @@ msgstr "ሌሎች የስጦታ ካርዶችን መቀበል አንችልም፣ <
 
 #, fuzzy
 msgid "page.donate.payment.desc.amazon_message_1"
-msgstr "ትክክለኛውን መጠን ያስገቡ፡ %(amount)s"
+msgstr "ትክክለኛውን መጠን ያስገቡ፡ {amount}"
 
 #, fuzzy
 msgid "page.donate.payment.desc.amazon_message"
@@ -1021,7 +1022,7 @@ msgstr "የስጦታ ካርድ ማጣቀሻ በመጠባበቅ… (ገጹን በ
 
 #, fuzzy
 msgid "page.donation.amazon.confirm_automated"
-msgstr "የስጦታ ካርድዎን ከላኩ በኋላ፣ ሰርቨር ስርዓታችን በጥቂት ደቂቃዎች ውስጥ ያረጋግጣል። ይህ ካልሰራ የስጦታ ካርድዎን እንደገና ለመላክ ይሞክሩ (<a %(a_instr)s>መመሪያዎች</a>)።"
+msgstr "የስጦታ ካርድዎን ከላኩ በኋላ፣ ሰርቨር ስርዓታችን በጥቂት ደቂቃዎች ውስጥ ያረጋግጣል። ይህ ካልሰራ የስጦታ ካርድዎን እንደገና ለመላክ ይሞክሩ (<a {a_instr}>መመሪያዎች</a>)።"
 
 #, fuzzy
 msgid "page.donation.amazon.doesnt_work"
@@ -1041,11 +1042,11 @@ msgstr "የአሊፓይ መመሪያዎች"
 
 #, fuzzy
 msgid "page.donation.payment.alipay.header1"
-msgstr "<span %(span_circle)s>1</span>በአሊፓይ ላይ ይስጡ"
+msgstr "<span {span_circle}>1</span>በአሊፓይ ላይ ይስጡ"
 
 #, fuzzy
 msgid "page.donation.payment.alipay.text1_new"
-msgstr "አጠቃላይ መጠኑን %(total)s በመጠቀም <a %(a_account)s>ይህን የአሊፓይ አካውንት</a> ይጠቀሙ"
+msgstr "አጠቃላይ መጠኑን {total} በመጠቀም <a {a_account}>ይህን የአሊፓይ አካውንት</a> ይጠቀሙ"
 
 #, fuzzy
 msgid "page.donation.page_blocked"
@@ -1057,11 +1058,11 @@ msgstr "የአሊፓይ ገጽ ብዙውን ጊዜ ከ<strong>የቻይና መ�
 
 #, fuzzy
 msgid "page.donation.bank_card_app.step3.header"
-msgstr "<span %(style)s>3</span> ስጦታ ያድርጉ (QR ኮድ ይቃኙ ወይም አዝራሩን ይጫኑ)"
+msgstr "<span {style}>3</span> ስጦታ ያድርጉ (QR ኮድ ይቃኙ ወይም አዝራሩን ይጫኑ)"
 
 #, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.1"
-msgstr "<a %(a_href)s>የQR-ኮድ ስጦታ ገጽ</a>ን ይክፈቱ።"
+msgstr "<a {a_href}>የQR-ኮድ ስጦታ ገጽ</a>ን ይክፈቱ።"
 
 #, fuzzy
 msgid "page.donation.bank_card_app.step3.desc.2"
@@ -1077,11 +1078,11 @@ msgstr "የዊቻት መመሪያዎች"
 
 #, fuzzy
 msgid "page.donation.payment.wechat.header1"
-msgstr "<span %(span_circle)s>1</span>በዊቻት ላይ ይስጡ"
+msgstr "<span {span_circle}>1</span>በዊቻት ላይ ይስጡ"
 
 #, fuzzy
 msgid "page.donation.payment.wechat.text1"
-msgstr "አጠቃላይ መጠኑን %(total)s በመጠቀም <a %(a_account)s>ይህን የዊቻት አካውንት</a> ይጠቀሙ"
+msgstr "አጠቃላይ መጠኑን {total} በመጠቀም <a {a_account}>ይህን የዊቻት አካውንት</a> ይጠቀሙ"
 
 #, fuzzy
 msgid "page.donation.payment.pix.top_header"
@@ -1089,15 +1090,15 @@ msgstr "የፒክስ መመሪያዎች"
 
 #, fuzzy
 msgid "page.donation.payment.pix.header1"
-msgstr "<span %(span_circle)s>1</span>በፒክስ ላይ ይስጡ"
+msgstr "<span {span_circle}>1</span>በፒክስ ላይ ይስጡ"
 
 #, fuzzy
 msgid "page.donation.payment.pix.text1"
-msgstr "አጠቃላይ መጠኑን %(total)s በመጠቀም <a %(a_account)s>ይህን የፒክስ አካውንት"
+msgstr "አጠቃላይ መጠኑን {total} በመጠቀም <a {a_account}>ይህን የፒክስ አካውንት"
 
 #, fuzzy
 msgid "page.donation.footer.header"
-msgstr "<span %(span_circle)s>%(circle_number)s</span>የተቀበሉትን ኢሜል ይላኩልን"
+msgstr "<span {span_circle}>{circle_number}</span>የተቀበሉትን ኢሜል ይላኩልን"
 
 #, fuzzy
 msgid "page.donation.footer.verification"
@@ -1160,7 +1161,7 @@ msgstr "6. ኢሜይል ደረሰኝ ሊያገኙ አለበት። እባክዎ�
 
 #, fuzzy
 msgid "page.donate.wait_new"
-msgstr "ከመገናኘት በፊት ቢያንስ <span %(span_hours)s>24 ሰዓት</span> (እና ይህን ገጽ በመቀየር) እባኮትን ይጠብቁ።"
+msgstr "ከመገናኘት በፊት ቢያንስ <span {span_hours}>24 ሰዓት</span> (እና ይህን ገጽ በመቀየር) እባኮትን ይጠብቁ።"
 
 #, fuzzy
 msgid "page.donate.mistake"
@@ -1176,7 +1177,7 @@ msgstr "የስጦታ ዝርዝሮች በህዝብ ፊት አይታዩም።"
 
 #, fuzzy
 msgid "page.my_donations.no_donations"
-msgstr "ምንም ስጦታ አልተደረገም። <a %(a_donate)s>የመጀመሪያዬን ስጦታ እከናወን.</a>"
+msgstr "ምንም ስጦታ አልተደረገም። <a {a_donate}>የመጀመሪያዬን ስጦታ እከናወን.</a>"
 
 #, fuzzy
 msgid "page.my_donations.make_another"
@@ -1188,7 +1189,7 @@ msgstr "የተነበቡ ፋይሎች"
 
 #, fuzzy
 msgid "page.downloaded.fast_partner_star"
-msgstr "ከፈጣን አጋሮች አገልግሎት የተነበቡ ፋይሎች በ %(icon)s ይሸምታሉ።"
+msgstr "ከፈጣን አጋሮች አገልግሎት የተነበቡ ፋይሎች በ {icon} ይሸምታሉ።"
 
 #, fuzzy
 msgid "page.downloaded.twice"
@@ -1228,15 +1229,15 @@ msgstr "ግባ / ይመዝገቡ"
 
 #, fuzzy
 msgid "page.account.logged_in.account_id"
-msgstr "መለያ መለያ: %(account_id)s"
+msgstr "መለያ መለያ: {account_id}"
 
 #, fuzzy
 msgid "page.account.logged_in.public_profile"
-msgstr "የህዝብ መገለጫ: %(profile_link)s"
+msgstr "የህዝብ መገለጫ: {profile_link}"
 
 #, fuzzy
 msgid "page.account.logged_in.secret_key_dont_share"
-msgstr "ምስጢራዊ ቁልፍ (አትካፍሉት!): %(secret_key)s"
+msgstr "ምስጢራዊ ቁልፍ (አትካፍሉት!): {secret_key}"
 
 #, fuzzy
 msgid "page.account.logged_in.secret_key_show"
@@ -1244,15 +1245,15 @@ msgstr "አሳይ"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_has_some"
-msgstr "አባልነት: <strong>%(tier_name)s</strong> እስከ %(until_date)s <a %(a_extend)s>(ያራዙ)</a>"
+msgstr "አባልነት: <strong>{tier_name}</strong> እስከ {until_date} <a {a_extend}>(ያራዙ)</a>"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_none"
-msgstr "አባልነት: <strong>አልተመዘገቡም</strong> <a %(a_become)s>(አባል ይሁኑ)</a>"
+msgstr "አባልነት: <strong>አልተመዘገቡም</strong> <a {a_become}>(አባል ይሁኑ)</a>"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_fast_downloads_used"
-msgstr "በባለፈው 24 ሰዓታት ውስጥ የተጠቀሙ ፈጣን ማውረዶች: <strong>%(used)s / %(total)s</strong>"
+msgstr "በባለፈው 24 ሰዓታት ውስጥ የተጠቀሙ ፈጣን ማውረዶች: <strong>{used} / {total}</strong>"
 
 #, fuzzy
 msgid "page.account.logged_in.which_downloads"
@@ -1260,7 +1261,7 @@ msgstr "የትኛው ማውረድ?"
 
 #, fuzzy
 msgid "page.account.logged_in.telegram_group_wrapper"
-msgstr "እንኳን ወደ ተለያዩ የTelegram ቡድኖች በደህና መጡ: %(link)s"
+msgstr "እንኳን ወደ ተለያዩ የTelegram ቡድኖች በደህና መጡ: {link}"
 
 #, fuzzy
 msgid "page.account.logged_in.telegram_group_join"
@@ -1268,11 +1269,11 @@ msgstr "እኛን እዚህ ይቀላቀሉ!"
 
 #, fuzzy
 msgid "page.account.logged_in.telegram_group_upgrade"
-msgstr "ወደ <a %(a_tier)s>ከፍተኛ ደረጃ</a> ለመሻሻል እንኳን ደህና መጡ ቡድናችንን ይቀላቀሉ።"
+msgstr "ወደ <a {a_tier}>ከፍተኛ ደረጃ</a> ለመሻሻል እንኳን ደህና መጡ ቡድናችንን ይቀላቀሉ።"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_upgrade"
-msgstr "እንደ አባልነትዎን ወደ ከፍተኛ ደረጃ ለማሻሻል ፍላጎት ካለዎት በ %(email)s አናን ያነጋግሩ።"
+msgstr "እንደ አባልነትዎን ወደ ከፍተኛ ደረጃ ለማሻሻል ፍላጎት ካለዎት በ {email} አናን ያነጋግሩ።"
 
 #, fuzzy
 msgid "page.account.logged_in.membership_multiple"
@@ -1304,7 +1305,7 @@ msgstr "❌ አንድ ነገር ተሳስቷል። ገጹን እንደገና ያ
 
 #, fuzzy
 msgid "page.account.logged_out.registered.text1"
-msgstr "ምዝገባ ተሳክቷል! የሚስጥር ቁልፍዎ እንደሆነ: <span %(span_key)s>%(key)s</span>"
+msgstr "ምዝገባ ተሳክቷል! የሚስጥር ቁልፍዎ እንደሆነ: <span {span_key}>{key}</span>"
 
 #, fuzzy
 msgid "page.account.logged_out.registered.text2"
@@ -1312,7 +1313,7 @@ msgstr "ይህን ቁልፍ በጥንቃቄ ያስቀምጡ። ካጡት መለ�
 
 #, fuzzy
 msgid "page.account.logged_out.registered.text3"
-msgstr "<li %(li_item)s><strong>መጠቆሚያ እንዲሆን ያድርጉት።</strong> ይህን ገጽ ማስታወሻ ማድረግ በቁልፍዎ ለመመለስ ይችላሉ።</li><li %(li_item)s><strong>አውርድ።</strong> ቁልፍዎን ለማውረድ <a %(a_download)s>ይህን አገናኝ</a> ይጫኑ።</li><li %(li_item)s><strong>የይለፍ ቃል አስተዳዳሪ።</strong> ቁልፍዎን ሲግቡ የይለፍ ቃል አስተዳዳሪ ለማስቀመጥ ይጠቀሙ።</li>"
+msgstr "<li {li_item}><strong>መጠቆሚያ እንዲሆን ያድርጉት።</strong> ይህን ገጽ ማስታወሻ ማድረግ በቁልፍዎ ለመመለስ ይችላሉ።</li><li {li_item}><strong>አውርድ።</strong> ቁልፍዎን ለማውረድ <a {a_download}>ይህን አገናኝ</a> ይጫኑ።</li><li {li_item}><strong>የይለፍ ቃል አስተዳዳሪ።</strong> ቁልፍዎን ሲግቡ የይለፍ ቃል አስተዳዳሪ ለማስቀመጥ ይጠቀሙ።</li>"
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "ለመግባት የሚስጥር ቁልፍዎን ያስገቡ:"
@@ -1343,7 +1344,7 @@ msgstr "አዲስ መለያ ይመዝገቡ"
 
 #, fuzzy
 msgid "page.login.lost_key"
-msgstr "ቁልፍዎን ካጡ እባክዎ <a %(a_contact)s>ያነጋግሩን</a> እና በቻሉ መጠን ተጨማሪ መረጃ ያቀርቡ።"
+msgstr "ቁልፍዎን ካጡ እባክዎ <a {a_contact}>ያነጋግሩን</a> እና በቻሉ መጠን ተጨማሪ መረጃ ያቀርቡ።"
 
 #, fuzzy
 msgid "page.login.lost_key_contact"
@@ -1351,7 +1352,7 @@ msgstr "እኛን ለማነጋገር ጊዜያዊ አካውንት ማፍጠር �
 
 #, fuzzy
 msgid "page.account.logged_out.old_email.button"
-msgstr "የአስቀድሞ ኢሜል ተመልካች አካውንት? እባክዎ <a %(a_open)s>ኢሜልዎን እዚህ ያስገቡ</a>።"
+msgstr "የአስቀድሞ ኢሜል ተመልካች አካውንት? እባክዎ <a {a_open}>ኢሜልዎን እዚህ ያስገቡ</a>።"
 
 #, fuzzy
 msgid "page.list.title"
@@ -1375,7 +1376,7 @@ msgstr "❌ አንድ ነገር ተሳስቷል። እባክዎ እንደገና 
 
 #, fuzzy
 msgid "page.list.by_and_date"
-msgstr "ዝርዝር በ %(by)s, የተፈጠረ <span %(span_time)s>%(time)s</span>"
+msgstr "ዝርዝር በ {by}, የተፈጠረ <span {span_time}>{time}</span>"
 
 #, fuzzy
 msgid "page.list.empty"
@@ -1415,7 +1416,7 @@ msgstr "❌ አንድ ነገር ተሳስቷል። እባክዎ እንደገና 
 
 #, fuzzy
 msgid "page.profile.created_time"
-msgstr "መገለጫ የተፈጠረ <span %(span_time)s>%(time)s</span>"
+msgstr "መገለጫ የተፈጠረ <span {span_time}>{time}</span>"
 
 #, fuzzy
 msgid "page.profile.lists.header"
@@ -1439,7 +1440,7 @@ msgstr "TL;DR፡ የቻይና LLMዎች (DeepSeekን ጨምሮ) በእኔ ሕገ
 
 #, fuzzy
 msgid "blog.ai-copyright.subtitle"
-msgstr "ተጨማሪ ጽሑፎች በTorrentFreak፡ <a %(torrentfreak)s>የመጀመሪያው</a>, <a %(torrentfreak_2)s>የሁለተኛው</a>"
+msgstr "ተጨማሪ ጽሑፎች በTorrentFreak፡ <a {torrentfreak}>የመጀመሪያው</a>, <a {torrentfreak_2}>የሁለተኛው</a>"
 
 #, fuzzy
 msgid "blog.ai-copyright.text1"
@@ -1459,7 +1460,7 @@ msgstr "ከዚያ በኋላ AI መጣ። በተግባር ሁሉም ዋና ዋና
 
 #, fuzzy
 msgid "blog.ai-copyright.text5"
-msgstr "ለከፍተኛ ፍጥነት መዳረሻ ለ30 ያህል ኩባንያዎች ሰጥተናል። አብዛኛዎቹ የLLM ኩባንያዎች ናቸው፣ አንዳንዶቹም ስብስባችንን እንደገና ለመሸጥ የሚሞክሩ የውሂብ መካከለኞች ናቸው። አብዛኛዎቹ ቻይናውያን ናቸው፣ ነገር ግን ከዩኤስ፣ ከአውሮፓ፣ ከሩሲያ፣ ከደቡብ ኮሪያ እና ከጃፓን ድርጅቶች ጋርም ሰርተናል። DeepSeek <a %(arxiv)s>አምኗል</a> ቀደምት ስሪት በስብስባችን አንዳንድ ክፍል ላይ እንደተሰለጠነ፣ ነገር ግን ስለ አዲሱ ሞዴላቸው በጣም ጸጥ ናቸው (ምናልባት እሱም በመረጃችን ላይ ተሰልጥኖ ይሆናል)።"
+msgstr "ለከፍተኛ ፍጥነት መዳረሻ ለ30 ያህል ኩባንያዎች ሰጥተናል። አብዛኛዎቹ የLLM ኩባንያዎች ናቸው፣ አንዳንዶቹም ስብስባችንን እንደገና ለመሸጥ የሚሞክሩ የውሂብ መካከለኞች ናቸው። አብዛኛዎቹ ቻይናውያን ናቸው፣ ነገር ግን ከዩኤስ፣ ከአውሮፓ፣ ከሩሲያ፣ ከደቡብ ኮሪያ እና ከጃፓን ድርጅቶች ጋርም ሰርተናል። DeepSeek <a {arxiv}>አምኗል</a> ቀደምት ስሪት በስብስባችን አንዳንድ ክፍል ላይ እንደተሰለጠነ፣ ነገር ግን ስለ አዲሱ ሞዴላቸው በጣም ጸጥ ናቸው (ምናልባት እሱም በመረጃችን ላይ ተሰልጥኖ ይሆናል)።"
 
 #, fuzzy
 msgid "blog.ai-copyright.text6"
@@ -1479,7 +1480,7 @@ msgstr "ከዚያ በታች እንኳን ቢሆን፣ የፖሊሲ አውጪዎ�
 
 #, fuzzy
 msgid "blog.ai-copyright.text10"
-msgstr "አንዳንድ አገሮች ይህንን በአንድ መልኩ አስቀድሞ እየተግበሩ ነው። TorrentFreak <a %(torrentfreak)s>ዘግቧል</a> ቻይናና ጃፓን በቅጂ መብት ሕጎቻቸው ውስጥ ለAI ልዩ ፈቃዶችን እንዳስገቡ። ይህ ከዓለም አቀፍ ስምምነቶች ጋር እንዴት እንደሚጣጣም ለእኛ ግልጽ አይደለም፣ ነገር ግን በውስጣዊ ኩባንያዎቻቸው ላይ ጥበቃ እንደሚሰጥ ግልጽ ነው፣ ይህም እኛ እያየነው ያለውን ይገልጻል።"
+msgstr "አንዳንድ አገሮች ይህንን በአንድ መልኩ አስቀድሞ እየተግበሩ ነው። TorrentFreak <a {torrentfreak}>ዘግቧል</a> ቻይናና ጃፓን በቅጂ መብት ሕጎቻቸው ውስጥ ለAI ልዩ ፈቃዶችን እንዳስገቡ። ይህ ከዓለም አቀፍ ስምምነቶች ጋር እንዴት እንደሚጣጣም ለእኛ ግልጽ አይደለም፣ ነገር ግን በውስጣዊ ኩባንያዎቻቸው ላይ ጥበቃ እንደሚሰጥ ግልጽ ነው፣ ይህም እኛ እያየነው ያለውን ይገልጻል።"
 
 #, fuzzy
 msgid "blog.ai-copyright.text11"
@@ -1487,11 +1488,11 @@ msgstr "ስለ አና ማህደር እንደሆነ — በሥነ-ምግባር �
 
 #, fuzzy
 msgid "blog.ai-copyright.signature"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 #, fuzzy
 msgid "blog.ai-copyright.postscript"
-msgstr "በTorrentFreak የተጻፉ ተጨማሪ ጽሑፎችን ያንብቡ፡ <a %(torrentfreak)s>የመጀመሪያው</a>, <a %(torrentfreak_2)s>የሁለተኛው</a>"
+msgstr "በTorrentFreak የተጻፉ ተጨማሪ ጽሑፎችን ያንብቡ፡ <a {torrentfreak}>የመጀመሪያው</a>, <a {torrentfreak_2}>የሁለተኛው</a>"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.title"
@@ -1503,7 +1504,7 @@ msgstr "TL;DR፡ ለ$10,000 የISBN ምስላዊ አቀራረብ ሽልማት �
 
 #, fuzzy
 msgid "blog.all-isbns-winners.text1"
-msgstr "ከጥቂት ወራት በፊት የISBN ክልልን የሚያሳይ በተቻለ መጠን ምርጥ የመረጃ ምስላዊ አቀራረብ ለማዘጋጀት <a %(all_isbns)s>የ$10,000 ሽልማት</a> አስታወቅን። ያስቀመጥነውን/ያላስቀመጥነውን ፋይሎች ማሳየትን በግልጽ አበረታታን፣ እና በኋላ ስንት ቤተመጻሕፍት የISBN መዝገቦችን እንደሚይዙ የሚገልጽ የመረጃ ስብስብ (የብርቅነት መለኪያ) አክለናል።"
+msgstr "ከጥቂት ወራት በፊት የISBN ክልልን የሚያሳይ በተቻለ መጠን ምርጥ የመረጃ ምስላዊ አቀራረብ ለማዘጋጀት <a {all_isbns}>የ$10,000 ሽልማት</a> አስታወቅን። ያስቀመጥነውን/ያላስቀመጥነውን ፋይሎች ማሳየትን በግልጽ አበረታታን፣ እና በኋላ ስንት ቤተመጻሕፍት የISBN መዝገቦችን እንደሚይዙ የሚገልጽ የመረጃ ስብስብ (የብርቅነት መለኪያ) አክለናል።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.text2"
@@ -1599,11 +1600,11 @@ msgstr "መጨረሻ"
 
 #, fuzzy
 msgid "blog.all-isbns-winner.text5"
-msgstr "እባኮትን ለተጨማሪ መረጃ የተፃፈውን <a %(all_isbns)s>የብሎግ ልጥፍ አስመልክቶ ይመልከቱ</a>።"
+msgstr "እባኮትን ለተጨማሪ መረጃ የተፃፈውን <a {all_isbns}>የብሎግ ልጥፍ አስመልክቶ ይመልከቱ</a>።"
 
 #, fuzzy
 msgid "blog.all-isbns-winner.text6"
-msgstr "ይህን ለማሻሻል አንድ ፈተና አደረግን። ለመጀመሪያ ስፍራ የሚሰጠው ዋጋ $6,000፣ ሁለተኛ ስፍራ $3,000፣ ሶስተኛ ስፍራ $1,000 እንደምንሰጥ አስታወቅን። በሚያስደንቅ ሁኔታ የተላኩ ምርጦች ምክንያት ዋጋውን በትንሽ እንደምንጨምር እና ለሶስተኛ ስፍራ አራት ሰዎች እያንዳንዱን $500 እንደምንሰጥ ወስነናል። አሸናፊዎች ከዚህ በታች ናቸው፣ ነገር ግን ሁሉንም ምርጦች <a %(annas_archive)s>እዚህ</a> ይመልከቱ፣ ወይም የተዋሃዱትን <a %(a_2025_01_isbn_visualization_files)s>ቶረንት</a> ይንቀሳቀሱ።"
+msgstr "ይህን ለማሻሻል አንድ ፈተና አደረግን። ለመጀመሪያ ስፍራ የሚሰጠው ዋጋ $6,000፣ ሁለተኛ ስፍራ $3,000፣ ሶስተኛ ስፍራ $1,000 እንደምንሰጥ አስታወቅን። በሚያስደንቅ ሁኔታ የተላኩ ምርጦች ምክንያት ዋጋውን በትንሽ እንደምንጨምር እና ለሶስተኛ ስፍራ አራት ሰዎች እያንዳንዱን $500 እንደምንሰጥ ወስነናል። አሸናፊዎች ከዚህ በታች ናቸው፣ ነገር ግን ሁሉንም ምርጦች <a {annas_archive}>እዚህ</a> ይመልከቱ፣ ወይም የተዋሃዱትን <a {a_2025_01_isbn_visualization_files}>ቶረንት</a> ይንቀሳቀሱ።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.first"
@@ -1611,7 +1612,7 @@ msgstr "መጀመሪያ ስፍራ $6,000: phiresky"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.first.text1"
-msgstr "ይህ <a %(phiresky_github)s>ምርጥ</a> (<a %(annas_archive_note_2951)s>Gitlab አስተያየት</a>) በተመለከተው ሁሉ እና ከዚያ በላይ ነው! በተለይ እንደምንወደው በጣም ተለዋዋጭ የሆኑ የማሳያ አማራጮች (እንኳን የተለያዩ ሸይደሮችን የሚደግፉ) ነበር፣ ነገር ግን የተዘጋጀ ዝርዝር ነበር። እንደምንወደው ፈጣንና ለማሳለፍ ቀላል ነበር፣ ቀላል አሰራር (እንኳን የጀርባ አገልግሎት የሌለው)፣ ብልህ ንእሽት እና በአጠቃላይ በብሎግ ልጥፋቸው ያቀረቡት ማብራሪያ። ድንቅ ሥራ፣ እና የተገባው አሸናፊ!"
+msgstr "ይህ <a {phiresky_github}>ምርጥ</a> (<a {annas_archive_note_2951}>Gitlab አስተያየት</a>) በተመለከተው ሁሉ እና ከዚያ በላይ ነው! በተለይ እንደምንወደው በጣም ተለዋዋጭ የሆኑ የማሳያ አማራጮች (እንኳን የተለያዩ ሸይደሮችን የሚደግፉ) ነበር፣ ነገር ግን የተዘጋጀ ዝርዝር ነበር። እንደምንወደው ፈጣንና ለማሳለፍ ቀላል ነበር፣ ቀላል አሰራር (እንኳን የጀርባ አገልግሎት የሌለው)፣ ብልህ ንእሽት እና በአጠቃላይ በብሎግ ልጥፋቸው ያቀረቡት ማብራሪያ። ድንቅ ሥራ፣ እና የተገባው አሸናፊ!"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second"
@@ -1619,7 +1620,7 @@ msgstr "ሁለተኛ ስፍራ $3,000: hypha"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second.text1"
-msgstr "ሌላ ድንቅ <a %(annas_archive_note_2913)s>ምርጥ</a>። እንደ መጀመሪያ ስፍራ ተለዋዋጭ አይደለም፣ ነገር ግን በእርግጥ ከመጀመሪያ ስፍራ በላይ የምንወደውን የማክሮ ደረጃ ማሳያ ነበር (የቦታ ሙላው መስመር፣ ድንበሮች፣ ምልክት ማድረግ፣ መገለብገል፣ መንቀሳቀስ እና መታዛዝ)። የጆ ዴቪስ <a %(annas_archive_note_2971)s>አስተያየት</a> ከእኛ ጋር ተመሳሳይ ነበር፡፡"
+msgstr "ሌላ ድንቅ <a {annas_archive_note_2913}>ምርጥ</a>። እንደ መጀመሪያ ስፍራ ተለዋዋጭ አይደለም፣ ነገር ግን በእርግጥ ከመጀመሪያ ስፍራ በላይ የምንወደውን የማክሮ ደረጃ ማሳያ ነበር (የቦታ ሙላው መስመር፣ ድንበሮች፣ ምልክት ማድረግ፣ መገለብገል፣ መንቀሳቀስ እና መታዛዝ)። የጆ ዴቪስ <a {annas_archive_note_2971}>አስተያየት</a> ከእኛ ጋር ተመሳሳይ ነበር፡፡"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.second.quote"
@@ -1635,7 +1636,7 @@ msgstr "ሶስተኛ ስፍራ $500 #1: maxlion"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third1.text1"
-msgstr "በዚህ <a %(annas_archive_note_2940)s>ምርጥ</a> የተለያዩ እይታዎችን በተለይም የእኩልነትና የአሳታሚ እይታዎችን እንደምንወድ ነበር።"
+msgstr "በዚህ <a {annas_archive_note_2940}>ምርጥ</a> የተለያዩ እይታዎችን በተለይም የእኩልነትና የአሳታሚ እይታዎችን እንደምንወድ ነበር።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third2"
@@ -1643,7 +1644,7 @@ msgstr "ሶስተኛ ስፍራ $500 #2: abetusk"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third2.text1"
-msgstr "ምንም እንኳን በጣም የተሻለ የተጠቃሚ በር የሌለው፣ ይህ <a %(annas_archive_note_2917)s>ምርጥ</a> ብዙ ነገሮችን ያሟላል። በተለይ የእኩልነት ባህሪውን እንደምንወድ ነበር።"
+msgstr "ምንም እንኳን በጣም የተሻለ የተጠቃሚ በር የሌለው፣ ይህ <a {annas_archive_note_2917}>ምርጥ</a> ብዙ ነገሮችን ያሟላል። በተለይ የእኩልነት ባህሪውን እንደምንወድ ነበር።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third3"
@@ -1651,7 +1652,7 @@ msgstr "ሶስተኛ ስፍራ $500 #3: conundrumer0"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third3.text1"
-msgstr "እንደ መጀመሪያ ስፍራ፣ ይህ <a %(annas_archive_note_2975)s>ምርጥ</a> በተለዋዋጭነቱ እንደምንወድ ነበር። በመጨረሻ ይህ ለታላቅ የማሳያ መሣሪያ የሚያስፈልገው ነገር ነው፡፡ ለኃይለኛ ተጠቃሚዎች ተመላላሽ በሆነ ጊዜ ለመነፃፀር ቀላል ነው።"
+msgstr "እንደ መጀመሪያ ስፍራ፣ ይህ <a {annas_archive_note_2975}>ምርጥ</a> በተለዋዋጭነቱ እንደምንወድ ነበር። በመጨረሻ ይህ ለታላቅ የማሳያ መሣሪያ የሚያስፈልገው ነገር ነው፡፡ ለኃይለኛ ተጠቃሚዎች ተመላላሽ በሆነ ጊዜ ለመነፃፀር ቀላል ነው።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third4"
@@ -1659,7 +1660,7 @@ msgstr "ሶስተኛ ስፍራ $500 #4: charelf"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.third4.text1"
-msgstr "የመጨረሻው <a %(annas_archive_note_2947)s>ምርጥ</a> ዋጋ የሚሰጠው በተመለከተ ቀላል ነው፣ ነገር ግን እንደምንወድ የተለየ ባህሪ አለው። እነሱ እንዴት በተወሰኑ የአይኤስቢኤን ላይ የሚከተሉ የውሂብ ስብስቦች እንደ ስምምነት/እምነት መጠን እንደሚያሳዩ እንደምንወድ ነበር። እንደምንወድ ቀላልነትና ውጤታማነት የሚያሳይ የተመለከተ ማስተካከያ ስላይደር እንደምንወድ ነበር።"
+msgstr "የመጨረሻው <a {annas_archive_note_2947}>ምርጥ</a> ዋጋ የሚሰጠው በተመለከተ ቀላል ነው፣ ነገር ግን እንደምንወድ የተለየ ባህሪ አለው። እነሱ እንዴት በተወሰኑ የአይኤስቢኤን ላይ የሚከተሉ የውሂብ ስብስቦች እንደ ስምምነት/እምነት መጠን እንደሚያሳዩ እንደምንወድ ነበር። እንደምንወድ ቀላልነትና ውጤታማነት የሚያሳይ የተመለከተ ማስተካከያ ስላይደር እንደምንወድ ነበር።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.notable"
@@ -1707,7 +1708,7 @@ msgstr "Datasets ለማነፃፀር የሚያስችሉ ብዙ ስላይደሮች
 
 #, fuzzy
 msgid "blog.all-isbns-winners.notable.text2"
-msgstr "ለጥቂት ጊዜ ማቆየት እንችላለን፣ ነገር ግን እንደዚህ እንቆም። ሁሉንም ማስተላለፍዎች እዚህ <a %(annas_archive)s>እዚህ</a> ይመልከቱ፣ ወይም የተዋሃደውን ቶረንት <a %(a_2025_01_isbn_visualization_files)s>ይነቁ</a>። ብዙ ማስተላለፍዎች አሉ፣ እና እያንዳንዱም በUI ወይም በእንቅስቃሴ ልዩ አስተያየት ያመጣል።"
+msgstr "ለጥቂት ጊዜ ማቆየት እንችላለን፣ ነገር ግን እንደዚህ እንቆም። ሁሉንም ማስተላለፍዎች እዚህ <a {annas_archive}>እዚህ</a> ይመልከቱ፣ ወይም የተዋሃደውን ቶረንት <a {a_2025_01_isbn_visualization_files}>ይነቁ</a>። ብዙ ማስተላለፍዎች አሉ፣ እና እያንዳንዱም በUI ወይም በእንቅስቃሴ ልዩ አስተያየት ያመጣል።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.notable.text3"
@@ -1723,7 +1724,7 @@ msgstr "ልባችን በምስጋና ተሞልቷል።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.footer"
-msgstr "- አናና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- አናና ቡድኑ (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 #, fuzzy
 msgid "blog.all-isbns.title"
@@ -1759,7 +1760,7 @@ msgstr "የISBN መደበርን ሁሉ የሚያውቅ ማንኛውም ማዕከ
 
 #, fuzzy
 msgid "blog.all-isbns.background.text3"
-msgstr "ከISBNdb ማሰባሰብ በማስጀመር የISBN ካርታ ማውጣትን <a %(blog)s>ሁለት ዓመት በፊት</a> ጀመርን። ከዚያን ጊዜ ጀምሮ ብዙ ተጨማሪ የmetadata ምንጮችን እንደ <a %(blog_2)s>Worldcat</a>፣ Google Books፣ Goodreads፣ Libby እና ሌሎች እንደዚሁ አሰባሰብን። ሙሉ ዝርዝር በአና አርካይቭ የ“Datasets” እና “Torrents” ገጾች ላይ ሊገኝ ይችላል። አሁን በአለም ውስጥ በጣም ትልቁና በቀላሉ የሚወርደው የመጻሕፍት metadata (እንዲሁም ISBNs) ስብስብ አለን።"
+msgstr "ከISBNdb ማሰባሰብ በማስጀመር የISBN ካርታ ማውጣትን <a {blog}>ሁለት ዓመት በፊት</a> ጀመርን። ከዚያን ጊዜ ጀምሮ ብዙ ተጨማሪ የmetadata ምንጮችን እንደ <a {blog_2}>Worldcat</a>፣ Google Books፣ Goodreads፣ Libby እና ሌሎች እንደዚሁ አሰባሰብን። ሙሉ ዝርዝር በአና አርካይቭ የ“Datasets” እና “Torrents” ገጾች ላይ ሊገኝ ይችላል። አሁን በአለም ውስጥ በጣም ትልቁና በቀላሉ የሚወርደው የመጻሕፍት metadata (እንዲሁም ISBNs) ስብስብ አለን።"
 
 #, fuzzy
 msgid "blog.all-isbns.background.text4"
@@ -1807,7 +1808,7 @@ msgstr "እስካሁን ያሉትን ሁሉንም የDatasets መካከል መ�
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.req4"
-msgstr "የሀገር ክልሎች እና የአሳታሚ ክልሎች በማንነት ላይ መታሰቢያ መሆን አለባቸው። ምሳሌ ለማስቀመጥ <a %(github_xlcnd_isbnlib)s>data4info.py in isbnlib</a> ለሀገር መረጃ እና ለአሳታሚዎች የ“isbngrp” ማሰባሰብ ይጠቀሙ (<a %(annas_archive)s>dataset</a>, <a %(annas_archive_2)s>torrent</a>)።"
+msgstr "የሀገር ክልሎች እና የአሳታሚ ክልሎች በማንነት ላይ መታሰቢያ መሆን አለባቸው። ምሳሌ ለማስቀመጥ <a {github_xlcnd_isbnlib}>data4info.py in isbnlib</a> ለሀገር መረጃ እና ለአሳታሚዎች የ“isbngrp” ማሰባሰብ ይጠቀሙ (<a {annas_archive}>dataset</a>, <a {annas_archive_2}>torrent</a>)።"
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.req5"
@@ -1859,7 +1860,7 @@ msgstr "ከዝቅተኛ መስፈርቶች ሙሉ በሙሉ ማለፍ እና በ
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.text6"
-msgstr "እንደ <a %(annas_archive)s>ይህ ጉዳይ</a> ላይ አስተያየት በመስጠት ከተለያዩ መስመሮች ጋር የተያያዘ የእርስዎን የተለያዩ መዝገብ ማስተላለፍ።"
+msgstr "እንደ <a {annas_archive}>ይህ ጉዳይ</a> ላይ አስተያየት በመስጠት ከተለያዩ መስመሮች ጋር የተያያዘ የእርስዎን የተለያዩ መዝገብ ማስተላለፍ።"
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.code"
@@ -1867,11 +1868,11 @@ msgstr "ኮድ"
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.code.text1"
-msgstr "እነዚህን ምስሎች ለመፍጠር ኮድ እንዲሁም ሌሎች ምሳሌዎች በ<a %(annas_archive)s>ይህ ማውጫ</a> ውስጥ ሊገኙ ይችላሉ።"
+msgstr "እነዚህን ምስሎች ለመፍጠር ኮድ እንዲሁም ሌሎች ምሳሌዎች በ<a {annas_archive}>ይህ ማውጫ</a> ውስጥ ሊገኙ ይችላሉ።"
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.code.text2"
-msgstr "እኛ በጣም ውስብስብ የመረጃ ቅርጽ አመነጨን፣ በእርሱም ሁሉም የሚያስፈልገው የISBN መረጃ ወደ 75MB (የተጠቃለለ) ይደርሳል። የመረጃ ቅርጹን መግለጫ እና እሱን ለማመንጨት ኮድ እዚህ <a %(annas_archive_l1244_1319)s>ይገኛል</a>። ለሽልማት ይህን መጠቀም አያስፈልግዎትም፣ ነገር ግን ለመጀመር በጣም ቀላል ቅርጽ ነው። የእኛን metadata እንዴት እንደሚፈልጉ ማለው ይችላሉ (ሆኖም ሁሉም ኮድዎ ክፍት ምንጭ መሆን አለበት)።"
+msgstr "እኛ በጣም ውስብስብ የመረጃ ቅርጽ አመነጨን፣ በእርሱም ሁሉም የሚያስፈልገው የISBN መረጃ ወደ 75MB (የተጠቃለለ) ይደርሳል። የመረጃ ቅርጹን መግለጫ እና እሱን ለማመንጨት ኮድ እዚህ <a {annas_archive_l1244_1319}>ይገኛል</a>። ለሽልማት ይህን መጠቀም አያስፈልግዎትም፣ ነገር ግን ለመጀመር በጣም ቀላል ቅርጽ ነው። የእኛን metadata እንዴት እንደሚፈልጉ ማለው ይችላሉ (ሆኖም ሁሉም ኮድዎ ክፍት ምንጭ መሆን አለበት)።"
 
 #, fuzzy
 msgid "blog.all-isbns.bounty.code.text3"
@@ -1879,7 +1880,7 @@ msgstr "ያም እንዴት እንደምታቀርቡ ማየት እንችላለ�
 
 #, fuzzy
 msgid "blog.all-isbns.signature"
-msgstr "- አናና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- አናና ቡድኑ (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 #, fuzzy
 msgid "blog.an-update-from-the-team.title"
@@ -1931,7 +1932,7 @@ msgstr "መዋጋቱን ቀጥሉ።"
 
 #, fuzzy
 msgid "blog.an-update-from-the-team.footer"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.title"
@@ -1943,7 +1944,7 @@ msgstr "የአና መዝገብ ዓለም ትልቁ የጥላ ቤተ-መጻሕፍ
 
 #, fuzzy
 msgid "blog.annas-archive-containers.text1"
-msgstr "<a %(wikipedia_annas_archive)s>የአና መዝገብ</a> በእርግጥ ዓለም ትልቁ የጥላ ቤተ-መጻሕፍት ሆኖ ሆኗል፣ እና በሙሉ ክፍት ምንጭ እና ክፍት መረጃ ያለው የእንደዚህ መጠን ብቻ የሆነ የጥላ ቤተ-መጻሕፍት ነው። ከDatasets ገጻችን የተለየ ሰንጠረዥ ከታች አለ።"
+msgstr "<a {wikipedia_annas_archive}>የአና መዝገብ</a> በእርግጥ ዓለም ትልቁ የጥላ ቤተ-መጻሕፍት ሆኖ ሆኗል፣ እና በሙሉ ክፍት ምንጭ እና ክፍት መረጃ ያለው የእንደዚህ መጠን ብቻ የሆነ የጥላ ቤተ-መጻሕፍት ነው። ከDatasets ገጻችን የተለየ ሰንጠረዥ ከታች አለ።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.text2"
@@ -2091,7 +2092,7 @@ msgstr "የፋይሉ ስም የAACID ክልል መሆን አለበት፣ በ<cod
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file.jsonlines"
-msgstr "እንደ ፋይሉ ቅዳሜ የተገለጸው፣ የፋይሉ አይነት <a %(jsonlines)s>JSON Lines</a> በ<a %(zstd)s>Zstandard</a> የተገፋ ነው።"
+msgstr "እንደ ፋይሉ ቅዳሜ የተገለጸው፣ የፋይሉ አይነት <a {jsonlines}>JSON Lines</a> በ<a {zstd}>Zstandard</a> የተገፋ ነው።"
 
 #, fuzzy
 msgid "blog.annas-archive-containers.standard.metadata-file.fields"
@@ -2175,7 +2176,7 @@ msgstr "እንደ ሌሎች የጥላ ቤተ-መጻሕፍት ስብስቦቻች�
 
 #, fuzzy
 msgid "blog.annas-archive-containers.conclusion"
-msgstr "- አናና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- አናና ቡድኑ (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 #, fuzzy
 msgid "blog.annas-update-2022.title"
@@ -2195,7 +2196,7 @@ msgstr "አና አርካይቭ ፈጣን የመነሻ ምንጭ ነው"
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text1"
-msgstr "መረጃ ነፃ መሆን እንደሚገባ እና የራሳችን ኮድ ምንም ስንኳ ምስክር አይደለም ብለን እናምናለን። ሁሉንም ኮድ በግል የተሰራ በGitlab እንደምንገኝ አስቀመጥነዋል፡ <a %(annas_archive)s>የአና ሶፍትዌር</a>። የስራችንን ማደራጀት ለማድረግ የጉዳይ መከታተያ እንጠቀማለን። ከልምድ ጋር ለመሳተፍ እንደምትፈልጉ ይህ መልካም ቦታ ነው።"
+msgstr "መረጃ ነፃ መሆን እንደሚገባ እና የራሳችን ኮድ ምንም ስንኳ ምስክር አይደለም ብለን እናምናለን። ሁሉንም ኮድ በግል የተሰራ በGitlab እንደምንገኝ አስቀመጥነዋል፡ <a {annas_archive}>የአና ሶፍትዌር</a>። የስራችንን ማደራጀት ለማድረግ የጉዳይ መከታተያ እንጠቀማለን። ከልምድ ጋር ለመሳተፍ እንደምትፈልጉ ይህ መልካም ቦታ ነው።"
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text2"
@@ -2207,7 +2208,7 @@ msgstr "የDOM «virtualization» በ23 መስመሮች ውስጥ ተተግብ�
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text4"
-msgstr "ሌላ ትልቅ ጥረት የዳታቤዝ ግንባታን በሙሉ ለማውቶማቲክ ማድረግ ነበር። ሲጀምር እንደምንም ብለን የተለያዩ ምንጮችን በጣም ያልተደነገገ መልኩ አቀላቅለን ነበር። አሁን ግን ዘመናዊ እንዲቆዩ እንፈልጋለን፣ ስለዚህ ከሁለቱ የLibrary Genesis ፎርኮች አዲስ metadata ለማውረድ እና ለማቀናበር ብዙ ስክሪፕቶች ጻፍን እና አቀላቅለን አስገብተናል። ዓላማው ይህን ለአርካይቭ ብቻ ጠቃሚ ማድረግ ሳይሆን፣ የጥላ ቤተ-መጻሕፍት metadata ላይ ለመጫወት/ለመሞከር ለሚፈልጉ ሁሉ ነገሮችን ቀላል ማድረግ ነው። ዓላማው በርካታ አስደሳች metadata የሚገኙበት የJupyter notebook መኖር ነው፣ እንዲሁም <a %(blog)s>ምን ያህል መቶኛ የISBN ቁጥሮች ለዘላለም እንደሚጠበቁ</a> ያሉ ጥናቶችን በተጨማሪ እንድናደርግ ይረዳናል።"
+msgstr "ሌላ ትልቅ ጥረት የዳታቤዝ ግንባታን በሙሉ ለማውቶማቲክ ማድረግ ነበር። ሲጀምር እንደምንም ብለን የተለያዩ ምንጮችን በጣም ያልተደነገገ መልኩ አቀላቅለን ነበር። አሁን ግን ዘመናዊ እንዲቆዩ እንፈልጋለን፣ ስለዚህ ከሁለቱ የLibrary Genesis ፎርኮች አዲስ metadata ለማውረድ እና ለማቀናበር ብዙ ስክሪፕቶች ጻፍን እና አቀላቅለን አስገብተናል። ዓላማው ይህን ለአርካይቭ ብቻ ጠቃሚ ማድረግ ሳይሆን፣ የጥላ ቤተ-መጻሕፍት metadata ላይ ለመጫወት/ለመሞከር ለሚፈልጉ ሁሉ ነገሮችን ቀላል ማድረግ ነው። ዓላማው በርካታ አስደሳች metadata የሚገኙበት የJupyter notebook መኖር ነው፣ እንዲሁም <a {blog}>ምን ያህል መቶኛ የISBN ቁጥሮች ለዘላለም እንደሚጠበቁ</a> ያሉ ጥናቶችን በተጨማሪ እንድናደርግ ይረዳናል።"
 
 #, fuzzy
 msgid "blog.annas-update-2022.open-source.text5"
@@ -2219,7 +2220,7 @@ msgstr "ወደ ElasticSearch መቀየር"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.text1"
-msgstr "ከ<a %(annas_archive)s>ቲኬቶቻችን</a> አንዱ በፍለጋ ስርዓታችን ላይ የተለያዩ ጉዳዮችን የያዘ ማጣመር ነበር። መረጃችን ሁሉ በMySQL ውስጥ ነበርና MySQL የfull-text ፍለጋን ተጠቀምን። ነገር ግን ገደቦቹ ነበሩ፦"
+msgstr "ከ<a {annas_archive}>ቲኬቶቻችን</a> አንዱ በፍለጋ ስርዓታችን ላይ የተለያዩ ጉዳዮችን የያዘ ማጣመር ነበር። መረጃችን ሁሉ በMySQL ውስጥ ነበርና MySQL የfull-text ፍለጋን ተጠቀምን። ነገር ግን ገደቦቹ ነበሩ፦"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.problem1"
@@ -2235,15 +2236,15 @@ msgstr "ፍለጋ በሙሉ በሜሞሪ ውስጥ ሲጫን ብቻ አንጻራ
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.problem4"
-msgstr "አዲስ ባህሪያትን ለመገንባት ቀላል በሆነ መንገድ መስፋፋት አንችልም ነበር፣ ለምሳሌ ለቦታ ክፍተት የሌላቸው ቋንቋዎች የተሻለ <a %(wikipedia_cjk_characters)s>tokenization</a>፣ ማጣሪያ/ፋሴቲንግ፣ መደርደር፣ “ማለትህ ይህ ነው?” ጥቆማዎች፣ ራስ-ሙሉ መጨረሻ (autocomplete) እና ሌሎችም።"
+msgstr "አዲስ ባህሪያትን ለመገንባት ቀላል በሆነ መንገድ መስፋፋት አንችልም ነበር፣ ለምሳሌ ለቦታ ክፍተት የሌላቸው ቋንቋዎች የተሻለ <a {wikipedia_cjk_characters}>tokenization</a>፣ ማጣሪያ/ፋሴቲንግ፣ መደርደር፣ “ማለትህ ይህ ነው?” ጥቆማዎች፣ ራስ-ሙሉ መጨረሻ (autocomplete) እና ሌሎችም።"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.text2"
-msgstr "ከብዙ ባለሙያዎች ጋር ከተነጋገርን በኋላ ElasticSearch ላይ ተስማማን። ፍጹም አልሆነም (የእነሱ ነባሪ “ማለትህ ይህ ነው?” ጥቆማዎችና የautocomplete ባህሪያት አያስደስቱም)፣ ግን በአጠቃላይ ለፍለጋ MySQL ከሆነ እጅግ የተሻለ ነው። ለማንኛውም ተልእኮ-አስፈላጊ መረጃ ለመጠቀም እስካሁን ብዙ <a %(youtube)s>አናፈራም</a> (ብዙ <a %(elastic_co)s>እድገት</a> ቢያደርጉም)፣ ነገር ግን በአጠቃላይ ከዚህ ለውጥ በጣም ደስ ብሎናል።"
+msgstr "ከብዙ ባለሙያዎች ጋር ከተነጋገርን በኋላ ElasticSearch ላይ ተስማማን። ፍጹም አልሆነም (የእነሱ ነባሪ “ማለትህ ይህ ነው?” ጥቆማዎችና የautocomplete ባህሪያት አያስደስቱም)፣ ግን በአጠቃላይ ለፍለጋ MySQL ከሆነ እጅግ የተሻለ ነው። ለማንኛውም ተልእኮ-አስፈላጊ መረጃ ለመጠቀም እስካሁን ብዙ <a {youtube}>አናፈራም</a> (ብዙ <a {elastic_co}>እድገት</a> ቢያደርጉም)፣ ነገር ግን በአጠቃላይ ከዚህ ለውጥ በጣም ደስ ብሎናል።"
 
 #, fuzzy
 msgid "blog.annas-update-2022.es.text3"
-msgstr "ለአሁኑ፣ እጅግ ፈጣን ፍለጋ፣ የተሻለ የቋንቋ ድጋፍ፣ የተሻለ የተዛማጅነት መደርደር (relevancy sorting)፣ የተለያዩ የመደርደር አማራጮች፣ እና በቋንቋ/በመጽሐፍ አይነት/በፋይል አይነት ማጣሪያ አተገብረናል። እንዴት እንደሚሰራ ለማየት ከፈለጉ፣ <a %(annas_archive_l140)s>ይመልከቱ</a> <a %(annas_archive_l1115)s>ብቻ</a> <a %(annas_archive_l1635)s>እባክዎ</a>። በጣም ተደራሽ ነው፣ ቢሆንም ተጨማሪ አስተያየቶች ቢጨምሩበት ይሻላል…"
+msgstr "ለአሁኑ፣ እጅግ ፈጣን ፍለጋ፣ የተሻለ የቋንቋ ድጋፍ፣ የተሻለ የተዛማጅነት መደርደር (relevancy sorting)፣ የተለያዩ የመደርደር አማራጮች፣ እና በቋንቋ/በመጽሐፍ አይነት/በፋይል አይነት ማጣሪያ አተገብረናል። እንዴት እንደሚሰራ ለማየት ከፈለጉ፣ <a {annas_archive_l140}>ይመልከቱ</a> <a {annas_archive_l1115}>ብቻ</a> <a {annas_archive_l1635}>እባክዎ</a>። በጣም ተደራሽ ነው፣ ቢሆንም ተጨማሪ አስተያየቶች ቢጨምሩበት ይሻላል…"
 
 #, fuzzy
 msgid "blog.annas-update-2022.covers"
@@ -2255,15 +2256,15 @@ msgstr "በመጨረሻ፣ አንድ አነስተኛ ልቀት ልናስታው�
 
 #, fuzzy
 msgid "blog.annas-update-2022.covers.text2"
-msgstr "እንደ ልማድ፣ ይህን ልቀት በPirate Library Mirror ላይ ማግኘት ይችላሉ (EDIT: ወደ <a %(wikipedia_annas_archive)s>አና አርካይቭ</a> ተንቀሳቅሷል)። እዚህ አንለጥፈውም፣ ነገር ግን በቀላሉ ማግኘት ይችላሉ።"
+msgstr "እንደ ልማድ፣ ይህን ልቀት በPirate Library Mirror ላይ ማግኘት ይችላሉ (EDIT: ወደ <a {wikipedia_annas_archive}>አና አርካይቭ</a> ተንቀሳቅሷል)። እዚህ አንለጥፈውም፣ ነገር ግን በቀላሉ ማግኘት ይችላሉ።"
 
 #, fuzzy
 msgid "blog.annas-update-2022.covers.text3"
-msgstr "Z-Library ጥሩ አማራጭ ካለን በኋላ ፍጥነታችንን ትንሽ እንደምናሳንስ እናምናለን። ይህ የስራ ጫና በተለይ ዘላቂ አይደለም። በፕሮግራሚንግ፣ በሰርቨር አስተዳደር ወይም በጥበቃ ስራ ለመርዳት ፍላጎት ካሎት፣ እባክዎ በእርግጥ ያግኙን። አሁንም <a %(annas_archive)s>ለመስራት የቀረ ብዙ ስራ</a> አለ። ስለ ፍላጎትዎ እና ድጋፍዎ እናመሰግናለን።"
+msgstr "Z-Library ጥሩ አማራጭ ካለን በኋላ ፍጥነታችንን ትንሽ እንደምናሳንስ እናምናለን። ይህ የስራ ጫና በተለይ ዘላቂ አይደለም። በፕሮግራሚንግ፣ በሰርቨር አስተዳደር ወይም በጥበቃ ስራ ለመርዳት ፍላጎት ካሎት፣ እባክዎ በእርግጥ ያግኙን። አሁንም <a {annas_archive}>ለመስራት የቀረ ብዙ ስራ</a> አለ። ስለ ፍላጎትዎ እና ድጋፍዎ እናመሰግናለን።"
 
 #, fuzzy
 msgid "blog.all-isbns-winners.signature"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.title"
@@ -2275,7 +2276,7 @@ msgstr "ዓለም ብዛት ያለው የኮሚክ መፃህፍት ጥልቅ ቤ
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.links"
-msgstr "<a %(news_ycombinator)s>በHacker News ላይ ይነጋግሩ</a>"
+msgstr "<a {news_ycombinator}>በHacker News ላይ ይነጋግሩ</a>"
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.text1"
@@ -2427,7 +2428,7 @@ msgstr "አኅክም እሱንምቀሉው አከግዩድደ"
 
 #, fuzzy
 msgid "blog.backed-up-libgen-li.signature"
-msgstr "- አናናድርግ እናነሻው (<a %(reddit)s>ረሲድ</a>, <a %(t_me)s>ቴሌግራም</a>)"
+msgstr "- አናናድርግ እናነሻው (<a {reddit}>ረሲድ</a>, <a {t_me}>ቴሌግራም</a>)"
 
 #, fuzzy
 msgid "blog.backing-up-spotify.title"
@@ -2439,7 +2440,7 @@ msgstr "3 ጊዜ አዲስ መጻሕፍት ወደ የPirate Library Mirror ታ�
 
 #, fuzzy
 msgid "blog.3x-new-books.text1"
-msgstr "በPirate Library Mirror የመጀመሪያው ልቀት (አርትዕ፡ ወደ <a %(wikipedia_annas_archive)s>የአና ማህደር</a> ተዛውሯል) ውስጥ፣ Z-Library የተባለ ትልቅ ሕገ-ወጥ የመጻሕፍት ስብስብ መስታወት (mirror) አድርገን ነበር። ለማስታወስ፣ በዚያ የመጀመሪያ የብሎግ ልጥፍ ውስጥ የጻፍነው ይህ ነው፦"
+msgstr "በPirate Library Mirror የመጀመሪያው ልቀት (አርትዕ፡ ወደ <a {wikipedia_annas_archive}>የአና ማህደር</a> ተዛውሯል) ውስጥ፣ Z-Library የተባለ ትልቅ ሕገ-ወጥ የመጻሕፍት ስብስብ መስታወት (mirror) አድርገን ነበር። ለማስታወስ፣ በዚያ የመጀመሪያ የብሎግ ልጥፍ ውስጥ የጻፍነው ይህ ነው፦"
 
 #, fuzzy
 msgid "blog.3x-new-books.q1.text1"
@@ -2459,7 +2460,7 @@ msgstr "በመጨረሻው መስታወታችን እና እስከ 2022 ኦገስ
 
 #, fuzzy
 msgid "blog.3x-new-books.text4"
-msgstr "እባክዎ አዲሱን ስብስብ ለማየት ወደ Pirate Library Mirror ይሂዱ (አርትዕ፡ ወደ <a %(wikipedia_annas_archive)s>የአና ማህደር</a> ተዛውሯል)። እዚያ ፋይሎቹ እንዴት እንደተዋቀሩ እና ከመጨረሻው ጊዜ ጀምሮ ምን እንደተቀየረ ተጨማሪ መረጃ አለ። እዚህ ከዚህ ገጽ አንገናኘውም፣ ምክንያቱም ይህ ሕገ-ወጥ ነገሮችን የማያስተናግድ የብሎግ ድህረ ገጽ ብቻ ነው።"
+msgstr "እባክዎ አዲሱን ስብስብ ለማየት ወደ Pirate Library Mirror ይሂዱ (አርትዕ፡ ወደ <a {wikipedia_annas_archive}>የአና ማህደር</a> ተዛውሯል)። እዚያ ፋይሎቹ እንዴት እንደተዋቀሩ እና ከመጨረሻው ጊዜ ጀምሮ ምን እንደተቀየረ ተጨማሪ መረጃ አለ። እዚህ ከዚህ ገጽ አንገናኘውም፣ ምክንያቱም ይህ ሕገ-ወጥ ነገሮችን የማያስተናግድ የብሎግ ድህረ ገጽ ብቻ ነው።"
 
 #, fuzzy
 msgid "blog.3x-new-books.text5"
@@ -2467,7 +2468,7 @@ msgstr "በእርግጥም፣ ማሰራጨት (seeding) እኛን ለማገዝ �
 
 #, fuzzy
 msgid "blog.3x-new-books.signature"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.how-to.title"
@@ -2479,7 +2480,7 @@ msgstr "የመጀመሪያው ተግዳሮት አስገራሚ ሊመስል ይ�
 
 #, fuzzy
 msgid "blog.how-to.updates"
-msgstr "ወደ ዝርዝር ከመግባታችን በፊት፣ በPirate Library Mirror ላይ ሁለት ዝማኔዎች (አርትዕ፡ ወደ <a %(wikipedia_annas_archive)s>የአና ማህደር</a> ተዛውሯል)፦"
+msgstr "ወደ ዝርዝር ከመግባታችን በፊት፣ በPirate Library Mirror ላይ ሁለት ዝማኔዎች (አርትዕ፡ ወደ <a {wikipedia_annas_archive}>የአና ማህደር</a> ተዛውሯል)፦"
 
 #, fuzzy
 msgid "blog.how-to.updates.item1"
@@ -2757,7 +2758,7 @@ msgstr "አንባረክካ ያ ሚሰክቶችን ብትቀርጀኝ፤ ዕም�
 
 #, fuzzy
 msgid "blog.how-to.signature"
-msgstr "— አናንና ተመሀዶት (<a %(reddit)s>Reddit</a>)"
+msgstr "— አናንና ተመሀዶት (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.introducing.title"
@@ -2765,7 +2766,7 @@ msgstr "አነጋጋሪ ማህደት ቤተ መዚሙ: 7TB የመመስጬ መ�
 
 #, fuzzy
 msgid "blog.introducing.text1"
-msgstr "ይህ ጉዳይ (አስተያየቱ ተልዳለ <a %(wikipedia_annas_archive)s>አናን ማህደርን</a>) የእውነት መሚ መሆኑን እና ፍቅረ ዓለም ሥራ የማረደነው"
+msgstr "ይህ ጉዳይ (አስተያየቱ ተልዳለ <a {wikipedia_annas_archive}>አናን ማህደርን</a>) የእውነት መሚ መሆኑን እና ፍቅረ ዓለም ሥራ የማረደነው"
 
 #, fuzzy
 msgid "blog.introducing.text2"
@@ -2800,7 +2801,7 @@ msgstr "እንደገና ደግሞ የቚል መዝሙርቆ ሰራኢ ሪዐን�
 
 #, fuzzy
 msgid "blog.introducing.signature"
-msgstr "— አናንና ተመሀዶት (<a %(reddit)s>Reddit</a>)"
+msgstr "— አናንና ተመሀዶት (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.introducing.footnote"
@@ -2899,7 +2900,7 @@ msgstr "ይህ ለእኛ መነሻ ነጥብ ይሰጣል። አሁን በZ-Libr
 
 #, fuzzy
 msgid "blog.isbndb-dump.text16"
-msgstr "በእነዚህ ማንኛውም ነገሮች ላይ ለመርዳት ከፈለጉ — ተጨማሪ ትንታኔ፤ ተጨማሪ metadata መሰብሰብ (scraping)፤ ተጨማሪ መጽሐፍት ማግኘት፤ መጽሐፍትን OCR ማድረግ፤ ወይም ይህን ለሌሎች መስኮች (ለምሳሌ ጽሑፎች፣ የድምጽ መጽሐፍት፣ ፊልሞች፣ የቲቪ ትዕይንቶች፣ መጽሔቶች) ማድረግ — ወይም ከዚህ ውሂብ አንዳንዱን ለML / ለትልቅ የቋንቋ ሞዴል ስልጠና ያሉ ነገሮች እንዲጠቅም አድርጎ ማቅረብ — እባክዎ ያግኙኝ (<a %(reddit)s>Reddit</a>)።"
+msgstr "በእነዚህ ማንኛውም ነገሮች ላይ ለመርዳት ከፈለጉ — ተጨማሪ ትንታኔ፤ ተጨማሪ metadata መሰብሰብ (scraping)፤ ተጨማሪ መጽሐፍት ማግኘት፤ መጽሐፍትን OCR ማድረግ፤ ወይም ይህን ለሌሎች መስኮች (ለምሳሌ ጽሑፎች፣ የድምጽ መጽሐፍት፣ ፊልሞች፣ የቲቪ ትዕይንቶች፣ መጽሔቶች) ማድረግ — ወይም ከዚህ ውሂብ አንዳንዱን ለML / ለትልቅ የቋንቋ ሞዴል ስልጠና ያሉ ነገሮች እንዲጠቅም አድርጎ ማቅረብ — እባክዎ ያግኙኝ (<a {reddit}>Reddit</a>)።"
 
 #, fuzzy
 msgid "blog.isbndb-dump.text17"
@@ -2911,7 +2912,7 @@ msgstr "በመጨረሻ፣ ይህን ሥራ ለመደገፍ ከፈለጉ እባ�
 
 #, fuzzy
 msgid "blog.isbndb-dump.signature"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.isbndb-dump.fn1"
@@ -2935,7 +2936,7 @@ msgstr "አስቀድሞ ወደ 1 PB ሲቀርብ ስብስባችንን ለዘላ
 
 #, fuzzy
 msgid "blog.critical-window.links"
-msgstr "<a %(critical_window_chinese)s>የቻይንኛ ስሪት 中文版</a>፣ በ<a %(reddit)s>Reddit</a> ይወያዩ፣ <a %(news_ycombinator)s>Hacker News</a>"
+msgstr "<a {critical_window_chinese}>የቻይንኛ ስሪት 中文版</a>፣ በ<a {reddit}>Reddit</a> ይወያዩ፣ <a {news_ycombinator}>Hacker News</a>"
 
 #, fuzzy
 msgid "blog.critical-window.text1"
@@ -2943,7 +2944,7 @@ msgstr "በአና አርካይቭ፣ ጠቅላላ መጠኑ ቀድሞውኑ ወ�
 
 #, fuzzy
 msgid "blog.critical-window.fig1"
-msgstr "ባለፉት ጥቂት ወራት ውስጥ የስብስቦቻችን <a %(annas_archive_stats)s>ጠቅላላ መጠን</a>፣ በቶረንት ሲደርስ (seeders) ብዛት መሠረት ተከፋፍሎ የታየ።"
+msgstr "ባለፉት ጥቂት ወራት ውስጥ የስብስቦቻችን <a {annas_archive_stats}>ጠቅላላ መጠን</a>፣ በቶረንት ሲደርስ (seeders) ብዛት መሠረት ተከፋፍሎ የታየ።"
 
 #, fuzzy
 msgid "blog.critical-window.priorities"
@@ -3067,7 +3068,7 @@ msgstr "ስለ የህዝብ ንብረት አንድ በላይ ማስታወሻ። 
 
 #, fuzzy
 msgid "blog.critical-window.shadowlib.example.metadata"
-msgstr "የመታወቂያ መዝገቦች በዓለም ካት ድረ ገጽ በነፃ ሊታዩ ይችላሉ፣ ነገር ግን በብዛት ማውረድ አይቻልም (እስከምንሰርቅ ድረስ <a %(worldcat_scrape)s>እንደምንሰርቅ</a>)"
+msgstr "የመታወቂያ መዝገቦች በዓለም ካት ድረ ገጽ በነፃ ሊታዩ ይችላሉ፣ ነገር ግን በብዛት ማውረድ አይቻልም (እስከምንሰርቅ ድረስ <a {worldcat_scrape}>እንደምንሰርቅ</a>)"
 
 #, fuzzy
 msgid "blog.critical-window.shadowlib.example.github"
@@ -3107,7 +3108,7 @@ msgstr "2. የማከማቸት ወጪዎች በማህበረሰብ ውስጥ በ�
 
 #, fuzzy
 msgid "blog.critical-window.storage.text1"
-msgstr "የጽሁፍ ጊዜ እስከዚህ ድረስ፣ <a %(diskprices)s>የዲስክ ዋጋ</a> በአዲስ ዲስኮች ላይ በተለምዶ በTB ወንድም 12 ዶላር ነው፣ በተጠቃሚ ዲስኮች ላይ 8 ዶላር እና በቴፕ ላይ 4 ዶላር ነው። እንደ ተገኘ እና አዲስ ዲስኮችን ብቻ እንመለከት ብለን እንደምንምን ማለት ነው እና አንድ ፔታባይት ማከማቸት ወጪ ወደ 12,000 ዶላር ይደርሳል። ቤተ-መጻሕፍታችን ከ900TB እስከ 2.7PB እንደሚሳካ ብለን እንደምንምን ማለት ነው፣ ማህደራችንን ማስተዋወቅ ወጪ ወደ 32,400 ዶላር ይደርሳል። ኤሌክትሪክ ኃይልን እና ሌሎች መሳሪያዎችን እና ሌሎችን በመጨመር ወደ 40,000 ዶላር እንደምንምን ማለት ነው። ወይም በቴፕ ከ 15,000–20,000 ዶላር ይሆናል።"
+msgstr "የጽሁፍ ጊዜ እስከዚህ ድረስ፣ <a {diskprices}>የዲስክ ዋጋ</a> በአዲስ ዲስኮች ላይ በተለምዶ በTB ወንድም 12 ዶላር ነው፣ በተጠቃሚ ዲስኮች ላይ 8 ዶላር እና በቴፕ ላይ 4 ዶላር ነው። እንደ ተገኘ እና አዲስ ዲስኮችን ብቻ እንመለከት ብለን እንደምንምን ማለት ነው እና አንድ ፔታባይት ማከማቸት ወጪ ወደ 12,000 ዶላር ይደርሳል። ቤተ-መጻሕፍታችን ከ900TB እስከ 2.7PB እንደሚሳካ ብለን እንደምንምን ማለት ነው፣ ማህደራችንን ማስተዋወቅ ወጪ ወደ 32,400 ዶላር ይደርሳል። ኤሌክትሪክ ኃይልን እና ሌሎች መሳሪያዎችን እና ሌሎችን በመጨመር ወደ 40,000 ዶላር እንደምንምን ማለት ነው። ወይም በቴፕ ከ 15,000–20,000 ዶላር ይሆናል።"
 
 #, fuzzy
 msgid "blog.critical-window.storage.text2"
@@ -3191,7 +3192,7 @@ msgstr "ማኑኸ ምሳቲቁሰቅክ።"
 
 #, fuzzy
 msgid "blog.critical-window.signature"
-msgstr "- አናና ጎፈጥ [<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>]"
+msgstr "- አናና ጎፈጥ [<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>]"
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.title"
@@ -3199,7 +3200,7 @@ msgstr "በዓለም ውስጥ ማረቂያን ሞተተውንን መላለክ�
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.subtitle"
-msgstr "<a %(duxiu_exclusive_chinese)s>የቻይና ስሪት 中文版</a>, <a %(news_ycombinator)s>በHacker News ላይ ተወያዩ</a>"
+msgstr "<a {duxiu_exclusive_chinese}>የቻይና ስሪት 中文版</a>, <a {news_ycombinator}>በHacker News ላይ ተወያዩ</a>"
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.tldr"
@@ -3239,11 +3240,11 @@ msgstr "ስብስብ"
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.collection.text1"
-msgstr "ስለ ስብስብ ተጨማሪ መረጃ። <a %(duxiu)s>Duxiu</a> በ <a %(chaoxing)s>SuperStar Digital Library Group</a> የተፈጠረ የትምህርት መጽሐፍት የተሰነሱ ትልቅ ዳታቤዝ ነው። አብዛኛው የትምህርት መጽሐፍት ሲሆን በዩኒቨርሲቲዎች እና ቤተ-መጻሕፍት ውስጥ እንዲገኙ ተሰንስለዋል። ለእንግሊዝኛ የሚናገሩ ተመልካቾች የ <a %(library_princeton)s>Princeton</a> እና <a %(guides_lib_uw)s>University of Washington</a> መልካም እይታዎች አላቸው። ተጨማሪ መረጃ የሚሰጥ አስደናቂ ጽሑፍ አለ፤ <a %(doi)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a> (አና አርካይቭ ውስጥ ይፈልጉት)።"
+msgstr "ስለ ስብስብ ተጨማሪ መረጃ። <a {duxiu}>Duxiu</a> በ <a {chaoxing}>SuperStar Digital Library Group</a> የተፈጠረ የትምህርት መጽሐፍት የተሰነሱ ትልቅ ዳታቤዝ ነው። አብዛኛው የትምህርት መጽሐፍት ሲሆን በዩኒቨርሲቲዎች እና ቤተ-መጻሕፍት ውስጥ እንዲገኙ ተሰንስለዋል። ለእንግሊዝኛ የሚናገሩ ተመልካቾች የ <a {library_princeton}>Princeton</a> እና <a {guides_lib_uw}>University of Washington</a> መልካም እይታዎች አላቸው። ተጨማሪ መረጃ የሚሰጥ አስደናቂ ጽሑፍ አለ፤ <a {doi}>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a> (አና አርካይቭ ውስጥ ይፈልጉት)።"
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.collection.text2"
-msgstr "ከDuxiu የተለዩት መጽሐፍት በቻይና በኢንተርኔት ረቂቅ ተሰምተዋል። በተለምዶ በአንድ ዶላር በታች በሻጭ ይሸጣሉ። በተለምዶ በግምት የGoogle Drive እኩል የሆነ በቻይና የተመሳሰሉ መስመሮች ይሰራሉ፣ ይህም በተደጋጋሚ የተሰነሰ እና ተጨማሪ የማከማቻ ቦታ የሚፈቅድ ነው። አንዳንድ ቴክኒካዊ ዝርዝሮች እዚህ <a %(github_duty_machine)s>እዚህ</a> እና <a %(github_821_github_io)s>እዚህ</a> ሊገኙ ይችላሉ።"
+msgstr "ከDuxiu የተለዩት መጽሐፍት በቻይና በኢንተርኔት ረቂቅ ተሰምተዋል። በተለምዶ በአንድ ዶላር በታች በሻጭ ይሸጣሉ። በተለምዶ በግምት የGoogle Drive እኩል የሆነ በቻይና የተመሳሰሉ መስመሮች ይሰራሉ፣ ይህም በተደጋጋሚ የተሰነሰ እና ተጨማሪ የማከማቻ ቦታ የሚፈቅድ ነው። አንዳንድ ቴክኒካዊ ዝርዝሮች እዚህ <a {github_duty_machine}>እዚህ</a> እና <a {github_821_github_io}>እዚህ</a> ሊገኙ ይችላሉ።"
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.collection.text3"
@@ -3259,7 +3260,7 @@ msgstr "ሌሎች የማስተዋወቅ እና ሃሳቦች እንቀበላለ�
 
 #, fuzzy
 msgid "blog.duxiu-exclusive.signoff"
-msgstr "- አናና ቡድኑ (<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>)"
+msgstr "- አናና ቡድኑ (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.title"
@@ -3287,7 +3288,7 @@ msgstr "ካዳል"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem2"
-msgstr "<a %(cadal_edu)s>ካዳል</a> የቆይታ መጻሕፍት እትም ነው። <q>bpb9v</q> እንዲህ ይላል፡ “1. ካዳልን ሁለት የግበጣ የአሠናዎት ምላክያዎች አለዉ፣ ያማ በ2001 እና 2006 በመጻት የነገርብ መጻሕፍትን መጋራ ሰአት ይለዋውም፤ 2. እነዚህን መጻሕፍት ከወሴ በመቆይታ 2021ን ያለው በማፈላለጥ ነበሩአችልም።"
+msgstr "<a {cadal_edu}>ካዳል</a> የቆይታ መጻሕፍት እትም ነው። <q>bpb9v</q> እንዲህ ይላል፡ “1. ካዳልን ሁለት የግበጣ የአሠናዎት ምላክያዎች አለዉ፣ ያማ በ2001 እና 2006 በመጻት የነገርብ መጻሕፍትን መጋራ ሰአት ይለዋውም፤ 2. እነዚህን መጻሕፍት ከወሴ በመቆይታ 2021ን ያለው በማፈላለጥ ነበሩአችልም።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header3"
@@ -3319,11 +3320,11 @@ msgstr "ዱክሲዩ"
 
 #, fuzzy
 msgid "page.datasets.duxiu.description"
-msgstr "<a %(duxiu_link)s>Duxiu</a> በ<a %(superstar_link)s>SuperStar Digital Library Group</a> የተፈጠረ የታተሙ መጻሕፍት ትላልቅ ዳታቤዝ ነው። አብዛኛው የትምህርት መጻሕፍት ናቸው፣ እነሱም ዩኒቨርሲቲዎችና ቤተ-መጻሕፍት የሚገኙ ዲጂታል ለማድረግ ተታትረዋል። ለእንግሊዝኛ የሚናገሩ ተመልካቾቻችን፣ <a %(princeton_link)s>Princeton</a> እና <a %(uw_link)s>University of Washington</a> ጥሩ እይታዎች አላቸው። እንዲሁም በዝርዝር መረጃ የሚሰጥ ጥሩ ጽሑፍ አለ፣ <a %(article_link)s>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>።"
+msgstr "<a {duxiu_link}>Duxiu</a> በ<a {superstar_link}>SuperStar Digital Library Group</a> የተፈጠረ የታተሙ መጻሕፍት ትላልቅ ዳታቤዝ ነው። አብዛኛው የትምህርት መጻሕፍት ናቸው፣ እነሱም ዩኒቨርሲቲዎችና ቤተ-መጻሕፍት የሚገኙ ዲጂታል ለማድረግ ተታትረዋል። ለእንግሊዝኛ የሚናገሩ ተመልካቾቻችን፣ <a {princeton_link}>Princeton</a> እና <a {uw_link}>University of Washington</a> ጥሩ እይታዎች አላቸው። እንዲሁም በዝርዝር መረጃ የሚሰጥ ጥሩ ጽሑፍ አለ፣ <a {article_link}>“Digitizing Chinese Books: A Case Study of the SuperStar DuXiu Scholar Search Engine”</a>።"
 
 #, fuzzy
 msgid "page.datasets.duxiu.description2"
-msgstr "ከDuxiu የሚመጡ መጻሕፍት በቻይና ኢንተርኔት ረጅም ጊዜ ተንከራተቱ። በተለምዶ በአንድ ዶላር በታች በሚሸጡ እንደሚሸጡ ነው። በተለምዶ በቻይና የGoogle Drive እኩል የሆነውን በመጠቀም ይተላለፋሉ፣ ይህም ብዙ የማከማቻ ቦታ ለማስቻል ተሰቅሏል። አንዳንድ ቴክኒካዊ ዝርዝሮች እዚህ <a %(link1)s>እዚህ</a> እና <a %(link2)s>እዚህ</a> ሊገኙ ይችላሉ።"
+msgstr "ከDuxiu የሚመጡ መጻሕፍት በቻይና ኢንተርኔት ረጅም ጊዜ ተንከራተቱ። በተለምዶ በአንድ ዶላር በታች በሚሸጡ እንደሚሸጡ ነው። በተለምዶ በቻይና የGoogle Drive እኩል የሆነውን በመጠቀም ይተላለፋሉ፣ ይህም ብዙ የማከማቻ ቦታ ለማስቻል ተሰቅሏል። አንዳንድ ቴክኒካዊ ዝርዝሮች እዚህ <a {link1}>እዚህ</a> እና <a {link2}>እዚህ</a> ሊገኙ ይችላሉ።"
 
 #, fuzzy
 msgid "page.datasets.duxiu.description3"
@@ -3331,7 +3332,7 @@ msgstr "ቢሆንም መጻሕፍት በከፊል ተንቀሳቃሽ ቢሆኑ�
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem6"
-msgstr "ዱክሲዩ <a %(duxiu)s>ቶረንት</a> እና <a %(member_codes)s>ፋይል መንኛ አድራሻ</a> ተመልክቶ የቀደመ የግብር መጻሕፍት በመጋቸውኑ <a %(annas_archive)s>ነፋሓት ተባይ</a> አሠናው ነበርን የይመዘጋ መጻሕፍት ተመልክቶ መሶይትን ሥለዮሏዉ በተደሎ"
+msgstr "ዱክሲዩ <a {duxiu}>ቶረንት</a> እና <a {member_codes}>ፋይል መንኛ አድራሻ</a> ተመልክቶ የቀደመ የግብር መጻሕፍት በመጋቸውኑ <a {annas_archive}>ነፋሓት ተባይ</a> አሠናው ነበርን የይመዘጋ መጻሕፍት ተመልክቶ መሶይትን ሥለዮሏዉ በተደሎ"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header7"
@@ -3355,7 +3356,7 @@ msgstr "gxds_epub"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem9"
-msgstr "የተወደዱ የበጎ ፈቃደኞች \"woz9ts\" ይናገራሉ፡ \"国学大师资源库 በ <a %(guoxuedashi)s>https://www.guoxuedashi.net/</a> ውስጥ አስተማማኝ የድሮ መፅሀፍት ስብስብ አሉት።. የከተማ የመጽሀፍት አንባቢዎች ብዙ ክፍሎች (ከምስጥ የተሞላ መረጃና ሙሉ ጽሑፍ የመረጃ ማዕከላዎች) እንደወጡ አሉ። ቁልፍ በመላበስና መጻፉን በመፈታታ የምርመራ መንገድን አግኝቻለሁ። የእኔ \"gxds\" ስብስባ በ国学大师资源库/软件 ቤት ውስጥ ርካሽ ጥረት ይፈፅማል።."
+msgstr "የተወደዱ የበጎ ፈቃደኞች \"woz9ts\" ይናገራሉ፡ \"国学大师资源库 በ <a {guoxuedashi}>https://www.guoxuedashi.net/</a> ውስጥ አስተማማኝ የድሮ መፅሀፍት ስብስብ አሉት።. የከተማ የመጽሀፍት አንባቢዎች ብዙ ክፍሎች (ከምስጥ የተሞላ መረጃና ሙሉ ጽሑፍ የመረጃ ማዕከላዎች) እንደወጡ አሉ። ቁልፍ በመላበስና መጻፉን በመፈታታ የምርመራ መንገድን አግኝቻለሁ። የእኔ \"gxds\" ስብስባ በ国学大师资源库/软件 ቤት ውስጥ ርካሽ ጥረት ይፈፅማል።."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header10"
@@ -3363,7 +3364,7 @@ msgstr "huafuzhi"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem10"
-msgstr "በ <a %(huafuzhi)s>huafuzhi.com</a> የተፍለጋ ጥረት በእነ \"w\" እና \"w\" ደጋይ <a %(epub_c_textilep)s>c-textilep</a> የተፈጸመ. በመጀመሪያ ደርድር ተወስዳል (በየእንግሊዝ ቀንድ ሻልቧ)።"
+msgstr "በ <a {huafuzhi}>huafuzhi.com</a> የተፍለጋ ጥረት በእነ \"w\" እና \"w\" ደጋይ <a {epub_c_textilep}>c-textilep</a> የተፈጸመ. በመጀመሪያ ደርድር ተወስዳል (በየእንግሊዝ ቀንድ ሻልቧ)።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header11"
@@ -3371,7 +3372,7 @@ msgstr "huawen_library"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem11"
-msgstr "በ <a %(taiwanebook_ncl_edu_tw)s>台湾华文电子书库 (የታይዋን ኤ-መጽሐፍ ቤት)</a> የተፍለጋ ጥረት በደጋይ \"bl\". ደጋዮች “bpb9v” እንደሚመለከቱ፡ “ከማይታየው ማህበር ቦታ ላይ እነ ጎዩ ፋንስይ ይህ ተደጋግሮልኛታሉ፤. በ<a %(xy980)s>መጋለሻ ድር ላይ አንድ ስብስብ አልፍሜ አየሁ።\""
+msgstr "በ <a {taiwanebook_ncl_edu_tw}>台湾华文电子书库 (የታይዋን ኤ-መጽሐፍ ቤት)</a> የተፍለጋ ጥረት በደጋይ \"bl\". ደጋዮች “bpb9v” እንደሚመለከቱ፡ “ከማይታየው ማህበር ቦታ ላይ እነ ጎዩ ፋንስይ ይህ ተደጋግሮልኛታሉ፤. በ<a {xy980}>መጋለሻ ድር ላይ አንድ ስብስብ አልፍሜ አየሁ።\""
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header12"
@@ -3379,7 +3380,7 @@ msgstr "longquan_archives"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem12"
-msgstr "<a %(a_href)s>የተመረጡ የዳኅኔ ድርጅት አካላት በሎንግስ ቤት እነ \"c\" በተሰኘው ተረት. በተጨማሪ መረጃ በ <a %(a_meta)s>ሎንግስ ምርጫ ፍጡ ውስጥ</a> ማገኘት ይቻላል። የተጨማሪ መረጃ በ<a %(a_info)s>ምርጫ.txt</a> ውስጥ ነው。」"
+msgstr "<a {a_href}>የተመረጡ የዳኅኔ ድርጅት አካላት በሎንግስ ቤት እነ \"c\" በተሰኘው ተረት. በተጨማሪ መረጃ በ <a {a_meta}>ሎንግስ ምርጫ ፍጡ ውስጥ</a> ማገኘት ይቻላል። የተጨማሪ መረጃ በ<a {a_info}>ምርጫ.txt</a> ውስጥ ነው。」"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header13"
@@ -3387,7 +3388,7 @@ msgstr "ptpress"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem13"
-msgstr "በ <a %(ptpress_com)s>Posts & Telecom Press</a> የተፍለጋ ጥረት በእነ \"w\"."
+msgstr "በ <a {ptpress_com}>Posts & Telecom Press</a> የተፍለጋ ጥረት በእነ \"w\"."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header14"
@@ -3395,7 +3396,7 @@ msgstr "sciencereading"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "በ <a %(sciencereading)s>ScienceReading</a> የተፍለጋ ጥረት በተውላጽዎች “qp”, “w”, እና “ma”. \"qp\" ያብራል፣ “በኦገስት 2024, በድር ላይ ዋጋ አይቋረም ከነሳምነት ሞገር ላለ አለ፣ 30 ሰዎችን በማጥونیት."
+msgstr "በ <a {sciencereading}>ScienceReading</a> የተፍለጋ ጥረት በተውላጽዎች “qp”, “w”, እና “ma”. \"qp\" ያብራል፣ “በኦገስት 2024, በድር ላይ ዋጋ አይቋረም ከነሳምነት ሞገር ላለ አለ፣ 30 ሰዎችን በማጥونیት."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header15"
@@ -3403,7 +3404,7 @@ msgstr "shanghai_library_ancient"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem15"
-msgstr "የጥንታዊ መፅሀፍት ከ <a %(library_sh)s>የሻንጋይ ቤተ መርህ</a>."
+msgstr "የጥንታዊ መፅሀፍት ከ <a {library_sh}>የሻንጋይ ቤተ መርህ</a>."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header16"
@@ -3411,7 +3412,7 @@ msgstr "zjjd"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem16"
-msgstr "በ <a %(zjjd)s>ZJJD.cn</a> የተፍለጋ ጥረት በደጋዮች “w”. ተጨማሪ ዝርዝር: <a %(jcxzwsx)s>[1]</a>. በጣም መጻፍ እነበርኩት ለምልከሳነስ የምሬት። “w” \".zjjd\" ተርዓዕ - \".pdf\", በ AES ቃል <a %(a_52pojie)s>\"xSeZw1dY2HKAj3yk\"</a>."
+msgstr "በ <a {zjjd}>ZJJD.cn</a> የተፍለጋ ጥረት በደጋዮች “w”. ተጨማሪ ዝርዝር: <a {jcxzwsx}>[1]</a>. በጣም መጻፍ እነበርኩት ለምልከሳነስ የምሬት። “w” \".zjjd\" ተርዓዕ - \".pdf\", በ AES ቃል <a {a_52pojie}>\"xSeZw1dY2HKAj3yk\"</a>."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header17"
@@ -3419,7 +3420,7 @@ msgstr "shuge"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem17"
-msgstr "የተዋዋለ ስብስብ ከ <a %(a_href)s>shuge.org</a> በተዋላጅ <q>cgiym</q> እና <q>woz9ts</q>."
+msgstr "የተዋዋለ ስብስብ ከ <a {a_href}>shuge.org</a> በተዋላጅ <q>cgiym</q> እና <q>woz9ts</q>."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header18"
@@ -3427,7 +3428,7 @@ msgstr "shukui_net_cdl"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem18"
-msgstr "በ <a %(shukui)s>Shukui.net</a> የተፍለጋ ጥረት, የቻይና ዳሪየል ቤተመጻህፍት ፣ ባለ \"ዘፍቻ ይዘው የአዋገግ እንቅስ ቦት”. በድርጊቱ መንታሽ ዜይብኩዋጽ <a %(web_jyjl)s>jyjl.org</a> ተቸግሞ ወዳለ, የአሳቁ ተደምደምነት ወደ ዚያቸም ቀልምት ወውሉ ይቻላሉ። እና የ\"ሁፋል\" እንክነት (CDL, የቻይኒዝ ያዕል የቤተመጻህፍት, አኳኩбаи ቤት]; በጀግኒት ማዕከል) አል ይ ዋብ [CDL, የቻይኒዝ ዳሪይት ቤተመጻህፍት, चाइनीश् डिजिटल लाइब्रेरी].\" እንዲህ ቤተ ግርግና እንደገና በመቀጣ አህልፈዉ. ተቻለ.”  \""
+msgstr "በ <a {shukui}>Shukui.net</a> የተፍለጋ ጥረት, የቻይና ዳሪየል ቤተመጻህፍት ፣ ባለ \"ዘፍቻ ይዘው የአዋገግ እንቅስ ቦት”. በድርጊቱ መንታሽ ዜይብኩዋጽ <a {web_jyjl}>jyjl.org</a> ተቸግሞ ወዳለ, የአሳቁ ተደምደምነት ወደ ዚያቸም ቀልምት ወውሉ ይቻላሉ። እና የ\"ሁፋል\" እንክነት (CDL, የቻይኒዝ ያዕል የቤተመጻህፍት, አኳኩбаи ቤት]; በጀግኒት ማዕከል) አል ይ ዋብ [CDL, የቻይኒዝ ዳሪይት ቤተመጻህፍት, चाइनीश् डिजिटल लाइब्रेरी].\" እንዲህ ቤተ ግርግና እንደገና በመቀጣ አህልፈዉ. ተቻለ.”  \""
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header19"
@@ -3435,7 +3436,7 @@ msgstr "sklib"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem19"
-msgstr "በበጎ ፈቃደኛ “w” የተከናወነው የ<a %(sklib)s>የቻይና ማህበራዊ ሳይንስ ቤተ-መጽሐፍት</a> metadata ስክሬፕ ነው። ነገር ግን የእውነተኛው ፋይሎች ስክሬፕ ገና ማንኛውም ሰው ሊያደርገው ይገባል።"
+msgstr "በበጎ ፈቃደኛ “w” የተከናወነው የ<a {sklib}>የቻይና ማህበራዊ ሳይንስ ቤተ-መጽሐፍት</a> metadata ስክሬፕ ነው። ነገር ግን የእውነተኛው ፋይሎች ስክሬፕ ገና ማንኛውም ሰው ሊያደርገው ይገባል።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header20"
@@ -3443,7 +3444,7 @@ msgstr "SuperStar_Journals"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem20"
-msgstr "<a %(chaoxing)s>SuperStar</a> ከDuXiu ጀርባ ያለው ኩባንያ ነው። <q>bpb9v</q> ይህን ያብራራል፦ “SuperStar Journals(超星期刊): እነዚህ ጀርናሎች እንደ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ያሉ አገናኞች በመክፈት ሊነበቡ ይችላሉ፣ እና ዋናው የPDF ፋይል ከ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf ሊወርድ ይችላል። ZYJC የ中国中医基础医学杂志 (በPinyin) አጭር ስም ነው። 220101 ማለት በ2022 ዓ.ም. ቁጥር 1 እትም ማለት ነው።”"
+msgstr "<a {chaoxing}>SuperStar</a> ከDuXiu ጀርባ ያለው ኩባንያ ነው። <q>bpb9v</q> ይህን ያብራራል፦ “SuperStar Journals(超星期刊): እነዚህ ጀርናሎች እንደ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ያሉ አገናኞች በመክፈት ሊነበቡ ይችላሉ፣ እና ዋናው የPDF ፋይል ከ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf ሊወርድ ይችላል። ZYJC የ中国中医基础医学杂志 (በPinyin) አጭር ስም ነው። 220101 ማለት በ2022 ዓ.ም. ቁጥር 1 እትም ማለት ነው።”"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header21"
@@ -3451,7 +3452,7 @@ msgstr "twlibrary"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem21"
-msgstr "በበጎ ፈቃደኛ “woz9ts” የተከናወነ የጥላ ቤተ-መጽሐፍት <a %(shuge)s>“台湾图书馆馆藏书籍（2T）”</a> ስክሬፕ ነው። ከእነዚህ የመንግስታዊ ድረ-ገጾች <a %(rbook_ncl_edu_tw)s>[1]</a> <a %(catalog_digitalarchives_tw)s>[2]</a> እንደመጣ ይመስላል። ከ<a %(fe21c9a4c60f0fb8ae156ec9be120fc6)s>台湾特藏预览.zip</a> እና <a %(shuge_2)s>【新】台湾特藏目录.xlsx</a> የተሰበሰበ metadata አጣመርን። ፋይሎቹን <a %(member_codes)s>ወደ PDF ቀየርን</a> ነገር ግን አንዳንዶቹ በትክክል ስላልተቀየሩ የ<a %(member_codes_2)s>መጀመሪያው .zip ፋይሎች</a> ደግሞ አስቀምጠናል።"
+msgstr "በበጎ ፈቃደኛ “woz9ts” የተከናወነ የጥላ ቤተ-መጽሐፍት <a {shuge}>“台湾图书馆馆藏书籍（2T）”</a> ስክሬፕ ነው። ከእነዚህ የመንግስታዊ ድረ-ገጾች <a {rbook_ncl_edu_tw}>[1]</a> <a {catalog_digitalarchives_tw}>[2]</a> እንደመጣ ይመስላል። ከ<a {fe21c9a4c60f0fb8ae156ec9be120fc6}>台湾特藏预览.zip</a> እና <a {shuge_2}>【新】台湾特藏目录.xlsx</a> የተሰበሰበ metadata አጣመርን። ፋይሎቹን <a {member_codes}>ወደ PDF ቀየርን</a> ነገር ግን አንዳንዶቹ በትክክል ስላልተቀየሩ የ<a {member_codes_2}>መጀመሪያው .zip ፋይሎች</a> ደግሞ አስቀምጠናል።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header22"
@@ -3459,7 +3460,7 @@ msgstr "WenQu"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem22"
-msgstr "<a %(m_wenqujingdian)s>WenQu Classics Library(文曲经典图书馆).</a> <q>bpb9v</q> ይህን ያብራራል፦ “ይህ ጣቢያ አሁን ማግኘት አይቻልም፣ ምክንያቱም አንዳንዶች (ምናልባት መጽሐፍ ነጋዴዎች) በአጭር ጊዜ ውስጥ በጣም ብዙ ውሂብ ስክሬፕ አድርገዋል። ከ80k የPDF ፋይሎች እና 4k የepub (እና ጥቂት mobi) ፋይሎች አሉ። የpdf ፋይሎቹ ሁሉ በመንግስታዊው ጣቢያ ላይ ስለሆኑ አሁን መድረስ አይቻልም። ነገር ግን የepub ፋይሎቹ በAliyun ሰርቨር ላይ ተቀምጠዋል። ሁሉም ተሰቅለዋል።”"
+msgstr "<a {m_wenqujingdian}>WenQu Classics Library(文曲经典图书馆).</a> <q>bpb9v</q> ይህን ያብራራል፦ “ይህ ጣቢያ አሁን ማግኘት አይቻልም፣ ምክንያቱም አንዳንዶች (ምናልባት መጽሐፍ ነጋዴዎች) በአጭር ጊዜ ውስጥ በጣም ብዙ ውሂብ ስክሬፕ አድርገዋል። ከ80k የPDF ፋይሎች እና 4k የepub (እና ጥቂት mobi) ፋይሎች አሉ። የpdf ፋይሎቹ ሁሉ በመንግስታዊው ጣቢያ ላይ ስለሆኑ አሁን መድረስ አይቻልም። ነገር ግን የepub ፋይሎቹ በAliyun ሰርቨር ላይ ተቀምጠዋል። ሁሉም ተሰቅለዋል።”"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header23"
@@ -3467,7 +3468,7 @@ msgstr "woz9ts"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem23"
-msgstr "ከበጎ ፈቃደኛ <q>woz9ts</q> የተሰበሰቡ ስብስቦች፦ <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a> (ተጨማሪ metadata እና ኮድ፦ <a %(a_5ec3de42db0afe6a885fd9c0572d6c4c)s>[1]</a> <a %(a_0087136c3663f7af882e67f6ca35b39e)s>[2]</a> <a %(member_codes)s>[3]</a>), <a %(a_skqs)s>skqs</a> (በታይዋን ያለ <a %(a_sikuquanshu)s>Dizhi(迪志)</a> የተሰራ፤ በሁለት ቦታዎች፦ <a %(member_codes_2)s>[1]</a> <a %(member_codes_3)s>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>ይህ ጣቢያ በዋናነት ጥራት ያላቸውን ebook ፋይሎች ለመካፈል ያተኮረ ነው፣ ከእነሱም አንዳንዶቹ በባለቤቱ ራሱ በቅርጸ-አቀማመጥ የተዘጋጁ ናቸው። ባለቤቱ <a %(a_arrested)s>በ2019 ታስሯል</a>፣ እና ሌላ ሰው እሱ ያጋራቸውን ፋይሎች ስብስብ አድርጎ አቀረበ።</q>)."
+msgstr "ከበጎ ፈቃደኛ <q>woz9ts</q> የተሰበሰቡ ስብስቦች፦ <a {a_program_think}>program-think</a>, <a {a_haodoo}>haodoo</a> (ተጨማሪ metadata እና ኮድ፦ <a {a_5ec3de42db0afe6a885fd9c0572d6c4c}>[1]</a> <a {a_0087136c3663f7af882e67f6ca35b39e}>[2]</a> <a {member_codes}>[3]</a>), <a {a_skqs}>skqs</a> (በታይዋን ያለ <a {a_sikuquanshu}>Dizhi(迪志)</a> የተሰራ፤ በሁለት ቦታዎች፦ <a {member_codes_2}>[1]</a> <a {member_codes_3}>[2]</a>), mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>ይህ ጣቢያ በዋናነት ጥራት ያላቸውን ebook ፋይሎች ለመካፈል ያተኮረ ነው፣ ከእነሱም አንዳንዶቹ በባለቤቱ ራሱ በቅርጸ-አቀማመጥ የተዘጋጁ ናቸው። ባለቤቱ <a {a_arrested}>በ2019 ታስሯል</a>፣ እና ሌላ ሰው እሱ ያጋራቸውን ፋይሎች ስብስብ አድርጎ አቀረበ።</q>)."
 
 #, fuzzy
 msgid "blog.finished-chinese-release.header24"
@@ -3483,11 +3484,11 @@ msgstr "国学大师资源库/guji"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.timelineitem25"
-msgstr "ተዛማጅ አገናኞች <a %(guoxuedashi)s>[1]</a> <a %(guoxuedashi_2)s>[2]</a> <a %(buyutu)s>[3]</a> <a %(blog_ittutorial_top)s>[4]</a> <a %(baike_baidu)s>[5]</a>።"
+msgstr "ተዛማጅ አገናኞች <a {guoxuedashi}>[1]</a> <a {guoxuedashi_2}>[2]</a> <a {buyutu}>[3]</a> <a {blog_ittutorial_top}>[4]</a> <a {baike_baidu}>[5]</a>።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.text2"
-msgstr "ተጨማሪ መረጃ በ<a %(duxiu)s>Duxiu Dataset</a>, <a %(duxiu_2)s>Duxiu Torrents</a>, <a %(upload)s>Upload Dataset</a>, <a %(upload_2)s>Upload Torrents</a>, <a %(other_metadata)s>Other Metadata Dataset</a>, <a %(other_metadata_2)s>Other Metadata Torrents</a> ገጾች ላይ ማግኘት ይቻላል።"
+msgstr "ተጨማሪ መረጃ በ<a {duxiu}>Duxiu Dataset</a>, <a {duxiu_2}>Duxiu Torrents</a>, <a {upload}>Upload Dataset</a>, <a {upload_2}>Upload Torrents</a>, <a {other_metadata}>Other Metadata Dataset</a>, <a {other_metadata_2}>Other Metadata Torrents</a> ገጾች ላይ ማግኘት ይቻላል።"
 
 #, fuzzy
 msgid "blog.finished-chinese-release.text3"
@@ -3495,7 +3496,7 @@ msgstr "ለሁሉም በጎ ፈቃደኞች ለከባድ ሥራቸው በጣም 
 
 #, fuzzy
 msgid "blog.finished-chinese-release.footer"
-msgstr "- አና እና ቡድኑ (<a %(reddit)s>Reddit</a>)"
+msgstr "- አና እና ቡድኑ (<a {reddit}>Reddit</a>)"
 
 #, fuzzy
 msgid "blog.zlib-on-ipfs.deprecated"
@@ -3515,7 +3516,7 @@ msgstr "ለማይን-ፊክሽን ተቋማት እንደ <q>AWS የለም፣ </q
 
 #, fuzzy
 msgid "blog.how-to-run.text1"
-msgstr "እኔ <a %(wikipedia_annas_archive)s>አና አርካይቭ</a> የዓለም ትልቁ ክፍት ምንጭ ያለው የማይን-ፊክሽን መፈለጊያ ማሽን እንደምንሰራ፣ እንደ Sci-Hub፣ Library Genesis፣ እና Z-Library ያሉ የማይን-ፊክሽን ቤተ-መጻሕፍት እንደምንሰራ። ዓላማችን እውቀትን እና ባህልን በቀላሉ እንዲገኝ ማድረግ እና በመጨረሻ ዓለም ላይ ያሉትን መጽሐፍት ሁሉ ማስቀመጥ እና ማስተዋወቅ የሚችሉ ሰዎች ማህበረሰብ ማቋቋም ነው።"
+msgstr "እኔ <a {wikipedia_annas_archive}>አና አርካይቭ</a> የዓለም ትልቁ ክፍት ምንጭ ያለው የማይን-ፊክሽን መፈለጊያ ማሽን እንደምንሰራ፣ እንደ Sci-Hub፣ Library Genesis፣ እና Z-Library ያሉ የማይን-ፊክሽን ቤተ-መጻሕፍት እንደምንሰራ። ዓላማችን እውቀትን እና ባህልን በቀላሉ እንዲገኝ ማድረግ እና በመጨረሻ ዓለም ላይ ያሉትን መጽሐፍት ሁሉ ማስቀመጥ እና ማስተዋወቅ የሚችሉ ሰዎች ማህበረሰብ ማቋቋም ነው።"
 
 #, fuzzy
 msgid "blog.how-to-run.text2"
@@ -3523,7 +3524,7 @@ msgstr "በዚህ ጽሑፍ ይህን ድር ጣቢያ እንዴት እንደም
 
 #, fuzzy
 msgid "blog.how-to-run.text3"
-msgstr "<em>እንዲሁም የእህት ጽሑፍ <a %(blog_how_to_become_a_pirate_archivist)s>እንዴት የባህር አርካይቭ መሆን እንደሚቻል</a> ይመልከቱ።</em>"
+msgstr "<em>እንዲሁም የእህት ጽሑፍ <a {blog_how_to_become_a_pirate_archivist}>እንዴት የባህር አርካይቭ መሆን እንደሚቻል</a> ይመልከቱ።</em>"
 
 #, fuzzy
 msgid "blog.how-to-run.innovation-tokens"
@@ -3531,7 +3532,7 @@ msgstr "የፈጠራ ቶክኖች"
 
 #, fuzzy
 msgid "blog.how-to-run.innovation-tokens.text1"
-msgstr "እስቲ ከቴክ መዋቅራችን (tech stack) እንጀምር። በተ deliberate መንገድ አሰልቺ ነው። Flask, MariaDB እና ElasticSearch እንጠቀማለን። በትክክል ያ ብቻ ነው። ፍለጋ (search) በአብዛኛው የተፈታ ችግኝ ነው፣ እና እኛም እንደገና ለማደስ አንፈልግም። በተጨማሪም የእኛን <a %(mcfunley)s>የፈጠራ ቶክኖች</a> በሌላ ነገር ላይ መዋል አለብን፤ ባለሥልጣኖች እንዳያወርዱን (takedown) ላይ ነው።"
+msgstr "እስቲ ከቴክ መዋቅራችን (tech stack) እንጀምር። በተ deliberate መንገድ አሰልቺ ነው። Flask, MariaDB እና ElasticSearch እንጠቀማለን። በትክክል ያ ብቻ ነው። ፍለጋ (search) በአብዛኛው የተፈታ ችግኝ ነው፣ እና እኛም እንደገና ለማደስ አንፈልግም። በተጨማሪም የእኛን <a {mcfunley}>የፈጠራ ቶክኖች</a> በሌላ ነገር ላይ መዋል አለብን፤ ባለሥልጣኖች እንዳያወርዱን (takedown) ላይ ነው።"
 
 #, fuzzy
 msgid "blog.how-to-run.innovation-tokens.text2"
@@ -3567,11 +3568,11 @@ msgstr "ከእነዚህ አቅራቢዎች ሁሉ ጋር ቢሆንም እነሱ 
 
 #, fuzzy
 msgid "blog.how-to-run.architecture.text3"
-msgstr "እራሱን በሚያስደስት መንገድ በአስተማማኝ ነጻነት የተጎዳኘ አንድ ኩባንያ Cloudflare ነው። እነሱ <a %(blog_cloudflare)s>አስረድተዋል</a> እንደ ማስተናገጃ (hosting provider) ሳይሆኑ፣ እንደ ISP ያለ መገልገያ (utility) መሆናቸውን። ስለዚህ ለDMCA ወይም ለሌሎች የማውረድ ጥያቄዎች (takedown requests) አይገዙም፣ እና ማንኛውንም ጥያቄ ወደ እውነተኛው የማስተናገጃ አቅራቢዎ ያስተላልፋሉ። ይህን መዋቅር ለመጠበቅ እስከ ፍርድ ቤት ድረስ ሄደዋል። ስለዚህ እኛም እነሱን እንደ ተጨማሪ የcache እና የጥበቃ ንብርብር መጠቀም እንችላለን።"
+msgstr "እራሱን በሚያስደስት መንገድ በአስተማማኝ ነጻነት የተጎዳኘ አንድ ኩባንያ Cloudflare ነው። እነሱ <a {blog_cloudflare}>አስረድተዋል</a> እንደ ማስተናገጃ (hosting provider) ሳይሆኑ፣ እንደ ISP ያለ መገልገያ (utility) መሆናቸውን። ስለዚህ ለDMCA ወይም ለሌሎች የማውረድ ጥያቄዎች (takedown requests) አይገዙም፣ እና ማንኛውንም ጥያቄ ወደ እውነተኛው የማስተናገጃ አቅራቢዎ ያስተላልፋሉ። ይህን መዋቅር ለመጠበቅ እስከ ፍርድ ቤት ድረስ ሄደዋል። ስለዚህ እኛም እነሱን እንደ ተጨማሪ የcache እና የጥበቃ ንብርብር መጠቀም እንችላለን።"
 
 #, fuzzy
 msgid "blog.how-to-run.architecture.text4"
-msgstr "Cloudflare ስም-አልባ ክፍያዎችን አይቀበልም፣ ስለዚህ ነፃ እቅዳቸውን ብቻ ልንጠቀም እንችላለን። ይህም ማለት የload balancing ወይም የfailover ባህሪያቸውን መጠቀም አንችልም ማለት ነው። ስለዚህ ይህን <a %(annas_archive_l255)s>እኛ ራሳችን በዶሜን ደረጃ አተገብረነዋል</a>። ገጽ ሲጫን ብራውዘሩ የአሁኑ ዶሜን አሁንም እንዳለ ይፈትሻል፣ ካልሆነም ሁሉንም URL ወደ ሌላ ዶሜን ይቀይራል። Cloudflare ብዙ ገጾችን ስለሚካሽ ማለት ተጠቃሚ ፕሮክሲ ሰርቨሩ ቢወድቅም በዋና ዶሜናችን ላይ ሊደርስ ይችላል፣ ከዚያም በቀጣይ ጠቅታ ወደ ሌላ ዶሜን ሊተላለፍ ይችላል።"
+msgstr "Cloudflare ስም-አልባ ክፍያዎችን አይቀበልም፣ ስለዚህ ነፃ እቅዳቸውን ብቻ ልንጠቀም እንችላለን። ይህም ማለት የload balancing ወይም የfailover ባህሪያቸውን መጠቀም አንችልም ማለት ነው። ስለዚህ ይህን <a {annas_archive_l255}>እኛ ራሳችን በዶሜን ደረጃ አተገብረነዋል</a>። ገጽ ሲጫን ብራውዘሩ የአሁኑ ዶሜን አሁንም እንዳለ ይፈትሻል፣ ካልሆነም ሁሉንም URL ወደ ሌላ ዶሜን ይቀይራል። Cloudflare ብዙ ገጾችን ስለሚካሽ ማለት ተጠቃሚ ፕሮክሲ ሰርቨሩ ቢወድቅም በዋና ዶሜናችን ላይ ሊደርስ ይችላል፣ ከዚያም በቀጣይ ጠቅታ ወደ ሌላ ዶሜን ሊተላለፍ ይችላል።"
 
 #, fuzzy
 msgid "blog.how-to-run.architecture.text5"
@@ -3611,7 +3612,7 @@ msgstr "የኦኒየን አንስቴቲክ ማስተናገድ፡ Tor፣ Nginx።
 
 #, fuzzy
 msgid "blog.how-to-run.tools.text2"
-msgstr "አንዳንድ ውሳኔዎችን እንደገና እናሸሸግ ይገኛል። አንዶች የአገልጋዮች መነጋገር ነበር፡ ለዚህ ያላችንን የተለመደ መነጋገር ማላችን መጠቀም ነበር፣ ነገር ግን ምንም ውሳኔ ስንጥቀቅ ዝምታ ወይም ከተንጋሽ እንዲሆን ያታገዘ ነበር። ይህ አንዳንድ የተለያዩ የዋረር ማላችን ማሽክካካ ማስተሩን ተጠቅመናል፣ እንደ <a %(github_costela_wesher)s>wesher</a> እና <a %(github_k4yt3x_wg_meshconf)s>wg-meshconf</a>። የባቡር ጉንበርን በ SSH ማድፈንና በ autossh እና sshuttle ተሞኝቀናል፣ ርእሳስ <a %(github_sshuttle)s>ችግር ያረጋግያነው</a> (ቢቿ ግኁን autossh TCP-over-TCP ችግር ከከታጎፀደ ነጳዌጃክነው? ይሙሻበተ አገነዞኃው አገነዞክ፤͒ ማላችን ዀዚዥ ቀዓውውነግ ፈደበው ፋሂይን?)."
+msgstr "አንዳንድ ውሳኔዎችን እንደገና እናሸሸግ ይገኛል። አንዶች የአገልጋዮች መነጋገር ነበር፡ ለዚህ ያላችንን የተለመደ መነጋገር ማላችን መጠቀም ነበር፣ ነገር ግን ምንም ውሳኔ ስንጥቀቅ ዝምታ ወይም ከተንጋሽ እንዲሆን ያታገዘ ነበር። ይህ አንዳንድ የተለያዩ የዋረር ማላችን ማሽክካካ ማስተሩን ተጠቅመናል፣ እንደ <a {github_costela_wesher}>wesher</a> እና <a {github_k4yt3x_wg_meshconf}>wg-meshconf</a>። የባቡር ጉንበርን በ SSH ማድፈንና በ autossh እና sshuttle ተሞኝቀናል፣ ርእሳስ <a {github_sshuttle}>ችግር ያረጋግያነው</a> (ቢቿ ግኁን autossh TCP-over-TCP ችግር ከከታጎፀደ ነጳዌጃክነው? ይሙሻበተ አገነዞኃው አገነዞክ፤͒ ማላችን ዀዚዥ ቀዓውውነግ ፈደበው ፋሂይን?)."
 
 #, fuzzy
 msgid "blog.how-to-run.tools.text3"
@@ -3643,7 +3644,7 @@ msgstr ""
 
 #, fuzzy
 msgid "blog.how-to-run.signature"
-msgstr "- አናና ጎፈጥ [<a %(reddit)s>Reddit</a>, <a %(t_me)s>Telegram</a>]"
+msgstr "- አናና ጎፈጥ [<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>]"
 
 #, fuzzy
 msgid "blog.index.text1"
@@ -3681,7 +3682,7 @@ msgstr "เมื่อเดโኃ ሁጉቀዳዛናጄ"
 
 #, fuzzy
 msgid "blog.llmstxt.text1"
-msgstr "ከአዲሱ <a %(link)s>llms.txt</a> ፋይላችን፦"
+msgstr "ከአዲሱ <a {link}>llms.txt</a> ፋይላችን፦"
 
 #, fuzzy
 msgid "blog.books-on-ipfs.deprecated"
@@ -3691,7 +3692,7 @@ msgstr "Warning: this blog post has been deprecated. We’ve decided that IPFS i
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
 "<em><strong>TL;DR:</strong> ለWorldCat ውስጥ የተመዘገቡ ከአስር ሚሊዮን በላይ የWorldCat metadata መዝገቦች የእትም እና የይዞታ መረጃ እንለቃለን፤ ይህም በWorldCat የተመዘገቡ ማለት ይቻላል ሁሉንም ISBNs ይወክላል። ይህ መልቀቂያ በዓለም ዙሪያ በጥቂት ተቋማት ብቻ እንዳሉ እናም ገና በአና ማህደር ውስጥ እንዳልገቡ የምናምናቸው ~20M መጽሐፍት መረጃ ያካትታል።<br> <br>\n"
-"    አሁን የረርቶች መጽሐፍትን ለማህደር ማድረግ እና ለዘላለም እንዲጠበቁ ለማረጋገጥ የሚረዳን የTODO ዝርዝር አለን። ይህ መልቀቂያ እንደ <a %(worldcat)s>ቶረንት</a> ይገኛል።</em>"
+"    አሁን የረርቶች መጽሐፍትን ለማህደር ማድረግ እና ለዘላለም እንዲጠበቁ ለማረጋገጥ የሚረዳን የTODO ዝርዝር አለን። ይህ መልቀቂያ እንደ <a {worldcat}>ቶረንት</a> ይገኛል።</em>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.heading-1"
@@ -3710,7 +3711,7 @@ msgstr ""
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text3"
-msgstr "በ2023 ኦክቶበር ውስጥ <a %(blog)s>1.3B WorldCat ስክሬፕ</a> ለቀቀን፣ በWorldCat ውስጥ የተመዘገቡ ማለት ይቻላል ሁሉንም መጽሐፍት ስለሚመለከት metadata የያዘ ነው። ይህ ስክሬፕ ለመጀመሪያው ጥያቄ መልስ ሰጠን። ከዚያ በኋላ <a %(blog_2)s>የዳታ ሳይንስ እና የማሳያ (visualization) ውድድሮች</a> አዘጋጅተን አስተናግደናል፣ ይህም ሁለተኛውን ለመረዳት ረዳን (እኛ ስለ 10-20%% አለን)።"
+msgstr "በ2023 ኦክቶበር ውስጥ <a {blog}>1.3B WorldCat ስክሬፕ</a> ለቀቀን፣ በWorldCat ውስጥ የተመዘገቡ ማለት ይቻላል ሁሉንም መጽሐፍት ስለሚመለከት metadata የያዘ ነው። ይህ ስክሬፕ ለመጀመሪያው ጥያቄ መልስ ሰጠን። ከዚያ በኋላ <a {blog_2}>የዳታ ሳይንስ እና የማሳያ (visualization) ውድድሮች</a> አዘጋጅተን አስተናግደናል፣ ይህም ሁለተኛውን ለመረዳት ረዳን (እኛ ስለ 10-20% አለን)።"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text4"
@@ -3836,11 +3837,11 @@ msgstr "<em><strong>TL;DR:</strong> የአና አርካይቭ መሰብሰቡን
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text1"
-msgstr "አንድ ዓመት በፊት፣ ይህን ጥያቄ ለመለምም <a %(blog)s>ጀመርን</a>፡ በምስል ቤቶች የተጠበቁ መጻሕፍት በመቶኛ ምን ያህል ነው?"
+msgstr "አንድ ዓመት በፊት፣ ይህን ጥያቄ ለመለምም <a {blog}>ጀመርን</a>፡ በምስል ቤቶች የተጠበቁ መጻሕፍት በመቶኛ ምን ያህል ነው?"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text2"
-msgstr "መጽሐፍ ወደ <a %(wikipedia_library_genesis)s>Library Genesis</a> እና አሁን <a %(wikipedia_annas_archive)s>የአና ማህደር</a> ያሉ ክፍት ዳታ ምስል ቤቶች ሲገባ፣ በዓለም አቀፍ ይታያል (በቶረንቶች በኩል)፣ ስለዚህ በተለምዶ ለዘላለም ይጠብቃል።"
+msgstr "መጽሐፍ ወደ <a {wikipedia_library_genesis}>Library Genesis</a> እና አሁን <a {wikipedia_annas_archive}>የአና ማህደር</a> ያሉ ክፍት ዳታ ምስል ቤቶች ሲገባ፣ በዓለም አቀፍ ይታያል (በቶረንቶች በኩል)፣ ስለዚህ በተለምዶ ለዘላለም ይጠብቃል።"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text3"
@@ -3848,7 +3849,7 @@ msgstr "የተጠበቁ መጻሕፍት በመቶኛ ምን ያህል እንደ�
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text4"
-msgstr "እኛ ከ<a %(wikipedia_isbndb_com)s>ISBNdb</a> መረጃ አንሳስ አድርገን እና ከ<a %(openlibrary)s>Open Library dataset</a> አውርደን ነበር፣ ነገር ግን ውጤቶቹ አልተመኘነው አልሆነም። ዋነኛው ችግር የISBN ተመሳሳይነት እጅግ አነስተኛ ነበር። ከ<a %(blog)s>በሎግ ልጥፋችን</a> የተወሰደውን የቬን ዲያግራም ይመልከቱ፡፡"
+msgstr "እኛ ከ<a {wikipedia_isbndb_com}>ISBNdb</a> መረጃ አንሳስ አድርገን እና ከ<a {openlibrary}>Open Library dataset</a> አውርደን ነበር፣ ነገር ግን ውጤቶቹ አልተመኘነው አልሆነም። ዋነኛው ችግር የISBN ተመሳሳይነት እጅግ አነስተኛ ነበር። ከ<a {blog}>በሎግ ልጥፋችን</a> የተወሰደውን የቬን ዲያግራም ይመልከቱ፡፡"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text5"
@@ -3860,7 +3861,7 @@ msgstr "ወርልድካት"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text6"
-msgstr "እንደዚህ ነው በዓለም ላይ ትልቁን የመጻሕፍት መረጃ ቋት ላይ ትኩረታችንን ሰጠን፡፡ <a %(wikipedia_worldcat)s>ወርልድካት</a>። ይህ በተመሳሳይ ወቅት የሚሰጥ የመረጃ ቋት ሲሆን በዓለም አቀፍ የቤተ መጻሕፍት ማህበር <a %(wikipedia_oclc)s>OCLC</a> የተሰራ ነው፣ ይህም የቤተ መጻሕፍት መረጃ መዝገቦችን ከዓለም አቀፍ ቤተ መጻሕፍት በማካተት ይሰራል፣ እና እነዚህን ቤተ መጻሕፍት ሙሉ ዝርዝር በማስተዋወቅ እና በመጠቀም ይሰጣል።"
+msgstr "እንደዚህ ነው በዓለም ላይ ትልቁን የመጻሕፍት መረጃ ቋት ላይ ትኩረታችንን ሰጠን፡፡ <a {wikipedia_worldcat}>ወርልድካት</a>። ይህ በተመሳሳይ ወቅት የሚሰጥ የመረጃ ቋት ሲሆን በዓለም አቀፍ የቤተ መጻሕፍት ማህበር <a {wikipedia_oclc}>OCLC</a> የተሰራ ነው፣ ይህም የቤተ መጻሕፍት መረጃ መዝገቦችን ከዓለም አቀፍ ቤተ መጻሕፍት በማካተት ይሰራል፣ እና እነዚህን ቤተ መጻሕፍት ሙሉ ዝርዝር በማስተዋወቅ እና በመጠቀም ይሰጣል።"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.text7"
@@ -3884,7 +3885,7 @@ msgstr "እንደ መጀመሪያ መረጃ እንመልከት፡፡"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.data.format"
-msgstr "<strong>ቅርጸት?</strong> <a %(blog)s>የአና አርካይቭ መያዣዎች (AAC)</a>፣ በመሆኑም <a %(jsonlines)s>JSON Lines</a> በ<a %(zstd)s>Zstandard</a> የተጨረሰ ነው፣ እና አንዳንድ የማስመሰያ ስምምነቶች ይካተታሉ። እነዚህ መያዣዎች በተለያዩ አንሳስ የተመሠረቱ የመዝገብ አይነቶችን ይዞላቸዋል።"
+msgstr "<strong>ቅርጸት?</strong> <a {blog}>የአና አርካይቭ መያዣዎች (AAC)</a>፣ በመሆኑም <a {jsonlines}>JSON Lines</a> በ<a {zstd}>Zstandard</a> የተጨረሰ ነው፣ እና አንዳንድ የማስመሰያ ስምምነቶች ይካተታሉ። እነዚህ መያዣዎች በተለያዩ አንሳስ የተመሠረቱ የመዝገብ አይነቶችን ይዞላቸዋል።"
 
 #, fuzzy
 msgid "blog.worldcat-scrape.data"
@@ -3892,7 +3893,7 @@ msgstr "መረጃ"
 
 #, fuzzy
 msgid "dyn.buy_membership.error.unknown"
-msgstr "አልታወቀ ስህተት ተከስቷል። እባክዎ ከእኛ ጋር በ %(email)s በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
+msgstr "አልታወቀ ስህተት ተከስቷል። እባክዎ ከእኛ ጋር በ {email} በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
 
 #, fuzzy
 msgid "dyn.buy_membership.error.minimum"
@@ -3900,11 +3901,11 @@ msgstr "ይህ ኮይን ከተለመደው ከፍተኛ ዝቅተኛ መጠን 
 
 #, fuzzy
 msgid "dyn.buy_membership.error.try_again"
-msgstr "ጥያቄው አልተሳካም። እባክዎ ከጥቂት ደቂቃዎች በኋላ ደግመው ይሞክሩ፣ እና እንደገና ቢከሰት ከእኛ ጋር በ %(email)s በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
+msgstr "ጥያቄው አልተሳካም። እባክዎ ከጥቂት ደቂቃዎች በኋላ ደግመው ይሞክሩ፣ እና እንደገና ቢከሰት ከእኛ ጋር በ {email} በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
 
 #, fuzzy
 msgid "dyn.buy_membership.error.wait"
-msgstr "በክፍያ ሂደት ላይ ስህተት ተከስቷል። እባክዎ ጥቂት ጊዜ ይጠብቁ እና ደግመው ይሞክሩ። ችግሩ ከ 24 ሰዓታት በላይ ቢቆይ፣ እባክዎ ከእኛ ጋር በ %(email)s በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
+msgstr "በክፍያ ሂደት ላይ ስህተት ተከስቷል። እባክዎ ጥቂት ጊዜ ይጠብቁ እና ደግመው ይሞክሩ። ችግሩ ከ 24 ሰዓታት በላይ ቢቆይ፣ እባክዎ ከእኛ ጋር በ {email} በመገናኘት ማዕከል እና የእርስዎን ስክሪንሾት በመላክ ያግኙን።"
 
 #, fuzzy
 msgid "page.comments.hidden_comment"
@@ -3912,7 +3913,7 @@ msgstr "የተሰወረ አስተያየት"
 
 #, fuzzy
 msgid "page.comments.file_issue"
-msgstr "የፋይል ችግር: %(file_issue)s"
+msgstr "የፋይል ችግር: {file_issue}"
 
 #, fuzzy
 msgid "page.comments.better_version"
@@ -3940,7 +3941,7 @@ msgstr "መልስ"
 
 #, fuzzy
 msgid "page.md5.quality.logged_out_login"
-msgstr "እባክህ <a %(a_login)s>ግባ</a>."
+msgstr "እባክህ <a {a_login}>ግባ</a>."
 
 #, fuzzy
 msgid "page.md5.quality.comment_thanks"
@@ -3952,7 +3953,7 @@ msgstr "አንድ ነገር ተሳስቷል። እባክዎን ገጹን እን�
 
 #, fuzzy
 msgid "page.md5.box.download.affected_files"
-msgstr "%(count)s ተጎዳቢ ገጾች"
+msgstr "{count} ተጎዳቢ ገጾች"
 
 #, fuzzy
 msgid "common.md5_problem_type_mapping.lgrsnf_visible"
@@ -4184,7 +4185,7 @@ msgstr "የአገልግሎት አጋሮች እንደ ጊዜያዊ ማውረድ �
 
 #, fuzzy
 msgid "common.md5.servers.fast_partner"
-msgstr "ፈጣን አጋር ሰርቨር # %(number)s"
+msgstr "ፈጣን አጋር ሰርቨር # {number}"
 
 #, fuzzy
 msgid "common.md5.servers.fast_partner.recommended2"
@@ -4196,7 +4197,7 @@ msgstr "(ምንም የአሳሽ ማረጋገጫ ወይም የመጠባበቂያ 
 
 #, fuzzy
 msgid "common.md5.servers.slow_partner"
-msgstr "ዝግ አጋር ሰርቨር # %(number)s"
+msgstr "ዝግ አጋር ሰርቨር # {number}"
 
 #, fuzzy
 msgid "common.md5.servers.faster_with_waitlist"
@@ -4208,7 +4209,7 @@ msgstr "(የመጠባበቂያ ዝርዝር የለም ነገር ግን በጣም
 
 #, fuzzy
 msgid "page.md5.box.download.scihub"
-msgstr "Sci-Hub: %(doi)s"
+msgstr "Sci-Hub: {doi}"
 
 #, fuzzy
 msgid "page.md5.box.download.lgrsnf"
@@ -4356,67 +4357,67 @@ msgstr "(የአሳሽ ማረጋገጫ አያስፈልግም)"
 
 #, fuzzy
 msgid "page.md5.top_row.isbndb"
-msgstr "ISBNdb %(id)s"
+msgstr "ISBNdb {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.oclc"
-msgstr "OCLC %(id)s"
+msgstr "OCLC {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.duxiu_ssid"
-msgstr "DuXiu SSID %(id)s"
+msgstr "DuXiu SSID {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.cadal_ssno"
-msgstr "CADAL SSNO %(id)s"
+msgstr "CADAL SSNO {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.magzdb"
-msgstr "MagzDB %(id)s"
+msgstr "MagzDB {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.nexusstc"
-msgstr "Nexus/STC %(id)s"
+msgstr "Nexus/STC {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.edsebk"
-msgstr "EBSCOhost edsebk %(id)s"
+msgstr "EBSCOhost edsebk {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.cerlalc"
-msgstr "Cerlalc %(id)s"
+msgstr "Cerlalc {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.czech_oo42hcks"
-msgstr "Czech metadata %(id)s"
+msgstr "Czech metadata {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.gbooks"
-msgstr "Google Books %(id)s"
+msgstr "Google Books {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.goodreads"
-msgstr "Goodreads %(id)s"
+msgstr "Goodreads {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.isbngrp"
-msgstr "ISBN GRP %(id)s"
+msgstr "ISBN GRP {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.libby"
-msgstr "Libby %(id)s"
+msgstr "Libby {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.rgb"
-msgstr "RSL %(id)s"
+msgstr "RSL {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.trantor"
-msgstr "Trantor %(id)s"
+msgstr "Trantor {id}"
 
 #, fuzzy
 msgid "page.md5.top_row.hathi"
-msgstr "ሃቲትራስት %(id)s"
+msgstr "ሃቲትራስት {id}"
 
 #, fuzzy
 msgid "page.datasets.sources.metadata.header"
@@ -4464,51 +4465,51 @@ msgstr "ቀን ክፍት ምንጭ ሆነ"
 
 #, fuzzy
 msgid "page.md5.header.scihub"
-msgstr "Sci-Hub ፋይል “%(id)s”"
+msgstr "Sci-Hub ፋይል “{id}”"
 
 #, fuzzy
 msgid "page.md5.header.ia"
-msgstr "Internet Archive በቁጥጥር የሚገኝ ዲጂታል አቅራቢ ፋይል “%(id)s”"
+msgstr "Internet Archive በቁጥጥር የሚገኝ ዲጂታል አቅራቢ ፋይል “{id}”"
 
 #, fuzzy
 msgid "page.md5.header.ia_desc"
-msgstr "ይህ ከInternet Archive ያለ ፋይል መዝገብ ነው፣ ቀጥታ የሚያወርዱት ፋይል አይደለም። መጽሐፉን ለመበደር (ከታች ያለውን አገናኝ ይሞክሩ) ወይም ይህን ዩአርኤል በመጠቀም <a %(a_request)s>ፋይል ለመጠየቅ</a> ይሞክሩ።"
+msgstr "ይህ ከInternet Archive ያለ ፋይል መዝገብ ነው፣ ቀጥታ የሚያወርዱት ፋይል አይደለም። መጽሐፉን ለመበደር (ከታች ያለውን አገናኝ ይሞክሩ) ወይም ይህን ዩአርኤል በመጠቀም <a {a_request}>ፋይል ለመጠየቅ</a> ይሞክሩ።"
 
 #, fuzzy
 msgid "page.md5.header.consider_upload"
-msgstr "ይህን ፋይል ካላችሁ እና አሁን በአና አርካይቭ ካልተገኘ እንደሆነ ያስቡ <a %(a_request)s>ለመጫን</a> ይችላሉ።"
+msgstr "ይህን ፋይል ካላችሁ እና አሁን በአና አርካይቭ ካልተገኘ እንደሆነ ያስቡ <a {a_request}>ለመጫን</a> ይችላሉ።"
 
 #, fuzzy
 msgid "page.md5.header.meta_isbn"
-msgstr "ISBNdb %(id)s የመታወቂያ መዝገብ"
+msgstr "ISBNdb {id} የመታወቂያ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_openlib"
-msgstr "Open Library %(id)s መረጃ መዝገብ"
+msgstr "Open Library {id} መረጃ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_oclc"
-msgstr "OCLC (WorldCat) ቁጥር %(id)s መረጃ መዝገብ"
+msgstr "OCLC (WorldCat) ቁጥር {id} መረጃ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_duxiu_ssid"
-msgstr "DuXiu SSID %(id)s መረጃ መዝገብ"
+msgstr "DuXiu SSID {id} መረጃ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_cadal_ssno"
-msgstr "CADAL SSNO %(id)s መረጃ መዝገብ"
+msgstr "CADAL SSNO {id} መረጃ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_magzdb_id"
-msgstr "MagzDB ID %(id)s የመታወቂያ መዝገብ"
+msgstr "MagzDB ID {id} የመታወቂያ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_nexus_stc_id"
-msgstr "Nexus/STC ID %(id)s የመታወቂያ መዝገብ"
+msgstr "Nexus/STC ID {id} የመታወቂያ መዝገብ"
 
 #, fuzzy
 msgid "page.md5.header.meta_desc"
-msgstr "ይህ መረጃ መዝገብ ነው፣ እንደ አውርድ ፋይል አይደለም። ይህን ዩአርኤል ማጠቃለያ ሲያደርጉ <a %(a_request)s>ፋይል ሲጠይቁ</a> መጠቀም ይችላሉ።"
+msgstr "ይህ መረጃ መዝገብ ነው፣ እንደ አውርድ ፋይል አይደለም። ይህን ዩአርኤል ማጠቃለያ ሲያደርጉ <a {a_request}>ፋይል ሲጠይቁ</a> መጠቀም ይችላሉ።"
 
 #, fuzzy
 msgid "page.md5.text.linked_metadata"
@@ -4548,7 +4549,7 @@ msgstr "AA:"
 
 #, fuzzy
 msgid "page.md5.codes.aa_search"
-msgstr "“%(name)s” እንዲሁም አና አርካይቭ ይፈልጉ"
+msgstr "“{name}” እንዲሁም አና አርካይቭ ይፈልጉ"
 
 #, fuzzy
 msgid "page.md5.codes.code_explorer"
@@ -4556,7 +4557,7 @@ msgstr "ኮዶች አካታች:"
 
 #, fuzzy
 msgid "page.md5.codes.code_search"
-msgstr "በኮዶች አካታች ውስጥ ይመልከቱ “%(name)s”"
+msgstr "በኮዶች አካታች ውስጥ ይመልከቱ “{name}”"
 
 #, fuzzy
 msgid "page.md5.box.descr_read_more"
@@ -4564,27 +4565,27 @@ msgstr "ተጨማሪ አንብብ…"
 
 #, fuzzy
 msgid "page.md5.tabs.downloads"
-msgstr "አውርድ (%(count)s)"
+msgstr "አውርድ ({count})"
 
 #, fuzzy
 msgid "page.md5.tabs.borrow"
-msgstr "እድር (%(count)s)"
+msgstr "እድር ({count})"
 
 #, fuzzy
 msgid "page.md5.tabs.explore_metadata"
-msgstr "መረጃ ያስሱ (%(count)s)"
+msgstr "መረጃ ያስሱ ({count})"
 
 #, fuzzy
 msgid "page.md5.tabs.comments"
-msgstr "አስተያየቶች (%(count)s)"
+msgstr "አስተያየቶች ({count})"
 
 #, fuzzy
 msgid "page.md5.tabs.lists"
-msgstr "ዝርዝሮች (%(count)s)"
+msgstr "ዝርዝሮች ({count})"
 
 #, fuzzy
 msgid "page.md5.tabs.stats"
-msgstr "ስታቲስቲክስ (%(count)s)"
+msgstr "ስታቲስቲክስ ({count})"
 
 #, fuzzy
 msgid "common.tech_details"
@@ -4596,7 +4597,7 @@ msgstr "<span class=\"font-bold\">❌ ይህ ፋይል ችግሮች ሊኖሩት
 
 #, fuzzy
 msgid "page.md5.box.download.better_file"
-msgstr "የተሻለ እትም ያለው የዚህ ፋይል እትም በ %(link)s ሊገኝ ይችላል"
+msgstr "የተሻለ እትም ያለው የዚህ ፋይል እትም በ {link} ሊገኝ ይችላል"
 
 #, fuzzy
 msgid "page.md5.box.issues.text2"
@@ -4608,7 +4609,7 @@ msgstr "🚀 ፈጣን አውርዶች"
 
 #, fuzzy
 msgid "page.md5.box.download.header_fast_no_member"
-msgstr "መጽሐፍትን፣ ጽሁፎችን እና ሌሎችን ለረጅም ጊዜ ለማስቀመጥ ለመደገፍ <a %(a_membership)s>አባል</a> ይሁኑ። ለድጋፍዎ ምስጋናችንን ለማሳየት፣ ፈጣን አውርዶችን ያገኛሉ። ❤️"
+msgstr "መጽሐፍትን፣ ጽሁፎችን እና ሌሎችን ለረጅም ጊዜ ለማስቀመጥ ለመደገፍ <a {a_membership}>አባል</a> ይሁኑ። ለድጋፍዎ ምስጋናችንን ለማሳየት፣ ፈጣን አውርዶችን ያገኛሉ። ❤️"
 
 #, fuzzy
 msgid "layout.index.header.banner.fundraiser.this_month"
@@ -4616,7 +4617,7 @@ msgstr "በዚህ ወር እንደተሳተፉ ፣ <strong>እጥፍ</strong> �
 
 #, fuzzy
 msgid "page.md5.box.download.header_fast_member"
-msgstr "ዛሬ %(remaining)s ቀሪዎት አለ። አባል ስለሆኑ እናመሰግናለን! ❤️"
+msgstr "ዛሬ {remaining} ቀሪዎት አለ። አባል ስለሆኑ እናመሰግናለን! ❤️"
 
 #, fuzzy
 msgid "page.md5.box.download.header_fast_member_no_remaining_new"
@@ -4636,7 +4637,7 @@ msgstr "(ምንም አይመለስ)"
 
 #, fuzzy
 msgid "layout.index.header.banner.refer"
-msgstr "ጓደኛ አስተላልፉ፣ እና ሁለታችሁም ተጨማሪ %(percentage)s%% ፈጣን አውርዶች ያገኛሉ!"
+msgstr "ጓደኛ አስተላልፉ፣ እና ሁለታችሁም ተጨማሪ {percentage}% ፈጣን አውርዶች ያገኛሉ!"
 
 #, fuzzy
 msgid "layout.index.header.learn_more"
@@ -4652,11 +4653,11 @@ msgstr "ከታመነ አጋሮች የተሰጡ።"
 
 #, fuzzy
 msgid "page.md5.box.download.slow_faq"
-msgstr "ተጨማሪ መረጃ በ <a %(a_slow)s>FAQ</a> ውስጥ።"
+msgstr "ተጨማሪ መረጃ በ <a {a_slow}>FAQ</a> ውስጥ።"
 
 #, fuzzy
 msgid "common.md5.servers.browser_verification_unlimited"
-msgstr "(ምናልባት <a %(a_browser)s>አሳሽ ማረጋገጫ</a> ይፈልጋል — ያለ ገደብ አውርዶች!)"
+msgstr "(ምናልባት <a {a_browser}>አሳሽ ማረጋገጫ</a> ይፈልጋል — ያለ ገደብ አውርዶች!)"
 
 #, fuzzy
 msgid "page.md5.box.download.after_downloading"
@@ -4688,7 +4689,7 @@ msgstr "ለትልቅ ፋይሎች የማውረድ አዝራር መጠቀምን �
 
 #, fuzzy
 msgid "page.md5.box.download.dl_managers.links"
-msgstr "የምክር የማውረድ አዝራሮች፡ %(links)s"
+msgstr "የምክር የማውረድ አዝራሮች፡ {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.readers"
@@ -4696,7 +4697,7 @@ msgstr "ፋይሉን ለመክፈት እንደ ፋይሉ ቅርጸት የኢ-መ
 
 #, fuzzy
 msgid "page.md5.box.download.readers.links"
-msgstr "የምክር የኢ-መጽሐፍ አንባቢዎች፡ %(links)s"
+msgstr "የምክር የኢ-መጽሐፍ አንባቢዎች፡ {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.aa_viewer"
@@ -4708,7 +4709,7 @@ msgstr "ቅርጸቶች መካከል ለመቀየር መሳሪያዎችን በ�
 
 #, fuzzy
 msgid "page.md5.box.download.conversion.links"
-msgstr "የምክር የመቀየር መሳሪያዎች፡ %(links)s"
+msgstr "የምክር የመቀየር መሳሪያዎች፡ {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.sendtokindle"
@@ -4716,7 +4717,7 @@ msgstr "ሁለቱንም PDF እና EPUB ፋይሎች ወደ Kindle ወይም Kob
 
 #, fuzzy
 msgid "page.md5.box.download.sendtokindle.links"
-msgstr "የምክር መሳሪያዎች፡ %(links)s"
+msgstr "የምክር መሳሪያዎች፡ {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.link.send_to_kindle"
@@ -4748,15 +4749,15 @@ msgstr "የዚህን ፋይል ጥራት በማመልከት ማህበረሰቡ�
 
 #, fuzzy
 msgid "page.md5.quality.report_issue"
-msgstr "የፋይል ችግር እናታውቅ (%(count)s)"
+msgstr "የፋይል ችግር እናታውቅ ({count})"
 
 #, fuzzy
 msgid "page.md5.quality.great_quality"
-msgstr "አሪፍ የፋይል ጥራት (%(count)s)"
+msgstr "አሪፍ የፋይል ጥራት ({count})"
 
 #, fuzzy
 msgid "page.md5.quality.add_comment"
-msgstr "አስተያየት አክል (%(count)s)"
+msgstr "አስተያየት አክል ({count})"
 
 #, fuzzy
 msgid "page.md5.quality.what_is_wrong"
@@ -4764,7 +4765,7 @@ msgstr "ይህ ፋይል ምን ችግር አለበት?"
 
 #, fuzzy
 msgid "page.md5.quality.copyright"
-msgstr "እባክህ <a %(a_copyright)s>DMCA / የቅጂ መብት ጥያቄ ቅጽ</a> ተጠቀም።"
+msgstr "እባክህ <a {a_copyright}>DMCA / የቅጂ መብት ጥያቄ ቅጽ</a> ተጠቀም።"
 
 #, fuzzy
 msgid "page.md5.quality.describe_the_issue"
@@ -4780,7 +4781,7 @@ msgstr "የዚህ ፋይል የተሻለ እትም ካለ (ካለ)"
 
 #, fuzzy
 msgid "page.md5.quality.better_md5.text2"
-msgstr "ይህን ፋይል በተቃራኒ የሚመስል ፋይል (ተመሳሳይ እትም፣ ተመሳሳይ ፋይል ቅርጸት ካገኘህ) ካለ፣ እባክህ እንዲሁ ሰዎች ይህን ፋይል እንዲጠቀሙ እንዲሆን ሙላ። ከአናስ አርካይቭ ውጪ የተሻለ እትም ካወቅህ፣ እባክህ <a %(a_upload)s>አስገባው</a>."
+msgstr "ይህን ፋይል በተቃራኒ የሚመስል ፋይል (ተመሳሳይ እትም፣ ተመሳሳይ ፋይል ቅርጸት ካገኘህ) ካለ፣ እባክህ እንዲሁ ሰዎች ይህን ፋይል እንዲጠቀሙ እንዲሆን ሙላ። ከአናስ አርካይቭ ውጪ የተሻለ እትም ካወቅህ፣ እባክህ <a {a_upload}>አስገባው</a>."
 
 #, fuzzy
 msgid "page.md5.quality.better_md5.line1"
@@ -4792,7 +4793,7 @@ msgstr "ሪፖርት ላክ"
 
 #, fuzzy
 msgid "page.md5.quality.improve_the_metadata"
-msgstr "እንዴት እንደሚችሉ <a %(a_metadata)s>የመታወቂያ መረጃውን ማሻሻል</a> ይማሩ።"
+msgstr "እንዴት እንደሚችሉ <a {a_metadata}>የመታወቂያ መረጃውን ማሻሻል</a> ይማሩ።"
 
 #, fuzzy
 msgid "page.md5.quality.report_thanks"
@@ -4820,7 +4821,7 @@ msgstr "በተከታታይ ያለ ጽሑፍ በእንግሊዝኛ ይቀጥላ�
 
 #, fuzzy
 msgid "page.md5.text.stats.total_downloads"
-msgstr "ጠቅላላ አውርዶች: %(total)s"
+msgstr "ጠቅላላ አውርዶች: {total}"
 
 #, fuzzy
 msgid "page.md5.text.md5_info.text1"
@@ -4828,15 +4829,15 @@ msgstr "“file MD5” ከፋይሉ ይዘት የሚተገኝ ሃሽ ነው፣ �
 
 #, fuzzy
 msgid "page.md5.text.md5_info.text2"
-msgstr "አንድ ፋይል በብዙ የጥላ ቤተ-መጻሕፍት ውስጥ ሊታይ ይችላል። ስለ እኛ ያከማችነው የተለያዩ የመረጃ ስብስቦች መረጃ ለማግኘት፣ <a %(a_datasets)s>የመረጃ ስብስቦች ገጽ</a> ይመልከቱ።"
+msgstr "አንድ ፋይል በብዙ የጥላ ቤተ-መጻሕፍት ውስጥ ሊታይ ይችላል። ስለ እኛ ያከማችነው የተለያዩ የመረጃ ስብስቦች መረጃ ለማግኘት፣ <a {a_datasets}>የመረጃ ስብስቦች ገጽ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.md5.text.ia_info.text1"
-msgstr "ይህ በ <a %(a_ia)s>IA’s Controlled Digital Lending</a> ቤተ-መጻሕፍት የተቆጣጠረ ፋይል ነው፣ እና በአና አርካይቭ ለመፈለግ ተመዝግቧል። ስለ እኛ ያከማችነው የተለያዩ የመረጃ ስብስቦች መረጃ ለማግኘት፣ <a %(a_datasets)s>የመረጃ ስብስቦች ገጽ</a> ይመልከቱ።"
+msgstr "ይህ በ <a {a_ia}>IA’s Controlled Digital Lending</a> ቤተ-መጻሕፍት የተቆጣጠረ ፋይል ነው፣ እና በአና አርካይቭ ለመፈለግ ተመዝግቧል። ስለ እኛ ያከማችነው የተለያዩ የመረጃ ስብስቦች መረጃ ለማግኘት፣ <a {a_datasets}>የመረጃ ስብስቦች ገጽ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.md5.text.file_info.text1"
-msgstr "ስለ ዚህ በተለይ ፋይል መረጃ ለማግኘት፣ የእርሱን <a %(a_href)s>JSON ፋይል</a> ይመልከቱ።"
+msgstr "ስለ ዚህ በተለይ ፋይል መረጃ ለማግኘት፣ የእርሱን <a {a_href}>JSON ፋይል</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.aarecord_issue.title"
@@ -4844,7 +4845,7 @@ msgstr "🔥 ይህን ገጽ ማስገባት ችግር አለ"
 
 #, fuzzy
 msgid "page.aarecord_issue.text"
-msgstr "እንደገና ለመሞከር እባክዎን ያቃኙ። ችግሩ ለብዙ ሰዓታት ከቆየ እባክዎን <a %(a_contact)s>እኛን ያናግሩ</a>።"
+msgstr "እንደገና ለመሞከር እባክዎን ያቃኙ። ችግሩ ለብዙ ሰዓታት ከቆየ እባክዎን <a {a_contact}>እኛን ያናግሩ</a>።"
 
 #, fuzzy
 msgid "page.md5.invalid.header"
@@ -4852,7 +4853,7 @@ msgstr "አልተገኘም"
 
 #, fuzzy
 msgid "page.md5.invalid.text"
-msgstr "“%(md5_input)s” በመረጃ ቋትማችን አልተገኘም።"
+msgstr "“{md5_input}” በመረጃ ቋትማችን አልተገኘም።"
 
 #, fuzzy
 msgid "page.login.title"
@@ -4868,7 +4869,7 @@ msgstr "እንዳይበዛ የሚለካ ስፔም-ቦቶች ብዛት አካው�
 
 #, fuzzy
 msgid "page.login.text2"
-msgstr "በመሠረት ላይ በመያዝ እንደሚቀጥሉ ከተጠረጠሩ በኋላ እንኳን እንደ <a %(a_privacypass)s>Privacy Pass</a> መጫን እንመክራለን።"
+msgstr "በመሠረት ላይ በመያዝ እንደሚቀጥሉ ከተጠረጠሩ በኋላ እንኳን እንደ <a {a_privacypass}>Privacy Pass</a> መጫን እንመክራለን።"
 
 #, fuzzy
 msgid "page.login.text3"
@@ -4892,11 +4893,11 @@ msgstr "በቅድሚያ የተሰጠ ኮዶች በመሰረት የተሰጠ መ�
 
 #, fuzzy
 msgid "page.codes.why_cloudflare"
-msgstr "ይህ ገጽ ለመፍጠር ጊዜ ሊወስድ ይችላል፣ ስለዚህ የክላውድፍሌር ካፕቻ ያስፈልጋል። <a %(a_donate)s>አባላት</a> ካፕቻን ማለፍ ይችላሉ።"
+msgstr "ይህ ገጽ ለመፍጠር ጊዜ ሊወስድ ይችላል፣ ስለዚህ የክላውድፍሌር ካፕቻ ያስፈልጋል። <a {a_donate}>አባላት</a> ካፕቻን ማለፍ ይችላሉ።"
 
 #, fuzzy
 msgid "page.codes.dont_scrape"
-msgstr "እባክዎን እነዚህን ገጾች አትቅረጹ። በመስፈርት ላይ እንደ <a %(a_import)s>መፍጠር</a> ወይም <a %(a_download)s>መጫን</a> የኢላስቲካርች እና ማሪያዲቢ ዳታቤዞችን እና እኛን <a %(a_software)s>ክፍት ምንጭ ኮድ</a> ማስተላለፍ እንመክራለን። የተጣራ ዳታ በእጅ በመምረም በእንደ <a %(a_json_file)s>ይህ አንድ</a> ያሉ ጄሰን ፋይሎች ውስጥ ሊመለከት ይችላል።"
+msgstr "እባክዎን እነዚህን ገጾች አትቅረጹ። በመስፈርት ላይ እንደ <a {a_import}>መፍጠር</a> ወይም <a {a_download}>መጫን</a> የኢላስቲካርች እና ማሪያዲቢ ዳታቤዞችን እና እኛን <a {a_software}>ክፍት ምንጭ ኮድ</a> ማስተላለፍ እንመክራለን። የተጣራ ዳታ በእጅ በመምረም በእንደ <a {a_json_file}>ይህ አንድ</a> ያሉ ጄሰን ፋይሎች ውስጥ ሊመለከት ይችላል።"
 
 #, fuzzy
 msgid "page.codes.note_duplicates"
@@ -4924,7 +4925,7 @@ msgstr "ማስጠንቀቂያ፡ ኮድ በትክክል ያልተጻፈ የዩ�
 
 #, fuzzy
 msgid "page.codes.known_code_prefix"
-msgstr "የታወቀ ኮድ ቅድሚያ “%(key)s”"
+msgstr "የታወቀ ኮድ ቅድሚያ “{key}”"
 
 #, fuzzy
 msgid "page.codes.code_prefix"
@@ -4959,11 +4960,11 @@ msgstr "ድህረገፅ"
 msgid "page.codes.record_starting_with"
 msgid_plural "page.codes.records_starting_with"
 msgstr[0] ""
-msgstr[1] "%(count)s ከ “%(prefix_label)s” ጋር የሚዛመዱ መዝገቦች"
+msgstr[1] "{count} ከ “{prefix_label}” ጋር የሚዛመዱ መዝገቦች"
 
 #, fuzzy
 msgid "page.codes.url_link"
-msgstr "ለተወሰነ ኮድ ዩአርኤል: “%(url)s”"
+msgstr "ለተወሰነ ኮድ ዩአርኤል: “{url}”"
 
 #, fuzzy
 msgid "page.codes.more"
@@ -4971,7 +4972,7 @@ msgstr "ተጨማሪ…"
 
 #, fuzzy
 msgid "page.codes.codes_starting_with"
-msgstr "“%(prefix_label)s” የሚጀምሩ ኮዶች"
+msgstr "“{prefix_label}” የሚጀምሩ ኮዶች"
 
 #, fuzzy
 msgid "page.codes.index_of_dir_path"
@@ -4983,11 +4984,11 @@ msgstr "ኮዶች"
 
 #, fuzzy
 msgid "page.codes.fewer_than"
-msgstr "ከ %(count)s ቀላል መዝገቦች"
+msgstr "ከ {count} ቀላል መዝገቦች"
 
 #, fuzzy
 msgid "page.contact.dmca.form"
-msgstr "ለ DMCA / የቅጂ መብት ጥያቄዎች፣ <a %(a_copyright)s>ይህን ቅጽ</a> ይጠቀሙ።"
+msgstr "ለ DMCA / የቅጂ መብት ጥያቄዎች፣ <a {a_copyright}>ይህን ቅጽ</a> ይጠቀሙ።"
 
 #, fuzzy
 msgid "page.contact.dmca.delete"
@@ -5015,7 +5016,7 @@ msgstr "አባልነቶች በመገባባት ይረዘማሉ።"
 
 #, fuzzy
 msgid "layout.index.footer.dont_email"
-msgstr "እባኮትን መጽሐፍትን <a %(a_request)s>ለመጠየቅ</a><br>ወይም ትንሽ (<10k) <a %(a_upload)s>ለማስገባት</a> ኢሜል አትላኩልን።"
+msgstr "እባኮትን መጽሐፍትን <a {a_request}>ለመጠየቅ</a><br>ወይም ትንሽ (<10k) <a {a_upload}>ለማስገባት</a> ኢሜል አትላኩልን።"
 
 #, fuzzy
 msgid "page.donate.please_include"
@@ -5031,7 +5032,7 @@ msgstr "DMCA / የመብት ጥያቄ ቅጽ"
 
 #, fuzzy
 msgid "page.copyright.intro"
-msgstr "እባኮትን የDCMA ወይም ሌላ የመብት ጥያቄ ካላችሁ፣ ይህን ቅጽ በትክክል ይሙሉ። ችግር ካጋጠምዎት፣ እባኮትን በተወሰነው የDMCA አድራሻ ያናግሩን፤ %(email)s። ወደዚህ አድራሻ የተላኩ ጥያቄዎች አይታደሉም፣ ለጥያቄዎች ብቻ ነው። እባኮትን ጥያቄዎችን ለመላክ በታች ያለውን ቅጽ ይጠቀሙ።"
+msgstr "እባኮትን የDCMA ወይም ሌላ የመብት ጥያቄ ካላችሁ፣ ይህን ቅጽ በትክክል ይሙሉ። ችግር ካጋጠምዎት፣ እባኮትን በተወሰነው የDMCA አድራሻ ያናግሩን፤ {email}። ወደዚህ አድራሻ የተላኩ ጥያቄዎች አይታደሉም፣ ለጥያቄዎች ብቻ ነው። እባኮትን ጥያቄዎችን ለመላክ በታች ያለውን ቅጽ ይጠቀሙ።"
 
 #, fuzzy
 msgid "page.copyright.form.aa_urls"
@@ -5067,7 +5068,7 @@ msgstr "የምንጭ እትም አይኤስቢኤን (ካለ)። አንዱ በ�
 
 #, fuzzy
 msgid "page.copyright.form.openlib_urls"
-msgstr "<a %(a_openlib)s>Open Library</a> የምንጭ እትም ዩአርኤሎች፣ አንዱ በአንዱ መስመር ላይ። እባኮትን ለምንጭ እትምዎ በOpen Library ይፈልጉ። ይህ ጥያቄዎን ለማረጋገጥ ይረዳናል።"
+msgstr "<a {a_openlib}>Open Library</a> የምንጭ እትም ዩአርኤሎች፣ አንዱ በአንዱ መስመር ላይ። እባኮትን ለምንጭ እትምዎ በOpen Library ይፈልጉ። ይህ ጥያቄዎን ለማረጋገጥ ይረዳናል።"
 
 #, fuzzy
 msgid "page.copyright.form.external_urls"
@@ -5103,7 +5104,7 @@ msgstr "ተልዕኮአችን በዓለም ላይ ያሉ መጽሐፍት (እን
 
 #, fuzzy
 msgid "page.datasets.intro.text3"
-msgstr "ሁሉም ዳታችን በ<a %(a_torrents)s>ቶረንት</a> ሊያገኙ ይችላሉ፣ እና ሁሉም ሜታዳታችን እንደ ElasticSearch እና MariaDB ዳታቤዞች ሊዘጋጁ ወይም <a %(a_anna_software)s>ሊያወጁ</a> ይችላሉ። የተጣራ ዳታው በ<a %(a_dbrecord)s>ይህን</a> ያህል በ JSON ፋይሎች በእጅ ሊያስረስም ይችላል።"
+msgstr "ሁሉም ዳታችን በ<a {a_torrents}>ቶረንት</a> ሊያገኙ ይችላሉ፣ እና ሁሉም ሜታዳታችን እንደ ElasticSearch እና MariaDB ዳታቤዞች ሊዘጋጁ ወይም <a {a_anna_software}>ሊያወጁ</a> ይችላሉ። የተጣራ ዳታው በ<a {a_dbrecord}>ይህን</a> ያህል በ JSON ፋይሎች በእጅ ሊያስረስም ይችላል።"
 
 #, fuzzy
 msgid "page.datasets.overview.title"
@@ -5141,7 +5142,7 @@ msgstr "ሳይንስ እና ስነ-ጽሁፍ"
 msgid "page.datasets.file"
 msgid_plural "page.datasets.files"
 msgstr[0] ""
-msgstr[1] "%(count)s ፋይሎች"
+msgstr[1] "{count} ፋይሎች"
 
 #, fuzzy
 msgid "common.record_sources_mapping.scihub.via_lgli_scimag"
@@ -5197,7 +5198,7 @@ msgstr "ምንጭ ቤተ-መጻሕፍቶች"
 
 #, fuzzy
 msgid "page.datasets.source_libraries.text1"
-msgstr "አንዳንድ ምንጭ ቤተ-መጻሕፍቶች ውሂባቸውን በቶረንቶች በብዛት ማካፈልን ሲያበረታቱ ሌሎች ግን ስብስባቸውን በቀላሉ አያካፍሉም። በኋላው ጉዳይ ውስጥ፣ Anna’s Archive ስብስባቸውን ማጭበርበር እና ማደራጀት ይሞክራል (የእኛን <a %(a_torrents)s>ቶረንቶች</a> ገጽ ይመልከቱ)። እንዲሁም መካከለኛ ሁኔታዎች አሉ፣ ምንጭ ቤተ-መጻሕፍቶች ለማካፈል ሲፈቅዱ ነገር ግን ሀብታቸው ስላልበቃቸው። በእነዚህ አጋጣሚዎች እንዲሁም ለመርዳት እንሞክራለን።"
+msgstr "አንዳንድ ምንጭ ቤተ-መጻሕፍቶች ውሂባቸውን በቶረንቶች በብዛት ማካፈልን ሲያበረታቱ ሌሎች ግን ስብስባቸውን በቀላሉ አያካፍሉም። በኋላው ጉዳይ ውስጥ፣ Anna’s Archive ስብስባቸውን ማጭበርበር እና ማደራጀት ይሞክራል (የእኛን <a {a_torrents}>ቶረንቶች</a> ገጽ ይመልከቱ)። እንዲሁም መካከለኛ ሁኔታዎች አሉ፣ ምንጭ ቤተ-መጻሕፍቶች ለማካፈል ሲፈቅዱ ነገር ግን ሀብታቸው ስላልበቃቸው። በእነዚህ አጋጣሚዎች እንዲሁም ለመርዳት እንሞክራለን።"
 
 #, fuzzy
 msgid "page.datasets.source_libraries.text2"
@@ -5213,15 +5214,15 @@ msgstr "ፋይሎች"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_rs.metadata1"
-msgstr "%(icon)s ዕለታዊ <a %(dbdumps)s>HTTP የመረጃ ጎታዎች</a>"
+msgstr "{icon} ዕለታዊ <a {dbdumps}>HTTP የመረጃ ጎታዎች</a>"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_rs.files1"
-msgstr "%(icon)s ለ <a %(nonfiction)s>ነፃ መጻሕፍት</a> እና <a %(fiction)s>የምርጥ መጻሕፍት</a> ማህደር ቶረንቶች በራስ-ሰር የተሰሩ"
+msgstr "{icon} ለ <a {nonfiction}>ነፃ መጻሕፍት</a> እና <a {fiction}>የምርጥ መጻሕፍት</a> ማህደር ቶረንቶች በራስ-ሰር የተሰሩ"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_rs.files2"
-msgstr "%(icon)s የአና ማህደር የመጻሕፍት መስኮች ቶረንቶች ስብስብ ይቆጣጠራል"
+msgstr "{icon} የአና ማህደር የመጻሕፍት መስኮች ቶረንቶች ስብስብ ይቆጣጠራል"
 
 #, fuzzy
 msgid "common.record_sources_mapping.scihub_scimag"
@@ -5229,87 +5230,87 @@ msgstr "Sci-Hub / Libgen “scimag”"
 
 #, fuzzy
 msgid "page.datasets.sources.scihub.metadata1"
-msgstr "%(icon)s Sci-Hub ከ2021 ጀምሮ አዲስ ፋይሎችን አልቀረበም።"
+msgstr "{icon} Sci-Hub ከ2021 ጀምሮ አዲስ ፋይሎችን አልቀረበም።"
 
 #, fuzzy
 msgid "page.datasets.sources.scihub.metadata2"
-msgstr "%(icon)s የመታወቂያ መዝገቦች <a %(scihub1)s>እዚህ</a> እና <a %(scihub2)s>እዚህ</a> እንዲሁም እንደ <a %(libgenli)s>Libgen.li ዳታቤዝ</a> (የምንጠቀመው) ክፍል ይገኛሉ"
+msgstr "{icon} የመታወቂያ መዝገቦች <a {scihub1}>እዚህ</a> እና <a {scihub2}>እዚህ</a> እንዲሁም እንደ <a {libgenli}>Libgen.li ዳታቤዝ</a> (የምንጠቀመው) ክፍል ይገኛሉ"
 
 #, fuzzy
 msgid "page.datasets.sources.scihub.files1"
-msgstr "%(icon)s የዳታ ቶረንቶች <a %(scihub1)s>እዚህ</a>፣ <a %(scihub2)s>እዚህ</a>፣ እና <a %(libgenli)s>እዚህ</a> ይገኛሉ"
+msgstr "{icon} የዳታ ቶረንቶች <a {scihub1}>እዚህ</a>፣ <a {scihub2}>እዚህ</a>፣ እና <a {libgenli}>እዚህ</a> ይገኛሉ"
 
 #, fuzzy
 msgid "page.datasets.sources.scihub.files2"
-msgstr "%(icon)s አዲስ ፋይሎች አንዳንድ ጊዜ ወደ Libgen የ\"scimag\" ተጨምሯል፣ ነገር ግን አዲስ ቶረንቶችን ለማስፈላለግ በቂ አይደለም"
+msgstr "{icon} አዲስ ፋይሎች አንዳንድ ጊዜ ወደ Libgen የ\"scimag\" ተጨምሯል፣ ነገር ግን አዲስ ቶረንቶችን ለማስፈላለግ በቂ አይደለም"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.metadata1"
-msgstr "%(icon)s የሩብ ወር <a %(dbdumps)s>HTTP ዳታቤዝ መዝገቦች</a>"
+msgstr "{icon} የሩብ ወር <a {dbdumps}>HTTP ዳታቤዝ መዝገቦች</a>"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.files1"
-msgstr "%(icon)s የማይገኙ የሆኑ የእውነተኛ ታሪኮች በLibgen.rs እና በተመሳሳይ በ<a %(libgenli)s>እዚህ</a> ይጋለጣሉ።"
+msgstr "{icon} የማይገኙ የሆኑ የእውነተኛ ታሪኮች በLibgen.rs እና በተመሳሳይ በ<a {libgenli}>እዚህ</a> ይጋለጣሉ።"
 
 #, fuzzy
 msgid "page.datasets.sources.libgen_li.collab"
-msgstr "%(icon)s አና አርካይቭና Libgen.li በመተባበር የ<a %(comics)s>ኮሚክ መጽሐፍት</a>፣ <a %(magazines)s>መጽሔቶች</a>፣ <a %(standarts)s>መደበኛ ሰነዶች</a>፣ እና <a %(fiction)s>ልብ ወለድ (ከLibgen.rs የተለየ)</a> ስብስቦችን ያስተዳድራሉ።"
+msgstr "{icon} አና አርካይቭና Libgen.li በመተባበር የ<a {comics}>ኮሚክ መጽሐፍት</a>፣ <a {magazines}>መጽሔቶች</a>፣ <a {standarts}>መደበኛ ሰነዶች</a>፣ እና <a {fiction}>ልብ ወለድ (ከLibgen.rs የተለየ)</a> ስብስቦችን ያስተዳድራሉ።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.fiction_rus"
-msgstr "%(icon)s የእነሱ “fiction_rus” ስብስብ (የሩሲያ ልብ ወለድ) የተለየ ቶረንቶች የለውም፣ ነገር ግን በሌሎች ቶረንቶች ይከፈላል፣ እኛም <a %(fiction_rus)s>መስተካከል</a> እንቀጥላለን።"
+msgstr "{icon} የእነሱ “fiction_rus” ስብስብ (የሩሲያ ልብ ወለድ) የተለየ ቶረንቶች የለውም፣ ነገር ግን በሌሎች ቶረንቶች ይከፈላል፣ እኛም <a {fiction_rus}>መስተካከል</a> እንቀጥላለን።"
 
 #, fuzzy
 msgid "page.datasets.sources.zlib.metadata_and_files"
-msgstr "%(icon)s የአና አርካይቭ እና Z-Library በመተባበር የ<a %(metadata)s>Z-Library መታወቂያ መረጃ</a> እና <a %(files)s>Z-Library ፋይሎች</a> ስብስብ ያስተዳድራሉ።"
+msgstr "{icon} የአና አርካይቭ እና Z-Library በመተባበር የ<a {metadata}>Z-Library መታወቂያ መረጃ</a> እና <a {files}>Z-Library ፋይሎች</a> ስብስብ ያስተዳድራሉ።"
 
 #, fuzzy
 msgid "page.datasets.sources.ia.metadata1"
-msgstr "%(icon)s አንዳንድ የመታወቂያ መረጃ በ<a %(openlib)s>Open Library የመረጃ ጎታዎች</a> ይገኛል፣ ነገር ግን ይህ ሁሉንም የIA ስብስብ አይሸፍንም።"
+msgstr "{icon} አንዳንድ የመታወቂያ መረጃ በ<a {openlib}>Open Library የመረጃ ጎታዎች</a> ይገኛል፣ ነገር ግን ይህ ሁሉንም የIA ስብስብ አይሸፍንም።"
 
 #, fuzzy
 msgid "page.datasets.sources.ia.metadata2"
-msgstr "%(icon)s ለሙሉ ስብስባቸው ቀላል የሆነ የመታወቂያ መረጃ ጎታዎች የሉም።"
+msgstr "{icon} ለሙሉ ስብስባቸው ቀላል የሆነ የመታወቂያ መረጃ ጎታዎች የሉም።"
 
 #, fuzzy
 msgid "page.datasets.sources.ia.metadata3"
-msgstr "%(icon)s የአና ማህደር የ <a %(ia)s>IA መታወቂያ</a> ስብስብ ይቆጣጠራል"
+msgstr "{icon} የአና ማህደር የ <a {ia}>IA መታወቂያ</a> ስብስብ ይቆጣጠራል"
 
 #, fuzzy
 msgid "page.datasets.sources.ia.files1"
-msgstr "%(icon)s ፋይሎች በተወሰነ መልኩ ለመበደር ብቻ ይገኛሉ፣ በተለያዩ የመዳረሻ እንቅስቃሴዎች ጋር።"
+msgstr "{icon} ፋይሎች በተወሰነ መልኩ ለመበደር ብቻ ይገኛሉ፣ በተለያዩ የመዳረሻ እንቅስቃሴዎች ጋር።"
 
 #, fuzzy
 msgid "page.datasets.sources.ia.files2"
-msgstr "%(icon)s የአና አርካይቭ የ<a %(ia)s>IA ፋይሎች</a> ስብስብ ያስተዳድራል።"
+msgstr "{icon} የአና አርካይቭ የ<a {ia}>IA ፋይሎች</a> ስብስብ ያስተዳድራል።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.metadata1"
-msgstr "%(icon)s በቻይና በኢንተርኔት የተበተኑ ተለያዩ የመታወቂያ መረጃ ዳታቤዞች፣ ብዙውን ጊዜ የሚከፈሉ ዳታቤዞች ናቸው።"
+msgstr "{icon} በቻይና በኢንተርኔት የተበተኑ ተለያዩ የመታወቂያ መረጃ ዳታቤዞች፣ ብዙውን ጊዜ የሚከፈሉ ዳታቤዞች ናቸው።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.metadata2"
-msgstr "%(icon)s ለሙሉ ስብስባቸው ቀላል የሆነ የመታወቂያ መረጃ ጎታዎች የሉም።"
+msgstr "{icon} ለሙሉ ስብስባቸው ቀላል የሆነ የመታወቂያ መረጃ ጎታዎች የሉም።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.metadata3"
-msgstr "%(icon)s የአና አርካይቭ የ<a %(duxiu)s>DuXiu መታወቂያ መረጃ</a> ስብስብ ያስተዳድራል።"
+msgstr "{icon} የአና አርካይቭ የ<a {duxiu}>DuXiu መታወቂያ መረጃ</a> ስብስብ ያስተዳድራል።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.files1"
-msgstr "%(icon)s በቻይና በኢንተርኔት የተበተኑ ተለያዩ የፋይል ዳታቤዞች፣ ብዙውን ጊዜ የሚከፈሉ ዳታቤዞች ናቸው።"
+msgstr "{icon} በቻይና በኢንተርኔት የተበተኑ ተለያዩ የፋይል ዳታቤዞች፣ ብዙውን ጊዜ የሚከፈሉ ዳታቤዞች ናቸው።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.files2"
-msgstr "%(icon)s አብዛኛው ፋይሎች በከፍተኛ የBaiduYun መለያዎች ብቻ ይገኛሉ፣ ዝግ የሆነ የማውረድ ፍጥነት አለው።"
+msgstr "{icon} አብዛኛው ፋይሎች በከፍተኛ የBaiduYun መለያዎች ብቻ ይገኛሉ፣ ዝግ የሆነ የማውረድ ፍጥነት አለው።"
 
 #, fuzzy
 msgid "page.datasets.sources.duxiu.files3"
-msgstr "%(icon)s የአና አርካይቭ የ<a %(duxiu)s>DuXiu ፋይሎች</a> ስብስብ ያስተዳድራል።"
+msgstr "{icon} የአና አርካይቭ የ<a {duxiu}>DuXiu ፋይሎች</a> ስብስብ ያስተዳድራል።"
 
 #, fuzzy
 msgid "page.datasets.sources.uploads.metadata_and_files"
-msgstr "%(icon)s በተለያዩ ትንሽ ወይም አንድ ጊዜ የሚከናወኑ ምንጮች። ሰዎችን በመጀመሪያ ሌሎች የማስታወሻ ቤቶች ላይ ማስገባት እንዲያደርጉ እንመክራለን፣ ነገር ግን አንዳንድ ጊዜ ሰዎች ሌሎች ለማደስ በቂ በማይሆኑ ትልቅ ስብስቦች ይኖራሉ፣ ነገር ግን ራሳቸውን ምድብ ለመስጠት በቂ ያልሆኑ።"
+msgstr "{icon} በተለያዩ ትንሽ ወይም አንድ ጊዜ የሚከናወኑ ምንጮች። ሰዎችን በመጀመሪያ ሌሎች የማስታወሻ ቤቶች ላይ ማስገባት እንዲያደርጉ እንመክራለን፣ ነገር ግን አንዳንድ ጊዜ ሰዎች ሌሎች ለማደስ በቂ በማይሆኑ ትልቅ ስብስቦች ይኖራሉ፣ ነገር ግን ራሳቸውን ምድብ ለመስጠት በቂ ያልሆኑ።"
 
 #, fuzzy
 msgid "page.datasets.metadata_only_sources.title"
@@ -5321,7 +5322,7 @@ msgstr "እንዲሁም ሜታዳታ ብቻ ያሉበት ምንጮችን በመ�
 
 #, fuzzy
 msgid "page.faq.metadata.inspiration"
-msgstr "የመታወቂያ መረጃ ለመሰብሰብ ያለን ሃሳብ የአሮን ስዋርትዝ የ “እያንዳንዱ ተለቂ የተለቀ መጻሕፍት ለእያንዳንዱ ድረ ገጽ” ዓላማ ነው፣ ለዚህም <a %(a_openlib)s>Open Library</a> ፈጥሯል። ያ ፕሮጀክት በጥሩ ሁኔታ ተከናውኗል፣ ነገር ግን የምንገኝበት ልዩ አቅም እነሱ ማግኘት የማይችሉትን መታወቂያ መረጃ ማግኘት ይፈቅድልናል። ሌላ ሃሳብ በዓለም ውስጥ ስንት መጻሕፍት እንዳሉ ማወቅ የእኛ ፍላጎት ነበር፣ ስለዚህ ስንት መጻሕፍት እንደምንቀር ማስቀመጥ እንችላለን።"
+msgstr "የመታወቂያ መረጃ ለመሰብሰብ ያለን ሃሳብ የአሮን ስዋርትዝ የ “እያንዳንዱ ተለቂ የተለቀ መጻሕፍት ለእያንዳንዱ ድረ ገጽ” ዓላማ ነው፣ ለዚህም <a {a_openlib}>Open Library</a> ፈጥሯል። ያ ፕሮጀክት በጥሩ ሁኔታ ተከናውኗል፣ ነገር ግን የምንገኝበት ልዩ አቅም እነሱ ማግኘት የማይችሉትን መታወቂያ መረጃ ማግኘት ይፈቅድልናል። ሌላ ሃሳብ በዓለም ውስጥ ስንት መጻሕፍት እንዳሉ ማወቅ የእኛ ፍላጎት ነበር፣ ስለዚህ ስንት መጻሕፍት እንደምንቀር ማስቀመጥ እንችላለን።"
 
 #, fuzzy
 msgid "page.datasets.metadata_only_sources.text2"
@@ -5333,15 +5334,15 @@ msgstr "መጨረሻ ዝመና"
 
 #, fuzzy
 msgid "page.datasets.sources.openlib.metadata1"
-msgstr "%(icon)s ወርሃዊ <a %(dbdumps)s>የመረጃ ጎታዎች</a>"
+msgstr "{icon} ወርሃዊ <a {dbdumps}>የመረጃ ጎታዎች</a>"
 
 #, fuzzy
 msgid "page.datasets.sources.worldcat.metadata1"
-msgstr "%(icon)s በትላልቅ በቀጥታ አይገኝም፣ ከመቅረጽ ተጠበቀ"
+msgstr "{icon} በትላልቅ በቀጥታ አይገኝም፣ ከመቅረጽ ተጠበቀ"
 
 #, fuzzy
 msgid "page.datasets.sources.worldcat.metadata2"
-msgstr "%(icon)s የአና ማህደር የ <a %(worldcat)s>OCLC (WorldCat) መታወቂያ</a> ስብስብ ይቆጣጠራል"
+msgstr "{icon} የአና ማህደር የ <a {worldcat}>OCLC (WorldCat) መታወቂያ</a> ስብስብ ይቆጣጠራል"
 
 #, fuzzy
 msgid "page.datasets.unified_database.title"
@@ -5349,11 +5350,11 @@ msgstr "የተዋሃደ ዳታቤዝ"
 
 #, fuzzy
 msgid "page.datasets.unified_database.text1"
-msgstr "ከላይ ያሉትን ምንጮች ሁሉ በአንድ የተዋሃደ ዳታቤዝ እንያደርጋለን ይህንን ድር ጣቢያ ለማገልገል። ይህ የተዋሃደ ዳታቤዝ በቀጥታ አይገኝም፣ ነገር ግን አና መዝገብ ፈጣሪ ከመሆኑ የተነሳ በቀላሉ <a %(a_generated)s>ሊዘጋጁ</a> ወይም እንደ ElasticSearch እና MariaDB ዳታቤዞች <a %(a_downloaded)s>ሊያወጁ</a> ይችላሉ። በዚያ ገጽ ላይ ያሉ ስክሪፕቶች ከላይ የተጠቀሱትን ምንጮች ሁሉ ሜታዳታ በራስ ማውረድ ያደርጋሉ።"
+msgstr "ከላይ ያሉትን ምንጮች ሁሉ በአንድ የተዋሃደ ዳታቤዝ እንያደርጋለን ይህንን ድር ጣቢያ ለማገልገል። ይህ የተዋሃደ ዳታቤዝ በቀጥታ አይገኝም፣ ነገር ግን አና መዝገብ ፈጣሪ ከመሆኑ የተነሳ በቀላሉ <a {a_generated}>ሊዘጋጁ</a> ወይም እንደ ElasticSearch እና MariaDB ዳታቤዞች <a {a_downloaded}>ሊያወጁ</a> ይችላሉ። በዚያ ገጽ ላይ ያሉ ስክሪፕቶች ከላይ የተጠቀሱትን ምንጮች ሁሉ ሜታዳታ በራስ ማውረድ ያደርጋሉ።"
 
 #, fuzzy
 msgid "page.datasets.unified_database.text2"
-msgstr "እነዚህን ስክሪፕቶች በአካባቢዎ ሳይሰሩ ዳታችንን ማስመልከት ቢፈልጉ፣ ከሌሎች JSON ፋይሎች ወደ JSON ፋይሎች የሚያስቀምጡትን ተመልከቱ። <a %(a_json)s>ይህ ፋይል</a> መጀመሪያ ነጥብ ነው።"
+msgstr "እነዚህን ስክሪፕቶች በአካባቢዎ ሳይሰሩ ዳታችንን ማስመልከት ቢፈልጉ፣ ከሌሎች JSON ፋይሎች ወደ JSON ፋይሎች የሚያስቀምጡትን ተመልከቱ። <a {a_json}>ይህ ፋይል</a> መጀመሪያ ነጥብ ነው።"
 
 #, fuzzy
 msgid "page.datasets.duxiu.title"
@@ -5361,7 +5362,7 @@ msgstr "DuXiu 读秀"
 
 #, fuzzy
 msgid "page.datasets.duxiu.see_blog_post"
-msgstr "ከእኛ የተለዋዋጭ የ<a %(a_href)s>ብሎግ ልጥፍ</a> የተለዋዋጨ ነው።"
+msgstr "ከእኛ የተለዋዋጭ የ<a {a_href}>ብሎግ ልጥፍ</a> የተለዋዋጨ ነው።"
 
 #, fuzzy
 msgid "page.datasets.common.resources"
@@ -5369,19 +5370,19 @@ msgstr "ምንጮች"
 
 #, fuzzy
 msgid "page.datasets.common.total_files"
-msgstr "ጠቅላላ ፋይሎች፡ %(count)s"
+msgstr "ጠቅላላ ፋይሎች፡ {count}"
 
 #, fuzzy
 msgid "page.datasets.common.total_filesize"
-msgstr "ጠቅላላ ፋይል መጠን: %(size)s"
+msgstr "ጠቅላላ ፋይል መጠን: {size}"
 
 #, fuzzy
 msgid "page.datasets.common.mirrored_file_count"
-msgstr "በአና አርካይቭ የተመሰረቱ ፋይሎች: %(count)s (%(percent)s%%)"
+msgstr "በአና አርካይቭ የተመሰረቱ ፋይሎች: {count} ({percent}%)"
 
 #, fuzzy
 msgid "page.datasets.common.last_updated"
-msgstr "መጨረሻ ዝመና: %(date)s"
+msgstr "መጨረሻ ዝመና: {date}"
 
 #, fuzzy
 msgid "page.datasets.common.aa_torrents"
@@ -5413,7 +5414,7 @@ msgstr "IA የተቆጣጠረ ዲጂታል ኪራይ"
 
 #, fuzzy
 msgid "page.datasets.ia.description"
-msgstr "ይህ ዳታሴት ከ<a %(a_datasets_openlib)s>Open Library ዳታሴት</a> ጋር በቅርብ ይዛመዳል። ይህ የመታወቂያ መረጃ እና ከIA የተቆጣጠረ ዲጂታል ኪራይ ቤተ-መጻሕፍት ከፋይሎች ትልቅ ክፍል የሚያካትት ነው። አዳማጮች በ<a %(a_aac)s>የአና አርካይቭ ኮንቴነር ቅርጸት</a> ይለቀቃሉ።"
+msgstr "ይህ ዳታሴት ከ<a {a_datasets_openlib}>Open Library ዳታሴት</a> ጋር በቅርብ ይዛመዳል። ይህ የመታወቂያ መረጃ እና ከIA የተቆጣጠረ ዲጂታል ኪራይ ቤተ-መጻሕፍት ከፋይሎች ትልቅ ክፍል የሚያካትት ነው። አዳማጮች በ<a {a_aac}>የአና አርካይቭ ኮንቴነር ቅርጸት</a> ይለቀቃሉ።"
 
 #, fuzzy
 msgid "page.datasets.ia.description2"
@@ -5425,7 +5426,7 @@ msgstr "ስብስብው ከሁለት ክፍሎች የተዋሃደ ነው። ሁ�
 
 #, fuzzy
 msgid "page.datasets.ia.part1"
-msgstr "እኛ የመጀመሪያው እትም ከ <a %(a_aac)s>የአና አርካይቭ ቆንጆዎች (AAC) ቅርጸት</a> በፊት ነበር። የሚያካትቱት ሜታዳታ (እንደ json እና xml), pdfs (ከ acsm እና lcpdf ዲጂታል እቃ አበል ስርዓቶች), እና የመጽሐፍ መስቀል ስዕሎች ናቸው።"
+msgstr "እኛ የመጀመሪያው እትም ከ <a {a_aac}>የአና አርካይቭ ቆንጆዎች (AAC) ቅርጸት</a> በፊት ነበር። የሚያካትቱት ሜታዳታ (እንደ json እና xml), pdfs (ከ acsm እና lcpdf ዲጂታል እቃ አበል ስርዓቶች), እና የመጽሐፍ መስቀል ስዕሎች ናቸው።"
 
 #, fuzzy
 msgid "page.datasets.ia.part2"
@@ -5433,7 +5434,7 @@ msgstr "አዲስ እትሞች በተዘምነ ሁኔታ በ AAC ቅርጸት �
 
 #, fuzzy
 msgid "page.datasets.common.main_website"
-msgstr "ዋና %(source)s ድህረ ገጽ"
+msgstr "ዋና {source} ድህረ ገጽ"
 
 #, fuzzy
 msgid "page.datasets.ia.ia_lending"
@@ -5449,7 +5450,7 @@ msgstr "የ ISBN አገር መረጃ"
 
 #, fuzzy
 msgid "page.datasets.isbn_ranges.text1"
-msgstr "የአለም አቀፍ የ ISBN ኤጀንሲ በመደበኛነት ለብሔራዊ የ ISBN ኤጀንሲዎች የሰጠውን ክልል ይለቀቃል። ከዚህ በተነሳ ይህ ISBN ለምን አገር፣ ክልል፣ ወይም የቋንቋ ቡድን እንደሆነ ማወቅ እንችላለን። እኛ በአሁኑ ጊዜ ይህን ዳታ በቀጥታ እንደማንጠቀም በ <a %(a_isbnlib)s>isbnlib</a> የ Python ቤተ መጻሕፍት እንጠቀማለን።"
+msgstr "የአለም አቀፍ የ ISBN ኤጀንሲ በመደበኛነት ለብሔራዊ የ ISBN ኤጀንሲዎች የሰጠውን ክልል ይለቀቃል። ከዚህ በተነሳ ይህ ISBN ለምን አገር፣ ክልል፣ ወይም የቋንቋ ቡድን እንደሆነ ማወቅ እንችላለን። እኛ በአሁኑ ጊዜ ይህን ዳታ በቀጥታ እንደማንጠቀም በ <a {a_isbnlib}>isbnlib</a> የ Python ቤተ መጻሕፍት እንጠቀማለን።"
 
 #, fuzzy
 msgid "page.datasets.isbn_ranges.resources"
@@ -5457,7 +5458,7 @@ msgstr "ምንጮች"
 
 #, fuzzy
 msgid "page.datasets.isbn_ranges.last_updated"
-msgstr "መጨረሻ የተሻሻለው፡ %(isbn_country_date)s (%(link)s)"
+msgstr "መጨረሻ የተሻሻለው፡ {isbn_country_date} ({link})"
 
 #, fuzzy
 msgid "page.datasets.isbn_ranges.isbn_website"
@@ -5473,15 +5474,15 @@ msgstr "Libgen.li"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description1"
-msgstr "በተለያዩ የላይብረሪ ጄነሲስ ቅርንጫፎች ስለ ወራት የተነሳ ታሪክ ለማየት የ <a %(a_libgen_rs)s>Libgen.rs</a> ገጽን ይመልከቱ።"
+msgstr "በተለያዩ የላይብረሪ ጄነሲስ ቅርንጫፎች ስለ ወራት የተነሳ ታሪክ ለማየት የ <a {a_libgen_rs}>Libgen.rs</a> ገጽን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description2"
-msgstr "Libgen.li ከ Libgen.rs ጋር በጣም ተመሳሳይ ይዘትና ሜታዳታ ይዟል፣ ነገር ግን በተጨማሪ የሚከተሉትን ስብስቦች አሉት፤ ኮሚክስ፣ መጽሔቶች፣ እና መደበኛ ሰነዶች። እንዲሁም <a %(a_scihub)s>Sci-Hub</a>ን ወደ ሜታዳታውና መፈለጊያ ማሽን አካትቷል፣ ይህም ለመረጃ ጎታችን የምንጠቀመው ነው።"
+msgstr "Libgen.li ከ Libgen.rs ጋር በጣም ተመሳሳይ ይዘትና ሜታዳታ ይዟል፣ ነገር ግን በተጨማሪ የሚከተሉትን ስብስቦች አሉት፤ ኮሚክስ፣ መጽሔቶች፣ እና መደበኛ ሰነዶች። እንዲሁም <a {a_scihub}>Sci-Hub</a>ን ወደ ሜታዳታውና መፈለጊያ ማሽን አካትቷል፣ ይህም ለመረጃ ጎታችን የምንጠቀመው ነው።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description3"
-msgstr "የዚህ ቤተ-መፅሀፍት ሜታዳታ በነፃ <a %(a_libgen_li)s>በ libgen.li</a> ላይ ይገኛል። ሆኖም፣ ይህ ሰርቨር ዝግ ነው እና ተቋማዊ ግንኙነቶችን መቀጠል አይደግፍም። እንዲሁም እነዚህ ተመሳሳይ ፋይሎች በ <a %(a_ftp)s>ኤፍቲፒ ሰርቨር</a> ላይ ይገኛሉ፣ ይህም ይሻላል።"
+msgstr "የዚህ ቤተ-መፅሀፍት ሜታዳታ በነፃ <a {a_libgen_li}>በ libgen.li</a> ላይ ይገኛል። ሆኖም፣ ይህ ሰርቨር ዝግ ነው እና ተቋማዊ ግንኙነቶችን መቀጠል አይደግፍም። እንዲሁም እነዚህ ተመሳሳይ ፋይሎች በ <a {a_ftp}>ኤፍቲፒ ሰርቨር</a> ላይ ይገኛሉ፣ ይህም ይሻላል።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description4.torrents"
@@ -5489,15 +5490,15 @@ msgstr "ቶረንቶች ለአብዛኛው ተጨማሪ ይዘት ይገኛሉ�
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description4.fiction_torrents"
-msgstr "የልብ ወለድ ስብስብ ራሱ የተለየ ቶረንቶች አለው (ከ<a %(a_href)s>Libgen.rs</a> የተለየ) ከ%(start)s ጀምሮ።"
+msgstr "የልብ ወለድ ስብስብ ራሱ የተለየ ቶረንቶች አለው (ከ<a {a_href}>Libgen.rs</a> የተለየ) ከ{start} ጀምሮ።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description4.fiction_rus"
-msgstr "እንደ Libgen.li አስተዳዳሪ ማስታወሻ፣ የ“fiction_rus” (የሩሲያ ልብ ወለድ) ስብስብ በተደጋጋሚ የተለቀቁ ቶረንቶች በ<a %(a_booktracker)s>booktracker.org</a> ይከፈላል፣ በተለይም <a %(a_flibusta)s>flibusta</a> እና <a %(a_librusec)s>lib.rus.ec</a> ቶረንቶች (እኛ እነዚህን <a %(a_torrents)s>እዚህ</a> እንመስተካከላለን፣ ነገር ግን የቶረንቶች የተመለከቱት ማህደሮች ምን እንደሆኑ አልተወሰነም።"
+msgstr "እንደ Libgen.li አስተዳዳሪ ማስታወሻ፣ የ“fiction_rus” (የሩሲያ ልብ ወለድ) ስብስብ በተደጋጋሚ የተለቀቁ ቶረንቶች በ<a {a_booktracker}>booktracker.org</a> ይከፈላል፣ በተለይም <a {a_flibusta}>flibusta</a> እና <a {a_librusec}>lib.rus.ec</a> ቶረንቶች (እኛ እነዚህን <a {a_torrents}>እዚህ</a> እንመስተካከላለን፣ ነገር ግን የቶረንቶች የተመለከቱት ማህደሮች ምን እንደሆኑ አልተወሰነም።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description4.stats"
-msgstr "ስብስቦች ሁሉ የተመረጡ ስታቲስቲኮችን <a %(a_href)s>በlibgen ድረ ገጽ</a> ላይ ማግኘት ይቻላል።"
+msgstr "ስብስቦች ሁሉ የተመረጡ ስታቲስቲኮችን <a {a_href}>በlibgen ድረ ገጽ</a> ላይ ማግኘት ይቻላል።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description4.1"
@@ -5509,11 +5510,11 @@ msgstr "አንዳንድ ክልሎች ያልተለቀቁ ቶረንቶች (እን�
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description5"
-msgstr "\"libgen.is\" የሚጠራው የቶረንቶ ፋይሎች በግልጽ እንደ <a %(a_libgen)s>Libgen.rs</a> መስተካከል ናቸው (\"is\" የተለየ ድር አድራሻ ነው የ Libgen.rs የሚጠቀሙት)።"
+msgstr "\"libgen.is\" የሚጠራው የቶረንቶ ፋይሎች በግልጽ እንደ <a {a_libgen}>Libgen.rs</a> መስተካከል ናቸው (\"is\" የተለየ ድር አድራሻ ነው የ Libgen.rs የሚጠቀሙት)።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.description6"
-msgstr "ሜታዳታን ለመጠቀም አጋዥ ምንጭ <a %(a_href)s>ይህ ገጽ</a> ነው።"
+msgstr "ሜታዳታን ለመጠቀም አጋዥ ምንጭ <a {a_href}>ይህ ገጽ</a> ነው።"
 
 #, fuzzy
 msgid "page.datasets.libgen_li.fiction_torrents"
@@ -5581,15 +5582,15 @@ msgstr "በመጀመሪያ \"http://gen.lib.rus.ec\" ላይ ነበር።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.story.dot_li"
-msgstr "<a %(a_li)s>\".li\" ቅጽ</a> በጣም ትልቅ የኮሚክስ ስብስብ አለው፣ እንዲሁም ሌሎች ይዘቶች፣ እነዚህም በቶረንቶች በአንድ ላይ ለማውረድ አልተገኙም። እንዲሁም የተለየ የልብስ ቶረንቶች ስብስብ አለው፣ እና የ <a %(a_scihub)s>Sci-Hub</a> ሜታዳታ በመረጃ ጎታቸው ውስጥ አለ።"
+msgstr "<a {a_li}>\".li\" ቅጽ</a> በጣም ትልቅ የኮሚክስ ስብስብ አለው፣ እንዲሁም ሌሎች ይዘቶች፣ እነዚህም በቶረንቶች በአንድ ላይ ለማውረድ አልተገኙም። እንዲሁም የተለየ የልብስ ቶረንቶች ስብስብ አለው፣ እና የ <a {a_scihub}>Sci-Hub</a> ሜታዳታ በመረጃ ጎታቸው ውስጥ አለ።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.story.dontexist"
-msgstr "እንደዚህ ያለውን <a %(a_mhut)s>የመድረክ ልጥፍ</a> መሰረት ላይ፣ Libgen.li በመጀመሪያ \"http://free-books.dontexist.com\" ላይ ተሰርቷል።"
+msgstr "እንደዚህ ያለውን <a {a_mhut}>የመድረክ ልጥፍ</a> መሰረት ላይ፣ Libgen.li በመጀመሪያ \"http://free-books.dontexist.com\" ላይ ተሰርቷል።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.story.zlib"
-msgstr "<a %(a_zlib)s>Z-Library</a> በአንድ አስፈላጊ እንደ Library Genesis ነው፣ ሆኖም ለፕሮጀክታቸው ሌላ ስም ተጠቅመዋል።"
+msgstr "<a {a_zlib}>Z-Library</a> በአንድ አስፈላጊ እንደ Library Genesis ነው፣ ሆኖም ለፕሮጀክታቸው ሌላ ስም ተጠቅመዋል።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.description.about"
@@ -5597,11 +5598,11 @@ msgstr "ይህ ገፅ ስለ “.rs” ቅጂ ነው። ሁልጊዜ ሁሉን�
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.description.metadata"
-msgstr "የመጻሕፍት ዝርዝሮችን ለመጠቀም አጋዥ ምንጭ <a %(a_metadata)s>ይህ ገፅ</a> ነው (የአይፒ ክልሎችን ይከላከላል፣ VPN ሊያስፈልግ ይችላል)።"
+msgstr "የመጻሕፍት ዝርዝሮችን ለመጠቀም አጋዥ ምንጭ <a {a_metadata}>ይህ ገፅ</a> ነው (የአይፒ ክልሎችን ይከላከላል፣ VPN ሊያስፈልግ ይችላል)።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.description.new_torrents"
-msgstr "እ.ኤ.አ 2024-03 እንደ ሆነ አዲስ ቶረንቶች በ<a %(a_href)s>ይህ መድረክ ርዕስ</a> ላይ ተለጥፈዋል (የአይፒ ክልሎችን ይከላከላል፣ VPN ሊያስፈልግ ይችላል)።"
+msgstr "እ.ኤ.አ 2024-03 እንደ ሆነ አዲስ ቶረንቶች በ<a {a_href}>ይህ መድረክ ርዕስ</a> ላይ ተለጥፈዋል (የአይፒ ክልሎችን ይከላከላል፣ VPN ሊያስፈልግ ይችላል)።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.nonfiction_torrents"
@@ -5645,23 +5646,23 @@ msgstr "Library Genesis በቶረንቶች ውስጥ ዝርዝሮቻቸውን �
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.title"
-msgstr "ማስታወቂያ 1 (%(date)s)"
+msgstr "ማስታወቂያ 1 ({date})"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.intro"
-msgstr "ይህ <a %(blog_post)s>የመጀመሪያ ማስታወቂያ</a> በጣም ትንሽ ነው፡ ከLibgen.rs ቅጂ የመጻሕፍት መስቀሎች ወደ 300GB ያህል፣ ሁለቱም ሒሳብ እና ማህበራዊ። እነሱ በlibgen.rs ላይ እንዴት እንደሚታዩ በተመሳሳይ ሁኔታ ተደርጓል፣ ለምሳሌ፡"
+msgstr "ይህ <a {blog_post}>የመጀመሪያ ማስታወቂያ</a> በጣም ትንሽ ነው፡ ከLibgen.rs ቅጂ የመጻሕፍት መስቀሎች ወደ 300GB ያህል፣ ሁለቱም ሒሳብ እና ማህበራዊ። እነሱ በlibgen.rs ላይ እንዴት እንደሚታዩ በተመሳሳይ ሁኔታ ተደርጓል፣ ለምሳሌ፡"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.nonfiction"
-msgstr "%(example)s ለማህበራዊ መጻሕፍት።"
+msgstr "{example} ለማህበራዊ መጻሕፍት።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.fiction"
-msgstr "%(example)s ለሒሳብ መጻሕፍት።"
+msgstr "{example} ለሒሳብ መጻሕፍት።"
 
 #, fuzzy
 msgid "page.datasets.libgen_rs.release1.outro"
-msgstr "እንደ Z-Library ስብስብ በትልቅ .tar ፋይል ውስጥ አኖርናል፣ ፋይሎቹን በቀጥታ ለማገልገል ከፈለጉ <a %(a_ratarmount)s>ratarmount</a> በመጠቀም ሊጫኑት ይችላሉ።"
+msgstr "እንደ Z-Library ስብስብ በትልቅ .tar ፋይል ውስጥ አኖርናል፣ ፋይሎቹን በቀጥታ ለማገልገል ከፈለጉ <a {a_ratarmount}>ratarmount</a> በመጠቀም ሊጫኑት ይችላሉ።"
 
 #, fuzzy
 msgid "page.datasets.worldcat.title"
@@ -5669,7 +5670,7 @@ msgstr "OCLC (WorldCat)"
 
 #, fuzzy
 msgid "page.datasets.worldcat.description"
-msgstr "<a %(a_worldcat)s>WorldCat</a> በተሽያጭ የማይሆን የተመሰረተ ዳታቤዝ ሲሆን በተሽያጭ የማይሆን ድርጅት <a %(a_oclc)s>OCLC</a> የተቋቋመ ነው። ከዓለም ሁሉ የቤተ መጻሕፍት መታወቂያ መዝገቦችን ያካትታል። በዓለም ላይ ትልቁ የቤተ መጻሕፍት መታወቂያ ስብስብ እንደሆነ ይታመናል።"
+msgstr "<a {a_worldcat}>WorldCat</a> በተሽያጭ የማይሆን የተመሰረተ ዳታቤዝ ሲሆን በተሽያጭ የማይሆን ድርጅት <a {a_oclc}>OCLC</a> የተቋቋመ ነው። ከዓለም ሁሉ የቤተ መጻሕፍት መታወቂያ መዝገቦችን ያካትታል። በዓለም ላይ ትልቁ የቤተ መጻሕፍት መታወቂያ ስብስብ እንደሆነ ይታመናል።"
 
 #, fuzzy
 msgid "page.datasets.worldcat.description2.label"
@@ -5677,7 +5678,7 @@ msgstr "ኦክቶበር 2023፣ መጀመሪያ ማቀነባበር፡-"
 
 #, fuzzy
 msgid "page.datasets.worldcat.description2"
-msgstr "በኦክቶበር 2023 እኛ <a %(a_scrape)s>አስተላልፈናል</a> የተጠቃሚ የ OCLC (WorldCat) ዳታቤዝ ስክሪፕት፣ በ <a %(a_aac)s>አና አርካይቭ ኮንቴነር ቅርጽ</a> ውስጥ።"
+msgstr "በኦክቶበር 2023 እኛ <a {a_scrape}>አስተላልፈናል</a> የተጠቃሚ የ OCLC (WorldCat) ዳታቤዝ ስክሪፕት፣ በ <a {a_aac}>አና አርካይቭ ኮንቴነር ቅርጽ</a> ውስጥ።"
 
 #, fuzzy
 msgid "page.datasets.worldcat.torrents"
@@ -5721,19 +5722,19 @@ msgstr "Sci-Hub"
 
 #, fuzzy
 msgid "page.datasets.scihub.description1"
-msgstr "ስለ Sci-Hub መረጃ ለማግኘት እባኮትን ወደ እርሱ <a %(a_scihub)s>መሪ ድረገፅ</a>፣ <a %(a_wikipedia)s>ዊኪፔዲያ ገጽ</a>፣ እና ይህን <a %(a_radiolab)s>ፖድካስት ቃለ መጠይቅ</a> ይመልከቱ።"
+msgstr "ስለ Sci-Hub መረጃ ለማግኘት እባኮትን ወደ እርሱ <a {a_scihub}>መሪ ድረገፅ</a>፣ <a {a_wikipedia}>ዊኪፔዲያ ገጽ</a>፣ እና ይህን <a {a_radiolab}>ፖድካስት ቃለ መጠይቅ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.datasets.scihub.description2"
-msgstr "እባኮትን እንደ Sci-Hub ከ <a %(a_reddit)s>2021 ጀምሮ ተሰርዟል</a> እንደሆነ ያስታውሱ። ከዚህ በፊት ተሰርዟል፣ ነገር ግን በ2021 ጥቂት ሚሊዮን ጽሁፎች ታክለዋል። እንደዚሁም ጥቂት ብቻ የሆኑ ጽሁፎች ወደ Libgen “scimag” ስብስቦች ተካተቱ፣ ነገር ግን አዲስ የብዙ ቶረንቶችን ለማስተካት በቂ አይደሉም።"
+msgstr "እባኮትን እንደ Sci-Hub ከ <a {a_reddit}>2021 ጀምሮ ተሰርዟል</a> እንደሆነ ያስታውሱ። ከዚህ በፊት ተሰርዟል፣ ነገር ግን በ2021 ጥቂት ሚሊዮን ጽሁፎች ታክለዋል። እንደዚሁም ጥቂት ብቻ የሆኑ ጽሁፎች ወደ Libgen “scimag” ስብስቦች ተካተቱ፣ ነገር ግን አዲስ የብዙ ቶረንቶችን ለማስተካት በቂ አይደሉም።"
 
 #, fuzzy
 msgid "page.datasets.scihub.description3"
-msgstr "እኛ የ Sci-Hub መታወቂያ እንደተቀበልነው ከ <a %(a_libgen_li)s>Libgen.li</a> በ “scimag” ስብስብ ውስጥ እንጠቀማለን። እንዲሁም <a %(a_dois)s>dois-2022-02-12.7z</a> ዳታሴት እንጠቀማለን።"
+msgstr "እኛ የ Sci-Hub መታወቂያ እንደተቀበልነው ከ <a {a_libgen_li}>Libgen.li</a> በ “scimag” ስብስብ ውስጥ እንጠቀማለን። እንዲሁም <a {a_dois}>dois-2022-02-12.7z</a> ዳታሴት እንጠቀማለን።"
 
 #, fuzzy
 msgid "page.datasets.scihub.description4"
-msgstr "እባኮትን እንደ “smarch” ቶረንቶች <a %(a_smarch)s>ተተውተዋል</a> እና ስለዚህ በቶረንቶች ዝርዝር ውስጥ አካትተን አይገኙም እንደሆነ ያስታውሱ።"
+msgstr "እባኮትን እንደ “smarch” ቶረንቶች <a {a_smarch}>ተተውተዋል</a> እና ስለዚህ በቶረንቶች ዝርዝር ውስጥ አካትተን አይገኙም እንደሆነ ያስታውሱ።"
 
 #, fuzzy
 msgid "page.datasets.scihub.aa_torrents"
@@ -5769,7 +5770,7 @@ msgstr "ወደ አና ቤተ-መጻሕፍት የሚሰጡ ማስቀመጫዎች"
 
 #, fuzzy
 msgid "page.datasets.upload.overview"
-msgstr "እይታ ከ<a %(a1)s>datasets ገጽ</a>።"
+msgstr "እይታ ከ<a {a1}>datasets ገጽ</a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.description"
@@ -5805,19 +5806,19 @@ msgstr "ፍለጋ"
 
 #, fuzzy
 msgid "page.datasets.upload.source.aaaaarg"
-msgstr "ከ <a %(a_href)s>aaaaarg.fail</a> የተገኘ። በተመጣጣኝ ሁኔታ የተሟላ መስሏል። ከእኛ የበጎ ፈቃደኛ “cgiym” የተገኘ።"
+msgstr "ከ <a {a_href}>aaaaarg.fail</a> የተገኘ። በተመጣጣኝ ሁኔታ የተሟላ መስሏል። ከእኛ የበጎ ፈቃደኛ “cgiym” የተገኘ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.acm"
-msgstr "ከ <a %(a_href)s><q>ACM Digital Library 2020</q></a> ቶረንት የተገኘ። ከአሁን ያሉ የጽሁፎች ስብስቦች ጋር በተመጣጣኝ ሁኔታ የሚመሳሰሉ ነገሮች አሉት፣ ነገር ግን አነስተኛ የMD5 ተመሳሳይነት አለው፣ ስለዚህ ሙሉ በሙሉ ማስቀመጥ ወስነናል።"
+msgstr "ከ <a {a_href}><q>ACM Digital Library 2020</q></a> ቶረንት የተገኘ። ከአሁን ያሉ የጽሁፎች ስብስቦች ጋር በተመጣጣኝ ሁኔታ የሚመሳሰሉ ነገሮች አሉት፣ ነገር ግን አነስተኛ የMD5 ተመሳሳይነት አለው፣ ስለዚህ ሙሉ በሙሉ ማስቀመጥ ወስነናል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.airitibooks"
-msgstr "የ<q>iRead eBooks</q> (በድምጽ <q>ai rit i-books</q>; airitibooks.com) እንቅስቃሴ በተመካከለ <q>j</q>። ከ<q>airitibooks</q> metadata ጋር ይዛመዳል በ<a %(a1)s><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
+msgstr "የ<q>iRead eBooks</q> (በድምጽ <q>ai rit i-books</q>; airitibooks.com) እንቅስቃሴ በተመካከለ <q>j</q>። ከ<q>airitibooks</q> metadata ጋር ይዛመዳል በ<a {a1}><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.alexandrina"
-msgstr "ከስብስብ <a %(a1)s><q>Bibliotheca Alexandrina</q></a>። በአንዳንድ ክፍል ከመጀመሪያው ምንጭ እንደገና ከthe-eye.eu እንደገና ከሌሎች መስተዋብ እንደገና ነው።"
+msgstr "ከስብስብ <a {a1}><q>Bibliotheca Alexandrina</q></a>። በአንዳንድ ክፍል ከመጀመሪያው ምንጭ እንደገና ከthe-eye.eu እንደገና ከሌሎች መስተዋብ እንደገና ነው።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.arabic"
@@ -5825,19 +5826,19 @@ msgstr "በበጎ ፈቃደኛ “wa” የተዘጋጀ ትልቅ የዓረብ�
 
 #, fuzzy
 msgid "page.datasets.upload.source.bibliotik"
-msgstr "ከየግል መጻሕፍት ቶረንት ድር ጣቢያ፣ <a %(a_href)s>Bibliotik</a> (ብዙ ጊዜ “Bib” ተብሎ የሚጠራው) የተገኘ፣ መጻሕፍቶች በስም (A.torrent, B.torrent) ተደምሰው በthe-eye.eu ተሰርጠዋል።"
+msgstr "ከየግል መጻሕፍት ቶረንት ድር ጣቢያ፣ <a {a_href}>Bibliotik</a> (ብዙ ጊዜ “Bib” ተብሎ የሚጠራው) የተገኘ፣ መጻሕፍቶች በስም (A.torrent, B.torrent) ተደምሰው በthe-eye.eu ተሰርጠዋል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.bpb9v_cadal"
-msgstr "ከእኛ የበጎ ፈቃደኛ “bpb9v” የተገኘ። ስለ <a %(a_href)s>CADAL</a> ተጨማሪ መረጃ ለማግኘት በእኛ የ <a %(a_duxiu)s>DuXiu ዳታሴት ገጽ</a> ውስጥ ያሉትን ማስታወሻዎች ይመልከቱ።"
+msgstr "ከእኛ የበጎ ፈቃደኛ “bpb9v” የተገኘ። ስለ <a {a_href}>CADAL</a> ተጨማሪ መረጃ ለማግኘት በእኛ የ <a {a_duxiu}>DuXiu ዳታሴት ገጽ</a> ውስጥ ያሉትን ማስታወሻዎች ይመልከቱ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
-msgstr "ከፈቃደኛችን <q>bpb9v</q> ተጨማሪ፣ በአብዛኛው የDuXiu ፋይሎች፣ እንዲሁም <q>WenQu</q> እና <q>SuperStar_Journals</q> የተባሉ ፎልደሮች (SuperStar ከDuXiu ጀርባ ያለው ኩባንያ ነው)። “<a %(a_href1)s>WenQu Classics Library(文曲经典图书馆):</a> ይህ ድረ-ጣቢያ አሁን መድረስ አይቻልም፣ ምክንያቱም አንድ ሰው (ምናልባት መጽሐፍ ሻጮች) በአጭር ጊዜ ብዙ መረጃ አንስቶ ነበር። ለምንም 80k የPDF ፋይሎች እና 4k epub (እና ጥቂት mobi) ፋይሎች አሉ። ሁሉም የpdf ፋይሎች በመደበኛው ድረ-ጣቢያ ላይ ናቸው ስለዚህ አሁን መድረስ አይቻልም። ነገር ግን epub ፋይሎች በAliyun ሰርቨር ላይ ይቀመጣሉ። ሁሉም ተሰቅለዋል።” “SuperStar Journals(超星期刊): እነዚህ መጽሔቶች በ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ያሉ አገናኞች ሊነበቡ ይችላሉ እና ዋናው የPDF ፋይል በ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf ሊወርድ ይችላል። ZYJC የ 中国中医基础医学杂志(in Pinyin) አሕጽሮት ነው። 220101 ማለት በ2022 የመጀመሪያ ቁጥር ማለት ነው።”"
+msgstr "ከፈቃደኛችን <q>bpb9v</q> ተጨማሪ፣ በአብዛኛው የDuXiu ፋይሎች፣ እንዲሁም <q>WenQu</q> እና <q>SuperStar_Journals</q> የተባሉ ፎልደሮች (SuperStar ከDuXiu ጀርባ ያለው ኩባንያ ነው)። “<a {a_href1}>WenQu Classics Library(文曲经典图书馆):</a> ይህ ድረ-ጣቢያ አሁን መድረስ አይቻልም፣ ምክንያቱም አንድ ሰው (ምናልባት መጽሐፍ ሻጮች) በአጭር ጊዜ ብዙ መረጃ አንስቶ ነበር። ለምንም 80k የPDF ፋይሎች እና 4k epub (እና ጥቂት mobi) ፋይሎች አሉ። ሁሉም የpdf ፋይሎች በመደበኛው ድረ-ጣቢያ ላይ ናቸው ስለዚህ አሁን መድረስ አይቻልም። ነገር ግን epub ፋይሎች በAliyun ሰርቨር ላይ ይቀመጣሉ። ሁሉም ተሰቅለዋል።” “SuperStar Journals(超星期刊): እነዚህ መጽሔቶች በ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html ያሉ አገናኞች ሊነበቡ ይችላሉ እና ዋናው የPDF ፋይል በ https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf ሊወርድ ይችላል። ZYJC የ 中国中医基础医学杂志(in Pinyin) አሕጽሮት ነው። 220101 ማለት በ2022 የመጀመሪያ ቁጥር ማለት ነው።”"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr "ከበጎ ፈቃደኛችን <q>cgiym</q>፣ ከተለያዩ ምንጮች የተሰበሰቡ የቻይንኛ ጽሑፎች (እንደ ንዑስ ማውጫዎች የተወከሉ)፣ እንዲሁም ከ<a %(a_href)s>China Machine Press (CMPEDU)</a> (በቻይና ዋና አታሚ) የመጡ።"
+msgstr "ከበጎ ፈቃደኛችን <q>cgiym</q>፣ ከተለያዩ ምንጮች የተሰበሰቡ የቻይንኛ ጽሑፎች (እንደ ንዑስ ማውጫዎች የተወከሉ)፣ እንዲሁም ከ<a {a_href}>China Machine Press (CMPEDU)</a> (በቻይና ዋና አታሚ) የመጡ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cgiym_more"
@@ -5845,19 +5846,19 @@ msgstr "ከእኛ የተዋዋለ “cgiym” የተለያዩ ያልሆኑ የ�
 
 #, fuzzy
 msgid "page.datasets.upload.source.chinese_architecture"
-msgstr "የቻይንኛ ሕንፃ ላይ የተዘረዘሩ መጻሕፍት እንቅስቃሴ በተመካከለ <q>cm</q>: <q>ከማተሚያ ቤት የኔትወርክ ድንበር በመጠቀም አገኘሁት፣ ነገር ግን ያ ክፍተት አሁን ተዘግቷል</q>። ከ<q>chinese_architecture</q> metadata ጋር ይዛመዳል በ<a %(a1)s><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
+msgstr "የቻይንኛ ሕንፃ ላይ የተዘረዘሩ መጻሕፍት እንቅስቃሴ በተመካከለ <q>cm</q>: <q>ከማተሚያ ቤት የኔትወርክ ድንበር በመጠቀም አገኘሁት፣ ነገር ግን ያ ክፍተት አሁን ተዘግቷል</q>። ከ<q>chinese_architecture</q> metadata ጋር ይዛመዳል በ<a {a1}><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
-msgstr "ከ<a %(a_href1)s>clara.nz</a> የተሰበሰበ መረጃ። በተለይ የሚገርሙ ሁለት አቃፊዎች አሉ። standards/documents/ ማለት ማለት የISO፣ IEEE፣ እና SAE መመዘኛዎችን በአብዛኛው ሙሉ ያካትታል። hardware/ ደግሞ ብዙ የሃርድዌር ሰነዶችን ይዟል።"
+msgstr "ከ<a {a_href1}>clara.nz</a> የተሰበሰበ መረጃ። በተለይ የሚገርሙ ሁለት አቃፊዎች አሉ። standards/documents/ ማለት ማለት የISO፣ IEEE፣ እና SAE መመዘኛዎችን በአብዛኛው ሙሉ ያካትታል። hardware/ ደግሞ ብዙ የሃርድዌር ሰነዶችን ይዟል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr "ከ<a %(a_href1)s>China Machine Press (CMPEDU)</a> የተሰበሰበ መረጃ፣ በቻይና ዋና አታሚ። በበጎ ፈቃደኛ <q>cgiym</q>።"
+msgstr "ከ<a {a_href1}>China Machine Press (CMPEDU)</a> የተሰበሰበ መረጃ፣ በቻይና ዋና አታሚ። በበጎ ፈቃደኛ <q>cgiym</q>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.dedao"
-msgstr "ከ<a %(a_href1)s>China Platform Book Library</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ <q>qp</q>።"
+msgstr "ከ<a {a_href1}>China Platform Book Library</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ <q>qp</q>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
@@ -5865,39 +5866,39 @@ msgstr "በ<q>TS*</q> ቅርጸት (አዳዲስ ፋይሎች) ውስጥ ተጨ�
 
 #, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
-msgstr "ከ duxiu_main2/国学大师资源库 የተከፈለ (ከታች ይመልከቱ)። በጎ ፈቃደኛ “woz9ts” እንዲህ ይላል፦ “国学大师资源库 የ<a %(a_href1)s>https://www.guoxuedashi.net/</a> ነው። ይህ ድር ጣቢያ ጥሩ የጥንታዊ መጻሕፍት ስብስብ አለው። የአካባቢ መጻሕፍት አንባቢዎችን በብዙ ስሪቶች ለቋል (ከተመሰጠረ metadata እና ሙሉ ጽሑፍ የውሂብ ጎታዎች ጋር)። ቁልፉን ለማውጣት እና የውሂብ ጎታዎቹን ለመፍታት መንገድ አግኝቻለሁ። የእኔ ‘gxds’ ስብስብ የ 国学大师资源库/软件 አቃፊን ይሸፍናል።” ተጨማሪ የመጀመሪያ ውሂብ እና ኮድ በእኛ <a %(a_href2)s>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኙ ይችላሉ።"
+msgstr "ከ duxiu_main2/国学大师资源库 የተከፈለ (ከታች ይመልከቱ)። በጎ ፈቃደኛ “woz9ts” እንዲህ ይላል፦ “国学大师资源库 የ<a {a_href1}>https://www.guoxuedashi.net/</a> ነው። ይህ ድር ጣቢያ ጥሩ የጥንታዊ መጻሕፍት ስብስብ አለው። የአካባቢ መጻሕፍት አንባቢዎችን በብዙ ስሪቶች ለቋል (ከተመሰጠረ metadata እና ሙሉ ጽሑፍ የውሂብ ጎታዎች ጋር)። ቁልፉን ለማውጣት እና የውሂብ ጎታዎቹን ለመፍታት መንገድ አግኝቻለሁ። የእኔ ‘gxds’ ስብስብ የ 国学大师资源库/软件 አቃፊን ይሸፍናል።” ተጨማሪ የመጀመሪያ ውሂብ እና ኮድ በእኛ <a {a_href2}>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኙ ይችላሉ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr "ከ<a %(a_href1)s>huafuzhi.com</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “w”። በአብዛኛው በ<a %(a_href2)s>c-textilep</a> (China Textile Publishing) የታተመ። ተጨማሪ metadata በእኛ <a %(a_href3)s>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኝ ይችላል።"
+msgstr "ከ<a {a_href1}>huafuzhi.com</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “w”። በአብዛኛው በ<a {a_href2}>c-textilep</a> (China Textile Publishing) የታተመ። ተጨማሪ metadata በእኛ <a {a_href3}>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኝ ይችላል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr "ከ<a %(a_href1)s>台湾华文电子书库 (Taiwan e-Book)</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “bl”። በጎ ፈቃደኛ “bpb9v” እንዲህ ይላል፦ “የGuoxuedashi ውስጥ ያለው የግል ማህበረሰብ ይህን ቀድሞ እንደሰበሰበው አስባለሁ። በ<a %(a_href2)s>የመጻሕፍት ሻጭ ድር ጣቢያ</a> ላይ አንድ ስብስብ አይቻለሁ።” በ<a %(a_href3)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>huawen_library</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {a_href1}>台湾华文电子书库 (Taiwan e-Book)</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “bl”። በጎ ፈቃደኛ “bpb9v” እንዲህ ይላል፦ “የGuoxuedashi ውስጥ ያለው የግል ማህበረሰብ ይህን ቀድሞ እንደሰበሰበው አስባለሁ። በ<a {a_href2}>የመጻሕፍት ሻጭ ድር ጣቢያ</a> ላይ አንድ ስብስብ አይቻለሁ።” በ<a {a_href3}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>huawen_library</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "ከ<a %(ptpress_com)s>Posts & Telecom Press</a> የተሰበሰበ መረጃ በበጎ ፈቃደኛ “w”። በ<a %(a1)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>ptpress</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {ptpress_com}>Posts & Telecom Press</a> የተሰበሰበ መረጃ በበጎ ፈቃደኛ “w”። በ<a {a1}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>ptpress</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr "ከ<a %(a_href1)s>ScienceReading</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኞች “qp”፣ “w” እና “ma”። “qp” እንዲህ ይላል፦ “በኦገስት 2024 በድር ጣቢያው ላይ ቀድሞ ያልታየ የደህንነት ችግኝ ነበር። ከ30 ሰዎች ያህል እንዲጎበኙት (crawl) አዘጋጅተናል። በ<a %(a_href2)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>sciencereading</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {a_href1}>ScienceReading</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኞች “qp”፣ “w” እና “ma”። “qp” እንዲህ ይላል፦ “በኦገስት 2024 በድር ጣቢያው ላይ ቀድሞ ያልታየ የደህንነት ችግኝ ነበር። ከ30 ሰዎች ያህል እንዲጎበኙት (crawl) አዘጋጅተናል። በ<a {a_href2}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>sciencereading</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
-msgstr "ከ<a %(a_href1)s>Shanghai Library</a> የመጡ ጥንታዊ መጻሕፍት።"
+msgstr "ከ<a {a_href1}>Shanghai Library</a> የመጡ ጥንታዊ መጻሕፍት።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.zjjd"
-msgstr "ከ<a %(a_href1)s>ZJJD.cn</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “w”። ተጨማሪ መረጃ፦ <a %(a_href2)s>[1]</a>። ብዙ መጻሕፍት ቅድመ-እይታ ስሪት ብቻ ስለሆኑ ስለዚህ metadata ብቻ አላቸው። “w” \".zjjd\" ቅጥያን ወደ \".pdf\" ፈታው፣ የAES የይለፍ ቃል <a %(a_href3)s>\"xSeZw1dY2HKAj3yk\"</a> በመጠቀም። በ<a %(a_href4)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>zjjd</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {a_href1}>ZJJD.cn</a> የተሰበሰበ መረጃ፣ በበጎ ፈቃደኛ “w”። ተጨማሪ መረጃ፦ <a {a_href2}>[1]</a>። ብዙ መጻሕፍት ቅድመ-እይታ ስሪት ብቻ ስለሆኑ ስለዚህ metadata ብቻ አላቸው። “w” \".zjjd\" ቅጥያን ወደ \".pdf\" ፈታው፣ የAES የይለፍ ቃል <a {a_href3}>\"xSeZw1dY2HKAj3yk\"</a> በመጠቀም። በ<a {a_href4}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>zjjd</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.degruyter"
-msgstr "ከተለያዩ ትልቅ ቶረንቶች የተሰበሰቡ ከየትም የተለያዩ የአካዳሚ አሳታሚ ቤት <a %(a_href)s>De Gruyter</a> መጻሕፍት።"
+msgstr "ከተለያዩ ትልቅ ቶረንቶች የተሰበሰቡ ከየትም የተለያዩ የአካዳሚ አሳታሚ ቤት <a {a_href}>De Gruyter</a> መጻሕፍት።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.docer"
-msgstr "የ<a %(a_href)s>docer.pl</a> ማስቀመጫ፣ በመጻሕፍት እና ሌሎች የተጻፉ ሥራዎች ላይ የተሰማሩ የፖላንድ ፋይል ማስቀመጫ ድር ጣቢያ። በ2023 መጨረሻ በተዋዋለ “p” ተሰርቷል። ከመጀመሪያው ድር ጣቢያ ጥሩ የመረጃ ግምገማ አልነበረንም (እንኳን የፋይል ቅጥያዎችም አልነበሩም)፣ ነገር ግን የመጻሕፍት ዓይነት ፋይሎችን አስረድተናል እና ብዙ ጊዜ ከፋይሎቹ ራሳቸው የመረጃ ግምገማ ማውጣት ቻለን።"
+msgstr "የ<a {a_href}>docer.pl</a> ማስቀመጫ፣ በመጻሕፍት እና ሌሎች የተጻፉ ሥራዎች ላይ የተሰማሩ የፖላንድ ፋይል ማስቀመጫ ድር ጣቢያ። በ2023 መጨረሻ በተዋዋለ “p” ተሰርቷል። ከመጀመሪያው ድር ጣቢያ ጥሩ የመረጃ ግምገማ አልነበረንም (እንኳን የፋይል ቅጥያዎችም አልነበሩም)፣ ነገር ግን የመጻሕፍት ዓይነት ፋይሎችን አስረድተናል እና ብዙ ጊዜ ከፋይሎቹ ራሳቸው የመረጃ ግምገማ ማውጣት ቻለን።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_epub"
@@ -5905,16 +5906,16 @@ msgstr "የDuXiu ኢ-መጻሕፍት፣ ቀጥታ ከDuXiu የተሰበሰቡ፣
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
-msgstr "ከተዋዋለ “m” የተሰበሰቡ የቀሩ የDuXiu ፋይሎች፣ በDuXiu የተዘጋጀ የPDG ቅርጸት ውስጥ ያልነበሩ (ዋነኛው <a %(a_href)s>DuXiu ዳታሴት</a>)። ከብዙ መጀመሪያ ምንጮች የተሰበሰቡ፣ የእነዚህ ምንጮች በፋይል መንገድ ውስጥ ማስቀመጥ ያልቻልን።"
+msgstr "ከተዋዋለ “m” የተሰበሰቡ የቀሩ የDuXiu ፋይሎች፣ በDuXiu የተዘጋጀ የPDG ቅርጸት ውስጥ ያልነበሩ (ዋነኛው <a {a_href}>DuXiu ዳታሴት</a>)። ከብዙ መጀመሪያ ምንጮች የተሰበሰቡ፣ የእነዚህ ምንጮች በፋይል መንገድ ውስጥ ማስቀመጥ ያልቻልን።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
 "የተለያዩ ንዑስ አቃፊዎችን ይዟል። ልዩ ማስታወሻዎች፦\n"
 "            <br> <br>\n"
-"            <strong>万方新方志45616:</strong> በጎ ፈቃደኛ “woz9ts” እንዲህ ይላል፦ “万方新方志45616 ጠቃሚ ስብስብ ነው። 方志 የመጽሐፍ አይነት ሲሆን ስለ ከተማ/ክልል ታሪክ፣ ኢኮኖሚ፣ ግብርና፣ ጂኦግራፊ፣ ባህል እና ሌሎች ማብራሪያዎችን ይዟል። እነዚህ በአካባቢ መንግስት ከጥቂት ዐሥርተ-ዓመታት በኋላ እንደገና ይዘጋጃሉ። XFZ ማለት 新 (አዲስ) 方志 ማለት ነው። 万方 ዲጂታል ቤተመጻሕፍት ነው።” ውሂቡ ከትንንሽ ፒዲኤፎች ተጣጥመው የተሰሩ ይመስላሉ (’./江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat’ ይመልከቱ)፣ እና የpdf ይዘት ፈጣሪው ‘pdftk’ እንደሚሆን ይታያል። ሁሉም በ2020 ኦገስት 11 አካባቢ የተፈጠሩ ይመስላሉ። በ duxiu_main2/万方新方志45616 ውስጥ ያሉ የፋይል ስሞች ከWanfang ርዕሶች ጋር ይዛመዳሉ። በ<a %(a_href1)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>wanfang</q> metadata ጋር ይዛመዳል።\n"
+"            <strong>万方新方志45616:</strong> በጎ ፈቃደኛ “woz9ts” እንዲህ ይላል፦ “万方新方志45616 ጠቃሚ ስብስብ ነው። 方志 የመጽሐፍ አይነት ሲሆን ስለ ከተማ/ክልል ታሪክ፣ ኢኮኖሚ፣ ግብርና፣ ጂኦግራፊ፣ ባህል እና ሌሎች ማብራሪያዎችን ይዟል። እነዚህ በአካባቢ መንግስት ከጥቂት ዐሥርተ-ዓመታት በኋላ እንደገና ይዘጋጃሉ። XFZ ማለት 新 (አዲስ) 方志 ማለት ነው። 万方 ዲጂታል ቤተመጻሕፍት ነው።” ውሂቡ ከትንንሽ ፒዲኤፎች ተጣጥመው የተሰሩ ይመስላሉ (’./江苏省/XFZ20651.《 南京市志》第一册(总述、大事专记、地理、人口、环保)/combin.bat’ ይመልከቱ)፣ እና የpdf ይዘት ፈጣሪው ‘pdftk’ እንደሚሆን ይታያል። ሁሉም በ2020 ኦገስት 11 አካባቢ የተፈጠሩ ይመስላሉ። በ duxiu_main2/万方新方志45616 ውስጥ ያሉ የፋይል ስሞች ከWanfang ርዕሶች ጋር ይዛመዳሉ። በ<a {a_href1}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>wanfang</q> metadata ጋር ይዛመዳል።\n"
 "            <br> <br>\n"
-"            <strong>国学大师资源库/guji</strong>: ተዛማጅ አገናኞች <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> <a %(a_href4)s>[3]</a> <a %(a_href5)s>[4]</a> <a %(a_href6)s>[5]</a>።"
+"            <strong>国学大师资源库/guji</strong>: ተዛማጅ አገናኞች <a {a_href2}>[1]</a> <a {a_href3}>[2]</a> <a {a_href4}>[3]</a> <a {a_href5}>[4]</a> <a {a_href6}>[5]</a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.elsevier"
@@ -5934,15 +5935,15 @@ msgstr "የፈረንሳይኛ መጻሕፍት ስብስብ፣ በበጎ ፈቃ�
 
 #, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
-msgstr "ከ<a %(a_href1)s>Gallica</a> የመጡ መጻሕፍት፣ በBibliothèque National de France (BNF) የሚተዳደሩ፣ በበጎ ፈቃደኛ <q>pa</q>። በመሰብሰቡ ወቅት ከGallica የመጻሕፍት ስብስብ ወደ 7%% ያህልን ይወክላል።"
+msgstr "ከ<a {a_href1}>Gallica</a> የመጡ መጻሕፍት፣ በBibliothèque National de France (BNF) የሚተዳደሩ፣ በበጎ ፈቃደኛ <q>pa</q>። በመሰብሰቡ ወቅት ከGallica የመጻሕፍት ስብስብ ወደ 7% ያህልን ይወክላል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.hathi"
-msgstr "ከ<a %(a_href1)s>HathiTrust</a> የፋይሎች መረጃ መሰብሰብ። ከእኛ ዋና <a %(a_href2)s>HathiTrust ስብስብ</a> ይልቅ ጥራቱ ይሻላል፣ ግን መጻሕፍቱ በጣም ጥቂቶች ናቸው። አንዳንድ የፋይል ስሞች በመጨረሻ ሙሉ መታወቂያ (ID) የላቸውም፣ ግን በrepo ውስጥ ያለው <q>hathi_upload_index.txt</q> ይህን ያስተካክላል። በበጎ ፈቃደኛ <q>no</q>።"
+msgstr "ከ<a {a_href1}>HathiTrust</a> የፋይሎች መረጃ መሰብሰብ። ከእኛ ዋና <a {a_href2}>HathiTrust ስብስብ</a> ይልቅ ጥራቱ ይሻላል፣ ግን መጻሕፍቱ በጣም ጥቂቶች ናቸው። አንዳንድ የፋይል ስሞች በመጨረሻ ሙሉ መታወቂያ (ID) የላቸውም፣ ግን በrepo ውስጥ ያለው <q>hathi_upload_index.txt</q> ይህን ያስተካክላል። በበጎ ፈቃደኛ <q>no</q>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.hentai"
-msgstr "የአርኦቲክ መጻሕፍት እንቅስቃሴ በተመካከለ <q>do no harm</q>። ከ<q>hentai</q> metadata ጋር ይዛመዳል በ<a %(a1)s><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
+msgstr "የአርኦቲክ መጻሕፍት እንቅስቃሴ በተመካከለ <q>do no harm</q>። ከ<q>hentai</q> metadata ጋር ይዛመዳል በ<a {a1}><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.ia_multipart"
@@ -5958,11 +5959,11 @@ msgstr "ከተዋዋለ “t” በጃፓን ማንጋ አሳታሚ የተሰበ
 
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
-msgstr "<a %(a_href)s>የሎንግችዋን የፍርድ ማህደር ምርጥ ምርጥ</a>፣ በተመካየት “c” የተቀረበ።"
+msgstr "<a {a_href}>የሎንግችዋን የፍርድ ማህደር ምርጥ ምርጥ</a>፣ በተመካየት “c” የተቀረበ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
-msgstr "የ<a %(a_href)s>magzdb.org</a> ማስቀመጫ፣ የLibrary Genesis ወጣት (በlibgen.rs መነሻ ገጽ ላይ ይገኛል) ነገር ግን ፋይሎቻቸውን ቀጥታ ማቅረብ የማይፈልጉ። በ2023 መጨረሻ በተዋዋለ “p” የተገኘ።"
+msgstr "የ<a {a_href}>magzdb.org</a> ማስቀመጫ፣ የLibrary Genesis ወጣት (በlibgen.rs መነሻ ገጽ ላይ ይገኛል) ነገር ግን ፋይሎቻቸውን ቀጥታ ማቅረብ የማይፈልጉ። በ2023 መጨረሻ በተዋዋለ “p” የተገኘ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.mangaz_com"
@@ -5974,11 +5975,11 @@ msgstr "ብዙ ትንንሽ ማስገባቶች፣ እንደ የራሳቸው ን�
 
 #, fuzzy
 msgid "page.datasets.upload.source.misc2"
-msgstr "- የ<q>oo42hcksBxZYAOjqwGWu</q> ማውጫ በ<a %(a1)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>czech_oo42hcks</q> metadata ጋር ይዛመዳል።"
+msgstr "- የ<q>oo42hcksBxZYAOjqwGWu</q> ማውጫ በ<a {a1}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>czech_oo42hcks</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.motw"
-msgstr "ከ<a %(a_href1)s>“Memory of the World”</a> የተሰበሰበ መረጃ (ከUNESCO ፕሮግራሙ ጋር እንዳይታሰብ) በበጎ ፈቃደኛ ”an”። <q>a1d</q> ያልተሟላ ነው፤ <q>shc</q> ግን ሙሉ ነው። በ<a %(a1)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>motw</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {a_href1}>“Memory of the World”</a> የተሰበሰበ መረጃ (ከUNESCO ፕሮግራሙ ጋር እንዳይታሰብ) በበጎ ፈቃደኛ ”an”። <q>a1d</q> ያልተሟላ ነው፤ <q>shc</q> ግን ሙሉ ነው። በ<a {a1}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>motw</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_ebooks"
@@ -5986,11 +5987,11 @@ msgstr "ኤ-መጻሕፍት ከAvaxHome፣ የሩሲያ ፋይል መስተዋ�
 
 #, fuzzy
 msgid "page.datasets.upload.source.newsarch_magz"
-msgstr "የጋዜጣዎች እና መጽሔቶች አርኪቭ። ከ<q>newsarch_magz</q> metadata ጋር ይዛመዳል በ<a %(a1)s><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
+msgstr "የጋዜጣዎች እና መጽሔቶች አርኪቭ። ከ<q>newsarch_magz</q> metadata ጋር ይዛመዳል በ<a {a1}><q>ሌሎች የmetadata እንቅስቃሴዎች</q></a>።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
-msgstr "የ<a %(a1)s>Philosophy Documentation Center</a> እንቅስቃሴ።"
+msgstr "የ<a {a1}>Philosophy Documentation Center</a> እንቅስቃሴ።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.polish"
@@ -5998,15 +5999,15 @@ msgstr "በተዋዋለ “o” የተሰበሰበ ስብስብ የፖላንድ 
 
 #, fuzzy
 msgid "page.datasets.upload.source.shuge"
-msgstr "በተዋዋለ “cgiym” እና “woz9ts” የተሰበሰቡ የ<a %(a_href)s>shuge.org</a> የተዋሃዱ ስብስቦች።"
+msgstr "በተዋዋለ “cgiym” እና “woz9ts” የተሰበሰቡ የ<a {a_href}>shuge.org</a> የተዋሃዱ ስብስቦች።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr "ከ<a %(a_href1)s>Shukui.net</a> የተሰበሰበ መረጃ፣ ፋይሎችን በማከፋፈል እና በመመስጠር ልዩ ዘዴ <a %(a_href2)s>ያለው</a> የቻይንኛ ጥላ ቤተመጻሕፍት። ሕጋዊ ጉዳዮችን ለማስወገድ ተለይቶ እንዲቆይ ቢያደርጉትም የመፍታት ጣቢያው <a %(a_href3)s>jyjl.org</a> በተመሳሳይ ሰው እንደሚተዳደር እንገምታለን። የእነርሱን “ሁለተኛ ቤተመጻሕፍት” (CDL, Chinese Digital Library, 中国数字图书馆, በቻይና ብሔራዊ ቤተመጻሕፍት የተገነባ) ማግኘት ቻልን። “ዋና ቤተመጻሕፍቱ” ግን እስካሁን አልተሰራም፣ ቢሆንም ከእኛ ያለው “DuXiu” ስብስብ ጋር ከፍ ያለ ተደራሽነት እንዳለው ይመስላል።<br> <br>በጎ ፈቃደኛ “bpb9v” እንዲህ ይላል፦ “የዚህ ቤተመጻሕፍት ሙሉ ስም ፈጽሞ አልጠቀሱም፣ ‘中数’ ብቻ ነበር የሚሉት። እኔ እንደማስበው ይህ ‘中国数字图书馆(Chinese Digital Library, CDL)’ን ያመለክታል። ይህ ቤተመጻሕፍት የብሔራዊ ቤተመጻሕፍት የሆነ ኩባንያ የገነባው ነው። አንዳንድ ጊዜ ‘中数书屋(CDL Book Room)’ ተብሎም ይጠራል።”<br> <br>ተጨማሪ ኮድ በእኛ <a %(a_href4)s>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኝ ይችላል። በ<a %(a1)s><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>shukui</q> metadata ጋር ይዛመዳል።"
+msgstr "ከ<a {a_href1}>Shukui.net</a> የተሰበሰበ መረጃ፣ ፋይሎችን በማከፋፈል እና በመመስጠር ልዩ ዘዴ <a {a_href2}>ያለው</a> የቻይንኛ ጥላ ቤተመጻሕፍት። ሕጋዊ ጉዳዮችን ለማስወገድ ተለይቶ እንዲቆይ ቢያደርጉትም የመፍታት ጣቢያው <a {a_href3}>jyjl.org</a> በተመሳሳይ ሰው እንደሚተዳደር እንገምታለን። የእነርሱን “ሁለተኛ ቤተመጻሕፍት” (CDL, Chinese Digital Library, 中国数字图书馆, በቻይና ብሔራዊ ቤተመጻሕፍት የተገነባ) ማግኘት ቻልን። “ዋና ቤተመጻሕፍቱ” ግን እስካሁን አልተሰራም፣ ቢሆንም ከእኛ ያለው “DuXiu” ስብስብ ጋር ከፍ ያለ ተደራሽነት እንዳለው ይመስላል።<br> <br>በጎ ፈቃደኛ “bpb9v” እንዲህ ይላል፦ “የዚህ ቤተመጻሕፍት ሙሉ ስም ፈጽሞ አልጠቀሱም፣ ‘中数’ ብቻ ነበር የሚሉት። እኔ እንደማስበው ይህ ‘中国数字图书馆(Chinese Digital Library, CDL)’ን ያመለክታል። ይህ ቤተመጻሕፍት የብሔራዊ ቤተመጻሕፍት የሆነ ኩባንያ የገነባው ነው። አንዳንድ ጊዜ ‘中数书屋(CDL Book Room)’ ተብሎም ይጠራል።”<br> <br>ተጨማሪ ኮድ በእኛ <a {a_href4}>chinese_2025_10_original_metadata.tar.zst</a> ማህደር ውስጥ ሊገኝ ይችላል። በ<a {a1}><q>ሌሎች የmetadata ስብስቦች</q></a> ውስጥ ካለው <q>shukui</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.trantor"
-msgstr "<a %(a_href)s>“የትራንቶር ኢምፔሪያል ቤተ-መጻሕፍት”</a> (ከሃሳዊ ቤተ-መጻሕፍት ተገነዘበ)፣ በ2022 በተዋዋለ “t” የተሰርቷል።"
+msgstr "<a {a_href}>“የትራንቶር ኢምፔሪያል ቤተ-መጻሕፍት”</a> (ከሃሳዊ ቤተ-መጻሕፍት ተገነዘበ)፣ በ2022 በተዋዋለ “t” የተሰርቷል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.turkish_pdfs"
@@ -6014,15 +6015,15 @@ msgstr "<span></span>"
 
 #, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
-msgstr "የጥላ ቤተ‑መጽሐፍት መረጃ መሰብሰብ <a %(a_href1)s>“台湾图书馆馆藏书籍（2T）”</a>፣ በበጎ ፈቃደኛ “woz9ts”። ከእነዚህ ይፋዊ ድረ‑ጣቢያዎች <a %(a_href2)s>[1]</a> <a %(a_href3)s>[2]</a> እንደመጣ ይመስላል። ከ <a %(a_href4)s>台湾特藏预览.zip</a> እና <a %(a_href5)s>【新】台湾特藏目录.xlsx</a> ያሉ ፋይሎች metadata አቀናብረን አንድ ላይ አድርገናል። ፋይሎቹን <a %(a_href6)s>ወደ PDF ቀይረናል</a> ነገር ግን <a %(a_href7)s>ዋናዎቹ .zip ፋይሎች</a> እንዲሁም አስቀምጠናል (አንዳንዶቹ በትክክል አልተቀየሩም ስለዚህ)። ይህ በ <a %(a1)s><q>ሌሎች metadata መሰብሰቦች</q></a> ውስጥ ካለው <q>twlibrary</q> metadata ጋር ይዛመዳል።"
+msgstr "የጥላ ቤተ‑መጽሐፍት መረጃ መሰብሰብ <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>፣ በበጎ ፈቃደኛ “woz9ts”። ከእነዚህ ይፋዊ ድረ‑ጣቢያዎች <a {a_href2}>[1]</a> <a {a_href3}>[2]</a> እንደመጣ ይመስላል። ከ <a {a_href4}>台湾特藏预览.zip</a> እና <a {a_href5}>【新】台湾特藏目录.xlsx</a> ያሉ ፋይሎች metadata አቀናብረን አንድ ላይ አድርገናል። ፋይሎቹን <a {a_href6}>ወደ PDF ቀይረናል</a> ነገር ግን <a {a_href7}>ዋናዎቹ .zip ፋይሎች</a> እንዲሁም አስቀምጠናል (አንዳንዶቹ በትክክል አልተቀየሩም ስለዚህ)። ይህ በ <a {a1}><q>ሌሎች metadata መሰብሰቦች</q></a> ውስጥ ካለው <q>twlibrary</q> metadata ጋር ይዛመዳል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr "ሌላ እንዲሁ አንድ <q>የዓለም ሙሉ ቤተ‑መጽሐፍት</q>። ዋናው ቤተ‑መጽሐፍት ቪዲዮዎችና ሙዚቃ ደግሞ ይዟል፣ እና እንደ ታሪካዊ አስገራሚ ነገር ሙሉ በሙሉ በ <a %(a_href1)s>torrent</a> ውስጥ ተጠብቆ ተቀምጧል።"
+msgstr "ሌላ እንዲሁ አንድ <q>የዓለም ሙሉ ቤተ‑መጽሐፍት</q>። ዋናው ቤተ‑መጽሐፍት ቪዲዮዎችና ሙዚቃ ደግሞ ይዟል፣ እና እንደ ታሪካዊ አስገራሚ ነገር ሙሉ በሙሉ በ <a {a_href1}>torrent</a> ውስጥ ተጠብቆ ተቀምጧል።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
-msgstr "ከበጎ ፈቃደኛ <q>woz9ts</q> የመጡ ንዑስ‑ንዑስ ስብስቦች (እንደ ማውጫዎች የተወከሉ): <a %(a_program_think)s>program-think</a>፣ <a %(a_haodoo)s>haodoo</a> (ተጨማሪ metadata እና ኮድ: <a %(a_href1)s>[1]</a> <a %(a_href2)s>[2]</a> <a %(a_href3)s>[3]</a>)፣ <a %(a_skqs)s>skqs</a> (በ <a %(a_sikuquanshu)s>Dizhi(迪志)</a> በታይዋን፤ በሁለት ቦታዎች: <a %(a_href4)s>[1]</a> <a %(a_href5)s>[2]</a>)፣ mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>ይህ ድረ‑ጣቢያ በዋናነት ከፍተኛ ጥራት ያላቸውን የኢ‑መጽሐፍት ፋይሎች ለመካፈል ተተኪ ነበር፣ ከእነሱም አንዳንዶቹ በባለቤቱ ራሱ ተዘጋጅተው (typeset) ነበሩ። ባለቤቱ በ <a %(a_arrested)s>2019 ተያዘ</a>፣ እና ሌላ ሰው ያካፈላቸውን ፋይሎች ስብስብ አድርጎ አከማቸ።</q>)።"
+msgstr "ከበጎ ፈቃደኛ <q>woz9ts</q> የመጡ ንዑስ‑ንዑስ ስብስቦች (እንደ ማውጫዎች የተወከሉ): <a {a_program_think}>program-think</a>፣ <a {a_haodoo}>haodoo</a> (ተጨማሪ metadata እና ኮድ: <a {a_href1}>[1]</a> <a {a_href2}>[2]</a> <a {a_href3}>[3]</a>)፣ <a {a_skqs}>skqs</a> (በ <a {a_sikuquanshu}>Dizhi(迪志)</a> በታይዋን፤ በሁለት ቦታዎች: <a {a_href4}>[1]</a> <a {a_href5}>[2]</a>)፣ mebook (mebook.cc, 我的小书屋, my little bookroom — woz9ts: <q>ይህ ድረ‑ጣቢያ በዋናነት ከፍተኛ ጥራት ያላቸውን የኢ‑መጽሐፍት ፋይሎች ለመካፈል ተተኪ ነበር፣ ከእነሱም አንዳንዶቹ በባለቤቱ ራሱ ተዘጋጅተው (typeset) ነበሩ። ባለቤቱ በ <a {a_arrested}>2019 ተያዘ</a>፣ እና ሌላ ሰው ያካፈላቸውን ፋይሎች ስብስብ አድርጎ አከማቸ።</q>)።"
 
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
@@ -6038,7 +6039,7 @@ msgstr "Z-Library እንቅስቃሴ"
 
 #, fuzzy
 msgid "page.datasets.zlib.description.intro"
-msgstr "Z-Library በ<a %(a_href)s>Library Genesis</a> ማህበረሰብ ውስጥ ሥርዓት አለ፣ እና በመጀመሪያ ከእነሱ ዳታ ጋር ተጀምሯል። ከዚያ ጊዜ ጀምሮ በብዙ ደረጃ ተማርኮ እና በብዙ ዘመናዊ በሆነ ቅርፀት የተሻሻለ ነው። ስለዚህ በገንዘብ የሚያስቀምጡ ለመሻሻል እና አዲስ መጻሕፍት ለማቅረብ ብዙ ማስተላለፍ ይችላሉ። በLibrary Genesis ተጨማሪ ትልቅ ስብስብ አከማቹ።"
+msgstr "Z-Library በ<a {a_href}>Library Genesis</a> ማህበረሰብ ውስጥ ሥርዓት አለ፣ እና በመጀመሪያ ከእነሱ ዳታ ጋር ተጀምሯል። ከዚያ ጊዜ ጀምሮ በብዙ ደረጃ ተማርኮ እና በብዙ ዘመናዊ በሆነ ቅርፀት የተሻሻለ ነው። ስለዚህ በገንዘብ የሚያስቀምጡ ለመሻሻል እና አዲስ መጻሕፍት ለማቅረብ ብዙ ማስተላለፍ ይችላሉ። በLibrary Genesis ተጨማሪ ትልቅ ስብስብ አከማቹ።"
 
 #, fuzzy
 msgid "page.datasets.zlib.description.allegations.title"
@@ -6054,15 +6055,15 @@ msgstr "ስብስቡ ከሶስት ክፍሎች ይገኛል። ለመጀመሪ�
 
 #, fuzzy
 msgid "page.datasets.zlib.description.three_parts.first"
-msgstr "%(title)s: የመጀመሪያ ማቀላጠፊያ። ይህ በዚያን ጊዜ የተጠራው የ“ወንበዴ ቤተ-መጻሕፍት መስተዋት” (“pilimi”) የመጀመሪያ ማቀላጠፊያ ነበር።"
+msgstr "{title}: የመጀመሪያ ማቀላጠፊያ። ይህ በዚያን ጊዜ የተጠራው የ“ወንበዴ ቤተ-መጻሕፍት መስተዋት” (“pilimi”) የመጀመሪያ ማቀላጠፊያ ነበር።"
 
 #, fuzzy
 msgid "page.datasets.zlib.description.three_parts.second"
-msgstr "%(title)s: ሁለተኛ ማቀላጠፊያ፣ ይህ ጊዜ ሁሉንም ፋይሎች በ.tar ፋይሎች ውስጥ ተጠቅልላል።"
+msgstr "{title}: ሁለተኛ ማቀላጠፊያ፣ ይህ ጊዜ ሁሉንም ፋይሎች በ.tar ፋይሎች ውስጥ ተጠቅልላል።"
 
 #, fuzzy
 msgid "page.datasets.zlib.description.three_parts.third_and_incremental"
-msgstr "%(title)s: አዲስ የተጨመሩ ማቀላጠፊያዎች፣ በ<a %(a_href)s>የአና አርካይቭ መያዣዎች (AAC) ቅርፀት</a> የተጠቀሱ፣ አሁን ከZ-Library ቡድን ጋር በመተባበር ተለቀቁ።"
+msgstr "{title}: አዲስ የተጨመሩ ማቀላጠፊያዎች፣ በ<a {a_href}>የአና አርካይቭ መያዣዎች (AAC) ቅርፀት</a> የተጠቀሱ፣ አሁን ከZ-Library ቡድን ጋር በመተባበር ተለቀቁ።"
 
 #, fuzzy
 msgid "page.datasets.zlib.aa_torrents"
@@ -6098,7 +6099,7 @@ msgstr "Zlib ማቀላጠፊያዎች (የመጀመሪያ መግለጫ ገጾች
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release1.title"
-msgstr "ማቀላጠፊያ 1 (%(date)s)"
+msgstr "ማቀላጠፊያ 1 ({date})"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release1.description1"
@@ -6126,7 +6127,7 @@ msgstr "ይህ የመጀመሪያው ማቀናበር አሁን በሙሉ ይገ�
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.title"
-msgstr "ማቀናበር 2 (%(date)s)"
+msgstr "ማቀናበር 2 ({date})"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.description1"
@@ -6138,15 +6139,15 @@ msgstr "መረጃው እንደ መጀመሪያው ማቀናበር ተመሳሳ�
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.field.in_libgen"
-msgstr "%(key)s: ይህ ፋይል አሁን በLibrary Genesis ውስጥ እንደሚገኝ ነው፣ በማይገኝ ወይም በሚገኝ ስብስብ (በmd5 ተመሳሳይ)።"
+msgstr "{key}: ይህ ፋይል አሁን በLibrary Genesis ውስጥ እንደሚገኝ ነው፣ በማይገኝ ወይም በሚገኝ ስብስብ (በmd5 ተመሳሳይ)።"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.field.pilimi_torrent"
-msgstr "%(key)s: ይህ ፋይል በማንኛው ቶረንት ውስጥ ነው።"
+msgstr "{key}: ይህ ፋይል በማንኛው ቶረንት ውስጥ ነው።"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.field.unavailable"
-msgstr "%(key)s: መጽሐፉን ማውረድ ስንችል ላልነበረን ጊዜ ይቀመጣል።"
+msgstr "{key}: መጽሐፉን ማውረድ ስንችል ላልነበረን ጊዜ ይቀመጣል።"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.description3"
@@ -6162,19 +6163,19 @@ msgstr "የመረጃ ፋይሎች እንደ ቀደመው ጊዜ ተመሳሳይ 
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.description5.update1"
-msgstr "<strong>አዘምን %(date)s:</strong> ብዙ ከቶረንቶቻችን በጣም ትልቅ እንደሆኑ አድርገናል፣ የቶረንት ደንበኞች ለመታገል እንደሚቸገሩ። እነሱን አስወግደናል እና አዲስ ቶረንቶችን አስቀምጠናል።"
+msgstr "<strong>አዘምን {date}:</strong> ብዙ ከቶረንቶቻችን በጣም ትልቅ እንደሆኑ አድርገናል፣ የቶረንት ደንበኞች ለመታገል እንደሚቸገሩ። እነሱን አስወግደናል እና አዲስ ቶረንቶችን አስቀምጠናል።"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.description5.update2"
-msgstr "<strong>አዘምን %(date)s:</strong> እንደገና ብዙ ፋይሎች ነበሩ፣ ስለዚህ በtar ፋይሎች ውስጥ አንስተና አዲስ ቶረንቶች እንደገና አስለቀቅን።"
+msgstr "<strong>አዘምን {date}:</strong> እንደገና ብዙ ፋይሎች ነበሩ፣ ስለዚህ በtar ፋይሎች ውስጥ አንስተና አዲስ ቶረንቶች እንደገና አስለቀቅን።"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.addendum.title"
-msgstr "ማቀናበር 2 አንደኛ (%(date)s)"
+msgstr "ማቀናበር 2 አንደኛ ({date})"
 
 #, fuzzy
 msgid "page.datasets.zlib.historical.release2.addendum.description1"
-msgstr "ይህ አንድ ብቸኛ ተጨማሪ የቶረንት ፋይል ነው። አዲስ መረጃ አይዞ ነበርም፣ ነገር ግን ማረጋገጥ የሚያስፈልገው አንዳንድ መረጃ አለበት። ይህ በተለይ በtar ፋይሎች ላይ ለመጠቀም የSQLite መሳሪያዎችን ይዟል፣ ከ<a %(a_href)s>ratarmount</a> ጋር ለመጠቀም።"
+msgstr "ይህ አንድ ብቸኛ ተጨማሪ የቶረንት ፋይል ነው። አዲስ መረጃ አይዞ ነበርም፣ ነገር ግን ማረጋገጥ የሚያስፈልገው አንዳንድ መረጃ አለበት። ይህ በተለይ በtar ፋይሎች ላይ ለመጠቀም የSQLite መሳሪያዎችን ይዟል፣ ከ<a {a_href}>ratarmount</a> ጋር ለመጠቀም።"
 
 #, fuzzy
 msgid "page.faq.title"
@@ -6186,7 +6187,7 @@ msgstr "አና አርካይቭ ምንድን ነው?"
 
 #, fuzzy
 msgid "page.home.intro.text1"
-msgstr "<span %(span_anna)s>አና አርካይቭ</span> ሁለት አላማዎች ያሉት ያለ ትርፍ ፕሮጀክት ነው፦"
+msgstr "<span {span_anna}>አና አርካይቭ</span> ሁለት አላማዎች ያሉት ያለ ትርፍ ፕሮጀክት ነው፦"
 
 #, fuzzy
 msgid "page.home.intro.text2"
@@ -6194,7 +6195,7 @@ msgstr "<li><strong>ጥበቃ:</strong> የሰው ልጆች ሁሉንም እው�
 
 #, fuzzy
 msgid "page.home.intro.open_source"
-msgstr "ሁሉም <a %(a_code)s>ኮድ</a> እና <a %(a_datasets)s>ዳታ</a> በሙሉ ክፍት ምንጭ ናቸው።"
+msgstr "ሁሉም <a {a_code}>ኮድ</a> እና <a {a_datasets}>ዳታ</a> በሙሉ ክፍት ምንጭ ናቸው።"
 
 #, fuzzy
 msgid "page.home.preservation.header"
@@ -6218,11 +6219,11 @@ msgstr "መዳረሻ"
 
 #, fuzzy
 msgid "page.home.access.text"
-msgstr "እኛ ከጓደኞቻችን ጋር በመስራት ማንኛውም ሰው እንዲገኝ እና በነፃ እንዲጠቀም እንደሚያደርግ እንደምናምን እናምናለን። ሁሉም ሰው የሰው ልጆች በአንድነት እውቀት መጠቀም መብት እንዳለው እናምናለን። እና <a %(a_search)s>የጸሃፊዎችን መብት ሳናጎድም</a>።"
+msgstr "እኛ ከጓደኞቻችን ጋር በመስራት ማንኛውም ሰው እንዲገኝ እና በነፃ እንዲጠቀም እንደሚያደርግ እንደምናምን እናምናለን። ሁሉም ሰው የሰው ልጆች በአንድነት እውቀት መጠቀም መብት እንዳለው እናምናለን። እና <a {a_search}>የጸሃፊዎችን መብት ሳናጎድም</a>።"
 
 #, fuzzy
 msgid "page.home.access.label"
-msgstr "ባለፈው 30 ቀናት ውስጥ በየሰዓቱ የተወሰዱ ነገሮች። የየሰዓቱ አማካይ: %(hourly)s። የየቀኑ አማካይ: %(daily)s።"
+msgstr "ባለፈው 30 ቀናት ውስጥ በየሰዓቱ የተወሰዱ ነገሮች። የየሰዓቱ አማካይ: {hourly}። የየቀኑ አማካይ: {daily}።"
 
 #, fuzzy
 msgid "page.about.text2"
@@ -6230,7 +6231,7 @@ msgstr "በነፃ የመረጃ እንቅስቃሴ እና የእውቀትና ባ�
 
 #, fuzzy
 msgid "page.about.text3"
-msgstr "እንደምንሄድ ለማወቅ አናን በ <a href=\"https://www.reddit.com/r/Annas_Archive/\">Reddit</a> ወይም <a href=\"https://t.me/annasarchiveorg\">Telegram</a> ይከተሉ። ለጥያቄና አስተያየት አናን በ %(email)s ያነጋግሩ።"
+msgstr "እንደምንሄድ ለማወቅ አናን በ <a href=\"https://www.reddit.com/r/Annas_Archive/\">Reddit</a> ወይም <a href=\"https://t.me/annasarchiveorg\">Telegram</a> ይከተሉ። ለጥያቄና አስተያየት አናን በ {email} ያነጋግሩ።"
 
 #, fuzzy
 msgid "page.faq.help.title"
@@ -6242,11 +6243,11 @@ msgstr "<li>1. በ <a href=\"https://www.reddit.com/r/Annas_Archive/\">Reddit</a
 
 #, fuzzy
 msgid "page.volunteering.section.light.matrix"
-msgstr "አሁን በ%(matrix)s የተዛመደ የማትሪክስ ቻናል አለን።"
+msgstr "አሁን በ{matrix} የተዛመደ የማትሪክስ ቻናል አለን።"
 
 #, fuzzy
 msgid "page.about.help.text6"
-msgstr "6. የደህንነት ምርምር ባለሙያ ከሆኑ ሁለቱም ለመጥበቅና ለመጥቃት እንደምንተጋለን እንደምናምን ይህንን ይምረሱ። የደህንነት ገጻችንን <a %(a_security)s>ይመልከቱ</a>።"
+msgstr "6. የደህንነት ምርምር ባለሙያ ከሆኑ ሁለቱም ለመጥበቅና ለመጥቃት እንደምንተጋለን እንደምናምን ይህንን ይምረሱ። የደህንነት ገጻችንን <a {a_security}>ይመልከቱ</a>።"
 
 #, fuzzy
 msgid "page.about.help.text7"
@@ -6258,7 +6259,7 @@ msgstr "8. ተጨማሪ የሰርቨር አቅም ሁሌም እንደምንፈ�
 
 #, fuzzy
 msgid "page.about.help.text9"
-msgstr "9. በዚህ ድህረ ገጽ ላይ የፋይል ችግሮችን በማመልከት፣ አስተያየት በመስጠት እና ዝርዝሮችን በመፍጠር ማገዝ ይችላሉ። ተጨማሪ መጽሐፍት <a %(a_upload)s>በመስቀል</a> ወይም የቀድሞ መጽሐፍት ችግሮችን ወይም ቅርጸትን በማስተካከል ማገዝ ይችላሉ።"
+msgstr "9. በዚህ ድህረ ገጽ ላይ የፋይል ችግሮችን በማመልከት፣ አስተያየት በመስጠት እና ዝርዝሮችን በመፍጠር ማገዝ ይችላሉ። ተጨማሪ መጽሐፍት <a {a_upload}>በመስቀል</a> ወይም የቀድሞ መጽሐፍት ችግሮችን ወይም ቅርጸትን በማስተካከል ማገዝ ይችላሉ።"
 
 #, fuzzy
 msgid "page.about.help.text10"
@@ -6270,11 +6271,11 @@ msgstr "11. ትንሽ እና የሚገባ ማስታወቂያ ለማስቀመጥ 
 
 #, fuzzy
 msgid "page.faq.help.mirrors"
-msgstr "ሰዎች <a %(a_mirrors)s>መስቀል</a> እንደሚችሉ እና እኛ በገንዘብ እንደምንደግፍ እናምናለን።"
+msgstr "ሰዎች <a {a_mirrors}>መስቀል</a> እንደሚችሉ እና እኛ በገንዘብ እንደምንደግፍ እናምናለን።"
 
 #, fuzzy
 msgid "page.about.help.volunteer"
-msgstr "በተጨማሪ መረጃ ለማግኘት ላይ ያለውን <a %(a_volunteering)s>የበጎ ፈቃደኞች እና ሽልማቶች</a> ገጽ ይመልከቱ።"
+msgstr "በተጨማሪ መረጃ ለማግኘት ላይ ያለውን <a {a_volunteering}>የበጎ ፈቃደኞች እና ሽልማቶች</a> ገጽ ይመልከቱ።"
 
 #, fuzzy
 msgid "page.faq.slow.title"
@@ -6290,7 +6291,7 @@ msgstr "ይህ ለዚህ ምክንያት ነው ከጓደኞቻችን ጋር ሁ
 
 #, fuzzy
 msgid "page.faq.slow.text3"
-msgstr "እንዲሁም ለዝግ አውርዶቻችን <a %(a_verification)s>የአሳሽ ማረጋገጫ</a> አለን፣ ሌላ በሆነ ጊዜ ቦቶች እና አስቀያሚዎች ይጠቀሙባቸዋል፣ ለሕጋዊ ተጠቃሚዎች እንኳ እንዲቀር ያደርጋሉ።"
+msgstr "እንዲሁም ለዝግ አውርዶቻችን <a {a_verification}>የአሳሽ ማረጋገጫ</a> አለን፣ ሌላ በሆነ ጊዜ ቦቶች እና አስቀያሚዎች ይጠቀሙባቸዋል፣ ለሕጋዊ ተጠቃሚዎች እንኳ እንዲቀር ያደርጋሉ።"
 
 #, fuzzy
 msgid "page.faq.slow.text4"
@@ -6306,31 +6307,31 @@ msgstr "የስጦታ ጥያቄዎች እና መልሶች"
 
 #, fuzzy
 msgid "page.donate.faq.renew"
-msgstr "<div %(div_question)s>አባልነቶች ራስተሳሰብ ያደርጋሉ?</div> አባልነቶች <strong>አይደለም</strong> ራስተሳሰብ ያደርጋሉ። ለምንም ጊዜ ወይም አጭር ጊዜ መቀላቀል ይችላሉ።"
+msgstr "<div {div_question}>አባልነቶች ራስተሳሰብ ያደርጋሉ?</div> አባልነቶች <strong>አይደለም</strong> ራስተሳሰብ ያደርጋሉ። ለምንም ጊዜ ወይም አጭር ጊዜ መቀላቀል ይችላሉ።"
 
 #, fuzzy
 msgid "page.donate.faq.membership"
-msgstr "<div %(div_question)s>እቅፍ አቀድም ወይም በርካታ እቅፎች እንደምገኝ እችላለሁ?</div>"
+msgstr "<div {div_question}>እቅፍ አቀድም ወይም በርካታ እቅፎች እንደምገኝ እችላለሁ?</div>"
 
 #, fuzzy
 msgid "page.donate.faq.text_other_payment1"
-msgstr "<div %(div_question)s>ሌላ የክፍያ ዘዴ አላችሁ?</div> በአሁኑ ጊዜ አይደለም። ብዙ ሰዎች እንደዚህ ያለ አርካይቭ እንዳይኖር ይፈልጋሉ፣ ስለዚህ በጥንቃቄ መምራት አለብን። ሌላ (የተመጣጠነ) የክፍያ ዘዴ በደህና ማቋቋም ቢችሉ እባኮትን በ %(email)s ያግኙን።"
+msgstr "<div {div_question}>ሌላ የክፍያ ዘዴ አላችሁ?</div> በአሁኑ ጊዜ አይደለም። ብዙ ሰዎች እንደዚህ ያለ አርካይቭ እንዳይኖር ይፈልጋሉ፣ ስለዚህ በጥንቃቄ መምራት አለብን። ሌላ (የተመጣጠነ) የክፍያ ዘዴ በደህና ማቋቋም ቢችሉ እባኮትን በ {email} ያግኙን።"
 
 #, fuzzy
 msgid "page.donate.faq.ranges"
-msgstr "<div %(div_question)s>የወር ክልል ምን ማለት ነው?</div> ከወር በላይ የሚቆይ ጊዜ በመምረጥ ያሉ ቅናሾችን በመተግበር ወደ ክልል ዝቅተኛ ክፍል መድረስ ይችላሉ።"
+msgstr "<div {div_question}>የወር ክልል ምን ማለት ነው?</div> ከወር በላይ የሚቆይ ጊዜ በመምረጥ ያሉ ቅናሾችን በመተግበር ወደ ክልል ዝቅተኛ ክፍል መድረስ ይችላሉ።"
 
 #, fuzzy
 msgid "page.donate.faq.spend"
-msgstr "<div %(div_question)s>ስጦታዎችን በምን ላይ ትበያላችሁ?</div> 100%% ዓለም እውቀትና ባህል ለማስቀመጥ እና ለማዳረስ ይሄዳል። በአሁኑ ጊዜ በአብዛኛው በሰርቨሮች፣ ቆሻሻ እና የተለዋዋጭ መስመር ላይ እንዳለ እንገንዛለን። ለማንኛውም የቡድን አባል ገንዘብ አይሄድም።"
+msgstr "<div {div_question}>ስጦታዎችን በምን ላይ ትበያላችሁ?</div> 100% ዓለም እውቀትና ባህል ለማስቀመጥ እና ለማዳረስ ይሄዳል። በአሁኑ ጊዜ በአብዛኛው በሰርቨሮች፣ ቆሻሻ እና የተለዋዋጭ መስመር ላይ እንዳለ እንገንዛለን። ለማንኛውም የቡድን አባል ገንዘብ አይሄድም።"
 
 #, fuzzy
 msgid "page.donate.faq.text_large_donation"
-msgstr "<div %(div_question)s>ትልቅ ስጦታ ማድረግ እችላለሁ?</div> ያ በጣም አስደናቂ ነበር! ከጥቂት ሺህ ዶላር በላይ ለሚሆኑ ስጦታዎች፣ እባኮትን በቀጥታ በ%(email)s ያነጋግሩን።"
+msgstr "<div {div_question}>ትልቅ ስጦታ ማድረግ እችላለሁ?</div> ያ በጣም አስደናቂ ነበር! ከጥቂት ሺህ ዶላር በላይ ለሚሆኑ ስጦታዎች፣ እባኮትን በቀጥታ በ{email} ያነጋግሩን።"
 
 #, fuzzy
 msgid "page.donate.faq.non_member_donation"
-msgstr "<div %(div_question)s>እንደ አባል ሳልሆን መስጠት እችላለሁ?</div> እሺ ነው። በዚህ የሞኔሮ (XMR) አድራሻ: %(address)s ማንኛውንም መጠን ያለውን ስጦታ እንቀበላለን።"
+msgstr "<div {div_question}>እንደ አባል ሳልሆን መስጠት እችላለሁ?</div> እሺ ነው። በዚህ የሞኔሮ (XMR) አድራሻ: {address} ማንኛውንም መጠን ያለውን ስጦታ እንቀበላለን።"
 
 #, fuzzy
 msgid "page.faq.upload.title"
@@ -6338,23 +6339,23 @@ msgstr "አዲስ መፅሃፍት እንዴት እንደምንሰቅል?"
 
 #, fuzzy
 msgid "page.upload.zlib.text1"
-msgstr "በተጨማሪ እንደ አማራጭ ወደ Z-Library <a %(a_upload)s>እዚህ</a> ማስገባት ይችላሉ።"
+msgstr "በተጨማሪ እንደ አማራጭ ወደ Z-Library <a {a_upload}>እዚህ</a> ማስገባት ይችላሉ።"
 
 #, fuzzy
 msgid "page.upload.upload_to_both"
-msgstr "ለትንሽ ሰብሳቢዎች (እስከ 10,000 ፋይሎች) እባኮትን ሁለቱንም %(first)s እና %(second)s ላይ ያስገቡ።"
+msgstr "ለትንሽ ሰብሳቢዎች (እስከ 10,000 ፋይሎች) እባኮትን ሁለቱንም {first} እና {second} ላይ ያስገቡ።"
 
 #, fuzzy
 msgid "page.upload.text1"
-msgstr "በአሁኑ ጊዜ አዲስ መፅሃፍትን ወደ Library Genesis ቅርጾች ማስገባትን እንመክራለን። እነሆ አንድ <a %(a_guide)s>ጠቃሚ መመሪያ</a>። በዚህ ድረ-ገጽ ላይ የምንመዝግበው ሁለቱም ቅርጾች ከዚህ ተመልሰው እንደሚሰቀሉ እንታውቃለን።"
+msgstr "በአሁኑ ጊዜ አዲስ መፅሃፍትን ወደ Library Genesis ቅርጾች ማስገባትን እንመክራለን። እነሆ አንድ <a {a_guide}>ጠቃሚ መመሪያ</a>። በዚህ ድረ-ገጽ ላይ የምንመዝግበው ሁለቱም ቅርጾች ከዚህ ተመልሰው እንደሚሰቀሉ እንታውቃለን።"
 
 #, fuzzy
 msgid "page.upload.libgenli_login_instructions"
-msgstr "ለLibgen.li፣ ከመጀመሪያ በ <a %(a_forum)s >ማህበራቸው</a> ላይ በተጠቃሚ ስም %(username)s እና በይለፍ ቃል %(password)s ይግቡ ከዚያም ወደ <a %(a_upload_page)s >የማስገባት ገጻቸው</a> ይመለሱ።"
+msgstr "ለLibgen.li፣ ከመጀመሪያ በ <a {a_forum} >ማህበራቸው</a> ላይ በተጠቃሚ ስም {username} እና በይለፍ ቃል {password} ይግቡ ከዚያም ወደ <a {a_upload_page} >የማስገባት ገጻቸው</a> ይመለሱ።"
 
 #, fuzzy
 msgid "common.libgen.email"
-msgstr "ኢሜል አድራሻዎ በLibgen መድረኮች ላይ ካልሰራ ፣ <a %(a_mail)s>Proton Mail</a> (ነጻ) መጠቀምን እንመክራለን። እንዲሁም <a %(a_manual)s>በእጅ መጠየቅ</a> በእነርሱ አካውንትዎን እንዲነቃ መጠየቅ ይችላሉ።"
+msgstr "ኢሜል አድራሻዎ በLibgen መድረኮች ላይ ካልሰራ ፣ <a {a_mail}>Proton Mail</a> (ነጻ) መጠቀምን እንመክራለን። እንዲሁም <a {a_manual}>በእጅ መጠየቅ</a> በእነርሱ አካውንትዎን እንዲነቃ መጠየቅ ይችላሉ።"
 
 #, fuzzy
 msgid "page.faq.mhut_upload"
@@ -6362,11 +6363,11 @@ msgstr "ማህበረሰብ ድረ-ገጽ mhut.org አንዳንድ አይፒ ክ�
 
 #, fuzzy
 msgid "page.upload.large.text"
-msgstr "በትልቅ ስብስቦች (ከ10,000 ፋይሎች በላይ) ላይ ለማስተላለፍ በLibgen ወይም Z-Library የማይቀበሉትን እባክዎን በ%(a_email)s ያነጋግሩን።"
+msgstr "በትልቅ ስብስቦች (ከ10,000 ፋይሎች በላይ) ላይ ለማስተላለፍ በLibgen ወይም Z-Library የማይቀበሉትን እባክዎን በ{a_email} ያነጋግሩን።"
 
 #, fuzzy
 msgid "page.upload.zlib.text2"
-msgstr "የትምህርት ጽሁፎችን ለማስገባት እባኮትን (በLibrary Genesis በተጨማሪ) ወደ <a %(a_stc_nexus)s>STC Nexus</a> እንዲሁም ያስገቡ። እነሱ ለአዲስ ጽሁፎች ምርጥ ጥላቻ ቤተ-መፅሃፍት ናቸው። እኛ እስካሁን አንያይቸውም ነበር፣ ነገር ግን አንድ ጊዜ እንያይቸው እንመክራለን። በ<a %(a_telegram)s>Telegram ላይ ያለውን ማስገቢያ ቦት</a> መጠቀም ይችላሉ፣ ወይም በጣም ብዙ ፋይሎች ካሉዎት በዚህ መንገድ ማስገባት ካልቻሉ በጫንቃ መልእክት የተጠቃሚ አድራሻ እንዲገኝ ይችላሉ።"
+msgstr "የትምህርት ጽሁፎችን ለማስገባት እባኮትን (በLibrary Genesis በተጨማሪ) ወደ <a {a_stc_nexus}>STC Nexus</a> እንዲሁም ያስገቡ። እነሱ ለአዲስ ጽሁፎች ምርጥ ጥላቻ ቤተ-መፅሃፍት ናቸው። እኛ እስካሁን አንያይቸውም ነበር፣ ነገር ግን አንድ ጊዜ እንያይቸው እንመክራለን። በ<a {a_telegram}>Telegram ላይ ያለውን ማስገቢያ ቦት</a> መጠቀም ይችላሉ፣ ወይም በጣም ብዙ ፋይሎች ካሉዎት በዚህ መንገድ ማስገባት ካልቻሉ በጫንቃ መልእክት የተጠቃሚ አድራሻ እንዲገኝ ይችላሉ።"
 
 #, fuzzy
 msgid "page.faq.request.title"
@@ -6398,7 +6399,7 @@ msgstr "1984 በጆርጅ ኦርዌል የተጻፈውን አውርዳለሁ፣ 
 
 #, fuzzy
 msgid "page.faq.1984.text"
-msgstr "በጣም አትጨነቁ፣ ከእኛ የተገኙ ድህረገፆች በብዙ ሰዎች ይወርዳሉ፣ እና በጣም አስቸጋሪ ነገር ለመግኘት እጅግ አስቸጋሪ ነው። ሆኖም፣ ለመጠበቅ የተከፈለ ኪሳራ አለመሆኑን ወይም <a %(a_tor)s>Tor</a> (ነጻ) መጠቀምን እንመክራለን።"
+msgstr "በጣም አትጨነቁ፣ ከእኛ የተገኙ ድህረገፆች በብዙ ሰዎች ይወርዳሉ፣ እና በጣም አስቸጋሪ ነገር ለመግኘት እጅግ አስቸጋሪ ነው። ሆኖም፣ ለመጠበቅ የተከፈለ ኪሳራ አለመሆኑን ወይም <a {a_tor}>Tor</a> (ነጻ) መጠቀምን እንመክራለን።"
 
 #, fuzzy
 msgid "page.faq.save_search.title"
@@ -6430,15 +6431,15 @@ msgstr "API አላችሁ?"
 
 #, fuzzy
 msgid "page.faq.api.text1"
-msgstr "እኛ ለአባላት እንደ መነሻ የሚጠቀሙ አንድ የJSON API አለን፣ ለፈጣን አውርድ አድራሻ ማግኘት: <a %(a_fast_download)s>/dyn/api/fast_download.json</a> (መረጃዎች በJSON ውስጥ እንደሚገኙ ይገልጻል)።"
+msgstr "እኛ ለአባላት እንደ መነሻ የሚጠቀሙ አንድ የJSON API አለን፣ ለፈጣን አውርድ አድራሻ ማግኘት: <a {a_fast_download}>/dyn/api/fast_download.json</a> (መረጃዎች በJSON ውስጥ እንደሚገኙ ይገልጻል)።"
 
 #, fuzzy
 msgid "page.faq.api.text2"
-msgstr "ለሌሎች አጠቃቀሞች፣ እንደ ሁሉም ፋይሎቻችን ማስተዋወቅ፣ በተለይ ፍለጋ ማንበብ፣ እና እንዲሁ በተለይ እንደዚህ እንመክራለን <a %(a_generate)s>መፍጠር</a> ወይም <a %(a_download)s>መካከል</a> የElasticSearch እና MariaDB ዳታቤዞችን ያገኙ። የተጣራ ውሂብ በእጅ ሊያስተዋወቁት ይችላሉ <a %(a_explore)s>በJSON ፋይሎች ውስጥ</a>።"
+msgstr "ለሌሎች አጠቃቀሞች፣ እንደ ሁሉም ፋይሎቻችን ማስተዋወቅ፣ በተለይ ፍለጋ ማንበብ፣ እና እንዲሁ በተለይ እንደዚህ እንመክራለን <a {a_generate}>መፍጠር</a> ወይም <a {a_download}>መካከል</a> የElasticSearch እና MariaDB ዳታቤዞችን ያገኙ። የተጣራ ውሂብ በእጅ ሊያስተዋወቁት ይችላሉ <a {a_explore}>በJSON ፋይሎች ውስጥ</a>።"
 
 #, fuzzy
 msgid "page.faq.api.text3"
-msgstr "የተጣራ ቶረንቶች ዝርዝር እንደ <a %(a_torrents)s>JSON</a> ሊወርድ ይችላል።"
+msgstr "የተጣራ ቶረንቶች ዝርዝር እንደ <a {a_torrents}>JSON</a> ሊወርድ ይችላል።"
 
 #, fuzzy
 msgid "page.faq.torrents.title"
@@ -6450,7 +6451,7 @@ msgstr "እፈልጋለሁ ለመዘርጋት ልረዳ፣ ግን በቅርብ �
 
 #, fuzzy
 msgid "page.faq.torrents.a1"
-msgstr "የተፈለጉትን ቶረንቶች ዝርዝር በመፍጠር ውስጥ ያለዎትን የማከማቻ ክልል በመጠቀም <a %(a_list)s>የቶረንት ዝርዝር መፍጠሪያ</a> ይጠቀሙ።"
+msgstr "የተፈለጉትን ቶረንቶች ዝርዝር በመፍጠር ውስጥ ያለዎትን የማከማቻ ክልል በመጠቀም <a {a_list}>የቶረንት ዝርዝር መፍጠሪያ</a> ይጠቀሙ።"
 
 #, fuzzy
 msgid "page.faq.torrents.q2"
@@ -6478,7 +6479,7 @@ msgstr "ብዙ ቶረንቶች ፋይሎቹን በቀጥታ ይይዛሉ፣ ማ�
 
 #, fuzzy
 msgid "page.faq.torrents.a3_long_answer_ideas"
-msgstr "(ለኋለኛው ጉዳይ ግን <a %(a_ideas)s>አንዳንድ ሃሳቦች</a> አለን።)"
+msgstr "(ለኋለኛው ጉዳይ ግን <a {a_ideas}>አንዳንድ ሃሳቦች</a> አለን።)"
 
 #, fuzzy
 msgid "page.faq.torrents.a3_long_answer_contributions"
@@ -6510,7 +6511,7 @@ msgstr "እነዚህ በእርግጥ ፒዲኤፍ እና EPUB ናቸው፣ በ�
 
 #, fuzzy
 msgid "page.faq.torrents.a6.li1"
-msgstr "1. እያንዳንዱ ስብስብ ወይም ማስታወቂያ የራሱ መታወቂያ አለው። ለምሳሌ፣ <a %(a_libgen_nonfic)s>Libgen.rs ቶረንቶች</a> በLibgen.rs ድህረገፅ ላይ የተሰበሰበ መታወቂያ ዳታቤዝ አለው። በተለምዶ እኛ ከእያንዳንዱ ስብስብ የመረጃ ገጽ የተዛመደ መታወቂያ ምንጭ እንገናኝ።"
+msgstr "1. እያንዳንዱ ስብስብ ወይም ማስታወቂያ የራሱ መታወቂያ አለው። ለምሳሌ፣ <a {a_libgen_nonfic}>Libgen.rs ቶረንቶች</a> በLibgen.rs ድህረገፅ ላይ የተሰበሰበ መታወቂያ ዳታቤዝ አለው። በተለምዶ እኛ ከእያንዳንዱ ስብስብ የመረጃ ገጽ የተዛመደ መታወቂያ ምንጭ እንገናኝ።"
 
 #, fuzzy
 msgid "page.faq.torrents.a6.li2"
@@ -6530,7 +6531,7 @@ msgstr "የተጠያቂ መግለጫ ፕሮግራም አላችሁ?"
 
 #, fuzzy
 msgid "page.faq.security.text1"
-msgstr "የእኛን ስርዓቶች ውስጥ የሚኖሩ የጥንቃቄ ችግሮችን ለመፈለግ የደህንነት ጥናት እንከበራለን። እኛ የተጠያቂ መግለጫን በጣም እንገንባለን። እኛን <a %(a_contact)s>እዚህ</a> ያነጋግሩን።"
+msgstr "የእኛን ስርዓቶች ውስጥ የሚኖሩ የጥንቃቄ ችግሮችን ለመፈለግ የደህንነት ጥናት እንከበራለን። እኛ የተጠያቂ መግለጫን በጣም እንገንባለን። እኛን <a {a_contact}>እዚህ</a> ያነጋግሩን።"
 
 #, fuzzy
 msgid "page.faq.security.text2"
@@ -6546,23 +6547,23 @@ msgstr "ስለ አና አርካይቭ ተጨማሪ ምንጮች አሉ?"
 
 #, fuzzy
 msgid "page.faq.resources.annas_blog"
-msgstr "<a %(a_blog)s>የአና ብሎግ</a>፣ <a %(a_reddit_u)s>ሬዲት</a>፣ <a %(a_reddit_r)s>ሰብሬዲት</a> — መደበኛ አዳዲስ መረጃዎች"
+msgstr "<a {a_blog}>የአና ብሎግ</a>፣ <a {a_reddit_u}>ሬዲት</a>፣ <a {a_reddit_r}>ሰብሬዲት</a> — መደበኛ አዳዲስ መረጃዎች"
 
 #, fuzzy
 msgid "page.faq.resources.annas_software"
-msgstr "<a %(a_software)s>የአና ሶፍትዌር</a> — እኛ የእናቀርበው ክፍት ምንጭ ኮድ"
+msgstr "<a {a_software}>የአና ሶፍትዌር</a> — እኛ የእናቀርበው ክፍት ምንጭ ኮድ"
 
 #, fuzzy
 msgid "page.faq.resources.translate"
-msgstr "<a %(a_translate)s>በአና ሶፍትዌር ተርጉም</a> — የእኛ የትርጉም ስርዓት"
+msgstr "<a {a_translate}>በአና ሶፍትዌር ተርጉም</a> — የእኛ የትርጉም ስርዓት"
 
 #, fuzzy
 msgid "page.faq.resources.datasets"
-msgstr "<a %(a_datasets)s>የመረጃ ጥቅሎች</a> — ስለ መረጃው"
+msgstr "<a {a_datasets}>የመረጃ ጥቅሎች</a> — ስለ መረጃው"
 
 #, fuzzy
 msgid "page.faq.resources.wikipedia"
-msgstr "<a %(a_wikipedia)s>ዊኪፔዲያ</a> — ስለ እኛ ተጨማሪ መረጃ (እባኮትን ይህን ገጽ እንዲቀየሩ ወይም ለራሳችሁ ቋንቋ አንድ እንዲፈጥሩ ይረዳን!)"
+msgstr "<a {a_wikipedia}>ዊኪፔዲያ</a> — ስለ እኛ ተጨማሪ መረጃ (እባኮትን ይህን ገጽ እንዲቀየሩ ወይም ለራሳችሁ ቋንቋ አንድ እንዲፈጥሩ ይረዳን!)"
 
 #, fuzzy
 msgid "page.faq.copyright.title"
@@ -6574,7 +6575,7 @@ msgstr "እኛ እዚህ ምንም የቅጂ መብት ያላቸውን ነገሮ
 
 #, fuzzy
 msgid "page.faq.copyright.text2"
-msgstr "እንደምታዩት ላይ አመለካከቶች ካሉዎት በመጀመሪያ የተመለከተውን ድረ-ገጽ ማነጋገር ይመከራል። እኛ በመደበኛ ሁኔታ ለመለወጥ ወደ መረጃ ቋት እንመለሳለን። በእርግጥ የተሳካ የDMCA አመለካከት እንዳለዎት በመረጋገጥ እንደምታስቡ እንደሆነ እባኮትን <a %(a_copyright)s>የDMCA / የቅጂ መብት ጥሰት መጠየቂያ ቅጽ</a> ይሙሉ። እኛ አመለካከቶችዎን በእርግጥ እንደምንቀበል እና በተቻለ ፍጥነት እንመልሳለን።"
+msgstr "እንደምታዩት ላይ አመለካከቶች ካሉዎት በመጀመሪያ የተመለከተውን ድረ-ገጽ ማነጋገር ይመከራል። እኛ በመደበኛ ሁኔታ ለመለወጥ ወደ መረጃ ቋት እንመለሳለን። በእርግጥ የተሳካ የDMCA አመለካከት እንዳለዎት በመረጋገጥ እንደምታስቡ እንደሆነ እባኮትን <a {a_copyright}>የDMCA / የቅጂ መብት ጥሰት መጠየቂያ ቅጽ</a> ይሙሉ። እኛ አመለካከቶችዎን በእርግጥ እንደምንቀበል እና በተቻለ ፍጥነት እንመልሳለን።"
 
 #, fuzzy
 msgid "page.faq.hate.title"
@@ -6590,7 +6591,7 @@ msgstr "የመስመር ላይ እንቅስቃሴ አሳይ አለዎት?"
 
 #, fuzzy
 msgid "page.faq.uptime.text1"
-msgstr "እባኮትን <a %(a_href)s>ይህን በጣም ጥሩ ፕሮጀክት</a> ይመልከቱ።"
+msgstr "እባኮትን <a {a_href}>ይህን በጣም ጥሩ ፕሮጀክት</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.faq.physical.title"
@@ -6598,7 +6599,7 @@ msgstr "መጽሐፍት ወይም ሌላ የአካል እቃዎችን እንዴ�
 
 #, fuzzy
 msgid "page.faq.physical.text1"
-msgstr "እባኮትን ወደ <a %(a_archive)s>ኢንተርኔት አርካይቭ</a> ይላኩአቸው። በትክክል ያስቀምጣቸዋል።"
+msgstr "እባኮትን ወደ <a {a_archive}>ኢንተርኔት አርካይቭ</a> ይላኩአቸው። በትክክል ያስቀምጣቸዋል።"
 
 #, fuzzy
 msgid "page.faq.anna.title"
@@ -6650,7 +6651,7 @@ msgstr "ቤታ"
 
 #, fuzzy
 msgid "page.home.scidb.scihub_paused"
-msgstr "Sci-Hub አዲስ ጽሁፎችን መስቀል እንደተወቀሰ አሳውቀናል። <a %(a_paused)s>paused</a>"
+msgstr "Sci-Hub አዲስ ጽሁፎችን መስቀል እንደተወቀሰ አሳውቀናል። <a {a_paused}>paused</a>"
 
 #, fuzzy
 msgid "page.home.scidb.continuation"
@@ -6670,7 +6671,7 @@ msgstr "ክፍት"
 
 #, fuzzy
 msgid "page.home.scidb.browser_verification"
-msgstr "እርስዎ <a %(a_member)s>አባል</a> ከሆኑ የአሳሽ ማረጋገጫ አያስፈልግም።"
+msgstr "እርስዎ <a {a_member}>አባል</a> ከሆኑ የአሳሽ ማረጋገጫ አያስፈልግም።"
 
 #, fuzzy
 msgid "page.home.archive.header"
@@ -6678,23 +6679,23 @@ msgstr "ረጅም ጊዜ ቤተ-መዛግብት"
 
 #, fuzzy
 msgid "page.home.archive.body"
-msgstr "በAnna’s Archive የተጠቀሱት የመረጃ ስብስቦች ፈጣሪ ናቸው፣ በቶረንቶች በመጠቀም በብዛት ማዳበር ይቻላል። <a %(a_datasets)s>ተጨማሪ ያንብቡ…</a>"
+msgstr "በAnna’s Archive የተጠቀሱት የመረጃ ስብስቦች ፈጣሪ ናቸው፣ በቶረንቶች በመጠቀም በብዛት ማዳበር ይቻላል። <a {a_datasets}>ተጨማሪ ያንብቡ…</a>"
 
 #, fuzzy
 msgid "page.home.torrents.body"
-msgstr "ቶረንቶችን በመዘር በጣም ልታግዙን ትችላላችሁ። <a %(a_torrents)s>ተጨማሪ ያንብቡ…</a>"
+msgstr "ቶረንቶችን በመዘር በጣም ልታግዙን ትችላላችሁ። <a {a_torrents}>ተጨማሪ ያንብቡ…</a>"
 
 #, fuzzy
 msgid "page.home.torrents.legend_less"
-msgstr "<%(count)s ዘራጋቾች"
+msgstr "<{count} ዘራጋቾች"
 
 #, fuzzy
 msgid "page.home.torrents.legend_range"
-msgstr "%(count_min)s–%(count_max)s ዘራጋቾች"
+msgstr "{count_min}–{count_max} ዘራጋቾች"
 
 #, fuzzy
 msgid "page.home.torrents.legend_greater"
-msgstr ">%(count)s ዘራጋቾች"
+msgstr ">{count} ዘራጋቾች"
 
 #, fuzzy
 msgid "page.home.llm.header"
@@ -6702,7 +6703,7 @@ msgstr "LLM ስልጠና መረጃ"
 
 #, fuzzy
 msgid "page.home.llm.body"
-msgstr "የከፍተኛ ጥራት ጽሁፎች በዓለም አቀፍ ትልቁ ስብስብ አለን። <a %(a_llm)s>ተጨማሪ ያንብቡ…</a>"
+msgstr "የከፍተኛ ጥራት ጽሁፎች በዓለም አቀፍ ትልቁ ስብስብ አለን። <a {a_llm}>ተጨማሪ ያንብቡ…</a>"
 
 #, fuzzy
 msgid "page.home.mirrors.header"
@@ -6730,11 +6731,11 @@ msgstr "IPFS አውርዶች"
 
 #, fuzzy
 msgid "page.partner_download.main_page"
-msgstr "🔗 ለዚህ ፋይል ሁሉም አውርድ አገናኞች፡ <a %(a_main)s>ዋና ገጽ ፋይል</a>።"
+msgstr "🔗 ለዚህ ፋይል ሁሉም አውርድ አገናኞች፡ <a {a_main}>ዋና ገጽ ፋይል</a>።"
 
 #, fuzzy
 msgid "page.md5.box.download.ipfs_gateway"
-msgstr "IPFS ጌትዌይ #%(num)d"
+msgstr "IPFS ጌትዌይ #{num:d}"
 
 #, fuzzy
 msgid "page.md5.box.download.ipfs_gateway_extra"
@@ -6742,11 +6743,11 @@ msgstr "(ከIPFS ጋር ብዙ ጊዜ ሞክረው ሊኖር ይችላል)"
 
 #, fuzzy
 msgid "page.partner_download.faster_downloads"
-msgstr "🚀 ፈጣን አውርድ ለማግኘት እና የአሳሽ ምርመራዎችን ለማለፍ፣ <a %(a_membership)s>አባል ይሁኑ</a>።"
+msgstr "🚀 ፈጣን አውርድ ለማግኘት እና የአሳሽ ምርመራዎችን ለማለፍ፣ <a {a_membership}>አባል ይሁኑ</a>።"
 
 #, fuzzy
 msgid "page.partner_download.bulk_mirroring"
-msgstr "📡 የመረጃችንን ስብስብ በብዛት ለማዋል፣ <a %(a_datasets)s>Datasets</a> እና <a %(a_torrents)s>Torrents</a> ገጾችን ይመልከቱ።"
+msgstr "📡 የመረጃችንን ስብስብ በብዛት ለማዋል፣ <a {a_datasets}>Datasets</a> እና <a {a_torrents}>Torrents</a> ገጾችን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.llm.title"
@@ -6766,7 +6767,7 @@ msgstr "በትምህርታዊ ጀርናሎች፣ ትምህርት መፅሐፍት
 
 #, fuzzy
 msgid "page.llm.unique_scale.text2"
-msgstr "ከምንጮቻችን አንዳንዶቹ በብዛት እንደሚገኙ (Sci-Hub እና ከLibgen ክፍሎች) አለ። ሌሎች ምንጮችን ራሳችን እንደማንቀርብ። <a %(a_datasets)s>Datasets</a> ሙሉ እይታ ያሳያል።"
+msgstr "ከምንጮቻችን አንዳንዶቹ በብዛት እንደሚገኙ (Sci-Hub እና ከLibgen ክፍሎች) አለ። ሌሎች ምንጮችን ራሳችን እንደማንቀርብ። <a {a_datasets}>Datasets</a> ሙሉ እይታ ያሳያል።"
 
 #, fuzzy
 msgid "page.llm.unique_scale.text3"
@@ -6806,7 +6807,7 @@ msgstr "የሰው እውቀትን ለረጅም ጊዜ ማስቀመጥን ይደ�
 
 #, fuzzy
 msgid "page.llm.how_we_can_help.text5"
-msgstr "<a %(a_contact)s>እኛን ያነጋግሩ</a> እንዴት እንተባበር እንደምንችል ለመወያየት።"
+msgstr "<a {a_contact}>እኛን ያነጋግሩ</a> እንዴት እንተባበር እንደምንችል ለመወያየት።"
 
 #, fuzzy
 msgid "page.login.continue"
@@ -6814,7 +6815,7 @@ msgstr "ቀጥል"
 
 #, fuzzy
 msgid "page.login.please"
-msgstr "እባክዎ <a %(a_account)s>ይግቡ</a> ይህን ገጽ ለማየት።</a>"
+msgstr "እባክዎ <a {a_account}>ይግቡ</a> ይህን ገጽ ለማየት።</a>"
 
 #, fuzzy
 msgid "page.maintenance.header"
@@ -6858,7 +6859,7 @@ msgstr "በትክክል የመጽሐፍ መታወቂያ መረጃ ከየት እ�
 
 #, fuzzy
 msgid "page.metadata.background.body7"
-msgstr "ለተጨማሪ መረጃ፣ እነዚህን ገጾች ይመልከቱ፦ <a %(a_datasets)s>Datasets</a>, <a %(a_search_metadata)s>Search (metadata tab)</a>, <a %(a_codes)s>Codes Explorer</a>, እና <a %(a_example)s>Example metadata JSON</a>። በመጨረሻም ሁሉንም መታወቂያ መረጃችንን <a %(a_generated)s>መፍጠር</a> ወይም <a %(a_downloaded)s>መጫን</a> እንደ ElasticSearch እና MariaDB መረጃ ቋት ማግኘት ይችላሉ።"
+msgstr "ለተጨማሪ መረጃ፣ እነዚህን ገጾች ይመልከቱ፦ <a {a_datasets}>Datasets</a>, <a {a_search_metadata}>Search (metadata tab)</a>, <a {a_codes}>Codes Explorer</a>, እና <a {a_example}>Example metadata JSON</a>። በመጨረሻም ሁሉንም መታወቂያ መረጃችንን <a {a_generated}>መፍጠር</a> ወይም <a {a_downloaded}>መጫን</a> እንደ ElasticSearch እና MariaDB መረጃ ቋት ማግኘት ይችላሉ።"
 
 #, fuzzy
 msgid "page.metadata.openlib.title"
@@ -6882,7 +6883,7 @@ msgstr "መንኰራኩርን እንደገና ማድረግ እንደምንም �
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.1"
-msgstr " ወደ <a %(a_openlib)s>ኦፕን ላይብረሪ ድረ-ገጽ</a> ሂድ።"
+msgstr " ወደ <a {a_openlib}>ኦፕን ላይብረሪ ድረ-ገጽ</a> ሂድ።"
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.2"
@@ -6926,7 +6927,7 @@ msgstr "ከአና አርካይቭ ጋር የሚዛመዱ ሌሎች ፋይሎች�
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.5"
-msgstr "ከጨረስህ በኋላ እንደ ታዘመው ዩአርኤልን ጻፍ። ቢያንስ 30 መዝገቦችን ከአና አርካይቭ ኤምዲ5 ጋር ካስተካከልህ በኋላ እኛን <a %(a_contact)s>ኢሜል</a> ላክ እና ዝርዝሩን ላክልን። እኛም እንድትሠራ በቀላሉ እና እንደ ምስጋና ለእርዳታህ ነፃ አባልነት እናቀርብልሃለን። እነዚህ ከፍተኛ ጥራት ያላቸው እና በብዙ መጠን መረጃ የሚያካትቱ ማስተካከሎች መሆን አለባቸው፣ ካልሆኑ ጥያቄህ ተቀባይነት አያገኝም። ማስተካከሎቹ ከኦፕን ላይብረሪ አስተዳዳሪዎች ተመልሰው ወይም ተስተካክለው ከተመለሱ ጥያቄህ እንዲሁም ተቀባይነት አያገኝም።"
+msgstr "ከጨረስህ በኋላ እንደ ታዘመው ዩአርኤልን ጻፍ። ቢያንስ 30 መዝገቦችን ከአና አርካይቭ ኤምዲ5 ጋር ካስተካከልህ በኋላ እኛን <a {a_contact}>ኢሜል</a> ላክ እና ዝርዝሩን ላክልን። እኛም እንድትሠራ በቀላሉ እና እንደ ምስጋና ለእርዳታህ ነፃ አባልነት እናቀርብልሃለን። እነዚህ ከፍተኛ ጥራት ያላቸው እና በብዙ መጠን መረጃ የሚያካትቱ ማስተካከሎች መሆን አለባቸው፣ ካልሆኑ ጥያቄህ ተቀባይነት አያገኝም። ማስተካከሎቹ ከኦፕን ላይብረሪ አስተዳዳሪዎች ተመልሰው ወይም ተስተካክለው ከተመለሱ ጥያቄህ እንዲሁም ተቀባይነት አያገኝም።"
 
 #, fuzzy
 msgid "page.metadata.openlib.body5"
@@ -6954,11 +6955,11 @@ msgstr "እትም እንደ መስተዋት በግልጽ የሚለይ ነው፣ 
 
 #, fuzzy
 msgid "page.mirrors.list.know_the_risks"
-msgstr "ከዚህ ስራ ጋር የሚያጋጥሙትን አደጋዎች ለመቀበል ፈቃደኛ ናችሁ፣ እነዚህም እጅግ ከፍተኛ ናቸው። የስራ ደህንነትን በጥልቅ የምታስተውሉ ናችሁ። የ <a %(a_shadow)s>እነዚህ</a> <a %(a_pirate)s>ልጥፎች</a> ይዘት ለእርስዎ በግልጽ የታወቀ ነው።"
+msgstr "ከዚህ ስራ ጋር የሚያጋጥሙትን አደጋዎች ለመቀበል ፈቃደኛ ናችሁ፣ እነዚህም እጅግ ከፍተኛ ናቸው። የስራ ደህንነትን በጥልቅ የምታስተውሉ ናችሁ። የ <a {a_shadow}>እነዚህ</a> <a {a_pirate}>ልጥፎች</a> ይዘት ለእርስዎ በግልጽ የታወቀ ነው።"
 
 #, fuzzy
 msgid "page.mirrors.list.willing_to_contribute"
-msgstr "ይህን ለማድረግ ከቡድናችን ጋር በመስተባባር ለ <a %(a_codebase)s>ኮድ ቤዝ</a> ለመዋቀር ፈቃደኛ ናችሁ።"
+msgstr "ይህን ለማድረግ ከቡድናችን ጋር በመስተባባር ለ <a {a_codebase}>ኮድ ቤዝ</a> ለመዋቀር ፈቃደኛ ናችሁ።"
 
 #, fuzzy
 msgid "page.mirrors.list.maybe_partner"
@@ -7010,7 +7011,7 @@ msgstr "ከባለማብራች ድር ጣቢያ ያውርዱ"
 
 #, fuzzy
 msgid "page.partner_download.slow_downloads_official"
-msgstr "❌ ዝግጅት ያላቸው አውርዶች በእውነተኛው ድር ጣቢያ ብቻ ይገኛሉ። %(websites)s ይጎብኙ።"
+msgstr "❌ ዝግጅት ያላቸው አውርዶች በእውነተኛው ድር ጣቢያ ብቻ ይገኛሉ። {websites} ይጎብኙ።"
 
 #, fuzzy
 msgid "page.partner_download.slow_downloads_cloudflare"
@@ -7018,11 +7019,11 @@ msgstr "❌ ዝግጅት ያላቸው አውርዶች በCloudflare VPNs ወይ�
 
 #, fuzzy
 msgid "page.partner_download.wait_banner"
-msgstr "እባኮትን <span %(span_countdown)s>%(wait_seconds)s</span> ሰከንዶች ይጠብቁ ለዚህ ፋይል ለማውረድ።"
+msgstr "እባኮትን <span {span_countdown}>{wait_seconds}</span> ሰከንዶች ይጠብቁ ለዚህ ፋይል ለማውረድ።"
 
 #, fuzzy
 msgid "page.partner_download.url"
-msgstr "<a %(a_download)s>📚 አሁን አውርድ</a>"
+msgstr "<a {a_download}>📚 አሁን አውርድ</a>"
 
 #, fuzzy
 msgid "page.partner_download.li4"
@@ -7034,7 +7035,7 @@ msgstr "ማስጠንቀቂያ፡ በማለፊያ 24 ሰዓታት ከእርሶ �
 
 #, fuzzy
 msgid "page.partner_download.downloads_last_24_hours"
-msgstr "በማለፊያ 24 ሰዓታት ከእርሶ አይፒ አድራሻ የተወሰዱ አውርዶች፡ %(count)s።"
+msgstr "በማለፊያ 24 ሰዓታት ከእርሶ አይፒ አድራሻ የተወሰዱ አውርዶች፡ {count}።"
 
 #, fuzzy
 msgid "page.partner_download.warning_many_downloads2"
@@ -7066,7 +7067,7 @@ msgstr "SciDB"
 
 #, fuzzy
 msgid "page.scidb.doi"
-msgstr "DOI: %(doi)s"
+msgstr "DOI: {doi}"
 
 #, fuzzy
 msgid "page.scidb.aa_record"
@@ -7086,7 +7087,7 @@ msgstr "Nexus/STC"
 
 #, fuzzy
 msgid "page.scidb.please_donate"
-msgstr "የሰው እውቀትን እንዲገኝ እና ለረጅም ጊዜ እንዲጠብቅ ለመርዳት፣ <a %(a_donate)s>አባል</a> ይሁኑ።"
+msgstr "የሰው እውቀትን እንዲገኝ እና ለረጅም ጊዜ እንዲጠብቅ ለመርዳት፣ <a {a_donate}>አባል</a> ይሁኑ።"
 
 #, fuzzy
 msgid "page.scidb.please_donate_bonus"
@@ -7094,11 +7095,11 @@ msgstr "እንደ ተጨማሪ ጥቅም፣ 🧬&nbsp;SciDB ለአባላት ፈ�
 
 #, fuzzy
 msgid "page.scidb.refresh"
-msgstr "አይሰራም? <a %(a_refresh)s>እንደገና ይቀምጡ</a> ይሞክሩ።"
+msgstr "አይሰራም? <a {a_refresh}>እንደገና ይቀምጡ</a> ይሞክሩ።"
 
 #, fuzzy
 msgid "page.scidb.no_preview_new"
-msgstr "እስካሁን ምንም ቅድመ እይታ አልተገኘም። ፋይሉን ከ<a %(a_path)s>የአና አርካይቭ</a> ይንቀሳቀሱ።"
+msgstr "እስካሁን ምንም ቅድመ እይታ አልተገኘም። ፋይሉን ከ<a {a_path}>የአና አርካይቭ</a> ይንቀሳቀሱ።"
 
 #, fuzzy
 msgid "page.home.scidb.text2"
@@ -7110,7 +7111,7 @@ msgstr "የሙሉ የSci-Hub ስብስብ አለን፣ እንዲሁም አዲስ
 
 #, fuzzy
 msgid "page.search.title.results"
-msgstr "%(search_input)s - ፍለጋ"
+msgstr "{search_input} - ፍለጋ"
 
 #, fuzzy
 msgid "page.search.title.new"
@@ -7138,7 +7139,7 @@ msgstr "ፍለጋው በጣም እንደ ተዘጋጀ ጊዜ ወሰደ፣ ይህ
 
 #, fuzzy
 msgid "page.search.too_inaccurate"
-msgstr "ፍለጋው በቆይ ምክንያት የተሳሳተ ውጤት ማየት ይችላሉ። አንዳንድ ጊዜ <a %(a_reload)s>ገጹን በድጋሚ መጫን</a> ይረዳል።"
+msgstr "ፍለጋው በቆይ ምክንያት የተሳሳተ ውጤት ማየት ይችላሉ። አንዳንድ ጊዜ <a {a_reload}>ገጹን በድጋሚ መጫን</a> ይረዳል።"
 
 #, fuzzy
 msgid "page.search.filters.order_by.header"
@@ -7246,11 +7247,11 @@ msgstr "ፈልግ"
 
 #, fuzzy
 msgid "page.search.header.update_info"
-msgstr "የፍለጋ መዝገቡ በወር አንድ ጊዜ ይዘምናል። በአሁኑ ጊዜ እስከ %(last_data_refresh_date)s ድረስ መግቢያዎችን ያካትታል። በተጨማሪ ቴክኒካል መረጃ ለማግኘት እባክዎ %(link_open_tag)sየመረጃ ጥቅሎች ገጽ</a>ን ይመልከቱ።"
+msgstr "የፍለጋ መዝገቡ በወር አንድ ጊዜ ይዘምናል። በአሁኑ ጊዜ እስከ {last_data_refresh_date} ድረስ መግቢያዎችን ያካትታል። በተጨማሪ ቴክኒካል መረጃ ለማግኘት እባክዎ {link_open_tag}የመረጃ ጥቅሎች ገጽ</a>ን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.search.header.codes_explorer"
-msgstr "የፍለጋ መዝገቡን በኮዶች ለማስረዳት <a %(a_href)s>ኮድ መሳሪያ</a>ን ይጠቀሙ።"
+msgstr "የፍለጋ መዝገቡን በኮዶች ለማስረዳት <a {a_href}>ኮድ መሳሪያ</a>ን ይጠቀሙ።"
 
 #, fuzzy
 msgid "common.search.placeholder"
@@ -7278,7 +7279,7 @@ msgstr "መረጃ አሰሳ"
 
 #, fuzzy
 msgid "page.search.results.search_downloads"
-msgstr "በሳጥኑ ውስጥ በመተየት የቀጥታ ሊወሰዱ የሚችሉ የ %(count)s ፋይሎችን ካታሎግ ይፈልጉ፣ እኛም <a %(a_preserve)s>ለዘላለም እንጠብቃቸዋለን</a>።"
+msgstr "በሳጥኑ ውስጥ በመተየት የቀጥታ ሊወሰዱ የሚችሉ የ {count} ፋይሎችን ካታሎግ ይፈልጉ፣ እኛም <a {a_preserve}>ለዘላለም እንጠብቃቸዋለን</a>።"
 
 #, fuzzy
 msgid "page.search.results.help_preserve"
@@ -7286,15 +7287,15 @@ msgstr "በእርስዎ ራስ እንደሚችሉ እውነተኛ እንዲሆ�
 
 #, fuzzy
 msgid "page.search.results.most_comprehensive"
-msgstr "በአሁኑ ጊዜ የዓለም በጣም አጠቃላይ እና ክፍት የመጽሐፍት፣ የጽሁፎች እና ሌሎች የተጻፉ ስራዎች ካታሎግ አለን። እኛ ሳይ-ሁብን፣ ላይብረሪ ጀነሲስን፣ ዚ-ላይብረሪን፣ <a %(a_datasets)s>እና ሌሎችን</a> እንመስረታለን።"
+msgstr "በአሁኑ ጊዜ የዓለም በጣም አጠቃላይ እና ክፍት የመጽሐፍት፣ የጽሁፎች እና ሌሎች የተጻፉ ስራዎች ካታሎግ አለን። እኛ ሳይ-ሁብን፣ ላይብረሪ ጀነሲስን፣ ዚ-ላይብረሪን፣ <a {a_datasets}>እና ሌሎችን</a> እንመስረታለን።"
 
 #, fuzzy
 msgid "page.search.results.other_shadow_libs"
-msgstr "ሌሎች “ጥላ ቤተ-መጻሕፍት” እንደሚኖሩ ቢያገኙ ወይም ማንኛውንም ጥያቄ ቢኖራችሁ እባክዎን በ %(email)s ያናግሩን።"
+msgstr "ሌሎች “ጥላ ቤተ-መጻሕፍት” እንደሚኖሩ ቢያገኙ ወይም ማንኛውንም ጥያቄ ቢኖራችሁ እባክዎን በ {email} ያናግሩን።"
 
 #, fuzzy
 msgid "page.search.results.dmca"
-msgstr "ለDMCA / የቅጂ መብት ጥያቄዎች <a %(a_copyright)s>እዚህ ጠቅ ያድርጉ</a>።"
+msgstr "ለDMCA / የቅጂ መብት ጥያቄዎች <a {a_copyright}>እዚህ ጠቅ ያድርጉ</a>።"
 
 #, fuzzy
 msgid "page.search.results.shortcuts"
@@ -7306,7 +7307,7 @@ msgstr "የጽሁፎችን ማጣቀሻ ትፈልጋለህ?"
 
 #, fuzzy
 msgid "page.search.results.search_journals"
-msgstr "በሳጥኑ ውስጥ በመተየት የቀጥታ ሊወሰዱ የሚችሉ የ %(count)s የትምህርት ጽሁፎችን እና የመጽሔት ጽሁፎችን ካታሎግ ይፈልጉ፣ እኛም <a %(a_preserve)s>ለዘላለም እንጠብቃቸዋለን</a>።"
+msgstr "በሳጥኑ ውስጥ በመተየት የቀጥታ ሊወሰዱ የሚችሉ የ {count} የትምህርት ጽሁፎችን እና የመጽሔት ጽሁፎችን ካታሎግ ይፈልጉ፣ እኛም <a {a_preserve}>ለዘላለም እንጠብቃቸዋለን</a>።"
 
 #, fuzzy
 msgid "page.search.results.search_digital_lending"
@@ -7314,19 +7315,19 @@ msgstr "በሳጥኑ ውስጥ በመተየት በዲጂታል በዋሽ ቤተ-
 
 #, fuzzy
 msgid "page.search.results.digital_lending_info"
-msgstr "ይህ የፍለጋ መዝገብ በአሁኑ ጊዜ ከኢንተርኔት አርካይቭ የተቆጣጠረ ዲጂታል በዋሽ ቤተ-መጻሕፍት የመታወቂያ መረጃ ያካትታል። <a %(a_datasets)s>ስለ መረጃ ጥቅሎቻችን ተጨማሪ መረጃ</a>።"
+msgstr "ይህ የፍለጋ መዝገብ በአሁኑ ጊዜ ከኢንተርኔት አርካይቭ የተቆጣጠረ ዲጂታል በዋሽ ቤተ-መጻሕፍት የመታወቂያ መረጃ ያካትታል። <a {a_datasets}>ስለ መረጃ ጥቅሎቻችን ተጨማሪ መረጃ</a>።"
 
 #, fuzzy
 msgid "page.search.results.digital_lending_info_more"
-msgstr "በተጨማሪ የዲጂታል እቃ አበል ቤቶች ለማየት፣ <a %(a_wikipedia)s>ዊኪፒዲያ</a>ን እና <a %(a_mobileread)s>ሞባይልሪድ ዊኪ</a>ን ይመልከቱ።"
+msgstr "በተጨማሪ የዲጂታል እቃ አበል ቤቶች ለማየት፣ <a {a_wikipedia}>ዊኪፒዲያ</a>ን እና <a {a_mobileread}>ሞባይልሪድ ዊኪ</a>ን ይመልከቱ።"
 
 #, fuzzy
 msgid "page.search.results.search_metadata"
-msgstr "ከቤተ-መጻሕፍት መታወቂያ መረጃ ለማፍለት በሳጥኑ ውስጥ ይተይቱ። ይህ እንደ <a %(a_request)s>ፋይል ማመንጨት</a> በጣም ጠቃሚ ሊሆን ይችላል።"
+msgstr "ከቤተ-መጻሕፍት መታወቂያ መረጃ ለማፍለት በሳጥኑ ውስጥ ይተይቱ። ይህ እንደ <a {a_request}>ፋይል ማመንጨት</a> በጣም ጠቃሚ ሊሆን ይችላል።"
 
 #, fuzzy
 msgid "page.search.results.metadata_info"
-msgstr "ይህ መፈለጊያ መሳሪያ በተለያዩ መታወቂያ መረጃ ምንጮች ያሉ መታወቂያ መረጃዎችን ያካትታል። <a %(a_datasets)s>ስለ መረጃ ስብስቦቻችን ተጨማሪ መረጃ</a>።"
+msgstr "ይህ መፈለጊያ መሳሪያ በተለያዩ መታወቂያ መረጃ ምንጮች ያሉ መታወቂያ መረጃዎችን ያካትታል። <a {a_datasets}>ስለ መረጃ ስብስቦቻችን ተጨማሪ መረጃ</a>።"
 
 #, fuzzy
 msgid "page.search.results.metadata_no_merging"
@@ -7334,7 +7335,7 @@ msgstr "ስለ መታወቂያ መረጃ የመጀመሪያ መረጃዎችን �
 
 #, fuzzy
 msgid "page.search.results.metadata_info_more"
-msgstr "በዓለም ዙሪያ ለተጻፉ ሥራዎች ብዙ ብዙ መታወቂያ መረጃ ምንጮች አሉ። <a %(a_wikipedia)s>ይህ የዊኪፒዲያ ገጽ</a> መልካም መጀመሪያ ነው፣ ነገር ግን ሌሎች መልካም ዝርዝሮችን ካወቃችሁ እባኮትን እንደተሳሳተ አሳውቁን።"
+msgstr "በዓለም ዙሪያ ለተጻፉ ሥራዎች ብዙ ብዙ መታወቂያ መረጃ ምንጮች አሉ። <a {a_wikipedia}>ይህ የዊኪፒዲያ ገጽ</a> መልካም መጀመሪያ ነው፣ ነገር ግን ሌሎች መልካም ዝርዝሮችን ካወቃችሁ እባኮትን እንደተሳሳተ አሳውቁን።"
 
 #, fuzzy
 msgid "page.search.results.search_generic"
@@ -7342,7 +7343,7 @@ msgstr "በሳጥኑ ውስጥ ይተይቱ ለመፈለግ።"
 
 #, fuzzy
 msgid "page.search.results.these_are_records"
-msgstr "እነዚህ መታወቂያ መረጃ መዝገቦች ናቸው፣ <span %(classname)s>አይደሉም</span> የሚያወርዱ ፋይሎች።"
+msgstr "እነዚህ መታወቂያ መረጃ መዝገቦች ናቸው፣ <span {classname}>አይደሉም</span> የሚያወርዱ ፋይሎች።"
 
 #, fuzzy
 msgid "page.search.results.error.header"
@@ -7350,43 +7351,43 @@ msgstr "በመፈለጊያ ሂደት ላይ ስህተት ተከስቷል።"
 
 #, fuzzy
 msgid "page.search.results.error.unknown"
-msgstr "<a %(a_reload)s>ገጹን እንደገና ይጫኑ</a>። ችግሩ ቢቀጥል፣ እባኮትን በ %(email)s ኢሜል ይላኩልን።"
+msgstr "<a {a_reload}>ገጹን እንደገና ይጫኑ</a>። ችግሩ ቢቀጥል፣ እባኮትን በ {email} ኢሜል ይላኩልን።"
 
 #, fuzzy
 msgid "page.search.results.none"
-msgstr "<span %(classname)s>ምንም ፋይሎች አልተገኙም።</span> በትንሽ ወይም በተለያዩ መፈለጊያ ቃላት እና ማጣሪያዎች ይሞክሩ።"
+msgstr "<span {classname}>ምንም ፋይሎች አልተገኙም።</span> በትንሽ ወይም በተለያዩ መፈለጊያ ቃላት እና ማጣሪያዎች ይሞክሩ።"
 
 #, fuzzy
 msgid "page.search.results.incorrectly_slow"
-msgstr "➡️ አንዳንድ ጊዜ ይህ በስህተት በማሰላሰል አገልግሎት ዝግጅት ዝቅ በሚልበት ጊዜ ይከሰታል። በእንደዚህ አይነት ጊዜያት፣ <a %(a_attrs)s>መቀየር</a> ማግደል ይችላል።"
+msgstr "➡️ አንዳንድ ጊዜ ይህ በስህተት በማሰላሰል አገልግሎት ዝግጅት ዝቅ በሚልበት ጊዜ ይከሰታል። በእንደዚህ አይነት ጊዜያት፣ <a {a_attrs}>መቀየር</a> ማግደል ይችላል።"
 
 #, fuzzy
 msgid "page.search.found_matches.main"
-msgstr "በ %(in)s ውስጥ የሚዛመዱ ነገሮችን አግኝተናል። እንደ <a %(a_request)s>ፋይል ማመንጨት</a> ሲጠይቁ በዚያ የተገኘውን ዩአርኤል ማግኘት ይችላሉ።"
+msgstr "በ {in} ውስጥ የሚዛመዱ ነገሮችን አግኝተናል። እንደ <a {a_request}>ፋይል ማመንጨት</a> ሲጠይቁ በዚያ የተገኘውን ዩአርኤል ማግኘት ይችላሉ።"
 
 #, fuzzy
 msgid "page.search.found_matches.journals"
-msgstr "የመጽሃፍት ጽሁፎች (%(count)s)"
+msgstr "የመጽሃፍት ጽሁፎች ({count})"
 
 #, fuzzy
 msgid "page.search.found_matches.digital_lending"
-msgstr "ዲጂታል እቃ አበል (%(count)s)"
+msgstr "ዲጂታል እቃ አበል ({count})"
 
 #, fuzzy
 msgid "page.search.found_matches.metadata"
-msgstr "መታወቂያ መረጃ (%(count)s)"
+msgstr "መታወቂያ መረጃ ({count})"
 
 #, fuzzy
 msgid "page.search.results.numbers_pages"
-msgstr "ውጤቶች %(from)s-%(to)s (%(total)s ጠቅላላ)"
+msgstr "ውጤቶች {from}-{to} ({total} ጠቅላላ)"
 
 #, fuzzy
 msgid "page.search.results.partial_more"
-msgstr "%(num)d+ ክፍለ ውጤቶች"
+msgstr "{num:d}+ ክፍለ ውጤቶች"
 
 #, fuzzy
 msgid "page.search.results.partial"
-msgstr "%(num)d ክፍለ ውጤቶች"
+msgstr "{num:d} ክፍለ ውጤቶች"
 
 #, fuzzy
 msgid "page.volunteering.title"
@@ -7398,19 +7399,19 @@ msgstr "የአና አርካይቭ በእናንተ እንደ ተመሳሳይ ተ�
 
 #, fuzzy
 msgid "page.volunteering.intro.light"
-msgstr "<span %(label)s>ቀላል የበጎ ፈቃድ ሥራ:</span> ከዚህ በላይ ጥቂት ሰዓታት ብቻ ካላችሁ እንኳን እርዳታ ለመስጠት ብዙ መንገዶች አሉ። ተመሳሳይ ተመራቂዎችን በ <span %(bold)s>🤝 አና አርካይቭ አባልነት</span> እናሳልፋለን።"
+msgstr "<span {label}>ቀላል የበጎ ፈቃድ ሥራ:</span> ከዚህ በላይ ጥቂት ሰዓታት ብቻ ካላችሁ እንኳን እርዳታ ለመስጠት ብዙ መንገዶች አሉ። ተመሳሳይ ተመራቂዎችን በ <span {bold}>🤝 አና አርካይቭ አባልነት</span> እናሳልፋለን።"
 
 #, fuzzy
 msgid "page.volunteering.intro.heavy"
-msgstr "<span %(label)s>ከባድ የበጎ ፈቃደኝነት ሥራ (USD$50-USD$5,000 እንደ ሽልማት):</span> ለተለያዩ ሰዓታት እና/ወይም ሀብቶች ለመስጠት ብቃት ካለዎት ከእኛ ጋር በቅርብ ለመስራት እንደምንፈልግ እናውቃለን። በመጨረሻ ውስጣዊ ቡድን ሊቀላቀሉ ይችላሉ። በጥቂት በጀት ቢሆንም ለበጣም ከባድ ሥራ እንደ ሽልማት <span %(bold)s>💰 ገንዘባዊ ሽልማት</span> ለመስጠት እንችላለን።"
+msgstr "<span {label}>ከባድ የበጎ ፈቃደኝነት ሥራ (USD$50-USD$5,000 እንደ ሽልማት):</span> ለተለያዩ ሰዓታት እና/ወይም ሀብቶች ለመስጠት ብቃት ካለዎት ከእኛ ጋር በቅርብ ለመስራት እንደምንፈልግ እናውቃለን። በመጨረሻ ውስጣዊ ቡድን ሊቀላቀሉ ይችላሉ። በጥቂት በጀት ቢሆንም ለበጣም ከባድ ሥራ እንደ ሽልማት <span {bold}>💰 ገንዘባዊ ሽልማት</span> ለመስጠት እንችላለን።"
 
 #, fuzzy
 msgid "page.volunteering.intro.text2"
-msgstr "የጊዜ በጎ ፈቃደኝነት ማድረግ ካልቻሉ እንኳን በገንዘብ <a %(a_donate)s>ለመስጠት</a>፣ <a %(a_torrents)s>ቶረንቶችን ለመዘርጋት</a>፣ <a %(a_uploading)s>መጽሐፍትን ለመስቀል</a> ወይም <a %(a_help)s>ለጓደኞችዎ ስለ አና አርካይቭ ለማንገላታት</a> በጣም ሊረዱን ይችላሉ።"
+msgstr "የጊዜ በጎ ፈቃደኝነት ማድረግ ካልቻሉ እንኳን በገንዘብ <a {a_donate}>ለመስጠት</a>፣ <a {a_torrents}>ቶረንቶችን ለመዘርጋት</a>፣ <a {a_uploading}>መጽሐፍትን ለመስቀል</a> ወይም <a {a_help}>ለጓደኞችዎ ስለ አና አርካይቭ ለማንገላታት</a> በጣም ሊረዱን ይችላሉ።"
 
 #, fuzzy
 msgid "page.volunteering.intro.text3"
-msgstr "<span %(bold)s>ኩባንያዎች:</span> ለእኛ በኢንተርፕራይዝ ደረጃ ለመስጠት ወይም ለአዲስ ስብስቦች (ለምሳሌ አዲስ ስካን ፣ የኦሲአር ዳታሴቶች ፣ የመረጃችንን ማሻሻል) ለመስጠት በተመለከተ በቀጥታ እንዲገናኙ እንቀርባለን። <a %(a_contact)s>እኛን ያነጋግሩን</a> እንዲሁም የእኛን <a %(a_llm)s>LLM ገጽ</a> ይመልከቱ።"
+msgstr "<span {bold}>ኩባንያዎች:</span> ለእኛ በኢንተርፕራይዝ ደረጃ ለመስጠት ወይም ለአዲስ ስብስቦች (ለምሳሌ አዲስ ስካን ፣ የኦሲአር ዳታሴቶች ፣ የመረጃችንን ማሻሻል) ለመስጠት በተመለከተ በቀጥታ እንዲገናኙ እንቀርባለን። <a {a_contact}>እኛን ያነጋግሩን</a> እንዲሁም የእኛን <a {a_llm}>LLM ገጽ</a> ይመልከቱ።"
 
 #, fuzzy
 msgid "page.volunteering.section.light.heading"
@@ -7418,11 +7419,11 @@ msgstr "ቀላል የበጎ ፈቃደኝነት"
 
 #, fuzzy
 msgid "page.volunteering.section.light.text1"
-msgstr "ጥቂት ሰዓታት ካሉዎት በብዙ መንገዶች ሊረዱን ይችላሉ። በ <a %(a_telegram)s>በበጎ ፈቃደኞች ቻት በቴሌግራም</a> ለመቀላቀል እርግጠኛ ይሁኑ።"
+msgstr "ጥቂት ሰዓታት ካሉዎት በብዙ መንገዶች ሊረዱን ይችላሉ። በ <a {a_telegram}>በበጎ ፈቃደኞች ቻት በቴሌግራም</a> ለመቀላቀል እርግጠኛ ይሁኑ።"
 
 #, fuzzy
 msgid "page.volunteering.section.light.text2"
-msgstr "እንደ ምስጋና ምልክት ለመሠረታዊ የምህረት አሰራሮች በተለምዶ ስድስት ወራት “የመልካም ቤተ መጽሐፍት ባለሙያ” እናቀርባለን፣ እና ለቀጣይ የበጎ ፈቃደኝነት ሥራ በሚቀጥሉ ይሆናል። ሁሉም አሰራሮች ከፍተኛ ጥራት ያላቸው ሥራዎችን ይጠይቃሉ፤ በቅንጅት የተሰሩ ሥራዎች ከሚረዱን ይልቅ ይጎዳሉ እና እኛ እንቀበላቸው። ምህረት እንደሚያገኙ እንደሚያሳዩ እባኮትን <a %(a_contact)s>ኢሜል ይላኩልን</a>።"
+msgstr "እንደ ምስጋና ምልክት ለመሠረታዊ የምህረት አሰራሮች በተለምዶ ስድስት ወራት “የመልካም ቤተ መጽሐፍት ባለሙያ” እናቀርባለን፣ እና ለቀጣይ የበጎ ፈቃደኝነት ሥራ በሚቀጥሉ ይሆናል። ሁሉም አሰራሮች ከፍተኛ ጥራት ያላቸው ሥራዎችን ይጠይቃሉ፤ በቅንጅት የተሰሩ ሥራዎች ከሚረዱን ይልቅ ይጎዳሉ እና እኛ እንቀበላቸው። ምህረት እንደሚያገኙ እንደሚያሳዩ እባኮትን <a {a_contact}>ኢሜል ይላኩልን</a>።"
 
 #, fuzzy
 msgid "page.volunteering.table.header.task"
@@ -7438,11 +7439,11 @@ msgstr "የአና አርካይቭን ቃል ማሰራጨት። ለምሳሌ፣ �
 
 #, fuzzy
 msgid "page.volunteering.table.spread_the_word.task.referral"
-msgstr "አዲሱን <a %(referrals)s>ሪፈራል ስርዓት (በታ)</a> በመጠቀም 20%% የእነዚህን የተቀመጡ ተቃዋሚዎችን በመቀበዥ (ከክፍያዎች በኋላ) ያግኙ።"
+msgstr "አዲሱን <a {referrals}>ሪፈራል ስርዓት (በታ)</a> በመጠቀም 20% የእነዚህን የተቀመጡ ተቃዋሚዎችን በመቀበዥ (ከክፍያዎች በኋላ) ያግኙ።"
 
 #, fuzzy
 msgid "page.volunteering.table.spread_the_word.milestone_count"
-msgstr "%(links)s አገኘዋል ወይም ስክሪንሹቶች።"
+msgstr "{links} አገኘዋል ወይም ስክሪንሹቶች።"
 
 #, fuzzy
 msgid "page.volunteering.table.spread_the_word.milestone.let_them_know"
@@ -7450,11 +7451,11 @@ msgstr "እነዚህ ሰውን ስለ አና አርካይቭ ማሳወቅ እና
 
 #, fuzzy
 msgid "page.volunteering.table.open_library.task"
-msgstr "የመረጃ ማሻሻል በ <a %(a_metadata)s>ኦፕን ላይብረሪ ማገናኘት</a> በማድረግ።"
+msgstr "የመረጃ ማሻሻል በ <a {a_metadata}>ኦፕን ላይብረሪ ማገናኘት</a> በማድረግ።"
 
 #, fuzzy
 msgid "page.volunteering.table.open_library.random_metadata"
-msgstr "እንደ መጀመሪያ ነገር የሚገኝ የዝርዝር ዝርዝር ዝርዝር ችግሮችን <a %(a_list)s >ዝርዝር</a> መጠቀም ይችላሉ።"
+msgstr "እንደ መጀመሪያ ነገር የሚገኝ የዝርዝር ዝርዝር ዝርዝር ችግሮችን <a {a_list} >ዝርዝር</a> መጠቀም ይችላሉ።"
 
 #, fuzzy
 msgid "page.volunteering.table.open_library.leave_comment"
@@ -7462,11 +7463,11 @@ msgstr "ሌሎች ሥራችሁን እንዳይደጋገም በማስተካከል
 
 #, fuzzy
 msgid "page.volunteering.table.open_library.milestone_count"
-msgstr "%(links)s የማሻሻል ማስታወቂያዎች አገኘዋል።"
+msgstr "{links} የማሻሻል ማስታወቂያዎች አገኘዋል።"
 
 #, fuzzy
 msgid "page.volunteering.table.translate.task"
-msgstr "<a %(a_translate)s>ድር ጣቢያውን በተለያዩ ቋንቋዎች ማተም</a>።"
+msgstr "<a {a_translate}>ድር ጣቢያውን በተለያዩ ቋንቋዎች ማተም</a>።"
 
 #, fuzzy
 msgid "page.volunteering.table.translate.milestone"
@@ -7486,7 +7487,7 @@ msgstr "በዚ-ላይብረሪ ወይም በላይብረሪ ጄኔሲስ መድ�
 
 #, fuzzy
 msgid "page.volunteering.table.fulfill_requests.milestone_count"
-msgstr "%(links)s የተፈጸመው ጥያቄ አገኘዋል ወይም ስክሪንሹቶች።"
+msgstr "{links} የተፈጸመው ጥያቄ አገኘዋል ወይም ስክሪንሹቶች።"
 
 #, fuzzy
 msgid "page.volunteering.table.fulfill_requests.milestone_count.note"
@@ -7526,15 +7527,15 @@ msgstr "ለትልቅ ሽልማቶች (በተለይ ሽልማት ሽልማቶች)
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text6"
-msgstr "ማስጠንቀቂያ፡ ከፍተኛ ሽልማት ያላቸው ተግባሮች <span %(bold)s>ከባድ</span> ናቸው — በቀላሉ የሚሆኑትን መጀመር ይገባል።"
+msgstr "ማስጠንቀቂያ፡ ከፍተኛ ሽልማት ያላቸው ተግባሮች <span {bold}>ከባድ</span> ናቸው — በቀላሉ የሚሆኑትን መጀመር ይገባል።"
 
 #, fuzzy
 msgid "page.volunteering.section.bounties.text7"
-msgstr "ወደ <a %(a_gitlab)s>Gitlab ጉዳዮች ዝርዝር</a> ይሂዱ እና \"Label priority\" በማስተካከል ይዘምኑ። ይህ በግምት የእኛ እንክብካቤ ያለውን ተግባር ያሳያል። የተገለጸ ሽልማት ያልባሉ ተግባሮች እንኳን ለአባልነት ይገባሉ፣ በተለይም \"ተቀባይ\" እና \"የአና ተወዳጅ\" የተሰኘው የሚሆኑት። ከ\"መጀመሪያ ፕሮጀክት\" መጀመር ሊፈልጉ ይችላሉ።"
+msgstr "ወደ <a {a_gitlab}>Gitlab ጉዳዮች ዝርዝር</a> ይሂዱ እና \"Label priority\" በማስተካከል ይዘምኑ። ይህ በግምት የእኛ እንክብካቤ ያለውን ተግባር ያሳያል። የተገለጸ ሽልማት ያልባሉ ተግባሮች እንኳን ለአባልነት ይገባሉ፣ በተለይም \"ተቀባይ\" እና \"የአና ተወዳጅ\" የተሰኘው የሚሆኑት። ከ\"መጀመሪያ ፕሮጀክት\" መጀመር ሊፈልጉ ይችላሉ።"
 
 #, fuzzy
 msgid "blog.template.subheading"
-msgstr "በሰው ታሪክ ውስጥ ትልቁን በእውነት ክፍት የቤተ መጻሕፍት ቋት ላይ የ<a %(wikipedia_annas_archive)s>አና አርካይቭ</a> ዝርዝር አዳሽ መረጃዎች።"
+msgstr "በሰው ታሪክ ውስጥ ትልቁን በእውነት ክፍት የቤተ መጻሕፍት ቋት ላይ የ<a {wikipedia_annas_archive}>አና አርካይቭ</a> ዝርዝር አዳሽ መረጃዎች።"
 
 #, fuzzy
 msgid "layout.index.title"
@@ -7586,7 +7587,7 @@ msgstr "የቫሌንታይን ቀን ፍጹም ስጦታ!"
 
 #, fuzzy
 msgid "layout.index.header.banner.new_donation_method"
-msgstr "አዲስ የመስጠት ዘዴ አለን፡ %(method_name)s። እባኮትን %(donate_link_open_tag)sመስጠትን ያስቡ</a> — ይህን ድረ ገጽ ማስተማር ክቡር ነው፣ እና የእርስዎ መስጠት በእርግጥ ልዩ ልዩ ነው። በጣም እናመሰግናለን።"
+msgstr "አዲስ የመስጠት ዘዴ አለን፡ {method_name}። እባኮትን {donate_link_open_tag}መስጠትን ያስቡ</a> — ይህን ድረ ገጽ ማስተማር ክቡር ነው፣ እና የእርስዎ መስጠት በእርግጥ ልዩ ልዩ ነው። በጣም እናመሰግናለን።"
 
 #, fuzzy
 msgid "layout.index.banners.comics_fundraiser.text"
@@ -7718,7 +7719,7 @@ msgstr "ቀጣይ"
 #~ msgstr "30 አገናኝ ወይም ስክሪንሾቶች የተሟሉ ጥያቄዎች።"
 
 #~ msgid "page.datasets.intro.text1"
-#~ msgstr "እነዚህን ዳታሴቶች ለ<a %(a_faq)s>መዝገብ</a> ወይም ለ<a %(a_llm)s>LLM ስልጠና</a> አላማ ማዳበር በፈለጉ እባኮትን ያግኙን።"
+#~ msgstr "እነዚህን ዳታሴቶች ለ<a {a_faq}>መዝገብ</a> ወይም ለ<a {a_llm}>LLM ስልጠና</a> አላማ ማዳበር በፈለጉ እባኮትን ያግኙን።"
 
 #~ msgid "page.datasets.ia.intro"
 #~ msgstr ""
@@ -7730,16 +7731,16 @@ msgstr "ቀጣይ"
 #~ msgstr "የISBN አገር መረጃ"
 
 #~ msgid "page.datasets/isbn_ranges.intro"
-#~ msgstr "ይህን ዳታሴት ለ<a %(a_archival)s>መዝገብ</a> ወይም ለ<a %(a_llm)s>LLM ስልጠና</a> እንዲሆን ማስመሰል በፈለጉ ጊዜ እባክዎን ያነጋግሩን።"
+#~ msgstr "ይህን ዳታሴት ለ<a {a_archival}>መዝገብ</a> ወይም ለ<a {a_llm}>LLM ስልጠና</a> እንዲሆን ማስመሰል በፈለጉ ጊዜ እባክዎን ያነጋግሩን።"
 
 #~ msgid "page.datasets/isbn_ranges.text1"
-#~ msgstr "ዓለም አቀፍ የISBN ኤጀንሲ በተደጋጋሚ ለብሔራዊ የISBN ኤጀንሲዎች የሚመድብ ክልሎችን ይለቀቃል። ከዚህ በተነሳ ይህ ISBN ለምን አገር፣ ክልል፣ ወይም የቋንቋ ቡድን እንደሚሆን ማወቅ እንችላለን። እኛ በአሁኑ ጊዜ ይህን መረጃ በቀጥታ እንደሆነ በ<a %(a_isbnlib)s>isbnlib</a> የፓይተን ቤተ-መጻሕፍት እንጠቀማለን።"
+#~ msgstr "ዓለም አቀፍ የISBN ኤጀንሲ በተደጋጋሚ ለብሔራዊ የISBN ኤጀንሲዎች የሚመድብ ክልሎችን ይለቀቃል። ከዚህ በተነሳ ይህ ISBN ለምን አገር፣ ክልል፣ ወይም የቋንቋ ቡድን እንደሚሆን ማወቅ እንችላለን። እኛ በአሁኑ ጊዜ ይህን መረጃ በቀጥታ እንደሆነ በ<a {a_isbnlib}>isbnlib</a> የፓይተን ቤተ-መጻሕፍት እንጠቀማለን።"
 
 #~ msgid "page.datasets/isbn_ranges.resources"
 #~ msgstr "ምንጮች"
 
 #~ msgid "page.datasets/isbn_ranges.last_updated"
-#~ msgstr "መጨረሻ ዝመና: %(isbn_country_date)s (%(link)s)"
+#~ msgstr "መጨረሻ ዝመና: {isbn_country_date} ({link})"
 
 #~ msgid "page.datasets/isbn_ranges.isbn_website"
 #~ msgstr "የISBN ድህረገፅ"
@@ -7751,7 +7752,7 @@ msgstr "ቀጣይ"
 #~ msgstr "“scimag” ካልተካተተ"
 
 #~ msgid "page.faq.metadata.inspiration1"
-#~ msgstr "ሜታዳታ ማሰባሰብ ላይ ያለን መነሻ አሮን ስዋርት የ “እያንዳንዱ መጽሐፍ ለእያንዳንዱ ድር ገጽ” አላማ ነው፣ ለዚህም <a %(a_openlib)s>ኦፕን ላይብረሪ</a> ፈጠረ።"
+#~ msgstr "ሜታዳታ ማሰባሰብ ላይ ያለን መነሻ አሮን ስዋርት የ “እያንዳንዱ መጽሐፍ ለእያንዳንዱ ድር ገጽ” አላማ ነው፣ ለዚህም <a {a_openlib}>ኦፕን ላይብረሪ</a> ፈጠረ።"
 
 #~ msgid "page.faq.metadata.inspiration2"
 #~ msgstr "ያ ፕሮጀክት በጥሩ ሁኔታ ተጠናቋል፣ ነገር ግን በተለየ አቅም ሜታዳታ ማግኘት እንችላለን ያን እንደማይችሉ።"
@@ -7760,7 +7761,7 @@ msgstr "ቀጣይ"
 #~ msgstr "ሌላ እንክብካቤ በዓለም ላይ ስንት መጽሐፍት እንደሚኖሩ ማወቅ ነበር፣ ስለዚህ ስንት መጽሐፍት እንደሚያስቀመጥ ማስተዋል እንችላለን።"
 
 #~ msgid "page.partner_download.text1"
-#~ msgstr "ሁሉም ሰው ፋይሎችን በነፃ ለማውረድ እንዲችል ዕድል ለመስጠት፣ ይህን ፋይል ለማውረድ ከመቻሉ በፊት <strong>%(wait_seconds)s ሰከንዶች</strong> መጠበቅ አለብዎት።"
+#~ msgstr "ሁሉም ሰው ፋይሎችን በነፃ ለማውረድ እንዲችል ዕድል ለመስጠት፣ ይህን ፋይል ለማውረድ ከመቻሉ በፊት <strong>{wait_seconds} ሰከንዶች</strong> መጠበቅ አለብዎት።"
 
 #~ msgid "page.partner_download.automatic_refreshing"
 #~ msgstr ""
@@ -7772,10 +7773,10 @@ msgstr "ቀጣይ"
 #~ msgstr "Nexus/STC"
 
 #~ msgid "page.md5.box.download.convert"
-#~ msgstr "መቀየር: በመስመር ላይ መሳሪያዎችን በመጠቀም ቅርጸቶችን ቀይር። ለምሳሌ፣ ከepub ወደ pdf ለመቀየር፣ <a %(a_cloudconvert)s>CloudConvert</a> ተጠቀም።"
+#~ msgstr "መቀየር: በመስመር ላይ መሳሪያዎችን በመጠቀም ቅርጸቶችን ቀይር። ለምሳሌ፣ ከepub ወደ pdf ለመቀየር፣ <a {a_cloudconvert}>CloudConvert</a> ተጠቀም።"
 
 #~ msgid "page.md5.box.download.kindle"
-#~ msgstr "Kindle: ፋይሉን አውርድ (pdf ወይም epub ይደገፋሉ)፣ ከዚያም <a %(a_kindle)s>ወደ Kindle ላክ</a> በመስመር፣ መተግበሪያ፣ ወይም ኢሜል በመጠቀም። አጋዥ መሳሪያዎች: <a %(a_kobosend)s rel=\"noopener noreferrer nofollow\">1</a>."
+#~ msgstr "Kindle: ፋይሉን አውርድ (pdf ወይም epub ይደገፋሉ)፣ ከዚያም <a {a_kindle}>ወደ Kindle ላክ</a> በመስመር፣ መተግበሪያ፣ ወይም ኢሜል በመጠቀም። አጋዥ መሳሪያዎች: <a {a_kobosend} rel=\"noopener noreferrer nofollow\">1</a>."
 
 #~ msgid "page.md5.box.download.support_authors"
 #~ msgstr "ደጋፊ ደራሲዎች: ይህን እናወዳለህ እና ማስቻል ከቻልህ፣ እባክህ ኦሪጂናሉን መግዛት ወይም በቀጥታ ደራሲዎችን መደገፍ አስቡ።"
@@ -7784,10 +7785,10 @@ msgstr "ቀጣይ"
 #~ msgstr "ደጋፊ ቤተ-መጻሕፍት: ይህ በአካባቢዎ ቤተ-መጻሕፍት ካለ፣ በነጻ ከዚያ መበደር አስቡ።"
 
 #~ msgid "page.datasets.sources.isbndb.metadata1"
-#~ msgstr "%(icon)s በትንሽ ብትሆን በተመሳሳይ ከክፍያ መከለከል በስተቀር በትላልቅ አይገኝም"
+#~ msgstr "{icon} በትንሽ ብትሆን በተመሳሳይ ከክፍያ መከለከል በስተቀር በትላልቅ አይገኝም"
 
 #~ msgid "page.datasets.sources.isbndb.metadata2"
-#~ msgstr "%(icon)s የአና ማህደር የ <a %(isbndb)s>ISBNdb መታወቂያ</a> ስብስብ ይቆጣጠራል"
+#~ msgstr "{icon} የአና ማህደር የ <a {isbndb}>ISBNdb መታወቂያ</a> ስብስብ ይቆጣጠራል"
 
 #~ msgid "page.datasets.isbndb.title"
 #~ msgstr "ISBNdb"
@@ -7805,13 +7806,13 @@ msgstr "ቀጣይ"
 #~ msgstr "የ ISBNdb ስክሪፕት"
 
 #~ msgid "page.datasets.isbndb.release1.text4"
-#~ msgstr "በአሁኑ ጊዜ አንድ ቶረንት አለን፣ ይህም 4.4GB የተጠበቀ <a %(a_jsonl)s>JSON Lines</a> ፋይል (20GB ያልተጠበቀ): “isbndb_2022_09.jsonl.gz” ነው። አንድ “.jsonl” ፋይል ወደ PostgreSQL ለማስመጣት፣ እንደ <a %(a_script)s>ይህ ስክሪፕት</a> እንደሚመስል ነገር መጠቀም ትችላለህ። እንኳን በቀጥታ በእንደ %(example_code)s እንደሚመስል ነገር መጠቀም ትችላለህ ስለሆነ በቀጥታ እንዲሰራ ይችላል።"
+#~ msgstr "በአሁኑ ጊዜ አንድ ቶረንት አለን፣ ይህም 4.4GB የተጠበቀ <a {a_jsonl}>JSON Lines</a> ፋይል (20GB ያልተጠበቀ): “isbndb_2022_09.jsonl.gz” ነው። አንድ “.jsonl” ፋይል ወደ PostgreSQL ለማስመጣት፣ እንደ <a {a_script}>ይህ ስክሪፕት</a> እንደሚመስል ነገር መጠቀም ትችላለህ። እንኳን በቀጥታ በእንደ {example_code} እንደሚመስል ነገር መጠቀም ትችላለህ ስለሆነ በቀጥታ እንዲሰራ ይችላል።"
 
 #~ msgid "page.donate.wait"
-#~ msgstr "እባክዎን ቢያንስ <span %(span_hours)s>ሁለት ሰዓታት</span> ይጠብቁ (እና ይህን ገጽ ያድሱ) ከማንኛውም እያንዳንዱ እንደሚገኝ በፊት ከእኛ ጋር እንዲገናኙ።"
+#~ msgstr "እባክዎን ቢያንስ <span {span_hours}>ሁለት ሰዓታት</span> ይጠብቁ (እና ይህን ገጽ ያድሱ) ከማንኛውም እያንዳንዱ እንደሚገኝ በፊት ከእኛ ጋር እንዲገናኙ።"
 
 #~ msgid "page.codes.search_archive"
-#~ msgstr "አና አርካይቭን ለ “%(term)s” ፈልግ"
+#~ msgstr "አና አርካይቭን ለ “{term}” ፈልግ"
 
 #~ msgid "page.donate.payment.desc.alipay_wechat"
 #~ msgstr "በAlipay ወይም WeChat ይለግሱ። በሚቀጥለው ገጽ መካከል ሊመርጡ ይችላሉ።"
@@ -7820,28 +7821,28 @@ msgstr "ቀጣይ"
 #~ msgstr "በማህበራዊ ሚዲያ እና በመስመር ላይ መድረኮች ላይ ስለ አና አርካይቭ ማስታወቅ፣ መጽሐፍትን ወይም ዝርዝሮችን ማስተካከል ወይም ጥያቄዎችን መልስ መስጠት።"
 
 #~ msgid "page.datasets.sources.libgen_li.files2"
-#~ msgstr "%(icon)s የልብ ታሪኮች ስብስብ ተለያይቷል ነገር ግን ከ2022 ጀምሮ ያልታደሰ ቢሆንም <a %(libgenli)s>ቶረንቶች</a> አሉት፣ እኛ ግን ቀጥተኛ አውርዶች አለን።"
+#~ msgstr "{icon} የልብ ታሪኮች ስብስብ ተለያይቷል ነገር ግን ከ2022 ጀምሮ ያልታደሰ ቢሆንም <a {libgenli}>ቶረንቶች</a> አሉት፣ እኛ ግን ቀጥተኛ አውርዶች አለን።"
 
 #~ msgid "page.datasets.sources.libgen_li.files3"
-#~ msgstr "%(icon)s አና ማህደር እና Libgen.li በመተባበር የ <a %(comics)s>ኮሚክ መጻሕፍት</a> እና <a %(magazines)s>መጋዜኖች</a> ስብስቦችን ይቆጣጠራሉ።"
+#~ msgstr "{icon} አና ማህደር እና Libgen.li በመተባበር የ <a {comics}>ኮሚክ መጻሕፍት</a> እና <a {magazines}>መጋዜኖች</a> ስብስቦችን ይቆጣጠራሉ።"
 
 #~ msgid "page.datasets.sources.libgen_li.files4"
-#~ msgstr "%(icon)s ለሩሲያ ልብ የተደረገ የምርጥ መጻሕፍት እና የመደበኛ ሰነዶች ስብስብ ቶረንቶች የሉም።"
+#~ msgstr "{icon} ለሩሲያ ልብ የተደረገ የምርጥ መጻሕፍት እና የመደበኛ ሰነዶች ስብስብ ቶረንቶች የሉም።"
 
 #~ msgid "page.datasets.libgen_li.description4"
-#~ msgstr "ለተጨማሪ ይዘቶች ቶረንቶች አይገኙም። በ Libgen.li ድረ-ገጽ ላይ ያሉት ቶረንቶች እዚህ የተዘረዘሩ ሌሎች ቶረንቶች እንደ መስተካከል ናቸው። አንድ ልዩነት ግን ከ %(fiction_starting_point)s የሚጀምሩ የልብስ ቶረንቶች ናቸው። የኮሚክስና መጽሔቶች ቶረንቶች እንደ አና አርካይቭና Libgen.li በመተባበር ይለቀቃሉ።"
+#~ msgstr "ለተጨማሪ ይዘቶች ቶረንቶች አይገኙም። በ Libgen.li ድረ-ገጽ ላይ ያሉት ቶረንቶች እዚህ የተዘረዘሩ ሌሎች ቶረንቶች እንደ መስተካከል ናቸው። አንድ ልዩነት ግን ከ {fiction_starting_point} የሚጀምሩ የልብስ ቶረንቶች ናቸው። የኮሚክስና መጽሔቶች ቶረንቶች እንደ አና አርካይቭና Libgen.li በመተባበር ይለቀቃሉ።"
 
 #~ msgid "common.md5.servers.fast_partner.recommended"
-#~ msgstr "(%(recommended)s)"
+#~ msgstr "({recommended})"
 
 #~ msgid "page.datasets.upload.source.alexandrina"
-#~ msgstr "ከ <a %(a_href)s><q>Bibliotheca Alexandrina,</q></a> ስብስብ የተገኘ፣ ትክክለኛ ምንጭ ያልታወቀ። በከፊል ከthe-eye.eu እና ከሌሎች ምንጮች የተገኘ።"
+#~ msgstr "ከ <a {a_href}><q>Bibliotheca Alexandrina,</q></a> ስብስብ የተገኘ፣ ትክክለኛ ምንጭ ያልታወቀ። በከፊል ከthe-eye.eu እና ከሌሎች ምንጮች የተገኘ።"
 
 #~ msgid "layout.index.footer.list2.telegram"
 #~ msgstr "ቴሌግራም"
 
 #~ msgid "page.md5.box.download.option"
-#~ msgstr "አማራጭ #%(num)d: %(link)s %(extra)s"
+#~ msgstr "አማራጭ #{num:d}: {link} {extra}"
 
 #~ msgid "layout.index.footer.list1.header"
 #~ msgstr "አና አርካይቭ"
@@ -7877,34 +7878,34 @@ msgstr "ቀጣይ"
 #~ msgstr "እና ሌሎችም"
 
 #~ msgid "layout.index.header.tagline_newnew2a"
-#~ msgstr "⭐️&nbsp;እኛ %(libraries)sእንመስላለን።"
+#~ msgstr "⭐️&nbsp;እኛ {libraries}እንመስላለን።"
 
 #~ msgid "layout.index.header.tagline_newnew2b"
-#~ msgstr "እኛ %(scraped)sእንሰርጣለን እና እንከፋፋለን።"
+#~ msgstr "እኛ {scraped}እንሰርጣለን እና እንከፋፋለን።"
 
 #~ msgid "layout.index.header.tagline_open_source"
 #~ msgstr "ሁሉም ኮድ እና መረጃችን ፈቃድ ነው።"
 
 #~ msgid "layout.index.header.tagline"
-#~ msgstr "📚&nbsp;የዓለም ትልቁ በግልጽ የተከፈተ መረጃ ቤተ-መጻሕፍት። ⭐️&nbsp;Sci-Hub, Library Genesis, Z-Library, እና ሌሎችም እንመስላለን። 📈&nbsp;%(book_any)s መጻሕፍት, %(journal_article)s ጽሁፎች, %(book_comic)s ኮሚኮች, %(magazine)s መጽሔቶች — ለዘላለም የተጠበቁ።"
+#~ msgstr "📚&nbsp;የዓለም ትልቁ በግልጽ የተከፈተ መረጃ ቤተ-መጻሕፍት። ⭐️&nbsp;Sci-Hub, Library Genesis, Z-Library, እና ሌሎችም እንመስላለን። 📈&nbsp;{book_any} መጻሕፍት, {journal_article} ጽሁፎች, {book_comic} ኮሚኮች, {magazine} መጽሔቶች — ለዘላለም የተጠበቁ።"
 
 #~ msgid "layout.index.header.tagline_short"
 #~ msgstr "📚 የዓለም ትልቁ በግልጽ የተከፈተ መረጃ ቤተ-መጻሕፍት።<br>⭐️ Scihub, Libgen, Zlib, እና ሌሎችም እንመስላለን።"
 
 #~ msgid "page.faq.resources.domains"
-#~ msgstr "<a %(a_li)s>.li</a>, <a %(a_se)s>.se</a>, <a %(a_org)s>.org</a> — አማራጭ ድር አድራሻዎች"
+#~ msgstr "<a {a_li}>.li</a>, <a {a_se}>.se</a>, <a {a_org}>.org</a> — አማራጭ ድር አድራሻዎች"
 
 #~ msgid "page.volunteering.table.misc.task"
-#~ msgstr "በ <a %(a_telegram)s>በበጎ ፈቃደኞች ቻት በቴሌግራም</a> የተለጠፉ ትንሽ ተግባሮች። በተለምዶ ለአባላት ነው፣ አንዳንድ ጊዜ ለትንሽ ሽልማት።"
+#~ msgstr "በ <a {a_telegram}>በበጎ ፈቃደኞች ቻት በቴሌግራም</a> የተለጠፉ ትንሽ ተግባሮች። በተለምዶ ለአባላት ነው፣ አንዳንድ ጊዜ ለትንሽ ሽልማት።"
 
 #~ msgid "layout.index.footer.list3.link.slum"
-#~ msgstr "ስሉም (%(unaffiliated)s)"
+#~ msgstr "ስሉም ({unaffiliated})"
 
 #~ msgid "page.datasets.upload.source.bpb9v_direct"
 #~ msgstr "ከእኛ የተዋዋለ “bpb9v” በተለምዶ የDuXiu ፋይሎች፣ እንዲሁም አንድ ፋይል “WenQu” እና “SuperStar_Journals” (SuperStar የDuXiu ድርጅት ነው)።"
 
 #~ msgid "page.datasets.upload.source.cgiym_chinese"
-#~ msgstr "ከእኛ የተዋዋለ “cgiym” በተለያዩ ምንጮች የተወሰዱ የቻይና ጽሁፎች (እንደ ንዑስ ምድቦች የተወከሉ)፣ ከ<a %(a_href)s>China Machine Press</a> (አንድ ዋነኛ የቻይና አሳታሚ) ጨምሮ።"
+#~ msgstr "ከእኛ የተዋዋለ “cgiym” በተለያዩ ምንጮች የተወሰዱ የቻይና ጽሁፎች (እንደ ንዑስ ምድቦች የተወከሉ)፣ ከ<a {a_href}>China Machine Press</a> (አንድ ዋነኛ የቻይና አሳታሚ) ጨምሮ።"
 
 #~ msgid "page.datasets.upload.source.misc"
 #~ msgstr "በተለዋዋጭ የተሰጡ ትንሽ ማስቀመጫዎች፣ እንደ ራሳቸው ንዑስ ስብስብ ለመቆጠር በቂ ያልሆኑ፣ ነገር ግን እንደ ዝርዝር የተወከሉ።"
@@ -7919,7 +7920,7 @@ msgstr "ቀጣይ"
 #~ msgstr "<span></span>"
 
 #~ msgid "page.datasets.upload.source.woz9ts_direct"
-#~ msgstr "ንዑስ-ንዑስ ስብስቦች (እንደ ዳይሬክቶሪዎች የተወከሉ) ከተመኘ ተመራቂ “woz9ts”: <a %(a_program_think)s>program-think</a>, <a %(a_haodoo)s>haodoo</a>, <a %(a_skqs)s>skqs</a> (በ<a %(a_sikuquanshu)s>Dizhi(迪志)</a> በታይዋን), mebook (mebook.cc, 我的小书屋, የእኔ ትንሽ መጻሕፍት ቤት — woz9ts: “ይህ ጣቢያ በአብዛኛው ላይ ከፍተኛ ጥራት ያላቸው የኤ-መጻሕፍት ፋይሎችን ማካፈል ላይ ያተኮረ ነው፣ ከእነዚህም አንዳንዶቹ በባለቤቱ ራሱ የተደረጉ ናቸው። ባለቤቱ በ2019 ተያዘ እና እሱ ያካፈለውን ፋይሎች ማንኛውም ሰው ሰብስቦ አደረገ።”)."
+#~ msgstr "ንዑስ-ንዑስ ስብስቦች (እንደ ዳይሬክቶሪዎች የተወከሉ) ከተመኘ ተመራቂ “woz9ts”: <a {a_program_think}>program-think</a>, <a {a_haodoo}>haodoo</a>, <a {a_skqs}>skqs</a> (በ<a {a_sikuquanshu}>Dizhi(迪志)</a> በታይዋን), mebook (mebook.cc, 我的小书屋, የእኔ ትንሽ መጻሕፍት ቤት — woz9ts: “ይህ ጣቢያ በአብዛኛው ላይ ከፍተኛ ጥራት ያላቸው የኤ-መጻሕፍት ፋይሎችን ማካፈል ላይ ያተኮረ ነው፣ ከእነዚህም አንዳንዶቹ በባለቤቱ ራሱ የተደረጉ ናቸው። ባለቤቱ በ2019 ተያዘ እና እሱ ያካፈለውን ፋይሎች ማንኛውም ሰው ሰብስቦ አደረገ።”)."
 
 #~ msgid "blog.llmstxt.text2"
 #~ msgstr ""

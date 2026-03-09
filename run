@@ -59,7 +59,7 @@ function lint:types {
 }
 
 function lint:translations {
-  cmd uv run ./bin/validate-translations "${@:-check}"
+  cmd uv run pytest test/translations/
 }
 
 function format {

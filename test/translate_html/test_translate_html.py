@@ -58,12 +58,12 @@ class TestBasicTranslation:
         assert "goodbye" in msg_ids
 
     def test_percent_sign_escaping(self):
-        """Test that percent signs are properly escaped in translation strings."""
+        """Test that percent signs are not escaped in translation strings."""
         html = '<p t-msgid="percent">This is 100% correct</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
         # Percent signs should be doubled in the translation string
-        assert messages[0].string == "This is 100%% correct"
+        assert messages[0].string == "This is 100% correct"
 
 
 class TestLinkPlaceholders:

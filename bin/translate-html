@@ -603,8 +603,6 @@ class HTMLTranslator:
         Process text content, collecting it into translation strings.
 
         Text inside ``t-msgid`` blocks is added to the translation string.
-        Percent signs are escaped (%% -> %) because the translation strings
-        use Python's % formatting for placeholder substitution.
 
         Text inside ``<t-expr>`` tags is accumulated as literal content.
         """
@@ -623,7 +621,7 @@ class HTMLTranslator:
         parent_context_info = self.context_stack[-1] if self.context_stack else None
         if isinstance(parent_context_info, TranslationContext):
             # Escape % signs for Python string formatting (used in gettext placeholders)
-            self.translations[parent_context_info.key] += data.replace("%", "%%")
+            self.translations[parent_context_info.key] += data
         else:
             self.processed_tokens.append(token)
 

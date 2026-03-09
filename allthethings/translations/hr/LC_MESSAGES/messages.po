@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Upute za plaćanje sada su zastarjele. Ako želite uplatiti novu donaciju, upotrijebite gumb „Ponovno naruči” iznad."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Važna napomena:</strong> Cijene kriptovaluta mogu snažno oscilirati, ponekad i do 20%% u samo nekoliko minuta. To je ipak manje od naknada koje imamo s mnogim pružateljima plaćanja, koji često naplaćuju 50–60%% za rad s „dobrotvornom organizacijom iz sjene” poput nas. <u>Ako nam pošaljete potvrdu s izvornom cijenom koju ste platili, i dalje ćemo vam pripisati odabrano članstvo na računu</u> (sve dok potvrda nije starija od nekoliko sati). Zaista cijenimo što ste spremni tolerirati ovakve stvari kako biste nas podržali! ❤️"
+msgstr "<strong>Važna napomena:</strong> Cijene kriptovaluta mogu snažno oscilirati, ponekad i do 20% u samo nekoliko minuta. To je ipak manje od naknada koje imamo s mnogim pružateljima plaćanja, koji često naplaćuju 50–60% za rad s „dobrotvornom organizacijom iz sjene” poput nas. <u>Ako nam pošaljete potvrdu s izvornom cijenom koju ste platili, i dalje ćemo vam pripisati odabrano članstvo na računu</u> (sve dok potvrda nije starija od nekoliko sati). Zaista cijenimo što ste spremni tolerirati ovakve stvari kako biste nas podržali! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Ova je donacija istekla. Molimo otkažite je i izradite novu."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "U manje od 300 kb, ova slika sažeto prikazuje najveći u potpunosti otvoreni „popis knjiga” ikada sastavljen u povijesti čovječanstva (ukupno nekoliko stotina GB komprimirano)."
 
 msgid "blog.all-isbns.text3"
-msgstr "Također pokazuje: ostalo je još puno posla oko izrade sigurnosnih kopija knjiga (imamo samo 16%%)."
+msgstr "Također pokazuje: ostalo je još puno posla oko izrade sigurnosnih kopija knjiga (imamo samo 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Pozadina"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Semantički duplikati (različiti skenovi iste knjige) teoretski se mogu filtrirati, ali je to nezgodno. Pri ručnom pregledavanju stripova pronašli smo previše lažno pozitivnih rezultata."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Postoje i neki duplikati isključivo prema MD5, što je relativno rasipno, ali bi njihovo filtriranje donijelo tek oko 1%% uštede. Na ovoj razini to je i dalje oko 1 TB, ali također, na ovoj razini 1 TB zapravo nije bitan. Radije ne bismo riskirali da u tom procesu slučajno uništimo podatke."
+msgstr "Postoje i neki duplikati isključivo prema MD5, što je relativno rasipno, ali bi njihovo filtriranje donijelo tek oko 1% uštede. Na ovoj razini to je i dalje oko 1 TB, ali također, na ovoj razini 1 TB zapravo nije bitan. Radije ne bismo riskirali da u tom procesu slučajno uništimo podatke."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Pronašli smo gomilu neknjižnih podataka, poput filmova temeljenih na stripovima. I to djeluje rasipno, budući da su već široko dostupni na druge načine. Međutim, shvatili smo da ne možemo jednostavno filtrirati filmske datoteke, jer postoje i <em>interaktivni stripovi</em> koji su izdani za računalo, a koje je netko snimio i spremio kao filmove."
@@ -2141,7 +2141,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "S Gusarskim zrcalom knjižnica (UREĐIVANJE: premješteno na <a {wikipedia_annas_archive}>Annina arhiva</a>), naš je cilj uzeti sve knjige na svijetu i sačuvati ih zauvijek.<sup>1</sup> Između naših Z-Library torrenta i originalnih Library Genesis torrenta imamo 11,783,153 datoteka. Ali koliko je to zapravo? Kad bismo ispravno uklonili duplikate tih datoteka, koji postotak svih knjiga na svijetu smo sačuvali? Doista bismo voljeli imati nešto poput ovoga:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% čovječanstvove pisane baštine sačuvano zauvijek"
+msgstr "10% čovječanstvove pisane baštine sačuvano zauvijek"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Za postotak nam treba nazivnik: ukupan broj knjiga ikad objavljenih.<sup>2</sup> Prije propasti Google Booksa, inženjer na projektu, Leonid Taycher, <a {booksearch_blogspot}>pokušao je procijeniti</a> taj broj. Došao je — u šali — do 129,864,880 („barem do nedjelje”). Procijenio je taj broj izradom objedinjene baze podataka svih knjiga na svijetu. Za to je prikupio različite Datasets i zatim ih spajao na razne načine."
@@ -2851,7 +2851,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Klasteri izdanja koje smo otkrili omogućili su nam da značajno smanjimo broj upita za posjede, ali to je bilo nepotpuno. Trebao nam je novi način za uklanjanje duplikata OCLC brojeva koji su predstavljali isto djelo."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Nakon dodatnog istraživanja početnog WorldCat scrapea, osmislili smo metodu temeljenu na ISBN-ovima. Važno je napomenuti da jedan WorldCat zapis može navoditi više ISBN-ova, a jedan ISBN može biti povezan s više WorldCat zapisa s različitim OCLC brojevima. Ponekad WorldCat zapisi s istim ISBN-om predstavljaju očito različite knjige (prema naslovu, autoru itd.). Kako bismo imali smisla u tim dupliciranim i preklapajućim informacijama, izradili smo mapu od ISBN-a do OCLC brojeva, a zatim smo saželi sve zapise s istim ISBN-om i sličnim naslovima, određenim Levenshtein sličnosti >80%%. To nam je omogućilo da odaberemo jedan OCLC broj za scrape za svaki par ISBN-naslov. Dodatno smo smanjili popis podataka o posjedima za scrape na temelju prethodno otkrivenih klastera izdanja (OCLC brojevi unutar istog klastera izdanja su sažeti) i na temelju polja „other formats” koje je bilo prisutno u nekim zapisima iz početnog WorldCat scrapea. Započeli smo scrape posjeda s popisom od 70M zapisa, u odnosu na početnih 170M."
+msgstr "Nakon dodatnog istraživanja početnog WorldCat scrapea, osmislili smo metodu temeljenu na ISBN-ovima. Važno je napomenuti da jedan WorldCat zapis može navoditi više ISBN-ova, a jedan ISBN može biti povezan s više WorldCat zapisa s različitim OCLC brojevima. Ponekad WorldCat zapisi s istim ISBN-om predstavljaju očito različite knjige (prema naslovu, autoru itd.). Kako bismo imali smisla u tim dupliciranim i preklapajućim informacijama, izradili smo mapu od ISBN-a do OCLC brojeva, a zatim smo saželi sve zapise s istim ISBN-om i sličnim naslovima, određenim Levenshtein sličnosti >80%. To nam je omogućilo da odaberemo jedan OCLC broj za scrape za svaki par ISBN-naslov. Dodatno smo smanjili popis podataka o posjedima za scrape na temelju prethodno otkrivenih klastera izdanja (OCLC brojevi unutar istog klastera izdanja su sažeti) i na temelju polja „other formats” koje je bilo prisutno u nekim zapisima iz početnog WorldCat scrapea. Započeli smo scrape posjeda s popisom od 70M zapisa, u odnosu na početnih 170M."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "Prvi endpoint koji smo scrapeali bio je endpoint „search_holdings_summary”. Te smo upite izvršavali s postavljenim parametrom „sva izdanja”. To je vratilo informacije o broju posjeda i izdanja za OCLC broj. Ti su zapisi u objavi s tipom <code>search_holdings_summary_all_editions</code>."
@@ -2889,12 +2889,12 @@ msgstr "Od 8 milijuna OCLC brojeva gdje su oba krajnja točka dala “totalHoldi
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% spada u Tier 1<br>\n"
-"      * <strong>Samo 1.8%% zapisa Tier 1 su sadržani u Anninoj Arhivi!</strong><br>\n"
-"  * 6%% spada u Tier 2<br>\n"
-"      * <strong>Samo 2.3%% zapisa Tier 2 su sadržani u Anninoj Arhivi!</strong><br>\n"
-"  * 35%% spada u Tier 3 — mogući lažno pozitivni rijetke knjige<br>\n"
-"      * <strong>4.8%% zapisa Tier 3 su u Anninoj Arhivi, više nego u ostalim kategorijama.</strong><br>"
+"* 59% spada u Tier 1<br>\n"
+"      * <strong>Samo 1.8% zapisa Tier 1 su sadržani u Anninoj Arhivi!</strong><br>\n"
+"  * 6% spada u Tier 2<br>\n"
+"      * <strong>Samo 2.3% zapisa Tier 2 su sadržani u Anninoj Arhivi!</strong><br>\n"
+"  * 35% spada u Tier 3 — mogući lažno pozitivni rijetke knjige<br>\n"
+"      * <strong>4.8% zapisa Tier 3 su u Anninoj Arhivi, više nego u ostalim kategorijama.</strong><br>"
 
 #, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text21"
@@ -3767,7 +3767,7 @@ msgstr "URL za određeni kod"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "„%%s” bit će zamijenjeno vrijednošću koda"
+msgstr "„%s” bit će zamijenjeno vrijednošću koda"
 
 msgid "page.codes.generic_url"
 msgstr "Generički URL"
@@ -3902,7 +3902,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Veličina"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% zrcaljeno od AA / torrenti dostupni"
+msgstr "% zrcaljeno od AA / torrenti dostupni"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Postotci broja datoteka"
@@ -3941,7 +3941,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA kontrolirana digitalna posudba"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ datoteka je pretraživo."
+msgstr "98%+ datoteka je pretraživo."
 
 msgid "page.datasets.overview.total"
 msgstr "Ukupno"
@@ -4761,7 +4761,7 @@ msgid "page.home.preservation.text2"
 msgstr "Ova široka distribucija, u kombinaciji s kôdom otvorenog koda, čini našu web-stranicu otpornom na uklanjanja i osigurava dugoročno očuvanje znanja i kulture čovječanstva. Saznajte više o <a href=\"/datasets\">našim datasets</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Procjenjujemo da smo sačuvali oko <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% svjetskih knjiga</a>."
+msgstr "Procjenjujemo da smo sačuvali oko <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% svjetskih knjiga</a>."
 
 msgid "page.home.access.header"
 msgstr "Pristup"
@@ -5742,10 +5742,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Većina našeg koda je otvorenog koda (open source), i to ćemo tražiti i za vaš kod pri dodjeli nagrade. Postoje neke iznimke o kojima možemo razgovarati pojedinačno."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Nagrade se dodjeljuju prvoj osobi koja dovrši zadatak. Slobodno komentirajte na kartici nagrade kako biste drugima dali do znanja da radite na nečemu, kako bi drugi mogli pričekati ili vas kontaktirati radi suradnje. No imajte na umu da su i drugi i dalje slobodni raditi na tome te vas pokušati preteći. Međutim, ne dodjeljujemo nagrade za površno odrađen posao. Ako dvije visokokvalitetne predaje stignu blizu jedna drugoj (unutar dan ili dva), možemo odlučiti dodijeliti nagrade objema, prema vlastitoj procjeni, npr. 100%% za prvu predaju i 50%% za drugu predaju (ukupno 150%%)."
+msgstr "Nagrade se dodjeljuju prvoj osobi koja dovrši zadatak. Slobodno komentirajte na kartici nagrade kako biste drugima dali do znanja da radite na nečemu, kako bi drugi mogli pričekati ili vas kontaktirati radi suradnje. No imajte na umu da su i drugi i dalje slobodni raditi na tome te vas pokušati preteći. Međutim, ne dodjeljujemo nagrade za površno odrađen posao. Ako dvije visokokvalitetne predaje stignu blizu jedna drugoj (unutar dan ili dva), možemo odlučiti dodijeliti nagrade objema, prema vlastitoj procjeni, npr. 100% za prvu predaju i 50% za drugu predaju (ukupno 150%)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Za veće nagrade (posebno nagrade za scraping), javite nam se kada dovršite ~5%% te kada ste sigurni da će se vaša metoda moći skalirati do pune prekretnice. Morat ćete s nama podijeliti svoju metodu kako bismo mogli dati povratne informacije. Također, na taj način možemo odlučiti što učiniti ako je više ljudi blizu nagrade, primjerice potencijalno je dodijeliti više osoba, potaknuti ljude da se udruže itd."
+msgstr "Za veće nagrade (posebno nagrade za scraping), javite nam se kada dovršite ~5% te kada ste sigurni da će se vaša metoda moći skalirati do pune prekretnice. Morat ćete s nama podijeliti svoju metodu kako bismo mogli dati povratne informacije. Također, na taj način možemo odlučiti što učiniti ako je više ljudi blizu nagrade, primjerice potencijalno je dodijeliti više osoba, potaknuti ljude da se udruže itd."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "UPOZORENJE: zadaci s visokim nagradama su <strong>teški</strong> — možda je mudro započeti s lakšima."

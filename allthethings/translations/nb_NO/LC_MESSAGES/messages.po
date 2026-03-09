@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Betalingsinstruksjonene er utdatert. Hvis du har lyst til å lage en annen donasjon, klikk på \"Bestill på nytt\" knappen ovenfor."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Viktig! NB:</strong> Kryptovaluta kan svinge voldsomt, noen ganger til og med så mye som 20%% i noen få minutter. Dette er fortsatt mindre enn gebyrene vi pådrar oss med mange betalingsleverandører, som ofte tar 50 til 60%% for å samarbeide med en \"skyggeveldedighet\" som oss.<u>Hvis du sender oss kvitteringen med den originale prisen du betalte, vil vi fortsatt kreditere kontoen din for det valgte medlemskapet</u> (så lenge kvitteringen ikke er eldre enn noen få timer). Vi setter stor pris på at du er villig til å holde ut med ting som dette for å støtte oss! ❤️"
+msgstr "<strong>Viktig! NB:</strong> Kryptovaluta kan svinge voldsomt, noen ganger til og med så mye som 20% i noen få minutter. Dette er fortsatt mindre enn gebyrene vi pådrar oss med mange betalingsleverandører, som ofte tar 50 til 60% for å samarbeide med en \"skyggeveldedighet\" som oss.<u>Hvis du sender oss kvitteringen med den originale prisen du betalte, vil vi fortsatt kreditere kontoen din for det valgte medlemskapet</u> (så lenge kvitteringen ikke er eldre enn noen få timer). Vi setter stor pris på at du er villig til å holde ut med ting som dette for å støtte oss! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Donasjonen har utløpt. Vennligst avbryt og lag en ny en."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "På under 300 KB representerer dette bildet på en konsis måte den største fullstendig åpne «boklisten» som noen gang er satt sammen i menneskehetens historie (noen hundre GB komprimert i sin helhet)."
 
 msgid "blog.all-isbns.text3"
-msgstr "Det viser også: det gjenstår mye arbeid med å sikkerhetskopiere bøker (vi har bare 16%%)."
+msgstr "Det viser også: det gjenstår mye arbeid med å sikkerhetskopiere bøker (vi har bare 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Bakgrunn"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Semantiske duplikater (ulike skann av samme bok) kan i teorien filtreres bort, men det er vanskelig. Da vi gikk manuelt gjennom tegneseriene, fant vi altfor mange falske positiver."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Det finnes noen duplikater kun basert på MD5, noe som er relativt sløsende, men å filtrere dem bort ville bare gitt oss omtrent 1%% i besparelse. I denne skalaen er det fortsatt rundt 1 TB, men også: i denne skalaen betyr 1 TB ikke så mye. Vi vil heller ikke risikere å komme til å ødelegge data ved et uhell i denne prosessen."
+msgstr "Det finnes noen duplikater kun basert på MD5, noe som er relativt sløsende, men å filtrere dem bort ville bare gitt oss omtrent 1% i besparelse. I denne skalaen er det fortsatt rundt 1 TB, men også: i denne skalaen betyr 1 TB ikke så mye. Vi vil heller ikke risikere å komme til å ødelegge data ved et uhell i denne prosessen."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Vi fant en del data som ikke er bøker, som for eksempel filmer basert på tegneserier. Det virker også sløsende, siden disse allerede er bredt tilgjengelige på andre måter. Vi innså imidlertid at vi ikke bare kunne filtrere bort filmfiler, siden det også finnes <em>interaktive tegneserier</em> som ble lansert på datamaskin, og som noen har tatt opp og lagret som filmer."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Med Pirate Library Mirror (RED.: flyttet til <a {wikipedia_annas_archive}>Annas arkiv</a>) er målet vårt å ta alle bøkene i verden og bevare dem for alltid.<sup>1</sup> Mellom våre Z-Library-torrenter og de opprinnelige Library Genesis-torrentene har vi 11 783 153 filer. Men hvor mye er egentlig det? Hvis vi dedupliserte disse filene på riktig måte, hvilken prosentandel av alle verdens bøker har vi bevart? Vi skulle virkelig ønske å ha noe slikt som dette:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% av menneskehetens skriftlige kulturarv bevart for alltid"
+msgstr "10% av menneskehetens skriftlige kulturarv bevart for alltid"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "For en prosentandel trenger vi en nevner: det totale antallet bøker som noen gang er utgitt.<sup>2</sup> Før Google Books’ fall forsøkte en ingeniør på prosjektet, Leonid Taycher, å <a {booksearch_blogspot}>anslå</a> dette tallet. Han kom — med et glimt i øyet — frem til 129 864 880 («i hvert fall frem til søndag»). Han anslo tallet ved å bygge en samlet database over alle verdens bøker. For å få til dette samlet han ulike Datasets og slo dem deretter sammen på forskjellige måter."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Utgaveklyngene vi fant, gjorde at vi kunne redusere antallet beholdningsforespørsler betydelig, men det var ikke komplett. Vi trengte en ny måte å avduplisere OCLC-numre som representerte samme verk."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Etter å ha utforsket den første WorldCat-scrapen mer, utviklet vi en metode basert på ISBN-er. Det er viktig å merke seg at én WorldCat-oppføring kan liste flere ISBN-er, og ett ISBN kan være koblet til flere WorldCat-oppføringer med ulike OCLC-numre. Noen ganger representerer WorldCat-oppføringer med samme ISBN åpenbart forskjellige bøker (etter tittel, forfatter osv.). For å få mening ut av denne dupliserte og overlappende informasjonen, lagde vi et kart fra ISBN til OCLC-numre, og slo deretter sammen alle oppføringer med samme ISBN og lignende titler, bestemt ved Levenshtein-likhet på >80%%. Dette lot oss velge ett OCLC-nummer å scrape for hvert ISBN–tittel-par. Vi reduserte listen over beholdningsinformasjon som skulle scrapes ytterligere basert på de tidligere oppdagede utgaveklyngene (OCLC-numre innen samme utgaveklynge ble slått sammen) og basert på feltet «other formats» som var til stede i noen oppføringer fra den første WorldCat-scrapen. Vi startet beholdningsscrapen med en liste på 70M oppføringer, ned fra 170M i utgangspunktet."
+msgstr "Etter å ha utforsket den første WorldCat-scrapen mer, utviklet vi en metode basert på ISBN-er. Det er viktig å merke seg at én WorldCat-oppføring kan liste flere ISBN-er, og ett ISBN kan være koblet til flere WorldCat-oppføringer med ulike OCLC-numre. Noen ganger representerer WorldCat-oppføringer med samme ISBN åpenbart forskjellige bøker (etter tittel, forfatter osv.). For å få mening ut av denne dupliserte og overlappende informasjonen, lagde vi et kart fra ISBN til OCLC-numre, og slo deretter sammen alle oppføringer med samme ISBN og lignende titler, bestemt ved Levenshtein-likhet på >80%. Dette lot oss velge ett OCLC-nummer å scrape for hvert ISBN–tittel-par. Vi reduserte listen over beholdningsinformasjon som skulle scrapes ytterligere basert på de tidligere oppdagede utgaveklyngene (OCLC-numre innen samme utgaveklynge ble slått sammen) og basert på feltet «other formats» som var til stede i noen oppføringer fra den første WorldCat-scrapen. Vi startet beholdningsscrapen med en liste på 70M oppføringer, ned fra 170M i utgangspunktet."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "Det første endepunktet vi scraped, var «search_holdings_summary»-endepunktet. Vi utførte disse forespørslene med parameteren «alle utgaver» satt. Dette returnerte informasjon om antallet beholdninger og utgaver for et OCLC-nummer. Disse oppføringene finnes i utgivelsen med typen <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "Av de 8M OCLC-numrene der begge endepunktene returnerte en «totalHoldin
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% er nivå 1<br>\n"
-"      * <strong>Bare 1.8%% av nivå 1-postene finnes i Annas Arkiv!</strong><br>\n"
-"  * 6%% er nivå 2<br>\n"
-"      * <strong>Bare 2.3%% av nivå 2-postene finnes i Annas Arkiv!</strong><br>\n"
-"  * 35%% er nivå 3 — kan være falske positive sjeldne bøker<br>\n"
-"      * <strong>4.8%% av nivå 3-postene finnes i Annas Arkiv, høyere enn de andre kategoriene.</strong><br>"
+"* 59% er nivå 1<br>\n"
+"      * <strong>Bare 1.8% av nivå 1-postene finnes i Annas Arkiv!</strong><br>\n"
+"  * 6% er nivå 2<br>\n"
+"      * <strong>Bare 2.3% av nivå 2-postene finnes i Annas Arkiv!</strong><br>\n"
+"  * 35% er nivå 3 — kan være falske positive sjeldne bøker<br>\n"
+"      * <strong>4.8% av nivå 3-postene finnes i Annas Arkiv, høyere enn de andre kategoriene.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Vi kan gjenta dette for hvert intervall av beholdningstall for å få en sortert liste over sjeldne bøker."
@@ -3747,7 +3747,7 @@ msgstr "URL for en spesifikk kode"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "«%%s» vil bli erstattet med kodens verdi"
+msgstr "«%s» vil bli erstattet med kodens verdi"
 
 msgid "page.codes.generic_url"
 msgstr "Generisk URL"
@@ -3881,7 +3881,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Størrelse"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% speilet av AA / torrenter tilgjengelig"
+msgstr "% speilet av AA / torrenter tilgjengelig"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Prosentandeler av antall filer"
@@ -3919,7 +3919,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA kontrollert digital utlån"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ av filene er søkbare."
+msgstr "98%+ av filene er søkbare."
 
 msgid "page.datasets.overview.total"
 msgstr "Totalt"
@@ -4723,7 +4723,7 @@ msgid "page.home.preservation.text2"
 msgstr "Denne brede distribusjonen, kombinert med åpen kildekode, gjør nettstedet vårt robust mot nedtakninger og sikrer langsiktig bevaring av menneskehetens kunnskap og kultur. Les mer om <a href=\"/datasets\">datasetsene våre</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Vi anslår at vi har bevart omtrent <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% av verdens bøker</a>."
+msgstr "Vi anslår at vi har bevart omtrent <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% av verdens bøker</a>."
 
 msgid "page.home.access.header"
 msgstr "Tilgang"
@@ -5705,10 +5705,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Det meste av koden vår er åpen kildekode, og vi vil be om det samme for koden din når vi deler ut belønningen. Det finnes noen unntak som vi kan diskutere individuelt."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Belønninger tildeles den første personen som fullfører en oppgave. Kommenter gjerne på en belønningssak for å gi andre beskjed om at du jobber med noe, slik at andre kan vente eller kontakte deg for å samarbeide. Men vær klar over at andre fortsatt står fritt til å jobbe med det også og prøve å slå deg. Vi tildeler imidlertid ikke belønninger for slurvete arbeid. Hvis to innleveringer av høy kvalitet kommer tett etter hverandre (innen en dag eller to), kan vi etter eget skjønn velge å gi belønning til begge, for eksempel 100%% for den første innleveringen og 50%% for den andre (altså 150%% totalt)."
+msgstr "Belønninger tildeles den første personen som fullfører en oppgave. Kommenter gjerne på en belønningssak for å gi andre beskjed om at du jobber med noe, slik at andre kan vente eller kontakte deg for å samarbeide. Men vær klar over at andre fortsatt står fritt til å jobbe med det også og prøve å slå deg. Vi tildeler imidlertid ikke belønninger for slurvete arbeid. Hvis to innleveringer av høy kvalitet kommer tett etter hverandre (innen en dag eller to), kan vi etter eget skjønn velge å gi belønning til begge, for eksempel 100% for den første innleveringen og 50% for den andre (altså 150% totalt)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "For de større belønningene (særlig skrapebelønninger), kontakt oss når du har fullført ~5%% av det, og du er trygg på at metoden din vil skalere til hele milepælen. Du må dele metoden din med oss slik at vi kan gi tilbakemelding. På denne måten kan vi også avgjøre hva vi gjør hvis flere personer nærmer seg en belønning, for eksempel å dele den ut til flere, oppmuntre til samarbeid, osv."
+msgstr "For de større belønningene (særlig skrapebelønninger), kontakt oss når du har fullført ~5% av det, og du er trygg på at metoden din vil skalere til hele milepælen. Du må dele metoden din med oss slik at vi kan gi tilbakemelding. På denne måten kan vi også avgjøre hva vi gjør hvis flere personer nærmer seg en belønning, for eksempel å dele den ut til flere, oppmuntre til samarbeid, osv."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "ADVARSEL: oppgavene med høy belønning er <strong>vanskelige</strong> — det kan være lurt å starte med enklere."

@@ -573,7 +573,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "The payment instructions are now outdated. If you would like to make another donation, use the “Reorder” button above."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Important note:</strong> Crypto prices can fluctuate wildly, sometimes even as much as 20%% in a few minutes. This is still less than the fees we incur with many payment providers, who often charge 50-60%% for working with a “shadow charity” like us. <u>If you send us the receipt with the original price you paid, we will still credit your account for the chosen membership</u> (as long as the receipt is not older than a few hours). We really appreciate that you’re willing to put up with stuff like this in order to support us! ❤️"
+msgstr "<strong>Important note:</strong> Crypto prices can fluctuate wildly, sometimes even as much as 20% in a few minutes. This is still less than the fees we incur with many payment providers, who often charge 50-60% for working with a “shadow charity” like us. <u>If you send us the receipt with the original price you paid, we will still credit your account for the chosen membership</u> (as long as the receipt is not older than a few hours). We really appreciate that you’re willing to put up with stuff like this in order to support us! ❤️"
 
 msgid "page.donation.expired"
 msgstr "This donation has expired. Please cancel and create a new one."
@@ -1305,7 +1305,7 @@ msgid "blog.all-isbns.text2"
 msgstr "In less than 300kb, this picture succinctly represents the largest fully open “list of books” ever assembled in the history of humanity (a few hundred GB compressed in full)."
 
 msgid "blog.all-isbns.text3"
-msgstr "It also shows: there is a lot of work left in backing up books (we only have 16%%)."
+msgstr "It also shows: there is a lot of work left in backing up books (we only have 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Background"
@@ -1764,7 +1764,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Semantic duplicates (different scans of the same book) can theoretically be filtered out, but it is tricky. When manually looking through the comics we found too many false positives."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "There are some duplicates purely by MD5, which is relatively wasteful, but filtering those out would only give us about 1%% in savings. At this scale that’s still about 1TB, but also, at this scale 1TB doesn’t really matter. We’d rather not risk accidentally destroying data in this process."
+msgstr "There are some duplicates purely by MD5, which is relatively wasteful, but filtering those out would only give us about 1% in savings. At this scale that’s still about 1TB, but also, at this scale 1TB doesn’t really matter. We’d rather not risk accidentally destroying data in this process."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "We found a bunch of non-book data, such as movies based on comic books. That also seems wasteful, since these are already widely available through other means. However, we realized that we couldn’t just filter out movie files, since there are also <em>interactive comic books</em> that were released on the computer, which someone recorded and saved as movies."
@@ -2127,7 +2127,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "With the Pirate Library Mirror (EDIT: moved to <a {wikipedia_annas_archive}>Anna’s Archive</a>), our aim is to take all the books in the world, and preserve them forever.<sup>1</sup> Between our Z-Library torrents, and the original Library Genesis torrents, we have 11,783,153 files. But how many is that, really? If we properly deduplicated those files, what percentage of all the books in the world have we preserved? We’d really like to have something like this:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% of humanity’s written heritage preserved forever"
+msgstr "10% of humanity’s written heritage preserved forever"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "For a percentage, we need a denominator: the total number of books ever published.<sup>2</sup> Before the demise of Google Books, an engineer on the project, Leonid Taycher, <a {booksearch_blogspot}>tried to estimate</a> this number. He came up — tongue-in-cheek — with 129,864,880 (“at least until Sunday”). He estimated this number by building a unified database of all the books in the world. For this, he pulled together different datasets and then merged them in various ways."
@@ -2831,7 +2831,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "The edition clusters we discovered allowed us to significantly decrease the number of holdings queries, but it was incomplete. We needed a new way to deduplicate OCLC numbers that represented the same work."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "After exploring the initial WorldCat scrape more, we devised a method based on ISBNs. It’s important to note that a single WorldCat record can list multiple ISBNs, and a single ISBN can be linked to multiple Worldcat records with different OCLC numbers. Sometimes, WorldCat records with the same ISBN represent obviously different books (by title, author, etc). To make sense of this duplicated and overlapping information, we created a map from ISBN to OCLC numbers, then collapsed all records with the same ISBN and similar titles, determined by Levenshtein similarity of >80%%. This allowed us to pick one OCLC number to scrape for each ISBN-title pair. We further reduced the list of holdings information to scrape based on the previously discovered editions clusters (OCLC numbers within the same edition cluster were collapsed) and based on \"other formats\" field that was present in some records from the initial WorldCat scrape. We began the holdings scrape with a list of 70M records, down from 170M initially."
+msgstr "After exploring the initial WorldCat scrape more, we devised a method based on ISBNs. It’s important to note that a single WorldCat record can list multiple ISBNs, and a single ISBN can be linked to multiple Worldcat records with different OCLC numbers. Sometimes, WorldCat records with the same ISBN represent obviously different books (by title, author, etc). To make sense of this duplicated and overlapping information, we created a map from ISBN to OCLC numbers, then collapsed all records with the same ISBN and similar titles, determined by Levenshtein similarity of &gt;80%. This allowed us to pick one OCLC number to scrape for each ISBN-title pair. We further reduced the list of holdings information to scrape based on the previously discovered editions clusters (OCLC numbers within the same edition cluster were collapsed) and based on \"other formats\" field that was present in some records from the initial WorldCat scrape. We began the holdings scrape with a list of 70M records, down from 170M initially."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "The first endpoint we scraped was the \"search_holdings_summary\" endpoint. We performed these queries with the \"all editions\" parameter set. This returned information about the number of holdings and editions for a OCLC number. These records are in the release with type <code>search_holdings_summary_all_editions</code>."
@@ -2862,12 +2862,12 @@ msgstr "Of the 8M OCLC numbers where both endpoints returned a “totalHoldingCo
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% are tier 1<br>\n"
-"      * <strong>Only 1.8%% of tier 1 records are contained in Anna’s Archive!</strong><br>\n"
-"  * 6%% are tier 2<br>\n"
-"      * <strong>Only 2.3%% of tier 2 records are contained in Anna’s Archive!</strong><br>\n"
-"  * 35%% are tier 3 — may be false positive rare books<br>\n"
-"      * <strong>4.8%% of tier 3 records are in Anna’s Archive, higher than the other categories.</strong><br>"
+"* 59% are tier 1<br>\n"
+"      * <strong>Only 1.8% of tier 1 records are contained in Anna’s Archive!</strong><br>\n"
+"  * 6% are tier 2<br>\n"
+"      * <strong>Only 2.3% of tier 2 records are contained in Anna’s Archive!</strong><br>\n"
+"  * 35% are tier 3 — may be false positive rare books<br>\n"
+"      * <strong>4.8% of tier 3 records are in Anna’s Archive, higher than the other categories.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "We can repeat this for each range of holding counts to get a sorted list of rare books."
@@ -3732,7 +3732,7 @@ msgstr "URL for a specific code"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "“%%s” will be substituted with the code’s value"
+msgstr "“%s” will be substituted with the code’s value"
 
 msgid "page.codes.generic_url"
 msgstr "Generic URL"
@@ -3866,7 +3866,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Size"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% mirrored by AA / torrents available"
+msgstr "% mirrored by AA / torrents available"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Percentages of number of files"
@@ -3904,7 +3904,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA Controlled Digital Lending"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ of files are searchable."
+msgstr "98%+ of files are searchable."
 
 msgid "page.datasets.overview.total"
 msgstr "Total"
@@ -4683,7 +4683,7 @@ msgid "page.home.preservation.text2"
 msgstr "This wide distribution, combined with open-source code, makes our website resilient to takedowns, and ensures the long-term preservation of humanity’s knowledge and culture. Learn more about <a href=\"/datasets\">our datasets</a>."
 
 msgid "page.home.preservation.label"
-msgstr "We estimate that we have preserved about <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% of the world’s books</a>."
+msgstr "We estimate that we have preserved about <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% of the world’s books</a>."
 
 msgid "page.home.access.header"
 msgstr "Access"
@@ -5664,10 +5664,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Most of our code is open source, and we’ll ask that of your code as well when awarding the bounty. There are some exceptions which we can discuss on an individual basis."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Bounties are awarded to the first person to complete a task. Feel free to comment on a bounty ticket to let others know you’re working on something, so others can hold off or contact you to team up. But be aware that others are still free to work on it also and try to beat you to it. However, we do not award bounties for sloppy work. If two high quality submissions are made close to each other (within a day or two), we might choose to award bounties to both, at our discretion, for example 100%% for the fist submission and 50%% for the second submission (so 150%% total)."
+msgstr "Bounties are awarded to the first person to complete a task. Feel free to comment on a bounty ticket to let others know you’re working on something, so others can hold off or contact you to team up. But be aware that others are still free to work on it also and try to beat you to it. However, we do not award bounties for sloppy work. If two high quality submissions are made close to each other (within a day or two), we might choose to award bounties to both, at our discretion, for example 100% for the fist submission and 50% for the second submission (so 150% total)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "For the larger bounties (especially scraping bounties), please contact us when you’ve completed ~5%% of it, and you’re confident that your method will scale to the full milestone. You will have to share your method with us so we can give feedback. Also, this way we can decide what to do if there are multiple people getting close to a bounty, such as potentially awarding it to multiple people, encouraging people to team up, etc."
+msgstr "For the larger bounties (especially scraping bounties), please contact us when you’ve completed ~5% of it, and you’re confident that your method will scale to the full milestone. You will have to share your method with us so we can give feedback. Also, this way we can decide what to do if there are multiple people getting close to a bounty, such as potentially awarding it to multiple people, encouraging people to team up, etc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "WARNING: the high-bounty tasks are <strong>difficult</strong> — it might be wise to start with easier ones."

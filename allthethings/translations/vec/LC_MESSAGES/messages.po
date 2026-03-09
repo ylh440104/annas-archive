@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Le istrussion de pagamento le xe adesso fora uso. Se te volessi far na nova donassion, dòpara el boton “Reordina” sora."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Nota importante:</strong> I presi de le criptovalute i pol variar tanto, a volte anca fin a 20%% in pochi minuti. Sta roba la xe comunque manco de le comision che gavemo co tanti fornitori de pagamento, che spesso i domanda 50-60%% par lavorar co na “carità in ombra” come noaltri. <u>Se ne mando el reçevimento co el preço original che gavé pagà, ve acreditaremo istesso el vostro conto par l’abonamento sernìo</u> (finché el reçevimento no’l xe mìa pì vecio de poche ore). Ve ringrasiemo de vero che sé dispòsti a soportar robe de sto tipo par sostenjerne! ❤️"
+msgstr "<strong>Nota importante:</strong> I presi de le criptovalute i pol variar tanto, a volte anca fin a 20% in pochi minuti. Sta roba la xe comunque manco de le comision che gavemo co tanti fornitori de pagamento, che spesso i domanda 50-60% par lavorar co na “carità in ombra” come noaltri. <u>Se ne mando el reçevimento co el preço original che gavé pagà, ve acreditaremo istesso el vostro conto par l’abonamento sernìo</u> (finché el reçevimento no’l xe mìa pì vecio de poche ore). Ve ringrasiemo de vero che sé dispòsti a soportar robe de sto tipo par sostenjerne! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Sta donassion ła xe scadùa. Anuła e crea na nova."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "In manco de 300kb, ‘sta imagine la rapresenta in modo conciso la più granda “lista de libri” dal tuto verta mai metuda insieme ne la storia de l’umanità (qualche sentinaio de GB compressi in tuto)."
 
 msgid "blog.all-isbns.text3"
-msgstr "La mostra anca: ghe xe ancora un monte de laoro da far par meter al sicuro i libri (gavémo solo 16%%)."
+msgstr "La mostra anca: ghe xe ancora un monte de laoro da far par meter al sicuro i libri (gavémo solo 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Contesto"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "I dopioni semànteghi (scan diversi del steso livro) in teoria i se pol filtràr, ma xe difìsiłe. Vardando a man i fumeti gavemo catà masa “false positive”."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Ghe xe calcuni dopioni puramente par MD5, che xe relativamente uno spreco, ma filtrar quei fora ne darìa solo circa 1%% de risparmio. A ’sta scala xe comunque circa 1TB, ma anca, a ’sta scala 1TB no conta davvero. Preferimo no risciar de destrùer dati par sbàjo in ’sto processo."
+msgstr "Ghe xe calcuni dopioni puramente par MD5, che xe relativamente uno spreco, ma filtrar quei fora ne darìa solo circa 1% de risparmio. A ’sta scala xe comunque circa 1TB, ma anca, a ’sta scala 1TB no conta davvero. Preferimo no risciar de destrùer dati par sbàjo in ’sto processo."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Gavemo catà un bel mucio de dati che no xe libri, par esempi film basài su fumeti. Anca queło el par uno spreco, visto che i xe za largamente desponìbiłi in altri modi. Però, semo resi conto che no podéssimo semplicemente filtrar via i file de film, parché ghe xe anca <em>fumeti interativi</em> rilasiai su computer, che cualchedun el ga registrà e salvà come filmati."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Co el Pirate Library Mirror (MODÌFICA: spostà su <a {wikipedia_annas_archive}>Archivio de Anna</a>), el nostro scopo xe de ciapar tuti i libri del mondo e conservarli par sempre.<sup>1</sup> Tra i nostri torrent de Z-Library e i torrent originali de Library Genesis, gavemo 11,783,153 file. Ma quanti xe, in realtà? Se deduplicassimo ben sti file, che percentuałe de tuti i libri del mondo gavemo conservà? Ne piacerìa aver na roba tipo cussì:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% del patrimònio scrito de l’umanità conservà par sempre"
+msgstr "10% del patrimònio scrito de l’umanità conservà par sempre"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Par na percentuałe, ne serve un denominador: el nùmaro totałe de libri mai publicadi.<sup>2</sup> Prima de ła fin de Google Books, un ingegnere del projeto, Leonid Taycher, <a {booksearch_blogspot}>ga provà a stimar</a> sto nùmaro. El ga tirà fora — par scherzo — 129,864,880 (“al manco fin domenega”). El ga stimà sto nùmaro costruindo un database unificà de tuti i libri del mondo. Par farlo, el ga meso insieme diversi Datasets e dopo i ga unìi in vari modi."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "I cluster de edision che gavémo scoverto i ne ga permesso de diminuir de bruto el nùmaro de query de posesi, ma el sistema el jera incompleto. Gavémo avù bisogno de na nova manera par desduplicar i nùmeri OCLC che rapresentava la stessa opera."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Dopo aver esplorà ancora de più el scrape iniziale de WorldCat, gavémo ideà na metodologìa basà sui ISBN. Xe importante notar che un singolo record WorldCat el pol elencar più ISBN, e un singolo ISBN el pol vegnir ligà a più record WorldCat co nùmeri OCLC diversi. A volte, record WorldCat co el stesso ISBN i rapresenta libri evidentemente diversi (par tìtolo, autor, ecc.). Par dar senso a sta informasion duplicada e sovraposta, gavémo creà na mapa da ISBN a nùmeri OCLC, e dopo gavémo “colassà” tuti i record co el stesso ISBN e tìtoli simili, determinà da na similarità de Levenshtein de >80%%. Questo ne ga permetùo de sernir un nùmaro OCLC da far scraping par ogni cupla ISBN-tìtolo. Gavémo ulteriormente ridùo la lista de informasion de posesi da far scraping basàndose sui cluster de edision scoverti in presensa (i nùmeri OCLC dentro el stesso cluster i xe stadi colassài) e basàndose anca sul campo “other formats” che el jera presente in qualche record dal scrape iniziale de WorldCat. Gavémo tacà el holdings scrape co na lista de 70M de record, in calo dai 170M iniziali."
+msgstr "Dopo aver esplorà ancora de più el scrape iniziale de WorldCat, gavémo ideà na metodologìa basà sui ISBN. Xe importante notar che un singolo record WorldCat el pol elencar più ISBN, e un singolo ISBN el pol vegnir ligà a più record WorldCat co nùmeri OCLC diversi. A volte, record WorldCat co el stesso ISBN i rapresenta libri evidentemente diversi (par tìtolo, autor, ecc.). Par dar senso a sta informasion duplicada e sovraposta, gavémo creà na mapa da ISBN a nùmeri OCLC, e dopo gavémo “colassà” tuti i record co el stesso ISBN e tìtoli simili, determinà da na similarità de Levenshtein de >80%. Questo ne ga permetùo de sernir un nùmaro OCLC da far scraping par ogni cupla ISBN-tìtolo. Gavémo ulteriormente ridùo la lista de informasion de posesi da far scraping basàndose sui cluster de edision scoverti in presensa (i nùmeri OCLC dentro el stesso cluster i xe stadi colassài) e basàndose anca sul campo “other formats” che el jera presente in qualche record dal scrape iniziale de WorldCat. Gavémo tacà el holdings scrape co na lista de 70M de record, in calo dai 170M iniziali."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "El primo endpoint che gavémo scrapà el xe stà el endpoint “search_holdings_summary”. Gavémo fato ste query co el paràmetro “tute le edision” impostà. Questo el ga tornà informasion sul nùmaro de posesi e de edision par un nùmaro OCLC. Sti record i xe nela publicazion co el tipo <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "Dei 8M numeri OCLC dove tuti do i endpoint i ga tornà un “totalHoldin
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% i xe livello 1<br>\n"
-"      * <strong>Solo 1.8%% dei record de livello 1 i xe contignui in l’Archivio de Anna!</strong><br>\n"
-"  * 6%% i xe livello 2<br>\n"
-"      * <strong>Solo 2.3%% dei record de livello 2 i xe contignui in l’Archivio de Anna!</strong><br>\n"
-"  * 35%% i xe livello 3 — podaria eser libri rari falsi positivi<br>\n"
-"      * <strong>4.8%% dei record de livello 3 i xe in l’Archivio de Anna, pì alto de le altre categorie.</strong><br>"
+"* 59% i xe livello 1<br>\n"
+"      * <strong>Solo 1.8% dei record de livello 1 i xe contignui in l’Archivio de Anna!</strong><br>\n"
+"  * 6% i xe livello 2<br>\n"
+"      * <strong>Solo 2.3% dei record de livello 2 i xe contignui in l’Archivio de Anna!</strong><br>\n"
+"  * 35% i xe livello 3 — podaria eser libri rari falsi positivi<br>\n"
+"      * <strong>4.8% dei record de livello 3 i xe in l’Archivio de Anna, pì alto de le altre categorie.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Podemo repetir sto metodo par ogni intervalo de numero de possedimenti par obtener na lista ordenada de libri rari."
@@ -3747,7 +3747,7 @@ msgstr "URL par un còdexe specifico"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "«%%s» el vegnarà sostituìo co el valor del còdexe"
+msgstr "«%s» el vegnarà sostituìo co el valor del còdexe"
 
 msgid "page.codes.generic_url"
 msgstr "URL zenerico"
@@ -3881,7 +3881,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Dimension"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% rispecià da AA / torrent desponìbiłi"
+msgstr "% rispecià da AA / torrent desponìbiłi"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Percentuałi del nùmaro de file"
@@ -3919,7 +3919,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA Prestito Digitałe Controłà"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ de i file i xe risercàbiłi."
+msgstr "98%+ de i file i xe risercàbiłi."
 
 msgid "page.datasets.overview.total"
 msgstr "Totałe"
@@ -4723,7 +4723,7 @@ msgid "page.home.preservation.text2"
 msgstr "Sta vasta distribusion, insiema co el còde open source, la rende el nostro sito resistente ai tentativi de oscuramento, e ła garantise ła preservasion a longo termine de ła conoscensa e cultura de l’umanità. Scopri de pì so <a href=\"/datasets\">i nostri datasets</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Stimemo de aver conservà circa el <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% dei libri del mondo</a>."
+msgstr "Stimemo de aver conservà circa el <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% dei libri del mondo</a>."
 
 msgid "page.home.access.header"
 msgstr "Acesso"
@@ -5704,10 +5704,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "La più parte del nostro codice el xe open source, e te domandaremo el stesso del to codice quando assegnemo la taglia. Ghe xe qualche eccezion, che podemo discùter caso par caso."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Le taglie vien assegnà a la prima persona che completa un compito. Te sì libero de comentar un ticket de taglia par far saver ai altri che te sì drio lavorarghe sora, cussì i altri i pol spetare o contatarte par far squadra. Ma tien presente che i altri i xe ancora liberi de lavorarghe sora anca lori e tentar de baterte sul tempo. In ogni caso, no assegnemo taglie par lavori fati a la bona. Se due invii de alta qualità i riva quasi insieme (entro un dì o do), podarìemo decìder de assegnar la taglia a tuti do, a nostra discrezion; par esempio 100%% par el primo invio e 50%% par el secondo invio (cussì 150%% in total)."
+msgstr "Le taglie vien assegnà a la prima persona che completa un compito. Te sì libero de comentar un ticket de taglia par far saver ai altri che te sì drio lavorarghe sora, cussì i altri i pol spetare o contatarte par far squadra. Ma tien presente che i altri i xe ancora liberi de lavorarghe sora anca lori e tentar de baterte sul tempo. In ogni caso, no assegnemo taglie par lavori fati a la bona. Se due invii de alta qualità i riva quasi insieme (entro un dì o do), podarìemo decìder de assegnar la taglia a tuti do, a nostra discrezion; par esempio 100% par el primo invio e 50% par el secondo invio (cussì 150% in total)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Par le taglie più grandi (soprattuto quele de scraping), par piaser contatene quando te gà completà ~5%% e te sì seguro che el to metodo el se scala al milestone completo. Te dovarìa condivider el metodo co noialtri par poter darte un riscontro. In più, cussì podemo decìder cossa far se ghe xe più persone che i xe drio rivar vicino a na taglia, come par esempio assegnarla a più persone, incentivar la gente a far squadra, ecc."
+msgstr "Par le taglie più grandi (soprattuto quele de scraping), par piaser contatene quando te gà completà ~5% e te sì seguro che el to metodo el se scala al milestone completo. Te dovarìa condivider el metodo co noialtri par poter darte un riscontro. In più, cussì podemo decìder cossa far se ghe xe più persone che i xe drio rivar vicino a na taglia, come par esempio assegnarla a più persone, incentivar la gente a far squadra, ecc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "AVISO: i compiti co taglie alte i xe <strong>dificili</strong> — forse el xe saggio scumensar co quei più facil."

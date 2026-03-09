@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Tyto pokyny k platbě již nejsou aktuální. Pokud chcete zaslat další dar, klikněte nejprve na tlačítko \"Obnovit\"."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Důležitá poznámka:</strong> Ceny kryptoměn mohou prudce kolísat, někdy i o 20%% během několika minut. To je stále méně než poplatky, které nám vznikají u mnoha poskytovatelů plateb, kteří si často účtují 50-60%% za spolupráci se „stínovou charitou“, jako jsme my. <u>Pokud nám zašlete účtenku s původní cenou, kterou jste zaplatili, stále vám vybrané členství připíšeme na účet</u> (pokud účtenka není starší více než několik hodin). Opravdu si vážíme toho, že jste ochotni strpět takové věci, abyste nás podpořili! ❤️"
+msgstr "<strong>Důležitá poznámka:</strong> Ceny kryptoměn mohou prudce kolísat, někdy i o 20% během několika minut. To je stále méně než poplatky, které nám vznikají u mnoha poskytovatelů plateb, kteří si často účtují 50-60% za spolupráci se „stínovou charitou“, jako jsme my. <u>Pokud nám zašlete účtenku s původní cenou, kterou jste zaplatili, stále vám vybrané členství připíšeme na účet</u> (pokud účtenka není starší více než několik hodin). Opravdu si vážíme toho, že jste ochotni strpět takové věci, abyste nás podpořili! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Tento příspěvek vypršel. Prosíme zrušte ho a vytvořte nový."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "Na méně než 300 kb tento obrázek stručně reprezentuje největší plně otevřený „seznam knih“, jaký kdy byl v dějinách lidstva sestaven (v plné podobě několik set GB komprimovaných dat)."
 
 msgid "blog.all-isbns.text3"
-msgstr "Také ukazuje, že nás při zálohování knih čeká ještě spousta práce (máme jen 16%%)."
+msgstr "Také ukazuje, že nás při zálohování knih čeká ještě spousta práce (máme jen 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Pozadí"
@@ -1778,7 +1778,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Sémantické duplicity (různé skeny téže knihy) lze teoreticky odfiltrovat, ale je to ošemetné. Při ručním procházení komiksů jsme narazili na příliš mnoho falešně pozitivních výsledků."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Existují některé duplicity čistě podle MD5, což je poměrně plýtvavé, ale jejich odfiltrování by nám přineslo jen asi 1%% úspory. V tomto měřítku je to pořád zhruba 1 TB, ale zároveň v tomto měřítku 1 TB vlastně nic moc neznamená. Raději nebudeme riskovat, že bychom při tomto procesu omylem zničili data."
+msgstr "Existují některé duplicity čistě podle MD5, což je poměrně plýtvavé, ale jejich odfiltrování by nám přineslo jen asi 1% úspory. V tomto měřítku je to pořád zhruba 1 TB, ale zároveň v tomto měřítku 1 TB vlastně nic moc neznamená. Raději nebudeme riskovat, že bychom při tomto procesu omylem zničili data."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Našli jsme spoustu dat, která nejsou knihami, například filmy natočené podle komiksů. To se také zdá zbytečné, protože tyto věci jsou už široce dostupné i jinými způsoby. Uvědomili jsme si však, že nemůžeme jednoduše odfiltrovat filmové soubory, protože existují také <em>interaktivní komiksy</em>, které byly vydány pro počítač a které někdo nahrál a uložil jako filmy."
@@ -2141,7 +2141,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "S Pirate Library Mirror (EDIT: přesunuto do <a {wikipedia_annas_archive}>Annin archiv</a>) se snažíme vzít všechny knihy na světě a uchovat je navždy.<sup>1</sup> Mezi našimi torrenty ze Z-Library a původními torrenty Library Genesis máme 11 783 153 souborů. Ale kolik to ve skutečnosti je? Pokud bychom tyto soubory správně deduplikovali, jaké procento všech knih na světě jsme uchovali? Opravdu bychom rádi měli něco jako toto:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% lidského psaného dědictví uchováno navždy"
+msgstr "10% lidského psaného dědictví uchováno navždy"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Pro procento potřebujeme jmenovatel: celkový počet knih, které kdy byly vydány.<sup>2</sup> Před zánikem Google Books se jeden z inženýrů projektu, Leonid Taycher, <a {booksearch_blogspot}>pokusil tento počet odhadnout</a>. Došel — s nadsázkou — k číslu 129 864 880 („alespoň do neděle“). Tento počet odhadl tak, že vybudoval jednotnou databázi všech knih na světě. Za tímto účelem shromáždil různé datasets a poté je různými způsoby sloučil."
@@ -2847,7 +2847,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Shluky vydání, které jsme objevili, nám umožnily výrazně snížit počet dotazů na holdings, ale nebyly úplné. Potřebovali jsme nový způsob, jak deduplikovat OCLC čísla, která reprezentovala stejné dílo."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Po dalším prozkoumání počátečního scrapu WorldCatu jsme vymysleli metodu založenou na ISBN. Je důležité poznamenat, že jeden záznam WorldCatu může uvádět více ISBN a jedno ISBN může být propojeno s více záznamy WorldCatu s různými OCLC čísly. Někdy záznamy WorldCatu se stejným ISBN představují zjevně různé knihy (podle názvu, autora apod.). Abychom se v těchto duplicitních a překrývajících se informacích vyznali, vytvořili jsme mapu z ISBN na OCLC čísla a poté jsme sloučili všechny záznamy se stejným ISBN a podobnými názvy, určenými Levenshteinovou podobností >80%%. To nám umožnilo vybrat jedno OCLC číslo ke scrapování pro každou dvojici ISBN–název. Seznam informací o holdings ke scrapování jsme dále zmenšili na základě dříve objevených shluků vydání (OCLC čísla v rámci stejného shluku vydání byla sloučena) a na základě pole „other formats“, které bylo přítomné v některých záznamech z počátečního scrapu WorldCatu. Scrapování holdings jsme zahájili se seznamem 70M záznamů, oproti původním 170M."
+msgstr "Po dalším prozkoumání počátečního scrapu WorldCatu jsme vymysleli metodu založenou na ISBN. Je důležité poznamenat, že jeden záznam WorldCatu může uvádět více ISBN a jedno ISBN může být propojeno s více záznamy WorldCatu s různými OCLC čísly. Někdy záznamy WorldCatu se stejným ISBN představují zjevně různé knihy (podle názvu, autora apod.). Abychom se v těchto duplicitních a překrývajících se informacích vyznali, vytvořili jsme mapu z ISBN na OCLC čísla a poté jsme sloučili všechny záznamy se stejným ISBN a podobnými názvy, určenými Levenshteinovou podobností >80%. To nám umožnilo vybrat jedno OCLC číslo ke scrapování pro každou dvojici ISBN–název. Seznam informací o holdings ke scrapování jsme dále zmenšili na základě dříve objevených shluků vydání (OCLC čísla v rámci stejného shluku vydání byla sloučena) a na základě pole „other formats“, které bylo přítomné v některých záznamech z počátečního scrapu WorldCatu. Scrapování holdings jsme zahájili se seznamem 70M záznamů, oproti původním 170M."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "Prvním endpointem, který jsme scrapovali, byl endpoint „search_holdings_summary“. Tyto dotazy jsme prováděli s nastaveným parametrem „all editions“. To vracelo informace o počtu holdings a vydání pro OCLC číslo. Tyto záznamy jsou ve vydání s typem <code>search_holdings_summary_all_editions</code>."
@@ -2878,12 +2878,12 @@ msgstr "Z 8M OCLC čísel, u kterých oba endpointy vrátily „totalHoldingCoun
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% jsou úroveň 1<br>\n"
-"      * <strong>Pouze 1.8%% záznamů úrovně 1 je obsaženo v Annině archivu!</strong><br>\n"
-"  * 6%% jsou úroveň 2<br>\n"
-"      * <strong>Pouze 2.3%% záznamů úrovně 2 je obsaženo v Annině archivu!</strong><br>\n"
-"  * 35%% jsou úroveň 3 — mohou být falešně pozitivní vzácné knihy<br>\n"
-"      * <strong>4.8%% záznamů úrovně 3 je v Annině archivu, více než v ostatních kategoriích.</strong><br>"
+"* 59% jsou úroveň 1<br>\n"
+"      * <strong>Pouze 1.8% záznamů úrovně 1 je obsaženo v Annině archivu!</strong><br>\n"
+"  * 6% jsou úroveň 2<br>\n"
+"      * <strong>Pouze 2.3% záznamů úrovně 2 je obsaženo v Annině archivu!</strong><br>\n"
+"  * 35% jsou úroveň 3 — mohou být falešně pozitivní vzácné knihy<br>\n"
+"      * <strong>4.8% záznamů úrovně 3 je v Annině archivu, více než v ostatních kategoriích.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Toto můžeme zopakovat pro každý rozsah počtů holdings, abychom získali seřazený seznam vzácných knih."
@@ -3748,7 +3748,7 @@ msgstr "URL pro konkrétní kód"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "„%%s“ bude nahrazeno hodnotou kódu"
+msgstr "„%s“ bude nahrazeno hodnotou kódu"
 
 msgid "page.codes.generic_url"
 msgstr "Obecná URL"
@@ -3883,7 +3883,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Velikost"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% zrcadleno AA / torrenty k dispozici"
+msgstr "% zrcadleno AA / torrenty k dispozici"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Procenta podle počtu souborů"
@@ -3922,7 +3922,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA Controlled Digital Lending"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ souborů je prohledávatelných."
+msgstr "98%+ souborů je prohledávatelných."
 
 msgid "page.datasets.overview.total"
 msgstr "Celkem"
@@ -4726,7 +4726,7 @@ msgid "page.home.preservation.text2"
 msgstr "Tato celosvětová distribuce společně s otevřeným kódem zajišťuje naší stránce odolnost vůči smazaní a zajišťuje dlouhodobé zachování lidských vědomostí a lidské kultury. Dověďte se více o <a href=\"/datasets\">našem datasetu</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Odhadujeme, že jsme uchovali asi <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% světových knih</a>."
+msgstr "Odhadujeme, že jsme uchovali asi <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% světových knih</a>."
 
 msgid "page.home.access.header"
 msgstr "Dostupnost"
@@ -5707,10 +5707,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Většina našeho kódu je open source a totéž budeme při udělení odměny požadovat i u vašeho kódu. Existují určité výjimky, které můžeme probrat individuálně."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Odměna je udělena první osobě, která úkol dokončí. Klidně okomentujte ticket s odměnou, aby ostatní věděli, že na něčem pracujete — mohou pak počkat nebo vás kontaktovat kvůli spolupráci. Mějte ale na paměti, že ostatní na tom stále mohou pracovat také a pokusit se vás předběhnout. Zároveň však neudělujeme odměny za odfláknutou práci. Pokud dorazí dvě vysoce kvalitní řešení krátce po sobě (během dne či dvou), můžeme se podle vlastního uvážení rozhodnout udělit odměnu oběma, například 100%% za první odevzdání a 50%% za druhé odevzdání (tedy celkem 150%%)."
+msgstr "Odměna je udělena první osobě, která úkol dokončí. Klidně okomentujte ticket s odměnou, aby ostatní věděli, že na něčem pracujete — mohou pak počkat nebo vás kontaktovat kvůli spolupráci. Mějte ale na paměti, že ostatní na tom stále mohou pracovat také a pokusit se vás předběhnout. Zároveň však neudělujeme odměny za odfláknutou práci. Pokud dorazí dvě vysoce kvalitní řešení krátce po sobě (během dne či dvou), můžeme se podle vlastního uvážení rozhodnout udělit odměnu oběma, například 100% za první odevzdání a 50% za druhé odevzdání (tedy celkem 150%)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "U větších odměn (zejména u odměn za scrapování) nás prosím kontaktujte, jakmile dokončíte ~5%% z úkolu a budete si jisti, že vaše metoda bude škálovat na celý milník. Budete nám muset sdílet svou metodu, abychom mohli dát zpětnou vazbu. Tímto způsobem také můžeme rozhodnout, co dělat, pokud se k odměně blíží více lidí — například ji potenciálně udělit více osobám, povzbudit lidi ke spolupráci apod."
+msgstr "U větších odměn (zejména u odměn za scrapování) nás prosím kontaktujte, jakmile dokončíte ~5% z úkolu a budete si jisti, že vaše metoda bude škálovat na celý milník. Budete nám muset sdílet svou metodu, abychom mohli dát zpětnou vazbu. Tímto způsobem také můžeme rozhodnout, co dělat, pokud se k odměně blíží více lidí — například ji potenciálně udělit více osobám, povzbudit lidi ke spolupráci apod."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "VAROVÁNÍ: úkoly s vysokou odměnou jsou <strong>obtížné</strong> — možná bude rozumné začít s jednoduššími."

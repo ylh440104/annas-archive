@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Instrucțiunile de plată sunt acum depășite. Dacă doriți să faceți o altă donație, utilizați butonul „Comandă din nou” de mai sus."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Notă importantă:</strong> prețurile cripto pot fluctua puternic, uneori chiar și cu 20%% în câteva minute. Această fluctuație este totuși mai mică decât taxele pe care le suportăm cu mulți furnizori de plăți, care percep adesea 50-60%% pentru lucrul cu o „organizație caritabilă din umbră” ca noi. <u>Dacă ne trimiteți chitanța cu prețul inițial pe care l-ați plătit, vă vom credita în continuare contul pentru calitatea de membru aleasă</u> (atâta timp cât chitanța nu este mai veche de câteva ore). Apreciem foarte mult că sunteți dispus să suportați astfel de lucruri pentru a ne susține! ❤️"
+msgstr "<strong>Notă importantă:</strong> prețurile cripto pot fluctua puternic, uneori chiar și cu 20% în câteva minute. Această fluctuație este totuși mai mică decât taxele pe care le suportăm cu mulți furnizori de plăți, care percep adesea 50-60% pentru lucrul cu o „organizație caritabilă din umbră” ca noi. <u>Dacă ne trimiteți chitanța cu prețul inițial pe care l-ați plătit, vă vom credita în continuare contul pentru calitatea de membru aleasă</u> (atâta timp cât chitanța nu este mai veche de câteva ore). Apreciem foarte mult că sunteți dispus să suportați astfel de lucruri pentru a ne susține! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Această donație a expirat. Vă rugăm să anulați și să creați una nouă."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "În mai puțin de 300kb, această imagine reprezintă concis cea mai mare „listă de cărți” complet deschisă alcătuită vreodată în istoria omenirii (câteva sute de GB comprimați în total)."
 
 msgid "blog.all-isbns.text3"
-msgstr "De asemenea: mai este mult de lucru în obținerea copiilor de rezervă a cărților (avem doar 16%%)."
+msgstr "De asemenea: mai este mult de lucru în obținerea copiilor de rezervă a cărților (avem doar 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Informații de bază"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Duplicatele semantice (scanări diferite ale aceleiași cărți) pot fi, teoretic, filtrate, însă este dificil. Când am parcurs manual benzile desenate, am găsit prea multe rezultate fals pozitive."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Există unele duplicate strict după MD5, ceea ce este relativ risipitor, însă filtrarea lor ne-ar aduce doar aproximativ 1%% economii. La această scară, asta înseamnă totuși cam 1TB, dar, tot la această scară, 1TB nu contează cu adevărat. Preferăm să nu riscăm să distrugem accidental date în acest proces."
+msgstr "Există unele duplicate strict după MD5, ceea ce este relativ risipitor, însă filtrarea lor ne-ar aduce doar aproximativ 1% economii. La această scară, asta înseamnă totuși cam 1TB, dar, tot la această scară, 1TB nu contează cu adevărat. Preferăm să nu riscăm să distrugem accidental date în acest proces."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Am găsit o grămadă de date care nu sunt cărți, cum ar fi filme bazate pe benzi desenate. Și asta pare risipitor, deoarece acestea sunt deja disponibile pe scară largă prin alte mijloace. Totuși, ne-am dat seama că nu puteam pur și simplu să filtrăm fișierele video, deoarece există și <em>benzi desenate interactive</em> lansate pe calculator, pe care cineva le-a înregistrat și le-a salvat ca filme."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Cu Oglinda Bibliotecii Piraților (EDIT: mutat la <a {wikipedia_annas_archive}>Arhiva Annei</a>), scopul nostru este să luăm toate cărțile din lume și să le păstrăm pentru totdeauna.<sup>1</sup> Între torrentele noastre Z-Library și torrentele originale Library Genesis, avem 11,783,153 fișiere. Dar câte sunt acestea, de fapt? Dacă am deduplica în mod corect acele fișiere, ce procent din toate cărțile din lume am păstrat? Ne-ar plăcea foarte mult să avem ceva de genul:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% din patrimoniul scris al omenirii, păstrat pentru totdeauna"
+msgstr "10% din patrimoniul scris al omenirii, păstrat pentru totdeauna"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Pentru un procent, avem nevoie de un numitor: numărul total de cărți publicate vreodată.<sup>2</sup> Înainte de dispariția Google Books, un inginer din cadrul proiectului, Leonid Taycher, <a {booksearch_blogspot}>a încercat să estimeze</a> acest număr. A ajuns — mai mult în glumă — la 129,864,880 („cel puțin până duminică”). A estimat acest număr construind o bază de date unificată cu toate cărțile din lume. Pentru aceasta, a adunat diferite Datasets și apoi le-a îmbinat în diverse moduri."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Clusterele de ediții pe care le-am descoperit ne-au permis să reducem semnificativ numărul de interogări pentru dețineri, dar era incomplet. Aveam nevoie de o nouă metodă de a elimina dublurile numerelor OCLC care reprezentau aceeași operă."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "După ce am explorat mai mult scrape-ul inițial WorldCat, am conceput o metodă bazată pe ISBN-uri. Este important de menționat că o singură înregistrare WorldCat poate lista mai multe ISBN-uri, iar un singur ISBN poate fi asociat cu mai multe înregistrări WorldCat cu numere OCLC diferite. Uneori, înregistrările WorldCat cu același ISBN reprezintă cărți evident diferite (după titlu, autor etc.). Pentru a înțelege această informație duplicată și suprapusă, am creat o mapare de la ISBN la numere OCLC, apoi am comprimat toate înregistrările cu același ISBN și titluri similare, determinate de o similaritate Levenshtein de >80%%. Acest lucru ne-a permis să alegem un singur număr OCLC de scrapat pentru fiecare pereche ISBN-titlu. Am redus și mai mult lista informațiilor despre dețineri de scrapat pe baza clusterelor de ediții descoperite anterior (numerele OCLC din același cluster de ediții au fost comprimate) și pe baza câmpului „alte formate” care era prezent în unele înregistrări din scrape-ul inițial WorldCat. Am început scraping-ul deținerilor cu o listă de 70M de înregistrări, față de 170M inițial."
+msgstr "După ce am explorat mai mult scrape-ul inițial WorldCat, am conceput o metodă bazată pe ISBN-uri. Este important de menționat că o singură înregistrare WorldCat poate lista mai multe ISBN-uri, iar un singur ISBN poate fi asociat cu mai multe înregistrări WorldCat cu numere OCLC diferite. Uneori, înregistrările WorldCat cu același ISBN reprezintă cărți evident diferite (după titlu, autor etc.). Pentru a înțelege această informație duplicată și suprapusă, am creat o mapare de la ISBN la numere OCLC, apoi am comprimat toate înregistrările cu același ISBN și titluri similare, determinate de o similaritate Levenshtein de >80%. Acest lucru ne-a permis să alegem un singur număr OCLC de scrapat pentru fiecare pereche ISBN-titlu. Am redus și mai mult lista informațiilor despre dețineri de scrapat pe baza clusterelor de ediții descoperite anterior (numerele OCLC din același cluster de ediții au fost comprimate) și pe baza câmpului „alte formate” care era prezent în unele înregistrări din scrape-ul inițial WorldCat. Am început scraping-ul deținerilor cu o listă de 70M de înregistrări, față de 170M inițial."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "Primul endpoint pe care l-am scrapat a fost endpoint-ul „search_holdings_summary”. Am efectuat aceste interogări cu parametrul „toate edițiile” setat. Acesta a returnat informații despre numărul de dețineri și ediții pentru un număr OCLC. Aceste înregistrări sunt incluse în lansare cu tipul <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "Din cele 8M numere OCLC pentru care ambele endpointuri au returnat un �
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% sunt nivelul 1<br>\n"
-"      * <strong>Doar 1,8%% dintre înregistrările de nivel 1 sunt incluse în Arhiva Annei!</strong><br>\n"
-"  * 6%% sunt nivelul 2<br>\n"
-"      * <strong>Doar 2,3%% dintre înregistrările de nivel 2 sunt incluse în Arhiva Annei!</strong><br>\n"
-"  * 35%% sunt nivelul 3 — pot fi cărți rare fals pozitive<br>\n"
-"      * <strong>4,8%% dintre înregistrările de nivel 3 sunt în Arhiva Annei, mai mult decât în celelalte categorii.</strong><br>"
+"* 59% sunt nivelul 1<br>\n"
+"      * <strong>Doar 1,8% dintre înregistrările de nivel 1 sunt incluse în Arhiva Annei!</strong><br>\n"
+"  * 6% sunt nivelul 2<br>\n"
+"      * <strong>Doar 2,3% dintre înregistrările de nivel 2 sunt incluse în Arhiva Annei!</strong><br>\n"
+"  * 35% sunt nivelul 3 — pot fi cărți rare fals pozitive<br>\n"
+"      * <strong>4,8% dintre înregistrările de nivel 3 sunt în Arhiva Annei, mai mult decât în celelalte categorii.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Putem repeta acest lucru pentru fiecare interval al numărului deținerilor pentru a obține o listă sortată de cărți rare."
@@ -3747,7 +3747,7 @@ msgstr "URL pentru un cod specific"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "„%%s” va fi înlocuit cu valoarea codului"
+msgstr "„%s” va fi înlocuit cu valoarea codului"
 
 msgid "page.codes.generic_url"
 msgstr "URL generic"
@@ -3882,7 +3882,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Dimensiune"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% oglindit de AA / torrente disponibile"
+msgstr "% oglindit de AA / torrente disponibile"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Procente din numărul de fișiere"
@@ -3921,7 +3921,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "Împrumut digital controlat IA"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ dintre fișiere pot fi căutate."
+msgstr "98%+ dintre fișiere pot fi căutate."
 
 msgid "page.datasets.overview.total"
 msgstr "Total"
@@ -4725,7 +4725,7 @@ msgid "page.home.preservation.text2"
 msgstr "Această distribuție largă, combinată cu cod open-source, face site-ul nostru rezistent la eliminări și asigură păstrarea pe termen lung a cunoașterii și culturii umane. Aflați mai multe despre <a href=\"/datasets\">datasets-urile noastre</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Estimăm că am conservat aproximativ <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% din cărțile lumii</a>."
+msgstr "Estimăm că am conservat aproximativ <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% din cărțile lumii</a>."
 
 msgid "page.home.access.header"
 msgstr "Acces"
@@ -5706,10 +5706,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Majoritatea codului nostru este open source, și vom cere același lucru pentru codul dumneavoastră atunci când acordăm recompense. Există câteva excepții pe care le putem discuta individual."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Recompensele sunt acordate primei persoane care finalizează o sarcină. Simțiți-vă liber să comentați pe un bilet de recompensă pentru a informa pe alții că lucrați la ceva, astfel încât ceilalți să se abțină sau să vă contacteze pentru a face echipă. Dar fiți conștienți că alții sunt încă liberi să lucreze la aceeași sarcină și să încerce să vă depășească. Totuși, nu acordăm recompense pentru muncă neglijentă. Dacă două contribuții de înaltă calitate sunt făcute aproape simultan (într-o zi sau două), putem alege să acordăm recompense ambelor, la discreția noastră, de exemplu 100%% pentru prima contribuție și 50%% pentru a doua contribuție (deci 150%% în total)."
+msgstr "Recompensele sunt acordate primei persoane care finalizează o sarcină. Simțiți-vă liber să comentați pe un bilet de recompensă pentru a informa pe alții că lucrați la ceva, astfel încât ceilalți să se abțină sau să vă contacteze pentru a face echipă. Dar fiți conștienți că alții sunt încă liberi să lucreze la aceeași sarcină și să încerce să vă depășească. Totuși, nu acordăm recompense pentru muncă neglijentă. Dacă două contribuții de înaltă calitate sunt făcute aproape simultan (într-o zi sau două), putem alege să acordăm recompense ambelor, la discreția noastră, de exemplu 100% pentru prima contribuție și 50% pentru a doua contribuție (deci 150% în total)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Pentru recompensele mai mari (în special recompensele pentru scraping), vă rugăm să ne contactați când ați completat ~5%% din sarcină și sunteți încrezători că metoda dumneavoastră va scala până la obiectivul complet. Va trebui să împărtășiți metoda cu noi pentru a putea oferi feedback. De asemenea, în acest fel putem decide ce să facem dacă sunt mai multe persoane care se apropie de o recompensă, cum ar fi acordarea acesteia mai multor persoane, încurajarea oamenilor să facă echipă, etc."
+msgstr "Pentru recompensele mai mari (în special recompensele pentru scraping), vă rugăm să ne contactați când ați completat ~5% din sarcină și sunteți încrezători că metoda dumneavoastră va scala până la obiectivul complet. Va trebui să împărtășiți metoda cu noi pentru a putea oferi feedback. De asemenea, în acest fel putem decide ce să facem dacă sunt mai multe persoane care se apropie de o recompensă, cum ar fi acordarea acesteia mai multor persoane, încurajarea oamenilor să facă echipă, etc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "AVERTISMENT: sarcinile cu recompense mari sunt <strong>dificile</strong> — ar putea fi înțelept să începeți cu cele mai ușoare."

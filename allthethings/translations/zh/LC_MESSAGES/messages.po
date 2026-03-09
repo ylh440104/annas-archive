@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "此付款已经过期。如果您想再次捐赠，请点击上面的“重新捐赠”按钮。"
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>重要提示</strong>：加密货币价格可能会大幅波动，有时甚至在几分钟内波动20%%。这仍然比我们与许多支付服务提供商合作所产生的费用要低，他们通常会收取像我们这样的“影子慈善机构”50-60%%的费用。<u>如果您将收据与您所支付的原始价格一起发送给我们，我们仍然会将您所选择的会员资格记入您的帐户</u>（只要收据不超过几个小时）。我们真的很感谢你愿意忍受这样的事情来支持我们！❤️"
+msgstr "<strong>重要提示</strong>：加密货币价格可能会大幅波动，有时甚至在几分钟内波动20%。这仍然比我们与许多支付服务提供商合作所产生的费用要低，他们通常会收取像我们这样的“影子慈善机构”50-60%的费用。<u>如果您将收据与您所支付的原始价格一起发送给我们，我们仍然会将您所选择的会员资格记入您的帐户</u>（只要收据不超过几个小时）。我们真的很感谢你愿意忍受这样的事情来支持我们！❤️"
 
 msgid "page.donation.expired"
 msgstr "这笔捐赠已经超时。请取消并重新创建一笔。"
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "这张图片不到 300kb，却以简洁方式呈现了人类历史上规模最大、完全开放的“图书清单”（完整数据压缩后为数百 GB）。"
 
 msgid "blog.all-isbns.text3"
-msgstr "这也说明在备份书籍方面还有很多工作要做（现在只覆盖了16%%）。"
+msgstr "这也说明在备份书籍方面还有很多工作要做（现在只覆盖了16%）。"
 
 msgid "blog.all-isbns.background"
 msgstr "背景"
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "借助 Pirate Library Mirror（编辑：已迁移至 <a {wikipedia_annas_archive}>安娜的档案</a>），我们的目标是收集世界上所有的书，并将它们永久保存。<sup>1</sup> 在我们的 Z-Library 种子以及原始的 Library Genesis 种子之间，我们共有 11,783,153 个文件。但这在现实中究竟意味着什么？如果我们对这些文件进行正确去重，我们保存了世界上所有图书的百分之多少？我们非常希望能得到类似这样的结果："
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% 的人类书面遗产永久保存"
+msgstr "10% 的人类书面遗产永久保存"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "要算百分比，我们需要一个分母：史上出版过的图书总数。<sup>2</sup> 在 Google Books 式微之前，该项目的一位工程师 Leonid Taycher 曾在一篇文章中 <a {booksearch_blogspot}>尝试估算</a> 这个数字。他半开玩笑地得出 129,864,880（“至少到周日为止”）。他通过构建一个涵盖全世界所有图书的统一数据库来估算这一数字：先汇集不同的 Datasets，再用多种方式进行合并。"
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "我们发现的版本簇使馆藏查询次数得以大幅减少，但它并不完整。我们需要一种新的方式对代表同一作品的 OCLC number 进行去重。"
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "在进一步探索最初的 WorldCat 抓取数据后，我们设计了一种基于 ISBN 的方法。需要注意的是，单条 WorldCat 记录可能列出多个 ISBN，而单个 ISBN 也可能关联到多个具有不同 OCLC number 的 WorldCat 记录。有时，具有相同 ISBN 的 WorldCat 记录显然代表不同的书（从书名、作者等即可判断）。为理清这些重复与重叠信息，我们建立了从 ISBN 到 OCLC number 的映射，然后将具有相同 ISBN 且标题相近的记录进行合并，标题相近由 Levenshtein 相似度 >80%% 判定。这样，我们就能为每个 ISBN-标题对选择一个 OCLC number 进行抓取。我们还基于先前发现的版本簇进一步缩减需要抓取的馆藏信息列表（同一版本簇内的 OCLC number 会被合并），并基于初始 WorldCat 抓取中部分记录所含的 “other formats” 字段进行缩减。我们以 7000 万条记录开始馆藏抓取，较初始的 1.7 亿显著减少。"
+msgstr "在进一步探索最初的 WorldCat 抓取数据后，我们设计了一种基于 ISBN 的方法。需要注意的是，单条 WorldCat 记录可能列出多个 ISBN，而单个 ISBN 也可能关联到多个具有不同 OCLC number 的 WorldCat 记录。有时，具有相同 ISBN 的 WorldCat 记录显然代表不同的书（从书名、作者等即可判断）。为理清这些重复与重叠信息，我们建立了从 ISBN 到 OCLC number 的映射，然后将具有相同 ISBN 且标题相近的记录进行合并，标题相近由 Levenshtein 相似度 >80% 判定。这样，我们就能为每个 ISBN-标题对选择一个 OCLC number 进行抓取。我们还基于先前发现的版本簇进一步缩减需要抓取的馆藏信息列表（同一版本簇内的 OCLC number 会被合并），并基于初始 WorldCat 抓取中部分记录所含的 “other formats” 字段进行缩减。我们以 7000 万条记录开始馆藏抓取，较初始的 1.7 亿显著减少。"
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "我们抓取的第一个端点是 “search_holdings_summary” 端点。我们在这些查询中设置了 “all editions” 参数。它会返回与某个 OCLC number 对应的馆藏数量与版本数量信息。这些记录在发布包中以类型 <code>search_holdings_summary_all_editions</code> 出现。"
@@ -2877,12 +2877,12 @@ msgstr "在 800 万个两个端点都返回 “totalHoldingCount” 为 1 的 OC
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% 为第 1 档<br>\n"
-"      * <strong>第 1 档记录中仅有 1.8%% 收录于安娜的档案！</strong><br>\n"
-"  * 6%% 为第 2 档<br>\n"
-"      * <strong>第 2 档记录中仅有 2.3%% 收录于安娜的档案！</strong><br>\n"
-"  * 35%% 为第 3 档——可能是误报的珍稀图书<br>\n"
-"      * <strong>第 3 档记录中有 4.8%% 在安娜的档案中，高于其他类别。</strong><br>"
+"* 59% 为第 1 档<br>\n"
+"      * <strong>第 1 档记录中仅有 1.8% 收录于安娜的档案！</strong><br>\n"
+"  * 6% 为第 2 档<br>\n"
+"      * <strong>第 2 档记录中仅有 2.3% 收录于安娜的档案！</strong><br>\n"
+"  * 35% 为第 3 档——可能是误报的珍稀图书<br>\n"
+"      * <strong>第 3 档记录中有 4.8% 在安娜的档案中，高于其他类别。</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "我们可以对每个馆藏数量区间重复这一过程，从而得到一份按稀有程度排序的珍稀图书列表。"
@@ -3747,7 +3747,7 @@ msgstr "特定代码的URL"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "“%%s”将被替换为代码的值"
+msgstr "“%s”将被替换为代码的值"
 
 msgid "page.codes.generic_url"
 msgstr "通用URL"
@@ -3880,7 +3880,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "大小"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%%由安娜的档案镜像/可用的种子"
+msgstr "%由安娜的档案镜像/可用的种子"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "文件数量的百分比"
@@ -3917,7 +3917,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA 受控数字借阅"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+的文件是可搜索的。"
+msgstr "98%+的文件是可搜索的。"
 
 msgid "page.datasets.overview.total"
 msgstr "总计"
@@ -4721,7 +4721,7 @@ msgid "page.home.preservation.text2"
 msgstr "数据的广泛传播、代码的开源共享，使我们网站不惧取缔的风险，并保证了人类知识文化的长期保存。进一步了解<a href=\"/datasets\">我们的数据集</a>。"
 
 msgid "page.home.preservation.label"
-msgstr "我们估计我们已经保存了<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">全球约5%%的图书</a>。"
+msgstr "我们估计我们已经保存了<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">全球约5%的图书</a>。"
 
 msgid "page.home.access.header"
 msgstr "开放获取"
@@ -5702,10 +5702,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "我们的大部分代码是开源的，当颁发悬赏时，我们也会要求您的代码是开源的。我们可以根据具体情况讨论一些例外情况。"
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "悬赏将颁发给第一个完成任务的人。请随时在悬赏票据上发表评论，让其他人知道您正在处理某个任务，这样其他人可以暂缓或联系您合作。但请注意，其他人仍然可以自由地进行工作并尝试抢先完成。然而，我们不会为草率的工作颁发悬赏。如果有两个高质量的提交在时间上接近（在一两天内），我们可能会酌情选择向两者颁发悬赏，例如第一个提交100%%，第二个提交50%%（总共150%%）。"
+msgstr "悬赏将颁发给第一个完成任务的人。请随时在悬赏票据上发表评论，让其他人知道您正在处理某个任务，这样其他人可以暂缓或联系您合作。但请注意，其他人仍然可以自由地进行工作并尝试抢先完成。然而，我们不会为草率的工作颁发悬赏。如果有两个高质量的提交在时间上接近（在一两天内），我们可能会酌情选择向两者颁发悬赏，例如第一个提交100%，第二个提交50%（总共150%）。"
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "对于较大的悬赏任务（尤其是数据抓取任务），请在完成约5%%时联系我们，并确保您的方法可以扩展到整个里程碑。您需要与我们分享您的方法，以便我们提供反馈。此外，这样我们可以决定在有多人接近完成悬赏时该怎么做，例如可能向多人颁发悬赏，鼓励人们合作等。"
+msgstr "对于较大的悬赏任务（尤其是数据抓取任务），请在完成约5%时联系我们，并确保您的方法可以扩展到整个里程碑。您需要与我们分享您的方法，以便我们提供反馈。此外，这样我们可以决定在有多人接近完成悬赏时该怎么做，例如可能向多人颁发悬赏，鼓励人们合作等。"
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "警告：高额悬赏任务 <strong>很难</strong>——建议先从更简单的任务开始。"
@@ -5963,7 +5963,7 @@ msgstr "下一页"
 #~ msgstr ""
 
 #~ msgid "page.home.intro"
-#~ msgstr "<span class=\"italic font-bold\">安娜的档案</span>是一个旨在通过汇总各种来源的数据，以对所有现有书籍进行分类的项目。我们也跟进人们在通过“<a href=\"https://zh.wikipedia.org/wiki/%%E5%%BD%%B1%%E5%%AD%%90%%E5%%9C%%96%%E6%%9B%%B8%%E9%%A4%%A8\">影子图书馆</a>”以数字形式轻松获取所有这些书籍方面取得的进展。了解更多<a href=\"/about\">关于我们的信息。</a>"
+#~ msgstr "<span class=\"italic font-bold\">安娜的档案</span>是一个旨在通过汇总各种来源的数据，以对所有现有书籍进行分类的项目。我们也跟进人们在通过“<a href=\"https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%AD%90%E5%9C%96%E6%9B%B8%E9%A4%A8\">影子图书馆</a>”以数字形式轻松获取所有这些书籍方面取得的进展。了解更多<a href=\"/about\">关于我们的信息。</a>"
 
 #~ msgid "page.account.logged_in.membership_some"
 #~ msgstr "成员：<strong>%s(tier_name)</strong> 直到 %(until_date) <a {a_extend}>(延长)</a>"

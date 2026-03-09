@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Les instruccions de pagament estan obsoletes. Si voleu fer un altre donatiu, utilitzeu el botó de dalt «Torna a començar»."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Avís important:</strong> El preu de les criptomonedes fluctua ràpidament, a vegades fins a un 20%% en uns quants minuts. És tanmateix menys que les comissions que paguem als proveïdors de pagament, que sovint carreguen entre un 50 i un 60%% per a treballar amb una «organització clandestina» com la nostra. <u>Si ens envieu el rebut amb el preu original que vau pagar, us abonarem el compte per a la pertinença que hàgiu triat</u> (sempre que el rebut sigui de les últimes hores). Us agraïm sincerament que estigueu disposats a aguantar coses com aquestes per tal de donar-nos suport! ❤️"
+msgstr "<strong>Avís important:</strong> El preu de les criptomonedes fluctua ràpidament, a vegades fins a un 20% en uns quants minuts. És tanmateix menys que les comissions que paguem als proveïdors de pagament, que sovint carreguen entre un 50 i un 60% per a treballar amb una «organització clandestina» com la nostra. <u>Si ens envieu el rebut amb el preu original que vau pagar, us abonarem el compte per a la pertinença que hàgiu triat</u> (sempre que el rebut sigui de les últimes hores). Us agraïm sincerament que estigueu disposats a aguantar coses com aquestes per tal de donar-nos suport! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Aquest donatiu ha caducat. Anul·leu-lo o creeu-ne un de nou."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "En menys de 300 kb, aquesta imatge representa de manera concisa la “llista de llibres” totalment oberta més gran mai reunida en la història de la humanitat (uns quants centenars de GB comprimida, en total)."
 
 msgid "blog.all-isbns.text3"
-msgstr "També mostra: queda molta feina per fer en la còpia de seguretat de llibres (només tenim 16%%)."
+msgstr "També mostra: queda molta feina per fer en la còpia de seguretat de llibres (només tenim 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Informació de context"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Els duplicats semàntics (escaneigs diferents del mateix llibre) es poden filtrar teòricament, però és complicat. En revisar els còmics manualment, vam trobar massa falsos positius."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1%% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
+msgstr "Hi ha alguns duplicats només per MD5, que és relativament malbaratador, però filtrar-los només ens donaria un estalvi d'aproximadament 1% in. A aquesta escala encara és aproximadament 1TB, però també, a aquesta escala 1TB no importa realment. Preferim no arriscar-nos a destruir dades accidentalment en aquest procés."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Vam trobar un munt de dades que no són llibres, com ara pel·lícules basades en còmics. Això també sembla un malbaratament, ja que ja són àmpliament disponibles per altres vies. Tanmateix, ens vam adonar que no podíem simplement filtrar fitxers de pel·lícules, perquè també hi ha <em>còmics interactius</em> que es van publicar a l’ordinador, i que algú va enregistrar i desar com a pel·lícules."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Amb la Rèplica de la Biblioteca Pirata (EDIT: traslladat a <a {wikipedia_annas_archive}>Arxiu de l’Anna</a>), el nostre objectiu és agafar tots els llibres del món i preservar-los per sempre.<sup>1</sup> Entre els nostres torrents de Z-Library i els torrents originals de Library Genesis, tenim 11.783.153 fitxers. Però quants són, realment? Si dedupliquéssim correctament aquests fitxers, quin percentatge de tots els llibres del món hauríem preservat? Ens agradaria molt tenir alguna cosa com això:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% of l'herència escrita de la humanitat preservada per sempre"
+msgstr "10% of l'herència escrita de la humanitat preservada per sempre"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Per obtenir un percentatge, necessitem un denominador: el nombre total de llibres publicats mai.<sup>2</sup> Abans de la desaparició de Google Books, un enginyer del projecte, Leonid Taycher, <a {booksearch_blogspot}>va intentar estimar</a> aquesta xifra. Va arribar —mig en broma— a 129.864.880 (“com a mínim fins diumenge”). Va estimar aquest nombre construint una base de dades unificada de tots els llibres del món. Per fer-ho, va reunir diferents Datasets i després els va fusionar de diverses maneres."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Els clústers d’edició que vam descobrir ens van permetre reduir significativament el nombre de consultes de fons, però era incomplet. Necessitàvem una nova manera de deduplicar números OCLC que representessin la mateixa obra."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Després d’explorar més el raspat inicial de WorldCat, vam idear un mètode basat en ISBN. És important tenir en compte que un únic registre de WorldCat pot llistar diversos ISBN, i un sol ISBN pot estar enllaçat a diversos registres de Worldcat amb números OCLC diferents. De vegades, els registres de WorldCat amb el mateix ISBN representen llibres clarament diferents (pel títol, l’autor, etc.). Per donar sentit a aquesta informació duplicada i solapada, vam crear un mapa d’ISBN a números OCLC i, després, vam agrupar tots els registres amb el mateix ISBN i títols similars, determinats per una similitud de Levenshtein de >80%%. Això ens va permetre triar un número OCLC per raspar per a cada parella ISBN-títol. Vam reduir encara més la llista d’informació de fons a raspar basant-nos en els clústers d’edicions descoberts anteriorment (es van agrupar els números OCLC dins del mateix clúster d’edició) i en el camp «altres formats», present en alguns registres del raspat inicial de WorldCat. Vam iniciar el raspat de fons amb una llista de 70M de registres, per sota dels 170M inicials."
+msgstr "Després d’explorar més el raspat inicial de WorldCat, vam idear un mètode basat en ISBN. És important tenir en compte que un únic registre de WorldCat pot llistar diversos ISBN, i un sol ISBN pot estar enllaçat a diversos registres de Worldcat amb números OCLC diferents. De vegades, els registres de WorldCat amb el mateix ISBN representen llibres clarament diferents (pel títol, l’autor, etc.). Per donar sentit a aquesta informació duplicada i solapada, vam crear un mapa d’ISBN a números OCLC i, després, vam agrupar tots els registres amb el mateix ISBN i títols similars, determinats per una similitud de Levenshtein de >80%. Això ens va permetre triar un número OCLC per raspar per a cada parella ISBN-títol. Vam reduir encara més la llista d’informació de fons a raspar basant-nos en els clústers d’edicions descoberts anteriorment (es van agrupar els números OCLC dins del mateix clúster d’edició) i en el camp «altres formats», present en alguns registres del raspat inicial de WorldCat. Vam iniciar el raspat de fons amb una llista de 70M de registres, per sota dels 170M inicials."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "El primer endpoint que vam raspar va ser l’endpoint «search_holdings_summary». Vam fer aquestes consultes amb el paràmetre «totes les edicions» activat. Això va retornar informació sobre el nombre de fons i d’edicions per a un número OCLC. Aquests registres són a la publicació amb el tipus <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "Dels 8M de números OCLC en què tots dos endpoints van retornar un “t
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% són de nivell 1<br>\n"
-"      * <strong>Només l’1,8%% dels registres de nivell 1 són a l’Arxiu d’Anna!</strong><br>\n"
-"  * 6%% són de nivell 2<br>\n"
-"      * <strong>Només el 2,3%% dels registres de nivell 2 són a l’Arxiu d’Anna!</strong><br>\n"
-"  * 35%% són de nivell 3 — poden ser llibres rars amb falsos positius<br>\n"
-"      * <strong>El 4,8%% dels registres de nivell 3 són a l’Arxiu d’Anna, més que les altres categories.</strong><br>"
+"* 59% són de nivell 1<br>\n"
+"      * <strong>Només l’1,8% dels registres de nivell 1 són a l’Arxiu d’Anna!</strong><br>\n"
+"  * 6% són de nivell 2<br>\n"
+"      * <strong>Només el 2,3% dels registres de nivell 2 són a l’Arxiu d’Anna!</strong><br>\n"
+"  * 35% són de nivell 3 — poden ser llibres rars amb falsos positius<br>\n"
+"      * <strong>El 4,8% dels registres de nivell 3 són a l’Arxiu d’Anna, més que les altres categories.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Podem repetir això per a cada interval de recomptes d’exemplars per obtenir una llista ordenada de llibres rars."
@@ -3747,7 +3747,7 @@ msgstr "URL per a un codi específic"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "Se substituiran els «%%s» pel valor del codi"
+msgstr "Se substituiran els «%s» pel valor del codi"
 
 msgid "page.codes.generic_url"
 msgstr "URL genèrica"
@@ -3881,7 +3881,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Mida"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% replicat per AA / torrents disponibles"
+msgstr "% replicat per AA / torrents disponibles"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Percentatges del nombre de fitxers"
@@ -3919,7 +3919,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "Préstec digital controlat (CDL) d’IA"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "El 98%%+ dels fitxers es poden cercar."
+msgstr "El 98%+ dels fitxers es poden cercar."
 
 msgid "page.datasets.overview.total"
 msgstr "Total"
@@ -4723,7 +4723,7 @@ msgid "page.home.preservation.text2"
 msgstr "Aquesta àmplia distribució, combinada amb el codi obert, fa més difícil que el nostre lloc web pugui ser retirat i garanteix la preservació a llarg termini del coneixement i la cultura de la humanitat. Més informació sobre <a href=\"/datasets\">les nostres bases de dades</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Calculem que hem conservat aproximadament <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">el 5%% dels llibres del món</a>."
+msgstr "Calculem que hem conservat aproximadament <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">el 5% dels llibres del món</a>."
 
 msgid "page.home.access.header"
 msgstr "Accessibilitat"
@@ -5704,10 +5704,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "La major part del nostre codi és de codi obert, i també us ho demanarem per al vostre codi quan atorguem la recompensa. Hi ha algunes excepcions que podem comentar cas per cas."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Les recompenses s’atorguen a la primera persona que completa una tasca. Podeu comentar un tiquet de recompensa per fer saber als altres que hi esteu treballant, perquè s’aturin o us contactin per formar equip. Però tingueu en compte que els altres també són lliures de treballar-hi i d’intentar avançar-se. Tot i això, no atorguem recompenses per feina deixada de qualsevol manera. Si es presenten dues contribucions d’alta qualitat amb poca diferència (dins d’un dia o dos), podem decidir atorgar recompenses a totes dues, segons el nostre criteri, per exemple 100%% per a la primera contribució i 50%% per a la segona (150%% en total)."
+msgstr "Les recompenses s’atorguen a la primera persona que completa una tasca. Podeu comentar un tiquet de recompensa per fer saber als altres que hi esteu treballant, perquè s’aturin o us contactin per formar equip. Però tingueu en compte que els altres també són lliures de treballar-hi i d’intentar avançar-se. Tot i això, no atorguem recompenses per feina deixada de qualsevol manera. Si es presenten dues contribucions d’alta qualitat amb poca diferència (dins d’un dia o dos), podem decidir atorgar recompenses a totes dues, segons el nostre criteri, per exemple 100% per a la primera contribució i 50% per a la segona (150% en total)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Per a les recompenses més grans (especialment les de scraping), si us plau contacteu amb nosaltres quan n’hàgiu completat ~5%% i estigueu segurs que el vostre mètode escalarà fins a l’assoliment complet. Haureu de compartir el mètode amb nosaltres perquè puguem donar-vos comentaris. A més, així podem decidir què fer si hi ha diverses persones a punt d’aconseguir una recompensa, com ara atorgar-la potencialment a més d’una persona, animar a formar equips, etc."
+msgstr "Per a les recompenses més grans (especialment les de scraping), si us plau contacteu amb nosaltres quan n’hàgiu completat ~5% i estigueu segurs que el vostre mètode escalarà fins a l’assoliment complet. Haureu de compartir el mètode amb nosaltres perquè puguem donar-vos comentaris. A més, així podem decidir què fer si hi ha diverses persones a punt d’aconseguir una recompensa, com ara atorgar-la potencialment a més d’una persona, animar a formar equips, etc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "ADVERTÈNCIA: les tasques amb recompenses altes són <strong>difícils</strong> — podria ser prudent començar per les més senzilles."
@@ -5965,7 +5965,7 @@ msgstr "Següent"
 #~ msgstr ""
 
 #~ msgid "page.home.intro"
-#~ msgstr "<span class=\"italic font-bold\">L'arxiu de l'Anna</span> es un projecte que té per objectiu catalogar tots els llibres existents agregant dades de diferents fonts. També seguim el progrés de la humanitat cap a fer disponibles de manera fàcil tots aquests llibres en format digital a través de “<a href=\"https://ca.wikipedia.org/wiki/Biblioteca_a_l%%27ombra\">les biblioteques a l'ombra</a>”. Aprèn més a <a href=\"/about\">Quant a.</a>"
+#~ msgstr "<span class=\"italic font-bold\">L'arxiu de l'Anna</span> es un projecte que té per objectiu catalogar tots els llibres existents agregant dades de diferents fonts. També seguim el progrés de la humanitat cap a fer disponibles de manera fàcil tots aquests llibres en format digital a través de “<a href=\"https://ca.wikipedia.org/wiki/Biblioteca_a_l%27ombra\">les biblioteques a l'ombra</a>”. Aprèn més a <a href=\"/about\">Quant a.</a>"
 
 #~ msgid "page.account.logged_in.membership_some"
 #~ msgstr ""
@@ -6175,7 +6175,7 @@ msgstr "Següent"
 #~ msgstr "Llibre a l’atzar"
 
 #~ msgid "page.about.text1"
-#~ msgstr "L’Arxiu de l’Anna és un cercador de codi obert, sense ànim de lucre per a “<a href=\"https://ca.wikipedia.org/wiki/Biblioteca_a_l%%27ombra\">biblioteques a l'ombra</a>”. Va ser creat per l’<a href=\"http://annas-blog.org\">Anna</a>, perquè trobava que calia un lloc centralitzat per a cercar llibres, articles acadèmics, còmics, revistes i altres documents."
+#~ msgstr "L’Arxiu de l’Anna és un cercador de codi obert, sense ànim de lucre per a “<a href=\"https://ca.wikipedia.org/wiki/Biblioteca_a_l%27ombra\">biblioteques a l'ombra</a>”. Va ser creat per l’<a href=\"http://annas-blog.org\">Anna</a>, perquè trobava que calia un lloc centralitzat per a cercar llibres, articles acadèmics, còmics, revistes i altres documents."
 
 #~ msgid "page.about.text4"
 #~ msgstr "Si voleu fer una reclamació vàlida de DMCA, aneu al final d’aquesta pàgina, o bé escriviu-nos a {email}."

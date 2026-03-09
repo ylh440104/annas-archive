@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "De betaalinstructies zijn nu verouderd. Gebruik de knop 'Opnieuw bestellen' hierboven als je een andere donatie wil doen."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Belangrijke opmerking:</strong> Cryptoprijzen kunnen enorm fluctueren; soms wel 20%% in een paar minuten. Dit is nog steeds minder dan de kosten die we bij veel betalingsaanbieders oplopen. Deze vragen vaak 50-60%% om met een 'grijze' liefdadigheidsinstelling als wij te werken. <u>Als je ons een afschrift stuurt met de oorspronkelijke prijs die je hebt betaald, dan schrijven we je account alsnog het gekozen lidmaatschap bij</u> (zolang het afschrift niet ouder dan een paar uur is). We waarderen het enorm dat je dit soort dingen verdraagt om ons te steunen! ❤️"
+msgstr "<strong>Belangrijke opmerking:</strong> Cryptoprijzen kunnen enorm fluctueren; soms wel 20% in een paar minuten. Dit is nog steeds minder dan de kosten die we bij veel betalingsaanbieders oplopen. Deze vragen vaak 50-60% om met een 'grijze' liefdadigheidsinstelling als wij te werken. <u>Als je ons een afschrift stuurt met de oorspronkelijke prijs die je hebt betaald, dan schrijven we je account alsnog het gekozen lidmaatschap bij</u> (zolang het afschrift niet ouder dan een paar uur is). We waarderen het enorm dat je dit soort dingen verdraagt om ons te steunen! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Deze donatie is verlopen. Annuleer 'm en start een nieuwe."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "In minder dan 300 kb vertegenwoordigt deze afbeelding in het kort de grootste volledig open ‘boekenlijst’ die ooit in de geschiedenis van de mensheid is samengesteld (in totaal enkele honderden GB gecomprimeerd)."
 
 msgid "blog.all-isbns.text3"
-msgstr "Het laat ook zien: er is nog veel werk te doen om boeken te back-uppen (we hebben er slechts 16%%)."
+msgstr "Het laat ook zien: er is nog veel werk te doen om boeken te back-uppen (we hebben er slechts 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Achtergrond"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Semantische duplicaten (verschillende scans van hetzelfde boek) kunnen in theorie worden uitgefilterd, maar dat is lastig. Toen we de strips handmatig doorliepen, vonden we te veel vals-positieven."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Er zijn ook duplicaten puur op basis van MD5, wat relatief verspilling is, maar die eruit filteren zou ons slechts ongeveer 1%% aan besparing opleveren. Op deze schaal is dat nog steeds ongeveer 1TB, maar tegelijk: op deze schaal maakt 1TB niet echt uit. We willen liever niet het risico lopen om in dit proces per ongeluk data te vernietigen."
+msgstr "Er zijn ook duplicaten puur op basis van MD5, wat relatief verspilling is, maar die eruit filteren zou ons slechts ongeveer 1% aan besparing opleveren. Op deze schaal is dat nog steeds ongeveer 1TB, maar tegelijk: op deze schaal maakt 1TB niet echt uit. We willen liever niet het risico lopen om in dit proces per ongeluk data te vernietigen."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "We vonden een hoop niet-boekdata, zoals films die op stripverhalen gebaseerd zijn. Dat lijkt ook verspilling, aangezien die al ruim via andere manieren beschikbaar zijn. We realiseerden ons echter dat we niet simpelweg filmbestanden konden wegfilteren, omdat er ook <em>interactieve stripverhalen</em> bestaan die op de computer zijn uitgebracht, en die iemand heeft opgenomen en als films heeft opgeslagen."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Met de Pirate Library Mirror (BEWERKING: verhuisd naar <a {wikipedia_annas_archive}>Anna’s Archief</a>) is ons doel om alle boeken ter wereld te verzamelen en ze voor altijd te bewaren.<sup>1</sup> Tussen onze Z-Library-torrents en de oorspronkelijke Library Genesis-torrents hebben we 11.783.153 bestanden. Maar hoeveel is dat nu echt? Als we die bestanden correct zouden dedupliceren, welk percentage van alle boeken ter wereld hebben we dan bewaard? We zouden heel graag iets hebben zoals dit:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% van het geschreven erfgoed van de mensheid voor altijd bewaard"
+msgstr "10% van het geschreven erfgoed van de mensheid voor altijd bewaard"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Voor een percentage hebben we een noemer nodig: het totale aantal boeken dat ooit is uitgegeven.<sup>2</sup> Vóór de ondergang van Google Books probeerde een ingenieur aan het project, Leonid Taycher, <a {booksearch_blogspot}>een schatting te maken</a> van dit aantal. Hij kwam — met een knipoog — uit op 129.864.880 (“ten minste tot zondag”). Hij schatte dit aantal door een uniforme database van alle boeken ter wereld op te bouwen. Daarvoor bracht hij verschillende Datasets samen en voegde die vervolgens op verschillende manieren samen."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "De editieclusters die we ontdekten maakten het mogelijk om het aantal bezitsqueries aanzienlijk te verlagen, maar het was onvolledig. We hadden een nieuwe manier nodig om OCLC-nummers te dedupliceren die hetzelfde werk vertegenwoordigen."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Na verdere verkenning van de initiële WorldCat-scrape bedachten we een methode op basis van ISBN’s. Het is belangrijk op te merken dat één WorldCat-record meerdere ISBN’s kan vermelden, en dat één ISBN gekoppeld kan zijn aan meerdere WorldCat-records met verschillende OCLC-nummers. Soms vertegenwoordigen WorldCat-records met dezelfde ISBN duidelijk verschillende boeken (op titel, auteur, enz.). Om deze gedupliceerde en overlappende informatie te duiden, maakten we een mapping van ISBN naar OCLC-nummers, en voegden we vervolgens alle records met dezelfde ISBN en vergelijkbare titels samen, bepaald door een Levenshtein-overeenkomst van >80%%. Hierdoor konden we voor elk ISBN-titel-paar één OCLC-nummer kiezen om te scrapen. We verkleinden de lijst met te scrapen bezitsinformatie verder op basis van de eerder ontdekte editieclusters (OCLC-nummers binnen hetzelfde editiecluster werden samengevoegd) en op basis van het veld “other formats”, dat in sommige records uit de initiële WorldCat-scrape aanwezig was. We begonnen de bezits-scrape met een lijst van 70M records, in plaats van de oorspronkelijke 170M."
+msgstr "Na verdere verkenning van de initiële WorldCat-scrape bedachten we een methode op basis van ISBN’s. Het is belangrijk op te merken dat één WorldCat-record meerdere ISBN’s kan vermelden, en dat één ISBN gekoppeld kan zijn aan meerdere WorldCat-records met verschillende OCLC-nummers. Soms vertegenwoordigen WorldCat-records met dezelfde ISBN duidelijk verschillende boeken (op titel, auteur, enz.). Om deze gedupliceerde en overlappende informatie te duiden, maakten we een mapping van ISBN naar OCLC-nummers, en voegden we vervolgens alle records met dezelfde ISBN en vergelijkbare titels samen, bepaald door een Levenshtein-overeenkomst van >80%. Hierdoor konden we voor elk ISBN-titel-paar één OCLC-nummer kiezen om te scrapen. We verkleinden de lijst met te scrapen bezitsinformatie verder op basis van de eerder ontdekte editieclusters (OCLC-nummers binnen hetzelfde editiecluster werden samengevoegd) en op basis van het veld “other formats”, dat in sommige records uit de initiële WorldCat-scrape aanwezig was. We begonnen de bezits-scrape met een lijst van 70M records, in plaats van de oorspronkelijke 170M."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "Het eerste endpoint dat we scrapen was het “search_holdings_summary”-endpoint. We voerden deze queries uit met de parameter “alle edities” ingesteld. Dit gaf informatie terug over het aantal bezitsvermeldingen en edities voor een OCLC-nummer. Deze records staan in de release met type <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "Van de 8M OCLC-nummers waarvoor beide endpoints een “totalHoldingCount
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% vallen in tier 1<br>\n"
-"      * <strong>Slechts 1.8%% van de tier-1-records zit in Anna’s Archief!</strong><br>\n"
-"  * 6%% vallen in tier 2<br>\n"
-"      * <strong>Slechts 2.3%% van de tier-2-records zit in Anna’s Archief!</strong><br>\n"
-"  * 35%% vallen in tier 3 — mogelijk vals-positieve zeldzame boeken<br>\n"
-"      * <strong>4.8%% van de tier-3-records zit in Anna’s Archief, hoger dan de andere categorieën.</strong><br>"
+"* 59% vallen in tier 1<br>\n"
+"      * <strong>Slechts 1.8% van de tier-1-records zit in Anna’s Archief!</strong><br>\n"
+"  * 6% vallen in tier 2<br>\n"
+"      * <strong>Slechts 2.3% van de tier-2-records zit in Anna’s Archief!</strong><br>\n"
+"  * 35% vallen in tier 3 — mogelijk vals-positieve zeldzame boeken<br>\n"
+"      * <strong>4.8% van de tier-3-records zit in Anna’s Archief, hoger dan de andere categorieën.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "We kunnen dit herhalen voor elk bereik van holding counts om een gesorteerde lijst met zeldzame boeken te krijgen."
@@ -3747,7 +3747,7 @@ msgstr "URL voor een specifieke code"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "“%%s” zal worden vervangen door de waarde van de code"
+msgstr "“%s” zal worden vervangen door de waarde van de code"
 
 msgid "page.codes.generic_url"
 msgstr "Algemene URL"
@@ -3881,7 +3881,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Grootte"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% gemirrored door AA / torrents beschikbaar"
+msgstr "% gemirrored door AA / torrents beschikbaar"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Percentages van aantallen bestanden"
@@ -3919,7 +3919,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA Controlled Digital Lending"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ van de bestanden zijn doorzoekbaar."
+msgstr "98%+ van de bestanden zijn doorzoekbaar."
 
 msgid "page.datasets.overview.total"
 msgstr "Totaal"
@@ -4723,7 +4723,7 @@ msgid "page.home.preservation.text2"
 msgstr "Deze brede distributie, gecombineerd met de opensourcecode, maakt onze website weerbaar tegen verwijderingen en verzekert het behoud van de kennis en cultuur van de mensheid op de lange termijn. Lees meer over <a href=\"/datasets\">onze datasets</a>."
 
 msgid "page.home.preservation.label"
-msgstr "We schatten dat we ongeveer <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% van alle boeken ter wereld</a> hebben bewaard."
+msgstr "We schatten dat we ongeveer <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% van alle boeken ter wereld</a> hebben bewaard."
 
 msgid "page.home.access.header"
 msgstr "Toegang"
@@ -5704,10 +5704,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "Het merendeel van onze code is open source, en we zullen dat ook van jouw code vragen bij het toekennen van de beloning. Er zijn enkele uitzonderingen die we op individuele basis kunnen bespreken."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Beloningen worden toegekend aan de eerste persoon die een taak voltooit. Voel je vrij om een opmerking te plaatsen bij een beloningsticket om anderen te laten weten dat je ergens aan werkt, zodat anderen kunnen wachten of contact met je kunnen opnemen om samen te werken. Maar wees je ervan bewust dat anderen nog steeds vrij zijn om eraan te werken en proberen je voor te zijn. We kennen echter geen beloningen toe voor slordig werk. Als twee hoogwaardige inzendingen dicht bij elkaar worden gedaan (binnen een dag of twee), kunnen we ervoor kiezen om beloningen aan beide toe te kennen, naar eigen goeddunken, bijvoorbeeld 100%% voor de eerste inzending en 50%% voor de tweede inzending (dus 150%% in totaal)."
+msgstr "Beloningen worden toegekend aan de eerste persoon die een taak voltooit. Voel je vrij om een opmerking te plaatsen bij een beloningsticket om anderen te laten weten dat je ergens aan werkt, zodat anderen kunnen wachten of contact met je kunnen opnemen om samen te werken. Maar wees je ervan bewust dat anderen nog steeds vrij zijn om eraan te werken en proberen je voor te zijn. We kennen echter geen beloningen toe voor slordig werk. Als twee hoogwaardige inzendingen dicht bij elkaar worden gedaan (binnen een dag of twee), kunnen we ervoor kiezen om beloningen aan beide toe te kennen, naar eigen goeddunken, bijvoorbeeld 100% voor de eerste inzending en 50% voor de tweede inzending (dus 150% in totaal)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Voor de grotere beloningen (vooral beloningen voor scraping), neem contact met ons op wanneer je ongeveer ~5%% ervan hebt voltooid en je ervan overtuigd bent dat je methode schaalbaar is naar de volledige mijlpaal. Je zult je methode met ons moeten delen zodat we feedback kunnen geven. Op deze manier kunnen we ook beslissen wat te doen als er meerdere mensen dicht bij een beloning komen, zoals mogelijk toekennen aan meerdere mensen, mensen aanmoedigen om samen te werken, etc."
+msgstr "Voor de grotere beloningen (vooral beloningen voor scraping), neem contact met ons op wanneer je ongeveer ~5% ervan hebt voltooid en je ervan overtuigd bent dat je methode schaalbaar is naar de volledige mijlpaal. Je zult je methode met ons moeten delen zodat we feedback kunnen geven. Op deze manier kunnen we ook beslissen wat te doen als er meerdere mensen dicht bij een beloning komen, zoals mogelijk toekennen aan meerdere mensen, mensen aanmoedigen om samen te werken, etc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "WAARSCHUWING: de taken met hoge beloning zijn <strong>moeilijk</strong> — het kan verstandig zijn om met eenvoudigere te beginnen."

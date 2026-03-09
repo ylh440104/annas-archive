@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Las instrucciones de pago han caducado. Si deseas hacer otra donación, utiliza el botón \"Pedir de nuevo\" que se encuentra arriba."
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>Nota importante:</strong> Los precios de las criptomonedas pueden fluctuar mucho, a veces hasta un 20%% en unos pocos minutos. Esto sigue siendo inferior a las tarifas en las que incurrimos con muchos proveedores de pagos, que a menudo cobran entre un 50%%y un 60%% por trabajar con una \"organización benéfica en la sombra\" como nosotros. <u>Si nos envías el recibo con el precio original que pagaste, igualmente abonaremos en tu cuenta la membresía elegida</u> (siempre que el recibo no tenga más de unas pocas horas). ¡Apreciamos que estés dispuesto a soportar cosas así para apoyarnos! ❤️"
+msgstr "<strong>Nota importante:</strong> Los precios de las criptomonedas pueden fluctuar mucho, a veces hasta un 20% en unos pocos minutos. Esto sigue siendo inferior a las tarifas en las que incurrimos con muchos proveedores de pagos, que a menudo cobran entre un 50%y un 60% por trabajar con una \"organización benéfica en la sombra\" como nosotros. <u>Si nos envías el recibo con el precio original que pagaste, igualmente abonaremos en tu cuenta la membresía elegida</u> (siempre que el recibo no tenga más de unas pocas horas). ¡Apreciamos que estés dispuesto a soportar cosas así para apoyarnos! ❤️"
 
 msgid "page.donation.expired"
 msgstr "Esta donación ha caducado. Cancélala y crea una nueva."
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "En menos de 300kb, esta imagen representa sucintamente la “lista de libros” completamente abierta más grande jamás ensamblada en la historia de la humanidad (unos pocos cientos de GB comprimidos en su totalidad)."
 
 msgid "blog.all-isbns.text3"
-msgstr "También muestra: queda mucho trabajo por hacer en la copia de seguridad de libros (solo tenemos 16%%)."
+msgstr "También muestra: queda mucho trabajo por hacer en la copia de seguridad de libros (solo tenemos 16%)."
 
 msgid "blog.all-isbns.background"
 msgstr "Antecedentes"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Los duplicados semánticos (distintos escaneos del mismo libro) en teoría pueden filtrarse, pero es complicado. Al revisar manualmente los cómics, encontramos demasiados falsos positivos."
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "Hay algunos duplicados puramente por MD5, lo cual es relativamente desperdiciado, pero eliminarlos solo nos daría alrededor de un 1%% in de ahorro. A esta escala eso sigue siendo alrededor de 1TB, pero también, a esta escala 1TB realmente no importa. Preferimos no arriesgarnos a destruir datos accidentalmente en este proceso."
+msgstr "Hay algunos duplicados puramente por MD5, lo cual es relativamente desperdiciado, pero eliminarlos solo nos daría alrededor de un 1% in de ahorro. A esta escala eso sigue siendo alrededor de 1TB, pero también, a esta escala 1TB realmente no importa. Preferimos no arriesgarnos a destruir datos accidentalmente en este proceso."
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "Encontramos un montón de datos que no son libros, como películas basadas en cómics. Eso también parece un desperdicio, ya que estas ya están ampliamente disponibles por otros medios. Sin embargo, nos dimos cuenta de que no podíamos simplemente filtrar archivos de películas, porque también hay <em>cómics interactivos</em> que se publicaron para ordenador, que alguien grabó y guardó como películas."
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "Con el Pirate Library Mirror (EDITAR: trasladado a <a {wikipedia_annas_archive}>El Archivo de Anna</a>), nuestro objetivo es tomar todos los libros del mundo y preservarlos para siempre.<sup>1</sup> Entre nuestros torrents de Z-Library y los torrents originales de Library Genesis, tenemos 11,783,153 archivos. Pero ¿cuántos son en realidad? Si desduplicáramos correctamente esos archivos, ¿qué porcentaje de todos los libros del mundo hemos preservado? Nos gustaría mucho tener algo así:"
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% of del patrimonio escrito de la humanidad preservado para siempre"
+msgstr "10% of del patrimonio escrito de la humanidad preservado para siempre"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "Para un porcentaje, necesitamos un denominador: el número total de libros publicados jamás.<sup>2</sup> Antes de la desaparición de Google Books, un ingeniero del proyecto, Leonid Taycher, <a {booksearch_blogspot}>intentó estimar</a> esta cifra. Se le ocurrió —en tono jocoso— 129,864,880 («al menos hasta el domingo»). Estimó este número construyendo una base de datos unificada de todos los libros del mundo. Para ello, reunió diferentes Datasets y luego los fusionó de diversas maneras."
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Los clústeres de ediciones que descubrimos nos permitieron reducir significativamente el número de consultas de existencias, pero era incompleto. Necesitábamos una nueva forma de deduplicar números OCLC que representaran la misma obra."
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "Tras explorar más el raspado inicial de WorldCat, ideamos un método basado en ISBN. Es importante señalar que un solo registro de WorldCat puede listar múltiples ISBN, y un solo ISBN puede estar vinculado a múltiples registros de WorldCat con distintos números OCLC. A veces, los registros de WorldCat con el mismo ISBN representan libros claramente diferentes (por título, autor, etc.). Para dar sentido a esta información duplicada y solapada, creamos un mapa de ISBN a números OCLC y luego colapsamos todos los registros con el mismo ISBN y títulos similares, determinados por una similitud de Levenshtein de >80%%. Esto nos permitió elegir un número OCLC para raspar por cada par ISBN-título. Redujimos aún más la lista de información de existencias por raspar basándonos en los clústeres de ediciones descubiertos previamente (los números OCLC dentro del mismo clúster de ediciones se colapsaron) y basándonos en el campo “other formats” que estaba presente en algunos registros del raspado inicial de WorldCat. Comenzamos el raspado de existencias con una lista de 70M de registros, frente a los 170M iniciales."
+msgstr "Tras explorar más el raspado inicial de WorldCat, ideamos un método basado en ISBN. Es importante señalar que un solo registro de WorldCat puede listar múltiples ISBN, y un solo ISBN puede estar vinculado a múltiples registros de WorldCat con distintos números OCLC. A veces, los registros de WorldCat con el mismo ISBN representan libros claramente diferentes (por título, autor, etc.). Para dar sentido a esta información duplicada y solapada, creamos un mapa de ISBN a números OCLC y luego colapsamos todos los registros con el mismo ISBN y títulos similares, determinados por una similitud de Levenshtein de >80%. Esto nos permitió elegir un número OCLC para raspar por cada par ISBN-título. Redujimos aún más la lista de información de existencias por raspar basándonos en los clústeres de ediciones descubiertos previamente (los números OCLC dentro del mismo clúster de ediciones se colapsaron) y basándonos en el campo “other formats” que estaba presente en algunos registros del raspado inicial de WorldCat. Comenzamos el raspado de existencias con una lista de 70M de registros, frente a los 170M iniciales."
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "El primer endpoint que raspamos fue el endpoint “search_holdings_summary”. Realizamos estas consultas con el parámetro “todas las ediciones” activado. Esto devolvió información sobre el número de existencias y ediciones para un número OCLC. Estos registros están en la publicación con el tipo <code>search_holdings_summary_all_editions</code>."
@@ -2877,12 +2877,12 @@ msgstr "De los 8M de números OCLC en los que ambos endpoints devolvieron un “
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% son de nivel 1<br>\n"
-"      * <strong>¡Solo el 1.8%% de los registros de nivel 1 está contenido en el Archivo de Anna!</strong><br>\n"
-"  * 6%% son de nivel 2<br>\n"
-"      * <strong>¡Solo el 2.3%% de los registros de nivel 2 está contenido en el Archivo de Anna!</strong><br>\n"
-"  * 35%% son de nivel 3 — podrían ser falsos positivos de libros raros<br>\n"
-"      * <strong>El 4.8%% de los registros de nivel 3 está en el Archivo de Anna, más que en las otras categorías.</strong><br>"
+"* 59% son de nivel 1<br>\n"
+"      * <strong>¡Solo el 1.8% de los registros de nivel 1 está contenido en el Archivo de Anna!</strong><br>\n"
+"  * 6% son de nivel 2<br>\n"
+"      * <strong>¡Solo el 2.3% de los registros de nivel 2 está contenido en el Archivo de Anna!</strong><br>\n"
+"  * 35% son de nivel 3 — podrían ser falsos positivos de libros raros<br>\n"
+"      * <strong>El 4.8% de los registros de nivel 3 está en el Archivo de Anna, más que en las otras categorías.</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "Podemos repetir esto para cada rango de recuentos de ejemplares en bibliotecas para obtener una lista ordenada de libros raros."
@@ -3747,7 +3747,7 @@ msgstr "URL para un código específico"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "“%%s” se sustituirá por el valor del código"
+msgstr "“%s” se sustituirá por el valor del código"
 
 msgid "page.codes.generic_url"
 msgstr "URL genérica"
@@ -3881,7 +3881,7 @@ msgid "page.datasets.overview.size.header"
 msgstr "Tamaño"
 
 msgid "page.datasets.overview.mirrored.header"
-msgstr "%% reflejado por AA / torrents disponibles"
+msgstr "% reflejado por AA / torrents disponibles"
 
 msgid "page.datasets.overview.mirrored.clarification"
 msgstr "Porcentajes del número de archivos"
@@ -3919,7 +3919,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "Préstamo Digital Controlado por IA"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ de archivos son buscables."
+msgstr "98%+ de archivos son buscables."
 
 msgid "page.datasets.overview.total"
 msgstr "Total"
@@ -4723,7 +4723,7 @@ msgid "page.home.preservation.text2"
 msgstr "Esta amplia distribución, combinada con el código abierto, hace nuestra página web resiliente a ser retirada, y garantiza la preservación a largo plazo del conocimiento y la cultura de la humanidad. Descubre más sobre <a href=\"/datasets\">nuestros datasets</a>."
 
 msgid "page.home.preservation.label"
-msgstr "Estimamos que hemos preservado aproximadamente un <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5%% de los libros del mundo</a>."
+msgstr "Estimamos que hemos preservado aproximadamente un <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% de los libros del mundo</a>."
 
 msgid "page.home.access.header"
 msgstr "Acceso"
@@ -5704,10 +5704,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "La mayor parte de nuestro código es de código abierto, y pediremos lo mismo de tu código al otorgar la recompensa. Hay algunas excepciones que podemos discutir de manera individual."
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "Las recompensas se conceden a la primera persona que complete una tarea. No dudes en comentar un ticket de recompensa para informar a los demás de que estás trabajando en algo, de modo que otros puedan esperar o ponerse en contacto contigo para formar un equipo. Pero ten en cuenta que los demás también son libres de trabajar en ello e intentar ganarte. Sin embargo, no concedemos recompensas por un trabajo descuidado. Si se realizan dos presentaciones de alta calidad cerca una de la otra (dentro de un día o dos), podríamos optar por otorgar recompensas a ambas, a nuestra discreción, por ejemplo, 100%% para la primera presentación y 50%% para la segunda presentación (así que 150%% en total)."
+msgstr "Las recompensas se conceden a la primera persona que complete una tarea. No dudes en comentar un ticket de recompensa para informar a los demás de que estás trabajando en algo, de modo que otros puedan esperar o ponerse en contacto contigo para formar un equipo. Pero ten en cuenta que los demás también son libres de trabajar en ello e intentar ganarte. Sin embargo, no concedemos recompensas por un trabajo descuidado. Si se realizan dos presentaciones de alta calidad cerca una de la otra (dentro de un día o dos), podríamos optar por otorgar recompensas a ambas, a nuestra discreción, por ejemplo, 100% para la primera presentación y 50% para la segunda presentación (así que 150% en total)."
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "Para las recompensas más grandes (especialmente las de scraping), por favor contáctanos cuando hayas completado ~5%% de la tarea, y estés seguro de que tu método se escalará hasta el hito completo. Tendrás que compartir tu método con nosotros para que podamos dar retroalimentación. Además, de esta manera podemos decidir qué hacer si hay varias personas acercándose a una recompensa, como potencialmente otorgarla a múltiples personas, animar a las personas a formar equipo, etc."
+msgstr "Para las recompensas más grandes (especialmente las de scraping), por favor contáctanos cuando hayas completado ~5% de la tarea, y estés seguro de que tu método se escalará hasta el hito completo. Tendrás que compartir tu método con nosotros para que podamos dar retroalimentación. Además, de esta manera podemos decidir qué hacer si hay varias personas acercándose a una recompensa, como potencialmente otorgarla a múltiples personas, animar a las personas a formar equipo, etc."
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "ADVERTENCIA: las tareas con recompensas altas son <strong>difíciles</strong> — podría ser prudente empezar por las más sencillas."

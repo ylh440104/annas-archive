@@ -586,7 +586,7 @@ msgid "page.donation.old_instructions.intro_outdated"
 msgstr "付款指示已過時。如果您想進行另一筆捐款，請使用上方的「重新捐赠」按鈕。"
 
 msgid "page.donate.submit.crypto_note"
-msgstr "<strong>重要提示：</strong>加密貨幣價格可能會劇烈波動，有時甚至在幾分鐘內波動幅度可達20%%。這仍然比我們使用許多支付提供商時所支付的費用要少，這些提供商通常對像我們這樣的「影子慈善機構」收取50-60%%的費用。<u>如果您將收據以您支付的原始價格發送給我們，我們仍將為您選擇的會籍充值</u>（前提是收據不超過數小時）。我們真的很感激您願意忍受這樣的事情來支持我們！❤️"
+msgstr "<strong>重要提示：</strong>加密貨幣價格可能會劇烈波動，有時甚至在幾分鐘內波動幅度可達20%。這仍然比我們使用許多支付提供商時所支付的費用要少，這些提供商通常對像我們這樣的「影子慈善機構」收取50-60%的費用。<u>如果您將收據以您支付的原始價格發送給我們，我們仍將為您選擇的會籍充值</u>（前提是收據不超過數小時）。我們真的很感激您願意忍受這樣的事情來支持我們！❤️"
 
 msgid "page.donation.expired"
 msgstr "這筆捐款已過期。請取消並建立一個新的。"
@@ -1318,7 +1318,7 @@ msgid "blog.all-isbns.text2"
 msgstr "僅不到 300kb，這張圖就精煉地呈現了人類歷史上規模最大且完全開放的「書籍清單」（完整壓縮後約數百 GB）。"
 
 msgid "blog.all-isbns.text3"
-msgstr "這也顯示：在備份書籍方面還有很多工作要做（我們只有16%%）。"
+msgstr "這也顯示：在備份書籍方面還有很多工作要做（我們只有16%）。"
 
 msgid "blog.all-isbns.background"
 msgstr "背景"
@@ -1777,7 +1777,7 @@ msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "語意層面的重複（同一本書的不同掃描）理論上可以被篩掉，但操作起來很棘手。我們在人工檢視漫畫時，發現誤判（false positives）太多。"
 
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "有一些純粹由 MD5 產生的重複，這相對浪費，但過濾掉這些只會給我們大約 1%% in 的節省。在這個規模上，這仍然大約是 1TB，但同樣，在這個規模上 1TB 並不重要。我們寧願不冒險在這個過程中意外破壞數據。"
+msgstr "有一些純粹由 MD5 產生的重複，這相對浪費，但過濾掉這些只會給我們大約 1% in 的節省。在這個規模上，這仍然大約是 1TB，但同樣，在這個規模上 1TB 並不重要。我們寧願不冒險在這個過程中意外破壞數據。"
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "我們發現其中有不少非書籍資料，例如改編自漫畫的電影。這似乎也很浪費，因為這些內容早已能透過其他方式廣泛取得。然而，我們也意識到不能單純把電影檔案都過濾掉，因為其中也有在電腦上發行的 <em>互動式漫畫</em>，有人把它錄下來並以影片形式保存。"
@@ -2140,7 +2140,7 @@ msgid "blog.isbndb-dump.text1"
 msgstr "透過海盜圖書館鏡像（編註：已移至 <a {wikipedia_annas_archive}>安娜的檔案</a>），我們的目標是收集全世界所有的書，並永久保存。<sup>1</sup> 結合我們的 Z-Library torrents 與原始的 Library Genesis torrents，我們共有 11,783,153 個檔案。但這究竟代表多少？如果我們能妥善對這些檔案去重，世界上所有書籍中，有多少百分比已被我們保存？我們很希望能有類似這樣的指標："
 
 msgid "blog.isbndb-dump.10%"
-msgstr "10%% o人類書面遺產永久保存"
+msgstr "10% o人類書面遺產永久保存"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "要算百分比，我們需要分母：歷來出版過的書籍總數。<sup>2</sup> 在 Google Books 式微之前，該專案的一名工程師 Leonid Taycher 曾在 <a {booksearch_blogspot}>嘗試估算</a> 這個數字。他半開玩笑地得出 129,864,880（「至少到星期日為止」）。他透過建立一個涵蓋全世界所有書籍的統一資料庫來估算：先彙整不同的 Datasets，再以各種方式進行合併。"
@@ -2846,7 +2846,7 @@ msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "我們所發現的版本叢集大幅降低了館藏查詢的數量，但仍不完整。我們需要一種新的方法，將代表同一作品的 OCLC numbers 去重。"
 
 msgid "blog.worldcat-editions-and-holdings.text11"
-msgstr "在更深入探索初始 WorldCat 抓取資料後，我們設計出一種以 ISBN 為基礎的方法。需注意的是，單一 WorldCat 記錄可能列出多個 ISBN，而單一 ISBN 也可能連結到多筆具有不同 OCLC numbers 的 Worldcat 記錄。有時候，具有相同 ISBN 的 WorldCat 記錄其實代表明顯不同的書（從書名、作者等即可判斷）。為了釐清這些重複與交疊資訊，我們建立了 ISBN 到 OCLC numbers 的對應表，接著將同一 ISBN 且書名相近的記錄合併；相似度以 Levenshtein 相似度 >80%% 判定。如此一來，我們便能針對每個 ISBN-書名配對挑選一個 OCLC number 進行抓取。我們也根據先前發現的版本叢集（同一版本叢集內的 OCLC numbers 會被合併），以及初始 WorldCat 抓取資料中部分記錄所包含的「other formats」欄位，進一步縮減需要抓取館藏資訊的清單。最終我們以 7,000 萬筆記錄開始館藏抓取，相較一開始的 1.7 億筆大幅減少。"
+msgstr "在更深入探索初始 WorldCat 抓取資料後，我們設計出一種以 ISBN 為基礎的方法。需注意的是，單一 WorldCat 記錄可能列出多個 ISBN，而單一 ISBN 也可能連結到多筆具有不同 OCLC numbers 的 Worldcat 記錄。有時候，具有相同 ISBN 的 WorldCat 記錄其實代表明顯不同的書（從書名、作者等即可判斷）。為了釐清這些重複與交疊資訊，我們建立了 ISBN 到 OCLC numbers 的對應表，接著將同一 ISBN 且書名相近的記錄合併；相似度以 Levenshtein 相似度 >80% 判定。如此一來，我們便能針對每個 ISBN-書名配對挑選一個 OCLC number 進行抓取。我們也根據先前發現的版本叢集（同一版本叢集內的 OCLC numbers 會被合併），以及初始 WorldCat 抓取資料中部分記錄所包含的「other formats」欄位，進一步縮減需要抓取館藏資訊的清單。最終我們以 7,000 萬筆記錄開始館藏抓取，相較一開始的 1.7 億筆大幅減少。"
 
 msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "我們抓取的第一個端點是「search_holdings_summary」端點。我們在查詢時設定「all editions」參數。該端點會回傳某個 OCLC number 的館藏數量與版本數量資訊。這些記錄在本次釋出中，其 type 為 <code>search_holdings_summary_all_editions</code>。"
@@ -2877,12 +2877,12 @@ msgstr "在 800 萬個兩端點皆回傳「totalHoldingCount」為 1 的 OCLC �
 
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
-"* 59%% 為第 1 級<br>\n"
-"      * <strong>第 1 級紀錄中，只有 1.8%% 收錄於安娜的檔案！</strong><br>\n"
-"  * 6%% 為第 2 級<br>\n"
-"      * <strong>第 2 級紀錄中，只有 2.3%% 收錄於安娜的檔案！</strong><br>\n"
-"  * 35%% 為第 3 級——可能是誤判的稀有書<br>\n"
-"      * <strong>第 3 級紀錄中有 4.8%% 在安娜的檔案中，高於其他類別。</strong><br>"
+"* 59% 為第 1 級<br>\n"
+"      * <strong>第 1 級紀錄中，只有 1.8% 收錄於安娜的檔案！</strong><br>\n"
+"  * 6% 為第 2 級<br>\n"
+"      * <strong>第 2 級紀錄中，只有 2.3% 收錄於安娜的檔案！</strong><br>\n"
+"  * 35% 為第 3 級——可能是誤判的稀有書<br>\n"
+"      * <strong>第 3 級紀錄中有 4.8% 在安娜的檔案中，高於其他類別。</strong><br>"
 
 msgid "blog.worldcat-editions-and-holdings.text21"
 msgstr "我們可以對每個館藏數範圍重複此步驟，以取得排序後的稀有書籍清單。"
@@ -3747,7 +3747,7 @@ msgstr "特定代碼的 URL"
 
 msgctxt "the %s should not be changed"
 msgid "page.codes.s_substitution"
-msgstr "「%%s」將會以代碼的值取代"
+msgstr "「%s」將會以代碼的值取代"
 
 msgid "page.codes.generic_url"
 msgstr "通用 URL"
@@ -3917,7 +3917,7 @@ msgid "common.record_sources_mapping.iacdl"
 msgstr "IA 受控數位借閱（Controlled Digital Lending）"
 
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%%+ 的檔案可搜尋。"
+msgstr "98%+ 的檔案可搜尋。"
 
 msgid "page.datasets.overview.total"
 msgstr "總計"
@@ -4721,7 +4721,7 @@ msgid "page.home.preservation.text2"
 msgstr "這種廣泛的分佈與開源代碼相結合，使我們的網站能夠抵禦刪除，並確保人類知識和文化的長期保存。詳細了解<a href=\"/datasets\">我們的数据集</a>。"
 
 msgid "page.home.preservation.label"
-msgstr "我們估計已經保存了<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">全球約5%%的書籍</a>。"
+msgstr "我們估計已經保存了<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">全球約5%的書籍</a>。"
 
 msgid "page.home.access.header"
 msgstr "獲取"
@@ -5702,10 +5702,10 @@ msgid "page.volunteering.section.bounties.text3"
 msgstr "我們大多數程式碼都是開源的，在發放懸賞時，也會要求您的程式碼同樣開源。有少數例外情況，我們可以逐案討論。"
 
 msgid "page.volunteering.section.bounties.text4"
-msgstr "懸賞會頒給第一位完成任務的人。歡迎在懸賞工單留言，讓其他人知道您正在處理某件事，讓其他人暫緩或與您聯繫組隊。不過請注意，其他人仍可同時進行並嘗試搶先完成。然而，我們不會為草率的工作頒發懸賞。如果兩份高品質提交在很接近的時間內（一天或兩天內）出現，我們可能會依我們的判斷同時頒發懸賞給兩者，例如首份提交 100%%，第二份提交 50%%（合計 150%%）。"
+msgstr "懸賞會頒給第一位完成任務的人。歡迎在懸賞工單留言，讓其他人知道您正在處理某件事，讓其他人暫緩或與您聯繫組隊。不過請注意，其他人仍可同時進行並嘗試搶先完成。然而，我們不會為草率的工作頒發懸賞。如果兩份高品質提交在很接近的時間內（一天或兩天內）出現，我們可能會依我們的判斷同時頒發懸賞給兩者，例如首份提交 100%，第二份提交 50%（合計 150%）。"
 
 msgid "page.volunteering.section.bounties.text5"
-msgstr "對於較大型的懸賞（尤其是爬蟲懸賞），請在您完成約 5%% 且確信方法可擴展到完整里程碑時聯絡我們。您需要與我們分享方法以便我們提供回饋。此外，這也讓我們能在多人接近完成同一懸賞時決定如何處理，例如可能同時頒發給多人、鼓勵組隊等。"
+msgstr "對於較大型的懸賞（尤其是爬蟲懸賞），請在您完成約 5% 且確信方法可擴展到完整里程碑時聯絡我們。您需要與我們分享方法以便我們提供回饋。此外，這也讓我們能在多人接近完成同一懸賞時決定如何處理，例如可能同時頒發給多人、鼓勵組隊等。"
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "警告：高額懸賞任務非常 <strong>困難</strong>——建議先從較容易的任務開始。"
@@ -5960,7 +5960,7 @@ msgstr "下一個"
 #~ msgstr ""
 
 #~ msgid "page.home.intro"
-#~ msgstr "<span class=\"italic font-bold\">安娜的檔案</span>是一個旨在通過匯總各種來源的數據，以對所有現有書籍進行分類的項目。我們也跟進人們在通過「<a href=\"https://zh.wikipedia.org/wiki/%%E5%%BD%%B1%%E5%%AD%%90%%E5%%9C%%96%%E6%%9B%%B8%%E9%%A4%%A8\">影子圖書館</a>」以數字形式輕鬆獲取所有這些書籍方面取得的進展。了解更多<a href=\"/about\">關於我們的信息。</a>"
+#~ msgstr "<span class=\"italic font-bold\">安娜的檔案</span>是一個旨在通過匯總各種來源的數據，以對所有現有書籍進行分類的項目。我們也跟進人們在通過「<a href=\"https://zh.wikipedia.org/wiki/%E5%BD%B1%E5%AD%90%E5%9C%96%E6%9B%B8%E9%A4%A8\">影子圖書館</a>」以數字形式輕鬆獲取所有這些書籍方面取得的進展。了解更多<a href=\"/about\">關於我們的信息。</a>"
 
 #~ msgid "page.account.logged_in.membership_some"
 #~ msgstr ""

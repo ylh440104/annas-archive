@@ -620,8 +620,8 @@ class HTMLTranslator:
 
         parent_context_info = self.context_stack[-1] if self.context_stack else None
         if isinstance(parent_context_info, TranslationContext):
-            # Escape % signs for Python string formatting (used in gettext placeholders)
-            self.translations[parent_context_info.key] += data.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            # Escape curly brackets signs for Python string formatting (used in gettext placeholders)
+            self.translations[parent_context_info.key] += data.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("{", "{{").replace("}", "}}")
         else:
             self.processed_tokens.append(token)
 

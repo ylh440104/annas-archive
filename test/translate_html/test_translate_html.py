@@ -65,6 +65,14 @@ class TestBasicTranslation:
         # Percent signs should be doubled in the translation string
         assert messages[0].string == "This is 100% correct"
 
+    def test_curly_bracket_escaping(self):
+        """Test that curly brackets are escaped in translation strings."""
+        html = '<p t-msgid="percent">This is {key}</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Percent signs should be doubled in the translation string
+        assert messages[0].string == "This is {{key}}"
+
     def test_lt_gt_escaping(self):
         """Test that < and > signs are properly escaped in translation strings."""
         html = '<p t-msgid="angles">Use &lt; and &gt; to compare</p>'

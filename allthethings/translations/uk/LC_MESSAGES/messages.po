@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-10 00:38+0000\n"
+"PO-Revision-Date: 2026-03-10 00:38+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.16.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Невірний запит. Відвідайте {websites}."
 
@@ -1759,6 +1776,7 @@ msgstr "Коли у ваше сховище‑кластер заливають 
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Семантичні дублікати (різні скани однієї й тієї самої книги) теоретично можна відфільтрувати, але це складно. Під час ручного перегляду коміксів ми знайшли надто багато хибнопозитивних збігів."
 
+#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
 msgstr "Є певна кількість дублікатів суто за MD5, що є відносно марнотратним, але їхнє відфільтрування дало б лише близько 1% економії. У такому масштабі це все одно приблизно 1 ТБ, але також у такому масштабі 1 ТБ насправді не має великого значення. Ми радше не ризикуватимемо випадково знищити дані в цьому процесі."
 
@@ -2122,6 +2140,7 @@ msgstr "Якщо правильно прибрати дублікати файл
 msgid "blog.isbndb-dump.text1"
 msgstr "З Pirate Library Mirror (РЕД.: перенесено до <a {wikipedia_annas_archive}>Архіву Анни</a>) наша мета — взяти всі книжки світу й зберегти їх назавжди.<sup>1</sup> Між нашими торентами Z-Library та оригінальними торентами Library Genesis маємо 11,783,153 файли. Але скільки це насправді? Якщо правильно прибрати дублікати цих файлів, який відсоток усіх книжок у світі ми зберегли? Нам дуже хотілося б мати щось на кшталт цього:"
 
+#, fuzzy
 msgid "blog.isbndb-dump.10%"
 msgstr "10% писемної спадщини людства збережено назавжди"
 
@@ -2248,12 +2267,14 @@ msgstr "Органічні дані, такі як послідовності Д
 msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Нон-фікшн книги"
 
+#, fuzzy
 msgid "blog.critical-window.priorities.order.code"
 msgstr "Програмний код для науки та інженерії"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Дані вимірювань, такі як наукові вимірювання, економічні дані, корпоративні звіти"
 
+#, fuzzy
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "Вебсайти про науку та інженерію, онлайн-обговорення"
 
@@ -2858,6 +2879,7 @@ msgstr "* Взяти всі номери OCLC, для яких обидва кі
 msgid "blog.worldcat-editions-and-holdings.text19"
 msgstr "Із 8 млн номерів OCLC, для яких обидві кінцеві точки повернули “totalHoldingCount” 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
 "* 59% — рівень 1<br>\n"
@@ -5593,6 +5615,7 @@ msgstr "{num:d}+ часткових збігів"
 msgid "page.search.results.partial"
 msgstr "{num:d} часткових збігів"
 
+#, fuzzy
 msgid "page.volunteering.title"
 msgstr "Волонтерство та винагороди"
 
@@ -5629,6 +5652,7 @@ msgstr "Віха"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Поширення інформації про Архів Анни. Наприклад, рекомендувати книги на AA, додавати посилання на наші дописи в блозі або загалом спрямовувати людей на наш вебсайт."
 
+#, fuzzy
 msgid "page.volunteering.table.spread_the_word.task.referral"
 msgstr "Скористайтеся нашою новою <a {referrals}>реферальною системою (бета)</a>, щоб заробляти 20% пожертв як винагороди (після комісій)."
 
@@ -5689,9 +5713,11 @@ msgstr "Як подяку ми даруємо членство за вагомі
 msgid "page.volunteering.section.bounties.text3"
 msgstr "Більшість нашого коду має відкритий вихідний код, і ми проситимемо того ж щодо вашого коду під час присудження винагороди. Є деякі винятки, які ми можемо обговорити індивідуально."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text4"
 msgstr "Винагорода присуджується першій людині, яка виконає завдання. Можете залишити коментар у тікеті винагороди, щоб інші знали, що ви над чимось працюєте — тоді вони можуть зачекати або зв’язатися з вами, щоб об’єднатися в команду. Але майте на увазі, що інші все одно можуть працювати над цим і спробувати випередити вас. Водночас ми не присуджуємо винагороди за недбалу роботу. Якщо два високоякісні рішення надійдуть майже одночасно (протягом дня-двох), ми можемо на власний розсуд присудити винагороду обом, наприклад 100% за перше рішення та 50% за друге (разом 150%)."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text5"
 msgstr "Для більших винагород (особливо за скрейпінг) будь ласка, зв’яжіться з нами, коли ви виконаєте ~5% роботи й будете впевнені, що ваш метод масштабується до повного етапу. Вам потрібно буде поділитися з нами своїм методом, щоб ми могли надати зворотний зв’язок. Так ми також зможемо вирішити, що робити, якщо кілька людей майже дійшли до винагороди: наприклад, потенційно присудити її кільком людям, заохотити об’єднання в команду тощо."
 
@@ -5791,6 +5817,7 @@ msgstr "Reddit"
 msgid "layout.index.header.nav.improve_metadata"
 msgstr "Поліпшити metadata"
 
+#, fuzzy
 msgid "layout.index.header.nav.volunteering"
 msgstr "Волонтерство та винагороди"
 
@@ -6543,4 +6570,3 @@ msgstr "Наступна"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

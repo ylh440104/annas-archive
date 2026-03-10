@@ -1,3 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-10 00:38+0000\n"
+"PO-Revision-Date: 2026-03-10 00:38+0000\n"
+"Last-Translator: Aleksei Shtyrniaev <shtyrnyev@users.noreply.translate.annas-"
+"archive.gl>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.16.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неверный запрос. Посетите {websites}."
 
@@ -88,6 +105,7 @@ msgstr "Для получения дополнительной информац�
 msgid "page.donate.refer.text1"
 msgstr "Чтобы получить ещё больше загрузок, <a {a_refer}>пригласите своих друзей</a>!"
 
+#, fuzzy
 msgid "page.donate.bonus_downloads.main"
 msgstr "Вы получили {percentage} бонусных быстрых загрузок, потому что стали рефералом {profile_link}."
 
@@ -109,6 +127,7 @@ msgstr "Присоединиться"
 msgid "page.donate.buttons.selected"
 msgstr "Выбрано"
 
+#, fuzzy
 msgid "page.donate.buttons.up_to_discounts"
 msgstr "скидка до {percentage}%"
 
@@ -118,6 +137,7 @@ msgstr "Статьи SciDB <strong>без ограничений</strong> и б�
 msgid "page.donate.perks.jsonapi"
 msgstr "Доступ к <a {a_api}>JSON API</a>"
 
+#, fuzzy
 msgid "page.donate.perks.refer"
 msgstr "Заработайте <strong>{percentage}% бонусных загрузок</strong>, <a {a_refer}>пригласив друзей</a>."
 
@@ -283,6 +303,7 @@ msgstr "Сделать пожертвование, используя креди
 msgid "page.donate.payment.desc.google_apple"
 msgstr "Google Pay и Apple Pay тоже работают."
 
+#, fuzzy
 msgid "page.donate.payment.desc.elimate_discount"
 msgstr "Заметим, что для малых пожертвований комиссии кредитной карты могут перекрыть нашу скидку в {discount}%, поэтому мы рекомендуем более долгосрочные подписки."
 
@@ -463,6 +484,7 @@ msgstr "✅ Перенаправление на страницу пожертв�
 msgid "page.donate.submit.failure"
 msgstr "❌ Что-то пошло не так. Пожалуйста, обновите страницу, и попробуйте ещё раз."
 
+#, fuzzy
 msgid "page.donate.duration.summary.discount"
 msgstr "{percentage}"
 
@@ -517,6 +539,7 @@ msgstr "Пожертвование"
 msgid "page.donation.header.date"
 msgstr "Дата: {date}"
 
+#, fuzzy
 msgid "page.donation.header.total_including_discount"
 msgstr "Итого: {total} <span {span_details}>({monthly_amount_usd} в месяц в течение {duration} месяцев, с учётом скидки в {discounts}%)</span>"
 
@@ -568,6 +591,7 @@ msgstr "В противном случае вы можете потерять д
 msgid "page.donation.old_instructions.intro_outdated"
 msgstr "Эти платёжные инструкции устарели. Если хотите сделать ещё одно пожертвование нажмите кнопку \"Повторить заказ\" выше."
 
+#, fuzzy
 msgid "page.donate.submit.crypto_note"
 msgstr "<strong>Это важно</strong>: цены на криптовалюты могут варьироваться порой до 20% за пару минут. Это всё ещё меньше, чем комиссии множества операторов оплаты, которые часто взимают 50–60% на том основании, что работают с такой «теневой благотворительностью», как наша. <u>Если отправите нам чек с указанием суммы, которую отдали, мы зачтём Вашей учётной записи выбранный уровень участника</u> (если чек не старше нескольких часов). Мы невероятно признательны Вам за то, что готовы мириться с подобными вещами во имя поддержки нашего дела! ❤️"
 
@@ -1759,6 +1783,7 @@ msgstr "Когда в ваше хранилищное кластерное хр�
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "Семантические дубликаты (разные сканы одной и той же книги) теоретически можно отфильтровать, но это сложно. При ручном просмотре комиксов мы обнаружили слишком много ложных срабатываний."
 
+#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
 msgstr "Есть некоторые дубликаты по одному лишь MD5, что довольно расточительно, но их фильтрация дала бы нам лишь около 1% экономии. В таком масштабе это всё равно около 1 ТБ, но также, в таком масштабе 1 ТБ не играет большой роли. Мы предпочитаем не рисковать случайным уничтожением данных в этом процессе."
 
@@ -2122,6 +2147,7 @@ msgstr "Если правильно убрать дубликаты файлов
 msgid "blog.isbndb-dump.text1"
 msgstr "С Pirate Library Mirror (ПРАВКА: перенесено в <a {wikipedia_annas_archive}>Архив Анны</a>) наша цель — собрать все книги мира и сохранить их навсегда.<sup>1</sup> Между нашими торрентами Z-Library и оригинальными торрентами Library Genesis у нас есть 11,783,153 файла. Но сколько это на самом деле? Если мы корректно дедуплицируем эти файлы, какой процент всех книг в мире мы сохранили? Нам очень хотелось бы иметь что-то вроде этого:"
 
+#, fuzzy
 msgid "blog.isbndb-dump.10%"
 msgstr "10% письменного наследия человечества сохранено навсегда"
 
@@ -2248,12 +2274,14 @@ msgstr "Органические данные, такие как последо�
 msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "Нон-фикшн книги"
 
+#, fuzzy
 msgid "blog.critical-window.priorities.order.code"
 msgstr "Исходный код научного и инженерного ПО"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "Данные измерений, такие как научные измерения, экономические данные, корпоративные отчёты"
 
+#, fuzzy
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "Научные и инженерные сайты, онлайн-обсуждения"
 
@@ -2878,6 +2906,7 @@ msgstr "* Возьмите все OCLC-номера, для которых об�
 msgid "blog.worldcat-editions-and-holdings.text19"
 msgstr "Из 8M OCLC-номеров, для которых оба endpoints вернули “totalHoldingCount” = 1:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
 "* 59% — уровень 1<br>\n"
@@ -3517,6 +3546,7 @@ msgstr "(открыть в просмотрщике)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(без перенаправления)"
 
+#, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Пригласите друга и вы оба получите {percentage}% бонусных быстрых загрузок!"
 
@@ -3884,6 +3914,7 @@ msgstr "Источник"
 msgid "page.datasets.overview.size.header"
 msgstr "Размер"
 
+#, fuzzy
 msgid "page.datasets.overview.mirrored.header"
 msgstr "% зеркалируется AA / торренты доступны"
 
@@ -3923,6 +3954,7 @@ msgstr "«Китайская» коллекция Z-Library, по-видимом
 msgid "common.record_sources_mapping.iacdl"
 msgstr "IA Controlled Digital Lending"
 
+#, fuzzy
 msgid "page.datasets.iacdl.searchable"
 msgstr "98%+ файлов доступны для поиска."
 
@@ -4727,6 +4759,7 @@ msgstr "Мы сохраняем книги, статьи, комиксы, жур
 msgid "page.home.preservation.text2"
 msgstr "Это широкое распространение, совмещённое с открытым исходным кодом, делает наш сайт устойчивым к разного рода падениям или блокировкам, и обеспечивает длительное сохранение знаний и культуры человечества. Узнайте больше о <a href=\"/datasets\">наших наборах данных</a>."
 
+#, fuzzy
 msgid "page.home.preservation.label"
 msgstr "По нашим оценкам, мы сохранили около <a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">5% всех книг мира</a>."
 
@@ -4811,6 +4844,7 @@ msgstr "<div {div_question}>Есть ли у Вас другие способы 
 msgid "page.donate.faq.ranges"
 msgstr "<div {div_question}>Что означают диапазоны в месяц?</div> Вы можете приблизиться к нижней границе диапазона, применив все скидки, например выбрав период дольше одного месяца."
 
+#, fuzzy
 msgid "page.donate.faq.spend"
 msgstr "<div {div_question}>На что тратятся пожертвования?</div> 100% тратится на сохранение и доступность мировых знаний и культуры. Пока мы тратим их в основном на серверы, хранилища и скорость доступа. Лично членам команды эти деньги не идут."
 
@@ -5612,6 +5646,7 @@ msgstr "{num:d}+ частичное совпадение"
 msgid "page.search.results.partial"
 msgstr "{num:d} частичные совпадения"
 
+#, fuzzy
 msgid "page.volunteering.title"
 msgstr "Волонтёрство и вознаграждения"
 
@@ -5648,6 +5683,7 @@ msgstr "Этап"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Распространение информации об Архиве Анны. Например: рекомендуйте книги на AA, давайте ссылки на наши записи в блоге или в целом направляйте людей на наш сайт."
 
+#, fuzzy
 msgid "page.volunteering.table.spread_the_word.task.referral"
 msgstr "Используйте нашу новую <a {referrals}>реферальную систему (бета)</a>, чтобы получать 20% от пожертвований в качестве вознаграждений (после комиссий)."
 
@@ -5708,9 +5744,11 @@ msgstr "В качестве благодарности мы дарим подп�
 msgid "page.volunteering.section.bounties.text3"
 msgstr "Большая часть нашего кода — open source, и при выдаче вознаграждения мы попросим того же от вашего кода. Есть некоторые исключения, которые мы можем обсудить индивидуально."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text4"
 msgstr "Вознаграждение получает первый человек, выполнивший задачу. Не стесняйтесь оставить комментарий в тикете вознаграждения, чтобы другие знали, что вы над чем-то работаете — чтобы они могли подождать или связаться с вами для совместной работы. Но учтите, что другие всё равно могут делать эту задачу и попытаться опередить вас. При этом мы не выдаём вознаграждения за небрежную работу. Если две качественные работы будут отправлены почти одновременно (в течение одного-двух дней), мы можем по своему усмотрению выдать вознаграждение обоим — например, 100% за первую отправку и 50% за вторую (итого 150%)."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text5"
 msgstr "Для крупных вознаграждений (особенно за scraping) пожалуйста, свяжитесь с нами, когда вы выполните примерно ~5% задачи и будете уверены, что ваш метод масштабируется на весь этап. Вам нужно будет поделиться с нами вашим методом, чтобы мы могли дать обратную связь. Также так мы сможем решить, что делать, если несколько человек приближаются к вознаграждению: например, потенциально выдать его нескольким людям, поощрить объединение в команду и т. д."
 
@@ -5810,6 +5848,7 @@ msgstr "Reddit"
 msgid "layout.index.header.nav.improve_metadata"
 msgstr "Улучшить metadata"
 
+#, fuzzy
 msgid "layout.index.header.nav.volunteering"
 msgstr "Волонтёрство и вознаграждения"
 
@@ -6562,4 +6601,3 @@ msgstr "Следующая"
 
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
-

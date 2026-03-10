@@ -880,13 +880,13 @@ def codes_page() -> ResponseReturnValue:
         b"year",
     ]
 
-    with engine.connect() as connection:
-        cursor = allthethings.utils.get_cursor_ping_conn(connection)
-
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor_mariapersist = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id(cursor_mariapersist, request.cookies)
         if account_id is None:
             return render_template("page/login_to_view.html", header_active="account/login_to_view")
 
+    with engine.connect() as connection:
         prefix_arg = request.args.get("prefix") or ""
         if len(prefix_arg) > 0:
             prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
@@ -900,6 +900,7 @@ def codes_page() -> ResponseReturnValue:
 
         raw = request.args.get("raw") or False
 
+        cursor = allthethings.utils.get_cursor_ping_conn(connection)
         cursor.execute("""
             CREATE OR REPLACE FUNCTION fn_get_next_code(prefix VARBINARY(2000), _from VARBINARY(2000)) RETURNS VARBINARY(2000)
             NOT DETERMINISTIC

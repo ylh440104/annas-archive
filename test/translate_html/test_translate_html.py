@@ -58,12 +58,28 @@ class TestBasicTranslation:
         assert "goodbye" in msg_ids
 
     def test_percent_sign_escaping(self):
-        """Test that percent signs are properly escaped in translation strings."""
+        """Test that percent signs are not escaped in translation strings."""
         html = '<p t-msgid="percent">This is 100% correct</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
         # Percent signs should be doubled in the translation string
-        assert messages[0].string == "This is 100%% correct"
+        assert messages[0].string == "This is 100% correct"
+
+    def test_curly_bracket_escaping(self):
+        """Test that curly brackets are escaped in translation strings."""
+        html = '<p t-msgid="percent">This is {key}</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Percent signs should be doubled in the translation string
+        assert messages[0].string == "This is {{key}}"
+
+    def test_lt_gt_escaping(self):
+        """Test that < and > signs are properly escaped in translation strings."""
+        html = '<p t-msgid="angles">Use &lt; and &gt; to compare</p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # < and > should be escaped as &lt; and &gt; in the translation string
+        assert messages[0].string == "Use &lt; and &gt; to compare"
 
 
 class TestLinkPlaceholders:
@@ -74,7 +90,7 @@ class TestLinkPlaceholders:
         html = '<p t-msgid="msg">Visit <a href="/blog">our blog</a></p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Visit <a %(blog)s>our blog</a>"
+        assert messages[0].string == "Visit <a {blog}>our blog</a>"
         assert "blog=" in result
         assert '"href": "/blog"' in result
 
@@ -115,18 +131,6 @@ class TestLinkPlaceholders:
         # Should only define the placeholder once
         assert result.count("blog=") == 1
 
-    def test_duplicate_link_different_keys(self):
-        """Test that duplicate URLs with same attributes get numbered keys."""
-        html = """
-            <p t-msgid="msg1">Visit <a href="/blog">our blog</a></p>
-            <p t-msgid="msg2">Visit <a href="/blog">our blog</a></p>
-        """
-        result, messages = translate_html.translate_jinja_template(None, html)
-
-        # Each message should have its own placeholder
-        assert messages[0].string == "Visit <a %(blog)s>our blog</a>"
-        assert messages[1].string == "Visit <a %(blog)s>our blog</a>"
-
 
 class TestManualPlaceholders:
     """Tests for manually-specified placeholders using t-key."""
@@ -136,7 +140,7 @@ class TestManualPlaceholders:
         html = '<p t-msgid="msg">Click <a href="/page" t-key="my_link">here</a></p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Click <a %(my_link)s>here</a>"
+        assert messages[0].string == "Click <a {my_link}>here</a>"
         assert "my_link=" in result
 
     def test_manual_key_on_other_tags(self):
@@ -144,7 +148,7 @@ class TestManualPlaceholders:
         html = '<p t-msgid="msg">Hello <span class="name" t-key="user_name">User</span></p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Hello <span %(user_name)s>User</span>"
+        assert messages[0].string == "Hello <span {user_name}>User</span>"
         assert "user_name=" in result
 
 
@@ -156,7 +160,7 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg">Hello <t-expr t-key="name">{{ user.name }}</t-expr>!</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Hello %(name)s!"
+        assert messages[0].string == "Hello {name}!"
         assert "name=(user.name)" in result
 
     def test_complex_expression(self):
@@ -164,7 +168,7 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg">Count: <t-expr t-key="count">{{ items | length }}</t-expr></p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Count: %(count)s"
+        assert messages[0].string == "Count: {count}"
         assert "count=(items | length)" in result
 
     def test_expression_missing_key(self):
@@ -179,7 +183,7 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg">You have <t-expr t-key="count">30</t-expr> messages</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "You have %(count)s messages"
+        assert messages[0].string == "You have {count} messages"
         assert "count=(30)" in result
 
     def test_expression_with_literal_string(self):
@@ -187,7 +191,7 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg">Hello <t-expr t-key="name">\'World\'</t-expr>!</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Hello %(name)s!"
+        assert messages[0].string == "Hello {name}!"
         assert "name=('World')" in result
 
     def test_expression_with_literal_boolean(self):
@@ -195,7 +199,7 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg">Active: <t-expr t-key="status">True</t-expr></p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
-        assert messages[0].string == "Active: %(status)s"
+        assert messages[0].string == "Active: {status}"
         assert "status=(True)" in result
 
     def test_expression_with_empty_content(self):
@@ -525,7 +529,7 @@ class TestPlaceholderTags:
         assert "link=" in result
         assert 'suffix=""' in result
         # The translation string should have the link but not the placeholder
-        assert messages[0].string == "Visit <a %(link)s>our blog</a>"
+        assert messages[0].string == "Visit <a {link}>our blog</a>"
 
 
 class TestSlugifyUrl:

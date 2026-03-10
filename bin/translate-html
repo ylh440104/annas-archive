@@ -3,6 +3,7 @@
 
 import argparse
 import dataclasses
+import html
 import json
 import logging
 import re
@@ -427,7 +428,7 @@ class HTMLTranslator:
 
         .. code-block:: gettext
             msgid: "welcome_message"
-            msgstr: "Hello <a %(world)s>world</a>!"
+            msgstr: "Hello <a {world}>world</a>!"
         """
         # logger.debug("handle_t-msgid:%r", token)
 
@@ -518,7 +519,7 @@ class HTMLTranslator:
             <a href="/blog">Visit our blog</a>
 
         .. code-block:: text
-            -> Translation string: "...<a %(blog)s>Visit our blog</a>..."
+            -> Translation string: "...<a {blog}>Visit our blog</a>..."
             -> Placeholder: blog=({ "href": "/blog" } | xmlattr)
             -> Output: <a {{ { "href": "/blog" } | xmlattr }}>{{ gettext(...) }}</a>
         """
@@ -563,7 +564,7 @@ class HTMLTranslator:
                         secure_external_link(href, attrs_dict)
                 attr_dict_str = json.dumps(attrs_dict)
                 placeholders[placeholder_key] = f"({attr_dict_str} | xmlattr)"
-                self.translations[parent_translation_key] += f"<{tag} %({placeholder_key})s>"
+                self.translations[parent_translation_key] += f"<{tag} {{{placeholder_key}}}>"
 
             elif tag == "a":
                 # Auto-generate a readable placeholder key for <a> tags from the URL
@@ -586,7 +587,7 @@ class HTMLTranslator:
                     attr_key = existing_key
 
                 placeholders[attr_key] = attr_value
-                self.translations[parent_translation_key] += f"<{tag} %({attr_key})s>"
+                self.translations[parent_translation_key] += f"<{tag} {{{attr_key}}}>"
 
             else:
                 # For other tags, just include them with their attributes in the translation string
@@ -603,8 +604,6 @@ class HTMLTranslator:
         Process text content, collecting it into translation strings.
 
         Text inside ``t-msgid`` blocks is added to the translation string.
-        Percent signs are escaped (%% -> %) because the translation strings
-        use Python's % formatting for placeholder substitution.
 
         Text inside ``<t-expr>`` tags is accumulated as literal content.
         """
@@ -622,8 +621,8 @@ class HTMLTranslator:
 
         parent_context_info = self.context_stack[-1] if self.context_stack else None
         if isinstance(parent_context_info, TranslationContext):
-            # Escape % signs for Python string formatting (used in gettext placeholders)
-            self.translations[parent_context_info.key] += data.replace("%", "%%")
+            # Escape curly brackets signs for Python string formatting (used in gettext placeholders)
+            self.translations[parent_context_info.key] += html.escape(data, quote=False).replace("{", "{{").replace("}", "}}")
         else:
             self.processed_tokens.append(token)
 
@@ -638,7 +637,7 @@ class HTMLTranslator:
         4. Replace it with the gettext() call
 
         Example:
-            - Translation string: ``"Hello <a %(world)s>world</a>!"``
+            - Translation string: ``"Hello <a {world}>world</a>!"``
             - Placeholders: ``{ world: ({ "href": "/world" } | xmlattr) }``
             - Generated call: ``{{ gettext('welcome_message', world=({ "href": "/world" } | xmlattr)) }}``
         """
@@ -675,7 +674,7 @@ class HTMLTranslator:
             parent_context = self.context_stack[-1]
             assert isinstance(parent_context, TranslationContext)
             parent_context.placeholders[key] = f"({expression})"
-            self.translations[parent_context.key] += f"%({key})s"
+            self.translations[parent_context.key] += f"{{{key}}}"
             return
 
         if tag == "t-include":

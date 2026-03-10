@@ -1,9 +1,12 @@
 import os
 
-from flask_babel import Babel
+from flask_babel import Babel, Domain
 from flask_debugtoolbar import DebugToolbarExtension
 from flask_static_digest import FlaskStaticDigest
 from flask_compress import Compress
+import jinja2.ext
+from jinja2.utils import pass_context
+from markupsafe import Markup
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base
 from elasticsearch import Elasticsearch, SerializationError, JSONSerializer
@@ -28,6 +31,81 @@ class OrjsonSerializer(JSONSerializer):
         except Exception as e:
             raise SerializationError(s, e)
 
+
+# Monkey-patch Flask-Babel's Domain to use {}-style format strings instead of %()s
+# If translations break, check to see if flask-babel has changed the implementation.
+def _gettext(self, string, **variables):
+    t = self.get_translations()
+    s = t.ugettext(string)
+    return s if not variables else s.format(**variables)
+
+def _ngettext(self, singular, plural, num, **variables):
+    variables.setdefault('num', num)
+    t = self.get_translations()
+    s = t.ungettext(singular, plural, num)
+    return s if not variables else s.format(**variables)
+
+def _pgettext(self, context, string, **variables):
+    t = self.get_translations()
+    s = t.upgettext(context, string)
+    return s if not variables else s.format(**variables)
+
+def _npgettext(self, context, singular, plural, num, **variables):
+    variables.setdefault('num', num)
+    t = self.get_translations()
+    s = t.unpgettext(context, singular, plural, num)
+    return s if not variables else s.format(**variables)
+
+Domain.gettext = _gettext
+Domain.ngettext = _ngettext
+Domain.pgettext = _pgettext
+Domain.npgettext = _npgettext
+
+# Monkey-patch Jinja2's gettext wrappers to use {}-style format strings
+# If translations break, check to see if Jinja2.ext.i18n has changed implementations.
+def _format_gettext(__context, rv, **variables):
+    if __context.eval_ctx.autoescape:
+        rv = Markup(rv)
+    if not variables:
+        return rv
+    return rv.format(**variables) if isinstance(rv, Markup) else rv.format(**variables)
+
+def _make_new_gettext(func):
+    @pass_context
+    def gettext(__context, __string, **variables):
+        rv = __context.call(func, __string)
+        return _format_gettext(__context, rv, **variables)
+    return gettext
+
+def _make_new_ngettext(func):
+    @pass_context
+    def ngettext(__context, __singular, __plural, __num, **variables):
+        variables.setdefault("num", __num)
+        rv = __context.call(func, __singular, __plural, __num)
+        return _format_gettext(__context, rv, **variables)
+    return ngettext
+
+def _make_new_pgettext(func):
+    @pass_context
+    def pgettext(__context, __string_ctx, __string, **variables):
+        variables.setdefault("context", __string_ctx)
+        rv = __context.call(func, __string_ctx, __string)
+        return _format_gettext(__context, rv, **variables)
+    return pgettext
+
+def _make_new_npgettext(func):
+    @pass_context
+    def npgettext(__context, __string_ctx, __singular, __plural, __num, **variables):
+        variables.setdefault("num", __num)
+        variables.setdefault("context", __string_ctx)
+        rv = __context.call(func, __string_ctx, __singular, __plural, __num)
+        return _format_gettext(__context, rv, **variables)
+    return npgettext
+
+jinja2.ext._make_new_gettext = _make_new_gettext
+jinja2.ext._make_new_ngettext = _make_new_ngettext
+jinja2.ext._make_new_pgettext = _make_new_pgettext
+jinja2.ext._make_new_npgettext = _make_new_npgettext
 
 debug_toolbar = DebugToolbarExtension()
 flask_static_digest = FlaskStaticDigest()

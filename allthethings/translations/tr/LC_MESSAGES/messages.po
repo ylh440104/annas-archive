@@ -4,8 +4,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-10 00:39+0000\n"
 "PO-Revision-Date: 2026-03-10 00:39+0000\n"
-"Last-Translator: Weblate user 3532 <debsops@users.noreply.translate.annas-"
-"archive.gl>\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -2854,6 +2853,7 @@ msgstr "Bu baskı kümelerini keşfetmek için <code>search_editions</code> uç 
 msgid "blog.worldcat-editions-and-holdings.text10"
 msgstr "Keşfettiğimiz baskı kümeleri, mevcut sorgularının sayısını önemli ölçüde azaltmamızı sağladı; ancak eksiksiz değildi. Aynı eseri temsil eden OCLC numaralarını tekilleştirmek için yeni bir yönteme ihtiyacımız vardı."
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text11"
 msgstr "İlk WorldCat kazımasını daha fazla inceledikten sonra, ISBN’lere dayalı bir yöntem geliştirdik. Bir WorldCat kaydının birden fazla ISBN listeleyebileceğini ve tek bir ISBN’in, farklı OCLC numaralarına sahip birden fazla WorldCat kaydıyla ilişkilendirilebileceğini belirtmek önemlidir. Bazen aynı ISBN’e sahip WorldCat kayıtları, açıkça farklı kitapları temsil eder (başlık, yazar vb. bakımından). Bu çoğaltılmış ve örtüşen bilgiyi anlamlandırmak için ISBN’den OCLC numaralarına bir eşleme oluşturduk; ardından >80% Levenshtein benzerliği ile belirlenen benzer başlıklara sahip aynı ISBN’li tüm kayıtları birleştirdik. Bu, her ISBN-başlık çifti için kazınacak tek bir OCLC numarası seçmemize olanak tanıdı. Ayrıca, daha önce keşfedilen baskı kümelerine göre (aynı baskı kümesindeki OCLC numaraları birleştirildi) ve ilk WorldCat kazımasından gelen bazı kayıtlarda bulunan “other formats” alanına göre kazınacak mevcut bilgisi listesini daha da azalttık. Mevcut kazımasına, başlangıçtaki 170M’den 70M kayda düşürülmüş bir listeyle başladık."
 
@@ -2884,6 +2884,7 @@ msgstr "* Her iki holdings uç noktasının da <em>X</em> değerinde bir “tota
 msgid "blog.worldcat-editions-and-holdings.text19"
 msgstr "Her iki uç noktanın da “totalHoldingCount” olarak 1 döndürdüğü 8M OCLC numarasından:"
 
+#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
 "* 59% kadarı seviye 1’dir<br>\n"
@@ -5652,6 +5653,7 @@ msgstr "Kilometre Taşı"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "Anna’nın Arşivi’nin duyurusunu yaymak. Örneğin AA’da kitap önererek, blog yazılarımıza bağlantı vererek veya genel olarak insanları web sitemize yönlendirerek."
 
+#, fuzzy
 msgid "page.volunteering.table.spread_the_word.task.referral"
 msgstr "Yeni <a {referrals}>yönlendirme sistemimizi (beta)</a> kullanarak (ücretler sonrası) bağışların 20%’si kadarını ödül olarak kazanın."
 
@@ -5712,9 +5714,11 @@ msgstr "Teşekkür olarak, sağlam katkılar için üyelik veriyoruz. Daha büy�
 msgid "page.volunteering.section.bounties.text3"
 msgstr "Kodumuzun çoğu açık kaynaklıdır ve ödül verirken sizden de kodunuz için bunu isteyeceğiz. Bireysel olarak görüşebileceğimiz bazı istisnalar vardır."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text4"
 msgstr "Ödüller, bir görevi ilk tamamlayan kişiye verilir. Bir ödül kaydına yorum yaparak bir şey üzerinde çalıştığınızı başkalarına bildirmekten çekinmeyin; böylece diğerleri bekleyebilir veya ekip olmak için sizinle iletişime geçebilir. Ancak başkalarının da aynı iş üzerinde çalışmakta özgür olduğunu ve sizden önce bitirmeye çalışabileceğini unutmayın. Bununla birlikte, özensiz işler için ödül vermiyoruz. İki yüksek kaliteli gönderim birbirine yakın zamanda (bir-iki gün içinde) yapılırsa, örneğin ilk gönderim için 100% ve ikinci gönderim için 50% (toplam 150%) olmak üzere, takdirimize bağlı olarak her ikisine de ödül vermeyi seçebiliriz."
 
+#, fuzzy
 msgid "page.volunteering.section.bounties.text5"
 msgstr "Daha büyük ödüller (özellikle kazıma ödülleri) için lütfen bunun yaklaşık ~5%’ini tamamladığınızda ve yönteminizin tam hedefe ölçeklenebileceğinden emin olduğunuzda bizimle iletişime geçin. Geri bildirim verebilmemiz için yönteminizı bizimle paylaşmanız gerekecek. Ayrıca bu sayede, bir ödüle birden fazla kişi yaklaşırsa ne yapacağımıza (örneğin ödülü birden fazla kişiye verme, kişileri ekip kurmaya teşvik etme vb.) karar verebiliriz."
 

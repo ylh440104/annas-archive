@@ -1442,6 +1442,7 @@ def account_buy_membership():
 
         data = {
             "donation_id": donation_id,
+            "receipt_id": allthethings.utils.donation_id_to_receipt_id(donation_id),
             "account_id": account_id,
             "cost_cents_usd": membership_costs["cost_cents_usd"],
             "cost_cents_native_currency": membership_costs["cost_cents_native_currency"],
@@ -1452,8 +1453,8 @@ def account_buy_membership():
             "json": orjson.dumps(donation_json),
         }
         mariapersist_session.execute(
-            "INSERT INTO mariapersist_donations (donation_id, account_id, cost_cents_usd, cost_cents_native_currency, native_currency_code, processing_status, donation_type, ip, json) VALUES (:donation_id, :account_id, :cost_cents_usd, :cost_cents_native_currency, :native_currency_code, :processing_status, :donation_type, :ip, :json)",
-            [data],
+            "INSERT INTO mariapersist_donations (donation_id, receipt_id, account_id, cost_cents_usd, cost_cents_native_currency, native_currency_code, processing_status, donation_type, ip, json) VALUES (:donation_id, :receipt_id, :account_id, :cost_cents_usd, :cost_cents_native_currency, :native_currency_code, :processing_status, :donation_type, :ip, :json)",
+            data,
         )
         mariapersist_session.commit()
 

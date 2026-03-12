@@ -3503,11 +3503,7 @@ def get_aac_zhizhen_book_dicts(session: Session, key: str, values: list[str]) ->
 
     aac_zhizhen_book_dicts: list[AacZhizhenBookDict] = []
     for primary_id, aac_records in aac_records_by_primary_id.items():
-        aac_records_without_missing_id = [
-            aac_record_without_missing_id
-            for aac_record_without_missing_id in aac_records
-            if "missing_id_" not in aac_record_without_missing_id["metadata"]["title_id"]
-        ]
+        aac_records_without_missing_id = [aac_record_without_missing_id for aac_record_without_missing_id in aac_records if "missing_id_" not in aac_record_without_missing_id["metadata"]["title_id"]]
         if len(aac_records_without_missing_id) == 0:
             aac_record = aac_records[0]
         else:

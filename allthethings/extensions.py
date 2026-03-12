@@ -39,27 +39,32 @@ def _gettext(self, string, **variables):
     s = t.ugettext(string)
     return s if not variables else s.format(**variables)
 
+
 def _ngettext(self, singular, plural, num, **variables):
-    variables.setdefault('num', num)
+    variables.setdefault("num", num)
     t = self.get_translations()
     s = t.ungettext(singular, plural, num)
     return s if not variables else s.format(**variables)
+
 
 def _pgettext(self, context, string, **variables):
     t = self.get_translations()
     s = t.upgettext(context, string)
     return s if not variables else s.format(**variables)
 
+
 def _npgettext(self, context, singular, plural, num, **variables):
-    variables.setdefault('num', num)
+    variables.setdefault("num", num)
     t = self.get_translations()
     s = t.unpgettext(context, singular, plural, num)
     return s if not variables else s.format(**variables)
+
 
 Domain.gettext = _gettext
 Domain.ngettext = _ngettext
 Domain.pgettext = _pgettext
 Domain.npgettext = _npgettext
+
 
 # Monkey-patch Jinja2's gettext wrappers to use {}-style format strings
 # If translations break, check to see if Jinja2.ext.i18n has changed implementations.
@@ -70,12 +75,15 @@ def _format_gettext(__context, rv, **variables):
         return rv
     return rv.format(**variables) if isinstance(rv, Markup) else rv.format(**variables)
 
+
 def _make_new_gettext(func):
     @pass_context
     def gettext(__context, __string, **variables):
         rv = __context.call(func, __string)
         return _format_gettext(__context, rv, **variables)
+
     return gettext
+
 
 def _make_new_ngettext(func):
     @pass_context
@@ -83,7 +91,9 @@ def _make_new_ngettext(func):
         variables.setdefault("num", __num)
         rv = __context.call(func, __singular, __plural, __num)
         return _format_gettext(__context, rv, **variables)
+
     return ngettext
+
 
 def _make_new_pgettext(func):
     @pass_context
@@ -91,7 +101,9 @@ def _make_new_pgettext(func):
         variables.setdefault("context", __string_ctx)
         rv = __context.call(func, __string_ctx, __string)
         return _format_gettext(__context, rv, **variables)
+
     return pgettext
+
 
 def _make_new_npgettext(func):
     @pass_context
@@ -100,7 +112,9 @@ def _make_new_npgettext(func):
         variables.setdefault("context", __string_ctx)
         rv = __context.call(func, __string_ctx, __singular, __plural, __num)
         return _format_gettext(__context, rv, **variables)
+
     return npgettext
+
 
 jinja2.ext._make_new_gettext = _make_new_gettext
 jinja2.ext._make_new_ngettext = _make_new_ngettext

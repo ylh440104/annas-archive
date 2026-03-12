@@ -6,8 +6,8 @@
 {% block body %}
   {% if has_made_donations %}
     <div class="mb-4 p-4 overflow-hidden bg-black/5 break-words rounded">
-      {% if existing_unpaid_donation_id %}
-        <div class="mb-4">{{ gettext('page.donate.header.existing_unpaid_donation', a_donation=((' href="/account/donations/' + existing_unpaid_donation_id + '"') | safe)) }}</div>
+      {% if existing_unpaid_receipt_id %}
+        <div class="mb-4">{{ gettext('page.donate.header.existing_unpaid_donation', a_donation=((' href="/account/donations/' + existing_unpaid_receipt_id + '"') | safe)) }}</div>
       {% endif %}
       <div>{{ gettext('page.donate.header.existing_unpaid_donation_view_all', a_all_donations=(' href="/account/donations/"' | safe)) }}</div>
     </div>

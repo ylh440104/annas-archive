@@ -285,15 +285,15 @@ def donate_page():
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
         account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
         has_made_donations = False
-        existing_unpaid_donation_id = None
+        existing_unpaid_receipt_id = None
         if account_id is not None:
-            cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE account_id = %(account_id)s AND (processing_status = 0 OR processing_status = 4) LIMIT 1", {"account_id": account_id})
-            existing_unpaid_donation_id = allthethings.utils.fetch_one_field(cursor)
+            cursor.execute("SELECT receipt_id FROM mariapersist_donations WHERE account_id = %(account_id)s AND (processing_status = 0 OR processing_status = 4) LIMIT 1", {"account_id": account_id})
+            existing_unpaid_receipt_id = allthethings.utils.fetch_one_field(cursor)
 
-            cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE account_id = %(account_id)s LIMIT 1", {"account_id": account_id})
-            previous_donation_id = allthethings.utils.fetch_one_field(cursor)
+            cursor.execute("SELECT receipt_id FROM mariapersist_donations WHERE account_id = %(account_id)s LIMIT 1", {"account_id": account_id})
+            previous_receipt_id = allthethings.utils.fetch_one_field(cursor)
 
-            if (existing_unpaid_donation_id is not None) or (previous_donation_id is not None):
+            if (existing_unpaid_receipt_id is not None) or (previous_receipt_id is not None):
                 has_made_donations = True
 
         # ref_account_id = allthethings.utils.get_referral_account_id(mariapersist_session, request.cookies.get('ref_id'), account_id)
@@ -305,7 +305,7 @@ def donate_page():
             "account/donate.html",
             header_active="donate",
             has_made_donations=has_made_donations,
-            existing_unpaid_donation_id=existing_unpaid_donation_id,
+            existing_unpaid_receipt_id=existing_unpaid_receipt_id,
             membership_costs_data=allthethings.utils.membership_costs_data(get_locale()),
             membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
             MEMBERSHIP_TIER_COSTS=allthethings.utils.MEMBERSHIP_TIER_COSTS,
@@ -358,10 +358,10 @@ def make_donation_dict(donation):
     }
 
 
-@account.get("/account/donations/<string:donation_id>")
-@account.get("/account/donations/<string:donation_id>/")
+@account.get("/account/donations/<string:donation_or_receipt_id>")
+@account.get("/account/donations/<string:donation_or_receipt_id>/")
 @allthethings.utils.no_cache()
-def donation_page(donation_id):
+def donation_page(donation_or_receipt_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
@@ -377,7 +377,7 @@ def donation_page(donation_id):
         donation_amazon_domain_replace = None
         donation_amazon_form = None
 
-        cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND donation_id = %(donation_id)s LIMIT 1", {"account_id": account_id, "donation_id": donation_id})
+        cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (donation_id = %(donation_or_receipt_id)s OR receipt_id = %(donation_or_receipt_id)s) LIMIT 1", {"account_id": account_id, "donation_or_receipt_id": donation_or_receipt_id})
         donation = cursor.fetchone()
 
         # donation = mariapersist_session.connection().execute(select(MariapersistDonations).where((MariapersistDonations.account_id == account_id) & (MariapersistDonations.donation_id == donation_id)).limit(1)).first()

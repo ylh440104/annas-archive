@@ -1274,6 +1274,8 @@ def account_buy_membership():
             return orjson.dumps({"error": "Too many existing memberships. Please contact us for Expert Access."})
 
         donation_id = shortuuid.uuid()
+        receipt_id = allthethings.utils.donation_id_to_receipt_id(donation_id)
+
         donation_json = {
             "tier": tier,
             "method": method,
@@ -1308,7 +1310,7 @@ def account_buy_membership():
                 "clientIp": "1.1.1.1",
                 "mchId": 20000007,
                 "mchOrderId": donation_id,
-                "payerName": "Anna",
+                "payerName": f"Anna receipt_id: {receipt_id}",
                 "productId": 8038 if method in ["payment3a", "payment3a_cc"] else 8055,
                 "remark": "",
                 "time": int(time.time()),
@@ -1350,12 +1352,12 @@ def account_buy_membership():
             data = {
                 # Note that these are sorted by key.
                 "money": str(int(float(membership_costs["cost_cents_usd"]) * allthethings.utils.MEMBERSHIP_EXCHANGE_RATE_RMB / 100.0)),
-                "name": "Data",
+                "name": f"Anna receipt_id: {receipt_id}",
                 "notify_url": payment1_data["notify_url"],
                 "out_trade_no": str(donation_id),
                 "pid": payment1_data["pid"],
                 "return_url": "https://annas-archive.gl/account/",
-                "sitename": "Anna’s Archive",
+                "sitename": f"Anna receipt_id: {receipt_id}",
                 "type": payment1_data["type"],
             }
             sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + payment1_data["key"]
@@ -1442,7 +1444,7 @@ def account_buy_membership():
 
         data = {
             "donation_id": donation_id,
-            "receipt_id": allthethings.utils.donation_id_to_receipt_id(donation_id),
+            "receipt_id": receipt_id,
             "account_id": account_id,
             "cost_cents_usd": membership_costs["cost_cents_usd"],
             "cost_cents_native_currency": membership_costs["cost_cents_native_currency"],

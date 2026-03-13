@@ -145,7 +145,7 @@ CREATE TABLE mariapersist_donations (
     INDEX (`ip`, `created`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 ALTER TABLE mariapersist_donations ADD COLUMN `paid_timestamp` TIMESTAMP NULL;
-ALTER TABLE mariapersist_donations ADD COLUMN `json_payment2_pay_address` VARCHAR(250) GENERATED ALWAYS AS (JSON_EXTRACT(`json`, '$.payment2_request.pay_address')) PERSISTENT;
+ALTER TABLE mariapersist_donations ADD COLUMN `json_payment2_pay_address` VARCHAR(250) GENERATED ALWAYS AS (JSON_UNQUOTE(JSON_EXTRACT(`json`, '$.payment2_request.pay_address'))) PERSISTENT;
 ALTER TABLE mariapersist_donations ADD COLUMN `receipt_id` CHAR(32) NOT NULL;
 ALTER TABLE mariapersist_donations ADD UNIQUE INDEX (`receipt_id`);
 ALTER TABLE mariapersist_donations ADD INDEX `json_payment2_pay_address` (json_payment2_pay_address);

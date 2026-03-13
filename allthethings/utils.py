@@ -1369,6 +1369,10 @@ def membership_costs_data(locale):
             native_currency_code = "CNY"
             cost_cents_native_currency = math.floor(cost_cents_usd * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
             cost_cents_native_currency_no_discounts = math.floor(cost_cents_usd_no_discounts * MEMBERSHIP_EXCHANGE_RATE_RMB / 100) * 100
+
+            # Get just over 700RMB to 700RMB, since that's the maximum for several of our providers.
+            if cost_cents_native_currency >= 70000 and cost_cents_native_currency <= 73500:
+                cost_cents_native_currency = 70000
         # elif method == 'bmc':
         #     native_currency_code = 'COFFEE'
         #     cost_cents_native_currency = round(cost_cents_usd / 500)

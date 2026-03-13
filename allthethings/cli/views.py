@@ -2426,6 +2426,7 @@ def dump_isbn13_codes_benc():
 
 # ./run flask cli backfill_receipt_ids
 @cli.cli.command("backfill_receipt_ids")
+@cli.cli.command("backfill-receipt-ids")
 def backfill_receipt_ids():
     """Backfill receipt_id for existing donations that have an empty receipt_id."""
     with mariapersist_engine.connect() as connection:
@@ -2434,6 +2435,8 @@ def backfill_receipt_ids():
         cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE receipt_id = ''")
         donations = cursor.fetchall()
         for donation in donations:
+            receipt_id = allthethings.utils.donation_id_to_receipt_id(donation["donation_id"])
+            cursor.execute("UPDATE mariapersist_donations SET receipt_id = %s WHERE donation_id = %s LIMIT 1", [receipt_id, donation["donation_id"]])
             receipt_id = allthethings.utils.donation_id_to_receipt_id(donation["donation_id"])
             cursor.execute("UPDATE mariapersist_donations SET receipt_id = %s WHERE donation_id = %s LIMIT 1", [receipt_id, donation["donation_id"]])
         cursor.execute("COMMIT")

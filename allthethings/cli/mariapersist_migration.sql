@@ -276,4 +276,4 @@ CREATE TABLE mariapersist_giftcards (
 INSERT INTO mariapersist_accounts (account_id, display_name) VALUES ("ANNATST", "ANNATST");
 INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration) VALUES ("ANNATST", 5, NOW() + INTERVAL 10 YEAR);
 
-ALTER TABLE mariapersist_donations ADD COLUMN `receipt_id` CHAR(32) NOT NULL, ADD UNIQUE INDEX (`receipt_id`);
+ALTER TABLE mariapersist_donations ADD COLUMN `receipt_id` CHAR(32) NOT NULL, ADD UNIQUE INDEX (`receipt_id`), ADD INDEX `json_payment2_pay_address` ((JSON_EXTRACT(`json`, '$.payment2_request.pay_address')));

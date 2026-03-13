@@ -1,4 +1,5 @@
 import datetime
+import time
 import jwt
 import shortuuid
 import orjson
@@ -377,7 +378,10 @@ def donation_page(donation_or_receipt_id):
         donation_amazon_domain_replace = None
         donation_amazon_form = None
 
-        cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (donation_id = %(donation_or_receipt_id)s OR receipt_id = %(donation_or_receipt_id)s) LIMIT 1", {"account_id": account_id, "donation_or_receipt_id": donation_or_receipt_id})
+        cursor.execute(
+            "SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (donation_id = %(donation_or_receipt_id)s OR receipt_id = %(donation_or_receipt_id)s) LIMIT 1",
+            {"account_id": account_id, "donation_or_receipt_id": donation_or_receipt_id},
+        )
         donation = cursor.fetchone()
 
         # donation = mariapersist_session.connection().execute(select(MariapersistDonations).where((MariapersistDonations.account_id == account_id) & (MariapersistDonations.donation_id == donation_id)).limit(1)).first()
@@ -563,3 +567,48 @@ def referrals_page():
             earnings_total=babel.numbers.format_currency(earnings_total, "USD", locale=get_locale()),
             donations_count=donations_count,
         )
+
+
+@account.get("/account/recover-secret-key")
+@allthethings.utils.no_cache()
+def recover_secret_key_get():
+    return render_template("account/recover_secret_key.html.j2", header_active="account", secret_key=None, error=None)
+
+
+@account.post("/account/recover-secret-key")
+@allthethings.utils.no_cache()
+def recover_secret_key_post():
+    # Slow down brute-force attempts
+    time.sleep(5)
+
+    identifier = request.form.get("identifier", "").strip()
+    crypto_address = request.form.get("crypto_address", "").strip()
+    secret_key = None
+    error = None
+
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        donation = None
+
+        if identifier:
+            # Support gift card email format: giftcards+RECEIPTID@grations.org
+            if "+" in identifier and "@" in identifier:
+                receipt_id = identifier.split("+")[1].split("@")[0]
+                cursor.execute("SELECT * FROM mariapersist_donations WHERE receipt_id = %s LIMIT 1", [receipt_id])
+                donation = cursor.fetchone()
+            else:
+                # Try as receipt_id or donation_id
+                cursor.execute("SELECT * FROM mariapersist_donations WHERE receipt_id = %s OR donation_id = %s LIMIT 1", [identifier, identifier])
+                donation = cursor.fetchone()
+
+        elif crypto_address:
+            # Look up by crypto address stored in JSON field
+            cursor.execute("SELECT * FROM mariapersist_donations WHERE JSON_EXTRACT(json, '$.payment2_request.pay_address') = %s LIMIT 1", [crypto_address])
+            donation = cursor.fetchone()
+
+        if donation is not None:
+            secret_key = allthethings.utils.secret_key_from_account_id(donation["account_id"])
+        elif identifier or crypto_address:
+            error = "No donation found for this identifier."
+
+    return render_template("account/recover_secret_key.html.j2", header_active="account", secret_key=secret_key, error=error)

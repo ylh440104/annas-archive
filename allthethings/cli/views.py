@@ -20,6 +20,7 @@ import zstandard
 import datetime
 import io
 import base64
+import concurrent.futures
 
 import allthethings.utils
 
@@ -993,7 +994,7 @@ BATCH_SIZE = 50000
 
 # Locally
 if SLOW_DATA_IMPORTS:
-    THREADS = 1
+    THREADS = 3
     CHUNK_SIZE = 10
     BATCH_SIZE = 1000
 
@@ -2055,45 +2056,80 @@ def mysql_build_aarecords_codes_numbers():
 
 
 def mysql_build_aarecords_codes_numbers_internal():
+    LARGE_TABLE_THRESHOLD_BYTES = 100_000_000_000 # 100GB
     CODE_PREFIX_SAMPLING = 0.05  # COLUMN_ADD is too expensive in this case, so we compromise
     CODE_PREFIX_PARTITION_SIZE = 50_000_000  # When crossed, next prefix will begin a new partition
-    MAX_DB_CONNECTIONS = 5
+    MAX_DB_CONNECTIONS = 8
     if SLOW_DATA_IMPORTS:
-        CODE_PREFIX_PARTITION_SIZE = 500000
-
-    tables = list(set(AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME.values()))
+        LARGE_TABLE_THRESHOLD_BYTES = 500_000 # 500KB
+        CODE_PREFIX_PARTITION_SIZE = 50_000
 
     prefix_counts_summed = {}
     partition_defs = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(MAX_DB_CONNECTIONS, THREADS)) as executor:
+    print("Get table sizes")
+    with engine.connect() as connection:
+        connection.connection.ping(reconnect=True)
+        cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
+        cursor.execute(
+            "SELECT table_name, data_length FROM information_schema.tables WHERE table_schema = 'allthethings' AND table_name IN %(tables)s ORDER BY data_length DESC",
+            {"tables": list(set(AARECORD_ID_PREFIX_TO_CODES_TABLE_NAME.values()))},
+        )
+        table_sizes = {row["table_name"]: int(row["data_length"] or 0) for row in cursor.fetchall()}
 
-        def collect_code_prefixes(tablename):
-            with engine.connect() as connection:
-                connection.connection.ping(reconnect=True)
-                cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
+    def collect_code_prefixes(table_name):
+        with engine.connect() as connection:
+            connection.connection.ping(reconnect=True)
+            cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
 
-                cursor.execute('SET @code_prefix = "", @cnt := 0, @prev = ""')
-                cursor.execute(f"""ANALYZE SELECT 
-                                LAST_VALUE(
-                                    IF(RAND() < {CODE_PREFIX_SAMPLING} OR NOT COLUMN_EXISTS(@code_prefix, SUBSTRING_INDEX(code, ":", 1)),
-                                        IF(
-                                            SUBSTRING_INDEX(code, ":", 1) = @prev, 
-                                            @cnt := @cnt + 1, 
-                                            LAST_VALUE(@cnt := NVL(COLUMN_GET(@code_prefix := COLUMN_ADD(@code_prefix, @prev, @cnt), SUBSTRING_INDEX(code, ":", 1) as int), 0) + 1, @prev := CONVERT(SUBSTRING_INDEX(code, ":", 1) USING utf8mb4)) 
-                                        ), NULL
-                                    ), 0) as p
-                                FROM {tablename}""")
-                cursor.execute("SET @code_prefix = COLUMN_ADD(@code_prefix, @prev, @cnt);")
+            print(f"Starting collect_code_prefixes {table_name=}")
+            cursor.execute('SET @code_prefix = "", @cnt := 0, @prev = ""')
+            cursor.execute(f"""ANALYZE SELECT 
+                            LAST_VALUE(
+                                IF(RAND() < {CODE_PREFIX_SAMPLING} OR NOT COLUMN_EXISTS(@code_prefix, SUBSTRING_INDEX(code, ":", 1)),
+                                    IF(
+                                        SUBSTRING_INDEX(code, ":", 1) = @prev, 
+                                        @cnt := @cnt + 1, 
+                                        LAST_VALUE(@cnt := NVL(COLUMN_GET(@code_prefix := COLUMN_ADD(@code_prefix, @prev, @cnt), SUBSTRING_INDEX(code, ":", 1) as int), 0) + 1, @prev := CONVERT(SUBSTRING_INDEX(code, ":", 1) USING utf8mb4)) 
+                                    ), NULL
+                                ), 0) as p
+                            FROM {table_name}""")
+            cursor.execute("SET @code_prefix = COLUMN_ADD(@code_prefix, @prev, @cnt);")
 
-                cursor.execute("SELECT COLUMN_JSON(@code_prefix) as code_prefix;")
-                return orjson.loads(cursor.fetchone()["code_prefix"])
+            cursor.execute("SELECT COLUMN_JSON(@code_prefix) as code_prefix;")
+            code_prefix = orjson.loads(cursor.fetchone()["code_prefix"])
+            print(f"Finished collect_code_prefixes {table_name=} {code_prefix=}")
+            return code_prefix
 
-        start = time.perf_counter()
-        results = list(executor.map(collect_code_prefixes, tables))
+    start = time.perf_counter()
+    print("Starting collect_code_prefixes for:")
+    for table_name, data_length in table_sizes.items():
+        large_marker = "  [large]" if data_length > LARGE_TABLE_THRESHOLD_BYTES else ""
+        print(f"  {table_name}: {allthethings.utils.format_filesize(data_length)}{large_marker}")
 
-        prefix_counts_by_table = dict(zip(tables, results))
-        prefix_counts_summed = {k: sum(d.get(k, 0) for d in results) for k in {k for d in results for k in d if k}}
+    pending_large = collections.deque(table_name for table_name, data_length in table_sizes.items() if data_length > LARGE_TABLE_THRESHOLD_BYTES)
+    pending_small = collections.deque(table_name for table_name, data_length in table_sizes.items() if data_length <= LARGE_TABLE_THRESHOLD_BYTES)
+    prefix_counts_by_table, running, large_running = {}, {}, False
+
+    max_workers = min(MAX_DB_CONNECTIONS, THREADS)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+        while pending_large or pending_small or running:
+            while len(running) < max_workers and (pending_small or (pending_large and not large_running)):
+                if pending_large and not large_running:
+                    t = pending_large.popleft()
+                    large_running = True
+                else:
+                    t = pending_small.popleft()
+                running[executor.submit(collect_code_prefixes, t)] = t
+            done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for f in done:
+                t = running.pop(f)
+                prefix_counts_by_table[t] = f.result()
+                if table_sizes[t] > LARGE_TABLE_THRESHOLD_BYTES:
+                    large_running = False
+
+        print(f"Finished collect_code_prefixes in {time.perf_counter() - start:.2f}s")
+        prefix_counts_summed = {k: sum(d.get(k, 0) for d in prefix_counts_by_table.values()) for k in {k for d in prefix_counts_by_table.values() for k in d if k}}
         prefix_counts_in_idx_order = sorted(prefix_counts_summed.items(), key=lambda x: x[0])
 
         print(f"Code prefix list ({len(prefix_counts_summed)}) collected in {time.perf_counter() - start:.2f}")
@@ -2117,12 +2153,13 @@ def mysql_build_aarecords_codes_numbers_internal():
         print(f"Will build {len(partition_defs)} partitions of aprox {sum([x['aprox_count'] for x in partition_defs])} records")
 
         def build_partition(opts):
+            print(f"Starting build_partition {opts=}")
             with engine.connect() as connection:
                 connection.connection.ping(reconnect=True)
                 cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
 
                 # If a table doesn't have anything from the code range, skip it
-                needed_tables = list(filter(lambda x: any([prefix in opts["prefix_list"] for prefix in prefix_counts_by_table[x]]), tables))
+                needed_tables = list(filter(lambda x: any([prefix in opts["prefix_list"] for prefix in prefix_counts_by_table[x]]), prefix_counts_by_table.keys()))
                 cursor.execute(
                     f'CREATE OR REPLACE TEMPORARY TABLE aarecords_codes_union (code VARBINARY(680) NOT NULL, aarecord_id VARBINARY(300) NOT NULL) ENGINE=MERGE UNION=({", ".join(needed_tables)}) INSERT_METHOD=NO;'
                 )
@@ -2169,13 +2206,13 @@ def mysql_build_aarecords_codes_numbers_internal():
                     "2_agg": agg_time,
                     "3_index": index_time,
                 }
+            print(f"Finished build_partition {opts=}")
 
         start = time.perf_counter()
         futures = list(map(lambda x: executor.submit(build_partition, x), partition_defs))
         [future.result() for future in concurrent.futures.as_completed(futures)]  # fail fast
 
-        if SLOW_DATA_IMPORTS:
-            print(f'Partitioning breakdown: { orjson.dumps(partition_defs, option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2 ).decode("utf-8") }')
+        print(f'Partitioning breakdown: { orjson.dumps(partition_defs, option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2 ).decode("utf-8") }')
 
         print(
             f'Partitions built in {time.perf_counter() - start:.2f} (sort, agg, index) = {(sum([x["time"]["1_sort"] for x in partition_defs]), sum([x["time"]["2_agg"] for x in partition_defs]), sum([x["time"]["3_index"] for x in partition_defs]))}'
@@ -2189,18 +2226,22 @@ def mysql_build_aarecords_codes_numbers_internal():
             cursor.execute("DROP TABLE IF EXISTS aarecords_codes_new")
             cursor.execute("DROP TABLE IF EXISTS aarecords_codes_prefixes_new")
 
+        print("Creating aarecords_codes_new")
         cursor.execute(
             f'CREATE TABLE aarecords_codes_new (row_number_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_order_by_code BIGINT NOT NULL DEFAULT 0, row_number_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, aarecord_id_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH}) NOT NULL) ENGINE=InnoDB ROW_FORMAT=COMPRESSED DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin PARTITION BY RANGE COLUMNS(code) (partition discard values less than (""))'
         )
+        print("Adding indices to aarecords_codes_new")
         cursor.execute("ALTER TABLE aarecords_codes_new ADD PRIMARY KEY (code, aarecord_id), add INDEX (aarecord_id_prefix, code, aarecord_id)")
         #   Partitions are checked for unique pk and respecting partition rules when we already know the data is correct
         # ! MariaDB 11.4 onwards supports CONVERT TABLE ... WITHOUT VALIDATION, change to that when updated
         start = time.perf_counter()
         for opts in partition_defs:
+            print(f"Running CONVERT TABLE aarecords_codes_new_p{opts["n"]} TO PARTITION p{opts["n"]}")
             cursor.execute(f'ALTER TABLE aarecords_codes_new CONVERT TABLE aarecords_codes_new_p{opts["n"]} TO PARTITION p{opts["n"]} VALUES LESS THAN ("{opts["bounds"][1]}")')
 
         print(f"Partitions validated in {time.perf_counter() - start:.2f}")
 
+        print("Building aarecords_codes_prefixes_new")
         cursor.execute(
             f"CREATE TABLE aarecords_codes_prefixes_new (code_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, PRIMARY KEY (code_prefix)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
         )
@@ -2219,6 +2260,7 @@ def mysql_build_aarecords_codes_numbers_internal():
                 if str(cursor.fetchone()["min_correct"]) != "1":
                     raise Exception(f'mysql_build_aarecords_codes_numbers_internal final sanity check failed for p#{partition["n"]}!')
 
+        print("Swapping in new tables")
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
         cursor.execute("DROP TABLE IF EXISTS aarecords_codes")
@@ -2431,10 +2473,13 @@ def backfill_receipt_ids():
     with mariapersist_engine.connect() as connection:
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.DictCursor)
-        cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE receipt_id = ''")
-        donations = cursor.fetchall()
-        for donation in donations:
-            receipt_id = allthethings.utils.donation_id_to_receipt_id(donation["donation_id"])
-            cursor.execute("UPDATE mariapersist_donations SET receipt_id = %s WHERE donation_id = %s LIMIT 1", [receipt_id, donation["donation_id"]])
-        cursor.execute("COMMIT")
-        print(f"Backfilled {len(donations)} donations.")
+        while True:
+            cursor.execute("SELECT donation_id FROM mariapersist_donations WHERE receipt_id = '' LIMIT 1000")
+            donations = cursor.fetchall()
+            if len(donations) == 0:
+                break
+            for donation in donations:
+                receipt_id = allthethings.utils.donation_id_to_receipt_id(donation["donation_id"])
+                cursor.execute("UPDATE mariapersist_donations SET receipt_id = %s WHERE donation_id = %s LIMIT 1", [receipt_id, donation["donation_id"]])
+            cursor.execute("COMMIT")
+            print(f"Backfilled {len(donations)} donations.")

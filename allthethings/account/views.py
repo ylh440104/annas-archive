@@ -377,7 +377,10 @@ def donation_page(donation_or_receipt_id):
         donation_amazon_domain_replace = None
         donation_amazon_form = None
 
-        cursor.execute("SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (donation_id = %(donation_or_receipt_id)s OR receipt_id = %(donation_or_receipt_id)s) LIMIT 1", {"account_id": account_id, "donation_or_receipt_id": donation_or_receipt_id})
+        cursor.execute(
+            "SELECT * FROM mariapersist_donations WHERE account_id = %(account_id)s AND (donation_id = %(donation_or_receipt_id)s OR receipt_id = %(donation_or_receipt_id)s) LIMIT 1",
+            {"account_id": account_id, "donation_or_receipt_id": donation_or_receipt_id},
+        )
         donation = cursor.fetchone()
 
         # donation = mariapersist_session.connection().execute(select(MariapersistDonations).where((MariapersistDonations.account_id == account_id) & (MariapersistDonations.donation_id == donation_id)).limit(1)).first()

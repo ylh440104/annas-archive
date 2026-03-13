@@ -27,9 +27,6 @@ account = Blueprint("account", __name__, template_folder="templates")
 @account.get("/account/")
 @allthethings.utils.no_cache()
 def account_index_page():
-    if (request.args.get("key", "") != "") and (not bool(re.match(r"^[a-zA-Z\d]+$", request.args.get("key")))):
-        return redirect("/account/", code=302)
-
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
@@ -185,7 +182,13 @@ def account_register_page():
         if account_id is None:
             raise Exception("Failed to create account after multiple attempts")
 
-        return redirect(f"/account/?key={allthethings.utils.secret_key_from_account_id(account_id)}", code=302)
+        return render_template(
+            "account/index.html",
+            header_active="account",
+            membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
+            secret_key_to_show=allthethings.utils.secret_key_from_account_id(account_id),
+        )
+
 
 
 @account.get("/account/request")

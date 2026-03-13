@@ -2056,12 +2056,12 @@ def mysql_build_aarecords_codes_numbers():
 
 
 def mysql_build_aarecords_codes_numbers_internal():
-    LARGE_TABLE_THRESHOLD_BYTES = 100_000_000_000 # 100GB
+    LARGE_TABLE_THRESHOLD_BYTES = 100_000_000_000  # 100GB
     CODE_PREFIX_SAMPLING = 0.05  # COLUMN_ADD is too expensive in this case, so we compromise
     CODE_PREFIX_PARTITION_SIZE = 50_000_000  # When crossed, next prefix will begin a new partition
     MAX_DB_CONNECTIONS = 8
     if SLOW_DATA_IMPORTS:
-        LARGE_TABLE_THRESHOLD_BYTES = 500_000 # 500KB
+        LARGE_TABLE_THRESHOLD_BYTES = 500_000  # 500KB
         CODE_PREFIX_PARTITION_SIZE = 50_000
 
     prefix_counts_summed = {}

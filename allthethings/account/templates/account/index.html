@@ -90,7 +90,14 @@
       </form>
 
       <p class="mb-4">
-        {{ gettext('page.login.lost_key', a_contact=(' href="/contact" ' | safe)) }}
+        <!-- TODO:TRANSLATE -->
+        <a href="/account/recover-secret-key">Recover</a> your secret key if you made a donation.
+        {{ gettext('page.recover.no_donation') }}
+      </p>
+
+      <p class="mb-4">
+        <!-- TODO:TRANSLATE -->
+        If you still can’t find your secret key, please <a href="/contact">contact us</a>.
         {{ gettext('page.login.lost_key_contact') }}
       </p>
 

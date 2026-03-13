@@ -1003,8 +1003,8 @@ msgstr "Don’t have an account yet?"
 msgid "page.account.logged_out.register.button"
 msgstr "Register new account"
 
-msgid "page.login.lost_key"
-msgstr "If you lost your key, please <a {a_contact}>contact us</a> and provide as much information as possible."
+msgid "page.recover.no_donation"
+msgstr "If you didn’t make a donation, we can’t recover your account."
 
 msgid "page.login.lost_key_contact"
 msgstr "You might have to temporarily create a new account to contact us."
@@ -1068,6 +1068,29 @@ msgstr "No lists yet"
 
 msgid "page.profile.lists.new_list"
 msgstr "Create a new list by finding a file and opening the “Lists” tab."
+
+msgid "page.recover.title"
+msgstr "Recover secret key"
+
+msgid "page.recover.secret_key"
+msgstr "Secret key found:"
+
+msgid "page.recover.error"
+msgstr "No donation found for this identifier."
+
+msgid "page.recover.label1"
+msgstr ""
+"If you lost your secret key, enter one of the identifiers from your donation below.\n"
+"            We will look up the secret key for your account."
+
+msgid "page.recover.label2"
+msgstr "Donation ID, receipt ID, gift card email receipient, or crypto address you sent your donation to:"
+
+msgid "page.recover.label3"
+msgstr "e.g. <span {email}>giftcards+YOURRECEIPTID@grations.org</span>"
+
+msgid "page.recover.button"
+msgstr "Recover secret key"
 
 msgid "blog.ai-copyright.title"
 msgstr "Copyright reform is necessary for national security"
@@ -3768,6 +3791,9 @@ msgstr "For DMCA / copyright claims, use <a {a_copyright}>this form</a>."
 msgid "page.contact.dmca.delete"
 msgstr "Any other ways of contacting us about copyright claims will be automatically deleted."
 
+msgid "page.contact.recover_secret_key"
+msgstr "Lost your secret key? <a {a_recover}>Recover it here</a>."
+
 msgid "page.contact.checkboxes.text1"
 msgstr "We very much welcome your feedback and questions!"
 
@@ -5940,4 +5966,7 @@ msgstr "Next"
 
 #~ msgid "page.account.logged_out.registered.text3"
 #~ msgstr "<li {li_item}><strong>Bookmark.</strong> You can bookmark this page to retrieve your key.</li><li {li_item}><strong>Download.</strong> Click <a {a_download}>this link</a> to download your key.</li><li {li_item}><strong>Password manager.</strong> Use a password manager to save the key when you enter it below.</li>"
+
+#~ msgid "page.login.lost_key"
+#~ msgstr "If you lost your key, please <a {a_contact}>contact us</a> and provide as much information as possible."
 

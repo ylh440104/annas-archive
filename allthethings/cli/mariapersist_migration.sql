@@ -145,6 +145,10 @@ CREATE TABLE mariapersist_donations (
     INDEX (`ip`, `created`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 ALTER TABLE mariapersist_donations ADD COLUMN `paid_timestamp` TIMESTAMP NULL;
+ALTER TABLE mariapersist_donations ADD COLUMN `json_payment2_pay_address` VARCHAR(250) GENERATED ALWAYS AS (JSON_EXTRACT(`json`, '$.payment2_request.pay_address')) PERSISTENT;
+ALTER TABLE mariapersist_donations ADD COLUMN `receipt_id` CHAR(32) NOT NULL;
+ALTER TABLE mariapersist_donations ADD UNIQUE INDEX (`receipt_id`);
+ALTER TABLE mariapersist_donations ADD INDEX `json_payment2_pay_address` (json_payment2_pay_address);
 
 ALTER TABLE mariapersist_accounts ADD COLUMN `membership_tier` CHAR(7) NOT NULL DEFAULT 0;
 ALTER TABLE mariapersist_accounts ADD COLUMN `membership_expiration` TIMESTAMP NULL;
@@ -275,5 +279,3 @@ CREATE TABLE mariapersist_giftcards (
 
 INSERT INTO mariapersist_accounts (account_id, display_name) VALUES ("ANNATST", "ANNATST");
 INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration) VALUES ("ANNATST", 5, NOW() + INTERVAL 10 YEAR);
-
-ALTER TABLE mariapersist_donations ADD COLUMN `receipt_id` CHAR(32) NOT NULL, ADD UNIQUE INDEX (`receipt_id`);

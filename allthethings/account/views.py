@@ -1,9 +1,9 @@
 import datetime
+import time
 import jwt
 import shortuuid
 import orjson
 import babel
-import re
 import functools
 import pymysql
 import collections
@@ -188,7 +188,6 @@ def account_register_page():
             membership_tier_names=allthethings.utils.membership_tier_names(get_locale()),
             secret_key_to_show=allthethings.utils.secret_key_from_account_id(account_id),
         )
-
 
 
 @account.get("/account/request")
@@ -569,3 +568,44 @@ def referrals_page():
             earnings_total=babel.numbers.format_currency(earnings_total, "USD", locale=get_locale()),
             donations_count=donations_count,
         )
+
+
+@account.get("/account/recover-secret-key")
+@account.get("/account/recover-secret-key/")
+@allthethings.utils.no_cache()
+def recover_secret_key_get():
+    return render_template("account/recover_secret_key.html", header_active="account/recover-secret-key", secret_key=None, error=None)
+
+
+@account.post("/account/recover-secret-key")
+@account.post("/account/recover-secret-key/")
+@allthethings.utils.no_cache()
+def recover_secret_key_post():
+    time.sleep(3)  # Slow down brute-force attempts
+
+    identifier = request.form.get("identifier", "").strip()
+    if len(identifier) < 20:  # Extra check against too small identifiers
+        return render_template("account/recover_secret_key.html", header_active="account/recover-secret-key", secret_key=None, error=True)
+
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        # Support gift card email format: giftcards+RECEIPTID@grations.org
+        if "+" in identifier and "@" in identifier:
+            try:
+                identifier = identifier.split("+")[1].split("@")[0]
+            except Exception:
+                pass
+        # Another extra check against too small identifiers
+        cursor.execute(
+            "SELECT account_id FROM mariapersist_donations WHERE (receipt_id = %(identifier)s OR donation_id = %(identifier)s OR json_payment2_pay_address = %(identifier)s) AND LENGTH(%(identifier)s) >= 20 LIMIT 1",
+            {"identifier": identifier},
+        )
+        account_id = allthethings.utils.fetch_one_field(cursor)
+
+        secret_key = None
+        error = False
+        if account_id is not None:
+            secret_key = allthethings.utils.secret_key_from_account_id(account_id)
+        else:
+            error = True
+        return render_template("account/recover_secret_key.html", header_active="account/recover-secret-key", secret_key=secret_key, error=error)

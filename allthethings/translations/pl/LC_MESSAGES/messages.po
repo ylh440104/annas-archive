@@ -1,16 +1,16 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-15 01:02+0000\n"
 "PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Last-Translator: Mateusz Baranowski <6vz@users.noreply.translate.annas-"
+"archive.gl>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 5.16.2\n"
@@ -61,53 +61,53 @@ msgid "common.membership.format_currency.total"
 msgstr "{amount} razem"
 
 msgid "common.membership.format_currency.total_with_usd"
-msgstr "{amount} ({amount_usd}) razem"
+msgstr "Twoja suma: {amount} ({amount_usd})"
 
 msgid "common.membership.format_currency.amount_with_usd"
 msgstr "{amount} ({amount_usd})"
 
 msgid "common.donation.membership_bonus_parens"
-msgstr " (+{num} ekstra)"
+msgstr " · (+{num} ekstra)"
 
 msgid "common.donation.order_processing_status_labels.0"
-msgstr "nieopłacony"
+msgstr "nieopłacone"
 
 msgid "common.donation.order_processing_status_labels.1"
-msgstr "opłacony"
+msgstr "opłacone"
 
 msgid "common.donation.order_processing_status_labels.2"
-msgstr "anulowany"
+msgstr "anulowano"
 
 msgid "common.donation.order_processing_status_labels.3"
-msgstr "wygasły"
+msgstr "wygasło"
 
 msgid "common.donation.order_processing_status_labels.4"
-msgstr "oczekuje na potwierdzenie od Anny"
+msgstr "oczekuje na zatwierdzenie od Anny"
 
 msgid "common.donation.order_processing_status_labels.5"
-msgstr "niepoprawne"
+msgstr "błędne/niepoprawne"
 
 msgid "page.donate.title"
-msgstr "Wspomóż"
+msgstr "Wesprzyj"
 
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "Twoja <a {a_donation}>płatność</a> jest przetwarzana. Dokończ lub anuluj transakcję przed wykonaniem nowej."
+msgstr "Twoja <a {a_donation}>dotacja</a> jest przetwarzana. Dokończ lub anuluj transakcję przed wykonaniem nowej."
 
 msgid "page.donate.header.existing_unpaid_donation_view_all"
-msgstr "<a {a_all_donations}> Wyświetl wszystkie płatności</a>"
+msgstr "<a {a_all_donations}>Zobacz wszystkie swoje płatności</a>"
 
 msgid "page.donate.header.text1"
-msgstr "Anna's Archive jest projektem opierającym się o otwarte źródła i otwarty dostęp do danych. Projekt nie jest tworzony w celu osiągnięcia zysku, w związku z czym wspierając nas finansowo pomagasz nam kontynuować dalsze działanie i rozwój. Wszystkim członkom dziękujemy za bycie z nami!❤️"
+msgstr "Anna's Archive jest projektem non-profit, bazowanym na otwartym kodzie źródłowym. Wspierając nas i zostając członkiem, wspierasz nasze operacje oraz dalszy rozwój. Dla naszych wszystkich członków: dziękujemy za wasze wsparcie - dzięki wam możemy dalej działać! ❤️"
 
 msgid "page.donate.header.text2"
-msgstr "Aby uzyskać więcej informacji, sprawdź <a {a_donate}> Najczęściej zadawane pytania o płatnościach</a>."
+msgstr "Aby uzyskać więcej informacji, sprawdź <a {a_donate}>najczęściej zadawane pytania o Dotacjach</a>."
 
 msgid "page.donate.refer.text1"
-msgstr "<a {a_refer}>Poleć nas znajomym</a>, aby uzyskać większy limit pobrań!"
+msgstr "<a {a_refer}>Poleć nas znajomym</a>, aby uzyskać jeszcze więcej pobrań!"
 
 #, fuzzy
 msgid "page.donate.bonus_downloads.main"
-msgstr "Otrzymujesz {percentage}% szybkich pobrań, ze względu na polecenie przez użytkownika {profile_link}."
+msgstr "Otrzymujesz {percentage}% dodatkowych szybkich pobrań, ponieważ polecił Cię użytkownik {profile_link}."
 
 msgid "page.donate.bonus_downloads.period"
 msgstr "Dotyczy to całego okresu członkostwa."
@@ -305,7 +305,7 @@ msgstr "Google Pay i Apple Pay też mogą zadziałać."
 
 #, fuzzy
 msgid "page.donate.payment.desc.elimate_discount"
-msgstr "Dla mniejszych darowizn opłaty z kart kredytowych mogą wyeliminować naszą zniżkę w wysokości {discount}, więc zalecamy dłuższe subskrypcje."
+msgstr "Przez płatność kartą za małe dotcje, zniżka {discount} %d może zostać wycofana, więc zalecamy dłuższe subskrypcje."
 
 msgid "page.donate.payment.desc.longer_subs"
 msgstr "Dla mniejszych darowizn opłaty są wysokie, więc zalecamy dłuższe subskrypcje."
@@ -540,7 +540,7 @@ msgstr "Data: {date}"
 
 #, fuzzy
 msgid "page.donation.header.total_including_discount"
-msgstr "Suma: {total} <span {span_details}> ({monthly_amount_usd} / miesiąc za okres {duration} miesięcy, wraz ze{discounts} zniżką)</span>"
+msgstr "Suma: {total} <span {span_details}> ({monthly_amount_usd} / m-c, za okres {duration} miesięcy, wraz ze{discounts}% zniżką)</span>"
 
 msgid "page.donation.header.total_without_discount"
 msgstr "Suma: {total} <span {span_details}> ({monthly_amount_usd} / miesiąc za okres {duration} miesięcy)</span>"

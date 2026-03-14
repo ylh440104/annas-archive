@@ -169,6 +169,7 @@ export default {
     },
   ] as MinimalGoogleBooksItem[],
   externalSearchEngines: [
+    { name: "Anna’s Archive Metadata", url: "/search?index=meta&q=%s" },
     {
       name: "Google Books",
       url: "https://books.google.com/books?vid=ISBN%s", //"https://www.google.com/search?udm=36&q=isbn%3A%s",

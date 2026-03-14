@@ -55,7 +55,7 @@ export interface RuntimeConfiguration {
   titlesRoot: string;
 }
 
-const defaultDataset = "publication_date";
+const defaultDataset = "rarity";
 function isMobile() {
   const minWidth = 768; // Minimum width for desktop devices
   return window.innerWidth < minWidth || screen.width < minWidth;
@@ -71,18 +71,18 @@ export function defaultRuntimeConfig(dataset: string): RuntimeConfiguration {
   return {
     dataset,
     doBookshelfEffect: true,
-    groupTextVertical: true,
+    groupTextVertical: false,
     publishersBrightness: 0.5,
-    shaderGlow: 5,
+    shaderGlow: 7,
     showPublisherNames: true,
     showGrid: true,
     gridLevels: 2,
-    publishersColorSchema: "hsl",
-    textMinZoomLevel: 0.09,
-    textLevelCount: 2,
+    publishersColorSchema: "dark",
+    textMinZoomLevel: 0.08,
+    textLevelCount: 1.05,
     imgMinZoomLevel: 1.2,
     customShader: "",
-    gridColor: "#555544",
+    gridColor: "#333",
     filterMinimumPublicationYear: -1,
     filterMaximumPublicationYear: -1,
     colorGradient: 6,

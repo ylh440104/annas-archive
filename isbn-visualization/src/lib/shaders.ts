@@ -289,22 +289,22 @@ export class ShaderUtil {
     } else if (this.store.runtimeConfig.dataset === "rarity") {
       return `vec4 colorOfPixel(vec2 uv) {
   vec4 data = texture2D($dataset_rarity, uv);
-  // create linear gradient between red and green
-  vec4 colorRare = vec4(1.0,0.0,0.0,1);
-  vec4 colorCommon = vec4(0.0,1.0,0,1);
   // png range 0-255, shader range 0-1
   ivec4 dataOrig = getOrigRGB(data);
   int holdingCount = dataOrig.r;
   int editionCount = dataOrig.g;
   int bookCount = dataOrig.b;
+  // Add in presence in AA, because in that case it's not rare
+  vec4 present_all = texture2D($dataset_all, uv);
+  vec4 present_md5 = texture2D($dataset_md5, uv);
+  float presence_aa = present_md5.x / present_all.x;
   if (bookCount != 0) {
     float averageHoldingPerBook = float(holdingCount) / float(bookCount);
     // make gradient between 0 (rare) and 1 (common)
-    float rarity = clamp(pow(averageHoldingPerBook / 20.0, 2.0), 0., 1.);
-    // float presence = max(data.r, max(data.g, data.b)); // since we scale down one of the values when max > 255
-    return postprocessColor(heatmapColor(rarity)); // * brightnessWithGlow(presence);
+    float rarity = max(presence_aa, clamp(pow(averageHoldingPerBook / 20.0, 2.0), 0., 1.));
+    return postprocessColor(heatmapColor(rarity)) * brightnessWithGlow(present_all.x);
   }
-  return postprocessColor(vec4(0.));
+  return postprocessColor(heatmapColor(presence_aa) * brightnessWithGlow(present_all.x));
 }`;
     } else if (this.store.runtimeConfig.dataset === "publication_date") {
       return `vec4 colorOfPixel(vec2 uv) {

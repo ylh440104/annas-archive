@@ -1,16 +1,15 @@
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-03-15 07:24+0000\n"
+"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ast\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16.2\n"
 
@@ -2860,7 +2859,7 @@ msgid "blog.worldcat-editions-and-holdings.text12"
 msgstr "El primer puntu final que estraímos foi’l “search_holdings_summary”. Fiximos estes consultes col parámetru “toles ediciones” activáu. Esto devolvió información sobre’l númberu d’esistencies y d’ediciones pa un númberu OCLC. Estos rexistros tán na espublización col tipu <code>search_holdings_summary_all_editions</code>."
 
 msgid "blog.worldcat-editions-and-holdings.text13"
-msgstr "El puntu final de resume dio-nos el númberu total de biblioteques que caltienen una copia del llibru, lo que nos permitió priorizar les consultes del puntu final d’esistencies real pa llibros rarios. Depués consultamos el puntu final <code>search_holdings</code>, que devolvía información sobre les biblioteques que caltienen cada llibru. Estos rexistros tán na espublización col tipu <code>search_holdings_all_editions_response</code>. La llista d’esistencies correspuende a IDs de biblioteca, que se conseñen en rexistros <code>\"other_meta_type\":\"library\"</code>."
+msgstr "El puntu final de resume dio-nos el númberu total de biblioteques que caltienen una copia del llibru, lo que nos permitió priorizar les consultes del puntu final d’esistencies real pa llibros rarios. Depués consultamos el puntu final <code>search_holdings</code>, que devolvía información sobre les biblioteques que caltienen cada llibru. Estos rexistros tán na espublización col tipu <code>search_holdings_all_editions_response</code>. La llista d’esistencies correspuende a ids de biblioteca, que se conseñen en rexistros <code>\"other_meta_type\":\"library\"</code>."
 
 msgid "blog.worldcat-editions-and-holdings.text14"
 msgstr "Centrámonos primero en consultar el puntu final <code>search_holdings</code> pa llibros calteníos en diez o menos biblioteques. Por mor de restricciones nel puntu final d’esistencies, la mayoría de les rempuestes quedaben llendaes a los primeros diez resultaos, pero eso importa menos pal nuesu oxetivu d’identificar llibros rarios. Puen obtenese más resultaos camudando los parámetros d’ubicación na consulta, si fai falta. De cutiu, los dos puntos finales d’esistencies daban información mui distinta pal númberu de “totalHoldingCount”. Volvimos estraer unu o dambos puntos finales cuando esto pasó y pudimos ameyorar la mayoría de los rexistros con cuentes bien divergentes."
@@ -5514,7 +5513,7 @@ msgid "page.search.submit"
 msgstr "Guetar"
 
 msgid "page.search.header.update_info"
-msgstr "L’índiz de gueta anovase cada mes. Anguaño inclúi entraes hasta {last_data_refresh_date}. Pa más información técnica, mira la páxina de <a <a {a_datasets}>>Datasets</a>."
+msgstr "L’índiz de gueta anovase cada mes. Anguaño inclúi entraes hasta {last_data_refresh_date}. Pa más información técnica, mira la páxina de <a {a_datasets}>Datasets</a>."
 
 msgid "page.search.header.codes_explorer"
 msgstr "Pa esplorar l’índiz de busca per códigos, usa’l <a {a_href}>Esplorador de códigos</a>."

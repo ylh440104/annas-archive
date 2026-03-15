@@ -170,6 +170,8 @@ SEARCH_FILTERED_BAD_AARECORD_IDS = [
     "md5:f9b8e754eb0c1b506210b9098714cc47",
     "md5:f23501a25cfa99772b5d5e3452936fe1",
     "md5:8323739c166a9ce4ed003bd7a35bd379",
+    # Reported broken
+    "md5:84bb897c703a8f6c7ad8924a00e8ac61",
     # Virus
     "md5:6db2dad0ea407337007bee6b1064e791",
     "md5:2b877cc867f47c1e2ddfdc5d3848b1e4",

@@ -2059,7 +2059,8 @@ def mysql_build_aarecords_codes_numbers_internal():
     LARGE_TABLE_THRESHOLD_BYTES = 100_000_000_000  # 100GB
     CODE_PREFIX_SAMPLING = 0.05  # COLUMN_ADD is too expensive in this case, so we compromise
     CODE_PREFIX_PARTITION_SIZE = 50_000_000  # When crossed, next prefix will begin a new partition
-    MAX_DB_CONNECTIONS = 8
+    MAX_DB_CONNECTIONS_PREFIX_COUNTS = 8
+    MAX_DB_CONNECTIONS_PARTITIONING = 20
     if SLOW_DATA_IMPORTS:
         LARGE_TABLE_THRESHOLD_BYTES = 500_000  # 500KB
         CODE_PREFIX_PARTITION_SIZE = 50_000
@@ -2111,106 +2112,115 @@ def mysql_build_aarecords_codes_numbers_internal():
     pending_small = collections.deque(table_name for table_name, data_length in table_sizes.items() if data_length <= LARGE_TABLE_THRESHOLD_BYTES)
     prefix_counts_by_table, running, large_running = {}, {}, False
 
-    max_workers = min(MAX_DB_CONNECTIONS, THREADS)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-        while pending_large or pending_small or running:
-            while len(running) < max_workers and (pending_small or (pending_large and not large_running)):
-                if pending_large and not large_running:
-                    t = pending_large.popleft()
-                    large_running = True
-                else:
-                    t = pending_small.popleft()
-                running[executor.submit(collect_code_prefixes, t)] = t
-            done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
-            for f in done:
-                t = running.pop(f)
-                prefix_counts_by_table[t] = f.result()
-                if table_sizes[t] > LARGE_TABLE_THRESHOLD_BYTES:
-                    large_running = False
+    max_workers_prefix_counts = min(MAX_DB_CONNECTIONS_PREFIX_COUNTS, THREADS)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers_prefix_counts) as executor:
+        with tqdm.tqdm(total=len(pending_large) + len(pending_small), bar_format="{l_bar}{bar}{r_bar} {eta}") as pbar:
+            while pending_large or pending_small or running:
+                while len(running) < max_workers_prefix_counts and (pending_small or (pending_large and not large_running)):
+                    if pending_large and not large_running:
+                        t = pending_large.popleft()
+                        large_running = True
+                    else:
+                        t = pending_small.popleft()
+                    running[executor.submit(collect_code_prefixes, t)] = t
+                done, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+                for f in done:
+                    t = running.pop(f)
+                    pbar.update(1)
+                    prefix_counts_by_table[t] = f.result()
+                    if table_sizes[t] > LARGE_TABLE_THRESHOLD_BYTES:
+                        large_running = False
 
-        print(f"Finished collect_code_prefixes in {time.perf_counter() - start:.2f}s")
-        prefix_counts_summed = {k: sum(d.get(k, 0) for d in prefix_counts_by_table.values()) for k in {k for d in prefix_counts_by_table.values() for k in d if k}}
-        prefix_counts_in_idx_order = sorted(prefix_counts_summed.items(), key=lambda x: x[0])
+    print(f"Finished collect_code_prefixes in {time.perf_counter() - start:.2f}s")
+    prefix_counts_summed = {k: sum(d.get(k, 0) for d in prefix_counts_by_table.values()) for k in {k for d in prefix_counts_by_table.values() for k in d if k}}
+    prefix_counts_in_idx_order = sorted(prefix_counts_summed.items(), key=lambda x: x[0])
 
-        print(f"Code prefix list ({len(prefix_counts_summed)}) collected in {time.perf_counter() - start:.2f}")
-        est_multiplier = max(1 / CODE_PREFIX_SAMPLING, 1)
+    print(f"Code prefix list ({len(prefix_counts_summed)}) collected in {time.perf_counter() - start:.2f}")
+    est_multiplier = max(1 / CODE_PREFIX_SAMPLING, 1)
 
-        partition_defs = []
-        acc = [0, [], 0, ""]
-        for code_prefix, count in prefix_counts_in_idx_order:
-            acc[0] += round(count * est_multiplier)
-            acc[1].append(code_prefix)
-            if acc[0] > CODE_PREFIX_PARTITION_SIZE or code_prefix == prefix_counts_in_idx_order[-1][0]:
-                partition_defs.append({"aprox_count": acc[0], "n": acc[2], "bounds": (acc[3], code_prefix + ";"), "prefix_list": acc[1]})
-                acc = [0, [], len(partition_defs), code_prefix + ";"]
+    partition_defs = []
+    acc = [0, [], 0, ""]
+    for code_prefix, count in prefix_counts_in_idx_order:
+        acc[0] += round(count * est_multiplier)
+        acc[1].append(code_prefix)
+        if acc[0] > CODE_PREFIX_PARTITION_SIZE or code_prefix == prefix_counts_in_idx_order[-1][0]:
+            partition_defs.append({"aprox_count": acc[0], "n": acc[2], "bounds": (acc[3], code_prefix + ";"), "prefix_list": acc[1]})
+            acc = [0, [], len(partition_defs), code_prefix + ";"]
 
-        print("Deleting old aarecords_codes table if it exists (not ideal, but it takes up too much space otherwise)...")
+    print("Deleting old aarecords_codes table if it exists (not ideal, but it takes up too much space otherwise)...")
+    with engine.connect() as connection:
+        connection.connection.ping(reconnect=True)
+        cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
+        cursor.execute("DROP TABLE IF EXISTS aarecords_codes")
+
+    print(f"Will build {len(partition_defs)} partitions of aprox {sum([x['aprox_count'] for x in partition_defs])} records")
+
+    def build_partition(opts):
+        print(f"Starting build_partition {opts=}")
         with engine.connect() as connection:
             connection.connection.ping(reconnect=True)
             cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
-            cursor.execute("DROP TABLE IF EXISTS aarecords_codes")
 
-        print(f"Will build {len(partition_defs)} partitions of aprox {sum([x['aprox_count'] for x in partition_defs])} records")
+            # If a table doesn't have anything from the code range, skip it
+            needed_tables = list(filter(lambda x: any([prefix in opts["prefix_list"] for prefix in prefix_counts_by_table[x]]), prefix_counts_by_table.keys()))
+            cursor.execute(
+                f'CREATE OR REPLACE TEMPORARY TABLE aarecords_codes_union (code VARBINARY(680) NOT NULL, aarecord_id VARBINARY(300) NOT NULL) ENGINE=MERGE UNION=({", ".join(needed_tables)}) INSERT_METHOD=NO;'
+            )
 
-        def build_partition(opts):
-            print(f"Starting build_partition {opts=}")
-            with engine.connect() as connection:
-                connection.connection.ping(reconnect=True)
-                cursor = connection.connection.cursor(pymysql.cursors.SSDictCursor)
+            start = time.perf_counter()
+            # This temptable would be created by the query below anyway (except with udfs), just making it more obvious,
+            # also there's a good chance it's faster this way
+            cursor.execute(
+                'CREATE OR REPLACE TEMPORARY TABLE aarecords_codes_new_internal (code VARBINARY(680) NOT NULL, aarecord_id VARBINARY(300) NOT NULL, prefix VARBINARY(20) NOT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin SELECT code, aarecord_id, SUBSTRING_INDEX(aarecord_id, ":", 1) as prefix FROM aarecords_codes_union WHERE code < %(upper_bound)s AND code >=  %(lower_bound)s ORDER BY code, aarecord_id',
+                {"lower_bound": opts["bounds"][0], "upper_bound": opts["bounds"][1]},
+            )
+            sort_time = time.perf_counter() - start
 
-                # If a table doesn't have anything from the code range, skip it
-                needed_tables = list(filter(lambda x: any([prefix in opts["prefix_list"] for prefix in prefix_counts_by_table[x]]), prefix_counts_by_table.keys()))
-                cursor.execute(
-                    f'CREATE OR REPLACE TEMPORARY TABLE aarecords_codes_union (code VARBINARY(680) NOT NULL, aarecord_id VARBINARY(300) NOT NULL) ENGINE=MERGE UNION=({", ".join(needed_tables)}) INSERT_METHOD=NO;'
-                )
+            # Substitute for ROW_NUMBER and DENSE_RANK window functions (proven too slow)
+            # --------------------------------------------------------------
+            start = time.perf_counter()
+            cursor.execute(
+                'SET @rownum := 0, @drank := 0, @prev_code := "", @prev_aarecord_id := "", @prn := "", @pdr := "", @prn_val := 0, @pdr_val := 0, @prev_prefix := "", @code_same := 0, @prefix_same := 0, @code_and_id_same := 0'
+            )
+            cursor.execute(f"""CREATE OR REPLACE TABLE aarecords_codes_new_p{opts["n"]} (code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, aarecord_id_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH}) NOT NULL, row_number_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_order_by_code BIGINT NOT NULL DEFAULT 0, row_number_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (code, aarecord_id)) ENGINE=InnoDB ROW_FORMAT=COMPRESSED DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+                            IGNORE SELECT LAST_VALUE(@code_and_id_same := (y.code = @prev_code AND y.aarecord_id = @prev_aarecord_id), @code_same := y.code = @prev_code, @prefix_same := prefix = @prev_prefix, IF(@code_and_id_same, @rownum, @rownum := @rownum + 1)) AS row_number_order_by_code,
+                            IF(@code_same, @drank, @drank := @drank + 1) AS dense_rank_order_by_code,
+                            IF(@code_and_id_same, @prn_val, IF(@prefix_same, 
+                              @prn_val := @prn_val + 1, 
+                              @prn_val := IFNULL(COLUMN_GET(@prn := COLUMN_ADD(@prn, @prev_prefix, @prn_val), prefix as int), 0) + 1
+                            )) as row_number_partition_by_aarecord_id_prefix_order_by_code,
+                            IF(@code_and_id_same, @pdr_val, IF(@prefix_same, 
+                              IF(@code_same, @pdr_val, @pdr_val := @pdr_val + 1), 
+                              @pdr_val := IFNULL(COLUMN_GET(@pdr := COLUMN_ADD(@pdr, @prev_prefix, @pdr_val), prefix as int), 0) + 1
+                            )) as dense_rank_partition_by_aarecord_id_prefix_order_by_code,
+                            IF(@code_same, @prev_code, @prev_code := code) as code,
+                            (@prev_aarecord_id := aarecord_id) as aarecord_id,
+                            IF(@prefix_same, prefix, @prev_prefix := prefix) AS aarecord_id_prefix
+                            FROM aarecords_codes_new_internal y 
+                            ;""")  # No order by, expecting the table to be sorted
+            agg_time = time.perf_counter() - start
 
-                start = time.perf_counter()
-                # This temptable would be created by the query below anyway (except with udfs), just making it more obvious,
-                # also there's a good chance it's faster this way
-                cursor.execute(
-                    'CREATE OR REPLACE TEMPORARY TABLE aarecords_codes_new_internal (code VARBINARY(680) NOT NULL, aarecord_id VARBINARY(300) NOT NULL, prefix VARBINARY(20) NOT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin SELECT code, aarecord_id, SUBSTRING_INDEX(aarecord_id, ":", 1) as prefix FROM aarecords_codes_union WHERE code < %(upper_bound)s AND code >=  %(lower_bound)s ORDER BY code, aarecord_id',
-                    {"lower_bound": opts["bounds"][0], "upper_bound": opts["bounds"][1]},
-                )
-                sort_time = time.perf_counter() - start
+            start = time.perf_counter()
+            cursor.execute(f'ALTER TABLE aarecords_codes_new_p{opts["n"]} ADD INDEX (aarecord_id_prefix, code, aarecord_id)')
+            index_time = time.perf_counter() - start
 
-                # Substitute for ROW_NUMBER and DENSE_RANK window functions (proven too slow)
-                # --------------------------------------------------------------
-                start = time.perf_counter()
-                cursor.execute(
-                    'SET @rownum := 0, @drank := 0, @prev_code := "", @prev_aarecord_id := "", @prn := "", @pdr := "", @prn_val := 0, @pdr_val := 0, @prev_prefix := "", @code_same := 0, @prefix_same := 0, @code_and_id_same := 0'
-                )
-                cursor.execute(f"""CREATE OR REPLACE TABLE aarecords_codes_new_p{opts["n"]} (code VARBINARY({allthethings.utils.AARECORDS_CODES_CODE_LENGTH}) NOT NULL, aarecord_id VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_LENGTH}) NOT NULL, aarecord_id_prefix VARBINARY({allthethings.utils.AARECORDS_CODES_AARECORD_ID_PREFIX_LENGTH}) NOT NULL, row_number_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_order_by_code BIGINT NOT NULL DEFAULT 0, row_number_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, dense_rank_partition_by_aarecord_id_prefix_order_by_code BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (code, aarecord_id)) ENGINE=InnoDB ROW_FORMAT=COMPRESSED DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
-                                IGNORE SELECT LAST_VALUE(@code_and_id_same := (y.code = @prev_code AND y.aarecord_id = @prev_aarecord_id), @code_same := y.code = @prev_code, @prefix_same := prefix = @prev_prefix, IF(@code_and_id_same, @rownum, @rownum := @rownum + 1)) AS row_number_order_by_code,
-                                IF(@code_same, @drank, @drank := @drank + 1) AS dense_rank_order_by_code,
-                                IF(@code_and_id_same, @prn_val, IF(@prefix_same, 
-                                  @prn_val := @prn_val + 1, 
-                                  @prn_val := IFNULL(COLUMN_GET(@prn := COLUMN_ADD(@prn, @prev_prefix, @prn_val), prefix as int), 0) + 1
-                                )) as row_number_partition_by_aarecord_id_prefix_order_by_code,
-                                IF(@code_and_id_same, @pdr_val, IF(@prefix_same, 
-                                  IF(@code_same, @pdr_val, @pdr_val := @pdr_val + 1), 
-                                  @pdr_val := IFNULL(COLUMN_GET(@pdr := COLUMN_ADD(@pdr, @prev_prefix, @pdr_val), prefix as int), 0) + 1
-                                )) as dense_rank_partition_by_aarecord_id_prefix_order_by_code,
-                                IF(@code_same, @prev_code, @prev_code := code) as code,
-                                (@prev_aarecord_id := aarecord_id) as aarecord_id,
-                                IF(@prefix_same, prefix, @prev_prefix := prefix) AS aarecord_id_prefix
-                                FROM aarecords_codes_new_internal y 
-                                ;""")  # No order by, expecting the table to be sorted
-                agg_time = time.perf_counter() - start
+            opts["time"] = {
+                "1_sort": sort_time,
+                "2_agg": agg_time,
+                "3_index": index_time,
+            }
+        print(f"Finished build_partition {opts=}")
 
-                start = time.perf_counter()
-                cursor.execute(f'ALTER TABLE aarecords_codes_new_p{opts["n"]} ADD INDEX (aarecord_id_prefix, code, aarecord_id)')
-                index_time = time.perf_counter() - start
-
-                opts["time"] = {
-                    "1_sort": sort_time,
-                    "2_agg": agg_time,
-                    "3_index": index_time,
-                }
-            print(f"Finished build_partition {opts=}")
-
+    max_workers_partitioning = min(MAX_DB_CONNECTIONS_PARTITIONING, THREADS)
+    if SLOW_DATA_IMPORTS:
+        max_workers_partitioning = 1  # Otherwise it breaks determinism.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers_partitioning) as executor:
         start = time.perf_counter()
-        futures = list(map(lambda x: executor.submit(build_partition, x), partition_defs))
-        [future.result() for future in concurrent.futures.as_completed(futures)]  # fail fast
+        with tqdm.tqdm(total=len(partition_defs), bar_format="{l_bar}{bar}{r_bar} {eta}") as pbar:
+            futures = [executor.submit(build_partition, partition_def) for partition_def in partition_defs]
+            for future in concurrent.futures.as_completed(futures):
+                future.result()  # fail fast
+                pbar.update(1)
 
         print(f'Partitioning breakdown: { orjson.dumps(partition_defs, option=orjson.OPT_SORT_KEYS | orjson.OPT_INDENT_2 ).decode("utf-8") }')
 

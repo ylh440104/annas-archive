@@ -1,3 +1,19 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-15 01:02+0000\n"
+"PO-Revision-Date: 2026-03-15 01:02+0000\n"
+"Last-Translator: Luiza Michelena Espelocim "
+"<luizame@users.noreply.translate.annas-archive.gl>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.16.2\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Solicitação Inválida. Acesse {websites}."
 
@@ -82,15 +98,17 @@ msgstr "<a {a_all_donations}>Ver todas as minhas doações</a>"
 msgid "page.donate.header.text1"
 msgstr "Acervo da Anna é um projeto sem fins lucrativos, de código e dados abertos. Ao doar e tornar-se um membro, você apoia o nosso funcionamento e crescimento. A todos os nossos membros: muito obrigado por nos ajudar a manter o projeto! ❤️"
 
+#, fuzzy
 msgid "page.donate.header.text2"
 msgstr "Para obter mais informações, consulte a <a {a_donate}>FAQ - doações</a>."
 
+#, fuzzy
 msgid "page.donate.refer.text1"
-msgstr "Para obter ainda mais downloads, <a {a_refer}>indique seus amigos</a>!"
+msgstr "Para obter ainda mais downloads, <a {a_refer}>nos indique para seus amigos</a>!"
 
 #, fuzzy
 msgid "page.donate.bonus_downloads.main"
-msgstr "Você possui {percentage}% downloads rápidos bônus, pois você foi indicado pelo usuário {profile_link}."
+msgstr "Você possui {percentage}% de bônus em downloads rápidos, pois você foi indicado pelo usuário {profile_link}."
 
 msgid "page.donate.bonus_downloads.period"
 msgstr "Isso se aplica a todo o período de assinatura."
@@ -287,7 +305,7 @@ msgstr "Google Pay e Apple Pay também devem funcionar."
 
 #, fuzzy
 msgid "page.donate.payment.desc.elimate_discount"
-msgstr "Observe que para doações pequenas, as taxas do cartão de crédito podem eliminar nosso desconto de {discount}%, então recomendamos assinaturas mais longas."
+msgstr "Observe que para doações pequenas, as taxas do cartão de crédito podem retirar o nosso desconto de {discount}%, então recomendamos assinaturas mais longas."
 
 msgid "page.donate.payment.desc.longer_subs"
 msgstr "Observe que para doações pequenas, as taxas são altas, então recomendamos assinaturas mais longas."
@@ -6557,3 +6575,39 @@ msgstr "Próximo"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Baixar.</strong> Clique <a {a_download}>neste link</a> para baixar sua chave."
+
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Gerenciador de senhas.</strong> Use um gerenciador de senhas para salvar a chave quando você a inserir abaixo."
+
+msgid "page.recover.no_donation"
+msgstr "Se você não fez uma doação, não conseguimos recuperar sua conta."
+
+msgid "page.recover.title"
+msgstr "Recuperar chave secreta"
+
+msgid "page.recover.secret_key"
+msgstr "Chave secreta encontrada:"
+
+msgid "page.recover.error"
+msgstr "Nenhuma doação encontrada para este identificador."
+
+msgid "page.recover.label1"
+msgstr ""
+"Se você perdeu sua chave secreta, insira abaixo um dos identificadores da sua doação.\n"
+"            Vamos procurar a chave secreta da sua conta."
+
+msgid "page.recover.label2"
+msgstr "ID da doação, ID do recibo, destinatário do e-mail do vale-presente, destinatário do e-mail de suporte ou endereço de criptomoeda para o qual você enviou sua doação:"
+
+msgid "page.recover.label3"
+msgstr "ex.:"
+
+msgid "page.recover.button"
+msgstr "Recuperar chave secreta"
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Perdeu sua chave secreta? <a {a_recover}>Recupere-a aqui</a>."

@@ -84,7 +84,7 @@
       a_librusec=(dict(href="https://lib.rus.ec/") | xmlattr),
       a_torrents=(dict(href="/torrents#libgen_li_fiction_rus") | xmlattr),
     )}}
-    {{ gettext('page.datasets.libgen_li.description4.stats', a_href="https://libgen.li/stat.php") }}
+    {{ gettext('page.datasets.libgen_li.description4.stats', a_href=(dict(href="https://libgen.li/stat.php") | xmlattr)) }}
   </p>
 
   <p class="mb-4">

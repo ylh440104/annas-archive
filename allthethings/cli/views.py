@@ -276,7 +276,7 @@ def mysql_build_aac_tables_internal():
                     zhizhen_matches = re.search(rb'"proc_dxid":"([^"]+)"', line)
                     if zhizhen_matches is None:
                         raise Exception(f"Incorrect zhizhen line: '{line}'")
-                    primary_id = zhizhen_matches[1]
+                    primary_id = zhizhen_matches[1].lstrip(b"0")
 
                 md5 = matches[6]
                 if collection in ["hentai_records"]:

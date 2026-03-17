@@ -553,7 +553,10 @@ def referrals_page():
         counts_by_day = collections.defaultdict(int)
         for referral in referrals:
             total_usd = float(referral["cost_cents_usd"]) / 100.0
-            earnings = (1.0 - allthethings.utils.MEMBERSHIP_METHOD_FEES[referral["method"]]) * total_usd * 0.20
+            fees = 0.15
+            if "amazon" in referral["method"]:
+                fees = 0.30
+            earnings = (1.0 - fees) * total_usd * 0.20
             earnings_by_day[referral["day"]] += earnings
             earnings_total += earnings
             counts_by_day[referral["day"]] += 1

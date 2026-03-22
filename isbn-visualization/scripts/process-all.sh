@@ -52,7 +52,7 @@ fi
 
 JOBS="${JOBS:-$(nproc)}"
 
-for dataset in all publishers rarity publication_date cadal_ssno cerlalc duxiu_ssid edsebk gbooks goodreads ia isbndb isbngrp libby md5 nexusstc nexusstc_download oclc ol rgb trantor; do
+for dataset in all publishers rarity publication_date cadal_ssno cerlalc duxiu_ssid edsebk gbooks goodreads ia isbndb isbngrp libby md5 nexusstc nexusstc_download oclc ol rgb trantor hathi airitibooks bloomsbury chinese_architecture hentai kulturpass huawen_library ptpress sciencereading shukui sklib twlibrary wanfang zjjd oclc_library motw duxiu_dxid; do
   if [ ! -f "$OUTPUT_DIR_PUBLIC/images/tiled/$dataset/written.json" ]; then
     echo "Running scripts/write-images $dataset all"
     pnpm tsx scripts/write-images $dataset all &

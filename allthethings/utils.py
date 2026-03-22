@@ -2860,6 +2860,7 @@ def get_aarecord_id_prefix_is_metadata(id_prefix):
         "oclc_library",
         "motw",
         "duxiu_dxid",
+        # Update isbn-visualization/scripts/process-all.sh and isbn-visualization/src/config.ts!
     ]
 
 

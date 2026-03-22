@@ -15,3 +15,5 @@ find /temp-dir/imports/mariadb -name "*.sql.gz" | parallel pigz -d {}
 
 # Load into database
 myloader --threads 32 --host ${MARIADB_HOST:-aa-data-import--mariadb} --user allthethings --password password --database allthethings --verbose 3 -d /temp-dir/imports/mariadb
+myloader --threads 32 --host ${MARIADB_HOST:-aa-data-import--mariadb} --user allthethings --password password --database allthethings --verbose 3 -d /temp-dir/imports/mariadb/annas_archive_meta__aacid__zhizhen_records
+myloader --threads 32 --host ${MARIADB_HOST:-aa-data-import--mariadb} --user allthethings --password password --database allthethings --verbose 3 -d /temp-dir/imports/mariadb/annas_archive_meta__aacid__worldcat

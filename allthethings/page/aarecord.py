@@ -2997,6 +2997,10 @@ def max_length_with_word_boundary(sentence: str, max_len: int) -> str:
         return " ".join(str_split[0:output_index]).strip()
 
 
+def bad_cover_url(cover_url):
+    return "1lib" in cover_url or "libgen.is" in cover_url or "libgen.li" in cover_url
+
+
 def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     source_records_by_type = allthethings.utils.groupby(aarecord["source_records"], "source_type", "source_record")
     aarecord_id_split = aarecord["id"].split(":", 1)
@@ -3021,12 +3025,13 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     md5_content_type_mapping = get_md5_content_type_mapping(allthethings.utils.get_base_lang_code(get_locale()))
 
     cover_url = aarecord["file_unified_data"]["cover_url_best"]
-    if "1lib" in cover_url or "libgen.is" in cover_url:  # Remove old broken cover_urls.
-        non_broken_covers = [url for url in aarecord["file_unified_data"]["cover_url_additional"] if ("1lib" not in url and "libgen.is" not in url)]
+    if bad_cover_url(cover_url):  # Remove old broken cover_urls.
+        non_broken_covers = [url for url in aarecord["file_unified_data"]["cover_url_additional"] if not bad_cover_url(url)]
         if len(non_broken_covers) > 0:
             cover_url = non_broken_covers[0]
         else:
             cover_url = ""
+    cover_url = cover_url.replace("s3proxy.cdn-zlib.sk/covers299", "covers.z-lib.sk/covers400")
 
     # The order of filepath matters, particularly with upload_records due to `attempt_fix_chinese_filepath` (which often results in garbled text).
     # Deprioritize `upload/duxiu_main2/国学大师资源库/guji` since it's worse than `upload/duxiu_main/v/djvu/`

@@ -2923,6 +2923,13 @@ def search_query_aggs():
     }
 
 
+def print_and_get_secure_error_md5(err):
+    error_string = f"{repr(err)} ///// {traceback.format_exc()}"
+    error_md5 = hashlib.md5(error_string.encode()).hexdigest()
+    print(f"Error {error_md5=}:\n{error_string}")
+    return error_md5
+
+
 # This often leads to garbled text! Make sure to only add this secondarily.
 def attempt_fix_chinese_uninterrupted_text(text):
     try:

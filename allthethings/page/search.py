@@ -7,7 +7,6 @@ from typing import Any, Mapping, cast
 import time
 import urllib.parse
 import isbnlib
-import traceback
 
 from flask import render_template, request, g, redirect, make_response
 from flask.typing import ResponseReturnValue
@@ -104,9 +103,6 @@ def all_search_aggs(display_lang: str, search_index_long: str) -> tuple[dict[str
     return (all_aggregations, es_stat)
 
 
-number_of_search_primary_exceptions = 0
-
-
 def search(
     search_input: str,
     results_from: int,
@@ -116,11 +112,10 @@ def search(
     search_desc: bool = False,
     search_index_short: str = "",
 ) -> SearchDict | tuple[str, int]:
-    global number_of_search_primary_exceptions
     search_page_timer = time.perf_counter()
     had_es_timeout = False
     had_primary_es_timeout = False
-    had_fatal_es_timeout = False
+    fatal_es_timeout = None
     es_stats: list[EsStatsEntry] = []
 
     search_index_long = allthethings.utils.SEARCH_INDEX_SHORT_LONG_MAPPING[search_index_short]
@@ -264,20 +259,15 @@ def search(
             for num, response in enumerate(search_results_raw["responses"]):
                 if response.get("error"):
                     raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
-            number_of_search_primary_exceptions = 0
             break
         except Exception as err:
-            print(f"Warning: another attempt during primary ES search {search_input=}")
+            error_md5 = allthethings.utils.print_and_get_secure_error_md5(err)
+            print(f"Warning: another attempt during primary ES search {attempt=} {search_input=} {error_md5=}")
             if attempt >= 2:
                 had_es_timeout = True
                 had_primary_es_timeout = True
-                had_fatal_es_timeout = True
-
-                number_of_search_primary_exceptions += 1
-                if number_of_search_primary_exceptions > 5:
-                    print(f"Exception during primary ES search {attempt=} {search_input=} ///// {repr(err)} ///// {traceback.format_exc()}\n")
-                else:
-                    print(f"Haven't reached {number_of_search_primary_exceptions=} limit yet, so not raising  {attempt=} {search_input=} ///// {repr(err)} ///// {traceback.format_exc()}\n")
+                fatal_es_timeout = error_md5
+                print(f"Exception during primary ES search {attempt=} {search_input=} {error_md5=}")
                 break
     for num, response in enumerate(search_results_raw["responses"]):
         es_stats.append({"name": search_names[num], "took": response.get("took"), "timed_out": response.get("timed_out"), "searches": primary_search_searches})
@@ -488,7 +478,7 @@ def search(
         "es_stats_json": es_stats,
         "had_primary_es_timeout": had_primary_es_timeout,
         "had_es_timeout": had_es_timeout,
-        "had_fatal_es_timeout": had_fatal_es_timeout,
+        "fatal_es_timeout": fatal_es_timeout,
         "pagination_base_url": request.path + "?" + urllib.parse.urlencode([(k, v) for k, values in request.args.lists() for v in values if k != "page"] + [("page", "")]),
         "primary_hits_total_obj": primary_hits_total_obj,
         "max_display_results": max_results,

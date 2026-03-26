@@ -93,12 +93,8 @@ from allthethings.page.sources import (
     get_aac_zhizhen_book_dicts,
 )
 
-number_of_get_aarecords_elasticsearch_exceptions = 0
-
 
 def get_aarecords_elasticsearch(aarecord_ids: list[str]) -> list[AarecordWithAdditional] | None:
-    global number_of_get_aarecords_elasticsearch_exceptions
-
     if not allthethings.utils.validate_aarecord_ids(aarecord_ids):
         raise Exception(f"Invalid aarecord_ids {aarecord_ids=}")
 
@@ -126,16 +122,12 @@ def get_aarecords_elasticsearch(aarecord_ids: list[str]) -> list[AarecordWithAdd
             try:
                 search_results_raw += es_handle.mget(docs=docs)["docs"]
                 break
-            except Exception:
-                print(f"Warning: another attempt during get_aarecords_elasticsearch {es_handle=} {aarecord_ids=}")
-                if attempt >= 3:
-                    number_of_get_aarecords_elasticsearch_exceptions += 1
-                    if number_of_get_aarecords_elasticsearch_exceptions > 5:
-                        raise
-                    else:
-                        print("Haven't reached number_of_get_aarecords_elasticsearch_exceptions limit yet, so not raising")
-                        return None
-        number_of_get_aarecords_elasticsearch_exceptions = 0
+            except Exception as err:
+                error_md5 = allthethings.utils.print_and_get_secure_error_md5(err)
+                print(f"Warning: another attempt during get_aarecords_elasticsearch {attempt=} {es_handle=} {aarecord_ids=} {error_md5=}")
+                if attempt >= 2:
+                    print(f"Fatal error during get_aarecords_elasticsearch {attempt=} {es_handle=} {aarecord_ids=} {error_md5=}")
+                    raise Exception(f"Fatal error during get_aarecords_elasticsearch {es_handle=} {aarecord_ids=} {error_md5=}")
         if set([aarecord_raw["_id"] for aarecord_raw in search_results_raw if aarecord_raw.get("found")]) == aarecord_ids_set:
             break
     return [

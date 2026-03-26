@@ -1612,7 +1612,7 @@ class SearchDict(TypedDict, total=False):
     es_stats_json: list[EsStatsEntry]
     had_primary_es_timeout: bool
     had_es_timeout: bool
-    had_fatal_es_timeout: bool
+    fatal_es_timeout: str | None
     pagination_base_url: str
     primary_hits_total_obj: HitsTotalObj
     max_display_results: int

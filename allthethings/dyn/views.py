@@ -21,7 +21,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from flask_babel import gettext, get_locale
 
-from allthethings.extensions import es, engine, mariapersist_engine
+from allthethings.extensions import es, es_aux, engine, mariapersist_engine
 from config.settings import (
     PAYMENT1B_ID,
     PAYMENT1B_KEY,
@@ -66,30 +66,19 @@ def index():
     return orjson.dumps({"aa_logged_in": aa_logged_in}), {"Content-Type": "text/json; charset=utf-8"}
 
 
-number_of_db_exceptions = 0
-
 
 @dyn.get("/dyn/up/databases/")
 @allthethings.utils.no_cache()
 def databases():
-    global number_of_db_exceptions
-    try:
-        # Local MariaDB is not really necessary for most pages.
-        # with engine.connect() as conn:
-        #     conn.execute(text("SELECT 1 FROM zlib_book LIMIT 1"))
-        if not allthethings.utils.DOWN_FOR_MAINTENANCE:
-            with mariapersist_engine.connect() as mariapersist_conn:
-                mariapersist_conn.execute(text("SELECT 1 FROM mariapersist_downloads_total_by_md5 LIMIT 1"))
-        if not es.ping():
-            raise Exception("es.ping failed!")
-        # if not es_aux.ping():
-        #     raise Exception("es_aux.ping failed!")
-    except Exception:
-        number_of_db_exceptions += 1
-        if number_of_db_exceptions > 10:
-            raise
-        return "", 500
-    number_of_db_exceptions = 0
+    with engine.connect() as conn:
+        conn.execute(text("SELECT 1 FROM zlib_book LIMIT 1"))
+    if not allthethings.utils.DOWN_FOR_MAINTENANCE:
+        with mariapersist_engine.connect() as mariapersist_conn:
+            mariapersist_conn.execute(text("SELECT 1 FROM mariapersist_downloads_total_by_md5 LIMIT 1"))
+    if not es.ping():
+        raise Exception("es.ping failed!")
+    if not es_aux.ping():
+        raise Exception("es_aux.ping failed!")
     return ""
 
 

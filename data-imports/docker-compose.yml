@@ -70,6 +70,222 @@ services:
     volumes:
       - "../../aa-data-import--allthethings-elasticsearchaux-data:/usr/share/elasticsearch/data"
 
+  "aa-data-import--elasticsearchaux2":
+    container_name: "aa-data-import--elasticsearchaux2"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9202"
+      - "ES_SETTING_HTTP_PORT=9202"
+      - "ES_SETTING_TRANSPORT_PORT=9302"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux2-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux3":
+    container_name: "aa-data-import--elasticsearchaux3"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9203"
+      - "ES_SETTING_HTTP_PORT=9203"
+      - "ES_SETTING_TRANSPORT_PORT=9303"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux3-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux4":
+    container_name: "aa-data-import--elasticsearchaux4"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9204"
+      - "ES_SETTING_HTTP_PORT=9204"
+      - "ES_SETTING_TRANSPORT_PORT=9304"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux4-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux5":
+    container_name: "aa-data-import--elasticsearchaux5"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9205"
+      - "ES_SETTING_HTTP_PORT=9205"
+      - "ES_SETTING_TRANSPORT_PORT=9305"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux5-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux6":
+    container_name: "aa-data-import--elasticsearchaux6"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9206"
+      - "ES_SETTING_HTTP_PORT=9206"
+      - "ES_SETTING_TRANSPORT_PORT=9306"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux6-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux7":
+    container_name: "aa-data-import--elasticsearchaux7"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9207"
+      - "ES_SETTING_HTTP_PORT=9207"
+      - "ES_SETTING_TRANSPORT_PORT=9307"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux7-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux8":
+    container_name: "aa-data-import--elasticsearchaux8"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9208"
+      - "ES_SETTING_HTTP_PORT=9208"
+      - "ES_SETTING_TRANSPORT_PORT=9308"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux8-data:/usr/share/elasticsearch/data"
+
+  "aa-data-import--elasticsearchaux9":
+    container_name: "aa-data-import--elasticsearchaux9"
+    build:
+      context: '..'
+      dockerfile: Dockerfile-elasticsearch
+    environment:
+      - "ES_PORT=9209"
+      - "ES_SETTING_HTTP_PORT=9209"
+      - "ES_SETTING_TRANSPORT_PORT=9309"
+      - "ES_SETTING_DISCOVERY_TYPE=single-node"
+      - "ES_SETTING_BOOTSTRAP_MEMORY__LOCK=true"
+      # - "ES_JAVA_OPTS=-Xms8g -Xmx8g"
+      - "ES_SETTING_XPACK_SECURITY_ENABLED=false"
+      - "ES_SETTING_THREAD__POOL_SEARCH_QUEUE__SIZE=50000"
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nproc: 65535
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - "../../aa-data-import--allthethings-elasticsearchaux9-data:/usr/share/elasticsearch/data"
+
   "aa-data-import--web":
     container_name: "aa-data-import--web"
     build:
@@ -92,6 +308,14 @@ services:
       - "../../aa-data-import--allthethings-mysql-data:/aa-data-import--allthethings-mysql-data"
       - "../../aa-data-import--allthethings-elastic-data:/aa-data-import--allthethings-elastic-data"
       - "../../aa-data-import--allthethings-elasticsearchaux-data:/aa-data-import--allthethings-elasticsearchaux-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux2-data:/aa-data-import--allthethings-elasticsearchaux2-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux3-data:/aa-data-import--allthethings-elasticsearchaux3-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux4-data:/aa-data-import--allthethings-elasticsearchaux4-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux5-data:/aa-data-import--allthethings-elasticsearchaux5-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux6-data:/aa-data-import--allthethings-elasticsearchaux6-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux7-data:/aa-data-import--allthethings-elasticsearchaux7-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux8-data:/aa-data-import--allthethings-elasticsearchaux8-data"
+      - "../../aa-data-import--allthethings-elasticsearchaux9-data:/aa-data-import--allthethings-elasticsearchaux9-data"
       - "../../aa-data-import--allthethings-file-data:/file-data"
       - "../../aa-data-import--allthethings-exports:/exports/"
       - "./mariadb-conf:/etc/mysql/conf.d"

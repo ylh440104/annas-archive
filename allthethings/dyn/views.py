@@ -21,7 +21,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from flask_babel import gettext, get_locale
 
-from allthethings.extensions import es, es_aux, engine, mariapersist_engine
+from allthethings.extensions import es, es_aux, all_ex_handles, engine, mariapersist_engine
 from config.settings import (
     PAYMENT1B_ID,
     PAYMENT1B_KEY,
@@ -75,11 +75,13 @@ def databases():
     if not allthethings.utils.DOWN_FOR_MAINTENANCE:
         with mariapersist_engine.connect() as mariapersist_conn:
             mariapersist_conn.execute(text("SELECT 1 FROM mariapersist_downloads_total_by_md5 LIMIT 1"))
-    if not es.ping():
-        raise Exception("es.ping failed!")
-    if not es_aux.ping():
-        raise Exception("es_aux.ping failed!")
-    return ""
+    for es_name, es_handle in all_ex_handles.items():
+        if not es_handle.ping():
+            raise Exception(f"es_handle.ping failed for {es_name=}!")
+        es_health_result = es_handle.cluster.health()
+        if es_health_result['status'] != 'green' or es_health_result['timed_out']:
+            raise Exception(f"es_health_result failure for {es_name=} {es_health_result=}!")
+    return "ok"
 
 
 def api_md5_fast_download_get_json(download_url, other_fields):

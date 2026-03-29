@@ -512,7 +512,7 @@ def md5_summary(md5_input):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_noping(mariapersist_session)
 
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
 
         data_md5 = bytes.fromhex(canonical_md5)
 
@@ -588,7 +588,7 @@ def md5_report(md5_input):
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -626,7 +626,7 @@ def put_display_name():
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -646,7 +646,7 @@ def put_list_name(list_id):
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -675,7 +675,7 @@ def put_comment(resource):
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -700,7 +700,7 @@ def put_comment(resource):
 
 
 def get_comment_dicts(cursor, resources):
-    account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+    account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
 
     cursor.execute(
         "SELECT c.*, a.display_name, r.type AS user_reaction FROM mariapersist_comments c "
@@ -844,7 +844,7 @@ def md5_reports(md5_input):
         return render_template(
             "dyn/comments.html",
             comment_dicts=comment_dicts,
-            current_account_id=allthethings.utils.get_active_account_id(cursor, request.cookies),
+            current_account_id=allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies),
             reload_url=f"/dyn/md5_reports/{canonical_md5}",
             md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
         )
@@ -855,7 +855,7 @@ def md5_reports(md5_input):
 def put_comment_reaction(reaction_type, resource):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -1036,7 +1036,7 @@ def activity():
             render_template(
                 "dyn/activity.html",
                 header_active="home/activity",
-                current_account_id=allthethings.utils.get_active_account_id(cursor, request.cookies),
+                current_account_id=allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies),
                 activity_items=activity_items,
                 md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
             )
@@ -1051,7 +1051,7 @@ def activity():
 def lists_update(resource):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -1126,7 +1126,7 @@ def lists(resource):
         resource_lists = cursor.fetchall()
 
         my_lists = []
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is not None:
             cursor.execute(
                 "SELECT l.list_id, l.name, le.list_entry_id FROM mariapersist_lists l "
@@ -1259,7 +1259,7 @@ def account_buy_membership():
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -1462,7 +1462,7 @@ def account_buy_membership():
 def account_mark_manual_donation_sent(donation_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -1487,7 +1487,7 @@ def account_mark_manual_donation_sent(donation_id):
 def account_cancel_donation(donation_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 

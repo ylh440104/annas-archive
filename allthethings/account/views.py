@@ -90,7 +90,7 @@ def account_downloaded_page():
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return redirect("/account/", code=302)
 
@@ -211,7 +211,7 @@ def list_page(list_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
-        current_account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        current_account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
 
         cursor.execute("SELECT * FROM mariapersist_lists WHERE list_id = %(list_id)s LIMIT 1", {"list_id": list_id})
         list_record = cursor.fetchone()
@@ -249,7 +249,7 @@ def profile_page(account_id):
         if account is None:
             return render_template("account/profile.html", header_active="account"), 404
 
-        current_account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        current_account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
 
         cursor.execute("SELECT * FROM mariapersist_lists WHERE account_id = %(account_id)s ORDER BY updated DESC LIMIT 10000", {"account_id": account_id})
         lists = cursor.fetchall()
@@ -272,7 +272,7 @@ def profile_page(account_id):
 def account_profile_page():
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
         return redirect(f"/profile/{account_id}", code=302)
@@ -284,7 +284,7 @@ def account_profile_page():
 def donate_page():
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         has_made_donations = False
         existing_unpaid_receipt_id = None
         if account_id is not None:
@@ -366,7 +366,7 @@ def donation_page(donation_or_receipt_id):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -514,7 +514,7 @@ def donations_page():
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 
@@ -536,7 +536,7 @@ def referrals_page():
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
 
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
 

@@ -985,7 +985,7 @@ def usd_currency_rates_cached():
 def check_is_signed_in(cookies, mariapersist_engine):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = get_cursor_ping(mariapersist_session)
-        account_id = get_active_account_id(cursor, cookies)
+        account_id = get_active_account_id_from_cookies(cursor, cookies)
         if account_id is not None:
             return True
         return False
@@ -994,7 +994,7 @@ def check_is_signed_in(cookies, mariapersist_engine):
 def check_is_member(cookies, mariapersist_engine):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = get_cursor_ping(mariapersist_session)
-        account_id = get_active_account_id(cursor, cookies)
+        account_id = get_active_account_id_from_cookies(cursor, cookies)
         if account_id is not None:
             account_fast_download_info = get_account_fast_download_info(mariapersist_session, account_id)
             if account_fast_download_info is not None:
@@ -1548,7 +1548,7 @@ def get_active_account_from_cookies(cursor, cookies) -> dict | None:
     return get_active_account_by_id(cursor, account_id)
 
 
-def get_active_account_id(cursor, cookies):
+def get_active_account_id_from_cookies(cursor, cookies):
     account = get_active_account_from_cookies(cursor, cookies)
     if account is None:
         return None

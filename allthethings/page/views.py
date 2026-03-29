@@ -729,7 +729,7 @@ def metadata_page() -> ResponseReturnValue:
 def contact_page() -> ResponseReturnValue:
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return render_template("page/login_to_view.html", header_active="account/login_to_view")
         is_member_str = "+mb" if allthethings.utils.check_is_member(request.cookies, mariapersist_engine) else "+nt"
@@ -808,7 +808,7 @@ def member_codes_page() -> ResponseReturnValue:
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
 
@@ -882,7 +882,7 @@ def codes_page() -> ResponseReturnValue:
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor_mariapersist = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor_mariapersist, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor_mariapersist, request.cookies)
         if account_id is None:
             return render_template("page/login_to_view.html", header_active="account/login_to_view")
 
@@ -1439,7 +1439,7 @@ def view_page() -> ResponseReturnValue:
     if url_input:
         with Session(mariapersist_engine) as mariapersist_session:
             cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-            account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+            account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
             if account_id is None:
                 return redirect("/fast_download_not_member", code=302)
             account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
@@ -1807,7 +1807,7 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
 
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id(cursor, request.cookies)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return redirect("/fast_download_not_member", code=302)
 

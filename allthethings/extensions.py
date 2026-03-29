@@ -128,10 +128,7 @@ babel = Babel()
 mail = Mail()
 es = Elasticsearch(serializer=OrjsonSerializer(), hosts=[ELASTICSEARCH_HOST])
 es_aux = Elasticsearch(serializer=OrjsonSerializer(), hosts=[ELASTICSEARCHAUX_HOST])
-all_ex_handles = {
-    "es": es,
-    "es_aux": es_aux
-}
+all_ex_handles = {"es": es, "es_aux": es_aux}
 compress = Compress()
 
 mariadb_user = "allthethings"

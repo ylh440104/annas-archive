@@ -21,7 +21,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from flask_babel import gettext, get_locale
 
-from allthethings.extensions import es, es_aux, all_ex_handles, engine, mariapersist_engine
+from allthethings.extensions import es, all_ex_handles, engine, mariapersist_engine
 from config.settings import (
     PAYMENT1B_ID,
     PAYMENT1B_KEY,
@@ -66,7 +66,6 @@ def index():
     return orjson.dumps({"aa_logged_in": aa_logged_in}), {"Content-Type": "text/json; charset=utf-8"}
 
 
-
 @dyn.get("/dyn/up/databases/")
 @allthethings.utils.no_cache()
 def databases():
@@ -79,7 +78,7 @@ def databases():
         if not es_handle.ping():
             raise Exception(f"es_handle.ping failed for {es_name=}!")
         es_health_result = es_handle.cluster.health()
-        if es_health_result['status'] != 'green' or es_health_result['timed_out']:
+        if es_health_result["status"] != "green" or es_health_result["timed_out"]:
             raise Exception(f"es_health_result failure for {es_name=} {es_health_result=}!")
     return "ok"
 

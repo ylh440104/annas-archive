@@ -12,7 +12,7 @@ access_log_format = "%(h)s %(l)s %(u)s %(t)s '%(r)s' %(s)s %(b)s '%(f)s' '%(a)s'
 timeout = 60  # seconds (note that increasing doesn't really help; needs more root cause analysis)
 keepalive = 60
 
-workers = int(os.getenv("WEB_CONCURRENCY", multiprocessing.cpu_count() * 4))
+workers = int(os.getenv("WEB_CONCURRENCY", multiprocessing.cpu_count() * 2))
 threads = int(os.getenv("PYTHON_MAX_THREADS", 20))
 
 reload = bool(strtobool(os.getenv("WEB_RELOAD", "false")))

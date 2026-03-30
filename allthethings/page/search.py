@@ -42,10 +42,10 @@ from allthethings.page.aarecord import (
 )
 
 # ES timeout constants
-ES_TIMEOUT_PRIMARY = "2s"
-ES_TIMEOUT_PRIMARY_METADATA = "6s"
-ES_TIMEOUT = "1s"
-ES_TIMEOUT_METADATA = "2s"
+ES_TIMEOUT_PRIMARY = "4s"
+ES_TIMEOUT_PRIMARY_METADATA = "10s"
+ES_TIMEOUT = "2s"
+ES_TIMEOUT_METADATA = "3s"
 
 
 def all_search_aggs(display_lang: str, search_index_long: str) -> tuple[dict[str, Any], EsStatsEntry]:
@@ -235,7 +235,7 @@ def search(
             "aggs": allthethings.utils.search_query_aggs(),
             "post_filter": {"bool": {"filter": post_filter}},
             "sort": custom_search_sorting if custom_search_sorting not in ["___aa_random_sorting"] else ["_score"],
-            "track_total_hits": min(10000, int(1.05 * (results_from + max_results))),
+            "track_total_hits": results_from + max_results * 10,
             "timeout": (ES_TIMEOUT_PRIMARY_METADATA if es_handle == es_aux else ES_TIMEOUT_PRIMARY),
             # "knn": { "field": "search_only_fields.search_e5_small_query", "query_vector": list(map(float, get_e5_small_model().encode(f"query: {search_input}", normalize_embeddings=True))), "k": 10, "num_candidates": 1000 },
         },
@@ -490,6 +490,7 @@ def search(
 
 
 MAX_DISPLAY_RESULTS = 50
+MAX_PAGES = 100
 
 
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60)
@@ -512,8 +513,7 @@ def search_page() -> ResponseReturnValue:
         page_value = int(page_value_str)
     except Exception:
         pass
-    if page_value > 100:
-        page_value = 100
+    page_value = min(MAX_PAGES, page_value)
 
     sort_value = request.args.get("sort", "").strip()
     display_value = request.args.get("display", "").strip()
@@ -546,11 +546,11 @@ def search_page() -> ResponseReturnValue:
     elif sort_value == "random":
         custom_search_sorting = "___aa_random_sorting"
 
-    search_dict = search(search_input, (page_value - 1) * MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS*10, filter_values, custom_search_sorting, search_desc, search_index_short)
+    search_dict = search(search_input, (page_value - 1) * MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS, filter_values, custom_search_sorting, search_desc, search_index_short)
     if isinstance(search_dict, tuple):
         # forward weird error tuple return
         return search_dict
-    primary_hits_pages = 1 + (max(0, search_dict["primary_hits_total_obj"]["value"] - 1) // MAX_DISPLAY_RESULTS)
+    primary_hits_pages = min(MAX_PAGES, 1 + (max(0, search_dict["primary_hits_total_obj"]["value"] - 1) // MAX_DISPLAY_RESULTS))
     search_dict["primary_hits_pages"] = primary_hits_pages
     search_dict["display_value"] = display_value
     search_dict["sort_value"] = sort_value

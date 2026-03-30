@@ -512,6 +512,8 @@ def search_page() -> ResponseReturnValue:
         page_value = int(page_value_str)
     except Exception:
         pass
+    if page_value > 100:
+        page_value = 100
 
     sort_value = request.args.get("sort", "").strip()
     display_value = request.args.get("display", "").strip()
@@ -544,7 +546,7 @@ def search_page() -> ResponseReturnValue:
     elif sort_value == "random":
         custom_search_sorting = "___aa_random_sorting"
 
-    search_dict = search(search_input, (page_value - 1) * MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS, filter_values, custom_search_sorting, search_desc, search_index_short)
+    search_dict = search(search_input, (page_value - 1) * MAX_DISPLAY_RESULTS, MAX_DISPLAY_RESULTS*10, filter_values, custom_search_sorting, search_desc, search_index_short)
     if isinstance(search_dict, tuple):
         # forward weird error tuple return
         return search_dict

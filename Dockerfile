@@ -65,7 +65,7 @@ RUN dpkg -i mydumper_*.deb
 RUN rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man
 RUN apt-get clean
 
-COPY --from=ghcr.io/astral-sh/uv:0.4 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.11.2 /uv /bin/uv
 ENV UV_PROJECT_ENVIRONMENT=/venv
 ENV PATH="/venv/bin:/root/.local/bin:$PATH"
 

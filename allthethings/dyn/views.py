@@ -135,9 +135,11 @@ def api_md5_fast_download():
         if account_fast_download_info is None:
             return api_md5_fast_download_get_json(None, {"error": "Not a member"}), 403, {"Content-Type": "text/json; charset=utf-8"}
 
+        speed = 50000
         try:
             if account_fast_download_info["downloads_done_today"] > 800:
                 domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+                speed = 3000
             else:
                 domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
             path_info = aarecord["additional"]["partner_url_paths"][path_index]
@@ -148,7 +150,7 @@ def api_md5_fast_download():
             ("https://" if not domain.startswith("http://") else "")
             + domain
             + "/"
-            + allthethings.utils.make_anon_download_uri(False, 20000, path_info["path"], aarecord["additional"]["filename"], domain)
+            + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename"], domain)
         )
 
         if canonical_md5 not in account_fast_download_info["recently_downloaded_md5s"]:

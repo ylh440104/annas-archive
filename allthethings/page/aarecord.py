@@ -2920,7 +2920,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
     additional["has_aa_downloads"] = 1
     targeted_seconds = 60
     if modifier == "aa_exclusive":
-        targeted_seconds = 120
+        targeted_seconds = 90
         additional["has_aa_exclusive_downloads"] = 1
     if modifier == "scimag":
         targeted_seconds = 10

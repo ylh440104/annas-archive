@@ -69,10 +69,10 @@ FAST_DOWNLOAD_DOMAINS = [
         "asuycdg5.org",
         "http://62.182.80.139:6060",
         "http://45.151.91.208:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
-        "wbsg8v.xyz",
-        "http://45.3.63.28:6060",
+        # "b4mcx2ml.net",
+        # "http://93.123.118.11:6060",
+        # "wbsg8v.xyz",
+        # "http://45.3.63.28:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
@@ -86,26 +86,46 @@ FAST_DOWNLOAD_DOMAINS2 = [
         "asuycdg5.org",
         "http://62.182.80.139:6060",
         "http://45.151.91.208:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
-        "wbsg8v.xyz",
-        "http://45.3.63.28:6060",
+        # "b4mcx2ml.net",
+        # "http://93.123.118.11:6060",
+        # "wbsg8v.xyz",
+        # "http://45.3.63.28:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
-NGINX_DOMAIN_MAP = {
+SECURE_LINK_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
-    "http://93.123.118.11:6060": "b4mcx2ml.net",
-    "http://93.123.118.12:6060": "momot.rs",
+    # "http://93.123.118.11:6060": "b4mcx2ml.net",
+    # "http://93.123.118.12:6060": "momot.rs",
     "http://62.182.80.139:6060": "asuycdg5.org",
     "http://45.3.63.27:6060": "asuycdg6.org",
-    "http://45.3.63.28:6060": "wbsg8v.xyz",
+    # "http://45.3.63.28:6060": "wbsg8v.xyz",
+    # "wtgadtq.org": "wbsg8v.xyz",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False]  # KEEP SAME LENGTH (2)
+# SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
-def download_variant(data_ip):
-    return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder="big", signed=False)) % 2
+# def get_slow_download_domains(data_ip, domain_index):
+#     # if download_variant(data_ip) == 0:
+#     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
+#     # else:
+#     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
+#     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "wtgadtq.org"][
+#         domain_index
+#     ]  # KEEP SAME LENGTH (2)
+
+
+# def get_slowest_download_domains(data_ip, domain_index):
+#     if download_variant(data_ip) == 0:
+#         return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "wtgadtq.org"][
+#             domain_index
+#         ]  # KEEP SAME LENGTH (2)
+#     else:
+#         return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "wtgadtq.org"][
+#             domain_index
+#         ]  # KEEP SAME LENGTH (2)
+
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
@@ -113,20 +133,24 @@ def get_slow_download_domains(data_ip, domain_index):
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060"][
+    return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
     if download_variant(data_ip) == 0:
-        return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+        return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
             domain_index
         ]  # KEEP SAME LENGTH (2)
     else:
-        return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+        return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
             domain_index
         ]  # KEEP SAME LENGTH (2)
+
+
+def download_variant(data_ip):
+    return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder="big", signed=False)) % 2
 
 
 SCIDB_SLOW_DOWNLOAD_DOMAINS = ["b4mcx2ml.net"]
@@ -1858,7 +1882,7 @@ def hoodpay_check(cursor, hoodpay_id, donation_id):
 def make_anon_download_uri(limit_multiple, speed_kbps, path, filename, domain):
     limit_multiple_field = "y" if limit_multiple else "x"
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
-    mapped_domain = NGINX_DOMAIN_MAP.get(domain, domain)
+    mapped_domain = SECURE_LINK_DOMAIN_MAP.get(domain, domain)
     secure_str = f"{mapped_domain}/{limit_multiple_field}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
     return f"d3/{limit_multiple_field}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"

@@ -528,7 +528,9 @@ def search_page() -> ResponseReturnValue:
     # Correct ISBN by removing dashes so our search for them actually works.
     potential_isbn = search_input.replace("-", "")
     if search_input != potential_isbn and (isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn)):
-        return redirect(f"/search?q={potential_isbn}", code=302)
+        updated_args = request.args.to_dict()
+        updated_args['q'] = potential_isbn
+        return redirect(f"/search?{urllib.parse.urlencode(updated_args)}", code=302)
 
     custom_search_sorting: CustomSearchSorting = ["_score"]
     if sort_value == "newest":

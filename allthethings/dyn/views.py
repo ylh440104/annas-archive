@@ -1305,18 +1305,19 @@ def account_buy_membership():
                 "clientIp": "1.1.1.1",
                 "mchId": 20000007,
                 "mchOrderId": donation_id,
-                "payerName": f"Anna receipt_id: {receipt_id}",
+                "payerName": f"Anna",
                 "productId": 8038 if method in ["payment3a", "payment3a_cc"] else 8055,
-                "remark": "",
+                "remark": f"Anna receipt_id: {receipt_id}",
                 "time": int(time.time()),
             }
             sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
             sign = hashlib.md5((sign_str).encode()).hexdigest()
-            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/create-order", data={**data, "sign": sign}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            payment3_body = {**data, "sign": sign}
+            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/create-order", data=payment3_body, proxies=PAYMENT2_PROXIES, timeout=10.0)
             response.raise_for_status()
             donation_json["payment3_request"] = response.json()
             if str(donation_json["payment3_request"]["code"]) != "1":
-                print(f"Warning payment3_request error: {donation_json['payment3_request']}")
+                print(f"Warning payment3_request error: {donation_json['payment3_request']=} for {orjson.dumps(payment3_body).decode()=}")
                 return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
 
         if method in ["payment1b_alipay", "payment1b_alipay_cc", "payment1b_wechat", "payment1c_alipay", "payment1c_alipay_cc", "payment1c_wechat"]:

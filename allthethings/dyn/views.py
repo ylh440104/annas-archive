@@ -1305,7 +1305,7 @@ def account_buy_membership():
                 "clientIp": "1.1.1.1",
                 "mchId": 20000007,
                 "mchOrderId": donation_id,
-                "payerName": f"Anna",
+                "payerName": "Anna",
                 "productId": 8038 if method in ["payment3a", "payment3a_cc"] else 8055,
                 "remark": f"Anna receipt_id: {receipt_id}",
                 "time": int(time.time()),

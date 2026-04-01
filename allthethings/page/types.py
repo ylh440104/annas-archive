@@ -1393,10 +1393,15 @@ class TableRow(TypedDict):
     year_additional: list[str]
 
 
+class PartnerUrlPath(TypedDict):
+    path: str
+    targeted_seconds: float
+
+
 class ScidbInfo(TypedDict):
     priority: Literal[1, 2, 3]
     doi: str
-    path_info: dict[str, int | str] | None
+    path_info: PartnerUrlPath | None
     scihub_link: str | None
     ipfs_url: str | None
     nexusstc_id: str | None
@@ -1418,7 +1423,7 @@ class AarecordAdditional(TypedDict, total=False):
     ipfs_urls: list[dict[str, str]]
     top_box: TopBox
     download_urls: list[TriStr]
-    partner_url_paths: list[dict[str, str | int]]
+    partner_url_paths: list[PartnerUrlPath]
     scidb_info: ScidbInfo | None
     fast_partner_urls: list[TriStr]
     slow_partner_urls: list[TriStr]

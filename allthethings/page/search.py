@@ -529,7 +529,7 @@ def search_page() -> ResponseReturnValue:
     potential_isbn = search_input.replace("-", "")
     if search_input != potential_isbn and (isbnlib.is_isbn13(potential_isbn) or isbnlib.is_isbn10(potential_isbn)):
         updated_args = request.args.to_dict()
-        updated_args['q'] = potential_isbn
+        updated_args["q"] = potential_isbn
         return redirect(f"/search?{urllib.parse.urlencode(updated_args)}", code=302)
 
     custom_search_sorting: CustomSearchSorting = ["_score"]

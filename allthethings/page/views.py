@@ -1875,7 +1875,7 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 return redirect(url, code=302)
 
 
-def compute_download_speed(targeted_seconds: int, filesize: int, minimum: int, maximum: int) -> int:
+def compute_download_speed(targeted_seconds: float, filesize: int, minimum: int, maximum: int) -> int:
     return min(maximum, max(minimum, int(filesize / 1000 / targeted_seconds)))
 
 
@@ -1941,7 +1941,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     warning = False
     # # These waitlist_max_wait_time_seconds values must be multiples, under the current modulo scheme.
     # # Also WAITLIST_DOWNLOAD_WINDOW_SECONDS gets subtracted from it.
-    waitlist_max_wait_time_seconds = path_info['targeted_seconds']
+    waitlist_max_wait_time_seconds = path_info["targeted_seconds"]
     domain = domain_slow
     if daily_download_count_from_ip >= 20:
         domain = domain_slowest
@@ -1991,7 +1991,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 canonical_md5=canonical_md5,
             )
 
-    speed = compute_download_speed(path_info['targeted_seconds']*targeted_seconds_multiplier, aarecord['file_unified_data']['filesize_best'], minimum, maximum)
+    speed = compute_download_speed(path_info["targeted_seconds"] * targeted_seconds_multiplier, aarecord["file_unified_data"]["filesize_best"], minimum, maximum)
     # speed = 10000  # doesn't do anything.
 
     url = (

@@ -69,10 +69,10 @@ FAST_DOWNLOAD_DOMAINS = [
         "asuycdg5.org",
         "http://62.182.80.139:6060",
         "http://45.151.91.208:6060",
-        # "b4mcx2ml.net",
-        # "http://93.123.118.11:6060",
-        # "wbsg8v.xyz",
-        # "http://45.3.63.28:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
+        "wbsg8v.xyz",
+        "http://45.3.63.28:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
@@ -86,46 +86,22 @@ FAST_DOWNLOAD_DOMAINS2 = [
         "asuycdg5.org",
         "http://62.182.80.139:6060",
         "http://45.151.91.208:6060",
-        # "b4mcx2ml.net",
-        # "http://93.123.118.11:6060",
-        # "wbsg8v.xyz",
-        # "http://45.3.63.28:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
+        "wbsg8v.xyz",
+        "http://45.3.63.28:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
 SECURE_LINK_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
-    # "http://93.123.118.11:6060": "b4mcx2ml.net",
-    # "http://93.123.118.12:6060": "momot.rs",
+    "http://93.123.118.11:6060": "b4mcx2ml.net",
+    "http://93.123.118.12:6060": "momot.rs",
     "http://62.182.80.139:6060": "asuycdg5.org",
     "http://45.3.63.27:6060": "asuycdg6.org",
-    # "http://45.3.63.28:6060": "wbsg8v.xyz",
-    # "wtgadtq.org": "wbsg8v.xyz",
+    "http://45.3.63.28:6060": "wbsg8v.xyz",
 }
-# SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False]  # KEEP SAME LENGTH (2)
-
-
-# def get_slow_download_domains(data_ip, domain_index):
-#     # if download_variant(data_ip) == 0:
-#     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-#     # else:
-#     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-#     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "wtgadtq.org"][
-#         domain_index
-#     ]  # KEEP SAME LENGTH (2)
-
-
-# def get_slowest_download_domains(data_ip, domain_index):
-#     if download_variant(data_ip) == 0:
-#         return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "wtgadtq.org"][
-#             domain_index
-#         ]  # KEEP SAME LENGTH (2)
-#     else:
-#         return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "wtgadtq.org"][
-#             domain_index
-#         ]  # KEEP SAME LENGTH (2)
-
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, False, False]  # KEEP SAME LENGTH (2)
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
@@ -133,20 +109,23 @@ def get_slow_download_domains(data_ip, domain_index):
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
+    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
-    if download_variant(data_ip) == 0:
-        return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
-            domain_index
-        ]  # KEEP SAME LENGTH (2)
-    else:
-        return ["wtgadtq.org", "http://45.151.91.208:6060", "wtgadtq.org", "http://45.151.91.208:6060"][
-            domain_index
-        ]  # KEEP SAME LENGTH (2)
+    # if download_variant(data_ip) == 0:
+    #     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+    #         domain_index
+    #     ]  # KEEP SAME LENGTH (2)
+    # else:
+    #     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+    #         domain_index
+    #     ]  # KEEP SAME LENGTH (2)
+    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+        domain_index
+    ]  # KEEP SAME LENGTH (2)
 
 
 def download_variant(data_ip):

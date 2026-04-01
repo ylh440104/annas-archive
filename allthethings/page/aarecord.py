@@ -2918,12 +2918,12 @@ def get_specific_search_fields_mapping(display_lang: str) -> SpecificSearchField
 
 def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional: AarecordAdditional, temporarily_unavailable: bool = False) -> None:
     additional["has_aa_downloads"] = 1
-    targeted_seconds = 60
+    targeted_seconds = 30
     if modifier == "aa_exclusive":
-        targeted_seconds = 90
+        targeted_seconds = 45
         additional["has_aa_exclusive_downloads"] = 1
     if modifier == "scimag":
-        targeted_seconds = 10
+        targeted_seconds = 5
     if temporarily_unavailable:
         additional["fast_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable")))
         additional["slow_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable")))

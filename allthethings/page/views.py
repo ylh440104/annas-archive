@@ -1936,14 +1936,14 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     # minimum = 10
     # maximum = 100
     minimum = 50
-    # maximum = 300
+    maximum = 700
     targeted_seconds_multiplier = 1.0
     warning = False
     # # These waitlist_max_wait_time_seconds values must be multiples, under the current modulo scheme.
     # # Also WAITLIST_DOWNLOAD_WINDOW_SECONDS gets subtracted from it.
     waitlist_max_wait_time_seconds = path_info['targeted_seconds']
     domain = domain_slow
-    if daily_download_count_from_ip >= 10:
+    if daily_download_count_from_ip >= 20:
         domain = domain_slowest
         warning = True
         if daily_download_count_from_ip >= 50:
@@ -1958,7 +1958,13 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
 
     if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[domain_index]:
         # minimum = 100
-        targeted_seconds_multiplier *= 0.3
+        targeted_seconds_multiplier *= 0.2
+        if daily_download_count_from_ip >= 50:
+            minimum = 200
+            maximum = 1000
+        else:
+            minimum = 500
+            maximum = 3000
 
         WAITLIST_DOWNLOAD_WINDOW_SECONDS = 15
         hashed_md5_bytes = int.from_bytes(hashlib.sha256(bytes.fromhex(canonical_md5) + HASHED_DOWNLOADS_SECRET_KEY).digest(), byteorder="big")
@@ -1975,7 +1981,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 daily_download_count_from_ip=daily_download_count_from_ip,
             )
     else:
-        targeted_seconds_multiplier *= 2.0
+        targeted_seconds_multiplier *= 3.0
 
         if g.known_mirror_mode:
             return render_template(
@@ -1985,7 +1991,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 canonical_md5=canonical_md5,
             )
 
-    speed = compute_download_speed(path_info['targeted_seconds']*targeted_seconds_multiplier, aarecord['file_unified_data']['filesize_best'], minimum, 700)
+    speed = compute_download_speed(path_info['targeted_seconds']*targeted_seconds_multiplier, aarecord['file_unified_data']['filesize_best'], minimum, maximum)
     # speed = 10000  # doesn't do anything.
 
     url = (

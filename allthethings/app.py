@@ -212,7 +212,7 @@ def extensions(app):
 
         # Add English as a fallback language to all translations.
         translations = get_translations()
-        if translations not in translations_with_english_fallback:
+        if translations not in translations_with_english_fallback and translations._fallback is None:
             with force_locale("en"):
                 translations.add_fallback(get_translations())
             translations_with_english_fallback.add(translations)

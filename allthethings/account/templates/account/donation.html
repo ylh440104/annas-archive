@@ -292,13 +292,13 @@
         </p>
 
         <p class="mb-4">
-          {{ gettext('page.donation.revolut.step1.more', more='$4', amount=donation_dict.formatted_native_currency.cost_cents_native_currency_str_donation_page_instructions) }}
+          {{ gettext('page.donation.revolut.step1.more', more=('$10' if donation_dict.cost_cents_usd < 5000 else '$15'), amount=donation_dict.formatted_native_currency.cost_cents_native_currency_str_donation_page_instructions) }}
         </p>
 
         <p class="mb-4 mt-6 font-bold"><span class="inline-block font-light rounded-full text-white bg-[#0195ff] w-[1.5em] h-[1.5em] text-center mr-1.5">{{ gettext('page.donation.step2') }}</span>{{ gettext('page.donation.revolut.step2') }}</p>
 
         <p class="mb-4">
-          {{ gettext('page.donation.revolut.step2.transfer', icon=('<span class="icon-[cil--transfer] align-middle"></span>' | safe), help_video=(dict(href="https://youtu.be/iYMtrm5SViE") | xmlattr)) }}
+          {{ gettext('page.donation.revolut.step2.transfer', icon=('<span class="icon-[cil--transfer] align-middle"></span>' | safe), help_video=(dict(href="https://youtu.be/8ryyIEJXjGo") | xmlattr)) }}
         </p>
 
         <p class="mb-4 font-bold">{{ gettext('page.donation.revolut.btc_amount_below') }}</p>
@@ -306,6 +306,16 @@
         <p class="mb-4">
           {{ gettext('page.donation.transfer_amount_to', amount=(copy_button(donation_pay_amount, donation_pay_amount + ' ' + (donation_dict.json.payment2_request.pay_currency | upper)) | safe), account=(copy_button(donation_dict.json.payment2_request.pay_address, (('<span class="break-all">' + donation_dict.json.payment2_request.pay_address + '</span>') | safe)) | safe)) }}
         </p>
+
+        <ul class="list-inside mb-2 ml-1">
+          <!-- TODO:TRANSLATE -->
+          <li class="list-disc">Recipient: select individual (not business)</li>
+          <li class="list-disc">Name: put in your own name</li>
+          <li class="list-disc">Address Type: don't forget to say BTC</li>
+          <li class="list-disc">Exchange: choose a big name like Coinbase from the fold-down menu</li>
+          <li class="list-disc">Label: choose anything you want, labels are notes that are not included in the blockchain, so feel free to label it as "Anna"</li>
+          <li class="list-disc">Revolut will subtract a fee, check if the total is the same as the amount shown above</li>
+        </ul>
 
         <!-- <p class="mb-4">
           {{ gettext('page.donation.revolut.step2.rush_priority') }}

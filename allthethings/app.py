@@ -214,7 +214,10 @@ def extensions(app):
         translations = get_translations()
         if translations not in translations_with_english_fallback and translations._fallback is None:
             with force_locale("en"):
-                translations.add_fallback(get_translations())
+                try:
+                    translations.add_fallback(get_translations())
+                except Exception as err:
+                    print(f"Warning: exception during adding fallback translations: {err=}")
             translations_with_english_fallback.add(translations)
 
         g.app_debug = app.debug

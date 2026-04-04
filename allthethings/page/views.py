@@ -935,7 +935,7 @@ def codes_page() -> ResponseReturnValue:
             else:
                 max_exact_matches = 100
                 cursor.execute(
-                    "SELECT aarecord_id FROM aarecords_codes WHERE code = %(prefix)s ORDER BY code, aarecord_id LIMIT %(max_exact_matches)s",
+                    "SELECT aarecord_id FROM aarecords_codes WHERE code = %(prefix)s ORDER BY aarecord_id LIMIT %(max_exact_matches)s",
                     {"prefix": prefix_bytes, "max_exact_matches": max_exact_matches},
                 )
                 exact_matches_aarecord_ids = [row["aarecord_id"].decode() for row in cursor.fetchall()]
@@ -1102,6 +1102,7 @@ def codes_page() -> ResponseReturnValue:
         except Exception as err:
             if "(timed out)" in str(err):
                 print(f"Warning: timeout for codes {prefix_bytes=}")
+                allthethings.utils.print_and_get_secure_error_md5(err)
                 # TODO:TRANSLATE
                 return "Timed out; try again or contact us if the issue persists (and include the URL)", 500
             raise

@@ -1397,7 +1397,7 @@ def account_buy_membership():
                 raise Exception(f"Invalid pay_currency: {pay_currency}")
 
             price_currency = "usd"
-            if pay_currency in ["busdbsc", "dai", "pyusd", "tusd", "usdc", "usdterc20", "usdttrc20"]:
+            if pay_currency in ["busdbsc", "dai", "pyusd", "tusd", "usdc", "usdtbsc", "usdterc20", "usdttrc20", "usdtsol"]:
                 price_currency = pay_currency
 
             if (pay_currency == "btc") and (membership_costs["cost_cents_usd"] < 1000):

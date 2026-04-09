@@ -3079,7 +3079,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     filename_code = ""
     for code in additional["codes"]:
         if code["key"] in allthethings.utils.CODES_HIGHLIGHT:
-            filename_code = f" -- {code['value']}"
+            filename_code = f" -- {code['key']} {code['value']}"
             break
     filename_base = f"{filename_slug}{filename_code} -- {aarecord['id'].split(':', 1)[1]}".replace(".", "_")
     additional["filename_without_annas_archive"] = urllib.parse.quote(f"{filename_base}.{filename_extension}", safe="")
@@ -3283,6 +3283,30 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
         # additional['download_urls'].append((gettext('page.md5.box.download.ipfs_gateway', num=1), f"https://ipfs.eth.aragon.network/ipfs/{aarecord['file_unified_data']['ipfs_infos'][0]['ipfs_cid'].lower()}?filename={additional['filename_without_annas_archive']}", gettext('page.md5.box.download.ipfs_gateway_extra')))
 
         for ipfs_info in aarecord["file_unified_data"]["ipfs_infos"]:
+            # https://ipfs.github.io/public-gateway-checker/
+
+            additional["ipfs_urls"].append(
+                {"name": "ipfs.filebase.io", "url": f"https://ipfs.filebase.io/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
+            )
+            additional["ipfs_urls"].append(
+                {"name": "4everland.io", "url": f"https://4everland.io/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
+            )
+            additional["ipfs_urls"].append(
+                {"name": "ipfs.orbitor.dev", "url": f"https://ipfs.orbitor.dev/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
+            )
+            additional["ipfs_urls"].append(
+                {
+                    "name": "trustless-gateway.link",
+                    "url": f"https://trustless-gateway.link/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}",
+                    "from": ipfs_info["from"],
+                }
+            )
+            additional["ipfs_urls"].append(
+                {"name": "ipfs.ecolatam.com", "url": f"https://ipfs.ecolatam.com/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
+            )
+            additional["ipfs_urls"].append(
+                {"name": "dget.top", "url": f"https://dget.top/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
+            )
             additional["ipfs_urls"].append(
                 {"name": "w3s.link", "url": f"https://w3s.link/ipfs/{ipfs_info['ipfs_cid']}?filename={additional['filename_without_annas_archive']}", "from": ipfs_info["from"]}
             )

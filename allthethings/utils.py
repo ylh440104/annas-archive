@@ -817,8 +817,8 @@ def public_cache(cloudflare_minutes=0, minutes=0):
             elif r.status_code <= 299:
                 r.headers.add("Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
                 r.headers.add("X-AA-Debug-Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
-                r.headers.add("Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
-                r.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+                r.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
             else:
                 add_nocache_to_headers(r.headers)
             return r

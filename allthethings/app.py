@@ -265,7 +265,11 @@ def extensions(app):
             redir_path = f"{g.full_domain}{request.full_path}"
             print(f"Warning: redirecting {request.headers['Host']=} {request.full_path=} to {redir_path=} because {full_hostname=} {g.base_domain=}")
             if request.headers["Host"] == f"www.{g.base_domain}":
-                return redirect(redir_path, code=301)
+                # Guard against misformed paths
+                try:
+                    return redirect(redir_path, code=301)
+                except:
+                    return "", 500
             elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers["Host"] == KNOWN_MIRROR_DOMAIN):
                 if request.path in ["/dyn/up/databases/"]:
                     pass
@@ -424,8 +428,8 @@ def extensions(app):
             response.headers.remove("Cache-Control")
             response.headers.add("Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
             response.headers.add("X-AA-Debug-Cache-Control", f"public, max-age={int(60 * minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
-            response.headers.add("Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
-            response.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-max-age={int(60 * cloudflare_minutes)}, immutable")
+            response.headers.add("Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
+            response.headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", f"public, max-age={int(60 * cloudflare_minutes)}, s-maxage={int(60 * cloudflare_minutes)}, immutable")
         return response
 
     @app.errorhandler(werkzeug.exceptions.NotFound)

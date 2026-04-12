@@ -1797,8 +1797,8 @@ def payment2_check(get_cursor, payment_id):
             break
         except Exception:
             if attempt == 5:
-                raise
-            time.sleep(1)
+                return (None, False, False)
+            time.sleep(0.5)
     assert payment2_status is not None
     assert PAYMENT3_KEY
     if payment2_status["payment_status"] in ["confirmed", "sending", "finished"]:

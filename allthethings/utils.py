@@ -3640,6 +3640,18 @@ def torrent_group_data_from_file_path(file_path):
         group = "other_metadata"
     if "spotify" in file_path:
         group = "spotify"
+    if "academia_edu" in file_path:
+        group = "academia_edu"
+    if "nexus" in file_path:
+        group = "nexusstc"
+    if "magzdb" in file_path:
+        group = "magzdb"
+    if "duxiu" in file_path:
+        group = "duxiu"
+    if "wikilib" in file_path:
+        group = "wikilib"
+    if "upload_files_magazines" in file_path:
+        group = "aa_magazines"
 
     return {"group": group, "aac_meta_group": aac_meta_group}
 

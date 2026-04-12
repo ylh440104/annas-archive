@@ -273,7 +273,7 @@ def extensions(app):
                 # Guard against misformed paths
                 try:
                     return redirect(redir_path, code=301)
-                except:
+                except Exception:
                     return "", 500
             elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers["Host"] == KNOWN_MIRROR_DOMAIN):
                 if request.path in ["/dyn/up/databases/"]:

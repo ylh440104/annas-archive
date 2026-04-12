@@ -758,9 +758,7 @@ def torrents_page() -> str:
 
     with mariapersist_engine.connect() as connection:
         cursor = allthethings.utils.get_cursor_ping_conn(connection)
-        cursor.execute(
-            'SELECT * FROM mariapersist_torrent_scrapes_histogram WHERE day > DATE_FORMAT(NOW() - INTERVAL 60 DAY, "%Y-%m-%d") ORDER BY day, seeder_group LIMIT 5000'
-        )
+        cursor.execute('SELECT * FROM mariapersist_torrent_scrapes_histogram WHERE day > DATE_FORMAT(NOW() - INTERVAL 60 DAY, "%Y-%m-%d") ORDER BY day, seeder_group LIMIT 5000')
         histogram = list(cursor.fetchall())
 
         return render_template(

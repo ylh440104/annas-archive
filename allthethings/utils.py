@@ -2926,11 +2926,14 @@ def search_query_aggs():
     }
 
 
-def print_and_get_secure_error_md5(err):
-    error_string = f"{repr(err)} ///// {traceback.format_exc()}"
+def print_and_get_secure_error_md5_str(error_string):
     error_md5 = hashlib.md5(error_string.encode()).hexdigest()
     print(f"Error {error_md5=}:\n{error_string}")
     return error_md5
+
+
+def print_and_get_secure_error_md5(err):
+    return print_and_get_secure_error_md5_str(f"{repr(err)} ///// {traceback.format_exc()}")
 
 
 # This often leads to garbled text! Make sure to only add this secondarily.

@@ -8,7 +8,6 @@ import pymysql
 import hashlib
 import hmac
 import httpx
-import traceback
 import curlify2
 import babel.numbers as babel_numbers
 import io
@@ -1418,21 +1417,36 @@ def account_buy_membership():
                     },
                 )
                 donation_json["payment2_request"] = response.json()
-            except httpx.HTTPError:
-                return orjson.dumps({"error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact")})
+            except httpx.HTTPError as err:
+                return orjson.dumps(
+                    {"error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact") + " Error code: " + allthethings.utils.print_and_get_secure_error_md5(err)}
+                )
             except Exception as err:
-                print(f"Warning: unknown error in payment2 http request: {repr(err)} /// {traceback.format_exc()}")
-                return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
+                return orjson.dumps(
+                    {"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact") + " Error code: " + allthethings.utils.print_and_get_secure_error_md5(err)}
+                )
 
             if "code" in donation_json["payment2_request"]:
                 if donation_json["payment2_request"]["code"] == "AMOUNT_MINIMAL_ERROR":
                     return orjson.dumps({"error": gettext("dyn.buy_membership.error.minimum")})
                 elif donation_json["payment2_request"]["code"] == "INTERNAL_ERROR":
-                    print(f"Warning: internal error in payment2_request: {donation_json['payment2_request']=}")
-                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.wait", email="https://annas-archive.gl/contact")})
+                    return orjson.dumps(
+                        {
+                            "error": gettext("dyn.buy_membership.error.wait", email="https://annas-archive.gl/contact")
+                            + " Error code: "
+                            + allthethings.utils.print_and_get_secure_error_md5_str(f"internal error in payment2_request: {donation_json['payment2_request']=}")
+                        }
+                    )
                 else:
-                    print(f"Warning: unknown error in payment2 with code missing: {donation_json['payment2_request']} /// {curlify2.to_curl(response.request)}")
-                    return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
+                    return orjson.dumps(
+                        {
+                            "error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")
+                            + " Error code: "
+                            + allthethings.utils.print_and_get_secure_error_md5_str(
+                                f"unknown error in payment2 with code missing: {donation_json['payment2_request']} /// {curlify2.to_curl(response.request)}"
+                            )
+                        }
+                    )
 
         # existing_unpaid_donations_counts = mariapersist_session.connection().execute(select(func.count(MariapersistDonations.donation_id)).where((MariapersistDonations.account_id == account_id) & ((MariapersistDonations.processing_status == 0) | (MariapersistDonations.processing_status == 4))).limit(1)).scalar()
         # if existing_unpaid_donations_counts > 0:

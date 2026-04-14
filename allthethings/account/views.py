@@ -612,3 +612,44 @@ def recover_secret_key_post():
         else:
             error = True
         return render_template("account/recover_secret_key.html", header_active="account/recover-secret-key", secret_key=secret_key, error=error)
+
+
+@account.get("/account/delete")
+@account.get("/account/delete/")
+@allthethings.utils.no_cache()
+def delete_account_get():
+    if not allthethings.utils.check_is_signed_in(request.cookies, mariapersist_engine):
+        return "", 404
+    return render_template("account/delete.html", header_active="account")
+
+
+@account.post("/account/delete")
+@account.post("/account/delete/")
+@allthethings.utils.no_cache()
+def delete_account_post():
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
+        submitted_secret_key = request.form.get("secretkey", "").strip()
+        if allthethings.utils.secret_key_from_account_id(account_id) != submitted_secret_key or allthethings.utils.account_id_from_secret_key(submitted_secret_key) != account_id:
+            print(
+                f"{request.form=} {allthethings.utils.secret_key_from_account_id(account_id)=}!= {submitted_secret_key=} or {allthethings.utils.account_id_from_secret_key(submitted_secret_key)=} != {account_id=}"
+            )
+            # TODO:TRANSLATE
+            return "Invalid secret key", 401
+
+        cursor.execute(
+            "UPDATE mariapersist_accounts SET status=1 WHERE account_id = %(account_id)s LIMIT 1",
+            {"account_id": account_id},
+        )
+        resp = make_response(render_template("account/deleted.html", header_active="account"))
+        resp.set_cookie(
+            key=allthethings.utils.ACCOUNT_COOKIE_NAME,
+            httponly=True,
+            secure=g.secure_domain,
+            domain=g.base_domain,
+        )
+        return resp

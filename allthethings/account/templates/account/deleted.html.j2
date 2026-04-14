@@ -1,0 +1,9 @@
+{% extends "layouts/index.html" %}
+
+{% block title %}{{ gettext('page.deleted.title') }}{% endblock %}
+
+{% block body %}
+<h2 class="mt-4 mb-4 text-3xl font-bold" t-msgid="page.deleted.title">Account has been deleted</h2>
+
+<script>window.globalUpdateAaLoggedIn(0);</script>
+{% endblock %}

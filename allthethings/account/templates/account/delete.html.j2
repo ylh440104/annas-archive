@@ -1,0 +1,23 @@
+{% extends "layouts/index.html" %}
+
+{% block title %}{{ gettext('page.delete.title') }}{% endblock %}
+
+{% block body %}
+<h2 class="mt-4 mb-4 text-3xl font-bold" t-msgid="page.delete.title">Delete account</h2>
+
+<p class="mb-4" t-msgid="page.delete.label1">
+    To delete your account, confirm by entering your secret key here:
+</p>
+
+<form method="POST" action="/account/delete">
+    <fieldset class="mb-4">
+        <input type="text" name="secretkey" class="p-1 border border-gray-400 rounded w-full max-w-lg font-mono text-sm bg-black/6.7" autocomplete="off">
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <button type="submit" class="button bg-red-600 hover:bg-red-500 aria-selected:bg-[#09008e] px-4 py-1 rounded-md text-white mb-1" t-msgid="page.delete.button">
+            Permanently delete account
+        </button>
+    </fieldset>
+</form>
+{% endblock %}

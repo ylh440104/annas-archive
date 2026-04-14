@@ -46,7 +46,7 @@
       <li class="list-disc"><a href="/account/donations">{{ gettext('layout.index.header.nav.my_donations') }}</a></li>
     </ul>
 
-    <form autocomplete="on" onsubmit="window.submitForm(event, '/dyn/account/logout/', (jsonResponse) => { window.globalUpdateAaLoggedIn(jsonResponse.aa_logged_in); })" class="mb-8">
+    <form autocomplete="on" onsubmit="window.submitForm(event, '/dyn/account/logout/', (jsonResponse) => { window.globalUpdateAaLoggedIn(jsonResponse.aa_logged_in); })" class="mb-4">
       <fieldset class="mb-4">
         <button type="submit" class="mr-2 bg-[#777] hover:bg-[#999] text-white font-bold py-1 px-3 rounded shadow">{{ gettext('page.account.logged_in.logout.button') }}</button>
         <span class="js-spinner invisible mb-[-3px] text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
@@ -54,6 +54,9 @@
       <div class="hidden js-success">{{ gettext('page.account.logged_in.logout.success') }}</div>
       <div class="hidden js-failure">{{ gettext('page.account.logged_in.logout.failure') }}</div>
     </form>
+
+    <!-- TODO:TRANSLATE -->
+    <div class="text-xs"><a href="/account/delete">Delete account</a></div>
   {% else %}
     <h2 class="mt-4 mb-4 text-3xl font-bold">{{ gettext('page.account.logged_out.title') }}</h2>
 

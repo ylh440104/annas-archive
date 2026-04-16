@@ -3540,12 +3540,14 @@ def get_torrents_header_summary(mariapersist_engine):
 # These are marked as not seeding because an issue with the torrent but are actually seeding.
 # Keep in sync.
 TORRENT_PATHS_PARTIALLY_BROKEN = [
+    "torrents/external/libgen_li_non_fic/r_3447000_minus_libgen.is,zlib.torrent",
     "torrents/external/libgen_li_fic/f_2869000.torrent",
     "torrents/external/libgen_li_fic/f_2896000.torrent",
     "torrents/external/libgen_li_fic/f_2945000.torrent",
     "torrents/external/libgen_li_fic/f_2966000.torrent",
     "torrents/external/libgen_li_fic/f_3412000.torrent",
     "torrents/external/libgen_li_fic/f_3453000.torrent",
+    "torrents/external/libgen_li_fic/f_7692000.torrent",
     "torrents/external/libgen_li_comics/c_1137000.torrent",
     "torrents/external/libgen_li_comics/c_2086000.torrent",
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__duxiu_files__20240613T212153Z--20240613T212154Z.torrent",

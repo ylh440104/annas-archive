@@ -1434,7 +1434,7 @@ def account_buy_membership():
                         {
                             "error": gettext("dyn.buy_membership.error.wait", email="https://annas-archive.gl/contact")
                             + " Error code: "
-                            + allthethings.utils.print_and_get_secure_error_md5_str(f"internal error in payment2_request: {donation_json['payment2_request']=}")
+                            + allthethings.utils.print_and_get_secure_error_md5_str(f"payment2_request: {donation_json['payment2_request']=}")
                         }
                     )
                 else:

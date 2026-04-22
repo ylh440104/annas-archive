@@ -1443,6 +1443,10 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
 def view_page() -> ResponseReturnValue:
     url_input = request.args.get("url", "").strip()
     if url_input:
+        parsed_url = urllib.parse.urlparse(url_input)
+        if parsed_url.scheme not in ["", "http", "https"] or (parsed_url.scheme == "" and parsed_url.netloc != ""):
+            return ("Unsupported viewer URL scheme", 400)
+
         with Session(mariapersist_engine) as mariapersist_session:
             cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
             account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)

@@ -113,6 +113,10 @@ def search(
     search_index_short: str = "",
 ) -> SearchDict | tuple[str, int]:
     search_page_timer = time.perf_counter()
+    
+    results_from = max(0, results_from)
+    max_results = max(1, max_results)
+
     had_es_timeout = False
     had_primary_es_timeout = False
     fatal_es_timeout = None
@@ -513,7 +517,7 @@ def search_page() -> ResponseReturnValue:
         page_value = int(page_value_str)
     except Exception:
         pass
-    page_value = min(MAX_PAGES, page_value)
+    page_value = max(1, min(MAX_PAGES, page_value))
 
     sort_value = request.args.get("sort", "").strip()
     display_value = request.args.get("display", "").strip()

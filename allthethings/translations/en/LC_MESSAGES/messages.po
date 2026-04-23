@@ -4417,6 +4417,9 @@ msgstr "search"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "From <a {a_href}>aaaaarg.fail</a>. Appears to be fairly complete. From our volunteer <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr "Scrape of <a {a_academia}>Academia.edu</a>. Split out into its own <a {a_torrents}>torrents page</a> because of its size."
+
 msgid "page.datasets.upload.source.acm"
 msgstr "From an <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. Has fairly high overlap with existing papers collections, but very few MD5 matches, so we decided to keep it completely."
 
@@ -4489,6 +4492,9 @@ msgstr "Scrape of <a {a_href}>docer.pl</a>, a polish file sharing website focuse
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, directly from DuXiu, collected by volunteer <q>w</q>. Only recent DuXiu books are available directly through ebooks, so most of these must be recent."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr "Included in the <a {a_duxiu_torrents}>Duxiu torrents page</a>."
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Remaining DuXiu files from volunteer <q>m</q>, which weren’t in the DuXiu proprietary PDG format (the main <a {a_href}>DuXiu dataset</a>). Collected from many original sources, unfortunately without preserving those sources in the filepath."
 
@@ -4527,11 +4533,20 @@ msgstr "Small collection of <q>multipart</q> files from the Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP) files by volunteer <q>ya</q>. These are mostly public domain, but laws around that are tricky around the world, and the collection <a {imslpforums}>can’t normally be mirrored in bulk</a>. <strong>2025-10:</strong> we discovered that due to a scraping error, over 100k files are missing. We are looking to correct this."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr "Scrape from an open S3 bucket for the iPublishCentral application. Note that there is a typo in “upload_files_ipublishcenteral” AAC IDs. Non-book data has been archived in ipublishcenteral-non-books-2026-04-03.tar.zst."
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Collection scraped from a Japanese Manga publisher by volunteer <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr "Various books from volunteer “jnkrjdw”."
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Selected judicial archives of Longquan</a>, provided by volunteer <q>c</q>. Some metadata is available in <a {a_meta}>index for Longquan archives.xls</a>, and more information in <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr "Various magazine collections sourced by Anna’s Archive. Split out into its own <a {a_torrents}>torrents page</a> because of its size."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape of <a {a_href}>magzdb.org</a>, an ally of Library Genesis (it’s linked on the libgen.rs homepage) but who didn’t want to provide their files directly. Obtained by volunteer <q>p</q> in late 2023."
@@ -4554,6 +4569,9 @@ msgstr "Ebooks from AvaxHome, a Russian file sharing website."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archive of newspapers and magazines. Corresponds to <q>newsarch_magz</q> metadata in <a {a1}><q>Other metadata scrapes</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr "Nexus/STC files (deduplicated against scihub). Split out into its own <a {a_torrents}>torrents page</a> because of its size."
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape of the <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4575,6 +4593,9 @@ msgstr "Turkish books. The PDF title contains the book’s ABNT. Volunteer <q>ia
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Scrape of a shadow library <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, by volunteer “woz9ts”. It looks like it comes from these official sites <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. We combined metadata from <a {a_href4}>台湾特藏预览.zip</a> and <a {a_href5}>【新】台湾特藏目录.xlsx</a>. We <a {a_href6}>converted files to PDFs</a> but also kept the <a {a_href7}>original .zip files</a> (since some didn’t convert properly). Corresponds to <q>twlibrary</q> metadata in <a {a1}><q>Other metadata scrapes</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr "Scrape of <a {a_wiki}>Wikimedia Commons Library back up project</a>. Largely public domain, but extensive and precarious enough that we thought it warranted additional preservation. Split out into its own <a {a_torrents}>torrents page</a> because of its size."
+
 msgid "page.datasets.upload.source.wll2"
 msgstr "Yet another <q>complete library of the world</q>. The original library also contains videos and music, and has been preserved in its entirety in a <a {a_href1}>torrent</a>, as a historical curiosity."
 
@@ -4583,6 +4604,9 @@ msgstr "Sub-sub-collections (represented as directories) from volunteer <q>woz9t
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Remaining DuXiu files from volunteer <q>woz9ts</q>, which weren’t in the DuXiu proprietary PDG format (still to be converted to PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr "Various books from volunteer “yjbxcla”."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents by Anna’s Archive"

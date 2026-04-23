@@ -39,6 +39,8 @@
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Raw metadata and source code for the DuXiu project, and other Chinese projects from 2023-2025. Should all be integrated into other metadata files already, but we’re preserving this in case we missed something.</td>
 </tr>{% endif %}{% if 'arabic_misc_files_2026_01.tar.zst' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
   <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Non-text files belonging to the <a href="/datasets/upload#arabic">arabic upload</a> collection, preserving just in case.</td>
+</tr>{% endif %}{% if 'ipublishcenteral-non-books-2026-04-03.tar.zst' in small_file.file_path %}<tr class="{% if small_file.obsolete %}line-through{% endif %}">
+  <td class="p-0"></td><td colspan="5" class="p-0 text-xs">Non-text files belonging to the <a href="/datasets/upload#ipublishcentral">iPublishCentral upload</a> collection, preserving just in case.</td>
 </tr>{% endif %}
 {%- endmacro %}
 
@@ -236,6 +238,8 @@
                 <div class="mb-1 text-sm">Fiction book collection from Libgen.rs. <a href="/torrents/libgen_rs_fic">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/lgrs">dataset</a><span class="text-xs text-gray-500"> / </span><a href="https://libgen.is/fiction/repository_torrent/">original</a></div>
               {% elif group == 'libgen_li_fic' %}
                 <div class="mb-1 text-sm">Fiction book collection from Libgen.li, from the point of divergence from Libgen.rs. <a href="/torrents/libgen_li_fic">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/lgli">dataset</a><span class="text-xs text-gray-500"> / </span><a href="https://libgen.li/torrents/fiction/">original</a></div>
+              {% elif group == 'libgen_li_non_fic' %}
+                <div class="mb-1 text-sm">Non-fiction book collection from Libgen.li, from the point of divergence from Libgen.rs. <a href="/torrents/libgen_li_non_fic">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/lgli">dataset</a><span class="text-xs text-gray-500"> / </span><a href="https://libgen.li/torrents/libgen/">original</a></div>
               {% elif group == 'libgen_li_comics' %}
                 <div class="mb-1 text-sm">Comics collection from Libgen.li. Note that some ranges are omitted since they only contain deleted or repacked files. <a href="/torrents/libgen_li_comics">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/lgli">dataset</a><span class="text-xs text-gray-500"> / </span><a href="https://libgen.li/torrents/comics/">original</a></div>
               {% elif group == 'libgen_li_magazines' %}
@@ -247,7 +251,7 @@
               {% elif group == 'scihub' %}
                 <div class="mb-1 text-sm">Sci-Hub / Libgen.rs / Libgen.li “scimag” collection of academic papers. Currently not directly seeded by Anna’s Archive, but we keep a backup in extracted form. Note that the “smarch” torrents are <a href="https://www.reddit.com/r/libgen/comments/15qa5i0/what_are_smarch_files/">deprecated</a> and therefore not included in our list. *file count is hidden because of big .zip files. <a href="/torrents/scihub">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/scihub">dataset</a><span class="text-xs text-gray-500"> / </span><a href="https://libgen.is/scimag/repository_torrent/">original</a></div>
               {% elif group == 'duxiu' %}
-                <div class="mb-1 text-sm">DuXiu and related. <a href="/torrents/duxiu">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/duxiu">dataset</a><span class="text-xs text-gray-500"> / </span><a href="/blog/duxiu-exclusive.html">blog</a></div>
+                <div class="mb-1 text-sm">DuXiu and related. Some of these torrents are part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/duxiu">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/duxiu">dataset</a><span class="text-xs text-gray-500"> / </span><a href="/blog/duxiu-exclusive.html">blog</a></div>
               {% elif group == 'upload' %}
                 <div class="mb-1 text-sm">Sets of files that were uploaded to Anna’s Archive by volunteers, which are too small to warrant their own datasets page, but together make for a formidable collection. <a href="/torrents/upload">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
               {% elif group == 'aa_derived_mirror_metadata' %}
@@ -255,13 +259,19 @@
               {% elif group == 'magzdb' %}
                 <div class="mb-1 text-sm">MagzDB metadata (content files are in the <a href="/torrents#upload">upload</a> collection). <a href="/torrents/magzdb">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/magzdb">dataset</a></div>
               {% elif group == 'nexusstc' %}
-                <div class="mb-1 text-sm">Nexus/STC metadata. <a href="/torrents/nexusstc">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/nexusstc">dataset</a></div>
+                <div class="mb-1 text-sm">Nexus/STC metadata and files (deduplicated against scihub). Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/nexusstc">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/nexusstc">dataset</a></div>
               {% elif group == 'hathitrust' %}
                 <div class="mb-1 text-sm">Raw files from the <a href="https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/research-datasets/#available-research-datasets" rel="noopener noreferrer nofollow" target="_blank">“ht_text_pd” public domain dataset from HathiTrust</a>, and ~7% of the <a href="https://github.com/hathitrust/datasets?tab=readme-ov-file#superset-ht_text" rel="noopener noreferrer nofollow" target="_blank">“ht_text” private dataset</a>. We will award a <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/276">$30k bounty</a> if you can get the full collection. <a href="/torrents/hathitrust">full list</a> / </span><a href="/datasets/hathi">dataset</a></div>
               {% elif group == 'gbooks' %}
                 <div class="mb-1 text-sm">Metadata scraped from Google Books. Metadata is good to have, but the real goal is to get their actual scans. We will award a <a href="https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/issues/234">$200k bounty</a> if you can get the full collection. <a href="/torrents/gbooks">full list</a> / </span><a href="/datasets/gbooks">dataset</a></div>
               {% elif group == 'spotify' %}
                 <div class="mb-1 text-sm">Unavailable until further notice.</div>
+              {% elif group == 'aa_magazines' %}
+                <div class="mb-1 text-sm">Various magazine collections sourced by Anna’s Archive. Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/aa_magazines">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
+              {% elif group == 'academia_edu' %}
+                <div class="mb-1 text-sm">Scrape of <a href="https://academia.edu">Academia.edu</a>. Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/academia_edu">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
+              {% elif group == 'wikilib' %}
+                <div class="mb-1 text-sm">Scrape of <a href="https://commons.wikimedia.org/wiki/Commons:Library_back_up_project">Wikimedia Commons Library back up project</a>. Largely public domain, but extensive and precarious enough that we thought it warranted additional preservation. Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/wikilib">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
               {% endif %}
             </td></tr>
 

@@ -59,6 +59,12 @@
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.aaaaarg', a_href=({"href": "http://aaaaarg.fail", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="academia_edu">academia_edu</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/academia_edu/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/academia_edu">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.academia_edu', a_academia=({"href": "https://academia.edu", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_torrents=({"href": "/torrents/academia_edu"} | xmlattr)) }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="acm">acm</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/acm/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/acm">{{ gettext('page.datasets.upload.action.search') }}</a></td>
@@ -200,19 +206,28 @@
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="duxiu_epub">duxiu_epub</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/duxiu_epub/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/duxiu_epub">{{ gettext('page.datasets.upload.action.search') }}</a></td>
-          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.duxiu_epub') }}</td>
+          <td class="px-6 py-4">
+            <span>{{ gettext('page.datasets.upload.source.duxiu_epub') }}</span> <span>{{ gettext('page.datasets.upload.source.duxiu_torrents', a_duxiu_torrents=({"href": "/torrents/duxiu"} | xmlattr)) }}</span>
+          </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="duxiu_main">duxiu_main</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/duxiu_main/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/duxiu_main">{{ gettext('page.datasets.upload.action.search') }}</a></td>
-          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.duxiu_main', a_href=({"href": "/datasets/duxiu", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</td>
+          <td class="px-6 py-4">
+            <span>{{ gettext('page.datasets.upload.source.duxiu_main', a_href=({"href": "/datasets/duxiu", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</span> <span>{{ gettext('page.datasets.upload.source.duxiu_torrents', a_duxiu_torrents=({"href":"/torrents/duxiu"} | xmlattr)) }}</span>
+          </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="duxiu_main2">duxiu_main2</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/duxiu_main2/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/duxiu_main2">{{ gettext('page.datasets.upload.action.search') }}</a></td>
-          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.duxiu_main2', a_href1=({"href": "/datasets/other_metadata"} | xmlattr), a_href2=({"href": "https://www.guoxuedashi.net/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href3=({"href": "https://www.guoxuedashi.com/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href4=({"href": "https://www.buyutu.com/d/899c234006790895.html", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href5=({"href": "https://blog.ittutorial.top/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88-Guoxuedashi-v3.3-%E7%AE%80%E4%BD%93-%5BWindows%5D/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href6=({"href": "https://baike.baidu.com/item/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88/22038976", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</td>
+          <td class="px-6 py-4">
+            <!-- NOTE: deliberate incorrect indentation below, to prevent the translation from changing -->
+            <div>{{ gettext('page.datasets.upload.source.duxiu_main2', a_href1=({"href": "/datasets/other_metadata"} | xmlattr), a_href2=({"href": "https://www.guoxuedashi.net/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href3=({"href": "https://www.guoxuedashi.com/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href4=({"href": "https://www.buyutu.com/d/899c234006790895.html", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href5=({"href": "https://blog.ittutorial.top/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88-Guoxuedashi-v3.3-%E7%AE%80%E4%BD%93-%5BWindows%5D/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href6=({"href": "https://baike.baidu.com/item/%E5%9B%BD%E5%AD%A6%E5%A4%A7%E5%B8%88/22038976", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</div>
+             
+            <div>{{ gettext('page.datasets.upload.source.duxiu_torrents', a_duxiu_torrents=({"href":"/torrents/duxiu"} | xmlattr)) }}</div>
+          </td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="elsevier">elsevier</th>
@@ -269,16 +284,34 @@
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.imslp', imslpforums=({"href": "https://www.imslpforums.org/viewtopic.php?f=30&t=8141&p=47309", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr)) }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="ipublishcentral">ipublishcentral</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/ipublishcentral/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/ipublishcentral">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.ipublishcentral') }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="japanese_manga">japanese_manga</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/japanese_manga/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/japanese_manga">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.japanese_manga') }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="jnkrjdw">jnkrjdw</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/jnkrjdw/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/jnkrjdw">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.jnkrjdw') }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="longquan_archives">longquan_archives</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/longquan_archives/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/longquan_archives">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.longquan_archives', a_href=({"href": "http://www.xinhuanet.com/english/2019-11/15/c_138557853.htm", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_meta=({"href": "/md5/0483e450a6ddabb34a6c4044cc0eee70"} | xmlattr), a_info=({"href": "/md5/5ec76e491b62dca1d0191b7be5150d52"} | xmlattr)) }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="magazines">magazines</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/magazines/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/magazines">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.magazines', a_torrents=({"href": "/torrents/aa_magazines"} | xmlattr)) }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="magzdb">magzdb</th>
@@ -318,6 +351,12 @@
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/newsarch_magz/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/newsarch_magz">{{ gettext('page.datasets.upload.action.search') }}</a></td>
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.newsarch_magz', a1=({"href": "/datasets/other_metadata"} | xmlattr)) }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="nexus_stc_2026_03">nexus_stc_2026_03</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/nexus_stc_2026_03/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/nexus_stc_2026_03">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.nexus_stc_2026_03', a_torrents=({"href": "/torrents/nexusstc"} | xmlattr)) }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="pdcnet_org">pdcnet_org</th>
@@ -362,6 +401,12 @@
           <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.twlibrary2', a_href1=({"href": "https://www.shuge.org/meet/topic/123832/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href2=({"href": "https://rbook.ncl.edu.tw/NCLSearch/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href3=({"href": "https://catalog.digitalarchives.tw/Organization/Organization.jsp", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href4=({"href": "/md5/fe21c9a4c60f0fb8ae156ec9be120fc6"} | xmlattr), a_href5=({"href": "https://www.shuge.org/meet/topic/176924/", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_href6=({"href": "/member_codes?prefix_b64=ZmlsZXBhdGg6ZHV4aXUvZy9kYXRhL2R1eGl1X2FuZF9yZWxhdGVkL3R3bGlicmFyeS8="} | xmlattr), a_href7=({"href": "/member_codes?prefix_b64=ZmlsZXBhdGg6dXBsb2FkL3R3bGlicmFyeS8="} | xmlattr), a1=({"href": "/datasets/other_metadata"} | xmlattr)) }}</td>
         </tr>
         <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="wikilib_2025_01">wikilib_2025_01</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/wikilib_2025_01/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/wikilib_2025_01">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.wikilib_2025_01', a_wiki=({"href": "https://commons.wikimedia.org/wiki/Commons:Library_back_up_project", "rel": "noopener noreferrer nofollow", "target": "_blank"} | xmlattr), a_torrents=({"href": "/torrents/wikilib"} | xmlattr)) }}</td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="wll">wll</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/wll/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/wll">{{ gettext('page.datasets.upload.action.search') }}</a></td>
@@ -377,7 +422,15 @@
           <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="woz9ts_duxiu">woz9ts_duxiu</th>
           <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/woz9ts_duxiu/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
           <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/woz9ts_duxiu">{{ gettext('page.datasets.upload.action.search') }}</a></td>
-          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.woz9ts_duxiu') }}</td>
+          <td class="px-6 py-4">
+            <span>{{ gettext('page.datasets.upload.source.woz9ts_duxiu') }}</span> <span>{{ gettext('page.datasets.upload.source.duxiu_torrents', a_duxiu_torrents=({"href":"/torrents/duxiu"} | xmlattr)) }}</span>
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-black/5">
+          <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap" id="yjbxcla">yjbxcla</th>
+          <td class="px-6 py-4"><a href="/member_codes?prefix=filepath:upload/yjbxcla/">{{ gettext('page.datasets.upload.action.browse') }}</a></td>
+          <td class="px-6 py-4"><a href="/search?termtype_1=original_filename&amp;termval_1=upload/yjbxcla">{{ gettext('page.datasets.upload.action.search') }}</a></td>
+          <td class="px-6 py-4">{{ gettext('page.datasets.upload.source.yjbxcla') }}</td>
         </tr>
       </tbody>
     </table>

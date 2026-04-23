@@ -199,12 +199,13 @@ def extensions(app):
 
     @app.before_request
     def before_req():
+        g.known_mirror_mode = False
+        
         try:
             request.args.get("test")
         except Exception:
             return "", 500
 
-        g.known_mirror_mode = False
         # if request.headers.get("x-known-mirror-key") in KNOWN_MIRROR_KEYS:
         #     g.known_mirror_mode = True
         # else:

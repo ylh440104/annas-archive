@@ -1652,22 +1652,22 @@ def payment3_notify():
     return "SUCCESS"
 
 
-@dyn.post("/dyn/hoodpay_notify/")
-@allthethings.utils.no_cache()
-def hoodpay_notify():
-    donation_id = request.json["forPaymentEvents"]["metadata"]["donation_id"]
-    with mariapersist_engine.connect() as connection:
-        cursor = allthethings.utils.get_cursor_ping_conn(connection)
+# @dyn.post("/dyn/hoodpay_notify/")
+# @allthethings.utils.no_cache()
+# def hoodpay_notify():
+#     donation_id = request.json["forPaymentEvents"]["metadata"]["donation_id"]
+#     with mariapersist_engine.connect() as connection:
+#         cursor = allthethings.utils.get_cursor_ping_conn(connection)
 
-        cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id = %(donation_id)s LIMIT 1")
-        donation = cursor.fetchone()
-        if donation is None:
-            return allthethings.utils.sign_in_first_message(), 403
-        donation_json = orjson.loads(donation["json"])
-        hoodpay_status, hoodpay_request_success = allthethings.utils.hoodpay_check(cursor, donation_json["hoodpay_request"]["data"]["id"], donation_id)
-        if not hoodpay_request_success:
-            return "Error happened", 404
-    return ""
+#         cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id = %(donation_id)s LIMIT 1")
+#         donation = cursor.fetchone()
+#         if donation is None:
+#             return allthethings.utils.sign_in_first_message(), 403
+#         donation_json = orjson.loads(donation["json"])
+#         hoodpay_status, hoodpay_request_success = allthethings.utils.hoodpay_check(cursor, donation_json["hoodpay_request"]["data"]["id"], donation_id)
+#         if not hoodpay_request_success:
+#             return "Error happened", 404
+#     return ""
 
 
 # @dyn.post("/dyn/hoodpay_notify/<string:donation_id>")

@@ -26,6 +26,7 @@ CREATE TABLE mariapersist_accounts (
     INDEX (`created`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 ALTER TABLE mariapersist_accounts ADD COLUMN `status` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=deleted
+ALTER TABLE mariapersist_accounts ADD COLUMN `skip_memberships_limit` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=no limit to number of memberships
 
 ALTER TABLE mariapersist_accounts MODIFY `status` TINYINT NOT NULL DEFAULT 0;
 

@@ -1196,7 +1196,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
     cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
     cursor.execute(
-        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND mariapersist_accounts.status = 0",
+        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads, mariapersist_accounts.skip_memberships_limit AS skip_memberships_limit FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND mariapersist_accounts.status = 0",
         {"account_id": account_id},
     )
     memberships = cursor.fetchall()
@@ -1205,9 +1205,12 @@ def get_account_fast_download_info(mariapersist_session, account_id):
 
     downloads_per_day = 0
     bonus_downloads = 0
+    skip_memberships_limit = False
     for membership in memberships:
         downloads_per_day += MEMBERSHIP_DOWNLOADS_PER_DAY[membership["membership_tier"]]
         bonus_downloads += membership["bonus_downloads"]
+        if membership["skip_memberships_limit"] == 1:
+            skip_memberships_limit = True
 
     if bonus_downloads > MEMBERSHIP_MAX_BONUS_DOWNLOADS:
         bonus_downloads = MEMBERSHIP_MAX_BONUS_DOWNLOADS
@@ -1237,6 +1240,8 @@ def get_account_fast_download_info(mariapersist_session, account_id):
         "downloads_per_day": downloads_per_day,
         "telegram_url": MEMBERSHIP_TELEGRAM_URL[max_tier],
         "downloads_done_today": downloads_done_today,
+        # Warning: this only turns True when a user has at least one membership:
+        "skip_memberships_limit": skip_memberships_limit,
     }
 
 

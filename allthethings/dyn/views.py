@@ -1264,7 +1264,7 @@ def account_buy_membership():
             return allthethings.utils.sign_in_first_message(), 403
 
         fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
-        if (fast_download_info is not None) and (fast_download_info["downloads_per_day"] >= 5000):
+        if (fast_download_info is not None) and (fast_download_info["downloads_per_day"] >= 5000) and (not fast_download_info["skip_memberships_limit"]):
             return orjson.dumps({"error": "Too many existing memberships. Please contact us for Expert Access."})
 
         donation_id = shortuuid.uuid()

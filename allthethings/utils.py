@@ -3543,7 +3543,6 @@ def get_torrents_header_summary(mariapersist_engine):
 # These are marked as not seeding because an issue with the torrent but are actually seeding.
 # Keep in sync.
 TORRENT_PATHS_PARTIALLY_BROKEN = [
-    "torrents/external/libgen_li_non_fic/r_3447000_minus_libgen.is,zlib.torrent",
     "torrents/external/libgen_li_fic/f_2869000.torrent",
     "torrents/external/libgen_li_fic/f_2896000.torrent",
     "torrents/external/libgen_li_fic/f_2945000.torrent",
@@ -3556,10 +3555,8 @@ TORRENT_PATHS_PARTIALLY_BROKEN = [
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__duxiu_files__20240613T212153Z--20240613T212154Z.torrent",
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234348Z--20240823T234349Z.torrent",
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234438Z--20240823T234439Z.torrent",
-    "torrents/external/libgen_li_magazines/m_1727000.torrent",
-    "torrents/external/scihub/sm_90400000-90499999.torrent",
+    "torrents/external/scihub/sm_90400000-90499999_fix.torrent",
 ]
-
 
 def torrent_group_data_from_file_path(file_path):
     group = file_path.split("/")[2]

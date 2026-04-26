@@ -200,7 +200,7 @@ def extensions(app):
     @app.before_request
     def before_req():
         g.known_mirror_mode = False
-        
+
         try:
             request.args.get("test")
         except Exception:

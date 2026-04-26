@@ -113,7 +113,7 @@ def search(
     search_index_short: str = "",
 ) -> SearchDict | tuple[str, int]:
     search_page_timer = time.perf_counter()
-    
+
     results_from = max(0, results_from)
     max_results = max(1, max_results)
 

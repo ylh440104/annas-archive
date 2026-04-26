@@ -3563,6 +3563,7 @@ TORRENT_PATHS_PARTIALLY_BROKEN = [
     "torrents/external/scihub/sm_90400000-90499999_fix.torrent",
 ]
 
+
 def torrent_group_data_from_file_path(file_path):
     group = file_path.split("/")[2]
     aac_meta_group = None

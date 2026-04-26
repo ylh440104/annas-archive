@@ -2932,8 +2932,11 @@ def print_and_get_secure_error_md5_str(error_string):
     return error_md5
 
 
-def print_and_get_secure_error_md5(err):
-    return print_and_get_secure_error_md5_str(f"{repr(err)} ///// {traceback.format_exc()}")
+def print_and_get_secure_error_md5(err, omit_traceback=False):
+    error_string = repr(err)
+    if not omit_traceback:
+        error_string += f" ///// {traceback.format_exc()}"
+    return print_and_get_secure_error_md5_str(error_string)
 
 
 # This often leads to garbled text! Make sure to only add this secondarily.

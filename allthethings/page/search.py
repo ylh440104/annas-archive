@@ -265,7 +265,7 @@ def search(
                     raise Exception(f"One of the msearch responses ({num=}) had an error: {response['error']=}")
             break
         except Exception as err:
-            error_md5 = allthethings.utils.print_and_get_secure_error_md5(err)
+            error_md5 = allthethings.utils.print_and_get_secure_error_md5(err, omit_traceback="Connection timed out" in str(err))
             print(f"Warning: another attempt during primary ES search {attempt=} {search_input=} {error_md5=}")
             if attempt >= 2:
                 had_es_timeout = True

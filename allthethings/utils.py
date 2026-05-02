@@ -639,11 +639,15 @@ def strip_jwt_prefix(jwt_payload):
 
 
 def secret_key_from_account_id(account_id):
+    if len(account_id) < 7:
+        raise Exception("Invalid account_id")
     hashkey = base58.b58encode(hashlib.md5(f"{SECRET_KEY}{account_id}".encode("utf-8")).digest()).decode("utf-8")
     return f"{account_id}{hashkey}"
 
 
 def account_id_from_secret_key(secret_key):
+    if len(secret_key) < 20:
+        return None
     account_id = secret_key[0:7]
     correct_secret_key = secret_key_from_account_id(account_id)
     if secret_key != correct_secret_key:
@@ -1196,7 +1200,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
     cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
     cursor.execute(
-        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads, mariapersist_accounts.skip_memberships_limit AS skip_memberships_limit FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND mariapersist_accounts.status = 0",
+        "SELECT mariapersist_memberships.membership_tier AS membership_tier, mariapersist_memberships.bonus_downloads AS bonus_downloads, mariapersist_accounts.skip_memberships_limit AS skip_memberships_limit FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = %(account_id)s AND mariapersist_memberships.membership_expiration >= CURDATE() AND (mariapersist_memberships.membership_start <= CURDATE() OR mariapersist_memberships.membership_start IS NULL) AND mariapersist_accounts.status = 0",
         {"account_id": account_id},
     )
     memberships = cursor.fetchall()

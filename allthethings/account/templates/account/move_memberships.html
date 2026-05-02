@@ -1,0 +1,29 @@
+{% extends "layouts/index.html" %}
+
+{% block title %}{{ gettext('page.move_memberships.title') }}{% endblock %}
+
+{% block body %}
+<h2 class="mt-4 mb-4 text-3xl font-bold">{{ gettext('page.move_memberships.title') }}</h2>
+
+<p class="mb-4">{{ gettext('page.move_memberships.label1') }}</p>
+
+<p class="mb-4">{{ gettext('page.move_memberships.label2') }}</p>
+
+<form method="POST" action="/account/move_memberships">
+    <p class="mb-4">{{ gettext('page.move_memberships.secretkey_from') }}</p>
+
+    <fieldset class="mb-4">
+        <input type="text" name="secretkey_from" class="p-1 border border-gray-400 rounded w-full max-w-lg font-mono text-sm bg-black/6.7" autocomplete="off">
+    </fieldset>
+
+    <p class="mb-4">{{ gettext('page.move_memberships.secretkey_to') }}</p>
+
+    <fieldset class="mb-4">
+        <input type="text" name="secretkey_to" class="p-1 border border-gray-400 rounded w-full max-w-lg font-mono text-sm bg-black/6.7" autocomplete="off">
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <button type="submit" class="button bg-[#0195ff] hover:bg-blue-600 aria-selected:bg-[#09008e] px-4 py-1 rounded-md text-white mb-1">{{ gettext('page.move_memberships.button') }}</button>
+    </fieldset>
+</form>
+{% endblock %}

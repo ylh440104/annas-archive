@@ -1,0 +1,39 @@
+{% extends "layouts/index.html" %}
+
+{% block title %}{{ gettext('page.move_memberships.title') }}{% endblock %}
+
+{% block body %}
+<h2 class="mt-4 mb-4 text-3xl font-bold" t-msgid="page.move_memberships.title">Move all memberships to another account</h2>
+
+<p class="mb-4" t-msgid="page.move_memberships.label1">
+    Move all memberships from one account to another. All memberships will be moved. If the new account already has memberships, all memberships will run concurrently (daily downloads will get summed together).
+</p>
+
+<p class="mb-4" t-msgid="page.move_memberships.label2">
+    To prevent fraud, the moved memberships will start only after 2 days, which will be subtracted from each membership, and is not refundable.
+</p>
+
+<form method="POST" action="/account/move_memberships">
+    <p class="mb-4" t-msgid="page.move_memberships.secretkey_from">
+        Enter the secret key of the account from which you’re moving memberships (which currently has the memberships):
+    </p>
+
+    <fieldset class="mb-4">
+        <input type="text" name="secretkey_from" class="p-1 border border-gray-400 rounded w-full max-w-lg font-mono text-sm bg-black/6.7" autocomplete="off">
+    </fieldset>
+
+    <p class="mb-4" t-msgid="page.move_memberships.secretkey_to">
+        Enter the secret key of the account to which you’re moving memberships (which will get the memberships):
+    </p>
+
+    <fieldset class="mb-4">
+        <input type="text" name="secretkey_to" class="p-1 border border-gray-400 rounded w-full max-w-lg font-mono text-sm bg-black/6.7" autocomplete="off">
+    </fieldset>
+
+    <fieldset class="mb-4">
+        <button type="submit" class="button bg-[#0195ff] hover:bg-blue-600 aria-selected:bg-[#09008e] px-4 py-1 rounded-md text-white mb-1" t-msgid="page.move_memberships.button">
+            Move all memberships
+        </button>
+    </fieldset>
+</form>
+{% endblock %}

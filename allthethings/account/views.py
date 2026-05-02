@@ -40,7 +40,7 @@ def account_index_page():
         account_id = account["account_id"]
 
         cursor.execute(
-            "SELECT membership_tier, membership_expiration, bonus_downloads, mariapersist_memberships.membership_expiration >= CURDATE() AS active FROM mariapersist_memberships WHERE account_id = %(account_id)s",
+            "SELECT mariapersist_memberships.membership_tier, mariapersist_memberships.membership_expiration, mariapersist_memberships.membership_start, mariapersist_memberships.bonus_downloads, (mariapersist_memberships.membership_expiration >= CURDATE() AND (mariapersist_memberships.membership_start <= CURDATE() OR mariapersist_memberships.membership_start IS NULL)) AS active, moved_to_memberships.account_id AS moved_to_account_id FROM mariapersist_memberships LEFT JOIN mariapersist_memberships moved_to_memberships ON (moved_to_memberships.moved_from_membership_id = mariapersist_memberships.membership_id) WHERE mariapersist_memberships.account_id = %(account_id)s",
             {"account_id": account_id},
         )
         memberships = cursor.fetchall()
@@ -652,3 +652,43 @@ def delete_account_post():
             domain=g.base_domain,
         )
         return resp
+
+
+@account.get("/account/move_memberships")
+@account.get("/account/move_memberships/")
+@allthethings.utils.no_cache()
+def move_memberships_account_get():
+    if not allthethings.utils.check_is_signed_in(request.cookies, mariapersist_engine):
+        return "", 404
+    return render_template("account/move_memberships.html", header_active="account")
+
+
+@account.post("/account/move_memberships")
+@account.post("/account/move_memberships/")
+@allthethings.utils.no_cache()
+def move_memberships_account_post():
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
+        if account_id is None:
+            return allthethings.utils.sign_in_first_message(), 403
+
+        account_id_from = allthethings.utils.account_id_from_secret_key(request.form.get("secretkey_from", "").strip())
+        account_id_to = allthethings.utils.account_id_from_secret_key(request.form.get("secretkey_to", "").strip())
+
+        if allthethings.utils.get_active_account_by_id(cursor, account_id_from) is None:
+            return "Invalid first secret key", 401
+        if allthethings.utils.get_active_account_by_id(cursor, account_id_to) is None:
+            return "Invalid second secret key", 401
+
+        # TODO: Small potential for exploit if someone can make the second query error while the first one runs successfully.
+        cursor.execute(
+            "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, moved_from_membership_id, membership_start) SELECT %(account_id_to)s, membership_tier, membership_expiration, membership_id, GREATEST(membership_start, (CURDATE() + INTERVAL 2 DAY)) FROM mariapersist_memberships WHERE account_id = %(account_id_from)s AND membership_expiration >= (CURDATE() + INTERVAL 2 DAY)",
+            {"account_id_from": account_id_from, "account_id_to": account_id_to},
+        )
+        cursor.execute(
+            "UPDATE mariapersist_memberships SET membership_expiration = (CURDATE() - INTERVAL 1 DAY) WHERE account_id = %(account_id_from)s AND membership_expiration >= CURDATE()",
+            {"account_id_from": account_id_from},
+        )
+
+        return render_template("account/moved_memberships.html", header_active="account")

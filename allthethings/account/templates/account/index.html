@@ -24,7 +24,17 @@
     <div class="mb-4">{{ gettext('page.account.logged_in.secret_key_dont_share', secret_key=((('<a href="/account/secret_key">' | safe) + gettext('page.account.logged_in.secret_key_show') + ('</a>' | safe)))) }}</div>
     
     {% for membership in memberships %}
-      <div class="{% if not membership.active %}line-through text-xs{% endif %}">{{ gettext('page.account.logged_in.membership_has_some', a_extend=((' href="/donate?tier=' + membership.membership_tier + '" class="text-sm hidden"') | safe), tier_name=membership.membership_name, until_date=(membership.membership_expiration | dateformat(format='long'))) }}</div>
+      <div class="{% if not membership.active and not membership.membership_start %}line-through text-xs{% endif %} {% if membership.membership_start %}italic{% endif %}">
+        {{ gettext('page.account.logged_in.membership_has_some', a_extend=((' href="/donate?tier=' + membership.membership_tier + '" class="text-sm hidden"') | safe), tier_name=membership.membership_name, until_date=(membership.membership_expiration | dateformat(format='long'))) }}
+        {% if membership.membership_start %}
+          <!-- TODO:TRANSLATE -->
+          (starts on {{ membership.membership_start | dateformat(format='long') }})
+        {% endif %}
+        {% if membership.moved_to_account_id %}
+          <!-- TODO:TRANSLATE -->
+          (moved to account {{ membership.moved_to_account_id }})
+        {% endif %}
+      </div>
     {% endfor %}
     {% if not account_fast_download_info %}
       <div class="mb-4">{{ gettext('page.account.logged_in.membership_none', a_become=(' href="/donate"' | safe)) }}</div>
@@ -56,7 +66,8 @@
     </form>
 
     <!-- TODO:TRANSLATE -->
-    <div class="text-xs"><a href="/account/delete">Delete account</a></div>
+    <div class="text-xs mb-2"><a href="/account/move_memberships">{{ gettext('page.move_memberships.title') }}</a></div>
+    <div class="text-xs"><a href="/account/delete">{{ gettext('page.delete.title') }}</a></div>
   {% else %}
     <h2 class="mt-4 mb-4 text-3xl font-bold">{{ gettext('page.account.logged_out.title') }}</h2>
 

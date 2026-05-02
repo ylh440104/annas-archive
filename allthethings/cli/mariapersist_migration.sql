@@ -265,6 +265,10 @@ CREATE TABLE mariapersist_memberships (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin SELECT account_id, membership_tier, membership_expiration FROM mariapersist_accounts WHERE membership_expiration IS NOT NULL;
 -- ALTER TABLE mariapersist_memberships ADD COLUMN `bonus_downloads` INT NOT NULL DEFAULT 0;
 -- ALTER TABLE mariapersist_memberships DROP INDEX `from_donation_id`, ADD INDEX `from_donation_id` (`from_donation_id`);
+ALTER TABLE mariapersist_memberships ADD COLUMN `moved_from_membership_id` BIGINT NULL;
+ALTER TABLE mariapersist_memberships ADD INDEX `moved_from_membership_id` (`moved_from_membership_id`);
+ALTER TABLE mariapersist_memberships ADD CONSTRAINT `mariapersist_memberships_moved_from_membership_id` FOREIGN KEY (`moved_from_membership_id`) REFERENCES `mariapersist_memberships` (`membership_id`);
+ALTER TABLE mariapersist_memberships ADD COLUMN `membership_start` TIMESTAMP NULL;
 
 CREATE TABLE mariapersist_giftcards (
     `giftcard_id` BIGINT NOT NULL AUTO_INCREMENT,

@@ -982,6 +982,9 @@ msgstr "✅ You are now logged out. Reload the page to log in again."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Something went wrong. Please reload the page and try again."
 
+msgid "page.move_memberships.title"
+msgstr "Move all memberships to another account"
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registration succesful! Your secret key is: <span {span_key}>{key}</span>"
 
@@ -1047,6 +1050,24 @@ msgstr "List is empty."
 
 msgid "page.list.new_item"
 msgstr "Add or remove from this list by finding a file and opening the “Lists” tab."
+
+msgid "page.move_memberships.label1"
+msgstr "Move all memberships from one account to another. All memberships will be moved. If the new account already has memberships, all memberships will run concurrently (daily downloads will get summed together)."
+
+msgid "page.move_memberships.label2"
+msgstr "To prevent fraud, the moved memberships will start only after 2 days, which will be subtracted from each membership, and is not refundable."
+
+msgid "page.move_memberships.secretkey_from"
+msgstr "Enter the secret key of the account from which you’re moving memberships (which currently has the memberships):"
+
+msgid "page.move_memberships.secretkey_to"
+msgstr "Enter the secret key of the account to which you’re moving memberships (which will get the memberships):"
+
+msgid "page.move_memberships.button"
+msgstr "Move all memberships"
+
+msgid "page.moved_memberships.title"
+msgstr "Memberships have been moved"
 
 msgid "page.profile.title"
 msgstr "Profile"

@@ -3556,6 +3556,20 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 + "</div>",
             )
         )
+        additional["download_urls"].append(
+            (
+                "libgen.pw",
+                f"https://libgen.pw/book/{source_record['md5'].lower()}",
+                "",
+            )
+        )
+        additional["download_urls"].append(
+            (
+                "randombook.org",
+                f"https://randombook.org/book/{source_record['md5'].lower()}",
+                "",
+            )
+        )
         shown_click_get = True
 
     for source_record in source_records_by_type["zlib_book"]:

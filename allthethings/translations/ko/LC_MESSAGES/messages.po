@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "잘못된 요청입니다. {websites}를 방문하십시오."
 
@@ -70,17 +86,21 @@ msgstr "안나가 확인하기 까지 기다리는중"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "유효하지 않은"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "계정 삭제"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "계정을 삭제하려면 여기에서 비밀 키를 입력해 확인하세요:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "계정을 영구적으로 삭제"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "계정이 삭제되었습니다"
 
 msgid "page.donate.title"
 msgstr "기부"
@@ -982,8 +1002,9 @@ msgstr "✅ 로그아웃되었습니다. 다시 로그인하려면 페이지를 
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ 문제가 발생했습니다. 페이지를 새로고침하고 다시 시도해 주세요."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "모든 멤버십을 다른 계정으로 이전"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "등록 성공! 귀하의 비밀 키는: <span {span_key}>{key}</span> 입니다"
@@ -1051,23 +1072,29 @@ msgstr "목록이 비어 있습니다."
 msgid "page.list.new_item"
 msgstr "파일을 찾아 \"목록\" 탭을 열어 이 목록에 추가하거나 제거하세요."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "한 계정의 모든 멤버십을 다른 계정으로 이전합니다. 모든 멤버십이 이전됩니다. 새 계정에 이미 멤버십이 있는 경우, 모든 멤버십은 동시에 진행됩니다(일일 다운로드는 합산됩니다)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "사기를 방지하기 위해, 이전된 멤버십은 2일 후에만 시작되며 이 2일은 각 멤버십에서 차감되고 환불되지 않습니다."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "멤버십을 이전해 올 계정(현재 멤버십이 있는 계정)의 비밀 키를 입력하세요:"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "멤버십을 이전받을 계정(멤버십을 받게 될 계정)의 비밀 키를 입력하세요:"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "모든 멤버십 이전"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "멤버십이 이전되었습니다"
 
 msgid "page.profile.title"
 msgstr "프로필"
@@ -4437,8 +4464,9 @@ msgstr "검색"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a>에서 가져왔습니다. 비교적 완전한 것으로 보입니다. 자원봉사자 <q>cgiym</q>이 제공했습니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "<a {a_academia}>Academia.edu</a> 스크레이프. 크기가 커서 별도의 <a {a_torrents}>토렌트 페이지</a>로 분리했습니다."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a> 토렌트에서 가져왔습니다. 기존 논문 컬렉션과 상당히 겹치지만, MD5 일치 항목이 거의 없어서 완전히 보관하기로 했습니다."
@@ -4513,8 +4541,9 @@ msgstr "<a {a_href}>docer.pl</a>의 스크랩 자료로, 도서 및 기타 서�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs로, DuXiu에서 직접 수집되었으며 자원봉사자 <q>w</q>가 수집했습니다. 최신 DuXiu 도서만 전자책으로 직접 제공되므로, 대부분 최신 도서일 것입니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "<a {a_duxiu_torrents}>Duxiu 토렌트 페이지</a>에 포함되어 있습니다."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "자원봉사자 <q>m</q>이 제공한 나머지 DuXiu 파일로, DuXiu 고유의 PDG 형식이 아닌 파일들입니다 (주요 <a {a_href}>DuXiu 데이터셋</a>). 많은 원본 소스에서 수집되었으나, 불행히도 파일 경로에 소스를 보존하지 않았습니다."
@@ -4554,20 +4583,23 @@ msgstr "인터넷 아카이브의 <q>multipart</q> 파일 소규모 컬렉션."
 msgid "page.datasets.upload.source.imslp"
 msgstr "자원봉사자 <q>ya</q>의 International Music Score Library Project(IMSLP) 파일. 대부분 퍼블릭 도메인이지만, 관련 법은 국가별로 복잡하며 이 컬렉션은 <a {imslpforums}>일반적으로 대량 미러링을 할 수 없습니다</a>. <strong>2025-10:</strong> 스크랩 오류로 인해 10만 개가 넘는 파일이 누락되어 있음을 확인했습니다. 이를 바로잡을 방법을 찾고 있습니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "iPublishCentral 애플리케이션을 위한 공개 S3 버킷에서 스크레이프했습니다. “upload_files_ipublishcenteral” AAC ID에 오타가 있다는 점에 유의하세요. 도서가 아닌 데이터는 ipublishcenteral-non-books-2026-04-03.tar.zst에 아카이브되었습니다."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "자원봉사자 <q>t</q>가 일본 만화 출판사에서 스크랩한 컬렉션입니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "자원봉사자 “jnkrjdw”의 다양한 도서."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "자원봉사자 <q>c</q>가 제공한 <a {a_href}>룽취안(Longquan) 사법 기록 선집</a>. 일부 metadata는 <a {a_meta}>index for Longquan archives.xls</a>에서 확인할 수 있으며, 더 많은 정보는 <a {a_info}>instruction.txt</a>에 있습니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "안나의 아카이브에서 수집한 다양한 잡지 컬렉션. 크기가 커서 별도의 <a {a_torrents}>토렌트 페이지</a>로 분리했습니다."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a>의 스크랩 자료로, Library Genesis의 동맹 (libgen.rs 홈페이지에 링크됨)이나 파일을 직접 제공하기를 원치 않았습니다. 자원봉사자 <q>p</q>가 2023년 말에 얻었습니다."
@@ -4590,8 +4622,9 @@ msgstr "러시아 파일 공유 웹사이트 AvaxHome의 전자책."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "신문과 잡지의 아카이브. <a {a1}><q>기타 메타데이터 스크랩</q></a>의 <q>newsarch_magz</q> 메타데이터에 해당합니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STC 파일(scihub와의 중복 제거). 크기가 커서 별도의 <a {a_torrents}>토렌트 페이지</a>로 분리했습니다."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a>의 스크랩."
@@ -4614,8 +4647,9 @@ msgstr "터키어 서적. PDF 제목에 책의 ABNT가 포함되어 있습니다
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "섀도우 라이브러리 <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>의 스크레이프이며, 자원봉사자 “woz9ts”가 제작했습니다. 이 자료는 다음 공식 사이트 <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>에서 가져온 것으로 보입니다. <a {a_href4}>台湾特藏预览.zip</a> 및 <a {a_href5}>【新】台湾特藏目录.xlsx</a>에서 metadata를 결합했습니다. 파일은 <a {a_href6}>PDF로 변환</a>했지만, 일부는 제대로 변환되지 않아 <a {a_href7}>원본 .zip 파일</a>도 함께 보관했습니다. <a {a1}><q>기타 metadata 스크레이프</q></a>의 <q>twlibrary</q> metadata에 해당합니다."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "<a {a_wiki}>Wikimedia Commons Library back up project</a> 스크레이프. 대체로 퍼블릭 도메인이지만, 규모가 크고 보존이 까다로워 추가 보존이 필요하다고 판단했습니다. 크기가 커서 별도의 <a {a_torrents}>토렌트 페이지</a>로 분리했습니다."
 
 msgid "page.datasets.upload.source.wll2"
 msgstr "또 하나의 <q>세계의 완전한 도서관</q>입니다. 원본 라이브러리에는 동영상과 음악도 포함되어 있으며, 역사적 호기심거리로서 <a {a_href1}>토렌트</a>로 전체가 보존되었습니다."
@@ -4626,8 +4660,9 @@ msgstr "자원봉사자 <q>woz9ts</q>가 제공한 하위-하위 컬렉션(디�
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "자원봉사자 <q>woz9ts</q>가 제공한 DuXiu 파일 중 DuXiu 독점 PDG 형식이 아닌 파일들 (PDF로 변환돼야함)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "자원봉사자 “yjbxcla”의 다양한 도서."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "안나의 아카이브 토렌트"
@@ -6482,4 +6517,3 @@ msgstr "다음"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "키를 분실하셨다면, <a {a_contact}>저희에게 연락</a>하시고 가능한 많은 정보를 제공해 주세요."
-

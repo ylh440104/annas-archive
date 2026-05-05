@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: nl\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Ongeldig verzoek. Bezoek {websites}."
 
@@ -85,6 +69,18 @@ msgstr "Wachten op Anna ter bevestiging"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "ongeldig"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Doneren"
@@ -991,14 +987,22 @@ msgstr "✅ Je bent nu uitgelogd. Herlaad de pagina om opnieuw in te loggen."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Er ging iets mis. Vernieuw de pagina en probeer het opnieuw."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registratie gelukt! Je geheime sleutel is: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Bewaar deze sleutel goed. Als je 'm kwijtraakt, heb je geen toegang meer tot je account."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Favorieten.</strong> Je kunt deze pagina aan je favorieten toevoegen om je sleutel op te halen.</li><li {li_item}><strong>Downloaden.</strong> Klik op <a {a_download}>deze link</a> om je sleutel te downloaden.</li><li {li_item}><strong>Wachtwoordmanager.</strong> Gebruik een wachtwoordmanager om de sleutel op te slaan wanneer je deze hieronder invoert.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Downloaden.</strong> Klik op <a {a_download}>deze link</a> om uw sleutel te downloaden."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Wachtwoordbeheerder.</strong> Gebruik een wachtwoordbeheerder om de sleutel op te slaan wanneer u die hieronder invoert."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Voer je geheime sleutel in om in te loggen:"
@@ -1021,8 +1025,9 @@ msgstr "Heb je nog geen account?"
 msgid "page.account.logged_out.register.button"
 msgstr "Nieuw account registreren"
 
-msgid "page.login.lost_key"
-msgstr "<a {a_contact}>Neem contact met ons op</a> als je je sleutel bent verloren en geef daarbij zo veel mogelijk informatie door."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Als u geen donatie hebt gedaan, kunnen we uw account niet herstellen."
 
 msgid "page.login.lost_key_contact"
 msgstr "Om contact op te nemen, moet je mogelijk tijdelijk een nieuw account maken."
@@ -1053,6 +1058,24 @@ msgstr "De lijst is leeg."
 
 msgid "page.list.new_item"
 msgstr "Voeg dingen aan deze lijst toe of verwijder ze door een bestand te zoeken en het tabblad Lijsten te openen."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profiel"
@@ -1086,6 +1109,36 @@ msgstr "Nog geen lijsten"
 
 msgid "page.profile.lists.new_list"
 msgstr "Maak een nieuwe lijst door een titel te zoeken en het tabblad Lijsten te openen."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Geheime sleutel herstellen"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Geheime sleutel gevonden:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Geen donatie gevonden voor deze identificatie."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Als u uw geheime sleutel bent kwijtgeraakt, voert u hieronder een van de identificatoren van uw donatie in.\n"
+"            We zoeken dan de geheime sleutel van uw account op."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Donatie-ID, ontvangstbewijs-ID, e-mailadres van de ontvanger van de cadeaubon, e-mailadres van de ontvanger van de supportmail, of crypto-adres waarnaar u uw donatie hebt gestuurd:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "bijv."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Geheime sleutel herstellen"
 
 msgid "blog.ai-copyright.title"
 msgstr "Hervorming van het auteursrecht is noodzakelijk voor nationale veiligheid"
@@ -3211,18 +3264,6 @@ msgstr "Libgen.rs Non-Fictie"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Fictie"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(klik ook op \"GET\" bovenaan de pagina)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(klik op \"GET\" bovenaan de pagina)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "hun advertenties staan erom bekend kwaadaardige software te bevatten, dus gebruik een adblocker of klik niet op advertenties"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3237,6 +3278,18 @@ msgstr "Z-Library op Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(vereist de Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(klik ook op \"GET\" bovenaan de pagina)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(klik op \"GET\" bovenaan de pagina)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "hun advertenties staan erom bekend kwaadaardige software te bevatten, dus gebruik een adblocker of klik niet op advertenties"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3793,6 +3846,10 @@ msgstr "Gebruik <a {a_copyright}>dit formulier</a> voor DMCA-/auteursrechtclaims
 
 msgid "page.contact.dmca.delete"
 msgstr "Berichten over auteursrechtclaims die op andere manieren worden ingediend, worden automatisch verwijderd."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Uw geheime sleutel kwijt? <a {a_recover}>Herstel deze hier</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "We kijken uit naar jullie feedback en vragen!"
@@ -4407,6 +4464,9 @@ msgstr "zoeken"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Van <a {a_href}>aaaaarg.fail</a>. Lijkt vrij compleet te zijn. Van onze vrijwilliger <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Van een <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. Heeft een vrij grote overlap met bestaande paper collecties, maar zeer weinig MD5-overeenkomsten, dus we besloten het volledig te behouden."
 
@@ -4493,6 +4553,9 @@ msgstr "Scrape van <a {a_href}>docer.pl</a>, een Poolse website voor het delen v
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu-epubs, rechtstreeks van DuXiu, verzameld door vrijwilliger <q>w</q>. Alleen recente DuXiu-boeken zijn rechtstreeks via e-books beschikbaar, dus de meeste hiervan moeten recent zijn."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Resterende DuXiu-bestanden van vrijwilliger <q>m</q>, die niet in het propriëtaire DuXiu-PDG-formaat stonden (de hoofd-<a {a_href}>DuXiu-dataset</a>). Verzameld uit veel oorspronkelijke bronnen, helaas zonder die bronnen in het bestandspad te bewaren."
 
@@ -4535,11 +4598,20 @@ msgstr "Kleine collectie <q>multipart</q>-bestanden van het Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Bestanden van het International Music Score Library Project (IMSLP) door vrijwilliger <q>ya</q>. Deze zijn grotendeels publiek domein, maar wetgeving daarover is wereldwijd ingewikkeld, en de collectie <a {imslpforums}>kan normaal gesproken niet in bulk gespiegeld worden</a>. <strong>2025-10:</strong> we ontdekten dat door een scrape-fout meer dan 100k bestanden ontbreken. We proberen dit te corrigeren."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Collectie gescrapet van een Japanse mangauitgever door vrijwilliger <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Geselecteerde gerechtelijke archieven van Longquan</a>, aangeleverd door vrijwilliger <q>c</q>. Enkele metadata zijn beschikbaar in <a {a_meta}>index for Longquan archives.xls</a>, en meer informatie in <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape van <a {a_href}>magzdb.org</a>, een bondgenoot van Library Genesis (het is gelinkt op de libgen.rs-homepage), maar die hun bestanden niet rechtstreeks wilden aanleveren. Verkregen door vrijwilliger <q>p</q> eind 2023."
@@ -4565,6 +4637,9 @@ msgstr "E-books van AvaxHome, een Russische website voor bestandsdeling."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archief van kranten en tijdschriften. Komt overeen met <q>newsarch_magz</q>-metadata in <a {a1}><q>Andere metadata-scrapes</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape van het <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4588,6 +4663,9 @@ msgstr "Turkse boeken. De PDF-titel bevat de ABNT van het boek. Vrijwilliger <q>
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Scrape van een Schaduw bibliotheek <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, door vrijwilliger “woz9ts”. Het lijkt erop dat dit afkomstig is van deze officiële sites <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. We hebben metadata gecombineerd uit <a {a_href4}>台湾特藏预览.zip</a> en <a {a_href5}>【新】台湾特藏目录.xlsx</a>. We hebben <a {a_href6}>bestanden naar pdf’s geconverteerd</a>, maar ook de <a {a_href7}>originele .zip-bestanden</a> behouden (aangezien sommige niet goed werden geconverteerd). Komt overeen met <q>twlibrary</q>-metadata in <a {a1}><q>Andere metadata-scrapes</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Weer een <q>complete bibliotheek van de wereld</q>. De oorspronkelijke bibliotheek bevat ook video’s en muziek en is in zijn geheel bewaard gebleven als <a {a_href1}>torrent</a>, als historische curiositeit."
@@ -4598,6 +4676,9 @@ msgstr "Sub-subcollecties (weergegeven als mappen) van vrijwilliger <q>woz9ts</q
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Resterende DuXiu-bestanden van vrijwilliger <q>woz9ts</q>, die niet in het propriëtaire DuXiu-PDG-formaat stonden (nog om te zetten naar PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents door Anna’s Archive"
@@ -6572,48 +6653,9 @@ msgstr "Volgende"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Downloaden.</strong> Klik op <a {a_download}>deze link</a> om uw sleutel te downloaden."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Favorieten.</strong> Je kunt deze pagina aan je favorieten toevoegen om je sleutel op te halen.</li><li {li_item}><strong>Downloaden.</strong> Klik op <a {a_download}>deze link</a> om je sleutel te downloaden.</li><li {li_item}><strong>Wachtwoordmanager.</strong> Gebruik een wachtwoordmanager om de sleutel op te slaan wanneer je deze hieronder invoert.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Wachtwoordbeheerder.</strong> Gebruik een wachtwoordbeheerder om de sleutel op te slaan wanneer u die hieronder invoert."
+#~ msgid "page.login.lost_key"
+#~ msgstr "<a {a_contact}>Neem contact met ons op</a> als je je sleutel bent verloren en geef daarbij zo veel mogelijk informatie door."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Als u geen donatie hebt gedaan, kunnen we uw account niet herstellen."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Geheime sleutel herstellen"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Geheime sleutel gevonden:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Geen donatie gevonden voor deze identificatie."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Als u uw geheime sleutel bent kwijtgeraakt, voert u hieronder een van de identificatoren van uw donatie in.\n"
-"            We zoeken dan de geheime sleutel van uw account op."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Donatie-ID, ontvangstbewijs-ID, e-mailadres van de ontvanger van de cadeaubon, e-mailadres van de ontvanger van de supportmail, of crypto-adres waarnaar u uw donatie hebt gestuurd:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "bijv."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Geheime sleutel herstellen"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Uw geheime sleutel kwijt? <a {a_recover}>Herstel deze hier</a>."

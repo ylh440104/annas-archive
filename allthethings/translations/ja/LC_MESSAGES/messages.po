@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-04-22 05:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ja\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
-
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [{websites}]."
 
@@ -84,6 +69,18 @@ msgstr "アンナの承認待ち"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "無効"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "寄付"
@@ -991,14 +988,22 @@ msgstr "✅ログアウトされています。ページを再読み込みして
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌エラーが発生しました。ページを再読込みしてもう一度試してみてください。"
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "登録が完了しました！あなたの秘密鍵は<span {span_key}>{key}</span>です"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "注意を払ってこの鍵を管理してください。鍵をなくした場合はあなたのアカウントにアクセスできなくなります。"
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>ブックマーク</strong>このページをブックマークして鍵を保存することができます。</li><li {li_item}><strong>ダウンロード</strong><a {a_download}>こちら</a>をクリックして鍵をダウンロードできます。</li><li {li_item}><strong>パスワードマネージャー</strong>利便性のために鍵は事前に入力されており、ログイン時にパスワード・マネージャーに保存できます。</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>ダウンロード。</strong> <a {a_download}>こちらのリンク</a>をクリックして、シークレットキーをダウンロードしてください。"
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>パスワードマネージャー。</strong> 下で入力する際に、パスワードマネージャーでシークレットキーを保存してください。"
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "秘密鍵を入力してログイン："
@@ -1021,8 +1026,9 @@ msgstr "まだアカウントがありませんか？"
 msgid "page.account.logged_out.register.button"
 msgstr "新しいアカウントを登録"
 
-msgid "page.login.lost_key"
-msgstr "キーをお忘れの場合は、<a {a_contact}>お問い合わせフォーム</a>よりご連絡いただき、できるだけ多くの情報をご提供ください。"
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "寄付をされていない場合、アカウントを復旧できません。"
 
 msgid "page.login.lost_key_contact"
 msgstr "お問い合わせいただくには、一時的に新しいアカウントを作成していただく必要がある場合があります。"
@@ -1053,6 +1059,24 @@ msgstr "リストが空です。"
 
 msgid "page.list.new_item"
 msgstr "ファイルを探して「リスト」タブを開くことでこのリストに追加、削除できます。"
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "プロフィール"
@@ -1086,6 +1110,36 @@ msgstr "まだリストがありません"
 
 msgid "page.profile.lists.new_list"
 msgstr "ファイルを探し、「リスト」タブを開いて新しくリストを作成。"
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "シークレットキーを復旧"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "シークレットキーが見つかりました："
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "この識別子に対応する寄付が見つかりませんでした。"
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"シークレットキーを紛失した場合は、寄付時の識別子のいずれかを以下に入力してください。\n"
+"            お客様のアカウントのシークレットキーを検索します。"
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "寄付ID、領収書ID、ギフトカードのメール受取人、サポートメール受取人、または寄付の送付先に使用した暗号資産アドレス："
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "例："
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "シークレットキーを復旧"
 
 msgid "blog.ai-copyright.title"
 msgstr "著作権制度の改革は、国家の安全保障のために必要です"
@@ -3210,18 +3264,6 @@ msgstr "Library.rs ノンフィクション"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Library.rs フィクション"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(上部の「GET」もクリック)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(上部の「GET」をクリック)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "その広告には悪意のあるソフトウェアが含まれていることが知られているため、広告ブロッカーを使用するか、広告をクリックしないでください。"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3236,6 +3278,18 @@ msgstr "TOR上のZ-Library"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(Tor Browserが必要)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(上部の「GET」もクリック)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(上部の「GET」をクリック)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "その広告には悪意のあるソフトウェアが含まれていることが知られているため、広告ブロッカーを使用するか、広告をクリックしないでください。"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3792,6 +3846,10 @@ msgstr "DMCA／著作権に関する申立ては、<a {a_copyright}>こちらの
 
 msgid "page.contact.dmca.delete"
 msgstr "著作権に関する申立てについて、その他の方法でご連絡いただいたものは自動的に削除されます。"
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "シークレットキーを紛失しましたか？ <a {a_recover}>こちらで復旧</a>できます。"
 
 msgid "page.contact.checkboxes.text1"
 msgstr "ご意見・ご質問を歓迎します！"
@@ -4405,6 +4463,9 @@ msgstr "検索"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a>より。かなり網羅的であるように見えます。ボランティア<q>cgiym</q>より。"
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a>のtorrentより。既存の論文コレクションと重複がかなりありますが、MD5の一致は非常に少ないため、完全な形で保持することにしました。"
 
@@ -4491,6 +4552,9 @@ msgstr "<a {a_href}>docer.pl</a>のスクレイプ。書籍やその他の文書
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiuのepub。ボランティア<q>w</q>により、DuXiuから直接収集されました。DuXiuの書籍は最近のものしか電子書籍経由で直接入手できないため、これらの多くは最近のもののはずです。"
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "ボランティア<q>m</q>より、DuXiu独自のPDG形式ではない残りのDuXiuファイル（メインの<a {a_href}>DuXiuデータセット</a>）。多数の元ソースから収集されましたが、残念ながらそのソース情報はfilepathに保持されていません。"
 
@@ -4533,11 +4597,20 @@ msgstr "Internet Archive 由来の <q>multipart</q> ファイルの小規模コ�
 msgid "page.datasets.upload.source.imslp"
 msgstr "ボランティア <q>ya</q> による International Music Score Library Project（IMSLP）ファイル。多くはパブリックドメインですが、それに関する法制度は国や地域によって複雑であり、このコレクションは通常<a {imslpforums}>一括でのミラー化ができません</a>。<strong>2025-10:</strong> スクレイピングの誤りにより、10万件超のファイルが欠落していることが判明しました。修正を進めています。"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "ボランティア<q>t</q>により、日本の漫画出版社からスクレイプされたコレクション。"
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "ボランティア<q>c</q>提供の<a {a_href}>龍泉の司法档案（司法アーカイブ）選集</a>。一部のmetadataは<a {a_meta}>index for Longquan archives.xls</a>にあり、追加情報は<a {a_info}>instruction.txt</a>にあります。"
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a>のスクレイプ。Library Genesis（libgen.rsのホームページからリンクされています）の協力者ですが、ファイルを直接提供することを望みませんでした。ボランティア<q>p</q>が2023年末に入手しました。"
@@ -4563,6 +4636,9 @@ msgstr "ロシアのファイル共有サイト AvaxHome 由来の電子書籍�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "新聞・雑誌のアーカイブ。<a {a1}><q>Other metadata scrapes</q></a>内の<q>newsarch_magz</q> metadata に対応します。"
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a>のスクレイプ。"
 
@@ -4586,6 +4662,9 @@ msgstr "トルコ語の書籍。PDFのタイトルには書籍の ABNT が含ま
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "シャドウライブラリのスクレイピング <a {a_href1}>「台湾図書館館蔵書籍（2T）」</a>（ボランティア「woz9ts」による）。これらの公式サイト <a {a_href2}>[1]</a> <a {a_href3}>[2]</a> に由来するようです。<a {a_href4}>台湾特藏预览.zip</a> と <a {a_href5}>【新】台湾特藏目录.xlsx</a> からmetadataを統合しました。ファイルは <a {a_href6}>PDFに変換</a> しましたが、（一部が正しく変換できなかったため）<a {a_href7}>元の .zip ファイル</a> も保持しています。<a {a1}><q>その他のmetadataスクレイピング</q></a> における <q>twlibrary</q> metadataに対応します。"
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "また別の<q>世界の完全な図書館</q>。元のライブラリには動画や音楽も含まれており、歴史的資料として、その全体が<a {a_href1}>torrent</a>で完全に保存されています。"
@@ -4596,6 +4675,9 @@ msgstr "ボランティア <q>woz9ts</q> によるサブサブコレクション
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "ボランティア <q>woz9ts</q> による残りの読秀（DuXiu）ファイル。読秀の独自PDG形式ではなかったもの（PDFへの変換待ち）。"
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "アナのアーカイブによるTorrent"
@@ -6575,48 +6657,9 @@ msgstr "次へ"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>ダウンロード。</strong> <a {a_download}>こちらのリンク</a>をクリックして、シークレットキーをダウンロードしてください。"
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>ブックマーク</strong>このページをブックマークして鍵を保存することができます。</li><li {li_item}><strong>ダウンロード</strong><a {a_download}>こちら</a>をクリックして鍵をダウンロードできます。</li><li {li_item}><strong>パスワードマネージャー</strong>利便性のために鍵は事前に入力されており、ログイン時にパスワード・マネージャーに保存できます。</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>パスワードマネージャー。</strong> 下で入力する際に、パスワードマネージャーでシークレットキーを保存してください。"
+#~ msgid "page.login.lost_key"
+#~ msgstr "キーをお忘れの場合は、<a {a_contact}>お問い合わせフォーム</a>よりご連絡いただき、できるだけ多くの情報をご提供ください。"
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "寄付をされていない場合、アカウントを復旧できません。"
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "シークレットキーを復旧"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "シークレットキーが見つかりました："
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "この識別子に対応する寄付が見つかりませんでした。"
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"シークレットキーを紛失した場合は、寄付時の識別子のいずれかを以下に入力してください。\n"
-"            お客様のアカウントのシークレットキーを検索します。"
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "寄付ID、領収書ID、ギフトカードのメール受取人、サポートメール受取人、または寄付の送付先に使用した暗号資産アドレス："
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "例："
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "シークレットキーを復旧"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "シークレットキーを紛失しましたか？ <a {a_recover}>こちらで復旧</a>できます。"

@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ps\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "ناسمه غوښتنه. {websites} ته ورشئ."
 
@@ -85,6 +69,18 @@ msgstr "د انا د تایید په تمه"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "ناسم"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "بسپنه ورکړئ"
@@ -992,14 +988,22 @@ msgstr "✅ تاسو اوس لاګ‌اوت شوي یاست. د بیا ننوت�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ څه ستونزه پېښه شوه. مهرباني وکړئ پاڼه بیا تازه کړئ او بیا هڅه وکړئ."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "ثبت‌نام په بریالیتوب سره بشپړ شو! ستاسو پټ کيلی دا دی: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "دا کیلي په احتیاط وساتئ. که یې له لاسه ورکړئ، خپل حساب ته لاسرسی به له لاسه ورکړئ."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>نښه‌اېښودنه.</strong> تاسې کولی شئ دا پاڼه نښه کړئ څو وروسته خپل کليد بېرته ترلاسه کړئ.</li><li {li_item}><strong>ډاونلوډ.</strong> د خپل کليد د ډاونلوډ لپاره <a {a_download}>پر دې لینک</a> کلیک وکړئ.</li><li {li_item}><strong>پاسورډ مدیر.</strong> کله چې لاندې کليد دننه کوئ، د کليد د خوندي کولو لپاره پاسورډ مدیر وکاروئ.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>ډاونلوډ.</strong> د خپل کلي د ډاونلوډ لپاره پر <a {a_download}>دې تړاو</a> کلیک وکړئ."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>پاسورډ منېجر.</strong> کله چې لاندې کلي دننه کوئ، د کلي د خوندي کولو لپاره پاسورډ منېجر وکاروئ."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "د ننوتلو لپاره خپله پټه کیلي دننه کړئ:"
@@ -1022,8 +1026,9 @@ msgstr "لا تر اوسه حساب نه لرئ؟"
 msgid "page.account.logged_out.register.button"
 msgstr "نوې حساب ثبت کړئ"
 
-msgid "page.login.lost_key"
-msgstr "که خپل key مو له لاسه ورکړی وي، مهرباني وکړئ <a {a_contact}>له موږ سره اړیکه ونیسئ</a> او تر امکان پورې ډېر معلومات راکړئ."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "که تاسو بسپنه نه وي ورکړې، موږ ستاسو اکاونټ بېرته نشو راګرځولای."
 
 msgid "page.login.lost_key_contact"
 msgstr "کېدای شي د اړيکې لپاره په موقتي ډول يو نوی حساب جوړول درته اړين شي."
@@ -1054,6 +1059,24 @@ msgstr "لېست تش دی."
 
 msgid "page.list.new_item"
 msgstr "له دې لېست څخه د زیاتولو یا لرې کولو لپاره، یوه فایل ومومئ او د «Lists» ټب پرانیزئ."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "پروفایل"
@@ -1087,6 +1110,36 @@ msgstr "تر اوسه هېڅ لېست نشته"
 
 msgid "page.profile.lists.new_list"
 msgstr "نوې لېست د دې له لارې جوړ کړئ چې یوه دوتنه ومومئ او د «Lists» ټب پرانیزئ."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "پټ کلي بېرته ترلاسه کول"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "پټ کلي وموندل شو:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "د دې پېژندونکي لپاره هېڅ بسپنه ونه موندل شوه."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"که ستاسو پټ کلي ورکېدلی وي، لاندې له خپلې بسپنې څخه یو له پېژندونکو څخه دننه کړئ.\n"
+"            موږ به ستاسو د اکاونټ لپاره پټ کلي ومومو."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "د بسپنې ID، د رسېد ID، د ډالۍ کارډ د برېښنالیک ترلاسه کوونکي، د ملاتړ د برېښنالیک ترلاسه کوونکي، یا هغه کریپټو پته چې تاسو بسپنه ورته لېږلې:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "لکه:"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "پټ کلي بېرته ترلاسه کول"
 
 msgid "blog.ai-copyright.title"
 msgstr "د کاپي‌رایټ اصلاح د ملي امنیت لپاره اړینه ده"
@@ -3212,18 +3265,6 @@ msgstr "Libgen.rs غير افسانه‌يي"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs افسانه"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(همدارنګه پورته “GET” ته هم کلیک وکړئ)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(په سر کې “GET” کلیک کړئ)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "د هغوی اعلانونه د زیانمنو سافټویرونو لرلو په اړه مشهور دي؛ نو د اعلان بندوونکی (ad blocker) وکاروئ یا پر اعلانونو کلیک مه کوئ"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3238,6 +3279,18 @@ msgstr "Z-Library په Tor کې"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(د Tor Browser ته اړتیا لري)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(همدارنګه پورته “GET” ته هم کلیک وکړئ)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(په سر کې “GET” کلیک کړئ)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "د هغوی اعلانونه د زیانمنو سافټویرونو لرلو په اړه مشهور دي؛ نو د اعلان بندوونکی (ad blocker) وکاروئ یا پر اعلانونو کلیک مه کوئ"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3794,6 +3847,10 @@ msgstr "د DMCA / د چاپ‌حق دعوو لپاره، <a {a_copyright}>دا �
 
 msgid "page.contact.dmca.delete"
 msgstr "د کاپي‌رایټ د ادعاوو په اړه له موږ سره د تماس نورې هرې لارې به په اوتومات ډول ړنګې شي."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "پټ کلي مو ورکېدلی؟ <a {a_recover}>دلته یې بېرته ترلاسه کړئ</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "موږ ستاسو نظرونه او پوښتنې په ډېره خوښۍ سره هرکلی کوو!"
@@ -4408,6 +4465,9 @@ msgstr "لټون"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "له <a {a_href}>aaaaarg.fail</a> څخه. ښکاري چې تر ډېره بشپړ دی. زموږ د رضاکار <q>cgiym</q> له لوري."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "له د <a {a_href}><q>ACM Digital Library 2020</q></a> تورېنټ څخه. له موجودو د مقالو ټولګو سره نسبتاً لوړه همپوشي لري، خو د MD5 ډېر لږ برابرۍ لري؛ نو پرېکړه مو وکړه چې دا په بشپړ ډول وساتو."
 
@@ -4494,6 +4554,9 @@ msgstr "د <a {a_href}>docer.pl</a> سکریپ (راټولونه)، چې د پو
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "د DuXiu epub کتابونه، له DuXiu څخه په مستقیم ډول، د رضاکار <q>w</q> له خوا راټول شوي. یوازې وروستي د DuXiu کتابونه د ebookونو له لارې په مستقیم ډول شته، نو ډېری یې باید وروستي وي."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "د داوطلب <q>m</q> له خوا پاتې DuXiu فايلونه، چې د DuXiu ملکيت‌لرونکي PDG بڼې کې نه وو (اصلي <a {a_href}>د DuXiu ډاټاسټ</a>). له ډېرو اصلي سرچينو څخه راټول شوي، خو له بده مرغه دا سرچينې د فايل‌لارې (filepath) کې نه دي ساتل شوي."
 
@@ -4536,11 +4599,20 @@ msgstr "د Internet Archive څخه د <q>multipart</q> فایلونو یوه ک�
 msgid "page.datasets.upload.source.imslp"
 msgstr "د نړیوال موسیقۍ نمرې کتابتون پروژه (IMSLP) فایلونه د رضاکار <q>ya</q> له خوا. دا زیاتره عامه ملکیت (public domain) دي، خو د دې په اړه قوانین په نړۍ کې پېچلي دي، او دا ټولګه <a {imslpforums}>په عمومي ډول په ډله‌ییز ډول نه شي mirror کېدای</a>. <strong>2025-10:</strong> موږ وموندله چې د سکریپ کولو د یوې تېروتنې له امله، تر ۱۰۰ زرو ډېر فایلونه ورک دي. موږ هڅه کوو دا سم کړو."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "دا ټولګه د یوه جاپاني مانګا خپرونکي څخه د داوطلب <q>t</q> له خوا سکریپ شوې ده."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>د لونګ‌چوان ټاکل شوي قضایي ارشیفونه</a>، د رضاکار <q>c</q> له خوا برابر شوي. ځینې metadata په <a {a_meta}>index for Longquan archives.xls</a> کې شته، او نور معلومات په <a {a_info}>instruction.txt</a> کې."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "د <a {a_href}>magzdb.org</a> سکراېپ، چې د Library Genesis یو ملګری/همکار دی (د libgen.rs پر کورپاڼه لینک شوی)، خو نه یې غوښتل خپل فایلونه مستقیم ورکړي. د ۲۰۲۳ په وروستیو کې د رضاکار <q>p</q> له خوا تر لاسه شو."
@@ -4566,6 +4638,9 @@ msgstr "د AvaxHome څخه ای‌کتابونه، چې د روسیې د فای�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "د ورځپاڼو او مجلو ارشیف. په <a {a1}><q>نور metadata سکریپونه</q></a> کې د <q>newsarch_magz</q> metadata سره سمون لري."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "د <a {a1}>Philosophy Documentation Center</a> سکریپ."
 
@@ -4589,6 +4664,9 @@ msgstr "ترکي کتابونه. د PDF سرلیک د کتاب ABNT لري. رض
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "د یوې سیوريزې کتابتون سکریپ <a {a_href1}>«台湾图书馆馆藏书籍（2T）」</a>، د داوطلب «woz9ts» له خوا. داسې ښکاري چې دا له دغو رسمي وېب‌پاڼو څخه اخېستل شوی: <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. موږ metadata له <a {a_href4}>台湾特藏预览.zip</a> او <a {a_href5}>【新】台湾特藏目录.xlsx</a> څخه یوځای کړل. موږ <a {a_href6}>فایلونه PDF ته واړول</a> خو <a {a_href7}>اصلي .zip فایلونه</a> مو هم وساتل (ځکه ځینې یې سم نه بدلېدل). دا په <a {a1}><q>نور metadata سکریپونه</q></a> کې د <q>twlibrary</q> metadata سره سمون خوري."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "یو بل <q>د نړۍ بشپړ کتابتون</q>. اصلي کتابتون ویډیوګانې او موسیقي هم لري، او د تاریخي کنجکاوۍ لپاره په بشپړ ډول په یوه <a {a_href1}>torrent</a> کې ساتل شوی دی."
@@ -4599,6 +4677,9 @@ msgstr "له داوطلب <q>woz9ts</q> څخه فرعي-فرعي ټولګې (د 
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "د رضاکار <q>woz9ts</q> څخه پاتې DuXiu فایلونه، چې د DuXiu په اختصاصي PDG بڼه کې نه وو (لا هم PDF ته د اړولو لپاره پاتې دي)۔"
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "د انا ارشیف ټورېنټونه"
@@ -6155,48 +6236,9 @@ msgstr "بل"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>ډاونلوډ.</strong> د خپل کلي د ډاونلوډ لپاره پر <a {a_download}>دې تړاو</a> کلیک وکړئ."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>نښه‌اېښودنه.</strong> تاسې کولی شئ دا پاڼه نښه کړئ څو وروسته خپل کليد بېرته ترلاسه کړئ.</li><li {li_item}><strong>ډاونلوډ.</strong> د خپل کليد د ډاونلوډ لپاره <a {a_download}>پر دې لینک</a> کلیک وکړئ.</li><li {li_item}><strong>پاسورډ مدیر.</strong> کله چې لاندې کليد دننه کوئ، د کليد د خوندي کولو لپاره پاسورډ مدیر وکاروئ.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>پاسورډ منېجر.</strong> کله چې لاندې کلي دننه کوئ، د کلي د خوندي کولو لپاره پاسورډ منېجر وکاروئ."
+#~ msgid "page.login.lost_key"
+#~ msgstr "که خپل key مو له لاسه ورکړی وي، مهرباني وکړئ <a {a_contact}>له موږ سره اړیکه ونیسئ</a> او تر امکان پورې ډېر معلومات راکړئ."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "که تاسو بسپنه نه وي ورکړې، موږ ستاسو اکاونټ بېرته نشو راګرځولای."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "پټ کلي بېرته ترلاسه کول"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "پټ کلي وموندل شو:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "د دې پېژندونکي لپاره هېڅ بسپنه ونه موندل شوه."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"که ستاسو پټ کلي ورکېدلی وي، لاندې له خپلې بسپنې څخه یو له پېژندونکو څخه دننه کړئ.\n"
-"            موږ به ستاسو د اکاونټ لپاره پټ کلي ومومو."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "د بسپنې ID، د رسېد ID، د ډالۍ کارډ د برېښنالیک ترلاسه کوونکي، د ملاتړ د برېښنالیک ترلاسه کوونکي، یا هغه کریپټو پته چې تاسو بسپنه ورته لېږلې:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "لکه:"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "پټ کلي بېرته ترلاسه کول"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "پټ کلي مو ورکېدلی؟ <a {a_recover}>دلته یې بېرته ترلاسه کړئ</a>."

@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-03-15 01:01+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: gu\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "અમાન્ય વિનંતી. {websites} પર મુલાકાત લો."
 
@@ -85,6 +69,18 @@ msgstr "અન્ના દ્વારા પુષ્ટિની રાહ �
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "અમાન્ય"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "દાન કરો"
@@ -992,14 +988,22 @@ msgstr "✅ તમે હવે લૉગ આઉટ થઈ ગયા છો. ફ
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ કંઈક ખોટું થયું. કૃપા કરીને પેજ ફરી લોડ કરો અને ફરી પ્રયાસ કરો."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "નોંધણી સફળ થઈ! તમારી ગુપ્ત કી છે: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "આ કીને કાળજીપૂર્વક સાચવો. જો તમે તેને ગુમાવશો, તો તમે તમારા ખાતા પરનો પ્રવેશ ગુમાવશો."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>બુકમાર્ક.</strong> તમારી કી પાછી મેળવવા માટે તમે આ પેજને બુકમાર્ક કરી શકો છો.</li><li {li_item}><strong>ડાઉનલોડ.</strong> તમારી કી ડાઉનલોડ કરવા માટે <a {a_download}>આ લિંક</a> ક્લિક કરો.</li><li {li_item}><strong>પાસવર્ડ મેનેજર.</strong> નીચે કી દાખલ કરો ત્યારે તેને સાચવવા માટે પાસવર્ડ મેનેજરનો ઉપયોગ કરો.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>ડાઉનલોડ.</strong> તમારી કી ડાઉનલોડ કરવા માટે <a {a_download}>આ લિંક</a> પર ક્લિક કરો."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>પાસવર્ડ મેનેજર.</strong> નીચે દાખલ કરતી વખતે કી સાચવવા માટે પાસવર્ડ મેનેજરનો ઉપયોગ કરો."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "લૉગ ઇન કરવા માટે તમારી ગુપ્ત કી દાખલ કરો:"
@@ -1022,8 +1026,9 @@ msgstr "હજુ સુધી તમારું ખાતું નથી?"
 msgid "page.account.logged_out.register.button"
 msgstr "નવું ખાતું નોંધણી કરો"
 
-msgid "page.login.lost_key"
-msgstr "જો તમે તમારી કી ગુમાવી હોય, તો કૃપા કરીને <a {a_contact}>અમારો સંપર્ક કરો</a> અને શક્ય તેટલી વધુ માહિતી આપો."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "જો તમે દાન કર્યું નથી, તો અમે તમારું એકાઉન્ટ પુનઃપ્રાપ્ત કરી શકતા નથી."
 
 msgid "page.login.lost_key_contact"
 msgstr "અમારો સંપર્ક કરવા માટે તમને તાત્કાલિક રીતે નવું ખાતું બનાવવું પડી શકે છે."
@@ -1054,6 +1059,24 @@ msgstr "યાદી ખાલી છે."
 
 msgid "page.list.new_item"
 msgstr "ફાઇલ શોધીને અને “યાદીઓ” ટેબ ખોલીને આ યાદીમાં ઉમેરો અથવા દૂર કરો."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "પ્રોફાઇલ"
@@ -1087,6 +1110,36 @@ msgstr "હજી સુધી કોઈ યાદીઓ નથી"
 
 msgid "page.profile.lists.new_list"
 msgstr "ફાઇલ શોધીને અને “યાદીઓ” ટેબ ખોલીને નવી યાદી બનાવો."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "ગુપ્ત કી પુનઃપ્રાપ્ત કરો"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "ગુપ્ત કી મળી:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "આ ઓળખકર્તા માટે કોઈ દાન મળ્યું નથી."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"જો તમારી ગુપ્ત કી ગુમ થઈ ગઈ હોય, તો નીચે તમારા દાનમાંથી કોઈ એક ઓળખકર્તા દાખલ કરો.\n"
+"            અમે તમારા એકાઉન્ટ માટે ગુપ્ત કી શોધી કાઢીશું."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "દાન ID, રસીદ ID, ગિફ્ટ કાર્ડ ઇમેઇલ પ્રાપ્તકર્તા, સપોર્ટ ઇમેઇલ પ્રાપ્તકર્તા, અથવા તમે તમારું દાન જે ક્રિપ્ટો સરનામાં પર મોકલ્યું હતું તે:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "ઉદાહરણ તરીકે"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "ગુપ્ત કી પુનઃપ્રાપ્ત કરો"
 
 msgid "blog.ai-copyright.title"
 msgstr "રાષ્ટ્રીય સુરક્ષાને માટે કૉપિરાઇટ સુધારણા જરૂરી છે"
@@ -3212,18 +3265,6 @@ msgstr "Libgen.rs નોન-ફિક્શન"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs ફિક્શન"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(ઉપર “GET” પર પણ ક્લિક કરો)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(ઉપર “GET” પર ક્લિક કરો)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "તેમની જાહેરાતોમાં દુર્ભાવનાપૂર્ણ સોફ્ટવેર હોવાની શક્યતા જાણીતી છે, તેથી એડ બ્લોકર વાપરો અથવા જાહેરાતો પર ક્લિક ન કરો"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3238,6 +3279,18 @@ msgstr "Tor પર Z-Library"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(Tor બ્રાઉઝર જરૂરી છે)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(ઉપર “GET” પર પણ ક્લિક કરો)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(ઉપર “GET” પર ક્લિક કરો)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "તેમની જાહેરાતોમાં દુર્ભાવનાપૂર્ણ સોફ્ટવેર હોવાની શક્યતા જાણીતી છે, તેથી એડ બ્લોકર વાપરો અથવા જાહેરાતો પર ક્લિક ન કરો"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3794,6 +3847,10 @@ msgstr "DMCA / કૉપિરાઇટ દાવાઓ માટે, <a {a_copy
 
 msgid "page.contact.dmca.delete"
 msgstr "કોપીરાઇટ દાવાઓ અંગે અમારો સંપર્ક કરવાની અન્ય કોઈપણ રીતો આપમેળે ડિલીટ કરવામાં આવશે."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "તમારી ગુપ્ત કી ગુમાઈ ગઈ છે? <a {a_recover}>અહીંથી તેને પુનઃપ્રાપ્ત કરો</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "તમારા પ્રતિસાદ અને પ્રશ્નોનું અમે હાર્દિક સ્વાગત કરીએ છીએ!"
@@ -4409,6 +4466,9 @@ msgstr "શોધ"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a> માંથી. પૂરતું પૂર્ણ જણાય છે. અમારા સ્વયંસેવક <q>cgiym</q> તરફથી."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a> ટોરેન્ટમાંથી. હાલના પેપર્સ સંગ્રહો સાથે ઘણો ઓવરલૅપ છે, પરંતુ બહુ ઓછા MD5 મૅચ છે, તેથી અમે તેને સંપૂર્ણ રીતે રાખવાનો નિર્ણય કર્યો."
 
@@ -4495,6 +4555,9 @@ msgstr "<a {a_href}>docer.pl</a> નું સ્ક્રેપ, જે પુ�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub, સીધા DuXiuમાંથી, સ્વયંસેવક <q>w</q> દ્વારા એકત્રિત. ફક્ત તાજેતરના DuXiu પુસ્તકો જ સીધા ebooks દ્વારા ઉપલબ્ધ હોય છે, તેથી આમાંથી મોટાભાગના તાજેતાના જ હોવા જોઈએ."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "સ્વયંસેવક <q>m</q> પાસેથી મળેલી બાકી રહેલી DuXiu ફાઇલો, જે DuXiuના માલિકીહક્કવાળા PDG ફોર્મેટમાં નહોતી (મુખ્ય <a {a_href}>DuXiu ડેટાસેટ</a>). અનેક મૂળ સ્ત્રોતોમાંથી એકત્રિત, પરંતુ દુર્ભાગ્યે ફાઇલપાથમાં તે સ્ત્રોતો જાળવ્યા વગર."
 
@@ -4537,11 +4600,20 @@ msgstr "Internet Archiveમાંથી <q>multipart</q> ફાઇલોનો �
 msgid "page.datasets.upload.source.imslp"
 msgstr "સ્વયંસેવક <q>ya</q> દ્વારા International Music Score Library Project (IMSLP) ફાઇલો. આ મોટાભાગે પબ્લિક ડોમેઇન છે, પરંતુ વિશ્વભરમાં તેના આસપાસનાં કાયદા જટિલ છે, અને આ સંગ્રહને સામાન્ય રીતે <a {imslpforums}>જથ્થાબંધ મિરર</a> કરી શકાતો નથી. <strong>2025-10:</strong> અમને ખબર પડી કે સ્ક્રેપિંગ ભૂલને કારણે 100kથી વધુ ફાઇલો ગાયબ છે. અમે આ સુધારવા માટે પ્રયત્ન કરી રહ્યા છીએ."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "સ્વયંસેવક <q>t</q> દ્વારા જાપાની મંગા પ્રકાશક પાસેથી સ્ક્રેપ કરાયેલ સંગ્રહ."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "સ્વયંસેવક <q>c</q> દ્વારા પૂરા પાડાયેલ <a {a_href}>લૉંગક્વાનના પસંદ કરેલ ન્યાયિક આર્કાઇવ્સ</a>. થોડું metadata <a {a_meta}>index for Longquan archives.xls</a> માં ઉપલબ્ધ છે, અને વધુ માહિતી <a {a_info}>instruction.txt</a> માં છે."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a>નું સ્ક્રેપ, જે Library Genesisનો સાથી છે (તે libgen.rs હોમપેજ પર લિંક છે), પરંતુ જે તેમના ફાઇલ્સ સીધી રીતે આપવા માંગતા નહોતા. 2023ના અંતમાં સ્વયંસેવક <q>p</q> દ્વારા પ્રાપ્ત."
@@ -4567,6 +4639,9 @@ msgstr "AvaxHome, રશિયન ફાઇલ-શેરિંગ વેબસ�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "અખબારો અને મેગેઝિન્સનું આર્કાઇવ. <a {a1}><q>Other metadata scrapes</q></a> માંની <q>newsarch_magz</q> metadata ને અનુરૂપ."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>ફિલોસોફી ડોક્યુમેન્ટેશન સેન્ટર</a>નું સ્ક્રેપ."
 
@@ -4590,6 +4665,9 @@ msgstr "તુર્કી પુસ્તકો. PDF શીર્ષકમા�
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "છાયા લાઇબ્રેરી <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a> નો સ્ક્રેપ, સ્વયંસેવક “woz9ts” દ્વારા. તે આ અધિકૃત સાઇટ્સ <a {a_href2}>[1]</a> <a {a_href3}>[2]</a> પરથી આવેલો લાગે છે. અમે <a {a_href4}>台湾特藏预览.zip</a> અને <a {a_href5}>【新】台湾特藏目录.xlsx</a> માંથી metadata જોડ્યા. અમે <a {a_href6}>ફાઇલોને PDF માં રૂપાંતરિત કરી</a>, પરંતુ <a {a_href7}>મૂળ .zip ફાઇલો</a> પણ રાખી (કારણ કે કેટલીક યોગ્ય રીતે રૂપાંતરિત નહોતી થઈ). આ <a {a1}><q>અન્ય metadata સ્ક્રેપ્સ</q></a> માં <q>twlibrary</q> metadata ને અનુરૂપ છે."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "એક વધુ <q>વિશ્વની સંપૂર્ણ લાઇબ્રેરી</q>. મૂળ લાઇબ્રેરીમાં વિડિઓ અને સંગીત પણ છે, અને ઐતિહાસિક જિજ્ઞાસા તરીકે તેને <a {a_href1}>ટોરેન્ટ</a>માં સંપૂર્ણરૂપે સંરક્ષિત કરવામાં આવી છે."
@@ -4600,6 +4678,9 @@ msgstr "સ્વયંસેવક <q>woz9ts</q> તરફથી સબ-સબ-
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "સ્વયંસેવક <q>woz9ts</q> પાસેથી મળેલી બાકી રહેલી DuXiu ફાઇલો, જે DuXiuના માલિકીહક્કવાળા PDG ફોર્મેટમાં નહોતી (હજી PDFમાં રૂપાંતર કરવાનું બાકી છે)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "અન્નાનું આર્કાઇવ દ્વારા ટૉરેન્ટ્સ"
@@ -6156,48 +6237,9 @@ msgstr "આગલું"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>ડાઉનલોડ.</strong> તમારી કી ડાઉનલોડ કરવા માટે <a {a_download}>આ લિંક</a> પર ક્લિક કરો."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>બુકમાર્ક.</strong> તમારી કી પાછી મેળવવા માટે તમે આ પેજને બુકમાર્ક કરી શકો છો.</li><li {li_item}><strong>ડાઉનલોડ.</strong> તમારી કી ડાઉનલોડ કરવા માટે <a {a_download}>આ લિંક</a> ક્લિક કરો.</li><li {li_item}><strong>પાસવર્ડ મેનેજર.</strong> નીચે કી દાખલ કરો ત્યારે તેને સાચવવા માટે પાસવર્ડ મેનેજરનો ઉપયોગ કરો.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>પાસવર્ડ મેનેજર.</strong> નીચે દાખલ કરતી વખતે કી સાચવવા માટે પાસવર્ડ મેનેજરનો ઉપયોગ કરો."
+#~ msgid "page.login.lost_key"
+#~ msgstr "જો તમે તમારી કી ગુમાવી હોય, તો કૃપા કરીને <a {a_contact}>અમારો સંપર્ક કરો</a> અને શક્ય તેટલી વધુ માહિતી આપો."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "જો તમે દાન કર્યું નથી, તો અમે તમારું એકાઉન્ટ પુનઃપ્રાપ્ત કરી શકતા નથી."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "ગુપ્ત કી પુનઃપ્રાપ્ત કરો"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "ગુપ્ત કી મળી:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "આ ઓળખકર્તા માટે કોઈ દાન મળ્યું નથી."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"જો તમારી ગુપ્ત કી ગુમ થઈ ગઈ હોય, તો નીચે તમારા દાનમાંથી કોઈ એક ઓળખકર્તા દાખલ કરો.\n"
-"            અમે તમારા એકાઉન્ટ માટે ગુપ્ત કી શોધી કાઢીશું."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "દાન ID, રસીદ ID, ગિફ્ટ કાર્ડ ઇમેઇલ પ્રાપ્તકર્તા, સપોર્ટ ઇમેઇલ પ્રાપ્તકર્તા, અથવા તમે તમારું દાન જે ક્રિપ્ટો સરનામાં પર મોકલ્યું હતું તે:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "ઉદાહરણ તરીકે"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "ગુપ્ત કી પુનઃપ્રાપ્ત કરો"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "તમારી ગુપ્ત કી ગુમાઈ ગઈ છે? <a {a_recover}>અહીંથી તેને પુનઃપ્રાપ્ત કરો</a>."

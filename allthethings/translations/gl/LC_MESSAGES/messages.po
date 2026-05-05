@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-02 07:01+0000\n"
-"PO-Revision-Date: 2026-04-02 07:01+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: gl\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Petición Inválida. Visita {websites}."
 
@@ -85,6 +69,18 @@ msgstr "agardando á confirmación de Anna"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "inválido"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Donar"
@@ -989,14 +985,22 @@ msgstr "✅ Pechaches a túa sesión. Refresca a páxina para volver a iniciar s
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Algo fallou. Por favor, refresca a páxina e volve a intentalo."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Rexistro correcto ! A túa chave secreta é: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Gárda esta chave con coidado. Se a perdes, perderás con ela o acceso a túa conta."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Bookmark.</strong>Podes gardar esta páxina para recuperar a túa chave.</li><li {li_item}><strong>Descargar.</strong> Clica <a {a_download}>neste link</a> para descargar a túa chave.</li><li {li_item}><strong>Administrador de contrasinais.</strong> Emprega un administrador de contrasinais para gardar a chave cando a introduzas abaixo.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Descargar.</strong> Prema en <a {a_download}>esta ligazón</a> para descargar a súa chave."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Xestor de contrasinais.</strong> Use un xestor de contrasinais para gardar a chave cando a introduza abaixo."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Introduce a túa chave secreta para iniciar sesión:"
@@ -1019,8 +1023,9 @@ msgstr "Non tes unha conta todavía ?"
 msgid "page.account.logged_out.register.button"
 msgstr "Rexistrar unha nova conta"
 
-msgid "page.login.lost_key"
-msgstr "Se perdiches a túa chave, por favor <a {a_contact}>contáctanos</a> e proporciona tanta información como sexa posible."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Se non fixo unha doazón, non podemos recuperar a súa conta."
 
 msgid "page.login.lost_key_contact"
 msgstr "É posible que teñas que crear temporalmente unha nova conta para contactar con nós."
@@ -1051,6 +1056,24 @@ msgstr "A lista está valeira."
 
 msgid "page.list.new_item"
 msgstr "Engade ou elimina arquivos desta lista buscando un arquivo e abrindo a lapela \"Lista\"."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Pefil"
@@ -1084,6 +1107,36 @@ msgstr "Aínda non hai listas"
 
 msgid "page.profile.lists.new_list"
 msgstr "Crea unha nova lista buscando un arquivo e abrindo a lapela \"Listas\"."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Recuperar chave secreta"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Chave secreta atopada:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Non se atopou ningunha doazón para este identificador."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Se perdeu a súa chave secreta, introduza abaixo un dos identificadores da súa doazón.\n"
+"            Buscaremos a chave secreta da súa conta."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID da doazón, ID do recibo, destinatario do correo electrónico da tarxeta agasallo, destinatario do correo electrónico de asistencia, ou enderezo cripto ao que enviou a súa doazón:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "p.ex."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Recuperar chave secreta"
 
 msgid "blog.ai-copyright.title"
 msgstr "A reforma dos dereitos de autor é necesaria para a seguridade nacional"
@@ -3207,18 +3260,6 @@ msgstr "Libgen.rs Non Ficción"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Ficción"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(pulse tamén \"GET\" na parte superior)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(pulse \"GET\" na parte superior)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "os seus anuncios son coñecidos por conter software malicioso, así que usa un bloqueador de anuncios ou non fagas clic nos anuncios"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3233,6 +3274,18 @@ msgstr "Z-Library en Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(requiere o Navegador Tor)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(pulse tamén \"GET\" na parte superior)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(pulse \"GET\" na parte superior)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "os seus anuncios son coñecidos por conter software malicioso, así que usa un bloqueador de anuncios ou non fagas clic nos anuncios"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3789,6 +3842,10 @@ msgstr "Para reclamacións DMCA / copyright, empregue <a {a_copyright}> este for
 
 msgid "page.contact.dmca.delete"
 msgstr "Calquera outra forma de poñerse en contacto con nós sobre reclamacións de dereitos de autor eliminarase automáticamente."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Perdeu a súa chave secreta? <a {a_recover}>Recupérea aquí</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Agradecemos os seus comentarios e preguntas !"
@@ -4403,6 +4460,9 @@ msgstr "buscar"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "De <a {a_href}>aaaaarg.fail</a>. Parece estar bastante completo. Do noso voluntario “cgiym”."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Dun <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. Ten unha alta superposición coas coleccións de artigos existentes, pero moi poucos coincidencias de MD5, polo que decidimos mantelo completamente."
 
@@ -4489,6 +4549,9 @@ msgstr "Raspado de <a {a_href}>docer.pl</a>, un sitio web polaco de intercambio 
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epubs de DuXiu, directamente de DuXiu, recollidos polo voluntario <q>w</q>. Só os libros recentes de DuXiu están dispoñibles directamente a través de ebooks, polo que a maioría destes deben ser recentes."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Arquivos restantes de DuXiu do voluntario <q>m</q>, que non estaban no formato propietario PDG de DuXiu (o principal <a {a_href}>conxunto de datos de DuXiu</a>). Recollidos de moitas fontes orixinais, lamentablemente sen preservar esas fontes na ruta do arquivo."
 
@@ -4531,11 +4594,20 @@ msgstr "Pequena colección de arquivos<q>multipart</q> do Arquivo de Internet."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Arquivos do International Music Score Library Project (IMSLP) do voluntario <q>ya</q>. Estes son maioritariamente de dominio público, pero as leis ao redor diso son complicadas en todo o mundo, e a colección <a {imslpforums}>non se pode normalmente replicar en bloque</a>. <strong>2025-10:</strong> descubrimos que, debido a un erro de raspado, faltan máis de 100.000 ficheiros. Estamos a traballar para corrixilo."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Colección extraída dun editor xaponés de manga polo voluntario <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arquivos xudiciais seleccionados de Longquan</a>, proporcionados polo voluntario <q>c</q>. Algúns metadatos están dispoñibles en <a {a_meta}>index for Longquan archives.xls</a>, e máis información en <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raspado de <a {a_href}>magzdb.org</a>, un aliado de Library Genesis (está vinculado na páxina de inicio de libgen.rs) pero que non quixo proporcionar os seus arquivos directamente. Obtido polo voluntario <q>p</q> a finais de 2023."
@@ -4561,6 +4633,9 @@ msgstr "Ebooks de AvaxHome, un sitio web ruso de intercambio de arquivos."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arquivo de xornais e revistas. Corresponde ao metadatos de <q>newsarch_magz</q> en <a {a1}><q>Outros raspados de metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Raspado do portal <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4584,6 +4659,9 @@ msgstr "Libros turcos. O título do PDF contén o ABNT do libro. O voluntario <q
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Rastrillaxe dunha Biblioteca na sombra <a {a_href1}>«台湾图书馆馆藏书籍（2T）》</a>, realizada pola/unha voluntaria/o «woz9ts». Semella que procede destes sitios oficiais <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Combinamos metadata de <a {a_href4}>台湾特藏预览.zip</a> e <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Convertimos os ficheiros a PDF</a>, pero tamén conservamos os <a {a_href7}>ficheiros .zip orixinais</a> (xa que algúns non se converteron correctamente). Correspóndese coa metadata <q>twlibrary</q> en <a {a1}><q>Outras rastreaxes de metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Outra <q>biblioteca completa do mundo</q> máis. A biblioteca orixinal tamén contén vídeos e música, e preservouse na súa totalidade nun <a {a_href1}>torrent</a>, como curiosidade histórica."
@@ -4594,6 +4672,9 @@ msgstr "Subsubcoleccións (representadas como directorios) da voluntaria/o <q>wo
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Ficheiros restantes de DuXiu do voluntario <q>woz9ts</q>, que non estaban no formato propietario PDG de DuXiu (aínda por converter a PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents polo Arquivo de Anna"
@@ -6336,48 +6417,9 @@ msgstr "Seguinte"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Descargar.</strong> Prema en <a {a_download}>esta ligazón</a> para descargar a súa chave."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Bookmark.</strong>Podes gardar esta páxina para recuperar a túa chave.</li><li {li_item}><strong>Descargar.</strong> Clica <a {a_download}>neste link</a> para descargar a túa chave.</li><li {li_item}><strong>Administrador de contrasinais.</strong> Emprega un administrador de contrasinais para gardar a chave cando a introduzas abaixo.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Xestor de contrasinais.</strong> Use un xestor de contrasinais para gardar a chave cando a introduza abaixo."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Se perdiches a túa chave, por favor <a {a_contact}>contáctanos</a> e proporciona tanta información como sexa posible."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Se non fixo unha doazón, non podemos recuperar a súa conta."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Recuperar chave secreta"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Chave secreta atopada:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Non se atopou ningunha doazón para este identificador."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Se perdeu a súa chave secreta, introduza abaixo un dos identificadores da súa doazón.\n"
-"            Buscaremos a chave secreta da súa conta."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID da doazón, ID do recibo, destinatario do correo electrónico da tarxeta agasallo, destinatario do correo electrónico de asistencia, ou enderezo cripto ao que enviou a súa doazón:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "p.ex."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Recuperar chave secreta"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Perdeu a súa chave secreta? <a {a_recover}>Recupérea aquí</a>."

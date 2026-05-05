@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: fil\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
-"|| n % 10 == 6 || n % 10 == 9);\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Di wastong kahilingan. Bisitahin ang {websites}."
 
@@ -86,6 +69,18 @@ msgstr "naghihintay ng kumpirmasyon mula kay Anna"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "hindi wasto"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Mag-donate"
@@ -989,14 +984,22 @@ msgstr "✅ Ikaw ay naka-log out na. I-reload ang pahina upang muling mag-log in
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ May nagkaproblema. Pakireload ang pahina at subukan muli."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Matagumpay ang pagpaparehistro! Ang iyong lihim na susi ay: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Itabi nang maingat ang susi na ito. Kapag nawala mo ito, mawawalan ka ng access sa iyong account."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Bookmark.</strong> Maaari mong i-bookmark ang pahinang ito upang makuha muli ang iyong susi.</li><li {li_item}><strong>I-download.</strong> I-click ang <a {a_download}>link na ito</a> upang i-download ang iyong susi.</li><li {li_item}><strong>Password manager.</strong> Gumamit ng password manager upang i-save ang susi kapag inilagay mo ito sa ibaba.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>I-download.</strong> I-click ang <a {a_download}>link na ito</a> upang i-download ang iyong key."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Password manager.</strong> Gumamit ng password manager upang i-save ang key kapag inilagay mo ito sa ibaba."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Ilagay ang iyong lihim na susi upang mag-log in:"
@@ -1019,8 +1022,9 @@ msgstr "Wala ka pang account?"
 msgid "page.account.logged_out.register.button"
 msgstr "Magrehistro ng bagong account"
 
-msgid "page.login.lost_key"
-msgstr "Kung nawala mo ang iyong susi, mangyaring <a {a_contact}>makipag-ugnayan sa amin</a> at magbigay ng pinakamaraming impormasyong maaari."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Kung hindi ka nagbigay ng donasyon, hindi namin maibabalik ang iyong account."
 
 msgid "page.login.lost_key_contact"
 msgstr "Maaaring kailanganin mong pansamantalang gumawa ng bagong account upang makipag-ugnayan sa amin."
@@ -1051,6 +1055,24 @@ msgstr "Walang laman ang listahan."
 
 msgid "page.list.new_item"
 msgstr "Magdagdag o mag-alis sa listahang ito sa pamamagitan ng paghahanap ng file at pagbubukas ng tab na “Mga Listahan”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profile"
@@ -1084,6 +1106,36 @@ msgstr "Wala pang mga listahan"
 
 msgid "page.profile.lists.new_list"
 msgstr "Gumawa ng bagong listahan sa pamamagitan ng paghahanap ng file at pagbubukas ng tab na “Mga Listahan”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "I-recover ang secret key"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Nahanap ang secret key:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Walang nahanap na donasyon para sa identifier na ito."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Kung nawala mo ang iyong secret key, ilagay sa ibaba ang isa sa mga identifier mula sa iyong donasyon.\n"
+"            Hahanapin namin ang secret key para sa iyong account."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Donation ID, receipt ID, email ng tumanggap ng gift card, email ng tumanggap ng suporta, o crypto address na pinadalhan mo ng iyong donasyon:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "hal."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "I-recover ang secret key"
 
 msgid "blog.ai-copyright.title"
 msgstr "Kailangan ang reporma sa copyright para sa pambansang seguridad"
@@ -3211,18 +3263,6 @@ msgstr "Libgen.rs Non-Fiction"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Fiction"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(ika-click din ang “GET” sa itaas)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(ika-click ang “GET” sa itaas)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "Kilala ang kanilang mga ad na may taglay na mapaminsalang software, kaya gumamit ng ad blocker o huwag mag-click ng mga ad"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3237,6 +3277,18 @@ msgstr "Z-Library sa Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(nangangailangan ng Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(ika-click din ang “GET” sa itaas)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(ika-click ang “GET” sa itaas)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "Kilala ang kanilang mga ad na may taglay na mapaminsalang software, kaya gumamit ng ad blocker o huwag mag-click ng mga ad"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3792,6 +3844,10 @@ msgstr "Para sa mga claim sa DMCA / copyright, gamitin ang <a {a_copyright}>porm
 
 msgid "page.contact.dmca.delete"
 msgstr "Awtomatikong buburahin ang anumang iba pang paraan ng pakikipag-ugnayan sa amin tungkol sa mga claim sa copyright."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Nawala ang iyong secret key? <a {a_recover}>I-recover ito dito</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Malugod naming tinatanggap ang inyong puna at mga tanong!"
@@ -4406,6 +4462,9 @@ msgstr "maghanap"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Mula sa <a {a_href}>aaaaarg.fail</a>. Mukhang medyo kumpleto. Mula sa aming boluntaryong <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Mula sa isang <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. May medyo mataas na overlap sa mga umiiral na koleksiyon ng mga papel, ngunit napakakaunti ng tugmang MD5, kaya nagpasya kaming panatilihin ito nang buo."
 
@@ -4492,6 +4551,9 @@ msgstr "Scrape ng <a {a_href}>docer.pl</a>, isang Polish na website ng pagbabaha
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Mga DuXiu epub, direkta mula sa DuXiu, tinipon ng boluntaryong <q>w</q>. Mga kamakailang aklat ng DuXiu lamang ang direktang available sa pamamagitan ng ebooks, kaya karamihan sa mga ito ay malamang na bago."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Natitirang mga file ng DuXiu mula sa boluntaryong <q>m</q>, na wala sa pagmamay-aring PDG format ng DuXiu (ang pangunahing <a {a_href}>dataset ng DuXiu</a>). Tinipon mula sa maraming orihinal na pinagmulan, sa kasamaang-palad nang hindi napapanatili ang mga pinagmulan sa filepath."
 
@@ -4534,11 +4596,20 @@ msgstr "Munting koleksiyon ng mga <q>multipart</q> na file mula sa Internet Arch
 msgid "page.datasets.upload.source.imslp"
 msgstr "Mga file ng International Music Score Library Project (IMSLP) mula sa boluntaryong <q>ya</q>. Karamihan sa mga ito ay public domain, ngunit masalimuot ang mga batas ukol dito sa iba’t ibang panig ng mundo, at ang koleksiyong ito <a {imslpforums}>ay karaniwang hindi puwedeng i-mirror nang maramihan</a>. <strong>2025-10:</strong> natuklasan naming dahil sa isang error sa pag-scrape, mahigit 100k file ang nawawala. Sinisikap naming maitama ito."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Koleksiyong na-scrape mula sa isang Japanese Manga publisher ng boluntaryong <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Piniling mga arkibong panghukuman ng Longquan</a>, ibinigay ng boluntaryong <q>c</q>. May ilang metadata na available sa <a {a_meta}>index for Longquan archives.xls</a>, at higit pang impormasyon sa <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape ng <a {a_href}>magzdb.org</a>, isang kaalyado ng Library Genesis (naka-link ito sa homepage ng libgen.rs) ngunit ayaw nilang ibigay nang direkta ang kanilang mga file. Nakuha ng boluntaryong <q>p</q> noong huling bahagi ng 2023."
@@ -4564,6 +4635,9 @@ msgstr "Mga ebook mula sa AvaxHome, isang Ruso na website para sa pagbabahagi ng
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arkibo ng mga pahayagan at magasin. Katumbas nito ang <q>newsarch_magz</q> metadata sa <a {a1}><q>Iba pang metadata scrapes</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Pag-scrape ng <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4587,6 +4661,9 @@ msgstr "Mga aklat sa Turkish. Naglalaman ang pamagat ng PDF ng ABNT ng aklat. Ip
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Pag-scrape mula sa isang shadow library <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, ni boluntaryong “woz9ts”. Mukhang nagmula ito sa mga opisyal na site na ito <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Pinagsama namin ang metadata mula sa <a {a_href4}>台湾特藏预览.zip</a> at <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Kinonvert namin ang mga file sa PDF</a> ngunit pinanatili rin ang <a {a_href7}>orihinal na mga .zip file</a> (dahil may ilan na hindi naikonvert nang maayos). Tumutugma ito sa metadata na <q>twlibrary</q> sa <a {a1}><q>Iba pang mga pag-scrape ng metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Isa na namang <q>kumpletong aklatan ng mundo</q>. Naglalaman din ang orihinal na aklatan ng mga video at musika, at napanatili ito nang buo sa isang <a {a_href1}>torrent</a>, bilang isang makasaysayang kuryosidad."
@@ -4597,6 +4674,9 @@ msgstr "Mga sub-sub-koleksiyon (kinakatawan bilang mga direktoryo) mula sa bolun
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Natitirang mga file ng DuXiu mula sa boluntaryong <q>woz9ts</q>, na wala sa pagmamay-aring PDG format ng DuXiu (kailangan pang i-convert sa PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Mga torrent ng Arkibo ni Anna"
@@ -6152,48 +6232,9 @@ msgstr "Susunod"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>I-download.</strong> I-click ang <a {a_download}>link na ito</a> upang i-download ang iyong key."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Bookmark.</strong> Maaari mong i-bookmark ang pahinang ito upang makuha muli ang iyong susi.</li><li {li_item}><strong>I-download.</strong> I-click ang <a {a_download}>link na ito</a> upang i-download ang iyong susi.</li><li {li_item}><strong>Password manager.</strong> Gumamit ng password manager upang i-save ang susi kapag inilagay mo ito sa ibaba.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Password manager.</strong> Gumamit ng password manager upang i-save ang key kapag inilagay mo ito sa ibaba."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Kung nawala mo ang iyong susi, mangyaring <a {a_contact}>makipag-ugnayan sa amin</a> at magbigay ng pinakamaraming impormasyong maaari."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Kung hindi ka nagbigay ng donasyon, hindi namin maibabalik ang iyong account."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "I-recover ang secret key"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Nahanap ang secret key:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Walang nahanap na donasyon para sa identifier na ito."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Kung nawala mo ang iyong secret key, ilagay sa ibaba ang isa sa mga identifier mula sa iyong donasyon.\n"
-"            Hahanapin namin ang secret key para sa iyong account."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Donation ID, receipt ID, email ng tumanggap ng gift card, email ng tumanggap ng suporta, o crypto address na pinadalhan mo ng iyong donasyon:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "hal."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "I-recover ang secret key"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Nawala ang iyong secret key? <a {a_recover}>I-recover ito dito</a>."

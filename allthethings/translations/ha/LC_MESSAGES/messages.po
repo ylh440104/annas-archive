@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-04-22 05:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ha\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Buƙata ba ta inganta ba. Ziyarci {websites}."
 
@@ -84,6 +69,18 @@ msgstr "ana jiran Anna ta tabbatar"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "ba ingantacce ba"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Ba da gudummawa"
@@ -991,14 +988,22 @@ msgstr "✅ Yanzu kun fita. Sake ɗora shafin don sake shiga."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Wani abu ya tafi ba daidai ba. Da fatan a sake loda shafin kuma a gwada kuma."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "An yi rajista cikin nasara! Maɓallin sirrinku shi ne: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Ajiye wannan maɓalli da kyau. Idan kuka rasa shi, za ku rasa damar shiga asusunku."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Alamar shafi.</strong> Kuna iya sanya alamar shafi ga wannan shafi don dawo da maɓallinku.</li><li {li_item}><strong>Sauke.</strong> Danna <a {a_download}>wannan mahaɗin</a> don sauke maɓallinku.</li><li {li_item}><strong>Manajan kalmomin sirri.</strong> Yi amfani da manajan kalmomin sirri don ajiye maɓallin yayin da kuke shigar da shi a ƙasa.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Saukarwa.</strong> Danna <a {a_download}>wannan mahaɗin</a> don sauke mabuɗinka."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Mai sarrafa kalmomin sirri.</strong> Yi amfani da mai sarrafa kalmomin sirri don adana mabuɗin lokacin da ka shigar da shi a ƙasa."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Shigar da maɓallin sirrinku don shiga:"
@@ -1021,8 +1026,9 @@ msgstr "Ba ku da asusu tukuna?"
 msgid "page.account.logged_out.register.button"
 msgstr "Yi rajistar sabon asusu"
 
-msgid "page.login.lost_key"
-msgstr "Idan kun rasa maɓallinku, don Allah <a {a_contact}>tuntuɓe mu</a> kuma ku bayar da bayanai gwargwadon iko."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Idan ba ka yi gudummawa ba, ba za mu iya dawo da asusunka ba."
 
 msgid "page.login.lost_key_contact"
 msgstr "Wataƙila sai kun ƙirƙiri sabon asusu na ɗan lokaci domin ku tuntuɓe mu."
@@ -1053,6 +1059,24 @@ msgstr "Jerin babu komai."
 
 msgid "page.list.new_item"
 msgstr "Ƙara ko cire daga wannan jeri ta hanyar nemo fayil sannan ka buɗe shafin “Jeri”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Bayanan martaba"
@@ -1086,6 +1110,36 @@ msgstr "Har yanzu babu jeraye"
 
 msgid "page.profile.lists.new_list"
 msgstr "Ƙirƙiri sabon jeri ta hanyar nemo fayil sannan ka buɗe shafin “Jeri”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Dawo da mabuɗin sirri"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "An samo mabuɗin sirri:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Ba a sami wata gudummawa da ta dace da wannan tantancewa ba."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Idan ka rasa mabuɗin sirrinka, shigar da ɗaya daga cikin masu tantancewa daga gudummawarka a ƙasa.\n"
+"            Za mu bincika mabuɗin sirri na asusunka."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID ɗin gudummawa, ID ɗin rasit, imel ɗin mai karɓar katin kyauta, imel ɗin mai karɓar tallafi, ko adireshin crypto da ka aika gudummawarka zuwa:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "misali"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Dawo da mabuɗin sirri"
 
 #, fuzzy
 msgid "blog.ai-copyright.title"
@@ -3286,18 +3340,6 @@ msgstr "Libgen.rs Na Gaskiya (Non‑Fiction)"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Labari (Fiction)"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(Haka kuma danna “GET” a sama)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(danna “GET” a sama)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "an san tallace-tallacensu na ƙunshe da manhajar cutarwa, don haka yi amfani da ad blocker ko kuma kada ka danna tallace-tallace"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3312,6 +3354,18 @@ msgstr "Z-Library a kan Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(na buƙatar Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(Haka kuma danna “GET” a sama)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(danna “GET” a sama)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "an san tallace-tallacensu na ƙunshe da manhajar cutarwa, don haka yi amfani da ad blocker ko kuma kada ka danna tallace-tallace"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3868,6 +3922,10 @@ msgstr "Don korafe-korafen DMCA / haƙƙin mallaka, yi amfani da <a {a_copyright
 
 msgid "page.contact.dmca.delete"
 msgstr "Duk wasu hanyoyin tuntuɓar mu game da da’awar haƙƙin mallaka za a goge su ta atomatik."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Ka rasa mabuɗin sirrinka? <a {a_recover}>Dawo da shi a nan</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Muna matuƙar maraba da ra’ayoyinku da tambayoyinku!"
@@ -4482,6 +4540,9 @@ msgstr "bincike"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Daga <a {a_href}>aaaaarg.fail</a>. Yana kama da cikakke sosai. Daga mai sa-kai ɗinmu <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Daga torrent na <a {a_href}><q>ACM Digital Library 2020</q></a>. Yana da babban daidaituwa da tarukan takardu da ake da su, amma ƙarancin daidaiton MD5, don haka muka yanke shawarar a bar shi gaba ɗaya."
 
@@ -4568,6 +4629,9 @@ msgstr "Scrape na <a {a_href}>docer.pl</a>, wani gidan raba fayil na Poland da y
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "epub na DuXiu, kai tsaye daga DuXiu, wanda mai sa-kai <q>w</q> ya tattara. Littattafan DuXiu na baya-bayan nan kaɗai ake samunsu kai tsaye ta ebooks, don haka mafi yawansu dole ne na baya-bayan nan ne."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Ragowar fayilolin DuXiu daga mai sa kai <q>m</q>, waɗanda ba su kasance a tsarin PDG na mallakar DuXiu ba (babban <a {a_href}>kundin bayanan DuXiu</a>). An tattara su daga tushe na asali da dama, amma abin takaici ba tare da adana waɗannan tushe a cikin hanyar fayil (filepath) ba."
 
@@ -4610,11 +4674,20 @@ msgstr "Ƙaramin tarin fayilolin <q>multipart</q> daga Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Fayilolin International Music Score Library Project (IMSLP) daga sa-kai <q>ya</q>. Mafi yawansu na mallakar jama’a (public domain) ne, amma dokoki game da hakan suna da rikitarwa a duniya, kuma tarin <a {imslpforums}>ba ya yawan yiwuwa a yi masa madubi gaba ɗaya (in bulk)</a>. <strong>2025-10:</strong> mun gano cewa saboda kuskuren tattaro (scraping), fiye da fayiloli 100k sun ɓace. Muna ƙoƙarin gyara wannan."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Tarin da aka kwashe (scrape) daga wani gidan buga Manga na Japan ta mai sa kai <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Zaɓaɓɓun kundin ajiya na shari’a na Longquan</a>, wanda mai sa kai <q>c</q> ya bayar. Akwai wasu metadata a cikin <a {a_meta}>index for Longquan archives.xls</a>, da ƙarin bayani a cikin <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape na <a {a_href}>magzdb.org</a>, abokin haɗin gwiwa na Library Genesis (ana haɗa shi a shafin farko na libgen.rs) amma ba su so su ba da fayilolinsu kai tsaye ba. Mai sa kai <q>p</q> ne ya samo shi a ƙarshen 2023."
@@ -4640,6 +4713,9 @@ msgstr "Ebooks daga AvaxHome, wani gidan yanar gizon raba fayiloli na Rasha."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Taskar jaridu da mujallu. Ya yi daidai da metadata <q>newsarch_magz</q> a cikin <a {a1}><q>Other metadata scrapes</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Tattara bayanan <a {a1}>Cibiyar Bayanan Falsafa</a>."
@@ -4664,6 +4740,9 @@ msgstr "Littattafan Turkiyya. Taken PDF ɗin ya ƙunshi ABNT na littafin. Mai ba
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Kwafin wani “shadow library” <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, daga mai sa-kai “woz9ts”. Ya yi kama da yana fitowa ne daga waɗannan shafukan hukuma <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Mun haɗa metadata daga <a {a_href4}>台湾特藏预览.zip</a> da <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Mun <a {a_href6}>maida fayiloli zuwa PDF</a> amma mun kuma ajiye <a {a_href7}>asalin fayilolin .zip</a> (tunda wasu ba su canza yadda ya kamata ba). Ya yi daidai da metadata <q>twlibrary</q> a cikin <a {a1}><q>Sauran kwaf ɗin metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Wani kuma <q>cikakken ɗakin karatu na duniya</q>. Asalin ɗakin karatun ma ya ƙunshi bidiyoyi da kiɗa, kuma an adana shi gaba ɗaya a cikin <a {a_href1}>torrent</a>, a matsayin abin sha’awar tarihin da aka ajiye."
@@ -4674,6 +4753,9 @@ msgstr "Ƙananan-ƙananan tarin (ana wakilta su a matsayin kundin adireshi) daga
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Ragowar fayilolin DuXiu daga mai sa kai <q>woz9ts</q>, waɗanda ba su kasance a tsarin PDG na mallakar DuXiu ba (har yanzu za a maida su zuwa PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents na Taskar Anna"
@@ -6228,48 +6310,9 @@ msgstr "Na gaba"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Saukarwa.</strong> Danna <a {a_download}>wannan mahaɗin</a> don sauke mabuɗinka."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Alamar shafi.</strong> Kuna iya sanya alamar shafi ga wannan shafi don dawo da maɓallinku.</li><li {li_item}><strong>Sauke.</strong> Danna <a {a_download}>wannan mahaɗin</a> don sauke maɓallinku.</li><li {li_item}><strong>Manajan kalmomin sirri.</strong> Yi amfani da manajan kalmomin sirri don ajiye maɓallin yayin da kuke shigar da shi a ƙasa.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Mai sarrafa kalmomin sirri.</strong> Yi amfani da mai sarrafa kalmomin sirri don adana mabuɗin lokacin da ka shigar da shi a ƙasa."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Idan kun rasa maɓallinku, don Allah <a {a_contact}>tuntuɓe mu</a> kuma ku bayar da bayanai gwargwadon iko."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Idan ba ka yi gudummawa ba, ba za mu iya dawo da asusunka ba."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Dawo da mabuɗin sirri"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "An samo mabuɗin sirri:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Ba a sami wata gudummawa da ta dace da wannan tantancewa ba."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Idan ka rasa mabuɗin sirrinka, shigar da ɗaya daga cikin masu tantancewa daga gudummawarka a ƙasa.\n"
-"            Za mu bincika mabuɗin sirri na asusunka."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID ɗin gudummawa, ID ɗin rasit, imel ɗin mai karɓar katin kyauta, imel ɗin mai karɓar tallafi, ko adireshin crypto da ka aika gudummawarka zuwa:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "misali"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Dawo da mabuɗin sirri"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Ka rasa mabuɗin sirrinka? <a {a_recover}>Dawo da shi a nan</a>."

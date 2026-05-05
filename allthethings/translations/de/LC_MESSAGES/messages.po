@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: de\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Ungültige Anfrage. Besuche {websites}."
 
@@ -85,6 +69,18 @@ msgstr "wartet auf Annas Bestätigung"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "ungültig"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Spenden"
@@ -992,14 +988,22 @@ msgstr "✅ Du bist jetzt abgemeldet. Aktualisiere die Webseite um dich erneut a
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Es ist etwas schief gelaufen. Bitte aktualisiere die Seite und versuche es erneut."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrierung erfolgreich! Dein Geheimcode ist: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Speichere den Geheimcode sorgfältig ab. Wenn du diesen nicht mehr hast, verlierst du den Zugang zu deinem Konto."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Lesezeichen.</strong> Du kannst diese Seite als Lesezeichen speichern, um zu deinem Geheimcode zurückzukehren.</li><li {li_item}><strong>Herunterladen.</strong> Klicke <a {a_download}>diesen Link</a> um deinen Code herunterzuladen.</li><li {li_item}><strong>Passwort-Manager.</strong> Der Einfachheit halber ist der Geheimcode oben vorab ausgefüllt, sodass du ihn beim Anmelden im Passwort-Manager speichern kannst.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Herunterladen.</strong> Klicken Sie auf <a {a_download}>diesen Link</a>, um Ihren Schlüssel herunterzuladen."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Passwortmanager.</strong> Verwenden Sie einen Passwortmanager, um den Schlüssel zu speichern, wenn Sie ihn unten eingeben."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Gib deinen Geheimcode ein, um dich anzumelden:"
@@ -1022,8 +1026,9 @@ msgstr "Du hast noch keinen Account?"
 msgid "page.account.logged_out.register.button"
 msgstr "Registriere einen neuen Account"
 
-msgid "page.login.lost_key"
-msgstr "Wenn dein Geheimcode verloren gegangen ist, <a {a_contact}>kontaktiere</a> uns bitte und gib so viele Informationen wie möglich an."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Wenn Sie keine Spende getätigt haben, können wir Ihr Konto nicht wiederherstellen."
 
 msgid "page.login.lost_key_contact"
 msgstr "Lege wenn nötig ein temporäres Konto an, um uns zu kontaktieren."
@@ -1054,6 +1059,24 @@ msgstr "Liste ist leer."
 
 msgid "page.list.new_item"
 msgstr "Füge Einträge hinzu oder entferne sie indem du eine Datei findest und die „Liste“ Registerkarte öffnest."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -1087,6 +1110,36 @@ msgstr "Keine Listen"
 
 msgid "page.profile.lists.new_list"
 msgstr "Erstelle eine neue Liste indem du eine Datei findest und die „Liste“ Registerkarte öffnest."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Geheimen Schlüssel wiederherstellen"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Geheimer Schlüssel gefunden:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Für diese Kennung wurde keine Spende gefunden."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Wenn Sie Ihren geheimen Schlüssel verloren haben, geben Sie unten eine der Kennungen aus Ihrer Spende ein.\n"
+"            Wir suchen dann den geheimen Schlüssel für Ihr Konto."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Spenden-ID, Beleg-ID, E-Mail-Empfänger der Geschenkkarte, E-Mail-Empfänger des Supports oder Krypto-Adresse, an die Sie Ihre Spende gesendet haben:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "z. B."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Geheimen Schlüssel wiederherstellen"
 
 msgid "blog.ai-copyright.title"
 msgstr "Urheberrechtsreform ist notwendig für die nationale Sicherheit"
@@ -3210,18 +3263,6 @@ msgstr "Libgen.rs Non-Fiction"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Fiction"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(oben \"GET\" anklicken)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(oben \"GET\" anklicken)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "Es ist bekannt, dass ihre Anzeigen bösartige Software enthalten, also verwende einen Werbeblocker oder klicke auf keine Anzeigen"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3236,6 +3277,18 @@ msgstr "Z-Library auf Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(benötigt den Tor-Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(oben \"GET\" anklicken)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(oben \"GET\" anklicken)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "Es ist bekannt, dass ihre Anzeigen bösartige Software enthalten, also verwende einen Werbeblocker oder klicke auf keine Anzeigen"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3792,6 +3845,10 @@ msgstr "Für DMCA / Urheberrechtsansprüche nutze <a {a_copyright}>dieses Formul
 
 msgid "page.contact.dmca.delete"
 msgstr "Jeder Versuch, uns auf andere Weise bezüglich Urheberrechtsansprüchen zu kontaktieren, wird automatisch gelöscht."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Geheimen Schlüssel verloren? <a {a_recover}>Hier wiederherstellen</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Wir freuen uns sehr auf Ihr Feedback und Ihre Fragen!"
@@ -4406,6 +4463,9 @@ msgstr "suchen"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Von <a {a_href}>aaaaarg.fail</a>. Scheint ziemlich vollständig zu sein. Von unserem Freiwilligen <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Von einem <a {a_href}><q>ACM Digital Library 2020</q></a> Torrent. Hat eine ziemlich hohe Überschneidung mit bestehenden wissenschaftlichen Aufsatzsammlungen, aber sehr wenige MD5-Übereinstimmungen, daher haben wir beschlossen, es vollständig zu behalten."
 
@@ -4492,6 +4552,9 @@ msgstr "Scrape von <a {a_href}>docer.pl</a>, einer polnischen File-Sharing-Websi
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu EPUBs, direkt von DuXiu, gesammelt vom Freiwilligen <q>w</q>. Nur aktuelle DuXiu-Bücher sind direkt als E-Books verfügbar, daher müssen die meisten davon neueren Datums sein."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Verbleibende DuXiu-Dateien vom Freiwilligen <q>m</q>, die nicht im proprietären PDG-Format von DuXiu waren (der Haupt-<a {a_href}>DuXiu-Datensatz</a>). Gesammelt aus vielen Originalquellen, leider ohne diese Quellen im Dateipfad zu nennen."
 
@@ -4534,11 +4597,20 @@ msgstr "Kleine Sammlung von <q>multipart</q>-Dateien aus dem Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Dateien des International Music Score Library Project (IMSLP) vom Freiwilligen <q>ya</q>. Diese sind größtenteils gemeinfrei, aber die Rechtslage dazu ist weltweit kompliziert, und die Sammlung <a {imslpforums}>kann normalerweise nicht in großen Mengen gespiegelt werden</a>. <strong>2025-10:</strong> Wir haben entdeckt, dass aufgrund eines Scraping-Fehlers über 100 Tsd. Dateien fehlen. Wir versuchen, dies zu korrigieren."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Sammlung, gescrapt von einem japanischen Manga-Verlag vom Freiwilligen <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Ausgewählte Gerichtsarchive von Longquan</a>, bereitgestellt vom Freiwilligen <q>c</q>. Einige metadata sind im <a {a_meta}>Index für Longquan archives.xls</a> verfügbar, und weitere Informationen in <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape von <a {a_href}>magzdb.org</a>, einem Verbündeten von Library Genesis (ist auf der libgen.rs-Homepage verlinkt), der seine Dateien jedoch nicht direkt bereitstellen wollte. Erhalten vom Freiwilligen <q>p</q> Ende 2023."
@@ -4564,6 +4636,9 @@ msgstr "E-Books von AvaxHome, einer russischen Filesharing-Webseite."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archiv von Zeitungen und Zeitschriften. Entspricht den <q>newsarch_magz</q> Metadaten in <a {a1}><q>Andere Metadaten Scrapes</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape des <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4587,6 +4662,9 @@ msgstr "Türkische Bücher. Der PDF-Titel enthält die ABNT des Buches. Freiwill
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Scrape einer Schattenbibliothek <a {a_href1}>„台湾图书馆馆藏书籍（2T）“</a>, von dem Freiwilligen „woz9ts“. Es scheint von diesen offiziellen Websites zu stammen: <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Wir haben metadata aus <a {a_href4}>台湾特藏预览.zip</a> und <a {a_href5}>【新】台湾特藏目录.xlsx</a> zusammengeführt. Wir haben <a {a_href6}>Dateien in PDFs umgewandelt</a>, aber auch die <a {a_href7}>originalen .zip-Dateien</a> beibehalten (da einige nicht korrekt konvertiert wurden). Entspricht den <q>twlibrary</q>-metadata in <a {a1}><q>Andere metadata-Scrapes</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Noch eine <q>vollständige Bibliothek der Welt</q>. Die ursprüngliche Bibliothek enthält auch Videos und Musik und wurde als historische Kuriosität vollständig in einem <a {a_href1}>Torrent</a> bewahrt."
@@ -4597,6 +4675,9 @@ msgstr "Unter-Unter-Sammlungen (als Verzeichnisse dargestellt) vom Freiwilligen 
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Verbleibende DuXiu-Dateien vom Freiwilligen <q>woz9ts</q>, die nicht im proprietären DuXiu-PDG-Format vorlagen (müssen noch in PDF konvertiert werden)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents von Annas Archiv"
@@ -6574,48 +6655,9 @@ msgstr "Nächste"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Herunterladen.</strong> Klicken Sie auf <a {a_download}>diesen Link</a>, um Ihren Schlüssel herunterzuladen."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Lesezeichen.</strong> Du kannst diese Seite als Lesezeichen speichern, um zu deinem Geheimcode zurückzukehren.</li><li {li_item}><strong>Herunterladen.</strong> Klicke <a {a_download}>diesen Link</a> um deinen Code herunterzuladen.</li><li {li_item}><strong>Passwort-Manager.</strong> Der Einfachheit halber ist der Geheimcode oben vorab ausgefüllt, sodass du ihn beim Anmelden im Passwort-Manager speichern kannst.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Passwortmanager.</strong> Verwenden Sie einen Passwortmanager, um den Schlüssel zu speichern, wenn Sie ihn unten eingeben."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Wenn dein Geheimcode verloren gegangen ist, <a {a_contact}>kontaktiere</a> uns bitte und gib so viele Informationen wie möglich an."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Wenn Sie keine Spende getätigt haben, können wir Ihr Konto nicht wiederherstellen."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Geheimen Schlüssel wiederherstellen"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Geheimer Schlüssel gefunden:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Für diese Kennung wurde keine Spende gefunden."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Wenn Sie Ihren geheimen Schlüssel verloren haben, geben Sie unten eine der Kennungen aus Ihrer Spende ein.\n"
-"            Wir suchen dann den geheimen Schlüssel für Ihr Konto."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Spenden-ID, Beleg-ID, E-Mail-Empfänger der Geschenkkarte, E-Mail-Empfänger des Supports oder Krypto-Adresse, an die Sie Ihre Spende gesendet haben:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "z. B."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Geheimen Schlüssel wiederherstellen"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Geheimen Schlüssel verloren? <a {a_recover}>Hier wiederherstellen</a>."

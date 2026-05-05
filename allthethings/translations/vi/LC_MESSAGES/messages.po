@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: vi\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Yêu cầu không hợp lệ. Truy cập {websites}."
 
@@ -85,6 +69,18 @@ msgstr "đang đợi Anna xác nhận"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "không hợp lệ"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Quyên góp"
@@ -992,14 +988,22 @@ msgstr "✅ Bạn đã đăng xuất. Tải lại trang để đăng nhập lạ
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Đã xảy ra lỗi. Hãy tải lại trang và thử lại."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Đăng ký thành công! Khóa bí mật của bạn là: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Hãy lưu mã này cẩn thận. Nếu bạn làm mất, bạn sẽ mất quyền truy cập vào tài khoản của mình."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Đánh dấu trang.</strong> Bạn có thể đánh dấu trang này để lấy lại mã của mình.</li><li {li_item}><strong>Tải xuống.</strong> Nhấp vào <a {a_download}>liên kết này</a> để tải xuống mã của bạn.</li><li {li_item}><strong>Trình quản lý mật khẩu.</strong> Sử dụng trình quản lý mật khẩu để lưu mã khi bạn nhập nó bên dưới.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Tải xuống.</strong> Nhấp vào <a {a_download}>liên kết này</a> để tải xuống khóa của bạn."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Trình quản lý mật khẩu.</strong> Hãy dùng trình quản lý mật khẩu để lưu khóa khi bạn nhập bên dưới."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Nhập khóa bí mật của bạn để đăng nhập:"
@@ -1022,8 +1026,9 @@ msgstr "Chưa có tài khoản?"
 msgid "page.account.logged_out.register.button"
 msgstr "Tạo tài khoản mới"
 
-msgid "page.login.lost_key"
-msgstr "Nếu bạn mất mã, vui lòng <a {a_contact}>liên hệ với chúng tôi</a> và cung cấp càng nhiều thông tin càng tốt."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Nếu bạn không quyên góp, chúng tôi không thể khôi phục tài khoản của bạn."
 
 msgid "page.login.lost_key_contact"
 msgstr "Bạn có thể phải tạm thời tạo một tài khoản mới để liên hệ với chúng tôi."
@@ -1054,6 +1059,24 @@ msgstr "Danh sách trống."
 
 msgid "page.list.new_item"
 msgstr "Thêm hoặc xóa khỏi danh sách này bằng cách tìm tệp và mở tab “Danh sách”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Hồ sơ"
@@ -1087,6 +1110,36 @@ msgstr "Chưa có danh sách nào"
 
 msgid "page.profile.lists.new_list"
 msgstr "Tạo danh sách mới bằng cách tìm tệp và mở tab “Danh sách”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Khôi phục Mật khẩu bí mật"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Đã tìm thấy Mật khẩu bí mật:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Không tìm thấy khoản quyên góp nào cho mã định danh này."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Nếu bạn làm mất Mật khẩu bí mật, hãy nhập một trong các mã định danh từ khoản quyên góp của bạn bên dưới.\n"
+"            Chúng tôi sẽ tra cứu Mật khẩu bí mật cho tài khoản của bạn."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID quyên góp, ID biên nhận, email người nhận thẻ quà tặng, email người nhận hỗ trợ, hoặc địa chỉ tiền mã hóa mà bạn đã gửi khoản quyên góp tới:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "ví dụ:"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Khôi phục Mật khẩu bí mật"
 
 msgid "blog.ai-copyright.title"
 msgstr "Cải cách bản quyền là cần thiết cho an ninh quốc gia"
@@ -3210,18 +3263,6 @@ msgstr "Libgen.rs Phi hư cấu"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Viễn tưởng"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(cũng nhấp vào “NHẬN” ở trên cùng)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(nhấp vào “NHẬN” ở trên cùng)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "quảng cáo của họ được biết là chứa phần mềm độc hại, vì vậy nên sử dụng trình chặn quảng cáo hoặc không nhấp vào những quảng cáo"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3236,6 +3277,18 @@ msgstr "Z-Library trên Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(cần trình duyệt Tor)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(cũng nhấp vào “NHẬN” ở trên cùng)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(nhấp vào “NHẬN” ở trên cùng)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "quảng cáo của họ được biết là chứa phần mềm độc hại, vì vậy nên sử dụng trình chặn quảng cáo hoặc không nhấp vào những quảng cáo"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3791,6 +3844,10 @@ msgstr "Đối với các khiếu nại DMCA / bản quyền, sử dụng <a {a_
 
 msgid "page.contact.dmca.delete"
 msgstr "Bất kỳ cách liên hệ nào khác về khiếu nại bản quyền sẽ tự động bị xóa."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Bạn làm mất Mật khẩu bí mật? <a {a_recover}>Khôi phục tại đây</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Chúng tôi rất hoan nghênh các phản hồi và câu hỏi của bạn!"
@@ -4404,6 +4461,9 @@ msgstr "tìm kiếm"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Từ <a {a_href}>aaaaarg.fail</a>. Có vẻ khá đầy đủ. Từ tình nguyện viên <q>cgiym</q> của chúng tôi."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Từ một <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. Có sự trùng lặp khá cao với các bộ sưu tập bài báo hiện có, nhưng rất ít trùng khớp MD5, vì vậy chúng tôi quyết định giữ nguyên hoàn toàn."
 
@@ -4490,6 +4550,9 @@ msgstr "Bản cào dữ liệu từ <a {a_href}>docer.pl</a>, một website chia
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub, trực tiếp từ DuXiu, do tình nguyện viên <q>w</q> thu thập. Chỉ các sách DuXiu gần đây mới có sẵn trực tiếp qua ebooks, vì vậy phần lớn trong số này hẳn là sách gần đây."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Các tệp DuXiu còn lại từ tình nguyện viên <q>m</q>, không ở định dạng PDG độc quyền của DuXiu (Datasets <a {a_href}>DuXiu</a> chính). Được thu thập từ nhiều nguồn gốc khác nhau, tiếc là không giữ lại các nguồn đó trong đường dẫn tệp."
 
@@ -4532,11 +4595,20 @@ msgstr "Bộ sưu tập nhỏ các tệp <q>multipart</q> từ Internet Archive.
 msgid "page.datasets.upload.source.imslp"
 msgstr "Các tệp của Dự án Thư viện Bản nhạc Quốc tế (IMSLP) do tình nguyện viên <q>ya</q> thực hiện. Phần lớn thuộc phạm vi công cộng, nhưng luật liên quan đến vấn đề này khá phức tạp trên toàn thế giới, và bộ sưu tập này <a {imslpforums}>thường không thể được mirror hàng loạt</a>. <strong>2025-10:</strong> chúng tôi phát hiện rằng do lỗi thu thập dữ liệu, hơn 100 nghìn tệp đã bị thiếu. Chúng tôi đang tìm cách khắc phục điều này."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Bộ sưu tập được trích xuất từ một nhà xuất bản Manga Nhật Bản bởi tình nguyện viên <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Kho lưu trữ tư pháp đã chọn của Longquan</a>, được cung cấp bởi tình nguyện viên <q>c</q>. Một số metadata có sẵn trong <a {a_meta}>chỉ mục cho kho lưu trữ Longquan.xls</a>, và thêm thông tin trong <a {a_info}>hướng dẫn.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Bản trích xuất từ <a {a_href}>magzdb.org</a>, một đồng minh của Library Genesis (được liên kết trên trang chủ libgen.rs) nhưng họ không muốn cung cấp tệp trực tiếp. Được tình nguyện viên <q>p</q> thu thập vào cuối năm 2023."
@@ -4562,6 +4634,9 @@ msgstr "Sách điện tử từ AvaxHome, một website chia sẻ tệp của Ng
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Kho lưu trữ báo và tạp chí. Tương ứng với metadata <q>newsarch_magz</q> trong <a {a1}><q>Các bản thu thập metadata khác</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Thu thập dữ liệu của <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4585,6 +4660,9 @@ msgstr "Sách tiếng Thổ Nhĩ Kỳ. Tiêu đề PDF chứa ABNT của cuốn 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Bản thu thập từ một thư viện bóng tối <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, do tình nguyện viên “woz9ts” thực hiện. Có vẻ như dữ liệu này xuất phát từ các trang chính thức sau <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Chúng tôi đã kết hợp metadata từ <a {a_href4}>台湾特藏预览.zip</a> và <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Chúng tôi đã <a {a_href6}>chuyển đổi tệp sang PDF</a> nhưng cũng giữ lại <a {a_href7}>các tệp .zip gốc</a> (vì một số tệp không chuyển đổi đúng). Tương ứng với metadata <q>twlibrary</q> trong <a {a1}><q>Các bản thu thập metadata khác</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Lại thêm một <q>thư viện hoàn chỉnh của thế giới</q>. Thư viện gốc còn chứa video và nhạc, và đã được lưu giữ toàn bộ trong một <a {a_href1}>torrent</a>, như một sự tò mò mang tính lịch sử."
@@ -4595,6 +4673,9 @@ msgstr "Các tiểu-tiểu-bộ sưu tập (được thể hiện dưới dạng
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Các tệp DuXiu còn lại từ tình nguyện viên <q>woz9ts</q>, vốn không ở định dạng PDG độc quyền của DuXiu (vẫn cần được chuyển đổi sang PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents bởi Lưu Trữ của Anna"
@@ -6470,48 +6551,9 @@ msgstr "Tiếp theo"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Tải xuống.</strong> Nhấp vào <a {a_download}>liên kết này</a> để tải xuống khóa của bạn."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Đánh dấu trang.</strong> Bạn có thể đánh dấu trang này để lấy lại mã của mình.</li><li {li_item}><strong>Tải xuống.</strong> Nhấp vào <a {a_download}>liên kết này</a> để tải xuống mã của bạn.</li><li {li_item}><strong>Trình quản lý mật khẩu.</strong> Sử dụng trình quản lý mật khẩu để lưu mã khi bạn nhập nó bên dưới.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Trình quản lý mật khẩu.</strong> Hãy dùng trình quản lý mật khẩu để lưu khóa khi bạn nhập bên dưới."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Nếu bạn mất mã, vui lòng <a {a_contact}>liên hệ với chúng tôi</a> và cung cấp càng nhiều thông tin càng tốt."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Nếu bạn không quyên góp, chúng tôi không thể khôi phục tài khoản của bạn."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Khôi phục Mật khẩu bí mật"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Đã tìm thấy Mật khẩu bí mật:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Không tìm thấy khoản quyên góp nào cho mã định danh này."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Nếu bạn làm mất Mật khẩu bí mật, hãy nhập một trong các mã định danh từ khoản quyên góp của bạn bên dưới.\n"
-"            Chúng tôi sẽ tra cứu Mật khẩu bí mật cho tài khoản của bạn."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID quyên góp, ID biên nhận, email người nhận thẻ quà tặng, email người nhận hỗ trợ, hoặc địa chỉ tiền mã hóa mà bạn đã gửi khoản quyên góp tới:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "ví dụ:"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Khôi phục Mật khẩu bí mật"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Bạn làm mất Mật khẩu bí mật? <a {a_recover}>Khôi phục tại đây</a>."

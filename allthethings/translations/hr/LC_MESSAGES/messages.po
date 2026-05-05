@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-16 08:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: hr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Nevaljan zahtjev. Posjetite {websites}."
 
@@ -84,6 +69,18 @@ msgstr "čeka se na Annu da potvrdi"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "nevažeće"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Doniraj"
@@ -991,14 +988,22 @@ msgstr "✅ Sada ste odjavljeni. Ponovno učitajte stranicu kako biste se ponovn
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Nešto je pošlo po zlu. Ponovno učitajte stranicu i pokušajte opet."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registracija je uspješna! Vaš tajni ključ je: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Pažljivo spremite ovaj ključ. Ako ga izgubite, izgubit ćete pristup svom računu."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Zabilježite.</strong> Možete dodati ovu stranicu u oznake kako biste kasnije preuzeli svoj ključ.</li><li {li_item}><strong>Preuzmite.</strong> Kliknite <a {a_download}>ovu poveznicu</a> kako biste preuzeli svoj ključ.</li><li {li_item}><strong>Upravitelj lozinki.</strong> Upotrijebite upravitelj lozinki da spremite ključ kada ga unesete u nastavku.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Preuzimanje.</strong> Kliknite <a {a_download}>ovu poveznicu</a> za preuzimanje vašeg ključa."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Upravitelj lozinki.</strong> Upotrijebite upravitelj lozinki kako biste spremili ključ kada ga unesete u nastavku."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Unesite svoj tajni ključ za prijavu:"
@@ -1021,8 +1026,9 @@ msgstr "Još nemate račun?"
 msgid "page.account.logged_out.register.button"
 msgstr "Registrirajte novi račun"
 
-msgid "page.login.lost_key"
-msgstr "Ako ste izgubili ključ, molimo <a {a_contact}>kontaktirajte nas</a> i navedite što je moguće više informacija."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Ako niste donirali, ne možemo oporaviti vaš račun."
 
 msgid "page.login.lost_key_contact"
 msgstr "Možda ćete morati privremeno izraditi novi račun kako biste nas kontaktirali."
@@ -1053,6 +1059,24 @@ msgstr "Popis je prazan."
 
 msgid "page.list.new_item"
 msgstr "Dodajte ili uklonite s ovog popisa tako da pronađete datoteku i otvorite karticu „Popisi”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -1086,6 +1110,36 @@ msgstr "Još nema popisa"
 
 msgid "page.profile.lists.new_list"
 msgstr "Izradite novi popis tako da pronađete datoteku i otvorite karticu „Popisi”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Oporavak tajnog ključa"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Tajni ključ pronađen:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Nije pronađena donacija za ovaj identifikator."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Ako ste izgubili svoj tajni ključ, u nastavku unesite jedan od identifikatora iz vaše donacije.\n"
+"            Potražit ćemo tajni ključ za vaš račun."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID donacije, ID potvrde, e-mail primatelja darovne kartice, e-mail primatelja podrške ili kripto adresa na koju ste poslali svoju donaciju:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "npr."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Oporavak tajnog ključa"
 
 msgid "blog.ai-copyright.title"
 msgstr "Reforma autorskog prava nužna je za nacionalnu sigurnost"
@@ -3230,18 +3284,6 @@ msgstr "Libgen.rs publicistika"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs beletristika"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(također kliknite “GET” na vrhu)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(kliknite “GET” na vrhu)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "poznato je da njihovi oglasi sadrže zlonamjerni softver, stoga koristite blokator oglasa ili ne klikajte na oglase"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3256,6 +3298,18 @@ msgstr "Z-Library na Toru"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(zahtijeva Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(također kliknite “GET” na vrhu)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(kliknite “GET” na vrhu)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "poznato je da njihovi oglasi sadrže zlonamjerni softver, stoga koristite blokator oglasa ili ne klikajte na oglase"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3812,6 +3866,10 @@ msgstr "Za DMCA / zahtjeve vezane uz autorska prava upotrijebite <a {a_copyright
 
 msgid "page.contact.dmca.delete"
 msgstr "Svi drugi načini kontaktiranja u vezi sa zahtjevima za autorska prava bit će automatski izbrisani."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Izgubili ste tajni ključ? <a {a_recover}>Oporavite ga ovdje</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Vrlo su nam dobrodošle vaše povratne informacije i pitanja!"
@@ -4427,6 +4485,9 @@ msgstr "pretraživanje"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Iz <a {a_href}>aaaaarg.fail</a>. Čini se prilično potpunim. Od našeg volontera <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Iz torrenta <a {a_href}><q>ACM Digital Library 2020</q></a>. Ima prilično veliko preklapanje s postojećim zbirkama radova, ali vrlo malo MD5 podudaranja, pa smo odlučili zadržati ga u cijelosti."
 
@@ -4517,6 +4578,9 @@ msgstr "Scrape sa <a {a_href}>docer.pl</a>, poljske web stranice za dijeljenje d
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubovi, izravno iz DuXiu, prikupljeni od volontera “w”. Samo su nedavne DuXiu knjige dostupne izravno putem e-knjiga, pa većina ovih mora biti nedavna."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Preostale DuXiu datoteke od volontera “m”, koje nisu bile u DuXiu vlasničkom PDG formatu (glavni <a {a_href}>DuXiu dataset</a>). Prikupljene iz mnogih izvornih izvora, nažalost bez očuvanja tih izvora u putanji datoteke."
@@ -4560,12 +4624,21 @@ msgstr "Mala zbirka <q>višedijelnih</q> datoteka s Internet Archivea."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Datoteke International Music Score Library Project (IMSLP) od volontera <q>ya</q>. Uglavnom su u javnoj domeni, no zakoni o tome su zamršeni diljem svijeta te se zbirka <a {imslpforums}>u pravilu ne može zrcaliti u velikom opsegu</a>. <strong>2025-10:</strong> otkrili smo da zbog pogreške pri prikupljanju nedostaje više od 100 tisuća datoteka. Nastojimo to ispraviti."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Zbirka prikupljena od japanskog izdavača mange od strane volontera “t”."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Vybrané soudní archivy Longquanu</a>, poskytnuté dobrovolníkem <q>c</q>. Některá metadata jsou k dispozici v souboru <a {a_meta}>index for Longquan archives.xls</a> a další informace v souboru <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -4592,6 +4665,9 @@ msgstr "E-knjige s AvaxHomea, ruske web-stranice za dijeljenje datoteka."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arhiva novina i časopisa. Odgovara metapodatcima <q>newsarch_magz</q> u <a {a1}><q>Ostala prikupljanja metapodataka</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Prikupljanje s <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4617,6 +4693,9 @@ msgstr "Turske knjige. Naslov PDF-a sadrži ABNT knjige. Volonter <q>iar</q> obj
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Scraping iz sjenovite knjižnice <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, volontera „woz9ts”. Čini se da potječe s ovih službenih stranica <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Kombinirali smo metadata iz <a {a_href4}>台湾特藏预览.zip</a> i <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Pretvorili smo datoteke u PDF-ove</a>, ali smo zadržali i <a {a_href7}>izvorne .zip datoteke</a> (budući da se neke nisu ispravno pretvorile). Odgovara metapodacima <q>twlibrary</q> u <a {a1}><q>Ostali scraping metapodataka</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Još jedna <q>potpuna svjetska knjižnica</q>. Izvorna knjižnica također sadrži videozapise i glazbu te je u cijelosti sačuvana u <a {a_href1}>torrentu</a>, kao povijesna znatiželja."
@@ -4628,6 +4707,9 @@ msgstr "Pod-pod-zbirke (prikazane kao direktoriji) volontera <q>woz9ts</q>: <a {
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Preostale DuXiu datoteke od volontera “woz9ts”, koje nisu bile u DuXiu vlasničkom PDG formatu (još uvijek za pretvorbu u PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -6100,48 +6182,9 @@ msgstr "Sljedeće"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Preuzimanje.</strong> Kliknite <a {a_download}>ovu poveznicu</a> za preuzimanje vašeg ključa."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Zabilježite.</strong> Možete dodati ovu stranicu u oznake kako biste kasnije preuzeli svoj ključ.</li><li {li_item}><strong>Preuzmite.</strong> Kliknite <a {a_download}>ovu poveznicu</a> kako biste preuzeli svoj ključ.</li><li {li_item}><strong>Upravitelj lozinki.</strong> Upotrijebite upravitelj lozinki da spremite ključ kada ga unesete u nastavku.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Upravitelj lozinki.</strong> Upotrijebite upravitelj lozinki kako biste spremili ključ kada ga unesete u nastavku."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Ako ste izgubili ključ, molimo <a {a_contact}>kontaktirajte nas</a> i navedite što je moguće više informacija."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Ako niste donirali, ne možemo oporaviti vaš račun."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Oporavak tajnog ključa"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Tajni ključ pronađen:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Nije pronađena donacija za ovaj identifikator."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Ako ste izgubili svoj tajni ključ, u nastavku unesite jedan od identifikatora iz vaše donacije.\n"
-"            Potražit ćemo tajni ključ za vaš račun."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID donacije, ID potvrde, e-mail primatelja darovne kartice, e-mail primatelja podrške ili kripto adresa na koju ste poslali svoju donaciju:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "npr."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Oporavak tajnog ključa"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Izgubili ste tajni ključ? <a {a_recover}>Oporavite ga ovdje</a>."

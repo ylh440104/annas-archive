@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: id\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Permintaan tidak ditemukan. Kunjungi halamam {websites}."
 
@@ -85,6 +69,18 @@ msgstr "Menunggu Anna untuk mengkonfirmasi"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "tidak sesuai"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Donasi"
@@ -990,14 +986,22 @@ msgstr "✅ Anda kini sudah keluar. Muat ulang halaman untuk masuk kembali."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Terjadi kesalahan. Mohon muat ulang halaman dan coba lagi."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrasi berhasil! Kunci rahasia Anda adalah: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Simpan kunci ini dengan hati-hati. Jika Anda kehilangan kuncinya, Anda akan kehilangan akses ke akun Anda."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Simpan Halaman. </strong>Anda dapat menyimpan halaman ini untuk mengambil kembali kunci Anda.</li><li {li_item}><strong>Unduh. </strong>Klik <a {a_download}>tautan ini</a> untuk mengunduh kunci Anda.</li><li {li_item}><strong>Pengelola kata sandi. </strong>Gunakan Pengelola kata sandi (red:Password manager) untuk menyimpan kunci saat Anda memasukkannya di bawah ini.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Unduh.</strong> Klik <a {a_download}>tautan ini</a> untuk mengunduh kunci Anda."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Pengelola kata sandi.</strong> Gunakan pengelola kata sandi untuk menyimpan kunci saat Anda memasukkannya di bawah ini."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Masukkan kunci rahasia Anda untuk masuk:"
@@ -1020,8 +1024,9 @@ msgstr "Belum memiliki akun?"
 msgid "page.account.logged_out.register.button"
 msgstr "Daftar akun baru"
 
-msgid "page.login.lost_key"
-msgstr "Bila anda kehilangan kode rahasia, mohon <a {a_contact}>hubungi kami</a> dan berikan keterangan informasi selengkap-lengkapnya."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Jika Anda tidak melakukan donasi, kami tidak dapat memulihkan akun Anda."
 
 msgid "page.login.lost_key_contact"
 msgstr "Kamu mungkin memerlukan akun sementara untuk menghubungi kami."
@@ -1052,6 +1057,24 @@ msgstr "Daftar kosong."
 
 msgid "page.list.new_item"
 msgstr "Tambahkan atau hapus dari daftar ini dengan menemukan berkas dan membuka tab \"Daftar\"."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -1085,6 +1108,36 @@ msgstr "Belum ada daftar saat ini"
 
 msgid "page.profile.lists.new_list"
 msgstr "Buat daftar baru dengan menemukan berkas dan membuka tab \"Daftar\"."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Pulihkan kunci rahasia"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Kunci rahasia ditemukan:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Tidak ditemukan donasi untuk pengenal ini."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Jika Anda kehilangan kunci rahasia, masukkan salah satu pengenal dari donasi Anda di bawah ini.\n"
+"            Kami akan mencari kunci rahasia untuk akun Anda."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID donasi, ID tanda terima, penerima email kartu hadiah, penerima email dukungan, atau alamat kripto tempat Anda mengirim donasi:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "mis."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Pulihkan kunci rahasia"
 
 msgid "blog.ai-copyright.title"
 msgstr "Reformasi hak cipta diperlukan demi keamanan nasional"
@@ -3208,18 +3261,6 @@ msgstr "Libgen.rs Non-Fiksi"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Fiksi"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(klik juga “GET” di atas)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(klik “GET” di atas)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "iklan mereka diketahui mengandung perangkat lunak berbahaya, jadi gunakan pemblokir iklan atau jangan klik iklan"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3234,6 +3275,18 @@ msgstr "Z-Library di Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(membutuhkan browser TOR)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(klik juga “GET” di atas)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(klik “GET” di atas)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "iklan mereka diketahui mengandung perangkat lunak berbahaya, jadi gunakan pemblokir iklan atau jangan klik iklan"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3789,6 +3842,10 @@ msgstr "Untuk DMCA/klaim hak cipta, gunakan <a {a_copyright}>form ini</a>."
 
 msgid "page.contact.dmca.delete"
 msgstr "Kami akan secara otomatis menghapus klaim hak cipta bila menggunakan metode lainya."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Kehilangan kunci rahasia? <a {a_recover}>Pulihkan di sini</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Kami menerima masukan dan pertanyaan secara terbuka!"
@@ -4403,6 +4460,9 @@ msgstr "cari"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Dari <a {a_href}>aaaaarg.fail</a>. Tampaknya cukup lengkap. Dari relawan kami <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Dari torrent <a {a_href}><q>ACM Digital Library 2020</q></a>. Memiliki tumpang tindih yang cukup tinggi dengan koleksi makalah yang sudah ada, tetapi sangat sedikit kecocokan MD5, jadi kami memutuskan untuk menyimpannya sepenuhnya."
 
@@ -4489,6 +4549,9 @@ msgstr "Hasil scraping dari <a {a_href}>docer.pl</a>, situs berbagi berkas asal 
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epub DuXiu, langsung dari DuXiu, dikumpulkan oleh relawan <q>w</q>. Hanya buku DuXiu terbaru yang tersedia langsung melalui ebook, jadi sebagian besar ini pasti masih baru."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Sisa berkas DuXiu dari relawan <q>m</q>, yang tidak berada dalam format PDG milik DuXiu (dataset utama <a {a_href}>DuXiu</a>). Dikumpulkan dari banyak sumber asli, sayangnya tanpa mempertahankan sumber-sumber tersebut di filepath."
 
@@ -4531,11 +4594,20 @@ msgstr "Koleksi kecil berkas <q>multipart</q> dari Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Berkas International Music Score Library Project (IMSLP) oleh relawan <q>ya</q>. Ini sebagian besar domain publik, tetapi hukum terkait hal itu rumit di berbagai negara, dan koleksi tersebut <a {imslpforums}>biasanya tidak dapat dimirror secara massal</a>. <strong>2025-10:</strong> kami menemukan bahwa akibat kesalahan scraping, lebih dari 100 ribu berkas hilang. Kami sedang berupaya memperbaiki hal ini."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Koleksi yang di-scrape dari penerbit Manga Jepang oleh relawan <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arsip peradilan terpilih dari Longquan</a>, disediakan oleh relawan <q>c</q>. Sebagian metadata tersedia di <a {a_meta}>index for Longquan archives.xls</a>, dan informasi lebih lanjut di <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape dari <a {a_href}>magzdb.org</a>, sekutu Library Genesis (ditautkan di beranda libgen.rs) namun tidak ingin menyediakan berkas mereka secara langsung. Diperoleh oleh relawan <q>p</q> pada akhir 2023."
@@ -4561,6 +4633,9 @@ msgstr "Ebook dari AvaxHome, situs berbagi berkas Rusia."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arsip surat kabar dan majalah. Sesuai dengan metadata <q>newsarch_magz</q> di <a {a1}><q>Scrape metadata lainnya</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape dari <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4584,6 +4659,9 @@ msgstr "Buku-buku Turki. Judul PDF berisi ABNT buku tersebut. Relawan <q>iar</q>
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Hasil scrape dari Shadow library <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, oleh relawan “woz9ts”. Tampaknya sumbernya berasal dari situs resmi berikut <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Kami menggabungkan metadata dari <a {a_href4}>台湾特藏预览.zip</a> dan <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Kami <a {a_href6}>mengonversi berkas ke PDF</a> namun juga tetap menyimpan <a {a_href7}>berkas .zip asli</a> (karena sebagian tidak terkonversi dengan benar). Sesuai dengan metadata <q>twlibrary</q> dalam <a {a1}><q>Scrape metadata lainnya</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Satu lagi <q>perpustakaan lengkap dunia</q>. Perpustakaan aslinya juga berisi video dan musik, dan telah dilestarikan sepenuhnya dalam sebuah <a {a_href1}>torrent</a>, sebagai keingintahuan historis."
@@ -4594,6 +4672,9 @@ msgstr "Sub-sub-koleksi (direpresentasikan sebagai direktori) dari relawan <q>wo
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Sisa berkas DuXiu dari relawan <q>woz9ts</q>, yang tidak berada dalam format PDG proprietari DuXiu (masih akan dikonversi ke PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrent oleh Arsip Anna"
@@ -6571,48 +6652,9 @@ msgstr "Berikutnya"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Unduh.</strong> Klik <a {a_download}>tautan ini</a> untuk mengunduh kunci Anda."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Simpan Halaman. </strong>Anda dapat menyimpan halaman ini untuk mengambil kembali kunci Anda.</li><li {li_item}><strong>Unduh. </strong>Klik <a {a_download}>tautan ini</a> untuk mengunduh kunci Anda.</li><li {li_item}><strong>Pengelola kata sandi. </strong>Gunakan Pengelola kata sandi (red:Password manager) untuk menyimpan kunci saat Anda memasukkannya di bawah ini.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Pengelola kata sandi.</strong> Gunakan pengelola kata sandi untuk menyimpan kunci saat Anda memasukkannya di bawah ini."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Bila anda kehilangan kode rahasia, mohon <a {a_contact}>hubungi kami</a> dan berikan keterangan informasi selengkap-lengkapnya."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Jika Anda tidak melakukan donasi, kami tidak dapat memulihkan akun Anda."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Pulihkan kunci rahasia"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Kunci rahasia ditemukan:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Tidak ditemukan donasi untuk pengenal ini."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Jika Anda kehilangan kunci rahasia, masukkan salah satu pengenal dari donasi Anda di bawah ini.\n"
-"            Kami akan mencari kunci rahasia untuk akun Anda."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID donasi, ID tanda terima, penerima email kartu hadiah, penerima email dukungan, atau alamat kripto tempat Anda mengirim donasi:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "mis."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Pulihkan kunci rahasia"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Kehilangan kunci rahasia? <a {a_recover}>Pulihkan di sini</a>."

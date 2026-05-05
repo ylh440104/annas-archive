@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: sv\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Ogiltig begäran. Besök {websites}."
 
@@ -85,6 +69,18 @@ msgstr "väntar på att Anna ska bekräfta"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "ogiltig"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Donera"
@@ -990,14 +986,22 @@ msgstr "✅ Du är nu utloggad. Ladda om sidan för att logga in igen."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Något gick fel. Vänligen ladda om sidan och försök igen."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrering lyckades! Din hemliga nyckel är: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Spara denna nyckel på ett säkert ställe. Om du tappar bort den, förlorar du åtkomsten till ditt konto."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Bokmärke.</strong> Du kan bokmärka denna sida för att hämta din nyckel.</li><li {li_item}><strong>Nedladdning.</strong> Klicka <a {a_download}>denna länk</a> för att ladda ner din nyckel.</li><li {li_item}><strong>Lösenordshanterare.</strong> Använd en lösenordshanterare för att spara nyckeln när du anger den nedan.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Ladda ned.</strong> Klicka på <a {a_download}>den här länken</a> för att ladda ned din nyckel."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Lösenordshanterare.</strong> Använd en lösenordshanterare för att spara nyckeln när du anger den nedan."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Ange din hemliga nyckel för att logga in:"
@@ -1020,8 +1024,9 @@ msgstr "Har du inget konto ännu?"
 msgid "page.account.logged_out.register.button"
 msgstr "Registrera nytt konto"
 
-msgid "page.login.lost_key"
-msgstr "Om du har tappat din nyckel, vänligen <a {a_contact}>kontakta oss</a> och ge så mycket information som möjligt."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Om du inte gjorde en donation kan vi inte återställa ditt konto."
 
 msgid "page.login.lost_key_contact"
 msgstr "Du kan behöva skapa ett nytt tillfälligt konto för att kontakta oss."
@@ -1052,6 +1057,24 @@ msgstr "Listan är tom."
 
 msgid "page.list.new_item"
 msgstr "Lägg till eller ta bort från denna lista genom att hitta en fil och öppna fliken ”Listor”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -1085,6 +1108,36 @@ msgstr "Inga listor ännu"
 
 msgid "page.profile.lists.new_list"
 msgstr "Skapa en ny lista genom att hitta en fil och öppna fliken \"Listor\"."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Återställ hemlig nyckel"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Hemlig nyckel hittades:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Ingen donation hittades för denna identifierare."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Om du har tappat bort din hemliga nyckel, ange en av identifierarna från din donation nedan.\n"
+"            Vi kommer att slå upp den hemliga nyckeln för ditt konto."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Donations-ID, kvitto-ID, presentkortets e-postmottagare, support-e-postmottagare eller kryptoadress som du skickade din donation till:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "t.ex."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Återställ hemlig nyckel"
 
 msgid "blog.ai-copyright.title"
 msgstr "Upphovsrättsreform är nödvändig för nationell säkerhet"
@@ -3229,18 +3282,6 @@ msgstr "Libgen.rs Facklitteratur"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Skönlitteratur"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(klicka även på \"GET\" högst upp)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(klicka på “GET” högst upp på sidan)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "deras annonser är kända för att innehålla skadlig programvara, så använd en annonsblockerare eller klicka inte på annonser"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3255,6 +3296,18 @@ msgstr "Z-Library på Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(kräver webbläsaren Tor)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(klicka även på \"GET\" högst upp)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(klicka på “GET” högst upp på sidan)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "deras annonser är kända för att innehålla skadlig programvara, så använd en annonsblockerare eller klicka inte på annonser"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3810,6 +3863,10 @@ msgstr "För DMCA- / upphovsrättsanspråk, använd <a {a_copyright}>detta formu
 
 msgid "page.contact.dmca.delete"
 msgstr "Alla andra sätt att kontakta oss om upphovsrättsanspråk kommer att raderas automatiskt."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Tappat bort din hemliga nyckel? <a {a_recover}>Återställ den här</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Vi välkomnar verkligen din feedback och dina frågor!"
@@ -4424,6 +4481,9 @@ msgstr "sök"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Från <a {a_href}>aaaaarg.fail</a>. Verkar vara ganska komplett. Från vår volontär <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Från en <a {a_href}><q>ACM Digital Library 2020</q></a>-torrent. Har ganska stor överlappning med befintliga artikelsamlingar, men väldigt få MD5-träffar, så vi beslutade att behålla den helt och hållet."
 
@@ -4510,6 +4570,9 @@ msgstr "Skrapning av <a {a_href}>docer.pl</a>, en polsk fildelningswebbplats med
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu-epub:er, direkt från DuXiu, insamlade av volontären <q>w</q>. Endast nyare DuXiu-böcker är tillgängliga direkt via e-böcker, så de flesta av dessa måste vara nyliga."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Återstående DuXiu-filer från volontären <q>m</q>, som inte var i DuXius proprietära PDG-format (den huvudsakliga <a {a_href}>DuXiu-dataset</a>). Insamlade från många ursprungliga källor, tyvärr utan att bevara dessa källor i filepath."
 
@@ -4552,11 +4615,20 @@ msgstr "Liten samling av <q>multipart</q>-filer från Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP)-filer av volontären <q>ya</q>. Dessa är till största delen public domain, men lagstiftningen kring detta är komplicerad världen över, och samlingen <a {imslpforums}>kan normalt inte speglas i bulk</a>. <strong>2025-10:</strong> vi upptäckte att på grund av ett skrapningsfel saknas över 100 000 filer. Vi försöker åtgärda detta."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Samling skrapad från en japansk mangautgivare av volontären <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Utvalda juridiska arkiv från Longquan</a>, tillhandahållna av volontären <q>c</q>. Viss metadata finns i <a {a_meta}>index för Longquan-arkiven.xls</a>, och mer information i <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Skrapning av <a {a_href}>magzdb.org</a>, en allierad till Library Genesis (den är länkad på libgen.rs:s startsida) men som inte ville tillhandahålla sina filer direkt. Inhämtad av volontären <q>p</q> i slutet av 2023."
@@ -4582,6 +4654,9 @@ msgstr "E-böcker från AvaxHome, en rysk fildelningswebbplats."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arkiv med tidningar och tidskrifter. Motsvarar <q>newsarch_magz</q>-metadata i <a {a1}><q>Andra metadata-skrapningar</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Skrapning av <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4605,6 +4680,9 @@ msgstr "Turkiska böcker. PDF-titeln innehåller bokens ABNT. Volontären <q>iar
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Skrapning av ett skuggbibliotek <a {a_href1}>”台湾图书馆馆藏书籍（2T）”</a>, av volontären ”woz9ts”. Det verkar komma från dessa officiella webbplatser <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Vi kombinerade metadata från <a {a_href4}>台湾特藏预览.zip</a> och <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Vi <a {a_href6}>konverterade filer till PDF:er</a> men behöll också de <a {a_href7}>ursprungliga .zip-filerna</a> (eftersom vissa inte konverterades korrekt). Motsvarar <q>twlibrary</q>-metadata i <a {a1}><q>Andra metadataskrapningar</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Ytterligare ett <q>fullständigt världsbibliotek</q>. Det ursprungliga biblioteket innehåller också videor och musik och har bevarats i sin helhet i en <a {a_href1}>torrent</a>, som en historisk kuriositet."
@@ -4615,6 +4693,9 @@ msgstr "Under-under-samlingar (representerade som kataloger) från volontären <
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Återstående DuXiu-filer från volontären <q>woz9ts</q>, som inte var i DuXius proprietära PDG-format (ska fortfarande konverteras till PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrenter från Annas arkiv"
@@ -6590,48 +6671,9 @@ msgstr "Nästa"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Ladda ned.</strong> Klicka på <a {a_download}>den här länken</a> för att ladda ned din nyckel."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Bokmärke.</strong> Du kan bokmärka denna sida för att hämta din nyckel.</li><li {li_item}><strong>Nedladdning.</strong> Klicka <a {a_download}>denna länk</a> för att ladda ner din nyckel.</li><li {li_item}><strong>Lösenordshanterare.</strong> Använd en lösenordshanterare för att spara nyckeln när du anger den nedan.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Lösenordshanterare.</strong> Använd en lösenordshanterare för att spara nyckeln när du anger den nedan."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Om du har tappat din nyckel, vänligen <a {a_contact}>kontakta oss</a> och ge så mycket information som möjligt."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Om du inte gjorde en donation kan vi inte återställa ditt konto."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Återställ hemlig nyckel"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Hemlig nyckel hittades:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Ingen donation hittades för denna identifierare."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Om du har tappat bort din hemliga nyckel, ange en av identifierarna från din donation nedan.\n"
-"            Vi kommer att slå upp den hemliga nyckeln för ditt konto."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Donations-ID, kvitto-ID, presentkortets e-postmottagare, support-e-postmottagare eller kryptoadress som du skickade din donation till:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "t.ex."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Återställ hemlig nyckel"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Tappat bort din hemliga nyckel? <a {a_recover}>Återställ den här</a>."

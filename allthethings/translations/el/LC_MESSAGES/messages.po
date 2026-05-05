@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-03-15 01:01+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: el\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Μη έγκυρο αίτημα. Επισκεφθείτε {websites}."
 
@@ -85,6 +69,18 @@ msgstr "αναμένοντας επιβεβαίωση από την Άννα"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "μη έγκυρο"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Συνεισφορά"
@@ -992,14 +988,22 @@ msgstr "✅ Αποσυνδεθήκατε. Ανανεώστε τη σελίδα �
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Κάτι πήγε στραβά. Παρακαλούμε ανανεώστε τη σελίδα και δοκιμάστε ξανά."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Η εγγραφή ολοκληρώθηκε με επιτυχία! Το μυστικό σας κλειδί είναι: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Αποθηκεύστε αυτό το κλειδί με προσοχή. Αν το χάσετε, θα χάσετε την πρόσβαση στον λογαριασμό σας."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Σελιδοδείκτης.</strong> Μπορείτε να προσθέσετε αυτή τη σελίδα στους σελιδοδείκτες για να ανακτήσετε το κλειδί σας.</li><li {li_item}><strong>Λήψη.</strong> Κάντε κλικ <a {a_download}>σε αυτόν τον σύνδεσμο</a> για να κατεβάσετε το κλειδί σας.</li><li {li_item}><strong>Διαχειριστής κωδικών.</strong> Χρησιμοποιήστε έναν διαχειριστή κωδικών για να αποθηκεύσετε το κλειδί όταν το εισαγάγετε παρακάτω.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Λήψη.</strong> Κάντε κλικ σε <a {a_download}>αυτόν τον σύνδεσμο</a> για να κατεβάσετε το κλειδί σας."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Διαχειριστής κωδικών πρόσβασης.</strong> Χρησιμοποιήστε έναν διαχειριστή κωδικών πρόσβασης για να αποθηκεύσετε το κλειδί όταν το εισαγάγετε παρακάτω."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Εισαγάγετε το μυστικό σας κλειδί για να συνδεθείτε:"
@@ -1022,8 +1026,9 @@ msgstr "Δεν έχετε ακόμη λογαριασμό;"
 msgid "page.account.logged_out.register.button"
 msgstr "Εγγραφή νέου λογαριασμού"
 
-msgid "page.login.lost_key"
-msgstr "Αν χάσατε το κλειδί σας, παρακαλούμε <a {a_contact}>επικοινωνήστε μαζί μας</a> και παρέχετε όσο το δυνατόν περισσότερες πληροφορίες."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Αν δεν κάνατε δωρεά, δεν μπορούμε να ανακτήσουμε τον λογαριασμό σας."
 
 msgid "page.login.lost_key_contact"
 msgstr "Ίσως χρειαστεί να δημιουργήσετε προσωρινά έναν νέο λογαριασμό για να επικοινωνήσετε μαζί μας."
@@ -1054,6 +1059,24 @@ msgstr "Η λίστα είναι κενή."
 
 msgid "page.list.new_item"
 msgstr "Προσθέστε ή αφαιρέστε από αυτήν τη λίστα βρίσκοντας ένα αρχείο και ανοίγοντας την καρτέλα «Λίστες»."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Προφίλ"
@@ -1087,6 +1110,36 @@ msgstr "Δεν υπάρχουν λίστες ακόμη"
 
 msgid "page.profile.lists.new_list"
 msgstr "Δημιουργήστε μια νέα λίστα βρίσκοντας ένα αρχείο και ανοίγοντας την καρτέλα «Λίστες»."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Ανάκτηση μυστικού κλειδιού"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Βρέθηκε μυστικό κλειδί:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Δεν βρέθηκε δωρεά για αυτό το αναγνωριστικό."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Αν χάσατε το μυστικό κλειδί σας, εισαγάγετε παρακάτω ένα από τα αναγνωριστικά της δωρεάς σας.\n"
+"            Θα αναζητήσουμε το μυστικό κλειδί για τον λογαριασμό σας."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Αναγνωριστικό δωρεάς, αναγνωριστικό απόδειξης, παραλήπτης email δωροκάρτας, παραλήπτης email υποστήριξης ή διεύθυνση κρυπτονομίσματος στην οποία στείλατε τη δωρεά σας:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "π.χ."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Ανάκτηση μυστικού κλειδιού"
 
 msgid "blog.ai-copyright.title"
 msgstr "Η μεταρρύθμιση των πνευματικών δικαιωμάτων είναι αναγκαία για την εθνική ασφάλεια"
@@ -3210,18 +3263,6 @@ msgstr "Βιβλιοθήκη Genesis \".rs-fork\" (Μη μυθοπλασία)"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Βιβλιοθήκη Genesis \".rs-fork\" Επιστημονική Φαντασία"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Βιβλιοθήκη Genesis \".li-fork\""
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(Επίσης κάντε κλικ στο \"GET\" στο επάνω μέρος)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(κάντε κλικ στο \"GET\" στο επάνω μέρος)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "οι διαφημίσεις τους είναι γνωστό ότι περιέχουν κακόβουλο λογισμικό, οπότε χρησιμοποιήστε αποκλεισμό διαφημίσεων ή μην κάνετε κλικ σε διαφημίσεις"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3236,6 +3277,18 @@ msgstr "Z-Library TOR"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(απαιτείται το πρόγραμμα περιήγησης TOR)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Βιβλιοθήκη Genesis \".li-fork\""
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(Επίσης κάντε κλικ στο \"GET\" στο επάνω μέρος)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(κάντε κλικ στο \"GET\" στο επάνω μέρος)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "οι διαφημίσεις τους είναι γνωστό ότι περιέχουν κακόβουλο λογισμικό, οπότε χρησιμοποιήστε αποκλεισμό διαφημίσεων ή μην κάνετε κλικ σε διαφημίσεις"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3792,6 +3845,10 @@ msgstr "Για αιτήματα DMCA / αξιώσεις πνευματικών �
 
 msgid "page.contact.dmca.delete"
 msgstr "Οποιοιδήποτε άλλοι τρόποι επικοινωνίας μαζί μας σχετικά με αξιώσεις πνευματικών δικαιωμάτων θα διαγράφονται αυτόματα."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Χάσατε το μυστικό κλειδί σας; <a {a_recover}>Ανακτήστε το εδώ</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Καλωσορίζουμε θερμά τα σχόλια και τις ερωτήσεις σας!"
@@ -4406,6 +4463,9 @@ msgstr "αναζήτηση"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Από το <a {a_href}>aaaaarg.fail</a>. Φαίνεται να είναι αρκετά πλήρες. Από τον εθελοντή μας <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Από ένα torrent <a {a_href}><q>ACM Digital Library 2020</q></a>. Έχει σχετικά μεγάλη επικάλυψη με υπάρχουσες συλλογές άρθρων, αλλά ελάχιστες αντιστοιχίσεις MD5, οπότε αποφασίσαμε να το διατηρήσουμε εξ ολοκλήρου."
 
@@ -4492,6 +4552,9 @@ msgstr "Απόξεση (scrape) του <a {a_href}>docer.pl</a>, ενός πολ
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epubs του DuXiu, απευθείας από το DuXiu, που συλλέχθηκαν από τον εθελοντή <q>w</q>. Μόνο τα πρόσφατα βιβλία του DuXiu είναι διαθέσιμα απευθείας μέσω ebooks, οπότε τα περισσότερα από αυτά πρέπει να είναι πρόσφατα."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Υπόλοιπα αρχεία DuXiu από τον εθελοντή <q>m</q>, που δεν ήταν στη ιδιοταγή μορφή PDG του DuXiu (το κύριο <a {a_href}>σύνολο δεδομένων DuXiu</a>). Συλλέχθηκαν από πολλές αρχικές πηγές, δυστυχώς χωρίς να διατηρηθούν αυτές οι πηγές στη διαδρομή αρχείου."
 
@@ -4534,11 +4597,20 @@ msgstr "Μικρή συλλογή <q>πολυμερών</q> αρχείων απ�
 msgid "page.datasets.upload.source.imslp"
 msgstr "Αρχεία του International Music Score Library Project (IMSLP) από τον/την εθελοντή/εθελόντρια <q>ya</q>. Αυτά είναι ως επί το πλείστον δημόσιου τομέα, αλλά οι νόμοι γύρω από αυτό είναι περίπλοκοι παγκοσμίως και η συλλογή <a {imslpforums}>δεν μπορεί συνήθως να γίνει mirror μαζικά</a>. <strong>2025-10:</strong> ανακαλύψαμε ότι, λόγω σφάλματος στο scraping, λείπουν πάνω από 100k αρχεία. Προσπαθούμε να το διορθώσουμε."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Συλλογή που έγινε απόξεση από έναν ιαπωνικό εκδότη manga από τον εθελοντή <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Επιλεγμένα δικαστικά αρχεία του Longquan</a>, που παρασχέθηκαν από τον εθελοντή <q>c</q>. Κάποια metadata είναι διαθέσιμα στο <a {a_meta}>index for Longquan archives.xls</a>, και περισσότερες πληροφορίες στο <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Απόξεση του <a {a_href}>magzdb.org</a>, ενός συμμάχου του Library Genesis (είναι συνδεδεμένο στην αρχική σελίδα του libgen.rs), που όμως δεν ήθελε να παρέχει τα αρχεία του απευθείας. Αποκτήθηκε από τον εθελοντή <q>p</q> στα τέλη του 2023."
@@ -4564,6 +4636,9 @@ msgstr "Ηλεκτρονικά βιβλία από το AvaxHome, έναν ρω�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Αρχείο εφημερίδων και περιοδικών. Αντιστοιχεί στο metadata <q>newsarch_magz</q> στο <a {a1}><q>Άλλες συλλογές metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Συλλογή δεδομένων (scrape) από το <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4587,6 +4662,9 @@ msgstr "Τουρκικά βιβλία. Ο τίτλος του PDF περιέχε
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Απόξεση μιας σκιώδους βιβλιοθήκης <a {a_href1}>«台湾图书馆馆藏书籍（2T）」</a>, από τον εθελοντή «woz9ts». Φαίνεται ότι προέρχεται από αυτούς τους επίσημους ιστότοπους <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Συνδυάσαμε metadata από τα <a {a_href4}>台湾特藏预览.zip</a> και <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Μετατρέψαμε τα αρχεία σε PDF</a>, αλλά διατηρήσαμε επίσης τα <a {a_href7}>αρχικά αρχεία .zip</a> (καθώς ορισμένα δεν μετατράπηκαν σωστά). Αντιστοιχεί στα metadata <q>twlibrary</q> στο <a {a1}><q>Άλλες αποξέσεις metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Άλλη μία <q>πλήρης βιβλιοθήκη του κόσμου</q>. Η αρχική βιβλιοθήκη περιέχει επίσης βίντεο και μουσική και έχει διασωθεί στο σύνολό της σε ένα <a {a_href1}>torrent</a>, ως ιστορική περιέργεια."
@@ -4597,6 +4675,9 @@ msgstr "Υπο-υπο-συλλογές (που αναπαρίστανται ως
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Υπόλοιπα αρχεία DuXiu από τον εθελοντή <q>woz9ts</q>, που δεν ήταν στη ιδιοταγή μορφή PDG του DuXiu (προς μετατροπή σε PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents από το Αρχείο της Άννας"
@@ -6574,48 +6655,9 @@ msgstr "Επόμενο"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Λήψη.</strong> Κάντε κλικ σε <a {a_download}>αυτόν τον σύνδεσμο</a> για να κατεβάσετε το κλειδί σας."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Σελιδοδείκτης.</strong> Μπορείτε να προσθέσετε αυτή τη σελίδα στους σελιδοδείκτες για να ανακτήσετε το κλειδί σας.</li><li {li_item}><strong>Λήψη.</strong> Κάντε κλικ <a {a_download}>σε αυτόν τον σύνδεσμο</a> για να κατεβάσετε το κλειδί σας.</li><li {li_item}><strong>Διαχειριστής κωδικών.</strong> Χρησιμοποιήστε έναν διαχειριστή κωδικών για να αποθηκεύσετε το κλειδί όταν το εισαγάγετε παρακάτω.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Διαχειριστής κωδικών πρόσβασης.</strong> Χρησιμοποιήστε έναν διαχειριστή κωδικών πρόσβασης για να αποθηκεύσετε το κλειδί όταν το εισαγάγετε παρακάτω."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Αν χάσατε το κλειδί σας, παρακαλούμε <a {a_contact}>επικοινωνήστε μαζί μας</a> και παρέχετε όσο το δυνατόν περισσότερες πληροφορίες."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Αν δεν κάνατε δωρεά, δεν μπορούμε να ανακτήσουμε τον λογαριασμό σας."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Ανάκτηση μυστικού κλειδιού"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Βρέθηκε μυστικό κλειδί:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Δεν βρέθηκε δωρεά για αυτό το αναγνωριστικό."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Αν χάσατε το μυστικό κλειδί σας, εισαγάγετε παρακάτω ένα από τα αναγνωριστικά της δωρεάς σας.\n"
-"            Θα αναζητήσουμε το μυστικό κλειδί για τον λογαριασμό σας."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Αναγνωριστικό δωρεάς, αναγνωριστικό απόδειξης, παραλήπτης email δωροκάρτας, παραλήπτης email υποστήριξης ή διεύθυνση κρυπτονομίσματος στην οποία στείλατε τη δωρεά σας:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "π.χ."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Ανάκτηση μυστικού κλειδιού"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Χάσατε το μυστικό κλειδί σας; <a {a_recover}>Ανακτήστε το εδώ</a>."

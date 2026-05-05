@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 07:24+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ta\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "தவறான கோரிக்கை. {websites} ஐப் பார்வையிடவும்."
 
@@ -84,6 +69,18 @@ msgstr "அன்னா உறுதிப்படுத்துவதற்�
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "தவறானது"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "நன்கொடை"
@@ -991,14 +988,22 @@ msgstr "✅ நீங்கள் இப்போது வெளியேறி
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ ஏதோ தவறு ஏற்பட்டது. தயவுசெய்து பக்கத்தை மீண்டும் ஏற்றி மீண்டும் முயற்சிக்கவும்."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "பதிவு வெற்றிகரமாக முடிந்தது! உங்கள் ரகசிய திறவி: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "இந்தத் திறவியை கவனமாகச் சேமியுங்கள். இதை இழந்தால், உங்கள் கணக்கிற்கான அணுகலை இழந்துவிடுவீர்கள்."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>புத்தகக்குறி.</strong> உங்கள் திறவியை மீட்டெடுக்க இந்தப் பக்கத்தை புத்தகக்குறியாகச் சேமிக்கலாம்.</li><li {li_item}><strong>பதிவிறக்கம்.</strong> உங்கள் திறவியைப் பதிவிறக்க <a {a_download}>இந்த இணைப்பை</a> சொடுக்குங்கள்.</li><li {li_item}><strong>கடவுச்சொல் மேலாளர்.</strong> கீழே அதை உள்ளிடும் போது, திறவியைச் சேமிக்க கடவுச்சொல் மேலாளரைப் பயன்படுத்துங்கள்.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>பதிவிறக்கம்.</strong> உங்கள் திறவியைப் பதிவிறக்க <a {a_download}>இந்த இணைப்பை</a>ச் சொடுக்கவும்."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>கடவுச்சொல் மேலாளர்.</strong> கீழே அதை உள்ளிடும் போது, ரகசிய திறவியைச் சேமிக்க ஒரு கடவுச்சொல் மேலாளரைப் பயன்படுத்தவும்."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "உள்நுழைய உங்கள் ரகசிய திறவியை உள்ளிடுங்கள்:"
@@ -1021,8 +1026,9 @@ msgstr "இன்னும் கணக்கு இல்லையா?"
 msgid "page.account.logged_out.register.button"
 msgstr "புதிய கணக்கைப் பதிவு செய்யுங்கள்"
 
-msgid "page.login.lost_key"
-msgstr "உங்கள் விசையை இழந்திருந்தால், தயவுசெய்து <a {a_contact}>எங்களைத் தொடர்புகொள்ளுங்கள்</a> மற்றும் இயன்ற அளவு அதிக தகவல்களை வழங்குங்கள்."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "நீங்கள் நன்கொடை வழங்கவில்லை என்றால், உங்கள் கணக்கை நாங்கள் மீட்டெடுக்க முடியாது."
 
 msgid "page.login.lost_key_contact"
 msgstr "எங்களைத் தொடர்புகொள்ள தற்காலிகமாக ஒரு புதிய கணக்கை உருவாக்க வேண்டியிருக்கலாம்."
@@ -1053,6 +1059,24 @@ msgstr "பட்டியல் காலியாக உள்ளது."
 
 msgid "page.list.new_item"
 msgstr "ஒரு கோப்பைத் தேடி திறந்து, “Lists” தாவலைப் பயன்படுத்தி இந்தப் பட்டியலில் சேர்க்கவும் அல்லது நீக்கவும்."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "சுயவிவரம்"
@@ -1086,6 +1110,36 @@ msgstr "இன்னும் எந்தப் பட்டியலும் 
 
 msgid "page.profile.lists.new_list"
 msgstr "ஒரு கோப்பைத் தேடி “பட்டியல்கள்” தாவலைத் திறப்பதன் மூலம் புதிய பட்டியலை உருவாக்குங்கள்."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "ரகசிய திறவியை மீட்டெடு"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "ரகசிய திறவி கண்டுபிடிக்கப்பட்டது:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "இந்த அடையாளத்திற்கான நன்கொடை எதுவும் கிடைக்கவில்லை."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"உங்கள் ரகசிய திறவி இழந்திருந்தால், கீழே உங்கள் நன்கொடையிலுள்ள அடையாளங்களில் ஒன்றை உள்ளிடவும்.\n"
+"            உங்கள் கணக்கிற்கான ரகசிய திறவியை நாங்கள் தேடிப் பெறுவோம்."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "நன்கொடை ID, ரசீது ID, பரிசு அட்டை மின்னஞ்சல் பெறுநர், ஆதரவு மின்னஞ்சல் பெறுநர், அல்லது உங்கள் நன்கொடையை அனுப்பிய கிரிப்டோ முகவரி:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "உதா."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "ரகசிய திறவியை மீட்டெடு"
 
 msgid "blog.ai-copyright.title"
 msgstr "தேசிய பாதுகாப்பிற்காக பதிப்புரிமை சீர்திருத்தம் அவசியம்"
@@ -3209,18 +3263,6 @@ msgstr "Libgen.rs புனைகதை அல்லாதவை"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs புனைகதை"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(மேலே “GET” என்பதைவும் கிளிக் செய்யவும்)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(மேலே “GET” என்பதை கிளிக் செய்யவும்)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "அவர்களது விளம்பரங்களில் தீங்கிழைக்கும் மென்பொருள் இருப்பது அறியப்பட்டுள்ளது; எனவே ad blocker பயன்படுத்தவும் அல்லது விளம்பரங்களை கிளிக் செய்யாதீர்கள்"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3235,6 +3277,18 @@ msgstr "Tor-ல் Z-Library"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(Tor உலாவி தேவை)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(மேலே “GET” என்பதைவும் கிளிக் செய்யவும்)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(மேலே “GET” என்பதை கிளிக் செய்யவும்)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "அவர்களது விளம்பரங்களில் தீங்கிழைக்கும் மென்பொருள் இருப்பது அறியப்பட்டுள்ளது; எனவே ad blocker பயன்படுத்தவும் அல்லது விளம்பரங்களை கிளிக் செய்யாதீர்கள்"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3791,6 +3845,10 @@ msgstr "DMCA / பதிப்புரிமை கோரிக்கைகள�
 
 msgid "page.contact.dmca.delete"
 msgstr "பதிப்புரிமை கோரிக்கைகள் தொடர்பாக எங்களைத் தொடர்புகொள்ளும் மற்ற எந்த முறைகளும் தானாகவே நீக்கப்படும்."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "உங்கள் ரகசிய திறவி இழந்துவிட்டதா? <a {a_recover}>இங்கே அதை மீட்டெடுக்கவும்</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "உங்களின் கருத்துகள் மற்றும் கேள்விகளை நாம் மனமார வரவேற்கிறோம்!"
@@ -4405,6 +4463,9 @@ msgstr "தேடு"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a> இலிருந்து. மிகவும் முழுமையானதாகத் தோன்றுகிறது. எங்கள் தன்னார்வலர் <q>cgiym</q> இலிருந்து."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a> டொரண்டிலிருந்து. ஏற்கெனவே உள்ள கட்டுரைகள் தொகுப்புகளுடன் அதிகமான ஒத்துப்போகல் உள்ளது; ஆனால் MD5 பொருத்தங்கள் மிகக் குறைவு, அதனால் இதை முழுமையாக வைத்திருக்க முடிவு செய்தோம்."
 
@@ -4493,6 +4554,9 @@ msgstr "<a {a_href}>docer.pl</a> என்ற போலிஷ் கோப்ப
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, நேரடியாக DuXiu இலிருந்து, தன்னார்வலர் <q>w</q> சேகரித்தது. சமீபத்திய DuXiu புத்தகங்கள் மட்டுமே ebooks மூலம் நேரடியாக கிடைக்கின்றன, எனவே இவை பெரும்பாலும் சமீபத்தியவை."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "தன்னார்வலர் “m” வழங்கிய DuXiu கோப்புகளின் மீதம், DuXiu உரிமத்துக்குரிய PDG வடிவத்தில் (முக்கிய <a {a_href}>DuXiu dataset</a>) இல்லை. பல மூலங்களிலிருந்து சேகரிக்கப்பட்டது, துரதிருஷ்டவசமாக அந்த மூலங்களை கோப்புப் பாதையில் பாதுகாக்கவில்லை."
@@ -4536,12 +4600,21 @@ msgstr "இணைய காப்பகத்திலிருந்து <q>m
 msgid "page.datasets.upload.source.imslp"
 msgstr "தன்னார்வலர் <q>ya</q> வழங்கிய International Music Score Library Project (IMSLP) கோப்புகள். இவை பெரும்பாலும் பொது உரிமை (public domain) உடையவை; ஆனால் அதனைச் சுற்றிய சட்டங்கள் உலகம் முழுவதும் சிக்கலானவை, மேலும் இந்தத் தொகுப்பை <a {imslpforums}>பொதுவாக மொத்தமாக மிரர் செய்ய முடியாது</a>. <strong>2025-10:</strong> scraping பிழை காரணமாக 100k-க்கும் அதிகமான கோப்புகள் காணாமல் போனதை கண்டறிந்தோம். இதைச் சரிசெய்ய முயற்சி செய்து வருகிறோம்."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "தன்னார்வலர் <q>t</q> மூலம் ஜப்பானிய மாங்கா வெளியீட்டாளரிடமிருந்து சேகரிக்கப்பட்ட தொகுப்பு."
+
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Selected judicial archives of Longquan</a>, தன்னார்வலர் “c” வழங்கியது."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -4568,6 +4641,9 @@ msgstr "ரஷ்யக் கோப்பு பகிர்வு இணைய
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "செய்தித்தாள்கள் மற்றும் இதழ்களின் காப்பகம். <a {a1}><q>Other metadata scrapes</q></a> இல் உள்ள <q>newsarch_magz</q> metadata-க்கு இணையாகும்."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a> இன் scrape."
 
@@ -4593,6 +4669,9 @@ msgstr "துருக்கி நூல்கள். PDF தலைப்ப�
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "ஒரு நிழல் நூலகத்தின் ஸ்க்ரேப்: தன்னார்வலர் “woz9ts” வழங்கிய <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>. இது இவ்விரண்டு அதிகாரப்பூர்வ தளங்களிலிருந்து வந்ததாகத் தெரிகிறது <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. <a {a_href4}>台湾特藏预览.zip</a> மற்றும் <a {a_href5}>【新】台湾特藏目录.xlsx</a> ஆகியவற்றிலிருந்து metadata-வை நாங்கள் ஒருங்கிணைத்தோம். நாங்கள் <a {a_href6}>கோப்புகளை PDF-களாக மாற்றினோம்</a>; அதேசமயம் <a {a_href7}>அசல் .zip கோப்புகளையும்</a> வைத்திருக்கிறோம் (ஏனெனில் சில கோப்புகள் சரியாக மாற்றப்படவில்லை). இது <a {a1}><q>மற்ற metadata ஸ்க்ரேப்கள்</q></a> உள்ள <q>twlibrary</q> metadata-க்கு இணையானது."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "மீண்டும் இன்னொரு <q>உலகின் முழுமையான நூலகம்</q>. அசல் நூலகத்தில் வீடியோக்களும் இசையும் உள்ளன; வரலாற்றுச் சுவாரஸ்யமாக, அதன் முழுத் தொகுப்பும் <a {a_href1}>torrent</a> ஆக முழுமையாகப் பாதுகாக்கப்பட்டுள்ளது."
@@ -4603,6 +4682,9 @@ msgstr "தன்னார்வலர் <q>woz9ts</q> வழங்கிய �
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "தன்னார்வலர் <q>woz9ts</q> வழங்கிய DuXiu கோப்புகள், அவை DuXiu சொந்த PDG வடிவத்தில் இல்லை (PDF ஆக மாற்றப்பட வேண்டியது)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -6161,48 +6243,9 @@ msgstr "அடுத்தது"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>பதிவிறக்கம்.</strong> உங்கள் திறவியைப் பதிவிறக்க <a {a_download}>இந்த இணைப்பை</a>ச் சொடுக்கவும்."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>புத்தகக்குறி.</strong> உங்கள் திறவியை மீட்டெடுக்க இந்தப் பக்கத்தை புத்தகக்குறியாகச் சேமிக்கலாம்.</li><li {li_item}><strong>பதிவிறக்கம்.</strong> உங்கள் திறவியைப் பதிவிறக்க <a {a_download}>இந்த இணைப்பை</a> சொடுக்குங்கள்.</li><li {li_item}><strong>கடவுச்சொல் மேலாளர்.</strong> கீழே அதை உள்ளிடும் போது, திறவியைச் சேமிக்க கடவுச்சொல் மேலாளரைப் பயன்படுத்துங்கள்.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>கடவுச்சொல் மேலாளர்.</strong> கீழே அதை உள்ளிடும் போது, ரகசிய திறவியைச் சேமிக்க ஒரு கடவுச்சொல் மேலாளரைப் பயன்படுத்தவும்."
+#~ msgid "page.login.lost_key"
+#~ msgstr "உங்கள் விசையை இழந்திருந்தால், தயவுசெய்து <a {a_contact}>எங்களைத் தொடர்புகொள்ளுங்கள்</a> மற்றும் இயன்ற அளவு அதிக தகவல்களை வழங்குங்கள்."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "நீங்கள் நன்கொடை வழங்கவில்லை என்றால், உங்கள் கணக்கை நாங்கள் மீட்டெடுக்க முடியாது."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "ரகசிய திறவியை மீட்டெடு"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "ரகசிய திறவி கண்டுபிடிக்கப்பட்டது:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "இந்த அடையாளத்திற்கான நன்கொடை எதுவும் கிடைக்கவில்லை."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"உங்கள் ரகசிய திறவி இழந்திருந்தால், கீழே உங்கள் நன்கொடையிலுள்ள அடையாளங்களில் ஒன்றை உள்ளிடவும்.\n"
-"            உங்கள் கணக்கிற்கான ரகசிய திறவியை நாங்கள் தேடிப் பெறுவோம்."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "நன்கொடை ID, ரசீது ID, பரிசு அட்டை மின்னஞ்சல் பெறுநர், ஆதரவு மின்னஞ்சல் பெறுநர், அல்லது உங்கள் நன்கொடையை அனுப்பிய கிரிப்டோ முகவரி:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "உதா."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "ரகசிய திறவியை மீட்டெடு"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "உங்கள் ரகசிய திறவி இழந்துவிட்டதா? <a {a_recover}>இங்கே அதை மீட்டெடுக்கவும்</a>."

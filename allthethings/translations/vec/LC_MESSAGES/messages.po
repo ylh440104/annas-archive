@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: vec\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
-"0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Richiesta mìa vàłida. Varda {websites}."
 
@@ -86,6 +69,18 @@ msgstr "in speta che Anna conferme"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "mìa vàłido"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Far na donassion"
@@ -993,14 +988,22 @@ msgstr "✅ Adesso te sì sconnesso. Recaréga ła pàjina par intrar de novo."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Ghe xe stà un problema. Par piaser, recàrega la pàjina e prova de novo."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrassion riusìa! ła to ciave segreta ła xe: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Salva sta ciave co’ cura. Se te la perdi, perderà el acesso al to conto."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Segnalibro.</strong> Te pol metar sta pàjina tra i segnalibri par recuperar la to ciave.</li><li {li_item}><strong>Download.</strong> Clica <a {a_download}>sto colegamento</a> par descargar la to ciave.</li><li {li_item}><strong>Gestor de password.</strong> Dòpara un gestor de password par salvar la ciave co te la inserissi qua soto.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Descarega.</strong> Fà click su <a {a_download}>’sto colegamento</a> par descargar la to ciave."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Manager de password.</strong> Dòpara un manager de password par salvar la ciave co te ła meti qua soto."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Inserissi ła to ciave segreta par intrar:"
@@ -1023,8 +1026,9 @@ msgstr "No te gà ancora un conto?"
 msgid "page.account.logged_out.register.button"
 msgstr "Registra un novo conto"
 
-msgid "page.login.lost_key"
-msgstr "Se ti gà perso ła to ciave, par piaser <a {a_contact}>contatene</a> e fornisi pì informasion posìbiłe."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Se no te ga fato na donassion, no podémo recuperar el to conto."
 
 msgid "page.login.lost_key_contact"
 msgstr "A podarìa servir de crear temporaneamente un novo conto par contatene."
@@ -1055,6 +1059,24 @@ msgstr "La lista l’è vodo."
 
 msgid "page.list.new_item"
 msgstr "Zonta o cava da sta lista catarghendo un file e verzendo la scheda “Liste”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profilo"
@@ -1088,6 +1110,36 @@ msgstr "Nissuna lista par adesso"
 
 msgid "page.profile.lists.new_list"
 msgstr "Crea na nova lista trovando un file e verzendo ła scheda “Liste”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Recùpera ła ciave segreta"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Ciave segreta catà:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Nissuna donassion trovà par ’sto identificador."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Se te ga perso ła to ciave segreta, inserissi qua soto uno dei identificadori de ła to donassion.\n"
+"            Se sercaràmo ła ciave segreta par el to conto."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID de donassion, ID de reçevuda, destinatario de l’email de ła gift card, destinatario de l’email de suport, o indirisso cripto a cui te ghe ga mandà ła to donassion:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "p.ex."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Recùpera ła ciave segreta"
 
 msgid "blog.ai-copyright.title"
 msgstr "Na riforma del copyright ła xe nesesaria par ła sicureza nazionałe"
@@ -3213,18 +3265,6 @@ msgstr "Libgen.rs Sazìstega"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Romanzo"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(clica anca su \"GET\" in alto)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(clica \"GET\" in alto)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "i so anunsi i xe conosùi par contenjer software malissioso, donca dopara un ad blocker o no clicar sui anunsi"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3239,6 +3279,18 @@ msgstr "Z-Library su Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(el bezonja el Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(clica anca su \"GET\" in alto)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(clica \"GET\" in alto)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "i so anunsi i xe conosùi par contenjer software malissioso, donca dopara un ad blocker o no clicar sui anunsi"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3795,6 +3847,10 @@ msgstr "Par segnałazioni DMCA / revendicazion de copyright, dopara <a {a_copyri
 
 msgid "page.contact.dmca.delete"
 msgstr "Altri modi par contatarne in merito a rivendicassion de copyright i sarà automaticamente eliminài."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Gà perso ła to ciave segreta? <a {a_recover}>Recùperala qua</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Semo ben contenti de ricevar i vostri comenti e domande!"
@@ -4409,6 +4465,9 @@ msgstr "sèrca"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Da <a {a_href}>aaaaarg.fail</a>. El parèsi èsar asè completo. Dal nostro volontario <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Da un torrent de l’<a {a_href}><q>Librarìa Digitale ACM 2020</q></a>. El ga un’overlap piàsosto alta co le colezion de articoli zà esistenti, ma póchi match MD5, cussì gavémo deciso de tegnérlo intiero."
 
@@ -4495,6 +4554,9 @@ msgstr "Raschiamento de <a {a_href}>docer.pl</a>, un sito polaco de condivision 
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epub DuXiu, diretamente da DuXiu, racolti dal volontario <q>w</q>. Solamente i libri DuXiu pì recenti i xe disponìbiłi diretamente tramite ebook, cussì la pì parte de questi i ga da èsar recènti."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "File DuXiu restanti dal volontario <q>m</q>, che no i jera in formato PDG proprietario de DuXiu (el prinçipałe <a {a_href}>dataset DuXiu</a>). Racolti da tante fonti orijinałi, purtroppo sensa conservar ste fonti inte’l percorso de file."
 
@@ -4537,11 +4599,20 @@ msgstr "Picòla cołesion de file <q>multipart</q> da l’Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "File de l’International Music Score Library Project (IMSLP) de volontari <q>ya</q>. I xe par lo pì de dominio pùblico, ma le łezi in merito i xe intrighè in tuto el mondo, e ła cołesion <a {imslpforums}>normalmente no la pol vegnir speciada in massa</a>. <strong>2025-10:</strong> gavemo descoverto che, par via de un eror de raschiamento, manca pi de 100k file. Stemo sercando de corezer sto problema."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Cołesion raschiada da un editore giaponese de manga dal volontario <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Archivi giudisiari selezionadi de Longquan</a>, fornìi dal volontario <q>c</q>. Un poco de metadata xe disponìbiłe in <a {a_meta}>index for Longquan archives.xls</a>, e pì informassion in <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Raschiamento de <a {a_href}>magzdb.org</a>, un ałeà de Library Genesis (el xe colegà inte la home page de libgen.rs) ma che no’l voleva fornìr i so file diretamente. Otenùo dal volontario <q>p</q> a fine 2023."
@@ -4567,6 +4638,9 @@ msgstr "Ebook da AvaxHome, un sito ruso de condivision de file."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archivo de giornałi e riviste. El coresponde a metadata <q>newsarch_magz</q> in <a {a1}><q>Altri raschiamenti de metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Raschiamento del <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4590,6 +4664,9 @@ msgstr "Lìbri turki. El tìtoło del PDF el contien l’ABNT del libro. El volo
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Racolta da na biblioteca ombra <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, par el volontario “woz9ts”. El par che la vegna da sti siti ufisiai <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Gavemo combinà i metadata da <a {a_href4}>台湾特藏预览.zip</a> e <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Gavemo <a {a_href6}>convertì i file in PDF</a> ma gavemo anca tegnù i <a {a_href7}>file .zip originałi</a> (parché calchedun no’l se convertìa ben). El corisponde ai metadata <q>twlibrary</q> in <a {a1}><q>Altri rastrei de metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Un altro <q>cołesion completa del mondo</q>. ła cołesion originałe ła contien anca video e mùzega, e ła xe stada preservada intiera in un <a {a_href1}>torrent</a>, cofà na curiozità storica."
@@ -4600,6 +4677,9 @@ msgstr "Sub-sub-cołesion (rapresentà come directory) dal volontario <q>woz9ts<
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "File DuXiu restanti dal volontario <q>woz9ts</q>, che no i jera in formato PDG proprietario de DuXiu (ancóra da convertir in PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrent de l’Archivio de Anna"
@@ -6558,48 +6638,9 @@ msgstr "Seguente"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Descarega.</strong> Fà click su <a {a_download}>’sto colegamento</a> par descargar la to ciave."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Segnalibro.</strong> Te pol metar sta pàjina tra i segnalibri par recuperar la to ciave.</li><li {li_item}><strong>Download.</strong> Clica <a {a_download}>sto colegamento</a> par descargar la to ciave.</li><li {li_item}><strong>Gestor de password.</strong> Dòpara un gestor de password par salvar la ciave co te la inserissi qua soto.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Manager de password.</strong> Dòpara un manager de password par salvar la ciave co te ła meti qua soto."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Se ti gà perso ła to ciave, par piaser <a {a_contact}>contatene</a> e fornisi pì informasion posìbiłe."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Se no te ga fato na donassion, no podémo recuperar el to conto."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Recùpera ła ciave segreta"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Ciave segreta catà:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Nissuna donassion trovà par ’sto identificador."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Se te ga perso ła to ciave segreta, inserissi qua soto uno dei identificadori de ła to donassion.\n"
-"            Se sercaràmo ła ciave segreta par el to conto."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID de donassion, ID de reçevuda, destinatario de l’email de ła gift card, destinatario de l’email de suport, o indirisso cripto a cui te ghe ga mandà ła to donassion:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "p.ex."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Recùpera ła ciave segreta"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Gà perso ła to ciave segreta? <a {a_recover}>Recùperala qua</a>."

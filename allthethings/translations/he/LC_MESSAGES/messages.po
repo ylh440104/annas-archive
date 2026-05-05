@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: he\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
-"n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "בקשה לא תקינה. בקרו ב־{websites}."
 
@@ -86,6 +69,18 @@ msgstr "ממתינים לאישורה של אנה"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "לא תקין"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "תרום"
@@ -993,14 +988,22 @@ msgstr "✅ התנתקתם בהצלחה. טענו מחדש את העמוד כד�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ משהו השתבש. אנא טענו מחדש את הדף ונסו שוב."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "ההרשמה הצליחה! הקוד הסודי שלך הוא: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "שמרו קוד זה בזהירות. אם תאבדו אותו, תאבדו גישה לחשבונכם."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>סימניה.</strong> ניתן לסמן דף זה כדי לשחזר את הקוד שלכם.</li><li {li_item}><strong>הורדה.</strong> לחצו <a {a_download}>על קישור זה</a> כדי להוריד את הקוד שלכם.</li><li {li_item}><strong>מנהל סיסמאות.</strong> השתמשו במנהל סיסמאות כדי לשמור את הקוד כאשר תזינו אותו למטה.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>הורדה.</strong> לחצו על <a {a_download}>הקישור הזה</a> כדי להוריד את המפתח שלכם."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>מנהל סיסמאות.</strong> השתמשו במנהל סיסמאות כדי לשמור את המפתח כשאתם מזינים אותו למטה."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "הזינו את הקוד הסודי שלכם כדי להתחבר:"
@@ -1023,8 +1026,9 @@ msgstr "עדיין אין לכם חשבון?"
 msgid "page.account.logged_out.register.button"
 msgstr "הרשמה לחשבון חדש"
 
-msgid "page.login.lost_key"
-msgstr "אם איבדתם את המפתח שלכם, אנא <a {a_contact}>צרו קשר</a> וספקו כמה שיותר מידע."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "אם לא תרמתם, איננו יכולים לשחזר את החשבון שלכם."
 
 msgid "page.login.lost_key_contact"
 msgstr "ייתכן שתצטרכו ליצור זמנית חשבון חדש כדי ליצור איתנו קשר."
@@ -1055,6 +1059,24 @@ msgstr "הרשימה ריקה."
 
 msgid "page.list.new_item"
 msgstr "ניתן להוסיף או להסיר מרשימה זו על־ידי איתור קובץ ופתיחת לשונית „רשימות”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "פרופיל"
@@ -1088,6 +1110,36 @@ msgstr "אין רשימות עדיין"
 
 msgid "page.profile.lists.new_list"
 msgstr "צור רשימה חדשה על ידי מציאת קובץ ובחירת הטאב \"רשימות\"."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "שחזור מפתח סודי"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "מפתח סודי נמצא:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "לא נמצאה תרומה עבור מזהה זה."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"אם איבדתם את המפתח הסודי, הזינו למטה אחד מהמזהים מהתרומה שלכם.\n"
+"            נחפש את המפתח הסודי עבור החשבון שלכם."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "מזהה תרומה, מזהה קבלה, כתובת האימייל של מקבל כרטיס המתנה, כתובת האימייל של מקבל הודעת התמיכה, או כתובת הקריפטו שאליה שלחתם את התרומה:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "לדוגמה"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "שחזור מפתח סודי"
 
 msgid "blog.ai-copyright.title"
 msgstr "רפורמה בזכויות יוצרים הכרחית לביטחון הלאומי"
@@ -3228,18 +3280,6 @@ msgstr "Libgen.rs עיון"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs סיפורת"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(בנוסף לחץ \"קבל\" למעלה)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(לחץ \"קבל\" למעלה)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "הפרסומות שלהם ידועות כמכילות תוכנה זדונית, לכן השתמשו בחוסם פרסומות או אל תלחצו על פרסומות"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3254,6 +3294,18 @@ msgstr "Z-Library ב־Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(דורש את דפדפן Tor)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(בנוסף לחץ \"קבל\" למעלה)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(לחץ \"קבל\" למעלה)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "הפרסומות שלהם ידועות כמכילות תוכנה זדונית, לכן השתמשו בחוסם פרסומות או אל תלחצו על פרסומות"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3811,6 +3863,10 @@ msgstr "לתביעות DMCA / זכויות יוצרים, השתמשו ב־<a {a_
 
 msgid "page.contact.dmca.delete"
 msgstr "כל דרך אחרת ליצירת קשר איתנו לגבי תביעות זכויות יוצרים תימחק אוטומטית."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "איבדתם את המפתח הסודי? <a {a_recover}>שחזרו אותו כאן</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "נשמח מאוד לקבל מכם משוב ושאלות!"
@@ -4425,6 +4481,9 @@ msgstr "חיפוש"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "מאת <a {a_href}>aaaaarg.fail</a>. נראה שהוא די שלם. מהמתנדב שלנו <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "מתוך טורנט <a {a_href}><q>ACM Digital Library 2020</q></a>. יש חפיפה גבוהה יחסית עם אוספי מאמרים קיימים, אך מעט מאוד התאמות MD5, ולכן החלטנו לשמור אותו בשלמותו."
 
@@ -4511,6 +4570,9 @@ msgstr "גרידה של <a {a_href}>docer.pl</a>, אתר פולני לשיתוף
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "קובצי epub של DuXiu, ישירות מ־DuXiu, שנאספו על־ידי המתנדב <q>w</q>. רק ספרי DuXiu עדכניים זמינים ישירות דרך ספרים אלקטרוניים, ולכן רוב אלה כנראה עדכניים."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "קובצי DuXiu שנותרו מהמתנדב <q>m</q>, שלא היו בפורמט הקנייני PDG של DuXiu (מאגר הנתונים הראשי <a {a_href}>DuXiu</a>). נאספו ממקורות מקוריים רבים, למרבה הצער בלי לשמר את המקורות הללו בנתיב הקובץ."
 
@@ -4553,11 +4615,20 @@ msgstr "אוסף קטן של קבצים <q>multipart</q> מ־Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "קובצי International Music Score Library Project (IMSLP) מאת המתנדב <q>ya</q>. אלו ברובם בנחלת הכלל, אך החוקים סביב הנושא מורכבים ברחבי העולם, ואת האוסף בדרך כלל <a {imslpforums}>לא ניתן לשקף במרוכז</a>. <strong>2025-10:</strong> גילינו שבשל שגיאת גרידה חסרים למעלה מ־100 אלף קבצים. אנו פועלים לתקן זאת."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "אוסף שנגרד מהוצאה לאור יפנית של מנגה על־ידי המתנדב <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>ארכיונים משפטיים נבחרים של לונגצ׳ואן</a>, שסופקו על־ידי המתנדב <q>c</q>. חלק מן ה־metadata זמינה ב־<a {a_meta}>index for Longquan archives.xls</a>, ומידע נוסף ב־<a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "גרידה של <a {a_href}>magzdb.org</a>, בעל־ברית של Library Genesis (מקושר בעמוד הבית של libgen.rs) אך שלא רצה לספק את הקבצים שלו ישירות. הושג על־ידי המתנדב <q>p</q> בסוף 2023."
@@ -4583,6 +4654,9 @@ msgstr "ספרים אלקטרוניים מ־AvaxHome, אתר רוסי לשיתו
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "ארכיון של עיתונים ומגזינים. תואם ל־metadata של <q>newsarch_magz</q> ב־<a {a1}><q>גרידות metadata נוספות</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "גרידה של <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4606,6 +4680,9 @@ msgstr "ספרים בטורקית. כותרת ה־PDF מכילה את ה־ABNT �
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "גרידה של ספריית־צל <a {a_href1}>״台湾图书馆馆藏书籍（2T）״</a>, מאת המתנדב ״woz9ts״. נראה שהיא מגיעה מהאתרים הרשמיים הללו <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. שילבנו metadata מתוך <a {a_href4}>台湾特藏预览.zip</a> ו־<a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>המרנו קבצים ל־PDF</a> אך גם שמרנו את <a {a_href7}>קובצי ה־.zip המקוריים</a> (מאחר שחלקם לא הומרו כראוי). תואם ל־metadata של <q>twlibrary</q> בתוך <a {a1}><q>גרידות metadata אחרות</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "עוד <q>ספרייה שלמה של העולם</q>. הספרייה המקורית כוללת גם וידאו ומוזיקה, ונשמרה בשלמותה בתוך <a {a_href1}>טורנט</a>, כסקרנות היסטורית."
@@ -4616,6 +4693,9 @@ msgstr "תתי־תתי־אוספים (מיוצגים כספריות) מהמתנ�
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "קובצי DuXiu שנותרו מאת המתנדב <q>woz9ts</q>, שלא היו בפורמט ה־PDG הקנייני של DuXiu (עדיין יש להמיר ל־PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "טורנטים מאת ארכיון אנה"
@@ -6366,48 +6446,9 @@ msgstr "הבא"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>הורדה.</strong> לחצו על <a {a_download}>הקישור הזה</a> כדי להוריד את המפתח שלכם."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>סימניה.</strong> ניתן לסמן דף זה כדי לשחזר את הקוד שלכם.</li><li {li_item}><strong>הורדה.</strong> לחצו <a {a_download}>על קישור זה</a> כדי להוריד את הקוד שלכם.</li><li {li_item}><strong>מנהל סיסמאות.</strong> השתמשו במנהל סיסמאות כדי לשמור את הקוד כאשר תזינו אותו למטה.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>מנהל סיסמאות.</strong> השתמשו במנהל סיסמאות כדי לשמור את המפתח כשאתם מזינים אותו למטה."
+#~ msgid "page.login.lost_key"
+#~ msgstr "אם איבדתם את המפתח שלכם, אנא <a {a_contact}>צרו קשר</a> וספקו כמה שיותר מידע."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "אם לא תרמתם, איננו יכולים לשחזר את החשבון שלכם."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "שחזור מפתח סודי"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "מפתח סודי נמצא:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "לא נמצאה תרומה עבור מזהה זה."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"אם איבדתם את המפתח הסודי, הזינו למטה אחד מהמזהים מהתרומה שלכם.\n"
-"            נחפש את המפתח הסודי עבור החשבון שלכם."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "מזהה תרומה, מזהה קבלה, כתובת האימייל של מקבל כרטיס המתנה, כתובת האימייל של מקבל הודעת התמיכה, או כתובת הקריפטו שאליה שלחתם את התרומה:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "לדוגמה"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "שחזור מפתח סודי"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "איבדתם את המפתח הסודי? <a {a_recover}>שחזרו אותו כאן</a>."

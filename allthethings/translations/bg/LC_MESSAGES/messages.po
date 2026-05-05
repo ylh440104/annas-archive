@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-31 16:01+0000\n"
-"Last-Translator: Мария Рангелова <user-248@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: bg\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Невалидна заявка. Посетете {websites}."
 
@@ -84,6 +69,18 @@ msgstr "чакам Анна да потвърди"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "невалиден"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Дарение"
@@ -985,14 +982,20 @@ msgstr "✅Вече сте излезли. Презаредете страниц
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Нещо се обърка. Моля, презаредете страницата и опитайте отново."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Успешна регистрация! Тайният Ви ключ е <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Внимателно запаметете този ключ. Ако го изгубите, ще загубите достъп до профила си."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Отметка.</strong> Може да добавите отметка за тази препратка, за да намерите ключа си по-лесно.</li><li {li_item}><strong>Изтегли.</strong> Натиснете <a {a_download}>тази препратка</a>, за да изтеглите ключа си.</li><li {li_item}><strong>Управление на пароли.</strong> Използвайте софтуер за управление на пароли, за да запазите ключа, когато го въведете долу.</li>"
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Изтегляне.</strong> Щракнете върху <a {a_download}>тази връзка</a>, за да изтеглите своя таен ключ."
+
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Мениджър на пароли.</strong> Използвайте мениджър на пароли, за да запазите таен ключ, когато го въведете по-долу."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Въведете тайния си ключ, за да влезете в системата:"
@@ -1015,8 +1018,8 @@ msgstr "Още нямате акаунт?"
 msgid "page.account.logged_out.register.button"
 msgstr "Регистрирайте нов акаунт"
 
-msgid "page.login.lost_key"
-msgstr "Ако сте загубили ключа си, моля, <a {a_contact}>свържете се с нас</a> и предоставете възможно най-много информация."
+msgid "page.recover.no_donation"
+msgstr "Ако не сте направили дарение, не можем да възстановим Вашия акаунт."
 
 msgid "page.login.lost_key_contact"
 msgstr "Може да се наложи временно да създадете нов профил, за да се свържете с нас."
@@ -1047,6 +1050,24 @@ msgstr "Списъкът е празен."
 
 msgid "page.list.new_item"
 msgstr "Добавете или премахнете нещо от този списък, като намерите файл и отворите раздела „Списъци“."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Профил"
@@ -1080,6 +1101,29 @@ msgstr "Все още няма списъци"
 
 msgid "page.profile.lists.new_list"
 msgstr "Създайте нов списък, като намерите файл и отворите раздела \"Списъци\"."
+
+msgid "page.recover.title"
+msgstr "Възстановяване на таен ключ"
+
+msgid "page.recover.secret_key"
+msgstr "Открит таен ключ:"
+
+msgid "page.recover.error"
+msgstr "Не е открито дарение за този идентификатор."
+
+msgid "page.recover.label1"
+msgstr ""
+"Ако сте изгубили своя таен ключ, въведете по-долу един от идентификаторите от Вашето дарение.\n"
+"            Ще потърсим тайния ключ за Вашия акаунт."
+
+msgid "page.recover.label2"
+msgstr "ID на дарението, ID на разписката, имейл на получателя на подаръчната карта, имейл на получателя на поддръжката или крипто адресът, на който изпратихте дарението си:"
+
+msgid "page.recover.label3"
+msgstr "напр."
+
+msgid "page.recover.button"
+msgstr "Възстановяване на таен ключ"
 
 msgid "blog.ai-copyright.title"
 msgstr "Реформата на авторското право е необходима за националната сигурност"
@@ -3198,18 +3242,6 @@ msgstr "Libgen.rs Нехудожествена"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Художествена"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(също натиснете “GET” горе)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(натиснете “GET” горе)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "техните реклами са известни с това, че съдържат злонамерен софтуер, затова използвайте блокер на реклами или не кликвайте върху реклами"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3224,6 +3256,18 @@ msgstr "Z-Library в Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(изисква Tor браузър)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(също натиснете “GET” горе)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(натиснете “GET” горе)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "техните реклами са известни с това, че съдържат злонамерен софтуер, затова използвайте блокер на реклами или не кликвайте върху реклами"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3779,6 +3823,9 @@ msgstr "За DMCA / искове за авторски права, използ�
 
 msgid "page.contact.dmca.delete"
 msgstr "Всички други начини за контакт с нас относно претенции за авторски права ще бъдат автоматично изтрити."
+
+msgid "page.contact.recover_secret_key"
+msgstr "Изгубили сте своя таен ключ? <a {a_recover}>Възстановете го тук</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Много ще се радваме на вашите отзиви и въпроси!"
@@ -4391,6 +4438,9 @@ msgstr "търсене"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "От <a {a_href}>aaaaarg.fail</a>. Изглежда сравнително пълно. От нашия доброволец <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "От <a {a_href}><q>ACM Digital Library 2020</q></a> торент. Има доста голямо припокриване със съществуващите колекции от статии, но много малко съвпадения на MD5, затова решихме да го запазим изцяло."
 
@@ -4463,6 +4513,9 @@ msgstr "Скрап от <a {a_href}>docer.pl</a>, полски сайт за с�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, директно от DuXiu, събрани от доброволец <q>w</q>. Само последните книги на DuXiu са достъпни директно чрез електронни книги, така че повечето от тях трябва да са нови."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Останалите DuXiu файлове от доброволеца <q>m</q>, които не бяха в собственическия DuXiu PDG формат (основният <a {a_href}>DuXiu dataset</a>). Събрани от много първоначални източници, но за съжаление без запазване на тези източници в пътя на файла."
 
@@ -4501,11 +4554,20 @@ msgstr "Малка колекция от файлове с <q>много час�
 msgid "page.datasets.upload.source.imslp"
 msgstr "Файлове на Международния проект за библиотека с музикални партитури (IMSLP) от доброволеца <q>ya</q>. Те са предимно обществено достояние, но законите за това са сложни по целия свят и колекцията <a {imslpforums}>обикновено не може да бъде дублирана групово</a>. <strong>2025-10:</strong> открихме, че поради грешка при извличане на данни липсват над 100 000 файла. Търсим начини да поправим това."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Колекция, \"изстъргана\" от японски издател на манга от доброволец <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Избрани съдебни архиви на Лонгкуан</a>, предоставени от доброволец <q>c</q>. Някои метаданни са налични в <a {a_meta}>index for Longquan archives.xls</a>, а повече информация в <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Скрап от <a {a_href}>magzdb.org</a>, съюзник на Library Genesis (има линк към него на началната страница на libgen.rs), но който не пожела да предостави файловете си директно. Получено от доброволеца <q>p</q> в края на 2023 г."
@@ -4528,6 +4590,9 @@ msgstr "Електронни книги от AvaxHome, руски уебсайт
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Архив на вестници и списания. Съответства на metadata <q>newsarch_magz</q> в <a {a1}><q>Други скрапвания на metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Скрапване на <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4549,6 +4614,9 @@ msgstr "Турски книги. Заглавието на PDF файла съд
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Скрап от Shadow library <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, от доброволец “woz9ts”. Изглежда произхожда от тези официални сайтове <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Комбинирахме metadata от <a {a_href4}>台湾特藏预览.zip</a> и <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Ние <a {a_href6}>конвертирахме файловете в PDF</a>, но също така запазихме <a {a_href7}>оригиналните .zip файлове</a> (тъй като някои не се конвертираха правилно). Съответства на metadata <q>twlibrary</q> в <a {a1}><q>Други скрапове на metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 msgid "page.datasets.upload.source.wll2"
 msgstr "Още една <q>пълна библиотека на света</q>. Оригиналната библиотека съдържа и видеа, и музика, и е запазена изцяло в <a {a_href1}>торент</a>, като историческо любопитство."
 
@@ -4557,6 +4625,9 @@ msgstr "Под-под-колекции (представени като дире
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Останали файлове от DuXiu от доброволеца <q>woz9ts</q>, които не бяха във формат PDG на DuXiu (все още трябва да бъдат конвертирани в PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Торенти от Архива на Анна"
@@ -6529,37 +6600,9 @@ msgstr "Следващ"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Изтегляне.</strong> Щракнете върху <a {a_download}>тази връзка</a>, за да изтеглите своя таен ключ."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Отметка.</strong> Може да добавите отметка за тази препратка, за да намерите ключа си по-лесно.</li><li {li_item}><strong>Изтегли.</strong> Натиснете <a {a_download}>тази препратка</a>, за да изтеглите ключа си.</li><li {li_item}><strong>Управление на пароли.</strong> Използвайте софтуер за управление на пароли, за да запазите ключа, когато го въведете долу.</li>"
 
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Мениджър на пароли.</strong> Използвайте мениджър на пароли, за да запазите таен ключ, когато го въведете по-долу."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Ако сте загубили ключа си, моля, <a {a_contact}>свържете се с нас</a> и предоставете възможно най-много информация."
 
-msgid "page.recover.no_donation"
-msgstr "Ако не сте направили дарение, не можем да възстановим Вашия акаунт."
-
-msgid "page.recover.title"
-msgstr "Възстановяване на таен ключ"
-
-msgid "page.recover.secret_key"
-msgstr "Открит таен ключ:"
-
-msgid "page.recover.error"
-msgstr "Не е открито дарение за този идентификатор."
-
-msgid "page.recover.label1"
-msgstr ""
-"Ако сте изгубили своя таен ключ, въведете по-долу един от идентификаторите от Вашето дарение.\n"
-"            Ще потърсим тайния ключ за Вашия акаунт."
-
-msgid "page.recover.label2"
-msgstr "ID на дарението, ID на разписката, имейл на получателя на подаръчната карта, имейл на получателя на поддръжката или крипто адресът, на който изпратихте дарението си:"
-
-msgid "page.recover.label3"
-msgstr "напр."
-
-msgid "page.recover.button"
-msgstr "Възстановяване на таен ключ"
-
-msgid "page.contact.recover_secret_key"
-msgstr "Изгубили сте своя таен ключ? <a {a_recover}>Възстановете го тук</a>."

@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: uk\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Невірний запит. Відвідайте {websites}."
 
@@ -86,6 +69,18 @@ msgstr "очікуємо на підтвердження від Анни"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "недійсний"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Задонатити"
@@ -993,14 +988,22 @@ msgstr "✅ Ви вийшли з облікового запису. Переза
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Щось пішло не так. Будь ласка, перезавантажте сторінку і спробуйте ще раз."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Реєстрацію успішно завершено! Ось ваш секретний код: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Надійно збережіть цей код. Якщо ви його загубите, то ви втратите доступ до свого облікового запису."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Закладки.</strong> Ви можете додати цю сторінку до закладок, щоб отримати ваш код.</li><li {li_item}><strong>Завантажити.</strong> Натисніть на <a {a_download}>це посилання</a>, щоб завантажити ваш код.</li><li {li_item}><strong>Менеджер паролів.</strong> Для вашої зручності ми заздалегідь створили попередньо записаний файл з вашим кодом, щоб ви могли зберегти його у своєму менеджері паролів для входу на сайт.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Завантаження.</strong> Натисніть <a {a_download}>це посилання</a>, щоб завантажити свій ключ."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Менеджер паролів.</strong> Скористайтеся менеджером паролів, щоб зберегти ключ, коли введете його нижче."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Введіть ваш секретний код, щоб увійти в систему:"
@@ -1023,8 +1026,9 @@ msgstr "У вас ще немає облікового запису?"
 msgid "page.account.logged_out.register.button"
 msgstr "Зареєструвати новий обліковий запис"
 
-msgid "page.login.lost_key"
-msgstr "Якщо ви загубили ключ, будь ласка, <a {a_contact}>зв'яжіться з нами</a> і надайте якомога більше інформації."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Якщо ви не робили пожертви, ми не зможемо відновити ваш обліковий запис."
 
 msgid "page.login.lost_key_contact"
 msgstr "Можливо, вам доведеться тимчасово створити новий обліковий запис, щоб зв'язатися з нами."
@@ -1055,6 +1059,24 @@ msgstr "Список порожній."
 
 msgid "page.list.new_item"
 msgstr "Додайте або видаліть файл з цього списку, знайшовши його і відкривши вкладку \"Списки\"."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Особистий запис"
@@ -1088,6 +1110,36 @@ msgstr "Наразі немає списків"
 
 msgid "page.profile.lists.new_list"
 msgstr "Створіть новий список, знайшовши файл і відкривши вкладку \"Списки\"."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Відновити секретний ключ"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Секретний ключ знайдено:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Для цього ідентифікатора не знайдено жодної пожертви."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Якщо ви втратили секретний ключ, введіть нижче один з ідентифікаторів із вашої пожертви.\n"
+"            Ми знайдемо секретний ключ для вашого облікового запису."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID пожертви, ID квитанції, email одержувача подарункової картки, email одержувача звернення до підтримки або криптоадреса, на яку ви надіслали свою пожертву:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "наприклад"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Відновити секретний ключ"
 
 msgid "blog.ai-copyright.title"
 msgstr "Реформа авторського права необхідна для національної безпеки"
@@ -3213,18 +3265,6 @@ msgstr "Library Genesis (.rs-версія) - академічний розділ
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Library Genesis (.rs-версія) - художня література"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Library Genesis (.li-версія)"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(також натисніть \"GET\" зверху)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(натисніть \"GET\" зверху)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "їхні оголошення відомі тим, що містять шкідливе програмне забезпечення, тому використовуйте блокувальник реклами або не натискайте на оголошення"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3239,6 +3279,18 @@ msgstr "Z-Library (TOR-версія)"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(потребує входу через TOR Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Library Genesis (.li-версія)"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(також натисніть \"GET\" зверху)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(натисніть \"GET\" зверху)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "їхні оголошення відомі тим, що містять шкідливе програмне забезпечення, тому використовуйте блокувальник реклами або не натискайте на оголошення"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3796,6 +3848,10 @@ msgstr "Для DMCA / авторських претензій, використ�
 
 msgid "page.contact.dmca.delete"
 msgstr "Будь-які інші способи зв'язатися з нами щодо претензій з приводу авторських прав будуть автоматично видалені."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Втратили секретний ключ? <a {a_recover}>Відновіть його тут</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Ми дуже раді вашим відгукам та запитанням!"
@@ -4412,6 +4468,9 @@ msgstr "пошук"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "З <a {a_href}>aaaaarg.fail</a>. Виглядає доволі повною. Від нашого волонтера <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "З <a {a_href}><q>ACM Digital Library 2020</q></a> торрента. Має досить високий збіг з існуючими колекціями статей, але дуже мало збігів MD5, тому ми вирішили зберегти його повністю."
 
@@ -4498,6 +4557,9 @@ msgstr "Скрап <a {a_href}>docer.pl</a>, польського файлооб
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub, безпосередньо з DuXiu, зібрані волонтером <q>w</q>. Лише нещодавні книжки DuXiu доступні напряму як електронні книги, тож більшість із них мають бути новими."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Решта файлів DuXiu від волонтера <q>m</q>, яких не було у власному форматі DuXiu PDG (основний <a {a_href}>датасет DuXiu</a>). Зібрано з багатьох першоджерел, на жаль, без збереження цих джерел у filepath."
 
@@ -4540,11 +4602,20 @@ msgstr "Невелика колекція <q>багаточастинних</q> 
 msgid "page.datasets.upload.source.imslp"
 msgstr "Файли International Music Score Library Project (IMSLP) від волонтера <q>ya</q>. Переважно це суспільне надбання, але закони щодо цього у світі складні, і цю колекцію <a {imslpforums}>зазвичай не можна дзеркалити масово</a>. <strong>2025-10:</strong> ми виявили, що через помилку скрапінгу бракує понад 100 тис. файлів. Працюємо над виправленням."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Колекція, зібрана скрапінгом у японського видавця манґи волонтером <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Вибрані судові архіви Лунцюаня</a>, надані волонтером <q>c</q>. Деяка metadata доступна в <a {a_meta}>index for Longquan archives.xls</a>, а більше інформації — в <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Скрап <a {a_href}>magzdb.org</a>, союзника Library Genesis (на нього є посилання на головній сторінці libgen.rs), який не хотів надавати свої файли напряму. Отримано волонтером <q>p</q> наприкінці 2023 року."
@@ -4570,6 +4641,9 @@ msgstr "Електронні книги з AvaxHome, російського са
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Архів газет і журналів. Відповідає metadata <q>newsarch_magz</q> у <a {a1}><q>Інші скрапи metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Скрапінг <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4593,6 +4667,9 @@ msgstr "Турецькі книги. Заголовок PDF містить ABNT 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Скрапінг із Тіньової бібліотеки <a {a_href1}>«台湾图书馆馆藏书籍（2T）》</a>, виконаний волонтером «woz9ts». Схоже, що він походить із цих офіційних сайтів <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Ми об’єднали metadata з <a {a_href4}>台湾特藏预览.zip</a> та <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Ми <a {a_href6}>перетворили файли на PDF</a>, але також зберегли <a {a_href7}>оригінальні файли .zip</a> (оскільки деякі не конвертувалися належним чином). Відповідає metadata <q>twlibrary</q> у <a {a1}><q>Інші скрапінги metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Ще одна <q>повна бібліотека світу</q>. Оригінальна бібліотека також містить відео й музику та збережена повністю у <a {a_href1}>торенті</a> — як історична цікавинка."
@@ -4603,6 +4680,9 @@ msgstr "Підпідколекції (представлені як катало
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Решта файлів DuXiu від волонтера <q>woz9ts</q>, яких не було у власницькому форматі DuXiu PDG (ще потрібно конвертувати у PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Торренти від Архіву Анни"
@@ -6582,48 +6662,9 @@ msgstr "Наступна"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Завантаження.</strong> Натисніть <a {a_download}>це посилання</a>, щоб завантажити свій ключ."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Закладки.</strong> Ви можете додати цю сторінку до закладок, щоб отримати ваш код.</li><li {li_item}><strong>Завантажити.</strong> Натисніть на <a {a_download}>це посилання</a>, щоб завантажити ваш код.</li><li {li_item}><strong>Менеджер паролів.</strong> Для вашої зручності ми заздалегідь створили попередньо записаний файл з вашим кодом, щоб ви могли зберегти його у своєму менеджері паролів для входу на сайт.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Менеджер паролів.</strong> Скористайтеся менеджером паролів, щоб зберегти ключ, коли введете його нижче."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Якщо ви загубили ключ, будь ласка, <a {a_contact}>зв'яжіться з нами</a> і надайте якомога більше інформації."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Якщо ви не робили пожертви, ми не зможемо відновити ваш обліковий запис."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Відновити секретний ключ"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Секретний ключ знайдено:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Для цього ідентифікатора не знайдено жодної пожертви."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Якщо ви втратили секретний ключ, введіть нижче один з ідентифікаторів із вашої пожертви.\n"
-"            Ми знайдемо секретний ключ для вашого облікового запису."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID пожертви, ID квитанції, email одержувача подарункової картки, email одержувача звернення до підтримки або криптоадреса, на яку ви надіслали свою пожертву:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "наприклад"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Відновити секретний ключ"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Втратили секретний ключ? <a {a_recover}>Відновіть його тут</a>."

@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-04-22 05:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: te\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
-
 msgid "layout.index.invalid_request"
 msgstr "చెల్లని అభ్యర్థన. సందర్శించండి {websites}."
 
@@ -102,6 +87,18 @@ msgstr "అన్నా నిర్ధారణ కోసం వేచి ఉ�
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "చెల్లదు"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.donate.title"
@@ -1300,6 +1297,9 @@ msgstr "✅ మీరు ఇప్పుడు లాగ్ అవుట్ అ�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ ఏదో తప్పు జరిగింది. దయచేసి పేజీని రీలోడ్ చేసి మళ్లీ ప్రయత్నించండి."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 #, fuzzy
 msgid "page.account.logged_out.registered.text1"
 msgstr "నమోదు విజయవంతం! మీ రహస్య కీ: <span {span_key}>{key}</span>"
@@ -1309,8 +1309,12 @@ msgid "page.account.logged_out.registered.text2"
 msgstr "ఈ కీని జాగ్రత్తగా సేవ్ చేసుకోండి. మీరు దీన్ని కోల్పోతే, మీ ఖాతాకు ప్రాప్యత కోల్పోతారు."
 
 #, fuzzy
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>బుక్‌మార్క్.</strong> మీ కీని తిరిగి పొందడానికి ఈ పేజీని బుక్‌మార్క్ చేయవచ్చు.</li><li {li_item}><strong>డౌన్‌లోడ్.</strong> మీ కీని డౌన్‌లోడ్ చేయడానికి <a {a_download}>ఈ లింక్</a>పై క్లిక్ చేయండి.</li><li {li_item}><strong>పాస్‌వర్డ్ మేనేజర్.</strong> కింద మీ కీని నమోదు చేసినప్పుడు దాన్ని సేవ్ చేయడానికి పాస్‌వర్డ్ మేనేజర్‌ను ఉపయోగించండి.</li>"
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>డౌన్‌లోడ్.</strong> మీ కీని డౌన్‌లోడ్ చేసుకోవడానికి <a {a_download}>ఈ లింక్</a>పై క్లిక్ చేయండి."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>పాస్‌వర్డ్ మేనేజర్.</strong> కీని కింద నమోదు చేసే సమయంలో దాన్ని సేవ్ చేసేందుకు పాస్‌వర్డ్ మేనేజర్‌ను ఉపయోగించండి."
 
 #, fuzzy
 msgid "page.account.logged_out.key_form.text"
@@ -1341,8 +1345,8 @@ msgid "page.account.logged_out.register.button"
 msgstr "కొత్త ఖాతాను నమోదు చేయండి"
 
 #, fuzzy
-msgid "page.login.lost_key"
-msgstr "మీ కీ కోల్పోయినట్లయితే, దయచేసి <a {a_contact}>మమ్మల్ని సంప్రదించండి</a> మరియు సాధ్యమైనంత సమాచారం ఇవ్వండి."
+msgid "page.recover.no_donation"
+msgstr "మీరు విరాళం ఇవ్వకపోతే, మీ ఖాతాను మేము తిరిగి పొందలేము."
 
 #, fuzzy
 msgid "page.login.lost_key_contact"
@@ -1383,6 +1387,24 @@ msgstr "జాబితా ఖాళీగా ఉంది."
 #, fuzzy
 msgid "page.list.new_item"
 msgstr "ఫైల్‌ను కనుగొని “జాబితాలు” ట్యాబ్‌ను తెరవడం ద్వారా ఈ జాబితాలో చేర్చండి లేదా తొలగించండి."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.profile.title"
@@ -1427,6 +1449,36 @@ msgstr "ఇంకా జాబితాలు లేవు"
 #, fuzzy
 msgid "page.profile.lists.new_list"
 msgstr "ఒక ఫైల్‌ను కనుగొని మరియు \"జాబితాలు\" ట్యాబ్‌ను తెరవడం ద్వారా కొత్త జాబితాను సృష్టించండి."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "రహస్య కీని తిరిగి పొందండి"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "రహస్య కీ దొరికింది:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "ఈ గుర్తింపుకు ఎలాంటి విరాళం కనబడలేదు."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"మీ రహస్య కీని కోల్పోయి ఉంటే, మీ విరాళం నుండి గుర్తింపులలో ఒకదాన్ని కింద నమోదు చేయండి.\n"
+"            మీ ఖాతాకు సంబంధించిన రహస్య కీని మేము వెతికి కనుగొంటాము."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "విరాళం ID, రసీదు ID, గిఫ్ట్ కార్డ్ ఇమెయిల్ స్వీకర్త, సహాయం ఇమెయిల్ స్వీకర్త, లేదా మీరు మీ విరాళాన్ని పంపిన క్రిప్టో చిరునామా:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "ఉదా."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "రహస్య కీని తిరిగి పొందండి"
 
 #, fuzzy
 msgid "blog.ai-copyright.title"
@@ -4245,22 +4297,6 @@ msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs ఫిక్షన్"
 
 #, fuzzy
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(పైకి “GET” క్లిక్ చేయండి)"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(పైకి “GET” క్లిక్ చేయండి)"
-
-#, fuzzy
-msgid "page.md5.box.download.libgen_ads"
-msgstr "వారి ప్రకటనలు హానికరమైన సాఫ్ట్‌వేర్‌ను కలిగి ఉండే అవకాశం ఉంది, కాబట్టి ప్రకటనలను క్లిక్ చేయకండి లేదా యాడ్ బ్లాకర్‌ను ఉపయోగించండి"
-
-#, fuzzy
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -4279,6 +4315,22 @@ msgstr "టోర్‌లో Z-లైబ్రరీ"
 #, fuzzy
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(టోర్ బ్రౌజర్ అవసరం)"
+
+#, fuzzy
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(పైకి “GET” క్లిక్ చేయండి)"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(పైకి “GET” క్లిక్ చేయండి)"
+
+#, fuzzy
+msgid "page.md5.box.download.libgen_ads"
+msgstr "వారి ప్రకటనలు హానికరమైన సాఫ్ట్‌వేర్‌ను కలిగి ఉండే అవకాశం ఉంది, కాబట్టి ప్రకటనలను క్లిక్ చేయకండి లేదా యాడ్ బ్లాకర్‌ను ఉపయోగించండి"
 
 #, fuzzy
 msgid "page.md5.box.download.magzdb"
@@ -5018,6 +5070,10 @@ msgstr "DMCA / కాపీరైట్ క్లెయిమ్స్ కోస
 #, fuzzy
 msgid "page.contact.dmca.delete"
 msgstr "కాపీరైట్ క్లెయిమ్స్ గురించి మమ్మల్ని సంప్రదించే ఇతర మార్గాలు స్వయంచాలకంగా తొలగించబడతాయి."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "మీ రహస్య కీని కోల్పోయారా? <a {a_recover}>ఇక్కడ దాన్ని తిరిగి పొందండి</a>."
 
 #, fuzzy
 msgid "page.contact.checkboxes.text1"
@@ -5833,6 +5889,9 @@ msgstr "శోధన"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a> నుండి. పూర్తిగా కనిపిస్తుంది. మా వాలంటీర్ “cgiym” నుండి."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM డిజిటల్ లైబ్రరీ 2020</q></a> టోరెంట్ నుండి. ఉన్న పేపర్ సేకరణలతో చాలా ఎక్కువ ఒవర్‌ల్యాప్ ఉంది, కానీ చాలా తక్కువ MD5 సరిపోలికలు ఉన్నాయి, కాబట్టి మేము దానిని పూర్తిగా ఉంచాలని నిర్ణయించుకున్నాము."
@@ -5929,6 +5988,9 @@ msgstr "<a {a_href}>docer.pl</a> యొక్క స్క్రాప్, ప�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, నేరుగా DuXiu నుండి, వాలంటీర్ “w” ద్వారా సేకరించబడింది. నేరుగా ఈబుక్స్ ద్వారా అందుబాటులో ఉన్నవి కాబట్టి, ఎక్కువ DuXiu పుస్తకాలు తాజా కావాలి."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "DuXiu యొక్క మిగిలిన ఫైళ్లు వాలంటీర్ “m” నుండి, ఇవి DuXiu యొక్క ప్రత్యేక PDG ఫార్మాట్‌లో లేవు (ప్రధాన <a {a_href}>DuXiu డేటాసెట్</a>). అనేక అసలు మూలాల నుండి సేకరించబడింది, దురదృష్టవశాత్తూ ఆ మూలాలను ఫైల్‌పాత్‌లో నిలుపుకోలేదు."
@@ -5978,13 +6040,22 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "సేకరణ జపనీస్ మాంగా ప్రచురణకర్త నుండి స్వచ్ఛందంగా “t” ద్వారా స్క్రాప్ చేయబడింది."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>లాంగ్‌క్వాన్ యొక్క ఎంపిక న్యాయ ఆర్కైవ్స్</a>, వాలంటీర్ “c” అందించారు."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -6014,6 +6085,9 @@ msgstr "AvaxHome నుండి ఈబుక్స్, ఒక రష్యన�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "పత్రికలు మరియు మాసపత్రికల ఆర్కైవ్. <a {a1}><q>ఇతర metadata స్క్రాప్స్</q></a> లో <q>newsarch_magz</q> metadata కు అనుగుణంగా ఉంటుంది."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>ఫిలాసఫీ డాక్యుమెంటేషన్ సెంటర్</a> యొక్క స్క్రాప్."
@@ -6042,6 +6116,9 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "వాలంటీర్ “woz9ts” రూపొందించిన షాడో లైబ్రరీ <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a> యొక్క స్క్రేప్. ఇది ఈ అధికారిక సైట్ల నుంచి వచ్చినట్టు కనిపిస్తుంది <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. మేము <a {a_href4}>台湾特藏预览.zip</a> మరియు <a {a_href5}>【新】台湾特藏目录.xlsx</a> నుంచి metadata ను కలిపాము. మేము <a {a_href6}>ఫైళ్లను PDF లుగా మార్చాము</a>, కానీ <a {a_href7}>అసలు .zip ఫైళ్లను</a> కూడా నిలిపివేశాం (ఎందుకంటే కొన్ని సరిగా కన్వర్ట్ కాలేదు). ఇది <a {a1}><q>ఇతర metadata స్క్రేపులు</q></a> లోని <q>twlibrary</q> metadata కు సరిపోలుతుంది."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "మరో <q>ప్రపంచం మొత్తానికి పూర్తిస్థాయి లైబ్రరీ</q>. అసలు లైబ్రరీలో వీడియోలు, సంగీతం కూడా ఉన్నాయి; చారిత్రక ఆసక్తిగా, అది పూర్తిగా <a {a_href1}>టోరెంట్</a> లో సంరక్షించబడింది."
@@ -6053,6 +6130,9 @@ msgstr "వాలంటీర్ <q>woz9ts</q> నుంచి వచ్చి�
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "స్వచ్ఛంద సేవకుడు “woz9ts” నుండి మిగిలిన DuXiu ఫైళ్లు, ఇవి DuXiu ప్రత్యేక PDG ఫార్మాట్‌లో లేవు (ఇంకా PDFకి మార్చవలసి ఉంది)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -8022,48 +8102,9 @@ msgstr "తదుపరి"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>డౌన్‌లోడ్.</strong> మీ కీని డౌన్‌లోడ్ చేసుకోవడానికి <a {a_download}>ఈ లింక్</a>పై క్లిక్ చేయండి."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>బుక్‌మార్క్.</strong> మీ కీని తిరిగి పొందడానికి ఈ పేజీని బుక్‌మార్క్ చేయవచ్చు.</li><li {li_item}><strong>డౌన్‌లోడ్.</strong> మీ కీని డౌన్‌లోడ్ చేయడానికి <a {a_download}>ఈ లింక్</a>పై క్లిక్ చేయండి.</li><li {li_item}><strong>పాస్‌వర్డ్ మేనేజర్.</strong> కింద మీ కీని నమోదు చేసినప్పుడు దాన్ని సేవ్ చేయడానికి పాస్‌వర్డ్ మేనేజర్‌ను ఉపయోగించండి.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>పాస్‌వర్డ్ మేనేజర్.</strong> కీని కింద నమోదు చేసే సమయంలో దాన్ని సేవ్ చేసేందుకు పాస్‌వర్డ్ మేనేజర్‌ను ఉపయోగించండి."
+#~ msgid "page.login.lost_key"
+#~ msgstr "మీ కీ కోల్పోయినట్లయితే, దయచేసి <a {a_contact}>మమ్మల్ని సంప్రదించండి</a> మరియు సాధ్యమైనంత సమాచారం ఇవ్వండి."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "మీరు విరాళం ఇవ్వకపోతే, మీ ఖాతాను మేము తిరిగి పొందలేము."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "రహస్య కీని తిరిగి పొందండి"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "రహస్య కీ దొరికింది:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "ఈ గుర్తింపుకు ఎలాంటి విరాళం కనబడలేదు."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"మీ రహస్య కీని కోల్పోయి ఉంటే, మీ విరాళం నుండి గుర్తింపులలో ఒకదాన్ని కింద నమోదు చేయండి.\n"
-"            మీ ఖాతాకు సంబంధించిన రహస్య కీని మేము వెతికి కనుగొంటాము."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "విరాళం ID, రసీదు ID, గిఫ్ట్ కార్డ్ ఇమెయిల్ స్వీకర్త, సహాయం ఇమెయిల్ స్వీకర్త, లేదా మీరు మీ విరాళాన్ని పంపిన క్రిప్టో చిరునామా:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "ఉదా."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "రహస్య కీని తిరిగి పొందండి"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "మీ రహస్య కీని కోల్పోయారా? <a {a_recover}>ఇక్కడ దాన్ని తిరిగి పొందండి</a>."

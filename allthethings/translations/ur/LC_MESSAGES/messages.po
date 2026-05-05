@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ur\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "غلط درخواست۔ {websites} ملاحظہ کریں۔"
 
@@ -85,6 +69,18 @@ msgstr "اَنا کی تصدیق کا انتظار ہے"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "غلط"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "عطیہ کریں"
@@ -992,14 +988,22 @@ msgstr "✅ آپ اب لاگ آؤٹ ہو چکے ہیں۔ دوبارہ لاگ ا�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ کچھ غلط ہو گیا۔ براہِ کرم صفحہ دوبارہ لوڈ کریں اور پھر کوشش کریں۔"
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "رجسٹریشن کامیاب ہو گئی! آپ کی خفیہ کلید یہ ہے: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "اس کلید کو احتیاط سے محفوظ کریں۔ اگر یہ گم ہو گئی تو آپ اپنے اکاؤنٹ تک رسائی کھو دیں گے۔"
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>بک مارک۔</strong> آپ اپنی کلید حاصل کرنے کے لیے اس صفحے کو بک مارک کر سکتے ہیں۔</li><li {li_item}><strong>ڈاؤن لوڈ۔</strong> اپنی کلید ڈاؤن لوڈ کرنے کے لیے <a {a_download}>اس لنک</a> پر کلک کریں۔</li><li {li_item}><strong>پاس ورڈ مینیجر۔</strong> نیچے درج کرتے وقت کلید محفوظ کرنے کے لیے پاس ورڈ مینیجر استعمال کریں۔</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>ڈاؤن لوڈ کریں۔</strong> اپنی کلید ڈاؤن لوڈ کرنے کے لیے <a {a_download}>اس لنک</a> پر کلک کریں۔"
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>پاس ورڈ مینیجر۔</strong> نیچے کلید درج کرتے وقت اسے محفوظ کرنے کے لیے پاس ورڈ مینیجر استعمال کریں۔"
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "لاگ اِن کرنے کے لیے اپنی خفیہ کلید درج کریں:"
@@ -1022,8 +1026,9 @@ msgstr "ابھی تک اکاؤنٹ نہیں ہے؟"
 msgid "page.account.logged_out.register.button"
 msgstr "نیا اکاؤنٹ رجسٹر کریں"
 
-msgid "page.login.lost_key"
-msgstr "اگر آپ اپنی کلید کھو بیٹھے ہیں تو براہِ کرم <a {a_contact}>ہم سے رابطہ کریں</a> اور ممکنہ حد تک زیادہ معلومات فراہم کریں۔"
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "اگر آپ نے عطیہ نہیں کیا، تو ہم آپ کا اکاؤنٹ بحال نہیں کر سکتے۔"
 
 msgid "page.login.lost_key_contact"
 msgstr "ہم سے رابطہ کرنے کے لیے ممکن ہے آپ کو عارضی طور پر نیا اکاؤنٹ بنانا پڑے۔"
@@ -1054,6 +1059,24 @@ msgstr "فہرست خالی ہے۔"
 
 msgid "page.list.new_item"
 msgstr "اس فہرست میں شامل یا خارج کرنے کے لیے کوئی فائل تلاش کریں اور “Lists” ٹیب کھولیں۔"
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "پروفائل"
@@ -1087,6 +1110,36 @@ msgstr "ابھی تک کوئی فہرست نہیں"
 
 msgid "page.profile.lists.new_list"
 msgstr "کوئی فائل تلاش کریں اور “Lists” ٹیب کھول کر نئی فہرست بنائیں۔"
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "خفیہ کلید بازیافت کریں"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "خفیہ کلید مل گئی:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "اس شناخت کنندہ کے لیے کوئی عطیہ نہیں ملا۔"
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"اگر آپ اپنی خفیہ کلید کھو چکے ہیں، تو نیچے اپنے عطیے میں سے کسی ایک شناخت کنندہ کو درج کریں۔\n"
+"            ہم آپ کے اکاؤنٹ کے لیے خفیہ کلید تلاش کریں گے۔"
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "عطیہ ID، رسید ID، گفٹ کارڈ ای میل وصول کنندہ، سپورٹ ای میل وصول کنندہ، یا کرپٹو ایڈریس جس پر آپ نے اپنا عطیہ بھیجا تھا:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "مثلاً"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "خفیہ کلید بازیافت کریں"
 
 msgid "blog.ai-copyright.title"
 msgstr "قومی سلامتی کے لیے کاپی رائٹ اصلاحات ضروری ہیں"
@@ -3213,18 +3266,6 @@ msgstr "‫Libgen.rs ‏غیر فکشن"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "‫‎Libgen.rs ‏فکشن"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "‫(اوپر دئے گئے ‫”‎GET‏‏“ کے بٹن کو بھی دبائیں)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "‫(اوپر دئے گئے ‫”‎GET‏‏“ کے بٹن کو دبائیں)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "ان کے اشتہارات میں نقصان دہ سافٹ ویئر ہونے کے بارے میں جانا جاتا ہے، اس لیے ad blocker استعمال کریں یا اشتہارات پر کلک نہ کریں"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "نیکسس/ایس ٹی سی"
 
@@ -3239,6 +3280,18 @@ msgstr "Z-Library پر Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(ٹور براؤزر درکار ہو گا)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "‫(اوپر دئے گئے ‫”‎GET‏‏“ کے بٹن کو بھی دبائیں)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "‫(اوپر دئے گئے ‫”‎GET‏‏“ کے بٹن کو دبائیں)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "ان کے اشتہارات میں نقصان دہ سافٹ ویئر ہونے کے بارے میں جانا جاتا ہے، اس لیے ad blocker استعمال کریں یا اشتہارات پر کلک نہ کریں"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3795,6 +3848,10 @@ msgstr "DMCA / کاپی رائٹ دعووں کے لیے <a {a_copyright}>یہ ف
 
 msgid "page.contact.dmca.delete"
 msgstr "کاپی رائٹ دعووں کے بارے میں ہم سے رابطے کے دیگر تمام طریقے خودکار طور پر حذف کر دیے جائیں گے۔"
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "کیا آپ اپنی خفیہ کلید کھو چکے ہیں؟ <a {a_recover}>اسے یہاں بازیافت کریں</a>۔"
 
 msgid "page.contact.checkboxes.text1"
 msgstr "ہم آپ کی رائے اور سوالات کا بے حد خیرمقدم کرتے ہیں!"
@@ -4409,6 +4466,9 @@ msgstr "تلاش"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "از <a {a_href}>aaaaarg.fail</a>۔ یہ کافی حد تک مکمل معلوم ہوتا ہے۔ ہمارے رضاکار <q>cgiym</q> کی جانب سے۔"
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "ایک <a {a_href}><q>ACM Digital Library 2020</q></a> ٹورینٹ سے۔ موجودہ پیپر کلیکشنز کے ساتھ کافی زیادہ اوورلیپ ہے، مگر MD5 میچز بہت کم ہیں، اس لیے ہم نے اسے مکمل طور پر برقرار رکھنے کا فیصلہ کیا۔"
 
@@ -4495,6 +4555,9 @@ msgstr "<a {a_href}>docer.pl</a> کی اسکریپنگ، جو کتابوں او�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs، براہِ راست DuXiu سے، رضاکار <q>w</q> کے ذریعے جمع کی گئی۔ چونکہ صرف تازہ DuXiu کتابیں ہی براہِ راست ebooks کے ذریعے دستیاب ہوتی ہیں، اس لیے ان میں سے زیادہ تر غالباً حالیہ ہیں۔"
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "رضاکار <q>m</q> کی جانب سے باقی ماندہ DuXiu فائلیں، جو DuXiu کے ملکیتی PDG فارمیٹ میں نہیں تھیں (مرکزی <a {a_href}>DuXiu ڈیٹاسیٹ</a>)۔ یہ بہت سے اصل ذرائع سے جمع کی گئیں، مگر بدقسمتی سے فائل پاتھ میں ان ذرائع کو محفوظ نہیں رکھا گیا۔"
 
@@ -4537,11 +4600,20 @@ msgstr "Internet Archive سے <q>multipart</q> فائلوں کا ایک چھوٹ
 msgid "page.datasets.upload.source.imslp"
 msgstr "انٹرنیشنل میوزک اسکور لائبریری پروجیکٹ (IMSLP) کی فائلیں، رضاکار <q>ya</q> کے ذریعے۔ یہ زیادہ تر پبلک ڈومین ہیں، مگر اس سے متعلق قوانین دنیا بھر میں پیچیدہ ہیں، اور اس مجموعے کو <a {imslpforums}>عموماً بلک میں مرر نہیں کیا جا سکتا</a>۔ <strong>2025-10:</strong> ہم نے دریافت کیا کہ اسکریپنگ کی ایک غلطی کے باعث 100 ہزار سے زائد فائلیں غائب ہیں۔ ہم اسے درست کرنے کی کوشش کر رہے ہیں۔"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "رضاکار <q>t</q> کے ذریعے ایک جاپانی مانگا پبلشر سے اسکریپ کیا گیا کلیکشن۔"
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>لانگ چھوان کے منتخب عدالتی آرکائیوز</a>، رضاکار <q>c</q> کی فراہم کردہ۔ کچھ metadata <a {a_meta}>index for Longquan archives.xls</a> میں دستیاب ہے، اور مزید معلومات <a {a_info}>instruction.txt</a> میں۔"
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a> کی اسکریپنگ، جو Library Genesis کا ایک اتحادی ہے (یہ libgen.rs کے ہوم پیج پر لنک ہے) مگر وہ اپنی فائلیں براہِ راست فراہم نہیں کرنا چاہتے تھے۔ رضاکار <q>p</q> نے 2023 کے اواخر میں حاصل کیا۔"
@@ -4567,6 +4639,9 @@ msgstr "AvaxHome سے ای بکس، جو روسی فائل شیئرنگ ویب �
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "اخبارات اور رسائل کا آرکائیو۔ یہ <a {a1}><q>دیگر metadata اسکریپس</q></a> میں <q>newsarch_magz</q> metadata کے مطابق ہے۔"
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a> کی اسکریپ۔"
 
@@ -4590,6 +4665,9 @@ msgstr "ترکی کتابیں۔ PDF کے عنوان میں کتاب کا ABNT ش
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "ایک شیڈو لائبریری <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a> کی اسکریپ، رضاکار “woz9ts” کی جانب سے۔ یہ غالباً ان سرکاری سائٹس سے آئی ہے <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>۔ ہم نے <a {a_href4}>台湾特藏预览.zip</a> اور <a {a_href5}>【新】台湾特藏目录.xlsx</a> سے metadata یکجا کیا۔ ہم نے <a {a_href6}>فائلوں کو PDF میں تبدیل کیا</a> لیکن <a {a_href7}>اصل .zip فائلیں</a> بھی برقرار رکھیں (کیونکہ کچھ درست طور پر تبدیل نہیں ہوئیں)۔ یہ <a {a1}><q>دیگر metadata اسکریپس</q></a> میں <q>twlibrary</q> metadata کے مطابق ہے۔"
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "ایک اور <q>دنیا کی مکمل لائبریری</q>۔ اصل لائبریری میں ویڈیوز اور موسیقی بھی شامل ہے، اور اسے تاریخی تجسس کے طور پر مکمل طور پر ایک <a {a_href1}>ٹورینٹ</a> میں محفوظ کیا گیا ہے۔"
@@ -4600,6 +4678,9 @@ msgstr "رضاکار <q>woz9ts</q> کی جانب سے ذیلی-ذیلی مجمو
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "رضاکار <q>woz9ts</q> کی طرف سے باقی DuXiu فائلیں، جو DuXiu کے ملکیتی PDG فارمیٹ میں نہیں تھیں (ابھی PDF میں تبدیل ہونا باقی ہے)۔"
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "آنا کے آرکائیو کے ٹورینٹس"
@@ -6576,48 +6657,9 @@ msgstr "اگلا"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>ڈاؤن لوڈ کریں۔</strong> اپنی کلید ڈاؤن لوڈ کرنے کے لیے <a {a_download}>اس لنک</a> پر کلک کریں۔"
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>بک مارک۔</strong> آپ اپنی کلید حاصل کرنے کے لیے اس صفحے کو بک مارک کر سکتے ہیں۔</li><li {li_item}><strong>ڈاؤن لوڈ۔</strong> اپنی کلید ڈاؤن لوڈ کرنے کے لیے <a {a_download}>اس لنک</a> پر کلک کریں۔</li><li {li_item}><strong>پاس ورڈ مینیجر۔</strong> نیچے درج کرتے وقت کلید محفوظ کرنے کے لیے پاس ورڈ مینیجر استعمال کریں۔</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>پاس ورڈ مینیجر۔</strong> نیچے کلید درج کرتے وقت اسے محفوظ کرنے کے لیے پاس ورڈ مینیجر استعمال کریں۔"
+#~ msgid "page.login.lost_key"
+#~ msgstr "اگر آپ اپنی کلید کھو بیٹھے ہیں تو براہِ کرم <a {a_contact}>ہم سے رابطہ کریں</a> اور ممکنہ حد تک زیادہ معلومات فراہم کریں۔"
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "اگر آپ نے عطیہ نہیں کیا، تو ہم آپ کا اکاؤنٹ بحال نہیں کر سکتے۔"
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "خفیہ کلید بازیافت کریں"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "خفیہ کلید مل گئی:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "اس شناخت کنندہ کے لیے کوئی عطیہ نہیں ملا۔"
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"اگر آپ اپنی خفیہ کلید کھو چکے ہیں، تو نیچے اپنے عطیے میں سے کسی ایک شناخت کنندہ کو درج کریں۔\n"
-"            ہم آپ کے اکاؤنٹ کے لیے خفیہ کلید تلاش کریں گے۔"
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "عطیہ ID، رسید ID، گفٹ کارڈ ای میل وصول کنندہ، سپورٹ ای میل وصول کنندہ، یا کرپٹو ایڈریس جس پر آپ نے اپنا عطیہ بھیجا تھا:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "مثلاً"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "خفیہ کلید بازیافت کریں"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "کیا آپ اپنی خفیہ کلید کھو چکے ہیں؟ <a {a_recover}>اسے یہاں بازیافت کریں</a>۔"

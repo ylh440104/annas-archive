@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-16 08:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: et\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 #, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "Vigane päring. Külastage {websites}."
@@ -101,6 +86,18 @@ msgstr "ootab Anna kinnitust"
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "kehtetu"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.donate.title"
@@ -1278,6 +1275,9 @@ msgstr "✅ Oled nüüd välja logitud. Laadi leht uuesti, et uuesti sisse logid
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Midagi läks valesti. Palun laadi leht uuesti ja proovi uuesti."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 #, fuzzy
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registreerimine õnnestus! Sinu salajane võti on: <span {span_key}>{key}</span>"
@@ -1287,8 +1287,12 @@ msgid "page.account.logged_out.registered.text2"
 msgstr "Salvesta see võti hoolikalt. Kui sa selle kaotad, kaotad juurdepääsu oma kontole."
 
 #, fuzzy
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Järjehoidja.</strong> Sa saad selle lehe järjehoidjatesse lisada, et oma võtit taastada.</li><li {li_item}><strong>Laadi alla.</strong> Klõpsa <a {a_download}>sellel lingil</a>, et oma võti alla laadida.</li><li {li_item}><strong>Paroolihaldur.</strong> Kasuta paroolihaldurit, et võti salvestada, kui sa selle allpool sisestad.</li>"
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Laadige alla.</strong> Oma võtme allalaadimiseks klõpsake <a {a_download}>sellel lingil</a>."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Paroolihaldur.</strong> Kasutage paroolihaldurit, et salvestada võti, kui sisestate selle allpool."
 
 #, fuzzy
 msgid "page.account.logged_out.key_form.text"
@@ -1319,8 +1323,8 @@ msgid "page.account.logged_out.register.button"
 msgstr "Registreeri uus konto"
 
 #, fuzzy
-msgid "page.login.lost_key"
-msgstr "Kui olete oma võtme kaotanud, palun <a {a_contact}>võtke meiega ühendust</a> ja esitage võimalikult palju teavet."
+msgid "page.recover.no_donation"
+msgstr "Kui te ei teinud annetust, ei saa me teie kontot taastada."
 
 #, fuzzy
 msgid "page.login.lost_key_contact"
@@ -1361,6 +1365,24 @@ msgstr "Nimekiri on tühi."
 #, fuzzy
 msgid "page.list.new_item"
 msgstr "Lisage või eemaldage sellest loendist, leides faili ja avades vahekaardi „Loendid“."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.profile.title"
@@ -1405,6 +1427,36 @@ msgstr "Veel loende pole veel"
 #, fuzzy
 msgid "page.profile.lists.new_list"
 msgstr "Loo uus loend, leides faili ja avades vahekaardi „Loendid“."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Taasta salajane võti"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Salajane võti leitud:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Selle identifikaatori jaoks annetust ei leitud."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Kui kaotasite oma salajase võtme, sisestage allpool üks oma annetuse identifikaatoritest.\n"
+"            Otsime seejärel üles teie konto salajase võtme."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Annetuse ID, kviitungi ID, kinkekaardi e-posti saaja, toe e-kirja saaja või krüptoaadress, kuhu oma annetuse saatsite:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "nt"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Taasta salajane võti"
 
 #, fuzzy
 msgid "blog.ai-copyright.title"
@@ -4225,22 +4277,6 @@ msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Ilukirjandus"
 
 #, fuzzy
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(klõpsake ka \"GET\" ülaosas)"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(klõpsake ülaosas \"GET\")"
-
-#, fuzzy
-msgid "page.md5.box.download.libgen_ads"
-msgstr "nende reklaamid võivad sisaldada pahavara, seega kasutage reklaamiblokeerijat või ärge klõpsake reklaamidel"
-
-#, fuzzy
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -4259,6 +4295,22 @@ msgstr "Z-Raamatukogu Toris"
 #, fuzzy
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(nõuab Tor Browserit)"
+
+#, fuzzy
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(klõpsake ka \"GET\" ülaosas)"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(klõpsake ülaosas \"GET\")"
+
+#, fuzzy
+msgid "page.md5.box.download.libgen_ads"
+msgstr "nende reklaamid võivad sisaldada pahavara, seega kasutage reklaamiblokeerijat või ärge klõpsake reklaamidel"
 
 #, fuzzy
 msgid "page.md5.box.download.magzdb"
@@ -4992,6 +5044,10 @@ msgstr "DMCA / autoriõiguste nõuete korral kasutage <a {a_copyright}>seda vorm
 #, fuzzy
 msgid "page.contact.dmca.delete"
 msgstr "Kõik muud viisid meiega autoriõiguste nõuete osas ühenduse võtmiseks kustutatakse automaatselt."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Kaotasite oma salajase võtme? <a {a_recover}>Taastage see siin</a>."
 
 #, fuzzy
 msgid "page.contact.checkboxes.text1"
@@ -5806,6 +5862,9 @@ msgstr "otsing"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Pärit <a {a_href}>aaaaarg.fail</a> lehelt. Tundub olevat üsna täielik. Meie vabatahtlikult “cgiym”."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.acm"
 msgstr "Torrendist <a {a_href}><q>ACM Digital Library 2020</q></a>. On üsna suur kattuvus olemasolevate artiklikogudega, kuid väga vähe MD5 vasteid, seega otsustasime selle täielikult säilitada."
@@ -5900,6 +5959,9 @@ msgstr "<a {a_href}>docer.pl</a> kraapimine, Poola failijagamise veebisait, mis 
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubid, otse DuXiu'st, kogutud vabatahtliku <q>w</q> poolt. Ainult hiljutised DuXiu raamatud on otse e-raamatute kaudu saadaval, seega peavad enamik neist olema hiljutised."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Ülejäänud DuXiu failid vabatahtlikult “m”, mis ei olnud DuXiu patenteeritud PDG formaadis (peamine <a {a_href}>DuXiu andmekogum</a>). Kogutud paljudest algallikatest, kahjuks ilma nende allikate säilitamiseta failiteel."
@@ -5948,13 +6010,22 @@ msgstr "Väike kollektsioon <q>mitmeosalistest</q> failidest Internetiarhiivist.
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Vabatahtlik <q>t</q> kogus Jaapani manga kirjastajalt kogu."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Valitud Longquani kohtuarhiivid</a>, esitatud vabatahtliku “c” poolt."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -5984,6 +6055,9 @@ msgstr "E-raamatud AvaxHome'ist, Venemaa failijagamise veebisaidilt."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Ajalehtede ja ajakirjade arhiiv. Vastab <i>newsarch_magz</i> metadatale <a {a1}><i>Muud metadata kraapimised</i></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Filosoofia Dokumentatsiooni Keskuse</a> kraapimine."
@@ -6011,6 +6085,9 @@ msgstr "Türgi raamatud. PDF-pealkiri sisaldab raamatu ABNT-d. Vabatahtlik <q>ia
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Varikogu varjuraamatukogust <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, vabatahtlikult „woz9ts”. Tundub, et see pärineb nendelt ametlikelt saitidelt <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Kombineerisime metadata failidest <a {a_href4}>台湾特藏预览.zip</a> ja <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Me <a {a_href6}>teisendasime failid PDF-ideks</a>, kuid säilitasime ka <a {a_href7}>algupärased .zip-failid</a> (kuna mõned ei teisendunud korralikult). Vastab <q>twlibrary</q> metadatat kirjele jaotises <a {a1}><q>Muud metadata-varikogud</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Veel üks <q>täielik maailma raamatukogu</q>. Algne kogu sisaldab ka videoid ja muusikat ning on ajaloolise kurioosumina tervikuna säilitatud <a {a_href1}>torrentina</a>."
@@ -6022,6 +6099,9 @@ msgstr "Vabatahtliku <q>woz9ts</q> alam-alamkogud (esitatud kataloogidena): <a {
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Vabatahtlikelt <q>woz9ts</q>-delt allesjäänud DuXiu failid, mis ei olnud DuXiu patenteeritud PDG-vormingus (vaadake veel PDF-iks teisendamist)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -7991,48 +8071,9 @@ msgstr "Järgmine"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Laadige alla.</strong> Oma võtme allalaadimiseks klõpsake <a {a_download}>sellel lingil</a>."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Järjehoidja.</strong> Sa saad selle lehe järjehoidjatesse lisada, et oma võtit taastada.</li><li {li_item}><strong>Laadi alla.</strong> Klõpsa <a {a_download}>sellel lingil</a>, et oma võti alla laadida.</li><li {li_item}><strong>Paroolihaldur.</strong> Kasuta paroolihaldurit, et võti salvestada, kui sa selle allpool sisestad.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Paroolihaldur.</strong> Kasutage paroolihaldurit, et salvestada võti, kui sisestate selle allpool."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Kui olete oma võtme kaotanud, palun <a {a_contact}>võtke meiega ühendust</a> ja esitage võimalikult palju teavet."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Kui te ei teinud annetust, ei saa me teie kontot taastada."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Taasta salajane võti"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Salajane võti leitud:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Selle identifikaatori jaoks annetust ei leitud."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Kui kaotasite oma salajase võtme, sisestage allpool üks oma annetuse identifikaatoritest.\n"
-"            Otsime seejärel üles teie konto salajase võtme."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Annetuse ID, kviitungi ID, kinkekaardi e-posti saaja, toe e-kirja saaja või krüptoaadress, kuhu oma annetuse saatsite:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "nt"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Taasta salajane võti"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Kaotasite oma salajase võtme? <a {a_recover}>Taastage see siin</a>."

@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-04-22 05:01+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: sq\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Kërkesë e pavlefshme. Vizitoni {websites}."
 
@@ -84,6 +69,18 @@ msgstr "duke pritur annen t'a konfirmoj"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "e pavlefshme"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Dhuroni"
@@ -991,14 +988,22 @@ msgstr "✅ Tani jeni çkyçur. Rifreskoni faqen për t’u kyçur përsëri."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Diçka shkoi keq. Ju lutemi ringarkoni faqen dhe provoni sërish."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Regjistrimi u krye me sukses! Çelësi juaj sekret është: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Ruajeni këtë çelës me kujdes. Nëse e humbni, do të humbni qasjen në llogarinë tuaj."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Faqeruajtës.</strong> Mund ta ruani këtë faqe si faqeruajtës për ta rimarrë çelësin.</li><li {li_item}><strong>Shkarkim.</strong> Klikoni <a {a_download}>këtë lidhje</a> për ta shkarkuar çelësin tuaj.</li><li {li_item}><strong>Menaxher fjalëkalimesh.</strong> Përdorni një menaxher fjalëkalimesh për ta ruajtur çelësin kur ta futni më poshtë.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Shkarko.</strong> Klikoni <a {a_download}>këtë lidhje</a> për të shkarkuar çelësin tuaj."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Menaxher fjalëkalimesh.</strong> Përdorni një menaxher fjalëkalimesh për ta ruajtur çelësin kur ta fusni më poshtë."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Futni çelësin tuaj sekret për t’u kyçur:"
@@ -1021,8 +1026,9 @@ msgstr "Ende s’keni llogari?"
 msgid "page.account.logged_out.register.button"
 msgstr "Regjistro llogari të re"
 
-msgid "page.login.lost_key"
-msgstr "Nëse e keni humbur çelësin tuaj, ju lutemi <a {a_contact}>na kontaktoni</a> dhe jepni sa më shumë informacion të jetë e mundur."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Nëse nuk keni bërë një donacion, nuk mund ta rikuperojmë llogarinë tuaj."
 
 msgid "page.login.lost_key_contact"
 msgstr "Mund t’ju duhet të krijoni përkohësisht një llogari të re për të na kontaktuar."
@@ -1053,6 +1059,24 @@ msgstr "Lista është bosh."
 
 msgid "page.list.new_item"
 msgstr "Shtoni ose hiqni nga kjo listë duke gjetur një skedar dhe duke hapur skedën “Listat”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profili"
@@ -1086,6 +1110,36 @@ msgstr "Ende nuk ka lista"
 
 msgid "page.profile.lists.new_list"
 msgstr "Krijoni një listë të re duke gjetur një skedar dhe duke hapur skedën “Lista”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Rikupero çelësin sekret"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Çelësi sekret u gjet:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Nuk u gjet asnjë donacion për këtë identifikues."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Nëse e keni humbur çelësin sekret, futni më poshtë një nga identifikuesit nga donacioni juaj.\n"
+"            Ne do të kërkojmë çelësin sekret për llogarinë tuaj."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID e donacionit, ID e faturës, marrësi i emailit të kartës dhuratë, marrësi i emailit të mbështetjes, ose adresa kripto ku e keni dërguar donacionin:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "p.sh."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Rikupero çelësin sekret"
 
 msgid "blog.ai-copyright.title"
 msgstr "Reforma e të drejtës së autorit është e nevojshme për sigurinë kombëtare"
@@ -3211,18 +3265,6 @@ msgstr "Libgen.rs Jofiction"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Trillim"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(gjithashtu klikoni “GET” lart)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(klikoni “GET” lart)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "reklamat e tyre dihet se përmbajnë softuer keqdashës, prandaj përdorni një bllokues reklamash ose mos klikoni reklamat"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3237,6 +3279,18 @@ msgstr "Z-Library në Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(kërkon të Tor Browser)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(gjithashtu klikoni “GET” lart)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(klikoni “GET” lart)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "reklamat e tyre dihet se përmbajnë softuer keqdashës, prandaj përdorni një bllokues reklamash ose mos klikoni reklamat"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3793,6 +3847,10 @@ msgstr "Për pretendime DMCA / të së drejtës së autorit, përdorni <a {a_cop
 
 msgid "page.contact.dmca.delete"
 msgstr "Çdo mënyrë tjetër për të na kontaktuar lidhur me pretendimet për të drejtën e autorit do të fshihet automatikisht."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "E humbët çelësin sekret? <a {a_recover}>Rikuperojeni këtu</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "I mirëpresim shumë komentet dhe pyetjet tuaja!"
@@ -4407,6 +4465,9 @@ msgstr "Kërkoni"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Nga <a {a_href}>aaaaarg.fail</a>. Duket se është mjaft e plotë. Nga vullnetari ynë <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Nga një torrent i <a {a_href}><q>ACM Digital Library 2020</q></a>. Ka mbivendosje mjaft të lartë me koleksionet ekzistuese të artikujve, por shumë pak përputhje MD5, ndaj vendosëm ta mbajmë tërësisht."
 
@@ -4493,6 +4554,9 @@ msgstr "Grumbullim (scrape) i <a {a_href}>docer.pl</a>, një faqe polake për nd
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "epub DuXiu, drejtpërdrejt nga DuXiu, të mbledhur nga vullnetari <q>w</q>. Vetëm librat e fundit të DuXiu janë të disponueshëm drejtpërdrejt përmes ebooks, ndaj shumica e këtyre duhet të jenë të fundit."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Skedarët e mbetur DuXiu nga vullnetari <q>m</q>, të cilët s’ishin në formatin pronësor PDG të DuXiu (dataset-i kryesor <a {a_href}>DuXiu</a>). Të mbledhur nga shumë burime origjinale, fatkeqësisht pa i ruajtur ato burime në shtegun e skedarit."
 
@@ -4535,11 +4599,20 @@ msgstr "Koleksion i vogël skedarësh <q>multipart</q> nga Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Skedarë të International Music Score Library Project (IMSLP) nga vullnetari <q>ya</q>. Këta janë kryesisht në domenin publik, por ligjet rreth kësaj janë të ndërlikuara nëpër botë, dhe koleksioni <a {imslpforums}>zakonisht nuk mund të pasqyrohet në masë</a>. <strong>2025-10:</strong> zbuluam se, për shkak të një gabimi në scrapim, mungojnë mbi 100 mijë skedarë. Po kërkojmë ta korrigjojmë këtë."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Koleksion i grumbulluar nga një botues japonez Manga nga vullnetari <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arkiva gjyqësore të përzgjedhura të Longquan</a>, ofruar nga vullnetari <q>c</q>. Disa metadata janë të disponueshme te <a {a_meta}>index for Longquan archives.xls</a>, dhe më shumë informacion te <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Grumbullim (scrape) i <a {a_href}>magzdb.org</a>, një aleat i Library Genesis (është i lidhur në faqen kryesore të libgen.rs), por që nuk donte t’i ofronte skedarët e tij drejtpërdrejt. Siguruar nga vullnetari <q>p</q> në fund të 2023."
@@ -4565,6 +4638,9 @@ msgstr "Ebooks nga AvaxHome, një faqe ruse për ndarjen e skedarëve."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arkiv i gazetave dhe revistave. I korrespondon metadata-s <q>newsarch_magz</q> te <a {a1}><q>Scrapime të tjera metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrapim i <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4588,6 +4664,9 @@ msgstr "Libra turqisht. Titulli i PDF-së përmban ABNT-në e librit. Vullnetari
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Këputje nga një bibliotekë hije <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, nga vullnetari “woz9ts”. Duket se vjen nga këto faqe zyrtare <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Ne bashkuam metadata nga <a {a_href4}>台湾特藏预览.zip</a> dhe <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Ne <a {a_href6}>i konvertuam skedarët në PDF</a>, por mbajtëm edhe <a {a_href7}>skedarët origjinalë .zip</a> (meqë disa nuk u konvertuan siç duhet). Korrespondon me metadata <q>twlibrary</q> te <a {a1}><q>Këputje të tjera metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Edhe një tjetër <q>bibliotekë e plotë e botës</q>. Biblioteka origjinale përmban gjithashtu video dhe muzikë, dhe është ruajtur e tëra në një <a {a_href1}>torrent</a>, si një kuriozitet historik."
@@ -4598,6 +4677,9 @@ msgstr "Nën-nën-koleksione (të paraqitura si direktori) nga vullnetari <q>woz
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Skedarët e mbetur DuXiu nga vullnetari <q>woz9ts</q>, të cilët nuk ishin në formatin pronësor PDG të DuXiu (ende për t’u konvertuar në PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrente nga Arkiva e Anës"
@@ -6491,48 +6573,9 @@ msgstr "E radhës"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Shkarko.</strong> Klikoni <a {a_download}>këtë lidhje</a> për të shkarkuar çelësin tuaj."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Faqeruajtës.</strong> Mund ta ruani këtë faqe si faqeruajtës për ta rimarrë çelësin.</li><li {li_item}><strong>Shkarkim.</strong> Klikoni <a {a_download}>këtë lidhje</a> për ta shkarkuar çelësin tuaj.</li><li {li_item}><strong>Menaxher fjalëkalimesh.</strong> Përdorni një menaxher fjalëkalimesh për ta ruajtur çelësin kur ta futni më poshtë.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Menaxher fjalëkalimesh.</strong> Përdorni një menaxher fjalëkalimesh për ta ruajtur çelësin kur ta fusni më poshtë."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Nëse e keni humbur çelësin tuaj, ju lutemi <a {a_contact}>na kontaktoni</a> dhe jepni sa më shumë informacion të jetë e mundur."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Nëse nuk keni bërë një donacion, nuk mund ta rikuperojmë llogarinë tuaj."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Rikupero çelësin sekret"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Çelësi sekret u gjet:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Nuk u gjet asnjë donacion për këtë identifikues."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Nëse e keni humbur çelësin sekret, futni më poshtë një nga identifikuesit nga donacioni juaj.\n"
-"            Ne do të kërkojmë çelësin sekret për llogarinë tuaj."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID e donacionit, ID e faturës, marrësi i emailit të kartës dhuratë, marrësi i emailit të mbështetjes, ose adresa kripto ku e keni dërguar donacionin:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "p.sh."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Rikupero çelësin sekret"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "E humbët çelësin sekret? <a {a_recover}>Rikuperojeni këtu</a>."

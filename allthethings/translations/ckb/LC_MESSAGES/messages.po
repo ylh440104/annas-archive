@@ -1,18 +1,3 @@
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 07:24+0000\n"
-"Last-Translator: toad <toad@users.noreply.translate.annas-archive.gl>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ckb\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "داواکاری هەڵە. تکایە سەردانی ئەم وێبسایتە {websites} بکە."
 
@@ -84,6 +69,18 @@ msgstr "چاوەڕوانی پشتڕاستکردنەوەی ئانا دەکەین"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "نەگونجاوە داواکاریەکەت"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "بەخشینی پارە بۆ هاوکاری"
@@ -1100,6 +1097,9 @@ msgstr "✅ ئێستا چوویتە دەرەوە. پەڕەکە نوێ بکەرە
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ هەڵەیەک ڕوویدا. تکایە پەڕەکە نوێ بکەرەوە و دووبارە هەوڵبدە."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 #, fuzzy
 msgid "page.account.logged_out.registered.text1"
 msgstr "تۆمارکردن سەرکەوتوو بوو! کلیلی نهێنی تۆ ئەمەیە: <span {span_key}>{key}</span>"
@@ -1109,8 +1109,12 @@ msgid "page.account.logged_out.registered.text2"
 msgstr "ئەم کلیلە بە باشی پاشەکەوت بکە. ئەگەر لەدەستتدا، تۆش دەستت لە هەژمارت دەچێت."
 
 #, fuzzy
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>نیشانەکردن.</strong> دەتوانیت ئەم پەڕەیە نیشانە بکەیت بۆ وەرگرتنی کلیلت.</li><li {li_item}><strong>داگرتن.</strong> کرتە بکە <a {a_download}>ئەم بەستەرە</a> بۆ داگرتنی کلیلت.</li><li {li_item}><strong>بەڕێوبەری تێپەڕەوشە.</strong> بەڕێوبەری تێپەڕەوشە بەکاربە بۆ پاشەکەوتکردنی کلیل کاتێک لە خوارەوە داینا.</li>"
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>داگرتن.</strong> کرتە بکە لەسەر <a {a_download}>ئەم بەستەرە</a> بۆ داگرتنی کلیلەکەت."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>بەڕێوەبەری وشەی تێپەڕ.</strong> بەڕێوەبەری وشەی تێپەڕ بەکاربهێنە بۆ پاشەکەوتکردنی کلیلەکە کاتێک لە خوارەوە دایدەنووسیت."
 
 #, fuzzy
 msgid "page.account.logged_out.key_form.text"
@@ -1141,8 +1145,8 @@ msgid "page.account.logged_out.register.button"
 msgstr "تۆمارکردنی ئەکاونتی نوێ"
 
 #, fuzzy
-msgid "page.login.lost_key"
-msgstr "ئەگەر توشەکەت لەدەستدا، تکایە <a {a_contact}>پەیوەندیمان پێوە بکە</a> و زانیاری زۆرترین پێشکەش بکە."
+msgid "page.recover.no_donation"
+msgstr "ئەگەر بەخشینت نەکردبێت، ناتوانین هەژمارەکەت بگەڕێنینەوە."
 
 #, fuzzy
 msgid "page.login.lost_key_contact"
@@ -1183,6 +1187,24 @@ msgstr "لیستەکە بەتاڵە."
 #, fuzzy
 msgid "page.list.new_item"
 msgstr "زیادکردن یان لابردن لە لیستەکە بە دۆزینەوەی پەڕگە و کردنەوەی تاب \"لیستەکان\"."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.profile.title"
@@ -1227,6 +1249,35 @@ msgstr "هێشتا لیست نییە"
 #, fuzzy
 msgid "page.profile.lists.new_list"
 msgstr "لیستی نوێ دروست بکە بە دۆزینەوەی پەڕگەیەک و کردنەوەی تاب “لیستەکان”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "گەڕاندنەوەی کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت دۆزرایەوە:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "هیچ بەخشینێک بۆ ئەم ناسێنەرە نەدۆزرایەوە."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"ئەگەر کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێتت لەدەستدا، یەکێک لە ناسێنەرەکانی بەخشینەکەت لە خوارەوە بنووسە.\n"
+"            ئێمە کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت بۆ هەژمارەکەت دەدۆزینەوە."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ناسنامەی بەخشین، ناسنامەی وەسڵ، وەرگرەی ئیمەیڵی کارتی دیاری، وەرگرەی ئیمەیڵی پشتگیری، یان ناونیشانی کریپتۆی ئەوەی بەخشینەکەتت بۆی ناردووە:"
+
+msgid "page.recover.label3"
+msgstr "وەک نموون:"
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "گەڕاندنەوەی کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت"
 
 #, fuzzy
 msgid "blog.ai-copyright.title"
@@ -4048,22 +4099,6 @@ msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs ئەدەبیات"
 
 #, fuzzy
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(هەروەها کرتە بکە لەسەر \"GET\" لە سەرەوە)"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(کرتە بکە لەسەر \"GET\" لە سەرەوە)"
-
-#, fuzzy
-msgid "page.md5.box.download.libgen_ads"
-msgstr "ئاگاداربە، ڕیکلامەکانیان زانیارییە خراپەکان تێدایە، بۆیە ڕیکلامەکان بگرە یان کرتەیان مەکە"
-
-#, fuzzy
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -4082,6 +4117,22 @@ msgstr "زێ-کتێبخانە لە تۆر"
 #, fuzzy
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(پێویستە بە وێبگەڕی تۆر)"
+
+#, fuzzy
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(هەروەها کرتە بکە لەسەر \"GET\" لە سەرەوە)"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(کرتە بکە لەسەر \"GET\" لە سەرەوە)"
+
+#, fuzzy
+msgid "page.md5.box.download.libgen_ads"
+msgstr "ئاگاداربە، ڕیکلامەکانیان زانیارییە خراپەکان تێدایە، بۆیە ڕیکلامەکان بگرە یان کرتەیان مەکە"
 
 #, fuzzy
 msgid "page.md5.box.download.magzdb"
@@ -4821,6 +4872,10 @@ msgstr "بۆ داواکاریەکانی DMCA / مافەکانی چاپ، بەک�
 #, fuzzy
 msgid "page.contact.dmca.delete"
 msgstr "هەموو ڕێگایەکی تر بۆ پەیوەندیکردن بەمان لەبارەی داواکاری مافەکانی چاپ خۆکارانە سڕدرێتەوە."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێتت لەدەستداوە؟ <a {a_recover}>لە ئێرە بگەرێنەوە</a>."
 
 #, fuzzy
 msgid "page.contact.checkboxes.text1"
@@ -5636,6 +5691,9 @@ msgstr "گەڕان"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "لە <a {a_href}>aaaaarg.fail</a>. وەک خۆی زۆر تەواوە. لە لایەن خۆبەخشەمان \"cgiym\"."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.acm"
 msgstr "لە <a {a_href}><q>ACM Digital Library 2020</q></a> تورەنت. زۆر پەیوەندی هەیە بە کۆمەڵەی بەرزەکان، بەڵام زۆر کەم MD5 هاوشێوەیەتی هەیە، بۆیە بڕیارمان دا کە تەواوە بپارێزین."
@@ -5732,6 +5790,9 @@ msgstr "خەڵەتی <a {a_href}>docer.pl</a>، ماڵپەڕی هاوبەشی پ
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs، ڕاستەوخۆ لە DuXiu، کۆکراوە لە لایەن خۆبەخشە \"w\". تەنها کتێبە نوێی DuXiu بە ڕاستەوخۆ لە ڕێگەی ئیبووکەکان بەردەستە، بۆیە زۆربەی ئەمانە دەبێت نوێ بێت."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "پەڕگەی DuXiu ماوە لە لایەن خۆبەخشە \"m\"، کە لە فۆرماتی تایبەتی PDG DuXiu نەبوون (کۆمەڵەی سەرەکی <a {a_href}>DuXiu</a>). کۆکراوە لە زۆر سەرچاوەی سەرەکی، بەداخەوە بێ سەرچاوەکان لە ڕێڕەوی پەڕگە."
@@ -5781,13 +5842,22 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "کۆمەڵەی خەڵەتکراوە لە بڵاوکەرەوەی مانگای ژاپۆنی لە لایەن خۆبەخشە \"t\"."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>هەڵبژاردەی ئەرشیفی دادگای Longquan</a>، پێشکەشکراوە لە لایەن خۆبەخشە \"c\"."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -5817,6 +5887,9 @@ msgstr "کتێبە الکترۆنییەکان لە AvaxHome، ماڵپەڕێکی
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "ئەرشیفی ڕۆژنامەکان و گۆڤارەکان. پەیوەندیدارە بە metadataی <q>newsarch_magz</q> لە <a {a1}><q>هەڵگرتنەکانی metadataی تر</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "هەڵگرتنی <a {a1}>ناوەندی بەڵگەنامەی فەلسەفە</a>."
@@ -5845,6 +5918,9 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "سکراپی کتێبخانەی سێبەری ئەلیکترۆنی <a {a_href1}>«台湾图书馆馆藏书籍（2T）」</a>، لەلایەن خۆبەخشێکەوە بە ناوی «woz9ts». وا دەردەکەوێت لەم ماڵپەڕە فەرمییانەوە هاتبێت <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. ئێمە metadata ـمان یەکخست لە <a {a_href4}>台湾特藏预览.zip</a> و <a {a_href5}>【新】台湾特藏目录.xlsx</a>. ئێمە <a {a_href6}>فایلەکانمان گۆڕی بۆ PDF</a> بەڵام هەروەها <a {a_href7}>فایلە .zip ـە ڕەسەنەکان</a>مان پاراست (چونکە هەندێکیان بەباشی نەگۆڕدرا). هاوتا دەبێت بە metadata ـی <q>twlibrary</q> لە <a {a1}><q>سکراپی metadata ـی تر</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "یەکێکی تریش لە <q>کتێبخانەی تەواوی جیهان</q>. کتێبخانە ڕەسەنەکە هەروەها ڤیدیۆ و میوزیکیش لەخۆدەگرێت، و بە تەواوی پارێزراوە لە <a {a_href1}>torrent</a> ـێکدا، وەک کنجکاویەکی مێژوویی."
@@ -5856,6 +5932,9 @@ msgstr "ژێر-ژێر-کۆکراوەکان (وەک دایرێکتۆری پیشا
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "پەڕگەکانی DuXiu ماوە لە فەرمیاندەری خۆبەخش “woz9ts”، کە لە فۆرماتی تایبەتی PDGی DuXiu نەبوون (هێشتا پێویستە بگۆڕدرێن بۆ PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -7823,47 +7902,9 @@ msgstr "دواتر"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>داگرتن.</strong> کرتە بکە لەسەر <a {a_download}>ئەم بەستەرە</a> بۆ داگرتنی کلیلەکەت."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>نیشانەکردن.</strong> دەتوانیت ئەم پەڕەیە نیشانە بکەیت بۆ وەرگرتنی کلیلت.</li><li {li_item}><strong>داگرتن.</strong> کرتە بکە <a {a_download}>ئەم بەستەرە</a> بۆ داگرتنی کلیلت.</li><li {li_item}><strong>بەڕێوبەری تێپەڕەوشە.</strong> بەڕێوبەری تێپەڕەوشە بەکاربە بۆ پاشەکەوتکردنی کلیل کاتێک لە خوارەوە داینا.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>بەڕێوەبەری وشەی تێپەڕ.</strong> بەڕێوەبەری وشەی تێپەڕ بەکاربهێنە بۆ پاشەکەوتکردنی کلیلەکە کاتێک لە خوارەوە دایدەنووسیت."
+#~ msgid "page.login.lost_key"
+#~ msgstr "ئەگەر توشەکەت لەدەستدا، تکایە <a {a_contact}>پەیوەندیمان پێوە بکە</a> و زانیاری زۆرترین پێشکەش بکە."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "ئەگەر بەخشینت نەکردبێت، ناتوانین هەژمارەکەت بگەڕێنینەوە."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "گەڕاندنەوەی کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت دۆزرایەوە:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "هیچ بەخشینێک بۆ ئەم ناسێنەرە نەدۆزرایەوە."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"ئەگەر کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێتت لەدەستدا، یەکێک لە ناسێنەرەکانی بەخشینەکەت لە خوارەوە بنووسە.\n"
-"            ئێمە کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت بۆ هەژمارەکەت دەدۆزینەوە."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ناسنامەی بەخشین، ناسنامەی وەسڵ، وەرگرەی ئیمەیڵی کارتی دیاری، وەرگرەی ئیمەیڵی پشتگیری، یان ناونیشانی کریپتۆی ئەوەی بەخشینەکەتت بۆی ناردووە:"
-
-msgid "page.recover.label3"
-msgstr "وەک نموون:"
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "گەڕاندنەوەی کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێت"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "کلیلەی نهێنی کە وەك وشەی تێپەڕ بەکاردێتت لەدەستداوە؟ <a {a_recover}>لە ئێرە بگەرێنەوە</a>."

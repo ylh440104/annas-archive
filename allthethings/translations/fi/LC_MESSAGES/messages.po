@@ -1,19 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:01+0000\n"
-"PO-Revision-Date: 2026-03-15 01:01+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: fi\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Virheellinen pyyntö. Siirry osoitteeseen {websites}."
 
@@ -85,6 +69,18 @@ msgstr "odottaa Annan vahvistusta"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "virheellinen"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Lahjoita"
@@ -990,14 +986,22 @@ msgstr "✅ Olet nyt kirjautunut ulos. Päivitä sivu kirjautuaksesi uudelleen s
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Jokin meni pieleen. Lataa sivu uudelleen ja yritä uudelleen."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Rekisteröinti onnistui! Salainen avaimesi on: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Tallenna tämä avain huolellisesti. Jos kadotat sen, menetät pääsyn tilillesi."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Kirjanmerkki.</strong> Voit lisätä tämän sivun kirjanmerkkeihin hakeaksesi avaimesi myöhemmin.</li><li {li_item}><strong>Lataa.</strong> Napsauta <a {a_download}>tätä linkkiä</a> ladataksesi avaimesi.</li><li {li_item}><strong>Salasananhallinta.</strong> Käytä salasananhallintaa tallentaaksesi avaimen, kun syötät sen alle.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Lataa.</strong> Napsauta <a {a_download}>tätä linkkiä</a> ladataksesi avaimesi."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Salasananhallinta.</strong> Käytä salasananhallintaa tallentaaksesi avaimen, kun syötät sen alle."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Syötä salainen avaimesi kirjautuaksesi sisään:"
@@ -1020,8 +1024,9 @@ msgstr "Eikö sinulla ole vielä tiliä?"
 msgid "page.account.logged_out.register.button"
 msgstr "Rekisteröi uusi tili"
 
-msgid "page.login.lost_key"
-msgstr "Jos kadotit avaimesi, <a {a_contact}>ota meihin yhteyttä</a> ja anna mahdollisimman paljon tietoja."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Jos et tehnyt lahjoitusta, emme voi palauttaa tiliäsi."
 
 msgid "page.login.lost_key_contact"
 msgstr "Saatat joutua luomaan väliaikaisesti uuden tilin ottaaksesi meihin yhteyttä."
@@ -1052,6 +1057,24 @@ msgstr "Luettelo on tyhjä."
 
 msgid "page.list.new_item"
 msgstr "Lisää tai poista tästä luettelosta etsimällä tiedosto ja avaamalla “Luettelot”-välilehden."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profiili"
@@ -1085,6 +1108,36 @@ msgstr "Ei vielä luetteloita"
 
 msgid "page.profile.lists.new_list"
 msgstr "Luo uusi luettelo etsimällä tiedosto ja avaamalla “Luettelot”-välilehden."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Palauta salainen avain"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Salainen avain löytyi:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Tälle tunnisteelle ei löytynyt lahjoitusta."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Jos kadotit salaisen avaimesi, syötä alle jokin lahjoituksesi tunnisteista.\n"
+"            Etsimme tilisi salaisen avaimen."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "Lahjoituksen tunnus, kuittitunnus, lahjakortin sähköpostin vastaanottaja, tukisähköpostin vastaanottaja tai kryptovaluuttaosoite, johon lähetit lahjoituksesi:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "esim."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Palauta salainen avain"
 
 msgid "blog.ai-copyright.title"
 msgstr "Tekijänoikeusuudistus on välttämätön kansallisen turvallisuuden vuoksi"
@@ -3210,18 +3263,6 @@ msgstr "Libgen.rs Tietokirjallisuus"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Kaunokirjallisuus"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(napsauta myös ylhäällä olevaa ”GET”-painiketta)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(napsauta ylhäällä olevaa ”GET”-painiketta)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "niiden mainosten tiedetään sisältävän haittaohjelmia, joten käytä mainostenestoa tai älä napsauta mainoksia"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3236,6 +3277,18 @@ msgstr "Z-Library Tor-verkossa"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(vaatii Tor-selaimen)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(napsauta myös ylhäällä olevaa ”GET”-painiketta)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(napsauta ylhäällä olevaa ”GET”-painiketta)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "niiden mainosten tiedetään sisältävän haittaohjelmia, joten käytä mainostenestoa tai älä napsauta mainoksia"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3791,6 +3844,10 @@ msgstr "DMCA- / tekijänoikeusvaatimuksia varten käytä <a {a_copyright}>tätä
 
 msgid "page.contact.dmca.delete"
 msgstr "Kaikki muut tavat ottaa meihin yhteyttä tekijänoikeusvaatimuksista poistetaan automaattisesti."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "Kadotitko salaisen avaimesi? <a {a_recover}>Palauta se täällä</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Otamme palautteen ja kysymykset erittäin mielellämme vastaan!"
@@ -4406,6 +4463,9 @@ msgstr "haku"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Lähteestä <a {a_href}>aaaaarg.fail</a>. Vaikuttaa melko täydelliseltä. Vapaaehtoiseltamme <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "Peräisin <a {a_href}><q>ACM Digital Library 2020</q></a> -torrentista. Päällekkäisyys olemassa olevien artikkelikokoelmien kanssa on melko suuri, mutta MD5-osumia on hyvin vähän, joten päätimme säilyttää sen kokonaisuudessaan."
 
@@ -4492,6 +4552,9 @@ msgstr "Scrape sivustosta <a {a_href}>docer.pl</a>, puolalaisesta tiedostonjakos
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubit suoraan DuXiusta, kerännyt vapaaehtoinen <q>w</q>. Vain uudet DuXiu-kirjat ovat saatavilla suoraan e-kirjoina, joten useimpien näistä täytyy olla uusia."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Jäljellä olevat vapaaehtoisen <q>m</q> DuXiu-tiedostot, jotka eivät olleet DuXiun omassa PDG-muodossa (pääasiallinen <a {a_href}>DuXiu-aineisto</a>). Koottu monista alkuperäislähteistä, valitettavasti ilman että näitä lähteitä olisi säilytetty tiedostopolussa."
 
@@ -4534,11 +4597,20 @@ msgstr "Pieni kokoelma <q>multipart</q>-tiedostoja Internet Archivesta."
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP) -tiedostoja vapaaehtoiselta <q>ya</q>. Nämä ovat enimmäkseen public domainia, mutta sitä koskeva lainsäädäntö on monimutkaista eri puolilla maailmaa, eikä kokoelmaa <a {imslpforums}>yleensä voi peilata joukkona</a>. <strong>2025-10:</strong> havaitsimme, että kaavintavirheen vuoksi yli 100 000 tiedostoa puuttuu. Pyrimme korjaamaan tämän."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Vapaaehtoisen <q>t</q> keräämä kokoelma, joka on kaavittu japanilaiselta mangakustantajalta."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Valitut Longquanin oikeusarkistot</a>, toimittanut vapaaehtoinen <q>c</q>. Osa metadatasta on saatavilla tiedostossa <a {a_meta}>index for Longquan archives.xls</a>, ja lisätietoja tiedostossa <a {a_info}>instruction.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Kaavinta sivustolta <a {a_href}>magzdb.org</a>, joka on Library Genesiksen liittolainen (linkitetty libgen.rs-etusivulla), mutta joka ei halunnut toimittaa tiedostojaan suoraan. Hankittu vapaaehtoisen <q>p</q> toimesta loppuvuonna 2023."
@@ -4564,6 +4636,9 @@ msgstr "E-kirjoja AvaxHomesta, venäläiseltä tiedostonjakosivustolta."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Sanomalehtien ja aikakauslehtien arkisto. Vastaa <q>newsarch_magz</q>-metadataa kohdassa <a {a1}><q>Muut metadatan kaavinnat</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a> -sivuston kaappaus."
 
@@ -4587,6 +4662,9 @@ msgstr "Turkinkielisiä kirjoja. PDF:n otsikko sisältää kirjan ABNT:n. Vapaae
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Varjokirjaston kaavinta <a {a_href1}>”台湾图书馆馆藏书籍（2T）”</a>, vapaaehtoiselta ”woz9ts”. Vaikuttaa siltä, että se on peräisin näiltä virallisilta sivustoilta <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Yhdistimme metadatan tiedostoista <a {a_href4}>台湾特藏预览.zip</a> ja <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Muunimme tiedostot PDF-muotoon</a>, mutta säilytimme myös <a {a_href7}>alkuperäiset .zip-tiedostot</a> (koska osa ei muuntunut kunnolla). Vastaa <q>twlibrary</q>-metadataa osiossa <a {a1}><q>Muut metadatakaavinnat</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Taas yksi <q>maailman täydellinen kirjasto</q>. Alkuperäinen kirjasto sisältää myös videoita ja musiikkia, ja se on säilytetty kokonaisuudessaan <a {a_href1}>torrenttina</a> historiallisena kuriositeettina."
@@ -4597,6 +4675,9 @@ msgstr "Ali-alikokoelmat (hakemistoina esitettyinä) vapaaehtoiselta <q>woz9ts</
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Jäljellä olevat vapaaehtoisen <q>woz9ts</q> DuXiu-tiedostot, jotka eivät olleet DuXiun omassa PDG-muodossa (muunnetaan myöhemmin PDF:ksi)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Annin Arkiston torrentit"
@@ -6153,48 +6234,9 @@ msgstr "Seuraava"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Lataa.</strong> Napsauta <a {a_download}>tätä linkkiä</a> ladataksesi avaimesi."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Kirjanmerkki.</strong> Voit lisätä tämän sivun kirjanmerkkeihin hakeaksesi avaimesi myöhemmin.</li><li {li_item}><strong>Lataa.</strong> Napsauta <a {a_download}>tätä linkkiä</a> ladataksesi avaimesi.</li><li {li_item}><strong>Salasananhallinta.</strong> Käytä salasananhallintaa tallentaaksesi avaimen, kun syötät sen alle.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Salasananhallinta.</strong> Käytä salasananhallintaa tallentaaksesi avaimen, kun syötät sen alle."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Jos kadotit avaimesi, <a {a_contact}>ota meihin yhteyttä</a> ja anna mahdollisimman paljon tietoja."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Jos et tehnyt lahjoitusta, emme voi palauttaa tiliäsi."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Palauta salainen avain"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Salainen avain löytyi:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Tälle tunnisteelle ei löytynyt lahjoitusta."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Jos kadotit salaisen avaimesi, syötä alle jokin lahjoituksesi tunnisteista.\n"
-"            Etsimme tilisi salaisen avaimen."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "Lahjoituksen tunnus, kuittitunnus, lahjakortin sähköpostin vastaanottaja, tukisähköpostin vastaanottaja tai kryptovaluuttaosoite, johon lähetit lahjoituksesi:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "esim."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Palauta salainen avain"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "Kadotitko salaisen avaimesi? <a {a_recover}>Palauta se täällä</a>."

@@ -1,20 +1,4 @@
 #, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ka\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
-
-#, fuzzy
 msgid "layout.index.invalid_request"
 msgstr "არასწორი მოთხოვნა. ეწვიეთ {websites}."
 
@@ -109,6 +93,18 @@ msgstr "ელოდება ანას დადასტურებას"
 #, fuzzy
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "არასწორი"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.donate.title"
@@ -1308,6 +1304,9 @@ msgstr "✅ თქვენ ახლა გამოხვედით სი�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ რაღაც არასწორად მოხდა. გთხოვთ, განაახლოთ გვერდი და სცადოთ თავიდან."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 #, fuzzy
 msgid "page.account.logged_out.registered.text1"
 msgstr "რეგისტრაცია წარმატებით დასრულდა! თქვენი საიდუმლო გასაღებია: <span {span_key}>{key}</span>"
@@ -1317,8 +1316,12 @@ msgid "page.account.logged_out.registered.text2"
 msgstr "შეინახეთ ეს გასაღები ყურადღებით. თუ დაკარგავთ მას, დაკარგავთ წვდომას თქვენს ანგარიშზე."
 
 #, fuzzy
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>სანიშნე.</strong> შეგიძლიათ ამ გვერდის სანიშნე შექმნათ, რათა მიიღოთ თქვენი გასაღები.</li><li {li_item}><strong>ჩამოტვირთვა.</strong> დააჭირეთ <a {a_download}>ამ ბმულს</a> გასაღების ჩამოსატვირთად.</li><li {li_item}><strong>პაროლის მენეჯერი.</strong> გამოიყენეთ პაროლის მენეჯერი გასაღების შესანახად, როდესაც მას ქვემოთ შეიყვანთ.</li>"
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>ჩამოტვირთვა.</strong> დააწკაპუნეთ <a {a_download}>ამ ბმულზე</a>, რათა ჩამოტვირთოთ თქვენი გასაღები."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>პაროლების მენეჯერი.</strong> გამოიყენეთ პაროლების მენეჯერი, რათა შეინახოთ გასაღები, როცა მას ქვემოთ შეიყვანთ."
 
 #, fuzzy
 msgid "page.account.logged_out.key_form.text"
@@ -1349,8 +1352,8 @@ msgid "page.account.logged_out.register.button"
 msgstr "ახალი ანგარიშის რეგისტრაცია"
 
 #, fuzzy
-msgid "page.login.lost_key"
-msgstr "თუ დაკარგეთ თქვენი გასაღები, გთხოვთ <a {a_contact}>დაგვიკავშირდეთ</a> და მოგვაწოდოთ რაც შეიძლება მეტი ინფორმაცია."
+msgid "page.recover.no_donation"
+msgstr "თუ დონაცია არ გაგიკეთებიათ, თქვენს ანგარიშს ვერ აღვადგენთ."
 
 #, fuzzy
 msgid "page.login.lost_key_contact"
@@ -1391,6 +1394,24 @@ msgstr "სია ცარიელია."
 #, fuzzy
 msgid "page.list.new_item"
 msgstr "დაამატეთ ან წაშალეთ ამ სიიდან ფაილის პოვნით და \"სიის\" ჩანართის გახსნით."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 #, fuzzy
 msgid "page.profile.title"
@@ -1435,6 +1456,36 @@ msgstr "ჯერ სიები არ არის"
 #, fuzzy
 msgid "page.profile.lists.new_list"
 msgstr "შექმენით ახალი სია ფაილის პოვნით და \"სიის\" ჩანართის გახსნით."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "საიდუმლო გასაღების აღდგენა"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "საიდუმლო გასაღები ნაპოვნია:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "ამ იდენტიფიკატორისთვის დონაცია ვერ მოიძებნა."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"თუ დაკარგეთ თქვენი საიდუმლო გასაღები, ქვემოთ შეიყვანეთ თქვენი დონაციიდან ერთ-ერთი იდენტიფიკატორი.\n"
+"            ჩვენ მოვძებნით თქვენი ანგარიშის საიდუმლო გასაღებს."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "დონაციის ID, ქვითრის ID, სასაჩუქრე ბარათის ელფოსტის მიმღები, მხარდაჭერის ელფოსტის მიმღები ან კრიპტო მისამართი, რომელზეც თქვენი დონაცია გაგზავნეთ:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "მაგ."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "საიდუმლო გასაღების აღდგენა"
 
 #, fuzzy
 msgid "blog.ai-copyright.title"
@@ -4256,22 +4307,6 @@ msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs მხატვრული"
 
 #, fuzzy
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(ასევე დააჭირეთ „მიღება“ ზედა ნაწილში)"
-
-#, fuzzy
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(დააჭირეთ „მიღება“ ზედა ნაწილში)"
-
-#, fuzzy
-msgid "page.md5.box.download.libgen_ads"
-msgstr "მათი რეკლამები ცნობილია მავნე პროგრამების შემცველობით, ამიტომ გამოიყენეთ რეკლამების ბლოკერი ან არ დააჭიროთ რეკლამებს"
-
-#, fuzzy
 msgid "page.md5.box.download.nexusstc"
 msgstr "ნექსუს/სტკ"
 
@@ -4290,6 +4325,22 @@ msgstr "Z-Library ტორზე"
 #, fuzzy
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(საჭიროებს Tor ბრაუზერს)"
+
+#, fuzzy
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(ასევე დააჭირეთ „მიღება“ ზედა ნაწილში)"
+
+#, fuzzy
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(დააჭირეთ „მიღება“ ზედა ნაწილში)"
+
+#, fuzzy
+msgid "page.md5.box.download.libgen_ads"
+msgstr "მათი რეკლამები ცნობილია მავნე პროგრამების შემცველობით, ამიტომ გამოიყენეთ რეკლამების ბლოკერი ან არ დააჭიროთ რეკლამებს"
 
 #, fuzzy
 msgid "page.md5.box.download.magzdb"
@@ -5028,6 +5079,10 @@ msgstr "DMCA / საავტორო უფლებების პრეტ
 #, fuzzy
 msgid "page.contact.dmca.delete"
 msgstr "საავტორო უფლებების პრეტენზიების სხვა გზებით დაკავშირების მცდელობები ავტომატურად წაიშლება."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "დაკარგეთ თქვენი საიდუმლო გასაღები? <a {a_recover}>აღადგინეთ აქ</a>."
 
 #, fuzzy
 msgid "page.contact.checkboxes.text1"
@@ -5842,6 +5897,9 @@ msgstr "ძიება"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a>-დან. როგორც ჩანს, საკმაოდ სრულია. ჩვენი მოხალისის “cgiym”-ისგან."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a> ტორენტიდან. საკმაოდ მაღალი გადაფარვა აქვს არსებულ ნაშრომების კოლექციებთან, მაგრამ ძალიან ცოტა MD5 დამთხვევა, ამიტომ გადავწყვიტეთ, რომ სრულად შევინარჩუნოთ."
@@ -5938,6 +5996,9 @@ msgstr "<a {a_href}>docer.pl</a>-ის სკრაპი, პოლონუ�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub-ები, პირდაპირ DuXiu-დან, შეგროვებული მოხალისე “w”-ის მიერ. მხოლოდ ბოლო DuXiu წიგნები ხელმისაწვდომია პირდაპირ ელექტრონული წიგნებით, ამიტომ უმეტესობა უნდა იყოს ბოლო."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "დარჩენილი DuXiu ფაილები მოხალისე “m”-ისგან, რომლებიც არ იყო DuXiu-ს საკუთრებაში არსებული PDG ფორმატში (მთავარი <a {a_href}>DuXiu მონაცემთა ნაკრები</a>). შეგროვებული მრავალი ორიგინალური წყაროდან, სამწუხაროდ, ამ წყაროების შენახვის გარეშე ფაილპათში."
@@ -5987,13 +6048,22 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.imslp"
 msgstr "<span></span>"
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "კოლექცია იაპონური მანგა გამომცემლობიდან, შეგროვებული მოხალისე “t”-ის მიერ."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>ლონგქუანის არქივების შერჩეული სასამართლო დოკუმენტები</a>, მოწოდებული მოხალისე “c”-ის მიერ."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.source.magzdb"
@@ -6023,6 +6093,9 @@ msgstr "ელექტრონული წიგნები AvaxHome-და�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "გაზეთებისა და ჟურნალების არქივი. შეესაბამება <q>newsarch_magz</q> metadata-ს <a {a1}><q>სხვა metadata სკრაპები</q></a>-ში."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>ფილოსოფიის დოკუმენტაციის ცენტრის</a> სკრაპი."
@@ -6051,6 +6124,9 @@ msgstr "<span></span>"
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "ჩრდილოვანი ბიბლიოთეკის სკრეპი <a {a_href1}>„台湾图书馆馆藏书籍（2T）“</a>-იდან, მოხალისე „woz9ts“-ის მიერ. ჩანს, რომ ის მომდინარეობს ამ ოფიციალური საიტებიდან <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. ჩვენ შევაჯერეთ metadata <a {a_href4}>台湾特藏预览.zip</a>-დან და <a {a_href5}>【新】台湾特藏目录.xlsx</a>-დან. ჩვენ <a {a_href6}>ფაილები PDF-ებად გადავიყვანეთ</a>, თუმცა ასევე შევინარჩუნეთ <a {a_href7}>საწყისი .zip ფაილები</a> (რადგან ზოგი სწორად არ გარდაიქმნა). შეესაბამება <q>twlibrary</q> metadata-ს <a {a1}><q>სხვა metadata-ს სკრეპები</q></a>-ში."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "კიდევ ერთი <q>მსოფლიოს სრული ბიბლიოთეკა</q>. თავდაპირველი ბიბლიოთეკა ასევე შეიცავს ვიდეოებსა და მუსიკას და სრულადაა შენახული <a {a_href1}>ტორენტში</a>, როგორც ისტორიული კურიოზი."
@@ -6062,6 +6138,9 @@ msgstr "ქვე-ქვე-კოლექციები (დირექტ�
 #, fuzzy
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "დარჩენილი DuXiu ფაილები მოხალისე „woz9ts“-ისგან, რომლებიც არ იყო DuXiu-ის საკუთრებაში არსებული PDG ფორმატში (ჯერ კიდევ გადასაყვანია PDF-ში)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 #, fuzzy
 msgid "page.datasets.upload.aa_torrents"
@@ -8031,48 +8110,9 @@ msgstr "შემდეგი"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>ჩამოტვირთვა.</strong> დააწკაპუნეთ <a {a_download}>ამ ბმულზე</a>, რათა ჩამოტვირთოთ თქვენი გასაღები."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>სანიშნე.</strong> შეგიძლიათ ამ გვერდის სანიშნე შექმნათ, რათა მიიღოთ თქვენი გასაღები.</li><li {li_item}><strong>ჩამოტვირთვა.</strong> დააჭირეთ <a {a_download}>ამ ბმულს</a> გასაღების ჩამოსატვირთად.</li><li {li_item}><strong>პაროლის მენეჯერი.</strong> გამოიყენეთ პაროლის მენეჯერი გასაღების შესანახად, როდესაც მას ქვემოთ შეიყვანთ.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>პაროლების მენეჯერი.</strong> გამოიყენეთ პაროლების მენეჯერი, რათა შეინახოთ გასაღები, როცა მას ქვემოთ შეიყვანთ."
+#~ msgid "page.login.lost_key"
+#~ msgstr "თუ დაკარგეთ თქვენი გასაღები, გთხოვთ <a {a_contact}>დაგვიკავშირდეთ</a> და მოგვაწოდოთ რაც შეიძლება მეტი ინფორმაცია."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "თუ დონაცია არ გაგიკეთებიათ, თქვენს ანგარიშს ვერ აღვადგენთ."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "საიდუმლო გასაღების აღდგენა"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "საიდუმლო გასაღები ნაპოვნია:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "ამ იდენტიფიკატორისთვის დონაცია ვერ მოიძებნა."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"თუ დაკარგეთ თქვენი საიდუმლო გასაღები, ქვემოთ შეიყვანეთ თქვენი დონაციიდან ერთ-ერთი იდენტიფიკატორი.\n"
-"            ჩვენ მოვძებნით თქვენი ანგარიშის საიდუმლო გასაღებს."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "დონაციის ID, ქვითრის ID, სასაჩუქრე ბარათის ელფოსტის მიმღები, მხარდაჭერის ელფოსტის მიმღები ან კრიპტო მისამართი, რომელზეც თქვენი დონაცია გაგზავნეთ:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "მაგ."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "საიდუმლო გასაღების აღდგენა"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "დაკარგეთ თქვენი საიდუმლო გასაღები? <a {a_recover}>აღადგინეთ აქ</a>."

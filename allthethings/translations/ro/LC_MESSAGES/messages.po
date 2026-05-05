@@ -1,20 +1,3 @@
-#, fuzzy
-msgid ""
-msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-15 01:02+0000\n"
-"PO-Revision-Date: 2026-03-15 01:02+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: ro\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: ENCODING\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
-"20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
-
 msgid "layout.index.invalid_request"
 msgstr "Cerere invalidă. Vizitează {websites}."
 
@@ -86,6 +69,18 @@ msgstr "în așteptarea confirmării de la Anna"
 
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "invalid"
+
+msgid "page.delete.title"
+msgstr ""
+
+msgid "page.delete.label1"
+msgstr ""
+
+msgid "page.delete.button"
+msgstr ""
+
+msgid "page.deleted.title"
+msgstr ""
 
 msgid "page.donate.title"
 msgstr "Donează"
@@ -992,14 +987,22 @@ msgstr "✅ Acum sunteți deconectat(ă). Reîncărcați pagina pentru a vă aut
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Ceva nu a funcționat. Vă rugăm să reîncărcați pagina și să încercați din nou."
 
+msgid "page.move_memberships.title"
+msgstr ""
+
 msgid "page.account.logged_out.registered.text1"
 msgstr "Înregistrare reușită! Cheia dvs. secretă este: <span {span_key}>{key}</span>"
 
 msgid "page.account.logged_out.registered.text2"
 msgstr "Păstrați această cheie cu grijă. Dacă o pierdeți, veți pierde accesul la contul dvs."
 
-msgid "page.account.logged_out.registered.text3"
-msgstr "<li {li_item}><strong>Marcaj.</strong> Puteți adăuga această pagină la marcaje pentru a vă recupera cheia.</li><li {li_item}><strong>Descărcare.</strong> Faceți clic pe <a {a_download}>acest link</a> pentru a vă descărca cheia.</li><li {li_item}><strong>Manager de parole.</strong> Folosiți un manager de parole pentru a salva cheia când o introduceți mai jos.</li>"
+#, fuzzy
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>Descărcați.</strong> Faceți clic pe <a {a_download}>acest link</a> pentru a vă descărca cheia."
+
+#, fuzzy
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>Manager de parole.</strong> Folosiți un manager de parole pentru a salva cheia când o introduceți mai jos."
 
 msgid "page.account.logged_out.key_form.text"
 msgstr "Introduceți cheia secretă pentru a vă autentifica:"
@@ -1022,8 +1025,9 @@ msgstr "Nu aveți încă un cont?"
 msgid "page.account.logged_out.register.button"
 msgstr "Înregistrați un cont nou"
 
-msgid "page.login.lost_key"
-msgstr "Dacă v-ați pierdut cheia, vă rugăm să <a {a_contact}>ne contactați</a> și să furnizați cât mai multe informații posibil."
+#, fuzzy
+msgid "page.recover.no_donation"
+msgstr "Dacă nu ați făcut o donație, nu vă putem recupera contul."
 
 msgid "page.login.lost_key_contact"
 msgstr "Este posibil să fie nevoie să creați temporar un cont nou pentru a ne contacta."
@@ -1054,6 +1058,24 @@ msgstr "Lista este goală."
 
 msgid "page.list.new_item"
 msgstr "Adăugați sau eliminați din această listă găsind un fișier și deschizând fila „Liste”."
+
+msgid "page.move_memberships.label1"
+msgstr ""
+
+msgid "page.move_memberships.label2"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_from"
+msgstr ""
+
+msgid "page.move_memberships.secretkey_to"
+msgstr ""
+
+msgid "page.move_memberships.button"
+msgstr ""
+
+msgid "page.moved_memberships.title"
+msgstr ""
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -1087,6 +1109,36 @@ msgstr "Încă nu există liste"
 
 msgid "page.profile.lists.new_list"
 msgstr "Creați o listă nouă găsind un fișier și deschizând fila „Liste”."
+
+#, fuzzy
+msgid "page.recover.title"
+msgstr "Recuperați cheie secretă"
+
+#, fuzzy
+msgid "page.recover.secret_key"
+msgstr "Cheie secretă găsită:"
+
+#, fuzzy
+msgid "page.recover.error"
+msgstr "Nu a fost găsită nicio donație pentru acest identificator."
+
+#, fuzzy
+msgid "page.recover.label1"
+msgstr ""
+"Dacă v-ați pierdut cheia secretă, introduceți mai jos unul dintre identificatorii din donația dvs.\n"
+"            Vom căuta cheia secretă pentru contul dvs."
+
+#, fuzzy
+msgid "page.recover.label2"
+msgstr "ID donație, ID chitanță, destinatarul e-mailului pentru cardul cadou, destinatarul e-mailului de asistență sau adresa crypto către care ați trimis donația:"
+
+#, fuzzy
+msgid "page.recover.label3"
+msgstr "de ex."
+
+#, fuzzy
+msgid "page.recover.button"
+msgstr "Recuperați cheie secretă"
 
 msgid "blog.ai-copyright.title"
 msgstr "Reforma drepturilor de autor este necesară pentru securitatea națională"
@@ -3212,18 +3264,6 @@ msgstr "Libgen.rs Non-ficțiune"
 msgid "page.md5.box.download.lgrsfic"
 msgstr "Libgen.rs Ficțiune"
 
-msgid "page.md5.box.download.lgli"
-msgstr "Libgen.li"
-
-msgid "page.md5.box.download.extra_also_click_get"
-msgstr "(de asemenea fă click pe “OBȚINE” deasupra)"
-
-msgid "page.md5.box.download.extra_click_get"
-msgstr "(fă click pe “OBȚINE” deasupra)"
-
-msgid "page.md5.box.download.libgen_ads"
-msgstr "reclamele lor sunt cunoscute ca conținând software malițios, așa că folosiți un blocator de reclame sau nu dați clic pe reclame"
-
 msgid "page.md5.box.download.nexusstc"
 msgstr "Nexus/STC"
 
@@ -3238,6 +3278,18 @@ msgstr "Z-Library pe Tor"
 
 msgid "page.md5.box.download.zlib_tor_extra"
 msgstr "(este necesar browser-ul Tor)"
+
+msgid "page.md5.box.download.lgli"
+msgstr "Libgen.li"
+
+msgid "page.md5.box.download.extra_also_click_get"
+msgstr "(de asemenea fă click pe “OBȚINE” deasupra)"
+
+msgid "page.md5.box.download.extra_click_get"
+msgstr "(fă click pe “OBȚINE” deasupra)"
+
+msgid "page.md5.box.download.libgen_ads"
+msgstr "reclamele lor sunt cunoscute ca conținând software malițios, așa că folosiți un blocator de reclame sau nu dați clic pe reclame"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3795,6 +3847,10 @@ msgstr "Pentru solicitări DMCA / revendicări de drepturi de autor, folosiți <
 
 msgid "page.contact.dmca.delete"
 msgstr "Orice alte modalități de a ne contacta în legătură cu revendicările de drepturi de autor vor fi șterse automat."
+
+#, fuzzy
+msgid "page.contact.recover_secret_key"
+msgstr "V-ați pierdut cheia secretă? <a {a_recover}>Recuperați-o aici</a>."
 
 msgid "page.contact.checkboxes.text1"
 msgstr "Apreciem foarte mult feedbackul și întrebările dumneavoastră!"
@@ -4410,6 +4466,9 @@ msgstr "căutare"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "De la <a {a_href}>aaaaarg.fail</a>. Pare a fi destul de complet. De la voluntarul nostru <q>cgiym</q>."
 
+msgid "page.datasets.upload.source.academia_edu"
+msgstr ""
+
 msgid "page.datasets.upload.source.acm"
 msgstr "De la un torrent <a {a_href}><q>ACM Digital Library 2020</q></a>. Are o suprapunere destul de mare cu colecțiile existente de articole, dar foarte puține potriviri MD5, așa că am decis să îl păstrăm integral."
 
@@ -4496,6 +4555,9 @@ msgstr "Copiere a <a {a_href}>docer.pl</a>, un site polonez de partajare a fiși
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, direct de la DuXiu, colectate de voluntarul <q>w</q>. Doar cărțile DuXiu recente sunt disponibile direct prin ebooks, așa că majoritatea acestora trebuie să fie recente."
 
+msgid "page.datasets.upload.source.duxiu_torrents"
+msgstr ""
+
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Fișierele DuXiu rămase de la voluntarul <q>m</q>, care nu erau în formatul PDG proprietar DuXiu (setul principal de date <a {a_href}>DuXiu</a>). Colectate din multe surse originale, din păcate fără păstrarea acelor surse în calea fișierului."
 
@@ -4538,11 +4600,20 @@ msgstr "Mică colecție de fișiere <q>multipart</q> de la Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Fișierele International Music Score Library Project (IMSLP) ale voluntarului <q>ya</q>. Majoritatea sunt domeniu public, dar legislația acestui fapt este complicată, și colecția <a {imslpforums}>nu poate fi oglindită în volume mari</a>. În <strong>2025-10:</strong> am descoperit că din cauza unei erori de scraping peste 100k fișiere lipsesc. Investigăm să corectăm această problemă."
 
+msgid "page.datasets.upload.source.ipublishcentral"
+msgstr ""
+
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Colecție extrasă de la o publicație japoneză de Manga de către voluntarul <q>t</q>."
 
+msgid "page.datasets.upload.source.jnkrjdw"
+msgstr ""
+
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arhive judiciare selectate din Longquan</a>, furnizate de voluntarul <q>c</q>. Niște metadata sunt disponibile în <a {a_meta}>indexul pentru arhivele Longquan.xls</a>, și mai multe informaţii în <a {a_info}>instrucţiuni.txt</a>."
+
+msgid "page.datasets.upload.source.magazines"
+msgstr ""
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Copiere a <a {a_href}>magzdb.org</a>, un aliat al Library Genesis (este menționat pe pagina principală libgen.rs), dar care nu a dorit să furnizeze fișierele direct. Obținut de voluntarul <q>p</q> la finalul anului 2023."
@@ -4568,6 +4639,9 @@ msgstr "Ebook-uri de pe AvaxHome, un site rusesc de partajare de fișiere."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arhivă de ziare și reviste. Corespunde metadata <q>newsarch_magz</q> în <a {a1}><q>Alte scraping-uri de metadata</q></a>."
 
+msgid "page.datasets.upload.source.nexus_stc_2026_03"
+msgstr ""
+
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scraping de la <a {a1}>Philosophy Documentation Center</a>."
 
@@ -4591,6 +4665,9 @@ msgstr "Cărți turcești. Titlul PDF-ului conține ABNT-ul cărții. Voluntarul
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Extracție dintr-o Bibliotecă fantomă <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, realizată de voluntarul „woz9ts”. Pare să provină de pe aceste site-uri oficiale <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Am combinat metadata din <a {a_href4}>台湾特藏预览.zip</a> și <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Am <a {a_href6}>convertit fișierele în PDF-uri</a>, dar am păstrat și <a {a_href7}>fișierele .zip originale</a> (deoarece unele nu s-au convertit corect). Corespunde metadata <q>twlibrary</q> din <a {a1}><q>Alte extrageri de metadata</q></a>."
 
+msgid "page.datasets.upload.source.wikilib_2025_01"
+msgstr ""
+
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
 msgstr "Încă o <q>bibliotecă completă a lumii</q>. Biblioteca originală conține și videoclipuri și muzică și a fost păstrată integral într-un <a {a_href1}>torrent</a>, ca o curiozitate istorică."
@@ -4601,6 +4678,9 @@ msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul <q>woz9t
 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Restul fișierelor DuXiu de la voluntarul <q>woz9ts</q>, care nu erau în formatul PDG, proprietar DuXiu (rămânând să fie convertit în PDF)."
+
+msgid "page.datasets.upload.source.yjbxcla"
+msgstr ""
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torente de la Arhiva Annei"
@@ -6576,48 +6656,9 @@ msgstr "Următorul"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3a"
-msgstr "<strong>Descărcați.</strong> Faceți clic pe <a {a_download}>acest link</a> pentru a vă descărca cheia."
+#~ msgid "page.account.logged_out.registered.text3"
+#~ msgstr "<li {li_item}><strong>Marcaj.</strong> Puteți adăuga această pagină la marcaje pentru a vă recupera cheia.</li><li {li_item}><strong>Descărcare.</strong> Faceți clic pe <a {a_download}>acest link</a> pentru a vă descărca cheia.</li><li {li_item}><strong>Manager de parole.</strong> Folosiți un manager de parole pentru a salva cheia când o introduceți mai jos.</li>"
 
-#, fuzzy
-msgid "page.account.logged_out.registered.text3b"
-msgstr "<strong>Manager de parole.</strong> Folosiți un manager de parole pentru a salva cheia când o introduceți mai jos."
+#~ msgid "page.login.lost_key"
+#~ msgstr "Dacă v-ați pierdut cheia, vă rugăm să <a {a_contact}>ne contactați</a> și să furnizați cât mai multe informații posibil."
 
-#, fuzzy
-msgid "page.recover.no_donation"
-msgstr "Dacă nu ați făcut o donație, nu vă putem recupera contul."
-
-#, fuzzy
-msgid "page.recover.title"
-msgstr "Recuperați cheie secretă"
-
-#, fuzzy
-msgid "page.recover.secret_key"
-msgstr "Cheie secretă găsită:"
-
-#, fuzzy
-msgid "page.recover.error"
-msgstr "Nu a fost găsită nicio donație pentru acest identificator."
-
-#, fuzzy
-msgid "page.recover.label1"
-msgstr ""
-"Dacă v-ați pierdut cheia secretă, introduceți mai jos unul dintre identificatorii din donația dvs.\n"
-"            Vom căuta cheia secretă pentru contul dvs."
-
-#, fuzzy
-msgid "page.recover.label2"
-msgstr "ID donație, ID chitanță, destinatarul e-mailului pentru cardul cadou, destinatarul e-mailului de asistență sau adresa crypto către care ați trimis donația:"
-
-#, fuzzy
-msgid "page.recover.label3"
-msgstr "de ex."
-
-#, fuzzy
-msgid "page.recover.button"
-msgstr "Recuperați cheie secretă"
-
-#, fuzzy
-msgid "page.contact.recover_secret_key"
-msgstr "V-ați pierdut cheia secretă? <a {a_recover}>Recuperați-o aici</a>."

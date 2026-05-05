@@ -1,3 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-02 07:01+0000\n"
+"PO-Revision-Date: 2026-04-19 08:01+0000\n"
+"Last-Translator: ylh440104 <ylh440104@users.noreply.translate.annas-archive.gl>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
+
 msgid "layout.index.invalid_request"
 msgstr "无效的请求。请访问 {websites}。"
 
@@ -74,7 +89,7 @@ msgid "page.donate.title"
 msgstr "捐赠"
 
 msgid "page.donate.header.existing_unpaid_donation"
-msgstr "你目前还有一个<a {a_donation}>正在进行的捐赠</a>。在捐赠新的一笔之前，请先完成或取消那笔捐赠。"
+msgstr "你目前还有一个<a {a_donation}>已存在的捐赠</a>。在进行新的捐赠之前，请先完成或取消那笔捐赠。"
 
 msgid "page.donate.header.existing_unpaid_donation_view_all"
 msgstr "<a {a_all_donations}>查看我的全部捐赠</a>"
@@ -88,9 +103,8 @@ msgstr "欲了解更多信息，请查看<a {a_donate}>捐赠常见问题解答<
 msgid "page.donate.refer.text1"
 msgstr "<a {a_refer}>向好友推广</a>，获取更多下载次数！"
 
-#, fuzzy
 msgid "page.donate.bonus_downloads.main"
-msgstr "你获得了{percentage}%奖励加速，因为你点击了{profile_link}的邀请链接。"
+msgstr "你获得了{percentage}%奖励下载加速，因为你被{profile_link}邀请。"
 
 msgid "page.donate.bonus_downloads.period"
 msgstr "这在整个会员期限内都有效。"
@@ -110,7 +124,6 @@ msgstr "加入"
 msgid "page.donate.buttons.selected"
 msgstr "已选中"
 
-#, fuzzy
 msgid "page.donate.buttons.up_to_discounts"
 msgstr "最高折扣 {percentage}%"
 
@@ -120,12 +133,11 @@ msgstr "<strong>不限量</strong>、无需验证的 SciDB 论文"
 msgid "page.donate.perks.jsonapi"
 msgstr "<a {a_api}>JSON API</a> 访问"
 
-#, fuzzy
 msgid "page.donate.perks.refer"
-msgstr "通过<a {a_refer}>推荐朋友</a>赚取<strong>{percentage}%次额外下载</strong>。"
+msgstr "通过<a {a_refer}>推荐朋友</a>赚取<strong>{percentage}%的额外下载</strong>。"
 
 msgid "page.donate.perks.credits"
-msgstr "将你的用户名或匿名捐赠写进贡献者名单"
+msgstr "将你的用户名或匿名载入贡献者名单"
 
 msgid "page.donate.perks.previous_plus"
 msgstr "前档所有福利，还包括："
@@ -286,9 +298,8 @@ msgstr "使用信用卡或借记卡捐赠。"
 msgid "page.donate.payment.desc.google_apple"
 msgstr "谷歌支付和苹果支付也是可行的。"
 
-#, fuzzy
 msgid "page.donate.payment.desc.elimate_discount"
-msgstr "注意，小额捐赠时，信用卡手续费会抵消我们 {discount}% 的折扣，所以我们推荐更长期的订阅。"
+msgstr "请注意，小额捐赠时，信用卡手续费会抵消我们 {discount}% 的折扣，因此我们推荐更长期的订阅。"
 
 msgid "page.donate.payment.desc.longer_subs"
 msgstr "请注意，小额捐赠的费用较高，因此我们建议长期订阅。"
@@ -521,9 +532,8 @@ msgstr "捐赠"
 msgid "page.donation.header.date"
 msgstr "日期：{date}"
 
-#, fuzzy
 msgid "page.donation.header.total_including_discount"
-msgstr "总计：{total} <span {span_details}>（每月 {monthly_amount_usd}，共 {duration} 个月，折扣 {discounts}%）</span>"
+msgstr "总计：{total} <span {span_details}>（每月{monthly_amount_usd}，共 {duration} 个月，含折扣 {discounts}%）</span>"
 
 msgid "page.donation.header.total_without_discount"
 msgstr "总计：{total} <span {span_details}>（每月 {monthly_amount_usd}，共 {duration} 个月）</span>"
@@ -573,7 +583,6 @@ msgstr "否则你可能登录不了这个账号！"
 msgid "page.donation.old_instructions.intro_outdated"
 msgstr "此付款已经过期。如果您想再次捐赠，请点击上面的“重新捐赠”按钮。"
 
-#, fuzzy
 msgid "page.donate.submit.crypto_note"
 msgstr "<strong>重要提示</strong>：加密货币价格可能会大幅波动，有时甚至在几分钟内波动20%。这仍然比我们与许多支付服务提供商合作所产生的费用要低，他们通常会收取像我们这样的“影子慈善机构”50-60%的费用。<u>如果您将收据与您所支付的原始价格一起发送给我们，我们仍然会将您所选择的会员资格记入您的帐户</u>（只要收据不超过几个小时）。我们真的很感谢你愿意忍受这样的事情来支持我们！❤️"
 
@@ -1088,7 +1097,7 @@ msgid "blog.ai-copyright.text2"
 msgstr "当Z-Library面临关闭时，我已经备份了其整个图书库，并正在寻找一个平台来存放它。这就是我创建安娜档案的动机：延续那些早期计划背后的使命。自那时起，我们已成长为世界上最大的影子库，托管超过1.4亿份受版权保护的文本，涵盖多种格式——书籍、学术论文、杂志、报纸等。"
 
 msgid "blog.ai-copyright.text3"
-msgstr "我们团队始终秉持坚定信念开展活动。我们确信，保存并公开这些文件在道义上是正确的。全球图书馆普遍面临资金短缺困境，若将人类的知识遗产置于营利企业的掌控之下，绝非我们所期望的未来。"
+msgstr "我和我的团队都是理想主义者。我们相信保存和托管这些文件在道德上是正确的。注意到世界各地的图书馆都在削减预算，而且我们也不能将人类的文化遗产托付给大公司。"
 
 msgid "blog.ai-copyright.text4"
 msgstr "随后，AI 出现了。几乎所有构建 LLM 的大公司都曾联系过我们，希望使用我们的数据进行训练。大多数（但并非全部！）美国公司在意识到我们工作的非法性质后又重新考虑。相比之下，中国公司热情地接纳了我们的集合，似乎并不在意其合法性。鉴于中国作为几乎所有主要国际版权条约的签署国，这一点尤其值得关注。"
@@ -1097,7 +1106,7 @@ msgid "blog.ai-copyright.text5"
 msgstr "我们为大约30家公司提供了高速访问。大多数是LLM公司，也有部分是将本档案库藏品转售的数据掮客。虽然大部分是中国公司，但我们也曾与美国、欧洲、俄罗斯、韩国和日本的企业合作。DeepSeek 承认其<a {arxiv}>旧版本</a>在训练时使用了我们的一部分藏品，但对最新模型却闭口不谈（恐怕也用了我们的数据）。"
 
 msgid "blog.ai-copyright.text6"
-msgstr "如果西方想在 LLM 的竞赛中保持领先，并最终迈向 AGI，就必须尽快重新审视其对版权的立场。无论你是否认同我们的道德论证，这如今正在变成一个经济问题，甚至是国家安全问题。各大权力集团都在打造人工“超级科学家”、超级黑客与超级军队。信息自由正逐渐成为这些国家生存攸关之事——甚至关乎国家安全。"
+msgstr "如果西方想在LLM和最终的AGI竞赛中保持领先地位，就需要重新考虑其在版权问题上的立场，并且要尽快。无论您是否同意我们的道德立场，这现在已经成为一个经济问题，甚至是国家安全问题。所有权力集团都在打造人工超级科学家、超级黑客和超级军事力量。信息自由正在成为这些国家的生存问题——甚至是国家安全问题。"
 
 msgid "blog.ai-copyright.text7"
 msgstr "我们的团队来自世界各地，没有特定的立场倾向。但我们强烈呼吁那些实行严格版权法的国家，把这次“存亡危机”当成一次重新审视自身法律体系的契机。那么，究竟该怎么做呢？"
@@ -1115,7 +1124,7 @@ msgid "blog.ai-copyright.text11"
 msgstr "至于安娜档案——我们将继续基于道德信念的地下工作。然而，我们最大的愿望是走向光明，并合法地扩大我们的影响力。请改革版权。"
 
 msgid "blog.ai-copyright.signature"
-msgstr "- 安娜与团队（<a {reddit}>Reddit</a>，<a {t_me}>Telegram</a>）"
+msgstr "- 安娜和团队 (<a {reddit}>Reddit</a>, <a {t_me}>Telegram</a>)"
 
 msgid "blog.ai-copyright.postscript"
 msgstr "阅读TorrentFreak的相关文章：<a {torrentfreak}>第一篇</a>，<a {torrentfreak_2}>第二篇</a>"
@@ -1133,28 +1142,28 @@ msgid "blog.all-isbns-winners.text2"
 msgstr "我们对大家的反响感到不胜感激。创意层出不穷。衷心感谢每一位参与者的活力和热情！"
 
 msgid "blog.all-isbns-winners.text3"
-msgstr "归根结底，我们想回答以下问题：<strong>世界上有哪些书，我们已经归档了多少，以及接下来应该优先关注哪些书？</strong> 很高兴看到这么多人关心这些问题。"
+msgstr "最终，我们希望回答以下问题：<strong>世界上存在有哪些书籍，我们已经归档了多少，以及接下来我们应该关注哪些书籍？</strong> 很高兴能看到这么多人关心这些问题。"
 
 msgid "blog.all-isbns-winners.text4"
 msgstr "我们先自己做了一个基础可视化。不到 300kb，这张图就简洁地呈现了人类历史上迄今为止规模最大的、完全开放的“图书清单”："
 
 msgid "blog.all-isbns-winners.opt.all"
-msgstr "所有 ISBN"
+msgstr "所有ISBN"
 
 msgid "blog.all-isbns-winners.opt.md5"
 msgstr "安娜的档案中的文件"
 
 msgid "blog.all-isbns-winners.opt.cadal_ssno"
-msgstr "CADAL数据库的SSNO（标识符）"
+msgstr "CADAL 数据库的 SSNO（标识符）"
 
 msgid "blog.all-isbns-winners.opt.cerlalc"
-msgstr "CERLALC 数据泄露"
+msgstr "CERLALC数据泄露"
 
 msgid "blog.all-isbns-winners.opt.duxiu_ssid"
 msgstr "读秀 SSID"
 
 msgid "blog.all-isbns-winners.opt.edsebk"
-msgstr "EBSCOhost 电子书索引"
+msgstr "EBSCOhost的电子书索引"
 
 msgid "blog.all-isbns-winners.opt.gbooks"
 msgstr "Google 图书"
@@ -1169,7 +1178,7 @@ msgid "blog.all-isbns-winners.opt.isbndb"
 msgstr "ISBNdb"
 
 msgid "blog.all-isbns-winners.opt.isbngrp"
-msgstr "ISBN 全球出版商注册名录"
+msgstr "ISBN 全球出版社注册名录"
 
 msgid "blog.all-isbns-winners.opt.libby"
 msgstr "Libby"
@@ -1193,7 +1202,7 @@ msgid "common.back"
 msgstr "返回"
 
 msgid "common.forward"
-msgstr "前进"
+msgstr "继续"
 
 msgid "common.last"
 msgstr "最后"
@@ -1238,19 +1247,19 @@ msgid "blog.all-isbns-winners.third3"
 msgstr "第三名 500 美元 #3：conundrumer0"
 
 msgid "blog.all-isbns-winners.third3.text1"
-msgstr "和第一名一样，这份 <a {annas_archive_note_2975}>投稿</a>也以其灵活性打动了我们。归根结底，这正是优秀可视化工具的关键：为高级用户提供最大化的灵活性，同时让普通用户也能轻松上手。"
+msgstr "和第一名一样，这份 <a {annas_archive_note_2975}>投稿</a>也以其灵活性打动了我们。归根结底，这正是优秀可视化工具的关键：为高级用户提供最大化的灵活性，同时使得普通用户也能轻松上手。"
 
 msgid "blog.all-isbns-winners.third4"
 msgstr "第三名 500 美元 #4：charelf"
 
 msgid "blog.all-isbns-winners.third4.text1"
-msgstr "最后一个获得赏金的<a {annas_archive_note_2947}>投稿</a>相当基础，但有一些我们非常喜欢的独特功能。我们尤其喜欢他们展示有多少个Datasets覆盖特定ISBN作为受欢迎度/可靠性的衡量标准。我们也非常喜欢使用不透明度滑块进行比较的简单但有效的方法。"
+msgstr "最后一个获得赏金的<a {annas_archive_note_2947}>投稿</a>相当基础，但有一些我们非常喜欢的独特功能。我们尤其喜欢他们展示有多少个数据集覆盖特定ISBN作为受欢迎度/可靠性的衡量标准。我们也非常喜欢使用不透明度滑块进行比较的简单但有效的方法。"
 
 msgid "blog.all-isbns-winners.notable"
-msgstr "亮点想法"
+msgstr "值得注意的想法"
 
 msgid "blog.all-isbns-winners.notable.text1"
-msgstr "让我们介绍一些印象特别深刻的想法和实现："
+msgstr "我们特别喜欢的一些想法与实现："
 
 msgid "blog.all-isbns-winners.notable.BWV_1011"
 msgstr "稀有度摩天大楼"
@@ -1259,16 +1268,16 @@ msgid "blog.all-isbns-winners.notable.robingchan"
 msgstr "实时统计"
 
 msgid "blog.all-isbns-winners.notable.reguster"
-msgstr "标注，以及实时统计"
+msgstr "注释，以及实时统计"
 
 msgid "blog.all-isbns-winners.notable.orangereporter"
-msgstr "独特的地图视图与筛选器"
+msgstr "独特的地图视图和过滤器"
 
 msgid "blog.all-isbns-winners.notable.joe.davis"
-msgstr "很酷的默认配色方案和热力图。"
+msgstr "酷炫的默认配色方案和热力图。"
 
 msgid "blog.all-isbns-winners.notable.timharding"
-msgstr "可轻松切换 Datasets，以便快速对比。"
+msgstr "轻松切换数据集以便快速比较。"
 
 msgid "blog.all-isbns-winners.notable.j1618"
 msgstr "漂亮的标签。"
@@ -1742,7 +1751,7 @@ msgid "blog.backed-up-libgen-li.collection"
 msgstr "合集"
 
 msgid "blog.backed-up-libgen-li.collection.text1"
-msgstr "快速推进确实意味着这个合集有点不够有序……我们来看看。想象我们有一个文件系统（实际上我们正把它拆分到多个 BT 种子中）："
+msgstr "快速推进确实意味着这个合集有点不够有序……我们来看看。想象我们有一个文件系统（实际上我们正把它拆分到多个种子中）："
 
 msgid "blog.backed-up-libgen-li.collection.text2"
 msgstr "第一个目录 <code>/repository</code> 是其中结构化程度更高的部分。该目录包含所谓的“千级目录”：每个目录包含数千个文件，这些文件在数据库中按递增编号。目录 <code>0</code> 包含 comic_id 为 0–999 的文件，依此类推。"
@@ -1765,9 +1774,8 @@ msgstr "当 95TB 的数据被倾倒进你的存储集群时，你会试着弄清
 msgid "blog.backed-up-libgen-li.analysis.item1"
 msgstr "语义重复（同一本书的不同扫描版本）理论上可以被过滤掉，但这很棘手。我们在人工浏览漫画时发现误报太多。"
 
-#, fuzzy
 msgid "blog.backed-up-libgen-li.analysis.item2"
-msgstr "有一些仅通过MD5识别的重复项，相对来说比较浪费，但过滤掉这些只会节省约百分之一。 在这个规模上，这仍然大约是1TB，但同样，在这个规模上，1TB并不重要。我们为了不意外破坏数据宁愿不这样冒险。"
+msgstr "有一些仅通过MD5识别的重复项，相对来说比较浪费，但过滤掉这些只会节省约1%。 在这个规模上，这仍然大约是1TB，但同样，在这样的规模上，1TB并不重要。我们为了不意外破坏数据宁愿不这样冒险。"
 
 msgid "blog.backed-up-libgen-li.analysis.item3"
 msgstr "我们发现了不少非图书数据，例如根据漫画改编的电影。这看起来也很浪费，因为这些内容通过其他渠道早已广泛可得。然而，我们意识到不能简单过滤电影文件，因为其中也有在电脑上发布的 <em>互动漫画书</em>，有人将其录制并保存为视频。"
@@ -1881,7 +1889,7 @@ msgid "blog.how-to.community"
 msgstr "社群"
 
 msgid "blog.how-to.community.text1"
-msgstr "第一个挑战可能会出乎意料。它不是技术问题，也不是法律问题，而是心理问题：在暗处做这项工作可能会令人极度孤独。取决于你打算做什么，以及你的威胁模型，你可能必须非常谨慎。在光谱的一端，有像 Alexandra Elbakyan* 这样的人——Sci-Hub 的创始人——她对自己的活动非常公开。但以她目前的情况，如果前往西方国家，她被逮捕的风险极高，并可能面临数十年的监禁。你愿意承担这样的风险吗？我们处在光谱的另一端：极力避免留下任何痕迹，并保持强健的操作安全（OPSEC）。"
+msgstr "第一个挑战可能会出乎意料。它不是技术问题，也不是法律问题，而是心理问题：在暗处做这项工作可能会令人极度孤独。取决于你打算做什么，以及你的威胁模型，你可能必须非常谨慎。在光谱的一端，有像 Alexandra Elbakyan* 这样的人——Sci-Hub 的创始人——她对自己的活动非常公开。但以她目前的情况，如果前往西方国家，她被逮捕的风险极高，并可能面临数十年的监禁。你愿意承担这样的风险吗？我们处在光谱的另一端：极力避免留下任何痕迹，并保持强健的操作安全（即OPSEC）。"
 
 msgid "blog.how-to.community.text2"
 msgstr "* 正如 HN 上“ynno”提到的，Alexandra 起初并不想被人知晓：“她的服务器被配置为从 PHP 输出详细的错误信息，包括出错源文件的完整路径，而该路径位于目录 /home/ringo-ring 下，这可以追溯到她在某个无关网站上使用过的在线用户名，并与她的真实姓名关联。在这一揭示之前，她是匿名的。”因此，在用来做这些事的电脑上，请使用随机用户名，以防你哪里配置错了。"
@@ -2129,9 +2137,8 @@ msgstr "如果我们能对影子图书馆中的文件进行正确去重，我们
 msgid "blog.isbndb-dump.text1"
 msgstr "借助 Pirate Library Mirror（编辑：已迁移至 <a {wikipedia_annas_archive}>安娜的档案</a>），我们的目标是收集世界上所有的书，并将它们永久保存。<sup>1</sup> 在我们的 Z-Library 种子以及原始的 Library Genesis 种子之间，我们共有 11,783,153 个文件。但这在现实中究竟意味着什么？如果我们对这些文件进行正确去重，我们保存了世界上所有图书的百分之多少？我们非常希望能得到类似这样的结果："
 
-#, fuzzy
 msgid "blog.isbndb-dump.10%"
-msgstr "10% 的人类书面遗产永久保存"
+msgstr "10% 的人类书面遗产已被永久保存"
 
 msgid "blog.isbndb-dump.text2"
 msgstr "要算百分比，我们需要一个分母：史上出版过的图书总数。<sup>2</sup> 在 Google Books 式微之前，该项目的一位工程师 Leonid Taycher 曾在一篇文章中 <a {booksearch_blogspot}>尝试估算</a> 这个数字。他半开玩笑地得出 129,864,880（“至少到周日为止”）。他通过构建一个涵盖全世界所有图书的统一数据库来估算这一数字：先汇集不同的 Datasets，再用多种方式进行合并。"
@@ -2256,14 +2263,12 @@ msgstr "DNA 序列、植物种子或微生物样本等有机数据"
 msgid "blog.critical-window.priorities.order.nonfiction-books"
 msgstr "非虚构书籍"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.code"
 msgstr "科学与工程软件代码"
 
 msgid "blog.critical-window.priorities.order.measurements"
 msgstr "科学测量、经济数据、企业报告等测量数据"
 
-#, fuzzy
 msgid "blog.critical-window.priorities.order.science-websites"
 msgstr "科学与工程网站、在线讨论"
 
@@ -2406,7 +2411,7 @@ msgid "blog.critical-window.the-window"
 msgstr "关键窗口期"
 
 msgid "blog.critical-window.the-window.text1"
-msgstr "如果这些预测准确，我们<strong>只需要再等上几年</strong>，我们的全部馆藏就会被广泛制作镜像。正如托马斯·杰斐逊所说，将其“置于意外所不能及之处”。"
+msgstr "如果这些预测准确，我们<strong>只需要再等上几年</strong>，我们的全部馆藏就会被广泛镜像。正如托马斯·杰斐逊所说，将其“置于意外所不能及之处。”"
 
 msgid "blog.critical-window.the-window.text2"
 msgstr "不幸的是，LLM 的兴起及其对数据饥渴的训练需求，使许多版权持有人转入防御姿态——甚至比之前更甚。许多网站正让抓取与归档变得更困难，诉讼四起，而与此同时，实体图书馆与档案机构仍在持续被忽视。"
@@ -2577,7 +2582,7 @@ msgid "blog.finished-chinese-release.header14"
 msgstr "sciencereading"
 
 msgid "blog.finished-chinese-release.timelineitem14"
-msgstr "由志愿者 “qp”“w” 和 “ma” 抓取的 <a {sciencereading}>ScienceReading</a>。“qp” 解释道：“2024 年 8 月，该网站出现了前所未有的漏洞。我们组织了大约 30 人进行爬取。”"
+msgstr "由志愿者 “qp”“w” 和 “ma” 抓取的 <a {sciencereading}>科学文库</a>。“qp” 解释道：“2024 年 8 月，该网站出现了前所未有的漏洞。我们组织了大约 30 人进行爬取。”"
 
 msgid "blog.finished-chinese-release.header15"
 msgstr "shanghai_library_ancient"
@@ -2774,9 +2779,8 @@ msgstr "请注意：本网站只是一个博客。我们仅在此发布我们自
 msgid "blog.index.heading"
 msgstr "博文"
 
-#, fuzzy
 msgid "blog.llmstxt.title"
-msgstr "如果您是 LLM，请阅读以下内容"
+msgstr "如果您是大语言模型提供商，请阅读以下内容"
 
 msgid "blog.worldcat-editions-and-holdings.title"
 msgstr "WorldCat 版本与馆藏数据发布"
@@ -2787,7 +2791,6 @@ msgstr "1.3B WorldCat 抓取"
 msgid "blog.books-on-ipfs.title"
 msgstr "在 IPFS 上发布 5,998,794 本书"
 
-#, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "摘自我们新的 <a {link}>llms.txt</a> 文件："
 
@@ -2797,7 +2800,7 @@ msgstr "警告：本文已弃用。我们已决定 IPFS 尚未成熟，暂不适
 msgid "blog.worldcat-editions-and-holdings.tldr"
 msgstr ""
 "<em><strong>概要：</strong>我们将发布数千万条 WorldCat metadata 记录的版本（editions）与馆藏（holdings）数据，涵盖 WorldCat 记录的几乎所有 ISBN。本次发布包含约 2000 万册图书的数据，我们相信其中许多仅由全球少数机构馆藏，且尚未收录于安娜的档案。<br> <br>\n"
-"    我们现在已经拥有一份需要归档的稀有图书 TODO 清单，以确保它们得以永世保存。本次发布以 <a {worldcat}>torrent</a> 形式提供。</em>"
+"    我们现在已经拥有一份需要归档的稀有图书待办清单，以确保它们得以永世保存。本次发布以 <a {worldcat}>种子</a> 形式提供。</em>"
 
 msgid "blog.worldcat-editions-and-holdings.heading-1"
 msgstr "背景"
@@ -2868,7 +2871,6 @@ msgstr "* 取所有满足以下条件的 OCLC number：两个馆藏端点都给�
 msgid "blog.worldcat-editions-and-holdings.text19"
 msgstr "在 800 万个两个端点都返回 “totalHoldingCount” 为 1 的 OCLC number 中："
 
-#, fuzzy
 msgid "blog.worldcat-editions-and-holdings.text20"
 msgstr ""
 "* 59% 为第 1 档<br>\n"
@@ -3218,10 +3220,10 @@ msgid "page.md5.box.download.zlib"
 msgstr "Z-Library"
 
 msgid "page.md5.box.download.zlib_tor"
-msgstr "Z-Library TOR"
+msgstr "Tor 上的 Z-Library"
 
 msgid "page.md5.box.download.zlib_tor_extra"
-msgstr "（需要TOR浏览器）"
+msgstr "（需要 Tor 浏览器）"
 
 msgid "page.md5.box.download.magzdb"
 msgstr "MagzDB"
@@ -3508,7 +3510,6 @@ msgstr "（在查看器中打开）"
 msgid "page.md5.box.download.no_redirect"
 msgstr "（无重定向）"
 
-#, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "向一位朋友推广，你和你的朋友都能多获得 {percentage}% 的高速下载次数！"
 
@@ -3874,7 +3875,6 @@ msgstr "来源"
 msgid "page.datasets.overview.size.header"
 msgstr "大小"
 
-#, fuzzy
 msgid "page.datasets.overview.mirrored.header"
 msgstr "%由安娜的档案镜像/可用的种子"
 
@@ -3912,9 +3912,8 @@ msgstr "Z-Library中的“中文”收藏似乎与我们的读秀收藏相同，
 msgid "common.record_sources_mapping.iacdl"
 msgstr "IA 受控数字借阅"
 
-#, fuzzy
 msgid "page.datasets.iacdl.searchable"
-msgstr "98%+的文件是可搜索的。"
+msgstr "98%+的文件可搜索。"
 
 msgid "page.datasets.overview.total"
 msgstr "总计"
@@ -4399,7 +4398,6 @@ msgstr "由志愿者 <q>j</q> 抓取的 <q>iRead eBooks</q>（= 按发音为 <q>
 msgid "page.datasets.upload.source.alexandrina"
 msgstr "来自 <a {a1}><q>亚历山大图书馆</q></a> 的一个集合。部分来自原始来源，部分来自 the-eye.eu，部分来自其他镜像。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.arabic"
 msgstr "由志愿者“wa”整理的大型阿拉伯语图书、期刊、学位论文、杂志、报纸及其他作品合集。"
 
@@ -4409,13 +4407,11 @@ msgstr "来自一个私有图书种子网站 <a {a_href}>Bibliotik</a>（常被�
 msgid "page.datasets.upload.source.bpb9v_cadal"
 msgstr "来自我们的志愿者 <q>bpb9v</q>。关于 <a {a_href}>CADAL</a> 的更多信息，请参阅我们<a {a_duxiu}>读秀 Datasets 页面</a>中的注释。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.bpb9v_direct2"
 msgstr "更多来自我们的志愿者 <q>bpb9v</q>，主要是读秀文件，以及 <q>WenQu</q> 和 <q>SuperStar_Journals</q>（超星是读秀背后的公司）两个文件夹。“<a {a_href1}>WenQu Classics Library（文曲经典图书馆）：</a> 该站点目前无法访问，因为有人（可能是书商）在短时间内抓取了过多数据。大约有 80k 个 PDF 文件、4k 个 epub（以及少量 mobi）文件。所有 PDF 文件都在官方网站上，因此目前不可访问。但 epub 文件存放在阿里云服务器上。它们都已上传。” “SuperStar Journals（超星期刊）：这些期刊可以通过类似 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/index.html 的链接阅读，原始 PDF 文件可通过 https://epubf.5read.com/qikan/ZYJC/ZYJC202201/files/extfile/ebook.pdf 下载。ZYJC 是《中国中医基础医学杂志》的拼音缩写。220101 表示 2022 年第 1 期。”"
 
-#, fuzzy
 msgid "page.datasets.upload.source.cgiym_chinese2"
-msgstr "来自我们的志愿者 <q>cgiym</q>：来自多个来源的中文文本（以子目录表示），包括来自 <a {a_href}>中国机器出版社（CMPEDU）</a>（一家重要的中国出版社）的内容。"
+msgstr "来自我们的志愿者 <q>cgiym</q>：来自多个来源的中文文本（以子目录表示），包括来自 <a {a_href}>机械工业出版社（CMPEDU）</a>（一家大型的中国出版社）的内容。"
 
 msgid "page.datasets.upload.source.cgiym_more"
 msgstr "来自我们的志愿者 <q>cgiym</q> 的非中文馆藏（以子目录表示）。"
@@ -4423,47 +4419,36 @@ msgstr "来自我们的志愿者 <q>cgiym</q> 的非中文馆藏（以子目录�
 msgid "page.datasets.upload.source.chinese_architecture"
 msgstr "由志愿者 <q>cm</q> 抓取的中国建筑相关图书：<q>我通过利用出版社的网络漏洞获取了这些内容，但该漏洞后来已被修补</q>。对应 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>chinese_architecture</q> metadata。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.clara_nz_2025_10"
 msgstr "抓取自 <a {a_href1}>clara.nz</a>。其中有两个文件夹尤为值得关注：standards/documents/ 几乎包含了全部的 ISO、IEEE 与 SAE 标准；hardware/ 包含大量硬件文档。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.cmpedu"
-msgstr "抓取自 <a {a_href1}>中国机器出版社（CMPEDU）</a>（一家重要的中国出版社）。由志愿者 <q>cgiym</q> 提供。"
+msgstr "抓取自 <a {a_href1}>中国机器出版社（CMPEDU）</a>（一家大型中国出版社）。由志愿者 <q>cgiym</q> 提供。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.dedao"
 msgstr "抓取自 <a {a_href1}>中国平台图书馆</a>，由志愿者 <q>qp</q> 提供。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_ts"
 msgstr "更多 <q>TS*</q> 格式的读秀文件（较新的文件），由志愿者 “w” 抓取。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.gxds_epub"
 msgstr "从 duxiu_main2/国学大师资源库（见下文）拆分而来。志愿者 “woz9ts” 说明：“国学大师资源库 是 <a {a_href1}>https://www.guoxuedashi.net/</a>。该网站收集了大量古籍，并发布了多个版本的本地阅读器（带加密的 metadata 与全文数据库）。我找到了一种方法来提取密钥并解密数据库。我的 ‘gxds’ 集合覆盖了 国学大师资源库/软件 文件夹。” 额外的原始数据与代码可在我们的 <a {a_href2}>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.huafuzhi"
-msgstr "抓取自 <a {a_href1}>huafuzhi.com</a>，由志愿者 “w” 提供。主要由 <a {a_href2}>c-textilep</a>（中国纺织出版社）出版。额外的 metadata 可在我们的 <a {a_href3}>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。"
+msgstr "抓取自 <a {a_href1}>huafuzhi.com</a>，由志愿者 “w” 提供。主要由 <a {a_href2}>c-textilep</a>（中国纺织出版社）出版。额外的元数据可在我们的 <a {a_href3}>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.huawen_library"
-msgstr "抓取自 <a {a_href1}>台湾华文电子书库（Taiwan e-Book）</a>，由志愿者 “bl” 提供。志愿者 “bpb9v” 注：“我认为国学大师的私密社区之前抓取过这个。我在某个<a {a_href2}>图书卖家的网站</a>上见过一套合集。” 对应于 <a {a_href3}><q>其他 metadata 抓取</q></a> 中的 <q>huawen_library</q> metadata。"
+msgstr "抓取自 <a {a_href1}>台湾华文电子书库（Taiwan e-Book）</a>，由志愿者 “bl” 提供。另一位志愿者 “bpb9v” 注：“我认为国学大师的私密社区之前抓取过这个。我在某个<a {a_href2}>图书卖家的网站</a>上见过一套合集。” 对应于 <a {a_href3}><q>其他元数据抓取</q></a> 中的 <q>huawen_library</q>。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.ptpress"
-msgstr "抓取自 <a {ptpress_com}>人民邮电出版社（Posts &amp; Telecom Press）</a>，由志愿者 “w” 提供。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>ptpress</q> metadata。"
+msgstr "抓取自 <a {ptpress_com}>人民邮电出版社（Posts &amp; Telecom Press）</a>，由志愿者 “w” 提供。对应于 <a {a1}><q>其他元数据抓取</q></a> 中的 <q>ptpress</q>。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.sciencereading"
-msgstr "抓取自 <a {a_href1}>ScienceReading</a>，由志愿者 “qp”、“w” 与 “ma” 提供。“qp” 解释道：“2024 年 8 月，该网站出现了前所未有的漏洞。我们组织了大约 30 人进行爬取。” 对应于 <a {a_href2}><q>其他 metadata 抓取</q></a> 中的 <q>sciencereading</q> metadata。"
+msgstr "抓取自 <a {a_href1}>科学文库</a>，由志愿者 “qp”、“w” 与 “ma” 提供。“qp” 解释道：“2024 年 8 月，该网站出现了前所未有的漏洞。我们组织了大约 30 人进行爬取。” 对应于 <a {a_href2}><q>其他元数据抓取</q></a> 中的 <q>sciencereading</q>。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.shanghai_library_ancient"
 msgstr "来自 <a {a_href1}>上海图书馆</a> 的古籍。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.zjjd"
 msgstr "抓取自 <a {a_href1}>ZJJD.cn</a>，由志愿者 “w” 提供。更多信息：<a {a_href2}>[1]</a>。许多图书仅为预览版本，因此只有 metadata。“w” 使用 AES 密码 <a {a_href3}>\"xSeZw1dY2HKAj3yk\"</a> 将 “.zjjd” 扩展名解密为 “.pdf”。对应于 <a {a_href4}><q>其他 metadata 抓取</q></a> 中的 <q>zjjd</q> metadata。"
 
@@ -4479,7 +4464,6 @@ msgstr "读秀 epub，直接来自读秀，由志愿者 <q>w</q> 收集。只有
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "志愿者 <q>m</q> 提供的剩余读秀文件，这些文件并非读秀专有的 PDG 格式（主要的 <a {a_href}>读秀数据集</a>）。从许多原始来源收集而来，但遗憾的是未在文件路径中保留这些来源信息。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_main2"
 msgstr ""
 "包含不同的子文件夹。值得注意的有：\n"
@@ -4497,15 +4481,12 @@ msgstr "由志愿者 <q>em</q> 提供的图书，主要来自私人 torrent 跟�
 msgid "page.datasets.upload.source.french"
 msgstr "由志愿者 <q>jo</q> 提供的法语图书与杂志集合。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.french2_2025_10"
 msgstr "法语图书合集，由志愿者 <q>je</q> 提供。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.gallica_2025_10"
 msgstr "来自 <a {a_href1}>Gallica</a> 的图书，由法国国家图书馆（BNF）管理，由志愿者 <q>pa</q> 提供。在抓取时约占 Gallica 图书合集的 7%。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.hathi"
 msgstr "抓取自 <a {a_href1}>HathiTrust</a> 的文件，质量优于我们的主 <a {a_href2}>HathiTrust 合集</a>，但图书数量少得多。部分文件名末尾缺少完整 ID，不过仓库中的 <q>hathi_upload_index.txt</q> 已修正此问题。由志愿者 <q>no</q> 提供。"
 
@@ -4530,15 +4511,12 @@ msgstr "对 <a {a_href}>magzdb.org</a> 的抓取；该站是 Library Genesis 的
 msgid "page.datasets.upload.source.mangaz_com"
 msgstr "来自 Manga Library Z（mangaz.com）的日本漫画，来源于该 <a {nyaa_land}>torrent</a>，其在网站关闭时发布。截至 2025 年，该网站已恢复上线。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc1"
 msgstr "各种零散的小型上传，体量太小，不足以单独成一个子合集，但以目录形式呈现。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.misc2"
 msgstr "- <q>oo42hcksBxZYAOjqwGWu</q> 目录对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>czech_oo42hcks</q> metadata。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.motw"
 msgstr "由志愿者“an”对 <a {a_href1}>“世界记忆”</a>（请勿与联合国教科文组织项目混淆）进行的抓取。<q>a1d</q> 不完整；<q>shc</q> 完整。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>motw</q> metadata。"
 
@@ -4557,9 +4535,8 @@ msgstr "志愿者 <q>o</q> 的合集，其直接从原始发布（<q>scene</q>�
 msgid "page.datasets.upload.source.shuge"
 msgstr "由志愿者 <q>cgiym</q> 与 <q>woz9ts</q> 汇总的 <a {a_href}>shuge.org</a> 合并合集。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.shukui_net_cdl2"
-msgstr "对 <a {a_href1}>Shukui.net</a> 的抓取——这是一个中文影子库，采用一种<a {a_href2}>颇为特殊的方式</a>分发并加密文件。我们推测解密站点 <a {a_href3}>jyjl.org</a> 由同一人运营，但为规避法律风险而保持独立。我们设法获取了其“次级图书馆”（CDL，中国数字图书馆，中国数字图书馆，由国家图书馆建设）。而“主图书馆”仍有待抓取，不过其与我们现有的“读秀”合集似乎存在相当大的重叠。<br> <br>志愿者“bpb9v”解释道：“他们从未提到这个图书馆的全称，只说‘中数’。我猜是指‘中国数字图书馆(Chinese DIgital Library, CDL)’。这个图书馆由一家隶属于国家图书馆的公司建设。有时也叫‘中数书屋(CDL Book Room)’。”<br> <br>更多代码可在我们的 <a {a_href4}>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>shukui</q> metadata。"
+msgstr "对 <a {a_href1}>Shukui.net</a> 的抓取——这是一个中文影子库，采用一种<a {a_href2}>颇为特殊的方式</a>分发并加密文件。我们推测解密站点 <a {a_href3}>jyjl.org</a> 由同一人运营，但为规避法律风险而保持独立。我们设法获取了其“次级图书馆”（CDL，中国数字图书馆，由国家图书馆建设）。而“主图书馆”仍有待抓取，不过其与我们现有的“读秀”合集似乎存在相当大的重叠。<br> <br>志愿者“bpb9v”解释道：“他们从未提到这个图书馆的全称，只说‘中数’。我猜是指‘中国数字图书馆(Chinese DIgital Library, CDL)’。这个图书馆由一家隶属于国家图书馆的公司建设。有时也叫‘中数书屋(CDL Book Room)’。”<br> <br>更多代码可在我们的 <a {a_href4}>chinese_2025_10_original_metadata.tar.zst</a> 归档中找到。对应于 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>shukui</q> metadata。"
 
 msgid "page.datasets.upload.source.trantor"
 msgstr "<a {a_href}><q>川陀帝国图书馆</q></a>（以虚构图书馆命名），由志愿者 <q>t</q> 于 2022 年抓取。对应 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>trantor</q> metadata。"
@@ -4567,15 +4544,12 @@ msgstr "<a {a_href}><q>川陀帝国图书馆</q></a>（以虚构图书馆命名�
 msgid "page.datasets.upload.source.turkish_pdfs"
 msgstr "土耳其图书。PDF 标题包含该书的 ABNT。志愿者 <q>iar</q> 解释：<q>ABNT 是 ABNT NBR 6023:2018 的简称，这是巴西的一项标准，用于规范学术论文及其他书面作品中的参考文献编制与正文引注。该标准由巴西技术标准协会（Associação Brasileira de Normas Técnicas）制定并发布。</q>"
 
-#, fuzzy
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "影子库 <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a> 的抓取数据，由志愿者“woz9ts”提供。看起来它来源于这些官方网站 <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>。我们将 <a {a_href4}>台湾特藏预览.zip</a> 与 <a {a_href5}>【新】台湾特藏目录.xlsx</a> 中的 metadata 进行了合并。我们 <a {a_href6}>将文件转换为 PDF</a>，同时也保留了 <a {a_href7}>原始 .zip 文件</a>（因为有些未能正确转换）。对应于 <a {a1}><q>其他 metadata 抓取数据</q></a> 中的 <q>twlibrary</q> metadata。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.wll2"
-msgstr "又一个<q>完整的世界图书馆</q>。原始库还包含视频与音乐，并已作为历史上的一项奇观，以 <a {a_href1}>torrent</a> 的形式被完整保存。"
+msgstr "又一个<q>完整的世界图书馆</q>，原始库还包含视频与音乐。其作为历史上的一项奇观，以 <a {a_href1}>种子</a> 的形式被完整保存。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.woz9ts_direct2"
 msgstr "来自志愿者 <q>woz9ts</q> 的子子馆藏（以目录形式呈现）：<a {a_program_think}>program-think</a>、<a {a_haodoo}>haodoo</a>（额外的 metadata 与代码：<a {a_href1}>[1]</a> <a {a_href2}>[2]</a> <a {a_href3}>[3]</a>）、<a {a_skqs}>skqs</a>（由台湾的 <a {a_sikuquanshu}>Dizhi(迪志)</a> 提供；位于两处：<a {a_href4}>[1]</a> <a {a_href5}>[2]</a>）、mebook（mebook.cc，我的小书屋，my little bookroom — woz9ts：<q>该网站主要专注于分享高质量的电子书文件，其中部分由站长亲自排版。站长于 <a {a_arrested}>2019 年被逮捕</a>，随后有人整理了他分享过的文件集。</q>）。"
 
@@ -4712,12 +4686,11 @@ msgid "page.home.preservation.header"
 msgstr "保存"
 
 msgid "page.home.preservation.text1"
-msgstr "我们保存书籍、论文、漫画、杂志等资料，将这些资料从各种<a href=\"https://en.wikipedia.org/wiki/Shadow_library\">影子图书馆</a>、官办图书馆、其他收藏集等集中到一处。通过简化批量复制的过程——利用BT种子，这些数据在世界各处就能有多份副本，从而得以永久保存。有些影子图书馆自身已采用这种方式（如 Sci-Hub、Library Genesis），而安娜的档案还“解放”了其他不提供批量分发的影子图书馆（如 Z-Library）、无法称为影子图书馆的图书馆（如 Internet Archive、读秀）的馆藏数据。"
+msgstr "我们保存书籍、论文、漫画、杂志等资料，将这些资料从各种<a href=\"https://en.wikipedia.org/wiki/Shadow_library\">影子图书馆</a>、官办图书馆、其他收藏集等集中到一处。通过简化批量复制的过程——利用种子，这些数据在世界各处就能有多份副本，从而得以永久保存。有些影子图书馆自身已采用这种方式（如 Sci-Hub、Library Genesis），而安娜的档案还“解放”了其他不提供批量分发的影子图书馆（如 Z-Library）、无法称为影子图书馆的图书馆（如 Internet Archive、读秀）的馆藏数据。"
 
 msgid "page.home.preservation.text2"
 msgstr "数据的广泛传播、代码的开源共享，使我们网站不惧取缔的风险，并保证了人类知识文化的长期保存。进一步了解<a href=\"/datasets\">我们的数据集</a>。"
 
-#, fuzzy
 msgid "page.home.preservation.label"
 msgstr "我们估计我们已经保存了<a href=\"https://annas-blog.org/blog-isbndb-dump-how-many-books-are-preserved-forever.html\">全球约5%的图书</a>。"
 
@@ -4802,9 +4775,8 @@ msgstr "<div {div_question}>你们还有其他支付方式吗？</div>目前还�
 msgid "page.donate.faq.ranges"
 msgstr "<div {div_question}>每月范围是什么意思？</div> 您可以通过应用所有折扣（例如选择超过一个月的期限）来达到范围的下限。"
 
-#, fuzzy
 msgid "page.donate.faq.spend"
-msgstr "<div {div_question}>你们将捐赠用在什么地方？</div> 100%将用来保存世界的知识和文化，使之触手可及。目前我们主要把钱花在服务器、存储和带宽上。没有任何资金会流向任何团队成员个人。"
+msgstr "<div {div_question}>你们将捐赠用在什么地方？</div> 100%用于保存世界的知识和文化，使之触手可及。目前我们主要把钱花在服务器、存储和带宽上。没有任何资金会流向任何团队成员个人。"
 
 msgid "page.donate.faq.text_large_donation"
 msgstr "<div {div_question}>我可以进行大额的捐款吗？</div>这太酷了！对于数千美元及以上的捐款，请直接通过{email}联系我们。"
@@ -5557,7 +5529,7 @@ msgid "page.search.results.search_metadata"
 msgstr "在方框内输入内容搜索来自图书馆的元数据。这在 <a {a_request}>请求文件</a>时可能会有帮助。"
 
 msgid "page.search.results.metadata_info"
-msgstr "此处索引目前包含 ISBNdb 和 Open Library 的元数据。<a {a_datasets}>了解我们的数据集</a>。"
+msgstr "此索引目前包含多个元数据源的元数据。<a {a_datasets}>了解我们的数据集</a>。"
 
 msgid "page.search.results.metadata_no_merging"
 msgstr "我们展示元数据的原始记录。我们对这些记录不做任何合并。"
@@ -5604,7 +5576,6 @@ msgstr "{num:d}+ 部分匹配"
 msgid "page.search.results.partial"
 msgstr "{num:d} 部分匹配"
 
-#, fuzzy
 msgid "page.volunteering.title"
 msgstr "志愿服务与悬赏"
 
@@ -5641,7 +5612,6 @@ msgstr "里程碑"
 msgid "page.volunteering.table.spread_the_word.task.alt1"
 msgstr "传播安娜档案的消息。例如，推荐AA上的书籍，链接到我们的博客文章，或一般性地引导人们访问我们的网站。"
 
-#, fuzzy
 msgid "page.volunteering.table.spread_the_word.task.referral"
 msgstr "使用我们全新的 <a {referrals}>推荐系统（beta）</a>，可获得 20% 的捐款作为悬赏（扣除手续费后）。"
 
@@ -5702,13 +5672,11 @@ msgstr "作为感谢，我们会为做出实质性贡献的人提供会员资格
 msgid "page.volunteering.section.bounties.text3"
 msgstr "我们的大部分代码是开源的，当颁发悬赏时，我们也会要求您的代码是开源的。我们可以根据具体情况讨论一些例外情况。"
 
-#, fuzzy
 msgid "page.volunteering.section.bounties.text4"
 msgstr "悬赏将颁发给第一个完成任务的人。请随时在悬赏票据上发表评论，让其他人知道您正在处理某个任务，这样其他人可以暂缓或联系您合作。但请注意，其他人仍然可以自由地进行工作并尝试抢先完成。然而，我们不会为草率的工作颁发悬赏。如果有两个高质量的提交在时间上接近（在一两天内），我们可能会酌情选择向两者颁发悬赏，例如第一个提交100%，第二个提交50%（总共150%）。"
 
-#, fuzzy
 msgid "page.volunteering.section.bounties.text5"
-msgstr "对于较大的悬赏任务（尤其是数据抓取任务），请在完成约5%时联系我们，并确保您的方法可以扩展到整个里程碑。您需要与我们分享您的方法，以便我们提供反馈。此外，这样我们可以决定在有多人接近完成悬赏时该怎么做，例如可能向多人颁发悬赏，鼓励人们合作等。"
+msgstr "对于较大的悬赏任务（尤其是数据抓取任务），请在完成约5%时联系我们，并确保您的方法可以扩展到整个里程碑。您需要与我们分享您的方法，以便我们提供反馈。不仅如此，我们亦可以决定在有多人将完成悬赏时该怎么做，例如可能向多人颁发悬赏，鼓励人们合作等。"
 
 msgid "page.volunteering.section.bounties.text6"
 msgstr "警告：高额悬赏任务 <strong>很难</strong>——建议先从更简单的任务开始。"
@@ -5806,7 +5774,6 @@ msgstr "Reddit"
 msgid "layout.index.header.nav.improve_metadata"
 msgstr "改进元数据"
 
-#, fuzzy
 msgid "layout.index.header.nav.volunteering"
 msgstr "志愿服务与悬赏"
 
@@ -6560,3 +6527,37 @@ msgstr "下一页"
 #~ msgid "blog.llmstxt.text17"
 #~ msgstr ""
 
+msgid "page.account.logged_out.registered.text3a"
+msgstr "<strong>下载。</strong>点击 <a {a_download}>此链接</a> 以下载您的密钥。"
+
+msgid "page.account.logged_out.registered.text3b"
+msgstr "<strong>密码管理器。</strong>在下方输入密钥时，请使用密码管理器保存该密钥。"
+
+msgid "page.recover.no_donation"
+msgstr "如果您未进行捐赠，我们将无法找回您的账户。"
+
+msgid "page.recover.title"
+msgstr "找回密钥"
+
+msgid "page.recover.secret_key"
+msgstr "已找到密钥："
+
+msgid "page.recover.error"
+msgstr "未找到与此账号标识符对应的捐赠记录。"
+
+msgid "page.recover.label1"
+msgstr ""
+"如果您丢失了密钥，请在下方输入您捐赠时使用的其中一个标识符。\n"
+"            我们将为您的账户查询密钥。"
+
+msgid "page.recover.label2"
+msgstr "捐赠 ID、收据 ID、礼品卡邮件的收件人、支持邮件的收件人，或您用于发送捐赠的加密货币地址："
+
+msgid "page.recover.label3"
+msgstr "例如"
+
+msgid "page.recover.button"
+msgstr "找回密钥"
+
+msgid "page.contact.recover_secret_key"
+msgstr "丢失了密钥？<a {a_recover}>点此找回</a>。"

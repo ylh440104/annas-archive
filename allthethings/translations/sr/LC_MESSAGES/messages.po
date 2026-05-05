@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Неодговарајући захтев. Посети {websites}."
 
@@ -70,17 +87,21 @@ msgstr "чека се да Ана потврди"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "неважеће"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Обришите налог"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Да бисте обрисали налог, потврдите уносом вашег тајни кључ овде:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Трајно обришите налог"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Налог је обрисан"
 
 msgid "page.donate.title"
 msgstr "Донирај"
@@ -988,8 +1009,9 @@ msgstr "✅ Сада сте одјављени. Поново учитајте с
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Нешто није у реду. Поново учитајте страницу и покушајте поново."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Преместите сва чланства на други налог"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Регистрација успешна! Ваш тајни кључ је: <span {span_key}>{key}</span>"
@@ -1060,23 +1082,29 @@ msgstr "Листа је празна."
 msgid "page.list.new_item"
 msgstr "Додајте или уклоните са ове листе тако што ћете пронаћи датотеку и отворити картицу „Листе“."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Преместите сва чланства са једног налога на други. Сва чланства ће бити премештена. Ако нови налог већ има чланства, сва чланства ће важити истовремено (дневна преузимања ће се сабирати)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Да би се спречила превара, премештена чланства ће почети да важе тек након 2 дана, који ће бити одузети од сваког чланства и не могу се рефундирати."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Унесите тајни кључ налога са ког премештате чланства (који тренутно има чланства):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Унесите тајни кључ налога на који премештате чланства (који ће добити чланства):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Премести сва чланства"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Чланства су премештена"
 
 msgid "page.profile.title"
 msgstr "Профил"
@@ -4465,8 +4493,9 @@ msgstr "претрага"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Са <a {a_href}>aaaaarg.fail</a>. Делује да је прилично комплетно. Од нашег волонтера <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Прикупљање са <a {a_academia}>Academia.edu</a>. Због величине је издвојено на сопствену <a {a_torrents}>страницу за торенте</a>."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Из торентa <a {a_href}><q>ACM Digital Library 2020</q></a>. Има прилично велико преклапање са постојећим збиркама научних радова, али врло мало MD5 поклапања, па смо одлучили да га задржимо у целости."
@@ -4554,8 +4583,9 @@ msgstr "Скрап <a {a_href}>docer.pl</a>, пољског сајта за де
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubovi, direktno sa DuXiu-a, prikupljeni od strane volontera <q>w</q>. Samo su najnovije DuXiu knjige dostupne direktno kroz e-knjige, tako da većina ovih mora biti novija."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Укључено на <a {a_duxiu_torrents}>страници торената Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Преостале DuXiu датотеке од волонтера <q>m</q>, које нису биле у власничком DuXiu PDG формату (главни <a {a_href}>DuXiu скуп података</a>). Прикупљено из многих оригиналних извора, нажалост без очувања тих извора у путањи датотеке."
@@ -4599,20 +4629,23 @@ msgstr "Мала збирка <q>multipart</q> датотека из Internet Ar
 msgid "page.datasets.upload.source.imslp"
 msgstr "Фајлови пројекта International Music Score Library Project (IMSLP) које је прикупио волонтер <q>ya</q>. Ово је углавном јавно власништво, али закони о томе су компликовани широм света, и збирка <a {imslpforums}>обично не може да се огледа у великом обиму</a>. <strong>2025-10:</strong> открили смо да због грешке при scrape-овању недостаје преко 100k фајлова. Тражимо начин да ово исправимо."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Прикупљање из отвореног S3 бакета за апликацију iPublishCentral. Напомена: постоји грешка у куцању у AAC ID-јевима „upload_files_ipublishcenteral“. Подаци који нису књиге су архивирани у ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Збирка скрапована са јапанског издавача манге од стране волонтера <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Разне књиге од волонтера „jnkrjdw“."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Одабрани судски архиви Лонгћуана</a>, које је обезбедио волонтер <q>c</q>. Неки metadata је доступан у <a {a_meta}>index for Longquan archives.xls</a>, а више информација у <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Разне збирке часописа које је обезбедила Анина архива. Због величине су издвојене на сопствену <a {a_torrents}>страницу за торенте</a>."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Скрап <a {a_href}>magzdb.org</a>, савезника Library Genesis (линкован је на почетној страници libgen.rs), али који није желео да достави своје датотеке директно. Набављено од стране волонтера <q>p</q> крајем 2023."
@@ -4638,8 +4671,9 @@ msgstr "Е-књиге са AvaxHome, руског сајта за дељење �
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Архива новина и часописа. Одговара <q>newsarch_magz</q> metadata у <a {a1}><q>Други scrape-ови metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Фајлови Nexus/STC (дедуплицирани у односу на scihub). Због величине су издвојени на сопствену <a {a_torrents}>страницу за торенте</a>."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape сајта <a {a1}>Philosophy Documentation Center</a>."
@@ -4664,8 +4698,9 @@ msgstr "Турске књиге. Наслов PDF-а садржи ABNT књиг�
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Скрапинг Библиотеке из сенке <a {a_href1}>„台湾图书馆馆藏书籍（2T）“</a>, који је урадио волонтер „woz9ts“. Изгледа да потиче са ових званичних сајтова <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Комбиновали смо metadata из <a {a_href4}>台湾特藏预览.zip</a> и <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Претворили смо датотеке у PDF-ове</a>, али смо задржали и <a {a_href7}>оригиналне .zip датотеке</a> (јер се неке нису исправно конвертовале). Одговара metadata <q>twlibrary</q> у <a {a1}><q>Друга стругања metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Прикупљање са <a {a_wiki}>пројекта резервне копије Wikimedia Commons Library</a>. Углавном је у јавном домену, али је довољно обимно и несигурно да смо сматрали да заслужује додатно очување. Због величине је издвојено на сопствену <a {a_torrents}>страницу за торенте</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4678,8 +4713,9 @@ msgstr "Под-под-збирке (представљене као директ
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Preostale DuXiu datoteke od volontera <q>woz9ts</q>, koje nisu bile u vlasničkom PDG formatu DuXiu (još uvek treba da se konvertuju u PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Разне књиге од волонтера „yjbxcla“."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Торенти од Аниног Архива"
@@ -6643,4 +6679,3 @@ msgstr "Следећа"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Ако си изгубио/ла свој кључ, <a {a_contact}>контактирај нас</a> и пружи што више информација можеш."
-

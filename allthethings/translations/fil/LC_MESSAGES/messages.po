@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
+"|| n % 10 == 6 || n % 10 == 9);\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Di wastong kahilingan. Bisitahin ang {websites}."
 
@@ -70,17 +87,21 @@ msgstr "naghihintay ng kumpirmasyon mula kay Anna"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "hindi wasto"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "I-delete ang account"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Para i-delete ang account mo, kumpirmahin sa pamamagitan ng paglalagay ng iyong secret key dito:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Permanenteng i-delete ang account"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Na-delete na ang account"
 
 msgid "page.donate.title"
 msgstr "Mag-donate"
@@ -984,8 +1005,9 @@ msgstr "✅ Ikaw ay naka-log out na. I-reload ang pahina upang muling mag-log in
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ May nagkaproblema. Pakireload ang pahina at subukan muli."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Ilipat ang lahat ng membership sa ibang account"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Matagumpay ang pagpaparehistro! Ang iyong lihim na susi ay: <span {span_key}>{key}</span>"
@@ -1056,23 +1078,29 @@ msgstr "Walang laman ang listahan."
 msgid "page.list.new_item"
 msgstr "Magdagdag o mag-alis sa listahang ito sa pamamagitan ng paghahanap ng file at pagbubukas ng tab na “Mga Listahan”."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Ilipat ang lahat ng membership mula sa isang account patungo sa isa pa. Lahat ng membership ay ililipat. Kung may mga membership na ang bagong account, lahat ng membership ay tatakbo nang sabay-sabay (pagsasamahin ang mga pang-araw-araw na download)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Para maiwasan ang panloloko, magsisimula lang ang mga nailipat na membership makalipas ang 2 araw, na ibabawas sa bawat membership, at hindi na mare-refund."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Ilagay ang secret key ng account na paglilipatan mo ng mga membership (na kasalukuyang may mga membership):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Ilagay ang secret key ng account na paglalagyan mo ng mga membership (na makakatanggap ng mga membership):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Ilipat ang lahat ng membership"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Nailipat na ang mga membership"
 
 msgid "page.profile.title"
 msgstr "Profile"
@@ -4462,8 +4490,9 @@ msgstr "maghanap"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Mula sa <a {a_href}>aaaaarg.fail</a>. Mukhang medyo kumpleto. Mula sa aming boluntaryong <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Pag-scrape ng <a {a_academia}>Academia.edu</a>. Inihiwalay sa sarili nitong <a {a_torrents}>pahina ng torrents</a> dahil sa laki nito."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Mula sa isang <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. May medyo mataas na overlap sa mga umiiral na koleksiyon ng mga papel, ngunit napakakaunti ng tugmang MD5, kaya nagpasya kaming panatilihin ito nang buo."
@@ -4551,8 +4580,9 @@ msgstr "Scrape ng <a {a_href}>docer.pl</a>, isang Polish na website ng pagbabaha
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Mga DuXiu epub, direkta mula sa DuXiu, tinipon ng boluntaryong <q>w</q>. Mga kamakailang aklat ng DuXiu lamang ang direktang available sa pamamagitan ng ebooks, kaya karamihan sa mga ito ay malamang na bago."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Kasama sa <a {a_duxiu_torrents}>pahina ng Duxiu torrents</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Natitirang mga file ng DuXiu mula sa boluntaryong <q>m</q>, na wala sa pagmamay-aring PDG format ng DuXiu (ang pangunahing <a {a_href}>dataset ng DuXiu</a>). Tinipon mula sa maraming orihinal na pinagmulan, sa kasamaang-palad nang hindi napapanatili ang mga pinagmulan sa filepath."
@@ -4596,20 +4626,23 @@ msgstr "Munting koleksiyon ng mga <q>multipart</q> na file mula sa Internet Arch
 msgid "page.datasets.upload.source.imslp"
 msgstr "Mga file ng International Music Score Library Project (IMSLP) mula sa boluntaryong <q>ya</q>. Karamihan sa mga ito ay public domain, ngunit masalimuot ang mga batas ukol dito sa iba’t ibang panig ng mundo, at ang koleksiyong ito <a {imslpforums}>ay karaniwang hindi puwedeng i-mirror nang maramihan</a>. <strong>2025-10:</strong> natuklasan naming dahil sa isang error sa pag-scrape, mahigit 100k file ang nawawala. Sinisikap naming maitama ito."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Pag-scrape mula sa isang bukas na S3 bucket para sa iPublishCentral application. Tandaan na may typo sa “upload_files_ipublishcenteral” AAC IDs. Na-archive ang datos na hindi aklat sa ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Koleksiyong na-scrape mula sa isang Japanese Manga publisher ng boluntaryong <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Iba’t ibang aklat mula sa boluntaryong “jnkrjdw”."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Piniling mga arkibong panghukuman ng Longquan</a>, ibinigay ng boluntaryong <q>c</q>. May ilang metadata na available sa <a {a_meta}>index for Longquan archives.xls</a>, at higit pang impormasyon sa <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Iba’t ibang koleksiyon ng magasin na kinuha mula sa Arkibo ni Anna. Inihiwalay sa sarili nitong <a {a_torrents}>pahina ng torrents</a> dahil sa laki nito."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape ng <a {a_href}>magzdb.org</a>, isang kaalyado ng Library Genesis (naka-link ito sa homepage ng libgen.rs) ngunit ayaw nilang ibigay nang direkta ang kanilang mga file. Nakuha ng boluntaryong <q>p</q> noong huling bahagi ng 2023."
@@ -4635,8 +4668,9 @@ msgstr "Mga ebook mula sa AvaxHome, isang Ruso na website para sa pagbabahagi ng
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arkibo ng mga pahayagan at magasin. Katumbas nito ang <q>newsarch_magz</q> metadata sa <a {a1}><q>Iba pang metadata scrapes</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Mga Nexus/STC file (na-deduplicate laban sa scihub). Inihiwalay sa sarili nitong <a {a_torrents}>pahina ng torrents</a> dahil sa laki nito."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Pag-scrape ng <a {a1}>Philosophy Documentation Center</a>."
@@ -4661,8 +4695,9 @@ msgstr "Mga aklat sa Turkish. Naglalaman ang pamagat ng PDF ng ABNT ng aklat. Ip
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Pag-scrape mula sa isang shadow library <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, ni boluntaryong “woz9ts”. Mukhang nagmula ito sa mga opisyal na site na ito <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Pinagsama namin ang metadata mula sa <a {a_href4}>台湾特藏预览.zip</a> at <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Kinonvert namin ang mga file sa PDF</a> ngunit pinanatili rin ang <a {a_href7}>orihinal na mga .zip file</a> (dahil may ilan na hindi naikonvert nang maayos). Tumutugma ito sa metadata na <q>twlibrary</q> sa <a {a1}><q>Iba pang mga pag-scrape ng metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Pag-scrape ng <a {a_wiki}>Wikimedia Commons Library back up project</a>. Karamihan ay public domain, pero sapat na malawak at delikado kaya inakala naming nararapat itong mapreserba pa lalo. Inihiwalay sa sarili nitong <a {a_torrents}>pahina ng torrents</a> dahil sa laki nito."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4675,8 +4710,9 @@ msgstr "Mga sub-sub-koleksiyon (kinakatawan bilang mga direktoryo) mula sa bolun
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Natitirang mga file ng DuXiu mula sa boluntaryong <q>woz9ts</q>, na wala sa pagmamay-aring PDG format ng DuXiu (kailangan pang i-convert sa PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Iba’t ibang aklat mula sa boluntaryong “yjbxcla”."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Mga torrent ng Arkibo ni Anna"
@@ -6237,4 +6273,3 @@ msgstr "Susunod"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Kung nawala mo ang iyong susi, mangyaring <a {a_contact}>makipag-ugnayan sa amin</a> at magbigay ng pinakamaraming impormasyong maaari."
-

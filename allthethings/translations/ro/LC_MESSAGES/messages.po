@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Cerere invalidă. Vizitează {websites}."
 
@@ -70,17 +87,21 @@ msgstr "în așteptarea confirmării de la Anna"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "invalid"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Șterge contul"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Pentru a vă șterge contul, confirmați introducând aici cheia secretă:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Șterge definitiv contul"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Contul a fost șters"
 
 msgid "page.donate.title"
 msgstr "Donează"
@@ -987,8 +1008,9 @@ msgstr "✅ Acum sunteți deconectat(ă). Reîncărcați pagina pentru a vă aut
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Ceva nu a funcționat. Vă rugăm să reîncărcați pagina și să încercați din nou."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Mutați toate abonamentele către un alt cont"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Înregistrare reușită! Cheia dvs. secretă este: <span {span_key}>{key}</span>"
@@ -1059,23 +1081,29 @@ msgstr "Lista este goală."
 msgid "page.list.new_item"
 msgstr "Adăugați sau eliminați din această listă găsind un fișier și deschizând fila „Liste”."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Mutați toate abonamentele de la un cont la altul. Toate abonamentele vor fi mutate. Dacă noul cont are deja abonamente, toate abonamentele vor rula în paralel (descărcările zilnice se vor însuma)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Pentru a preveni frauda, abonamentele mutate vor începe abia după 2 zile, care vor fi scăzute din fiecare abonament și nu sunt rambursabile."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Introduceți cheia secretă a contului din care mutați abonamentele (cel care are în prezent abonamentele):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Introduceți cheia secretă a contului către care mutați abonamentele (cel care va primi abonamentele):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Mutați toate abonamentele"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Abonamentele au fost mutate"
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -4466,8 +4494,9 @@ msgstr "căutare"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "De la <a {a_href}>aaaaarg.fail</a>. Pare a fi destul de complet. De la voluntarul nostru <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Scraping de pe <a {a_academia}>Academia.edu</a>. Separat într-o <a {a_torrents}>pagină de torrente</a> proprie din cauza dimensiunii."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "De la un torrent <a {a_href}><q>ACM Digital Library 2020</q></a>. Are o suprapunere destul de mare cu colecțiile existente de articole, dar foarte puține potriviri MD5, așa că am decis să îl păstrăm integral."
@@ -4555,8 +4584,9 @@ msgstr "Copiere a <a {a_href}>docer.pl</a>, un site polonez de partajare a fiși
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubs, direct de la DuXiu, colectate de voluntarul <q>w</q>. Doar cărțile DuXiu recente sunt disponibile direct prin ebooks, așa că majoritatea acestora trebuie să fie recente."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Inclus în <a {a_duxiu_torrents}>pagina de torrente Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Fișierele DuXiu rămase de la voluntarul <q>m</q>, care nu erau în formatul PDG proprietar DuXiu (setul principal de date <a {a_href}>DuXiu</a>). Colectate din multe surse originale, din păcate fără păstrarea acelor surse în calea fișierului."
@@ -4600,20 +4630,23 @@ msgstr "Mică colecție de fișiere <q>multipart</q> de la Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Fișierele International Music Score Library Project (IMSLP) ale voluntarului <q>ya</q>. Majoritatea sunt domeniu public, dar legislația acestui fapt este complicată, și colecția <a {imslpforums}>nu poate fi oglindită în volume mari</a>. În <strong>2025-10:</strong> am descoperit că din cauza unei erori de scraping peste 100k fișiere lipsesc. Investigăm să corectăm această problemă."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Scraping dintr-un bucket S3 deschis pentru aplicația iPublishCentral. Rețineți că există o greșeală de tipar în ID-urile AAC „upload_files_ipublishcenteral”. Datele non-carte au fost arhivate în ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Colecție extrasă de la o publicație japoneză de Manga de către voluntarul <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Diverse cărți de la voluntarul „jnkrjdw”."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arhive judiciare selectate din Longquan</a>, furnizate de voluntarul <q>c</q>. Niște metadata sunt disponibile în <a {a_meta}>indexul pentru arhivele Longquan.xls</a>, și mai multe informaţii în <a {a_info}>instrucţiuni.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Diverse colecții de reviste obținute de Arhiva Annei. Separate într-o <a {a_torrents}>pagină de torrente</a> proprie din cauza dimensiunii."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Copiere a <a {a_href}>magzdb.org</a>, un aliat al Library Genesis (este menționat pe pagina principală libgen.rs), dar care nu a dorit să furnizeze fișierele direct. Obținut de voluntarul <q>p</q> la finalul anului 2023."
@@ -4639,8 +4672,9 @@ msgstr "Ebook-uri de pe AvaxHome, un site rusesc de partajare de fișiere."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arhivă de ziare și reviste. Corespunde metadata <q>newsarch_magz</q> în <a {a1}><q>Alte scraping-uri de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Fișiere Nexus/STC (deduplicate față de scihub). Separate într-o <a {a_torrents}>pagină de torrente</a> proprie din cauza dimensiunii."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scraping de la <a {a1}>Philosophy Documentation Center</a>."
@@ -4665,8 +4699,9 @@ msgstr "Cărți turcești. Titlul PDF-ului conține ABNT-ul cărții. Voluntarul
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Extracție dintr-o Bibliotecă fantomă <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, realizată de voluntarul „woz9ts”. Pare să provină de pe aceste site-uri oficiale <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Am combinat metadata din <a {a_href4}>台湾特藏预览.zip</a> și <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Am <a {a_href6}>convertit fișierele în PDF-uri</a>, dar am păstrat și <a {a_href7}>fișierele .zip originale</a> (deoarece unele nu s-au convertit corect). Corespunde metadata <q>twlibrary</q> din <a {a1}><q>Alte extrageri de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Scraping de pe <a {a_wiki}>proiectul de backup Wikimedia Commons Library</a>. În mare parte în domeniul public, dar suficient de extins și precar încât am considerat că merită o conservare suplimentară. Separat într-o <a {a_torrents}>pagină de torrente</a> proprie din cauza dimensiunii."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4679,8 +4714,9 @@ msgstr "Sub-sub-colecții (reprezentate ca directoare) de la voluntarul <q>woz9t
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Restul fișierelor DuXiu de la voluntarul <q>woz9ts</q>, care nu erau în formatul PDG, proprietar DuXiu (rămânând să fie convertit în PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Diverse cărți de la voluntarul „yjbxcla”."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torente de la Arhiva Annei"
@@ -6661,4 +6697,3 @@ msgstr "Următorul"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Dacă v-ați pierdut cheia, vă rugăm să <a {a_contact}>ne contactați</a> și să furnizați cât mai multe informații posibil."
-

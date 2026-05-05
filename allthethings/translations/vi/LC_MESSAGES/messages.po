@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Yêu cầu không hợp lệ. Truy cập {websites}."
 
@@ -70,17 +86,21 @@ msgstr "đang đợi Anna xác nhận"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "không hợp lệ"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Xóa tài khoản"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Để xóa tài khoản của bạn, hãy xác nhận bằng cách nhập Mật khẩu bí mật của bạn tại đây:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Xóa tài khoản vĩnh viễn"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Tài khoản đã được xóa"
 
 msgid "page.donate.title"
 msgstr "Quyên góp"
@@ -988,8 +1008,9 @@ msgstr "✅ Bạn đã đăng xuất. Tải lại trang để đăng nhập lạ
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Đã xảy ra lỗi. Hãy tải lại trang và thử lại."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Chuyển toàn bộ gói hội viên sang tài khoản khác"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Đăng ký thành công! Khóa bí mật của bạn là: <span {span_key}>{key}</span>"
@@ -1060,23 +1081,29 @@ msgstr "Danh sách trống."
 msgid "page.list.new_item"
 msgstr "Thêm hoặc xóa khỏi danh sách này bằng cách tìm tệp và mở tab “Danh sách”."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Chuyển toàn bộ gói hội viên từ một tài khoản sang tài khoản khác. Tất cả gói hội viên sẽ được chuyển. Nếu tài khoản mới đã có gói hội viên, thì tất cả gói hội viên sẽ chạy song song (lượt tải xuống hằng ngày sẽ được cộng dồn)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Để ngăn chặn gian lận, các gói hội viên được chuyển sẽ chỉ bắt đầu sau 2 ngày; khoảng thời gian này sẽ được trừ vào mỗi gói hội viên và không được hoàn tiền."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Nhập Mật khẩu bí mật của tài khoản mà bạn đang chuyển gói hội viên đi (tài khoản hiện đang có các gói hội viên):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Nhập Mật khẩu bí mật của tài khoản mà bạn đang chuyển gói hội viên đến (tài khoản sẽ nhận các gói hội viên):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Chuyển toàn bộ gói hội viên"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Các gói hội viên đã được chuyển"
 
 msgid "page.profile.title"
 msgstr "Hồ sơ"
@@ -4461,8 +4488,9 @@ msgstr "tìm kiếm"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Từ <a {a_href}>aaaaarg.fail</a>. Có vẻ khá đầy đủ. Từ tình nguyện viên <q>cgiym</q> của chúng tôi."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Bản thu thập của <a {a_academia}>Academia.edu</a>. Được tách ra thành <a {a_torrents}>trang torrent</a> riêng do kích thước lớn."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Từ một <a {a_href}><q>ACM Digital Library 2020</q></a> torrent. Có sự trùng lặp khá cao với các bộ sưu tập bài báo hiện có, nhưng rất ít trùng khớp MD5, vì vậy chúng tôi quyết định giữ nguyên hoàn toàn."
@@ -4550,8 +4578,9 @@ msgstr "Bản cào dữ liệu từ <a {a_href}>docer.pl</a>, một website chia
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub, trực tiếp từ DuXiu, do tình nguyện viên <q>w</q> thu thập. Chỉ các sách DuXiu gần đây mới có sẵn trực tiếp qua ebooks, vì vậy phần lớn trong số này hẳn là sách gần đây."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Được bao gồm trong <a {a_duxiu_torrents}>trang torrent Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Các tệp DuXiu còn lại từ tình nguyện viên <q>m</q>, không ở định dạng PDG độc quyền của DuXiu (Datasets <a {a_href}>DuXiu</a> chính). Được thu thập từ nhiều nguồn gốc khác nhau, tiếc là không giữ lại các nguồn đó trong đường dẫn tệp."
@@ -4595,20 +4624,23 @@ msgstr "Bộ sưu tập nhỏ các tệp <q>multipart</q> từ Internet Archive.
 msgid "page.datasets.upload.source.imslp"
 msgstr "Các tệp của Dự án Thư viện Bản nhạc Quốc tế (IMSLP) do tình nguyện viên <q>ya</q> thực hiện. Phần lớn thuộc phạm vi công cộng, nhưng luật liên quan đến vấn đề này khá phức tạp trên toàn thế giới, và bộ sưu tập này <a {imslpforums}>thường không thể được mirror hàng loạt</a>. <strong>2025-10:</strong> chúng tôi phát hiện rằng do lỗi thu thập dữ liệu, hơn 100 nghìn tệp đã bị thiếu. Chúng tôi đang tìm cách khắc phục điều này."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Bản thu thập từ một bucket S3 mở cho ứng dụng iPublishCentral. Lưu ý rằng có một lỗi chính tả trong AAC ID “upload_files_ipublishcenteral”. Dữ liệu không phải sách đã được lưu trữ trong ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Bộ sưu tập được trích xuất từ một nhà xuất bản Manga Nhật Bản bởi tình nguyện viên <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Nhiều sách khác nhau từ tình nguyện viên “jnkrjdw”."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Kho lưu trữ tư pháp đã chọn của Longquan</a>, được cung cấp bởi tình nguyện viên <q>c</q>. Một số metadata có sẵn trong <a {a_meta}>chỉ mục cho kho lưu trữ Longquan.xls</a>, và thêm thông tin trong <a {a_info}>hướng dẫn.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Nhiều bộ sưu tập tạp chí khác nhau do Kho Lưu trữ của Anna cung cấp. Được tách ra thành <a {a_torrents}>trang torrent</a> riêng do kích thước lớn."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Bản trích xuất từ <a {a_href}>magzdb.org</a>, một đồng minh của Library Genesis (được liên kết trên trang chủ libgen.rs) nhưng họ không muốn cung cấp tệp trực tiếp. Được tình nguyện viên <q>p</q> thu thập vào cuối năm 2023."
@@ -4634,8 +4666,9 @@ msgstr "Sách điện tử từ AvaxHome, một website chia sẻ tệp của Ng
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Kho lưu trữ báo và tạp chí. Tương ứng với metadata <q>newsarch_magz</q> trong <a {a1}><q>Các bản thu thập metadata khác</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Các tệp Nexus/STC (đã khử trùng lặp so với scihub). Được tách ra thành <a {a_torrents}>trang torrent</a> riêng do kích thước lớn."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Thu thập dữ liệu của <a {a1}>Philosophy Documentation Center</a>."
@@ -4660,8 +4693,9 @@ msgstr "Sách tiếng Thổ Nhĩ Kỳ. Tiêu đề PDF chứa ABNT của cuốn 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Bản thu thập từ một thư viện bóng tối <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, do tình nguyện viên “woz9ts” thực hiện. Có vẻ như dữ liệu này xuất phát từ các trang chính thức sau <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Chúng tôi đã kết hợp metadata từ <a {a_href4}>台湾特藏预览.zip</a> và <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Chúng tôi đã <a {a_href6}>chuyển đổi tệp sang PDF</a> nhưng cũng giữ lại <a {a_href7}>các tệp .zip gốc</a> (vì một số tệp không chuyển đổi đúng). Tương ứng với metadata <q>twlibrary</q> trong <a {a1}><q>Các bản thu thập metadata khác</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Bản thu thập của <a {a_wiki}>dự án sao lưu Wikimedia Commons Library</a>. Phần lớn là phạm vi công cộng, nhưng đủ đồ sộ và mong manh nên chúng tôi cho rằng cần được bảo tồn thêm. Được tách ra thành <a {a_torrents}>trang torrent</a> riêng do kích thước lớn."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4674,8 +4708,9 @@ msgstr "Các tiểu-tiểu-bộ sưu tập (được thể hiện dưới dạng
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Các tệp DuXiu còn lại từ tình nguyện viên <q>woz9ts</q>, vốn không ở định dạng PDG độc quyền của DuXiu (vẫn cần được chuyển đổi sang PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Nhiều sách khác nhau từ tình nguyện viên “yjbxcla”."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents bởi Lưu Trữ của Anna"
@@ -6556,4 +6591,3 @@ msgstr "Tiếp theo"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Nếu bạn mất mã, vui lòng <a {a_contact}>liên hệ với chúng tôi</a> và cung cấp càng nhiều thông tin càng tốt."
-

@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Neplatný požadavek. Navštivte {websites}."
 
@@ -70,17 +86,21 @@ msgstr "čekání na potvrzení Annou"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "neplatný"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Smazat účet"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Chcete-li smazat svůj účet, potvrďte to zadáním svého tajného klíče zde:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Trvale smazat účet"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Účet byl smazán"
 
 msgid "page.donate.title"
 msgstr "Přispět"
@@ -986,8 +1006,9 @@ msgstr "✅ Nyní jste odhlášeni. Pro další přihlášení znovu načtěte s
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Něco se pokazilo. Prosím, obnovte stránku a zkuste to ještě jednou."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Přesunout všechna členství na jiný účet"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrace byla úspěšná! Váš tajný klíč je: <span {span_key}>{key}</span>"
@@ -1058,23 +1079,29 @@ msgstr "Seznam je prázdný."
 msgid "page.list.new_item"
 msgstr "Přidat/odebrat soubor z tohoto seznamu je možné v záložce \"Seznamy\" u daného souboru."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Přesuňte všechna členství z jednoho účtu na druhý. Všechna členství budou přesunuta. Pokud už nový účet členství má, budou všechna členství probíhat souběžně (denní stahování se sečte)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Abychom předešli podvodům, přesunutá členství začnou až po 2 dnech, které se odečtou od každého členství a nebudou vráceny."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Zadejte tajný klíč účtu, ze kterého členství přesouváte (na kterém jsou nyní členství):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Zadejte tajný klíč účtu, na který členství přesouváte (který členství obdrží):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Přesunout všechna členství"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Členství byla přesunuta"
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -4466,8 +4493,9 @@ msgstr "hledat"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Z <a {a_href}>aaaaarg.fail</a>. Zdá se být poměrně kompletní. Od našeho dobrovolníka <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Scrape z <a {a_academia}>Academia.edu</a>. Kvůli velikosti vyčleněno na vlastní <a {a_torrents}>stránku torrentů</a>."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Z torrentu <a {a_href}><q>ACM Digital Library 2020</q></a>. Má poměrně velký překryv se stávajícími sbírkami článků, ale velmi málo shod MD5, takže jsme se rozhodli ji ponechat celou."
@@ -4555,8 +4583,9 @@ msgstr "Scrape webu <a {a_href}>docer.pl</a>, polského webu pro sdílení soubo
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub, přímo z DuXiu, shromážděné dobrovolníkem <q>w</q>. Přímo přes e-knihy jsou dostupné jen nedávné knihy DuXiu, takže většina z nich musí být novější."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Zahrnuto na <a {a_duxiu_torrents}>stránce torrentů Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Zbývající soubory DuXiu od dobrovolníka <q>m</q>, které nebyly ve proprietárním formátu DuXiu PDG (hlavní <a {a_href}>dataset DuXiu</a>). Shromážděno z mnoha původních zdrojů, bohužel bez zachování těchto zdrojů v cestě k souboru."
@@ -4600,20 +4629,23 @@ msgstr "Malá sbírka <q>vícedílných</q> souborů z Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Soubory z International Music Score Library Project (IMSLP) od dobrovolníka <q>ya</q>. Většina je ve veřejné doméně, ale právní úprava je po světě složitá a tuto sbírku <a {imslpforums}>obvykle nelze hromadně zrcadlit</a>. <strong>2025-10:</strong> zjistili jsme, že kvůli chybě při scrapování chybí přes 100 tisíc souborů. Snažíme se to napravit."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Scrape z otevřeného S3 bucketu pro aplikaci iPublishCentral. Všimněte si, že v AAC ID je překlep v „upload_files_ipublishcenteral“. Data mimo knihy byla archivována v ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Sbírka stažená z japonského vydavatelství mangy dobrovolníkem <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Různé knihy od dobrovolníka „jnkrjdw“."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Vybrané soudní archivy Longquanu</a>, poskytnuté dobrovolníkem <q>c</q>. Některá metadata jsou k dispozici v <a {a_meta}>index for Longquan archives.xls</a> a další informace v <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Různé sbírky časopisů získané Anniným archivem. Kvůli velikosti vyčleněno na vlastní <a {a_torrents}>stránku torrentů</a>."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape webu <a {a_href}>magzdb.org</a>, spojence Library Genesis (je odkazován na domovské stránce libgen.rs), který však nechtěl své soubory poskytnout přímo. Získáno dobrovolníkem <q>p</q> koncem roku 2023."
@@ -4639,8 +4671,9 @@ msgstr "E-knihy z AvaxHome, ruského webu pro sdílení souborů."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archiv novin a časopisů. Odpovídá metadatům <q>newsarch_magz</q> v <a {a1}><q>Other metadata scrapes</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Soubory Nexus/STC (deduplikováno vůči scihub). Kvůli velikosti vyčleněno na vlastní <a {a_torrents}>stránku torrentů</a>."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape z <a {a1}>Philosophy Documentation Center</a>."
@@ -4665,8 +4698,9 @@ msgstr "Turecké knihy. Název PDF obsahuje ABNT knihy. Dobrovolník <q>iar</q> 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Seškrab ze Stínové knihovny <a {a_href1}>„台湾图书馆馆藏书籍（2T）“</a>, od dobrovolníka „woz9ts“. Vypadá to, že pochází z těchto oficiálních stránek <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Zkombinovali jsme metadata z <a {a_href4}>台湾特藏预览.zip</a> a <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Převedli jsme soubory do PDF</a>, ale ponechali jsme také <a {a_href7}>původní soubory .zip</a> (protože některé se nepodařilo správně převést). Odpovídá metadatům <q>twlibrary</q> v <a {a1}><q>Další seškraby metadat</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Scrape z <a {a_wiki}>projektu Wikimedia Commons Library back up</a>. Z velké části public domain, ale natolik rozsáhlé a zároveň křehké, že jsme usoudili, že si zaslouží dodatečné uchování. Kvůli velikosti vyčleněno na vlastní <a {a_torrents}>stránku torrentů</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4679,8 +4713,9 @@ msgstr "Sub‑sub‑kolekce (reprezentované jako adresáře) od dobrovolníka <
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Zbývající soubory DuXiu od dobrovolníka <q>woz9ts</q>, které nebyly ve vlastním formátu DuXiu PDG (teprve budou převedeny do PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Různé knihy od dobrovolníka „yjbxcla“."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrenty od Annina archivu"
@@ -6545,4 +6580,3 @@ msgstr "Další"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Pokud jste ztratili svůj klíč, <a {a_contact}>kontaktujte nás</a> a poskytněte nám co nejvíce informací."
-

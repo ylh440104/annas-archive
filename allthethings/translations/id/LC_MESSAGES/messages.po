@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Permintaan tidak ditemukan. Kunjungi halamam {websites}."
 
@@ -70,17 +86,21 @@ msgstr "Menunggu Anna untuk mengkonfirmasi"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "tidak sesuai"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Hapus akun"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Untuk menghapus akun Anda, konfirmasikan dengan memasukkan kunci rahasia Anda di sini:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Hapus akun secara permanen"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Akun telah dihapus"
 
 msgid "page.donate.title"
 msgstr "Donasi"
@@ -986,8 +1006,9 @@ msgstr "✅ Anda kini sudah keluar. Muat ulang halaman untuk masuk kembali."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Terjadi kesalahan. Mohon muat ulang halaman dan coba lagi."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Pindahkan semua keanggotaan ke akun lain"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registrasi berhasil! Kunci rahasia Anda adalah: <span {span_key}>{key}</span>"
@@ -1058,23 +1079,29 @@ msgstr "Daftar kosong."
 msgid "page.list.new_item"
 msgstr "Tambahkan atau hapus dari daftar ini dengan menemukan berkas dan membuka tab \"Daftar\"."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Pindahkan semua keanggotaan dari satu akun ke akun lain. Semua keanggotaan akan dipindahkan. Jika akun baru sudah memiliki keanggotaan, semua keanggotaan akan berjalan bersamaan (unduhan harian akan dijumlahkan)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Untuk mencegah penipuan, keanggotaan yang dipindahkan akan mulai aktif setelah 2 hari, yang akan dikurangkan dari setiap keanggotaan, dan tidak dapat dikembalikan."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Masukkan kunci rahasia akun asal tempat Anda memindahkan keanggotaan (yang saat ini memiliki keanggotaan tersebut):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Masukkan kunci rahasia akun tujuan tempat Anda memindahkan keanggotaan (yang akan menerima keanggotaan tersebut):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Pindahkan semua keanggotaan"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Keanggotaan telah dipindahkan"
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -4460,8 +4487,9 @@ msgstr "cari"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Dari <a {a_href}>aaaaarg.fail</a>. Tampaknya cukup lengkap. Dari relawan kami <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Scrape dari <a {a_academia}>Academia.edu</a>. Dipisahkan ke <a {a_torrents}>halaman torrent</a>-nya sendiri karena ukurannya."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Dari torrent <a {a_href}><q>ACM Digital Library 2020</q></a>. Memiliki tumpang tindih yang cukup tinggi dengan koleksi makalah yang sudah ada, tetapi sangat sedikit kecocokan MD5, jadi kami memutuskan untuk menyimpannya sepenuhnya."
@@ -4549,8 +4577,9 @@ msgstr "Hasil scraping dari <a {a_href}>docer.pl</a>, situs berbagi berkas asal 
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epub DuXiu, langsung dari DuXiu, dikumpulkan oleh relawan <q>w</q>. Hanya buku DuXiu terbaru yang tersedia langsung melalui ebook, jadi sebagian besar ini pasti masih baru."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Termasuk dalam <a {a_duxiu_torrents}>halaman torrent Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Sisa berkas DuXiu dari relawan <q>m</q>, yang tidak berada dalam format PDG milik DuXiu (dataset utama <a {a_href}>DuXiu</a>). Dikumpulkan dari banyak sumber asli, sayangnya tanpa mempertahankan sumber-sumber tersebut di filepath."
@@ -4594,20 +4623,23 @@ msgstr "Koleksi kecil berkas <q>multipart</q> dari Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "Berkas International Music Score Library Project (IMSLP) oleh relawan <q>ya</q>. Ini sebagian besar domain publik, tetapi hukum terkait hal itu rumit di berbagai negara, dan koleksi tersebut <a {imslpforums}>biasanya tidak dapat dimirror secara massal</a>. <strong>2025-10:</strong> kami menemukan bahwa akibat kesalahan scraping, lebih dari 100 ribu berkas hilang. Kami sedang berupaya memperbaiki hal ini."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Scrape dari bucket S3 terbuka untuk aplikasi iPublishCentral. Perhatikan bahwa ada salah ketik pada ID AAC “upload_files_ipublishcenteral”. Data non-buku telah diarsipkan dalam ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Koleksi yang di-scrape dari penerbit Manga Jepang oleh relawan <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Berbagai buku dari relawan “jnkrjdw”."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Arsip peradilan terpilih dari Longquan</a>, disediakan oleh relawan <q>c</q>. Sebagian metadata tersedia di <a {a_meta}>index for Longquan archives.xls</a>, dan informasi lebih lanjut di <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Berbagai koleksi majalah yang bersumber dari Arsip Anna. Dipisahkan ke <a {a_torrents}>halaman torrent</a>-nya sendiri karena ukurannya."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scrape dari <a {a_href}>magzdb.org</a>, sekutu Library Genesis (ditautkan di beranda libgen.rs) namun tidak ingin menyediakan berkas mereka secara langsung. Diperoleh oleh relawan <q>p</q> pada akhir 2023."
@@ -4633,8 +4665,9 @@ msgstr "Ebook dari AvaxHome, situs berbagi berkas Rusia."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Arsip surat kabar dan majalah. Sesuai dengan metadata <q>newsarch_magz</q> di <a {a1}><q>Scrape metadata lainnya</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Berkas Nexus/STC (dideduplikasi terhadap scihub). Dipisahkan ke <a {a_torrents}>halaman torrent</a>-nya sendiri karena ukurannya."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Scrape dari <a {a1}>Philosophy Documentation Center</a>."
@@ -4659,8 +4692,9 @@ msgstr "Buku-buku Turki. Judul PDF berisi ABNT buku tersebut. Relawan <q>iar</q>
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Hasil scrape dari Shadow library <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>, oleh relawan “woz9ts”. Tampaknya sumbernya berasal dari situs resmi berikut <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Kami menggabungkan metadata dari <a {a_href4}>台湾特藏预览.zip</a> dan <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Kami <a {a_href6}>mengonversi berkas ke PDF</a> namun juga tetap menyimpan <a {a_href7}>berkas .zip asli</a> (karena sebagian tidak terkonversi dengan benar). Sesuai dengan metadata <q>twlibrary</q> dalam <a {a1}><q>Scrape metadata lainnya</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Scrape dari proyek pencadangan <a {a_wiki}>Wikimedia Commons Library</a>. Sebagian besar domain publik, tetapi cukup luas dan rentan sehingga kami menilai perlu pelestarian tambahan. Dipisahkan ke <a {a_torrents}>halaman torrent</a>-nya sendiri karena ukurannya."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4673,8 +4707,9 @@ msgstr "Sub-sub-koleksi (direpresentasikan sebagai direktori) dari relawan <q>wo
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Sisa berkas DuXiu dari relawan <q>woz9ts</q>, yang tidak berada dalam format PDG proprietari DuXiu (masih akan dikonversi ke PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Berbagai buku dari relawan “yjbxcla”."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrent oleh Arsip Anna"
@@ -6657,4 +6692,3 @@ msgstr "Berikutnya"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Bila anda kehilangan kode rahasia, mohon <a {a_contact}>hubungi kami</a> dan berikan keterangan informasi selengkap-lengkapnya."
-

@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "無効なリクエストです。訪問 [{websites}]."
 
@@ -70,17 +86,21 @@ msgstr "アンナの承認待ち"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "無効"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "アカウントを削除"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "アカウントを削除するには、ここにシークレットキーを入力して確認してください："
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "アカウントを完全に削除"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "アカウントは削除されました"
 
 msgid "page.donate.title"
 msgstr "寄付"
@@ -988,8 +1008,9 @@ msgstr "✅ログアウトされています。ページを再読み込みして
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌エラーが発生しました。ページを再読込みしてもう一度試してみてください。"
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "すべてのメンバーシップを別のアカウントに移行"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "登録が完了しました！あなたの秘密鍵は<span {span_key}>{key}</span>です"
@@ -1060,23 +1081,29 @@ msgstr "リストが空です。"
 msgid "page.list.new_item"
 msgstr "ファイルを探して「リスト」タブを開くことでこのリストに追加、削除できます。"
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "すべてのメンバーシップをあるアカウントから別のアカウントへ移行します。すべてのメンバーシップが移行されます。新しいアカウントにすでにメンバーシップがある場合、すべてのメンバーシップは並行して有効になります（1日あたりのダウンロード数は合算されます）。"
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "不正防止のため、移行されたメンバーシップは2日後に開始されます。この2日分は各メンバーシップから差し引かれ、返金はできません。"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "メンバーシップを移行元のアカウント（現在メンバーシップがあるアカウント）のシークレットキーを入力してください："
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "メンバーシップを移行先のアカウント（メンバーシップを受け取るアカウント）のシークレットキーを入力してください："
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "すべてのメンバーシップを移行"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "メンバーシップは移行されました"
 
 msgid "page.profile.title"
 msgstr "プロフィール"
@@ -4463,8 +4490,9 @@ msgstr "検索"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a>より。かなり網羅的であるように見えます。ボランティア<q>cgiym</q>より。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "<a {a_academia}>Academia.edu</a>のスクレイプ。サイズが大きいため、独自の<a {a_torrents}>トレントページ</a>として分離しました。"
 
 msgid "page.datasets.upload.source.acm"
 msgstr "<a {a_href}><q>ACM Digital Library 2020</q></a>のtorrentより。既存の論文コレクションと重複がかなりありますが、MD5の一致は非常に少ないため、完全な形で保持することにしました。"
@@ -4552,8 +4580,9 @@ msgstr "<a {a_href}>docer.pl</a>のスクレイプ。書籍やその他の文書
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiuのepub。ボランティア<q>w</q>により、DuXiuから直接収集されました。DuXiuの書籍は最近のものしか電子書籍経由で直接入手できないため、これらの多くは最近のもののはずです。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "<a {a_duxiu_torrents}>Duxiuトレントページ</a>に含まれています。"
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "ボランティア<q>m</q>より、DuXiu独自のPDG形式ではない残りのDuXiuファイル（メインの<a {a_href}>DuXiuデータセット</a>）。多数の元ソースから収集されましたが、残念ながらそのソース情報はfilepathに保持されていません。"
@@ -4597,20 +4626,23 @@ msgstr "Internet Archive 由来の <q>multipart</q> ファイルの小規模コ�
 msgid "page.datasets.upload.source.imslp"
 msgstr "ボランティア <q>ya</q> による International Music Score Library Project（IMSLP）ファイル。多くはパブリックドメインですが、それに関する法制度は国や地域によって複雑であり、このコレクションは通常<a {imslpforums}>一括でのミラー化ができません</a>。<strong>2025-10:</strong> スクレイピングの誤りにより、10万件超のファイルが欠落していることが判明しました。修正を進めています。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "iPublishCentralアプリケーション向けの公開S3バケットからのスクレイプ。“upload_files_ipublishcenteral”のAAC IDには誤字がある点に注意してください。書籍以外のデータはipublishcenteral-non-books-2026-04-03.tar.zstにアーカイブされています。"
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "ボランティア<q>t</q>により、日本の漫画出版社からスクレイプされたコレクション。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "ボランティア“jnkrjdw”からの各種書籍。"
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "ボランティア<q>c</q>提供の<a {a_href}>龍泉の司法档案（司法アーカイブ）選集</a>。一部のmetadataは<a {a_meta}>index for Longquan archives.xls</a>にあり、追加情報は<a {a_info}>instruction.txt</a>にあります。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "アナのアーカイブ提供の各種雑誌コレクション。サイズが大きいため、独自の<a {a_torrents}>トレントページ</a>として分離しました。"
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a>のスクレイプ。Library Genesis（libgen.rsのホームページからリンクされています）の協力者ですが、ファイルを直接提供することを望みませんでした。ボランティア<q>p</q>が2023年末に入手しました。"
@@ -4636,8 +4668,9 @@ msgstr "ロシアのファイル共有サイト AvaxHome 由来の電子書籍�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "新聞・雑誌のアーカイブ。<a {a1}><q>Other metadata scrapes</q></a>内の<q>newsarch_magz</q> metadata に対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STCファイル（scihubと照合して重複排除）。サイズが大きいため、独自の<a {a_torrents}>トレントページ</a>として分離しました。"
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a>のスクレイプ。"
@@ -4662,8 +4695,9 @@ msgstr "トルコ語の書籍。PDFのタイトルには書籍の ABNT が含ま
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "シャドウライブラリのスクレイピング <a {a_href1}>「台湾図書館館蔵書籍（2T）」</a>（ボランティア「woz9ts」による）。これらの公式サイト <a {a_href2}>[1]</a> <a {a_href3}>[2]</a> に由来するようです。<a {a_href4}>台湾特藏预览.zip</a> と <a {a_href5}>【新】台湾特藏目录.xlsx</a> からmetadataを統合しました。ファイルは <a {a_href6}>PDFに変換</a> しましたが、（一部が正しく変換できなかったため）<a {a_href7}>元の .zip ファイル</a> も保持しています。<a {a1}><q>その他のmetadataスクレイピング</q></a> における <q>twlibrary</q> metadataに対応します。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "<a {a_wiki}>Wikimedia Commons Library back up project</a>のスクレイプ。大部分はパブリックドメインですが、膨大で不安定な面もあるため、追加の保存が必要だと判断しました。サイズが大きいため、独自の<a {a_torrents}>トレントページ</a>として分離しました。"
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4676,8 +4710,9 @@ msgstr "ボランティア <q>woz9ts</q> によるサブサブコレクション
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "ボランティア <q>woz9ts</q> による残りの読秀（DuXiu）ファイル。読秀の独自PDG形式ではなかったもの（PDFへの変換待ち）。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "ボランティア“yjbxcla”からの各種書籍。"
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "アナのアーカイブによるTorrent"
@@ -6662,4 +6697,3 @@ msgstr "次へ"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "キーをお忘れの場合は、<a {a_contact}>お問い合わせフォーム</a>よりご連絡いただき、できるだけ多くの情報をご提供ください。"
-

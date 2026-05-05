@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Geçersiz istek. {websites} adresini ziyaret edin."
 
@@ -70,17 +86,21 @@ msgstr "Anna'nın onaylaması bekleniyor"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "geçersiz"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Hesabı sil"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Hesabınızı silmek için buraya gizli anahtarınızı girerek onaylayın:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Hesabı kalıcı olarak sil"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Hesap silindi"
 
 msgid "page.donate.title"
 msgstr "Bağış yap"
@@ -987,8 +1007,9 @@ msgstr "✅ Başarıyla çıkış yaptınız. Yeniden giriş yapmak için sayfay
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Bir şeyler yanlış gitti. Lütfen sayfayı yenileyin ve tekrar deneyin."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Tüm üyelikleri başka bir hesaba taşı"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Kayıt başarılı! Özel anahtarınız: <span {span_key}>{key}</span>"
@@ -1059,23 +1080,29 @@ msgstr "Liste boş."
 msgid "page.list.new_item"
 msgstr "Bir dosya bularak ve \"Listeler\" sekmesini açarak bu listeye ekle veya bu listeden sil."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Tüm üyelikleri bir hesaptan diğerine taşıyın. Tüm üyelikler taşınacaktır. Yeni hesabın zaten üyelikleri varsa, tüm üyelikler eşzamanlı olarak devam eder (günlük indirmeler toplanır)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Dolandırıcılığı önlemek için, taşınan üyelikler yalnızca 2 gün sonra başlar; bu süre her üyelikten düşülür ve iade edilmez."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Üyelikleri taşıdığınız hesabın (şu anda üyelikleri olan) gizli anahtarını girin:"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Üyelikleri taşıdığınız hesabın (üyelikleri alacak olan) gizli anahtarını girin:"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Tüm üyelikleri taşı"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Üyelikler taşındı"
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -4464,8 +4491,9 @@ msgstr "ara"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "<a {a_href}>aaaaarg.fail</a> kaynağından. Oldukça eksiksiz görünüyor. Gönüllümüz <q>cgiym</q>’den."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "<a {a_academia}>Academia.edu</a> kazıması. Boyutu nedeniyle ayrı bir <a {a_torrents}>torrentler sayfası</a>na ayrıldı."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Bir <a {a_href}><q>ACM Digital Library 2020</q></a> torrent’inden. Mevcut makale koleksiyonlarıyla oldukça yüksek örtüşmeye sahip, ancak çok az MD5 eşleşmesi var; bu nedenle tamamen tutmaya karar verdik."
@@ -4553,8 +4581,9 @@ msgstr "Kitaplar ve diğer yazılı eserler üzerine odaklanan bir Polonya dosya
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub’ları; doğrudan DuXiu’dan, gönüllü <q>w</q> tarafından derlenmiştir. Yalnızca yeni DuXiu kitapları e-kitaplar üzerinden doğrudan erişilebilir; bu nedenle bunların çoğu muhtemelen yenidir."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "<a {a_duxiu_torrents}>Duxiu torrentler sayfası</a>na dahil edildi."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Gönüllü <q>m</q>’den kalan DuXiu dosyaları; DuXiu’ya özgü PDG biçiminde olmayanlar (ana <a {a_href}>DuXiu veri kümesi</a>). Birçok özgün kaynaktan derlendi; ne yazık ki bu kaynaklar dosya yolunda korunmadı."
@@ -4598,20 +4627,23 @@ msgstr "Internet Archive’den <q>multipart</q> dosyadan oluşan küçük bir ko
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP) dosyaları, gönüllü <q>ya</q> tarafından. Bunların çoğu kamu malıdır, ancak bununla ilgili yasalar dünya genelinde karmaşıktır ve koleksiyon <a {imslpforums}>genellikle toplu olarak aynalanamaz</a>. <strong>2025-10:</strong> bir kazıma (scraping) hatası nedeniyle 100 binden fazla dosyanın eksik olduğunu tespit ettik. Bunu düzeltmeye çalışıyoruz."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "iPublishCentral uygulaması için açık bir S3 bucket’ından kazıma. “upload_files_ipublishcenteral” AAC kimliklerinde bir yazım hatası olduğunu unutmayın. Kitap olmayan veriler ipublishcenteral-non-books-2026-04-03.tar.zst içinde arşivlendi."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Gönüllü <q>t</q> tarafından bir Japon manga yayınevinden kazınmış koleksiyon."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Gönüllü “jnkrjdw”dan çeşitli kitaplar."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Longquan’ın seçilmiş adli arşivleri</a>, gönüllü <q>c</q> tarafından sağlanmıştır. Bazı metadata <a {a_meta}>index for Longquan archives.xls</a> dosyasında, daha fazla bilgi ise <a {a_info}>instruction.txt</a> dosyasındadır."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Anna’nın Arşivi tarafından kaynaklanan çeşitli dergi koleksiyonları. Boyutu nedeniyle ayrı bir <a {a_torrents}>torrentler sayfası</a>na ayrıldı."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "<a {a_href}>magzdb.org</a> sitesinin kazınmış verisi; Library Genesis’in bir müttefiki (libgen.rs ana sayfasında bağlantısı var) ancak dosyalarını doğrudan sağlamak istemedi. 2023’ün sonlarında gönüllü <q>p</q> tarafından elde edildi."
@@ -4637,8 +4669,9 @@ msgstr "Rusça dosya paylaşım sitesi AvaxHome'dan e-kitaplar."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Gazete ve dergi arşivi. <a {a1}><q>Diğer metadata kazımaları</q></a> içindeki <q>newsarch_magz</q> metadata’sına karşılık gelir."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STC dosyaları (scihub’a göre tekilleştirildi). Boyutu nedeniyle ayrı bir <a {a_torrents}>torrentler sayfası</a>na ayrıldı."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>Philosophy Documentation Center</a> kazıması."
@@ -4663,8 +4696,9 @@ msgstr "Türkçe kitaplar. PDF başlığında kitabın ABNT’si yer alır. Gön
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Gölge bir kütüphane kazıması: gönüllü “woz9ts” tarafından <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a>. Şu resmî sitelerden geldiği anlaşılıyor: <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. <a {a_href4}>台湾特藏预览.zip</a> ve <a {a_href5}>【新】台湾特藏目录.xlsx</a> dosyalarından metadata’yı birleştirdik. Dosyaları <a {a_href6}>PDF’lere dönüştürdük</a>, ancak <a {a_href7}>orijinal .zip dosyalarını</a> da (bazıları düzgün dönüştürülemediği için) koruduk. <a {a1}><q>Diğer metadata kazımaları</q></a> içinde <q>twlibrary</q> metadata’sına karşılık gelir."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "<a {a_wiki}>Wikimedia Commons Library yedekleme projesi</a> kazıması. Büyük ölçüde kamu malı, ancak yeterince kapsamlı ve hassas olduğundan ek korumayı hak ettiğini düşündük. Boyutu nedeniyle ayrı bir <a {a_torrents}>torrentler sayfası</a>na ayrıldı."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4677,8 +4711,9 @@ msgstr "Gönüllü <q>woz9ts</q>’dan alt-alt koleksiyonlar (dizinler olarak te
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Gönüllü <q>woz9ts</q>’tan kalan DuXiu dosyaları; DuXiu’nun tescilli PDG biçiminde olmayanlar (PDF’ye dönüştürülmeyi bekliyor)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Gönüllü “yjbxcla”dan çeşitli kitaplar."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Anna’nın Arşivi'nden Torrentler"
@@ -6663,4 +6698,3 @@ msgstr "Sonraki"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Anahtarınızı kaybettiyseniz, lütfen <a {a_contact}>bizimle iletişime geçin</a> ve mümkün olduğunca fazla bilgi sağlayın."
-

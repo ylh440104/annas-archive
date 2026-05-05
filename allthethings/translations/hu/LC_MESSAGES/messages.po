@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Érvénytelen kérelem. Látogatás {websites}."
 
@@ -70,17 +86,21 @@ msgstr "várakozás Anna jóváhagyására"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "érvénytelen"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Fiók törlése"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "A fiók törléséhez erősítse meg azzal, hogy ide beírja a titkos kulcsát:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Fiók végleges törlése"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "A fiókot töröltük"
 
 msgid "page.donate.title"
 msgstr "Adományozás"
@@ -986,8 +1006,9 @@ msgstr "✅ Kijelentkezve. Töltsd újra az oldalt, hogy újra bejelentkezz."
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Valami rosszul sikerült. Töltsd újra az oldalt, és próbáld meg újra."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Az összes tagság áthelyezése egy másik fiókba"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Sikeres regisztráció! A titkos kulcsod: <span {span_key}>{key}</span>"
@@ -1058,23 +1079,29 @@ msgstr "Üres lista."
 msgid "page.list.new_item"
 msgstr "Hozzáadhatsz vagy eltávolíthatsz ebből a listából, ha megkeresel egy fájlt, és megnyitod a “Listák” fület."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Az összes tagság áthelyezése egyik fiókból a másikba. Minden tagság át lesz helyezve. Ha az új fiókban már van tagság, akkor minden tagság párhuzamosan fog futni (a napi letöltési limitek összeadódnak)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "A csalás megelőzése érdekében az áthelyezett tagságok csak 2 nap után indulnak, amelyet minden tagságból levonunk, és ez nem visszatéríthető."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Adja meg annak a fióknak a titkos kulcsát, amelyből a tagságokat áthelyezi (amely jelenleg rendelkezik a tagságokkal):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Adja meg annak a fióknak a titkos kulcsát, amelybe a tagságokat áthelyezi (amely meg fogja kapni a tagságokat):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Az összes tagság áthelyezése"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "A tagságok át lettek helyezve"
 
 msgid "page.profile.title"
 msgstr "Profil"
@@ -4479,8 +4506,9 @@ msgstr "keresés"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Az <a {a_href}>aaaaarg.fail</a>-ról. Meglehetősen teljesnek tűnik. Önkéntesünktől, <q>cgiym</q>-től."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "<a {a_academia}>Academia.edu</a> lekaparása. Mérete miatt külön <a {a_torrents}>torrentek oldalára</a> lett bontva."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Egy <a {a_href}><q>ACM Digitális Könyvtár 2020</q></a> torrentből. Eléggé nagy az átfedés a meglévő tanulmánygyűjteményekkel, de nagyon kevés az MD5-egyezés, ezért úgy döntöttünk, hogy teljes egészében megtartjuk."
@@ -4568,8 +4596,9 @@ msgstr "A <a {a_href}>docer.pl</a> lekaparása: egy lengyel fájlmegosztó webol
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epubok, közvetlenül a DuXiu-ból, <q>w</q> önkéntes gyűjtésében. Csak az újabb DuXiu-könyvek érhetők el közvetlenül e-könyvként, így ezek többségének frissnek kell lennie."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "A <a {a_duxiu_torrents}>Duxiu torrentek oldalán</a> található."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "A DuXiu fennmaradó fájljai az <q>m</q> önkéntestől, amelyek nem a DuXiu saját, zárt PDG-formátumában voltak (a fő <a {a_href}>DuXiu adatkészlet</a>). Számos eredeti forrásból gyűjtve, sajnos úgy, hogy ezek a források nem maradtak meg az elérési útvonalban."
@@ -4613,20 +4642,23 @@ msgstr "Kis gyűjtemény <q>többrészes</q> fájlokból az Internet Archive-bó
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP) fájlok <q>ya</q> önkéntestől. Ezek többnyire közkincsnek számítanak, de az erre vonatkozó jogszabályok világszerte bonyolultak, és a gyűjtemény <a {imslpforums}>általában nem tükrözhető tömegesen</a>. <strong>2025-10:</strong> felfedeztük, hogy egy scrapelési hiba miatt több mint 100k fájl hiányzik. Dolgozunk a javításán."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Lekaparás egy nyílt S3 bucketből az iPublishCentral alkalmazáshoz. Vegye figyelembe, hogy elgépelés található az „upload_files_ipublishcenteral” AAC ID-kben. A nem könyv jellegű adatokat az ipublishcenteral-non-books-2026-04-03.tar.zst fájlban archiváltuk."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Önkéntes <q>t</q> által egy japán manga-kiadótól lekapart gyűjtemény."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Különféle könyvek a „jnkrjdw” önkéntestől."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Longquan válogatott bírósági levéltárai</a>, önkéntes <q>c</q> közreműködésével. Néhány metadata elérhető az <a {a_meta}>index for Longquan archives.xls</a> fájlban, további információ pedig az <a {a_info}>instruction.txt</a> fájlban."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Különféle magazingyűjtemények az Anna Archívum forrásaiból. Mérete miatt külön <a {a_torrents}>torrentek oldalára</a> lett bontva."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "A <a {a_href}>magzdb.org</a> lekaparása, a Library Genesis szövetségese (a libgen.rs kezdőlapján is hivatkozva van), de nem akarták a fájljaikat közvetlenül rendelkezésre bocsátani. <q>p</q> önkéntes szerezte meg 2023 végén."
@@ -4653,8 +4685,9 @@ msgstr "E-könyvek az AvaxHome-ról, egy orosz fájlmegosztó weboldalról."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Újságok és magazinok archívuma. A <a {a1}><q>Egyéb metadata-gyűjtések</q></a> alatt található <q>newsarch_magz</q> metadata-nak felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STC fájlok (a scihubhoz képest deduplikálva). Mérete miatt külön <a {a_torrents}>torrentek oldalára</a> lett bontva."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "A <a {a1}>Philosophy Documentation Center</a> lekaparása."
@@ -4679,8 +4712,9 @@ msgstr "Török könyvek. A PDF címe tartalmazza a könyv ABNT-jét. Az önkén
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Egy árnyékkönyvtár-scrape a következőből: <a {a_href1}>„台湾图书馆馆藏书籍（2T）”</a>, a „woz9ts” nevű önkéntestől. Úgy tűnik, ezekből a hivatalos oldalakból származik: <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. A metadata adatokat a <a {a_href4}>台湾特藏预览.zip</a> és a <a {a_href5}>【新】台湾特藏目录.xlsx</a> fájlokból kombináltuk. A fájlokat <a {a_href6}>PDF-ekké alakítottuk</a>, de megtartottuk az <a {a_href7}>eredeti .zip fájlokat</a> is (mivel néhányat nem sikerült megfelelően konvertálni). A <a {a1}><q>Egyéb metadata-scrape-ek</q></a> között található <q>twlibrary</q> metadata-bejegyzésnek felel meg."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "A <a {a_wiki}>Wikimedia Commons Library back up project</a> lekaparása. Többnyire közkincs, de olyan kiterjedt és ingatag, hogy úgy gondoltuk, további megőrzést indokol. Mérete miatt külön <a {a_torrents}>torrentek oldalára</a> lett bontva."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4693,8 +4727,9 @@ msgstr "Al-algyűjtemények (könyvtárakként reprezentálva) a <q>woz9ts</q> �
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "A DuXiu tulajdonosi PDG formátumában nem lévő (még PDF-be konvertálandó) fennmaradó DuXiu-fájlok a <q>woz9ts</q> önkéntestől."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Különféle könyvek a „yjbxcla” önkéntestől."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrentek Anna Archívumától"
@@ -6681,4 +6716,3 @@ msgstr "Következő"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Ha elveszítette a kulcsát, kérjük, <a {a_contact}>lépjen kapcsolatba velünk</a>, és adjon meg a lehető legtöbb információt."
-

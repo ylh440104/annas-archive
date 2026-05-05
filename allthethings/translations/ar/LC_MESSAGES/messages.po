@@ -1,3 +1,20 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "طلب خاطئ. زُرْ {websites}."
 
@@ -70,17 +87,21 @@ msgstr "في انتظار آنّا لتأكيده"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "غير صالح"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "حذف الحساب"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "لحذف حسابك، أكِّد ذلك بإدخال مفتاحك السري هنا:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "حذف الحساب نهائيًا"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "تم حذف الحساب"
 
 msgid "page.donate.title"
 msgstr "تبرع"
@@ -988,8 +1009,9 @@ msgstr "✅ خرجت. أعد تحميل الصفحة للدخول مرة أخر�
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ حدث خطأ ما. يرجى إعادة تحميل الصفحة وحاول مرة أخرى."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "نقل جميع العضويات إلى حساب آخر"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "نجح التسجيل! مفتاحك السري هو: <span {span_key}>{key} </span>"
@@ -1060,23 +1082,29 @@ msgstr "القائمة فارغة."
 msgid "page.list.new_item"
 msgstr "أضف أو أزل من هذه القائمة بالبحث عن ملف وفتح تبويبة «القوائم»."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "نقل جميع العضويات من حساب إلى آخر. سيتم نقل جميع العضويات. إذا كان لدى الحساب الجديد عضويات بالفعل، فستعمل جميع العضويات بالتوازي (سيتم جمع التنزيلات اليومية معًا)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "لمنع الاحتيال، ستبدأ العضويات المنقولة بعد يومين فقط، وسيُخصم ذلك من مدة كل عضوية، وهو غير قابل للاسترداد."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "أدخل المفتاح السري للحساب الذي تنقل منه العضويات (الذي يحتوي حاليًا على العضويات):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "أدخل المفتاح السري للحساب الذي تنقل إليه العضويات (الذي سيتلقى العضويات):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "نقل جميع العضويات"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "تم نقل العضويات"
 
 msgid "page.profile.title"
 msgstr "الملف الشخصي"
@@ -4474,8 +4502,9 @@ msgstr "بحث"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "من <a {a_href}>aaaaarg.fail</a>. يبدو أنها كاملة إلى حدّ كبير. من متطوّعنا <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "كشط <a {a_academia}>Academia.edu</a>. فُصلت إلى <a {a_torrents}>صفحة تورنتات</a> خاصة بها بسبب حجمها."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "من تورنت <a {a_href}><q>ACM Digital Library 2020</q></a>. يوجد تداخل مرتفع نسبيًا مع مجموعات الأوراق الموجودة، لكن مع عدد قليل جدًا من مطابقات MD5، لذا قررنا الإبقاء عليه كاملًا."
@@ -4563,8 +4592,9 @@ msgstr "استخلاص بيانات من <a {a_href}>docer.pl</a>، وهو مو�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "ملفات epub من DuXiu، مباشرةً من DuXiu، جمعها المتطوّع <q>w</q>. لا تتوفر كتب DuXiu الحديثة مباشرةً عبر الكتب الإلكترونية إلا مؤخرًا، لذا فلا بد أن معظم هذه الملفات حديث."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "مُضمَّنة في <a {a_duxiu_torrents}>صفحة تورنتات Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "ملفات DuXiu المتبقية من المتطوّع <q>m</q>، والتي لم تكن بصيغة PDG الخاصة بـ DuXiu (أي <a {a_href}>مجموعة بيانات DuXiu</a> الرئيسية). جُمعت من العديد من المصادر الأصلية، وللأسف دون الحفاظ على تلك المصادر ضمن filepath."
@@ -4608,20 +4638,23 @@ msgstr "مجموعة صغيرة من ملفات <q>multipart</q> من أرشيف
 msgid "page.datasets.upload.source.imslp"
 msgstr "ملفات مشروع مكتبة النوتات الموسيقية الدولية (IMSLP) بواسطة المتطوّع <q>ya</q>. هذه في الغالب ضمن الملكية العامة، لكن القوانين المتعلقة بذلك معقّدة حول العالم، كما أنّ المجموعة <a {imslpforums}>لا يمكن عادةً نسخها كمرايا بالجملة</a>. <strong>2025-10:</strong> اكتشفنا أنه بسبب خطأ في الكشط، هناك أكثر من 100 ألف ملف مفقود. نحن نسعى لتصحيح ذلك."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "كشط من دلو S3 مفتوح لتطبيق iPublishCentral. لاحظ وجود خطأ مطبعي في مُعرّفات AAC ضمن «upload_files_ipublishcenteral». تمّت أرشفة البيانات غير الخاصة بالكتب في ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "مجموعة تم استخلاصها من ناشر ياباني للمانغا بواسطة المتطوّع <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "كتب متنوعة من المتطوع «jnkrjdw»."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>أرشيفات قضائية مختارة من لونغتشوان</a>، مقدّمة من المتطوّع <q>c</q>. تتوفر بعض بيانات metadata في <a {a_meta}>index for Longquan archives.xls</a>، ومزيد من المعلومات في <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "مجموعات مجلات متنوعة مصدرها رَبيِدةُ آنّا. فُصلت إلى <a {a_torrents}>صفحة تورنتات</a> خاصة بها بسبب حجمها."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "استخلاص من <a {a_href}>magzdb.org</a>، وهو حليف لـ Library Genesis (مرتبط في الصفحة الرئيسية لـ libgen.rs) لكنه لم يرغب في تزويد ملفاته مباشرةً. حصل عليه المتطوّع <q>p</q> في أواخر عام 2023."
@@ -4647,8 +4680,9 @@ msgstr "كتب إلكترونية من AvaxHome، وهو موقع روسي لم�
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "أرشيف للصحف والمجلات. يتوافق مع metadata <q>newsarch_magz</q> ضمن <a {a1}><q>عمليات كشط metadata الأخرى</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "ملفات Nexus/STC (أُزيل تكرارها بمقارنتها بـ scihub). فُصلت إلى <a {a_torrents}>صفحة تورنتات</a> خاصة بها بسبب حجمها."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "كشط <a {a1}>مركز توثيق الفلسفة</a>."
@@ -4673,8 +4707,9 @@ msgstr "كتب تركية. يحتوي عنوان ملف PDF على ABNT الخا
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "استخلاص بيانات من مكتبة ظل <a {a_href1}>«台湾图书馆馆藏书籍（2T）》</a>، من المتطوّع «woz9ts». يبدو أنّها مأخوذة من هذه المواقع الرسمية <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. قمنا بدمج metadata من <a {a_href4}>台湾特藏预览.zip</a> و<a {a_href5}>【新】台湾特藏目录.xlsx</a>. قمنا <a {a_href6}>بتحويل الملفات إلى ملفات PDF</a> لكننا احتفظنا أيضًا <a {a_href7}>بملفات ‎.zip الأصلية</a> (لأنّ بعض الملفات لم يتحوّل بالشكل الصحيح). يتوافق ذلك مع metadata ‏<q>twlibrary</q> ضمن <a {a1}><q>استخلاصات metadata الأخرى</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "كشط لمشروع النسخ الاحتياطي لمكتبة <a {a_wiki}>Wikimedia Commons</a>. معظمها ضمن الملكية العامة، لكنها واسعة ومعرّضة بما يكفي لاعتبارها مستحقةً لمزيد من الحفظ. فُصلت إلى <a {a_torrents}>صفحة تورنتات</a> خاصة بها بسبب حجمها."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4687,8 +4722,9 @@ msgstr "المجموعات الفرعية جدًا (المُمثَّلة كمج�
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "ملفات DuXiu المتبقية من المتطوّع <q>woz9ts</q>، والتي لم تكن بصيغة PDG المملوكة لـ DuXiu (لا تزال بحاجة إلى تحويل إلى PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "كتب متنوعة من المتطوع «yjbxcla»."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "تورنتات رَبيدةُ آنّا"
@@ -6674,4 +6710,3 @@ msgstr "التالي"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "إن فقدت مفتاحك <a {a_contact}>فراسلنا</a> واكتب ما عندك من معلومات وأدلّة."
-

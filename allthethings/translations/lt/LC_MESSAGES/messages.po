@@ -1,3 +1,21 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
+"1 : 2);\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Negaliojanti užklausa. Apsilankykite {websites}."
 
@@ -70,17 +88,21 @@ msgstr "laukiama Anna dėl patvirtinimo"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "negalioja"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Ištrinti paskyrą"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Norėdami ištrinti savo paskyrą, patvirtinkite įvesdami čia savo slaptas raktas:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Negrįžtamai ištrinti paskyrą"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "Paskyra buvo ištrinta"
 
 msgid "page.donate.title"
 msgstr "Aukoti"
@@ -988,8 +1010,9 @@ msgstr "✅ Dabar esate atsijungęs. Perkraukite puslapį, kad vėl prisijungtum
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Kažkas negerai atsitiko. Perkraukite puslapį ir bandykite dar kartą."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Perkelti visas narystes į kitą paskyrą"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "Registracija sėkminga! Jūsų slaptas kodas yra: <span {span_key}>{key}</span>"
@@ -1060,23 +1083,29 @@ msgstr "Sąrašas tuščias."
 msgid "page.list.new_item"
 msgstr "Pridėti arba pašalinti iš šio sąrašo randant failą ir atidarant “Sąrašai” skirtuką."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Perkelkite visas narystes iš vienos paskyros į kitą. Bus perkeltos visos narystės. Jei naujoji paskyra jau turi narystių, visos narystės veiks lygiagrečiai (dienos atsisiuntimai bus sumuojami)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Siekiant užkirsti kelią sukčiavimui, perkeltos narystės pradės galioti tik po 2 dienų; šis laikas bus atimtas iš kiekvienos narystės ir negrąžinamas."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Įveskite slaptas raktas paskyros, iš kurios perkeliate narystes (kurioje šiuo metu yra narystės):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Įveskite slaptas raktas paskyros, į kurią perkeliate narystes (kuri gaus narystes):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Perkelti visas narystes"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Narystės buvo perkeltos"
 
 msgid "page.profile.title"
 msgstr "Profilis"
@@ -4468,8 +4497,9 @@ msgstr "ieškoti"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "Iš <a {a_href}>aaaaarg.fail</a>. Atrodo gana pilnas. Iš mūsų savanorio <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Duomenų nuskaitymas iš <a {a_academia}>Academia.edu</a>. Dėl dydžio išskirta į atskirą <a {a_torrents}>torrents puslapį</a>."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "Iš <a {a_href}><q>ACM Digital Library 2020</q></a> torrento. Gana stipriai persidengia su esamais straipsnių rinkiniais, bet turi labai mažai MD5 sutapimų, todėl nusprendėme jį išlaikyti visiškai."
@@ -4557,8 +4587,9 @@ msgstr "<a {a_href}>docer.pl</a> – lenkiškos failų dalijimosi svetainės, or
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub failai, tiesiai iš DuXiu, surinkti savanorio <q>w</q>. Tik naujesnės DuXiu knygos tiesiogiai prieinamos per el. knygas, todėl dauguma jų turėtų būti naujos."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Įtraukta į <a {a_duxiu_torrents}>Duxiu torrents puslapį</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Likę DuXiu failai iš savanorio <q>m</q>, kurie nebuvo DuXiu nuosavame PDG formate (pagrindinis <a {a_href}>DuXiu duomenų rinkinys</a>). Surinkta iš daugelio pradinių šaltinių, deja, neišsaugant tų šaltinių filepath lauke."
@@ -4602,20 +4633,23 @@ msgstr "Nedidelė <q>multipart</q> failų kolekcija iš Internet Archive."
 msgid "page.datasets.upload.source.imslp"
 msgstr "International Music Score Library Project (IMSLP) failai, savanoris <q>ya</q>. Dauguma jų yra viešojoje domeno srityje, tačiau įstatymai dėl to įvairiose šalyse sudėtingi, o šios kolekcijos <a {imslpforums}>paprastai neįmanoma masiškai atkartoti</a>. <strong>2025-10:</strong> aptikome, kad dėl nuskaitymo klaidos trūksta daugiau nei 100 tūkst. failų. Siekiame tai ištaisyti."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Duomenų nuskaitymas iš atviro S3 saugyklos kibiro, skirto iPublishCentral programai. Atkreipkite dėmesį, kad AAC ID yra rašybos klaida „upload_files_ipublishcenteral“. Ne knygų duomenys buvo archyvuoti ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Rinkinys, kurį savanoris <q>t</q> nuskaitytas iš Japonijos mangų leidėjo."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Įvairios knygos iš savanorio „jnkrjdw“."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Atrinkti Longčiuano teismų archyvai</a>, pateikė savanoris <q>c</q>. Kai kuri metadata pateikiama <a {a_meta}>Longčiuano archyvų rodyklėje (index for Longquan archives.xls)</a>, o daugiau informacijos – <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Įvairios žurnalų kolekcijos, gautos iš Anos archyvo. Dėl dydžio išskirta į atskirą <a {a_torrents}>torrents puslapį</a>."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Svetainės <a {a_href}>magzdb.org</a> nuskaitymas – Library Genesis sąjungininkės (ji yra susieta libgen.rs pagrindiniame puslapyje), tačiau jie nenorėjo pateikti savo failų tiesiogiai. Gauta iš savanorio <q>p</q> 2023 m. pabaigoje."
@@ -4641,8 +4675,9 @@ msgstr "El. knygos iš „AvaxHome“, rusiškos failų dalijimosi svetainės."
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Laikraščių ir žurnalų archyvas. Atitinka <q>newsarch_magz</q> metadata skiltyje <a {a1}><q>Kiti metadata nuskaitymai</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STC failai (deduplikuoti su scihub). Dėl dydžio išskirta į atskirą <a {a_torrents}>torrents puslapį</a>."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>„Philosophy Documentation Center“</a> nuskaitymas."
@@ -4667,8 +4702,9 @@ msgstr "Turkiškos knygos. PDF pavadinime yra knygos ABNT. Savanoris <q>iar</q> 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Šešėlinės bibliotekos <a {a_href1}>„台湾图书馆馆藏书籍（2T）“</a> duomenų nuskaitymas, atliktas savanorio „woz9ts“. Atrodo, kad jis gautas iš šių oficialių svetainių <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Sujungėme metadata iš <a {a_href4}>台湾特藏预览.zip</a> ir <a {a_href5}>【新】台湾特藏目录.xlsx</a>. Mes <a {a_href6}>konvertavome failus į PDF</a>, bet taip pat palikome <a {a_href7}>originalius .zip failus</a> (nes kai kurie nebuvo tinkamai konvertuoti). Atitinka <q>twlibrary</q> metadata, esančią <a {a1}><q>Kiti metaduomenų nuskaitymai</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Duomenų nuskaitymas iš <a {a_wiki}>Wikimedia Commons Library atsarginių kopijų projekto</a>. Daugiausia viešojoje erdvėje, tačiau pakankamai didelis ir trapus, kad nusprendėme, jog verta papildomo išsaugojimo. Dėl dydžio išskirta į atskirą <a {a_torrents}>torrents puslapį</a>."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4681,8 +4717,9 @@ msgstr "Po-po-rinkiniai (pateikiami kaip katalogai) iš savanorio <q>woz9ts</q>:
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Likę DuXiu failai iš savanorio <q>woz9ts</q>, kurie nebuvo DuXiu nuosavybiniame PDG formate (dar bus konvertuojami į PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Įvairios knygos iš savanorio „yjbxcla“."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Anos archyvo torrentai"
@@ -6646,4 +6683,3 @@ msgstr "Kitas"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Jei praradote savo kodą, prašome <a {a_contact}>susisiekti su mumis</a> ir pateikti kuo daugiau informacijos."
-

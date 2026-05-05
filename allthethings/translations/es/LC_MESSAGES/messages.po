@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "Solicitud no válida. Visita {websites}."
 
@@ -70,17 +86,21 @@ msgstr "Esperando confirmación de Anna"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "inválido"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "Eliminar cuenta"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "Para eliminar su cuenta, confirme introduciendo su clave secreta aquí:"
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "Eliminar cuenta de forma permanente"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "La cuenta ha sido eliminada"
 
 msgid "page.donate.title"
 msgstr "Donar"
@@ -987,8 +1007,9 @@ msgstr "✅ Tu sesión ya está cerrada. Vuelve a cargar la página para iniciar
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ Algo salió mal. Vuelve a cargar la página y prueba otra vez."
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "Mover todas las membresías a otra cuenta"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "¡Registro exitoso! Tu clave secreta es: <span {span_key}>{key}</span>"
@@ -1059,23 +1080,29 @@ msgstr "Esta lista está vacía."
 msgid "page.list.new_item"
 msgstr "Encuentra un archivo y abre la pestaña \"Listas\" para agregarlo a o quitarlo de la lista."
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "Mueva todas las membresías de una cuenta a otra. Se moverán todas las membresías. Si la nueva cuenta ya tiene membresías, todas las membresías se ejecutarán de forma simultánea (las descargas diarias se sumarán)."
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "Para evitar el fraude, las membresías movidas comenzarán solo después de 2 días, que se restarán de cada membresía y no son reembolsables."
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "Introduzca la clave secreta de la cuenta desde la cual está moviendo las membresías (que actualmente tiene las membresías):"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "Introduzca la clave secreta de la cuenta a la cual está moviendo las membresías (que recibirá las membresías):"
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "Mover todas las membresías"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "Las membresías han sido movidas"
 
 msgid "page.profile.title"
 msgstr "Perfil"
@@ -4462,8 +4489,9 @@ msgstr "buscar"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "De <a {a_href}>aaaaarg.fail</a>. Parece estar bastante completo. De nuestro voluntario <q>cgiym</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "Scrape de <a {a_academia}>Academia.edu</a>. Separado en su propia <a {a_torrents}>página de torrents</a> debido a su tamaño."
 
 msgid "page.datasets.upload.source.acm"
 msgstr "De un torrent de <a {a_href}><q>ACM Digital Library 2020</q></a>. Tiene un solapamiento bastante alto con colecciones de artículos existentes, pero muy pocas coincidencias MD5, así que decidimos conservarlo por completo."
@@ -4551,8 +4579,9 @@ msgstr "Scraping de <a {a_href}>docer.pl</a>, un sitio web polaco de intercambio
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "Epubs de DuXiu, directamente de DuXiu, recopilados por el voluntario <q>w</q>. Solo los libros recientes de DuXiu están disponibles directamente a través de ebooks, por lo que la mayoría de estos deben ser recientes."
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "Incluido en la <a {a_duxiu_torrents}>página de torrents de Duxiu</a>."
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "Archivos de DuXiu restantes del voluntario <q>m</q>, que no estaban en el formato PDG propietario de DuXiu (el <a {a_href}>conjunto de datos de DuXiu</a> principal). Recopilados de muchas fuentes originales, lamentablemente sin conservar esas fuentes en la ruta del archivo."
@@ -4596,20 +4625,23 @@ msgstr "Pequeña colección de archivos <q>multipartes</q> del Archivo de Intern
 msgid "page.datasets.upload.source.imslp"
 msgstr "Archivos del International Music Score Library Project (IMSLP) (Proyecto Internacional de Biblioteca de Partituras Musicales) por un voluntario <q>ya</q>. La mayoría son de dominio público, pero las leyes en torno a esto son complicadas en todo el mundo, y la colección <a {imslpforums}>normalmente no puede ser replicada en masa</a>. <strong>2025-10:</strong> descubrimos que debido a un error de extracción, faltan más de 100,000 archivos. Estamos buscando corregir esto."
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "Scrape de un bucket S3 abierto para la aplicación iPublishCentral. Tenga en cuenta que hay un error tipográfico en los ID de AAC de «upload_files_ipublishcenteral». Los datos que no son libros se han archivado en ipublishcenteral-non-books-2026-04-03.tar.zst."
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "Colección raspada de un editor japonés de manga por el voluntario <q>t</q>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "Varios libros del voluntario «jnkrjdw»."
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>Archivos judiciales seleccionados de Longquan</a>, proporcionados por un voluntario <q>c</q>. Algunos metadatos están disponibles en <a {a_meta}>index for Longquan archives.xls</a>, y más información en <a {a_info}>instruction.txt</a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "Varias colecciones de revistas obtenidas por el Archivo de Anna. Separado en su propia <a {a_torrents}>página de torrents</a> debido a su tamaño."
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "Scraping de <a {a_href}>magzdb.org</a>, un aliado de Library Genesis (está enlazado en la página de inicio de libgen.rs) pero que no quiso proporcionar sus archivos directamente. Obtenido por el voluntario <q>p</q> a finales de 2023."
@@ -4635,8 +4667,9 @@ msgstr "Libros electrónicos de AvaxHome, un sitio web ruso para compartir archi
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "Archivo de periódicos y revistas. Corresponde a la metadata <q>newsarch_magz</q> en <a {a1}><q>Otras extracciones de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Archivos Nexus/STC (deduplicados contra scihub). Separado en su propia <a {a_torrents}>página de torrents</a> debido a su tamaño."
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "Extracción del <a {a1}>Centro de Documentación de Filosofía</a>."
@@ -4661,8 +4694,9 @@ msgstr "Libros turcos. El título del PDF contiene el ABNT del libro. El volunta
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "Raspado de una Biblioteca fantasma <a {a_href1}>«台湾图书馆馆藏书籍（2T）》</a>, por el voluntario «woz9ts». Parece que proviene de estos sitios oficiales <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>. Combinamos metadata de <a {a_href4}>台湾特藏预览.zip</a> y <a {a_href5}>【新】台湾特藏目录.xlsx</a>. <a {a_href6}>Convertimos los archivos a PDF</a>, pero también conservamos los <a {a_href7}>archivos .zip originales</a> (ya que algunos no se convirtieron correctamente). Corresponde a la metadata <q>twlibrary</q> en <a {a1}><q>Otros raspados de metadata</q></a>."
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "Scrape del <a {a_wiki}>proyecto de copia de seguridad de Wikimedia Commons Library</a>. En gran medida de dominio público, pero lo suficientemente extenso y precario como para que consideráramos que merecía una preservación adicional. Separado en su propia <a {a_torrents}>página de torrents</a> debido a su tamaño."
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4675,8 +4709,9 @@ msgstr "Subsubcolecciones (representadas como directorios) del voluntario <q>woz
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "Archivos restantes de DuXiu del voluntario <q>woz9ts</q>, que no estaban en el formato propietario PDG de DuXiu (aún por convertir a PDF)."
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "Varios libros del voluntario «yjbxcla»."
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "Torrents por Anna’s Archive"
@@ -6659,4 +6694,3 @@ msgstr "Próximo"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Si has perdido tu clave, <a {a_contact}>contáctenos</a> por favor y brinda tanta información como sea posible."
-

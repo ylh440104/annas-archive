@@ -680,6 +680,8 @@ def move_memberships_account_post():
             return "Invalid first secret key", 401
         if allthethings.utils.get_active_account_by_id(cursor, account_id_to) is None:
             return "Invalid second secret key", 401
+        if account_id_from == account_id_to:
+            return "Can't send membership to yourself", 404
 
         # TODO: Small potential for exploit if someone can make the second query error while the first one runs successfully.
         cursor.execute(

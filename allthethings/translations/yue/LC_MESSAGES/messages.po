@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-06 00:18+0000\n"
+"PO-Revision-Date: 2026-05-06 00:18+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: yue\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "請求無效。請到訪 {websites}。"
 
@@ -70,17 +86,21 @@ msgstr "等待安娜確認"
 msgid "common.donation.order_processing_status_labels.5"
 msgstr "無效"
 
+#, fuzzy
 msgid "page.delete.title"
-msgstr ""
+msgstr "刪除帳戶"
 
+#, fuzzy
 msgid "page.delete.label1"
-msgstr ""
+msgstr "要刪除你嘅帳戶，請喺呢度輸入你嘅密鑰作確認："
 
+#, fuzzy
 msgid "page.delete.button"
-msgstr ""
+msgstr "永久刪除帳戶"
 
+#, fuzzy
 msgid "page.deleted.title"
-msgstr ""
+msgstr "帳戶已刪除"
 
 msgid "page.donate.title"
 msgstr "捐款"
@@ -990,8 +1010,9 @@ msgstr "✅ 你已經登出。重新載入頁面即可再次登入。"
 msgid "page.account.logged_in.logout.failure"
 msgstr "❌ 出咗啲問題。請重新載入頁面再試一次。"
 
+#, fuzzy
 msgid "page.move_memberships.title"
-msgstr ""
+msgstr "將所有會員資格轉移到另一個帳戶"
 
 msgid "page.account.logged_out.registered.text1"
 msgstr "註冊成功！你嘅密鑰係：<span {span_key}>{key}</span>"
@@ -1062,23 +1083,29 @@ msgstr "清單係空嘅。"
 msgid "page.list.new_item"
 msgstr "搵到一本書檔案並開啟「清單」分頁，就可以將佢加入或移除呢個清單。"
 
+#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr ""
+msgstr "將所有會員資格由一個帳戶轉移到另一個帳戶。所有會員資格都會被轉移。如果新帳戶本身已經有會員資格，所有會員資格會同時生效（每日下載配額會加埋一齊計）。"
 
+#, fuzzy
 msgid "page.move_memberships.label2"
-msgstr ""
+msgstr "為咗防止詐騙，轉移過去嘅會員資格會喺 2 日後先開始；呢 2 日會喺每個會員資格入面扣除，而且唔設退款。"
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr ""
+msgstr "請輸入你要由其轉移會員資格嘅帳戶密鑰（目前持有會員資格嗰個）："
 
+#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr ""
+msgstr "請輸入你要轉移會員資格到嘅帳戶密鑰（將會獲得會員資格嗰個）："
 
+#, fuzzy
 msgid "page.move_memberships.button"
-msgstr ""
+msgstr "轉移所有會員資格"
 
+#, fuzzy
 msgid "page.moved_memberships.title"
-msgstr ""
+msgstr "會員資格已轉移"
 
 msgid "page.profile.title"
 msgstr "個人檔案"
@@ -4476,8 +4503,9 @@ msgstr "搜尋"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "來自 <a {a_href}>aaaaarg.fail</a>。睇落相當完整。由我哋義工 <q>cgiym</q> 提供。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr ""
+msgstr "<a {a_academia}>Academia.edu</a> 嘅抓取資料。因為體積太大，已拆分到獨立嘅 <a {a_torrents}>torrents 頁面</a>。"
 
 msgid "page.datasets.upload.source.acm"
 msgstr "來自一個 <a {a_href}><q>ACM Digital Library 2020</q></a> torrent。同現有論文收藏重疊度幾高，但 MD5 命中好少，所以我哋決定完整保留。"
@@ -4565,8 +4593,9 @@ msgstr "對 <a {a_href}>docer.pl</a> 嘅抓取：一個以書籍同其他文字�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "DuXiu epub，直接由 DuXiu 而來，由義工 <q>w</q> 收集。DuXiu 只會透過 ebooks 直接提供較新嘅書，所以呢批多數都係近年出版。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr ""
+msgstr "已收錄喺 <a {a_duxiu_torrents}>Duxiu torrents 頁面</a>。"
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "義工 <q>m</q> 提供嘅剩餘讀秀（DuXiu）檔案，呢批唔係讀秀專有嘅 PDG 格式（主要嘅 <a {a_href}>讀秀資料集</a>）。檔案由多個原始來源收集而成，但可惜冇喺檔案路徑度保留來源資訊。"
@@ -4610,20 +4639,23 @@ msgstr "來自 Internet Archive 嘅一小部分 <q>multipart</q> 檔案合集。
 msgid "page.datasets.upload.source.imslp"
 msgstr "由義工 <q>ya</q> 提供嘅 International Music Score Library Project（IMSLP）檔案。呢啲大多屬公有領域，但各地相關法律較複雜，而該館藏一般 <a {imslpforums}>無法以批量方式作鏡像</a>。<strong>2025-10:</strong> 我哋發現由於擷取錯誤，缺少超過 10 萬個檔案。我哋正設法更正。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.ipublishcentral"
-msgstr ""
+msgstr "由一個公開嘅 S3 bucket 抓取 iPublishCentral 應用程式嘅資料。請留意 AAC ID 入面「upload_files_ipublishcenteral」有個拼字錯誤。非書籍數據已封存喺 ipublishcenteral-non-books-2026-04-03.tar.zst。"
 
 msgid "page.datasets.upload.source.japanese_manga"
 msgstr "由義工 <q>t</q> 從一間日本漫畫出版社抓取嘅合輯。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.jnkrjdw"
-msgstr ""
+msgstr "由義工「jnkrjdw」提供嘅各種書籍。"
 
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "<a {a_href}>龍泉部分司法檔案精選</a>，由義工 <q>c</q> 提供。部分 metadata 可喺 <a {a_meta}>index for Longquan archives.xls</a> 搵到，更多資料請見 <a {a_info}>instruction.txt</a>。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr ""
+msgstr "由安娜檔案館整理來源嘅各種雜誌合集。因為體積太大，已拆分到獨立嘅 <a {a_torrents}>torrents 頁面</a>。"
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "對 <a {a_href}>magzdb.org</a> 嘅抓取；佢係 Library Genesis 嘅盟友（喺 libgen.rs 首頁有連結），但佢哋唔想直接提供檔案。由義工 <q>p</q> 於 2023 年尾取得。"
@@ -4649,8 +4681,9 @@ msgstr "來自 AvaxHome（俄羅斯檔案分享網站）嘅電子書。"
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "報紙及雜誌嘅檔案庫。對應 <a {a1}><q>Other metadata scrapes</q></a> 入面嘅 <q>newsarch_magz</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr ""
+msgstr "Nexus/STC 檔案（已同 scihub 做去重）。因為體積太大，已拆分到獨立嘅 <a {a_torrents}>torrents 頁面</a>。"
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "<a {a1}>哲學文獻中心</a>嘅抓取資料。"
@@ -4675,8 +4708,9 @@ msgstr "土耳其書籍。PDF 標題包含該書嘅 ABNT。義工 <q>iar</q> 解
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "由義工 “woz9ts” 擷取嘅影子圖書館 <a {a_href1}>「台湾图书馆馆藏书籍（2T）」</a>。睇落似係嚟自呢啲官方網站 <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>。我哋合併咗 <a {a_href4}>台湾特藏预览.zip</a> 同 <a {a_href5}>【新】台湾特藏目录.xlsx</a> 嘅 metadata。我哋<a {a_href6}>將檔案轉成 PDF</a>，同時亦保留咗<a {a_href7}>原本嘅 .zip 檔</a>（因為有啲轉換得唔太正確）。對應到 <a {a1}><q>其他 metadata 擷取</q></a> 入面嘅 <q>twlibrary</q> metadata。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr ""
+msgstr "<a {a_wiki}>Wikimedia Commons Library back up project</a> 嘅抓取資料。大部分屬於公有領域，但規模龐大而且情況不穩，我哋認為值得再額外保存。因為體積太大，已拆分到獨立嘅 <a {a_torrents}>torrents 頁面</a>。"
 
 #, fuzzy
 msgid "page.datasets.upload.source.wll2"
@@ -4689,8 +4723,9 @@ msgstr "由義工 <q>woz9ts</q> 提供嘅子子收藏（以目錄表示）：<a 
 msgid "page.datasets.upload.source.woz9ts_duxiu"
 msgstr "義工 <q>woz9ts</q> 提供嘅剩餘讀秀（DuXiu）檔案，呢批唔係讀秀專有嘅 PDG 格式（仍待轉換成 PDF）。"
 
+#, fuzzy
 msgid "page.datasets.upload.source.yjbxcla"
-msgstr ""
+msgstr "由義工「yjbxcla」提供嘅各種書籍。"
 
 msgid "page.datasets.upload.aa_torrents"
 msgstr "由安娜檔案庫提供嘅 Torrents"
@@ -6261,4 +6296,3 @@ msgstr "下一頁"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "如果你遺失咗密鑰，請<a {a_contact}>聯絡我哋</a>並提供盡可能多嘅資料。"
-

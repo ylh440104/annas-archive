@@ -40,7 +40,7 @@ def account_index_page():
         account_id = account["account_id"]
 
         cursor.execute(
-            "SELECT mariapersist_memberships.membership_tier, mariapersist_memberships.membership_expiration, mariapersist_memberships.membership_start, mariapersist_memberships.bonus_downloads, (mariapersist_memberships.membership_expiration >= CURDATE() AND (mariapersist_memberships.membership_start <= CURDATE() OR mariapersist_memberships.membership_start IS NULL)) AS active, moved_to_memberships.account_id AS moved_to_account_id FROM mariapersist_memberships LEFT JOIN mariapersist_memberships moved_to_memberships ON (moved_to_memberships.moved_from_membership_id = mariapersist_memberships.membership_id) WHERE mariapersist_memberships.account_id = %(account_id)s",
+            "SELECT mariapersist_memberships.membership_tier, mariapersist_memberships.membership_expiration, mariapersist_memberships.membership_start, mariapersist_memberships.bonus_downloads, (mariapersist_memberships.membership_expiration >= CURDATE() AND (mariapersist_memberships.membership_start <= CURDATE() OR mariapersist_memberships.membership_start IS NULL)) AS active, moved_to_memberships.account_id AS moved_to_account_id, moved_from_memberships.account_id AS moved_from_account_id FROM mariapersist_memberships LEFT JOIN mariapersist_memberships moved_to_memberships ON (moved_to_memberships.moved_from_membership_id = mariapersist_memberships.membership_id) LEFT JOIN mariapersist_memberships moved_from_memberships ON (moved_from_memberships.membership_id = mariapersist_memberships.moved_from_membership_id) WHERE mariapersist_memberships.account_id = %(account_id)s",
             {"account_id": account_id},
         )
         memberships = cursor.fetchall()

@@ -30,6 +30,10 @@
           <!-- TODO:TRANSLATE -->
           (starts on {{ membership.membership_start | dateformat(format='long') }})
         {% endif %}
+        {% if membership.moved_from_account_id %}
+          <!-- TODO:TRANSLATE -->
+          (moved from account {{ membership.moved_from_account_id }})
+        {% endif %}
         {% if membership.moved_to_account_id %}
           <!-- TODO:TRANSLATE -->
           (moved to account {{ membership.moved_to_account_id }})

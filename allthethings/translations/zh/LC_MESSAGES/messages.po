@@ -1,3 +1,19 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-13 15:52+0000\n"
+"PO-Revision-Date: 2026-05-13 15:52+0000\n"
+"Last-Translator: shanet <shanet@users.noreply.translate.annas-archive.gl>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: ENCODING\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17.1\n"
+
 msgid "layout.index.invalid_request"
 msgstr "无效的请求。请访问 {websites}。"
 
@@ -1030,7 +1046,7 @@ msgid "page.login.lost_key_contact"
 msgstr "你可能需要临时创建一个新账号来联系我们。"
 
 msgid "page.account.logged_out.old_email.button"
-msgstr "旧的电子邮件账户？在这里输入您的<a {a_open}>电子邮件地址</a>。"
+msgstr "旧的仅电子邮件账户？在此输入您的<a {a_open}>电子邮件地址</a>。"
 
 msgid "page.list.title"
 msgstr "书单"
@@ -1056,21 +1072,18 @@ msgstr "列表为空。"
 msgid "page.list.new_item"
 msgstr "通过查找文件并打开“列表”选项卡，在列表中添加或删除文件。"
 
-#, fuzzy
 msgid "page.move_memberships.label1"
-msgstr "将所有会员资格从一个账户转移到另一个账户。所有会员资格都将被转移。如果新账户已拥有会员资格，则所有会员资格将并行生效（每日下载次数将累加）。"
+msgstr "将所有会员资格从一个账户转移到另一个账户。所有会员资格都将被转移。如果新账户已拥有会员资格，则所有会员资格将并行生效（即每日下载次数将累加）。"
 
 #, fuzzy
 msgid "page.move_memberships.label2"
 msgstr "为防止欺诈，转移后的会员资格将在 2 天后才开始生效，这 2 天将从每个会员资格中扣除，且不予退款。"
 
-#, fuzzy
 msgid "page.move_memberships.secretkey_from"
-msgstr "请输入要从中转出会员资格的账户（当前拥有会员资格）的密钥："
+msgstr "请输入要转出会员资格的账户（也就是当前拥有会员资格的账户）的密钥："
 
-#, fuzzy
 msgid "page.move_memberships.secretkey_to"
-msgstr "请输入要转入会员资格的账户（将获得会员资格）的密钥："
+msgstr "请输入要转入会员资格的账户（也就是将获得会员资格的账户）的密钥："
 
 #, fuzzy
 msgid "page.move_memberships.button"
@@ -4447,9 +4460,8 @@ msgstr "搜索"
 msgid "page.datasets.upload.source.aaaaarg"
 msgstr "来自 <a {a_href}>aaaaarg.fail</a>。看起来相当完整。来自我们的志愿者 <q>cgiym</q>。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.academia_edu"
-msgstr "抓取自 <a {a_academia}>Academia.edu</a>。由于体量较大，已拆分到单独的 <a {a_torrents}>torrents 页面</a>。"
+msgstr "抓取自 <a {a_academia}>Academia.edu</a>。由于体量较大，已拆分到单独的 <a {a_torrents}>种子页面</a>。"
 
 msgid "page.datasets.upload.source.acm"
 msgstr "来自 <a {a_href}><q>ACM Digital Library 2020</q></a> 的种子。与现有的论文集合有相当高的重叠，但很少有MD5匹配，因此我们决定完全保留它。"
@@ -4523,9 +4535,8 @@ msgstr "对 <a {a_href}>docer.pl</a> 的抓取，这是一个波兰的文件分�
 msgid "page.datasets.upload.source.duxiu_epub"
 msgstr "读秀 epub，直接来自读秀，由志愿者 <q>w</q> 收集。只有较新的读秀图书能通过电子书直接获取，因此这些大多应为新书。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.duxiu_torrents"
-msgstr "包含在 <a {a_duxiu_torrents}>Duxiu torrents 页面</a>中。"
+msgstr "包含在 <a {a_duxiu_torrents}>Duxiu 种子页面</a>中。"
 
 msgid "page.datasets.upload.source.duxiu_main"
 msgstr "志愿者 <q>m</q> 提供的剩余读秀文件，这些文件并非读秀专有的 PDG 格式（主要的 <a {a_href}>读秀数据集</a>）。从许多原始来源收集而来，但遗憾的是未在文件路径中保留这些来源信息。"
@@ -4579,9 +4590,8 @@ msgstr "来自志愿者“jnkrjdw”的各类图书。"
 msgid "page.datasets.upload.source.longquan_archives"
 msgstr "由志愿者 <q>c</q> 提供的<a {a_href}>龙泉精选司法档案</a>。部分 metadata 可在 <a {a_meta}>index for Longquan archives.xls</a> 中查看，更多信息见 <a {a_info}>instruction.txt</a>。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.magazines"
-msgstr "由安娜的档案收集的各类杂志合集。由于体量较大，已拆分到单独的 <a {a_torrents}>torrents 页面</a>。"
+msgstr "由安娜的档案收集的各类杂志合集。由于体量较大，已拆分到单独的 <a {a_torrents}>种子页面</a>。"
 
 msgid "page.datasets.upload.source.magzdb"
 msgstr "对 <a {a_href}>magzdb.org</a> 的抓取；该站是 Library Genesis 的盟友（libgen.rs 首页有链接），但不愿直接提供其文件。由志愿者 <q>p</q> 于 2023 年末获取。"
@@ -4604,9 +4614,8 @@ msgstr "来自 AvaxHome（俄罗斯文件分享网站）的电子书。"
 msgid "page.datasets.upload.source.newsarch_magz"
 msgstr "报纸与杂志存档。对应 <a {a1}><q>其他 metadata 抓取</q></a> 中的 <q>newsarch_magz</q> metadata。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.nexus_stc_2026_03"
-msgstr "Nexus/STC 文件（已针对 scihub 去重）。由于体量较大，已拆分到单独的 <a {a_torrents}>torrents 页面</a>。"
+msgstr "Nexus/STC 文件（已针对 scihub 去重）。由于体量较大，已拆分到单独的 <a {a_torrents}>种子页面</a>。"
 
 msgid "page.datasets.upload.source.pdcnet_org"
 msgstr "对 <a {a1}>Philosophy Documentation Center</a> 的抓取。"
@@ -4629,9 +4638,8 @@ msgstr "土耳其图书。PDF 标题包含该书的 ABNT。志愿者 <q>iar</q> 
 msgid "page.datasets.upload.source.twlibrary2"
 msgstr "影子库 <a {a_href1}>“台湾图书馆馆藏书籍（2T）”</a> 的抓取数据，由志愿者“woz9ts”提供。看起来它来源于这些官方网站 <a {a_href2}>[1]</a> <a {a_href3}>[2]</a>。我们将 <a {a_href4}>台湾特藏预览.zip</a> 与 <a {a_href5}>【新】台湾特藏目录.xlsx</a> 中的 metadata 进行了合并。我们 <a {a_href6}>将文件转换为 PDF</a>，同时也保留了 <a {a_href7}>原始 .zip 文件</a>（因为有些未能正确转换）。对应于 <a {a1}><q>其他 metadata 抓取数据</q></a> 中的 <q>twlibrary</q> metadata。"
 
-#, fuzzy
 msgid "page.datasets.upload.source.wikilib_2025_01"
-msgstr "抓取自 <a {a_wiki}>Wikimedia Commons Library 备份项目</a>。多为公有领域内容，但规模庞大且情况不稳定，我们认为值得额外保存。由于体量较大，已拆分到单独的 <a {a_torrents}>torrents 页面</a>。"
+msgstr "抓取自 <a {a_wiki}>Wikimedia Commons Library 备份项目</a>。多为公有领域内容，但规模庞大且情况不稳定，我们认为值得额外保存。由于体量较大，已拆分到单独的 <a {a_torrents}>种子页面</a>。"
 
 msgid "page.datasets.upload.source.wll2"
 msgstr "又一个<q>完整的世界图书馆</q>，原始库还包含视频与音乐。其作为历史上的一项奇观，以 <a {a_href1}>种子</a> 的形式被完整保存。"
@@ -6622,4 +6630,3 @@ msgstr "下一页"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "如果你丢失了密钥，请<a {a_contact}>联系我们</a>，并提供尽可能多的信息。"
-

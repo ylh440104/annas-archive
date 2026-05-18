@@ -417,8 +417,35 @@
                     const shuffledItems = [...items].sort(() => Math.random() - 0.5).slice(0, 8);
 
                     const titlesLength = shuffledItems.map((item) => item.title).join("   ").length;
-                    const scrollHtml = `<div class="shrink-0 min-w-full" style="animation: scroll ${Math.round(titlesLength/4)}s linear infinite">` + shuffledItems.map((item) => `<span class="inline-block truncate">&nbsp;•&nbsp;</span><a tabindex="-1" href="${(item.path[0] == '/' ? '' : '/') + item.path}" class="inline-block max-w-[50%] truncate">${item.title}</a>`).join('') + '</div>';
-                    document.querySelector('.js-recent-downloads-scroll').innerHTML = scrollHtml + scrollHtml;
+                    function cleanMd5(value) {
+                      const md5 = String(value || "").toLowerCase().replace(/[^a-f0-9]/g, "").slice(0, 32);
+                      return md5.length === 32 ? md5 : "";
+                    }
+                    function makeScrollRow() {
+                      const row = document.createElement("div");
+                      row.className = "shrink-0 min-w-full";
+                      row.style.animation = `scroll ${Math.round(titlesLength/4)}s linear infinite`;
+                      for (const item of shuffledItems) {
+                        const md5 = cleanMd5(item.md5);
+                        if (!md5) {
+                          continue;
+                        }
+                        const bullet = document.createElement("span");
+                        bullet.className = "inline-block truncate";
+                        bullet.textContent = "\u00a0\u2022\u00a0";
+                        const link = document.createElement("a");
+                        link.tabIndex = -1;
+                        link.href = `/md5/${md5}`;
+                        link.className = "inline-block max-w-[50%] truncate";
+                        link.textContent = item.title || "";
+                        row.appendChild(bullet);
+                        row.appendChild(link);
+                      }
+                      return row;
+                    }
+                    const scrollEl = document.querySelector('.js-recent-downloads-scroll');
+                    const row = makeScrollRow();
+                    scrollEl.replaceChildren(row, row.cloneNode(true));
                   }
 
                   function fetchNewRecentDownloads(cb) {

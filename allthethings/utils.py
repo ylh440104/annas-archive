@@ -815,6 +815,10 @@ def public_cache(cloudflare_minutes=0, minutes=0):
         @functools.wraps(f)
         def wrapped_f(*args, **kwargs):
             r = flask.make_response(f(*args, **kwargs))
+            if ACCOUNT_COOKIE_NAME in flask.request.cookies:
+                add_nocache_to_headers(r.headers)
+                r.headers.add("Vary", "Cookie")
+                return r
             if r.headers.get("Cache-Control") is not None:
                 r.headers.add("X-AA-Debug-Cache-Control", r.headers.get("Cache-Control"))
                 r.headers.add("Cloudflare-CDN-Cache-Control", r.headers.get("Cache-Control"))
@@ -876,6 +880,13 @@ def nice_json(some_dict):
 def convert_to_jsonc_str(item, indent_level=0):
     indent = "  " * indent_level
     inner_indent = "  " * (indent_level + 1)
+
+    def json_str(value):
+        return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
+
+    def jsonc_comment(value):
+        return str(value).replace("\r", " ").replace("\n", " ")
+
     if isinstance(item, dict):
         if len(item) == 0:
             return "{}"
@@ -887,7 +898,7 @@ def convert_to_jsonc_str(item, indent_level=0):
         while index < len(keys):
             key = keys[index]
             value = item[key]
-            if key.startswith("///"):
+            if isinstance(key, str) and key.startswith("///"):
                 # Block comment for the next key
                 if isinstance(value, list):
                     block_comments.extend(value)
@@ -895,7 +906,7 @@ def convert_to_jsonc_str(item, indent_level=0):
                     block_comments.append(value)
                 index += 1
                 continue
-            elif key.startswith("//"):
+            elif isinstance(key, str) and key.startswith("//"):
                 # Inline comment for the key without slashes
                 actual_key = key.lstrip("/")
                 inline_comments[actual_key] = value
@@ -905,20 +916,20 @@ def convert_to_jsonc_str(item, indent_level=0):
                 # Output block comments if any
                 if block_comments:
                     for comment_line in block_comments:
-                        output.append(f"{inner_indent}// {comment_line}")
+                        output.append(f"{inner_indent}// {jsonc_comment(comment_line)}")
                     block_comments = []
                 # Process the value
                 if isinstance(value, dict) or isinstance(value, list):
                     # Recursively process nested structures
                     value_str = convert_to_jsonc_str(value, indent_level + 1)
-                    line = f'{inner_indent}"{key}": {value_str}'
+                    line = f"{inner_indent}{json_str(key)}: {value_str}"
                 else:
                     # Simple value
-                    json_value = orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
-                    line = f'{inner_indent}"{key}": {json_value}'
+                    json_value = json_str(value)
+                    line = f"{inner_indent}{json_str(key)}: {json_value}"
                 # Append inline comment if any
                 if key in inline_comments:
-                    line += f" // {inline_comments[key]}"
+                    line += f" // {jsonc_comment(inline_comments[key])}"
                 output.append(f"{line},")
                 index += 1
         return "{\n" + "\n".join(output) + f"\n{indent}}}"
@@ -935,7 +946,7 @@ def convert_to_jsonc_str(item, indent_level=0):
             return "[\n" + ",\n".join(output) + f",\n{indent}]"
     else:
         # Leaf node
-        json_value = orjson.dumps(item, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
+        json_value = json_str(item)
         return json_value
 
 

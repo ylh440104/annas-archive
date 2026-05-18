@@ -15,6 +15,7 @@ import urllib.parse
 import traceback
 import jinja2
 import werkzeug.exceptions
+import shortuuid
 
 from celery import Celery
 from flask import Flask, request, g, redirect, make_response, render_template
@@ -200,6 +201,7 @@ def extensions(app):
     @app.before_request
     def before_req():
         g.known_mirror_mode = False
+        g.csp_nonce = shortuuid.random(length=25)
 
         try:
             request.args.get("test")
@@ -428,7 +430,8 @@ def extensions(app):
         response.headers.setdefault("Referrer-Policy", "same-origin")
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
-        response.headers.setdefault("Content-Security-Policy", "default-src 'self'; img-src *")
+        # TODO: replace 'unsafe-inline' declarations with 'nonce-{g.csp_nonce}'. https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/work_items/331
+        response.headers.setdefault("Content-Security-Policy", f"default-src 'self'; img-src * data: blob:; connect-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'")
         if g.secure_domain:
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 

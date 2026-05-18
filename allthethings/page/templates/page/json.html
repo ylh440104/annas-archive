@@ -4,6 +4,6 @@
 
 {% block main %}
   <div id="editor" class="height: 100vh;"></div>
-  <script type="application/json" id="json-data">{{ nice_json | safe }}</script>
+  <script type="application/json" id="json-data">{{ nice_json | replace('</', '<\\/') | safe }}</script>
   <script src="{{ url_for('static', filename='js/codemirror-json.js') }}"></script>
 {% endblock %}

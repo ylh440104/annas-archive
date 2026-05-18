@@ -880,11 +880,11 @@ def convert_to_jsonc_str(item, indent_level=0):
     indent = "  " * indent_level
     inner_indent = "  " * (indent_level + 1)
 
-    def html_safe_json_str(value):
-        return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8").replace("</", "<\\/")
+    def json_str(value):
+        return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS, default=str).decode("utf-8")
 
-    def html_safe_jsonc_comment(value):
-        return str(value).replace("\r", " ").replace("\n", " ").replace("</", "<\\/")
+    def jsonc_comment(value):
+        return str(value).replace("\r", " ").replace("\n", " ")
 
     if isinstance(item, dict):
         if len(item) == 0:
@@ -915,20 +915,20 @@ def convert_to_jsonc_str(item, indent_level=0):
                 # Output block comments if any
                 if block_comments:
                     for comment_line in block_comments:
-                        output.append(f"{inner_indent}// {html_safe_jsonc_comment(comment_line)}")
+                        output.append(f"{inner_indent}// {jsonc_comment(comment_line)}")
                     block_comments = []
                 # Process the value
                 if isinstance(value, dict) or isinstance(value, list):
                     # Recursively process nested structures
                     value_str = convert_to_jsonc_str(value, indent_level + 1)
-                    line = f"{inner_indent}{html_safe_json_str(key)}: {value_str}"
+                    line = f"{inner_indent}{json_str(key)}: {value_str}"
                 else:
                     # Simple value
-                    json_value = html_safe_json_str(value)
-                    line = f"{inner_indent}{html_safe_json_str(key)}: {json_value}"
+                    json_value = json_str(value)
+                    line = f"{inner_indent}{json_str(key)}: {json_value}"
                 # Append inline comment if any
                 if key in inline_comments:
-                    line += f" // {html_safe_jsonc_comment(inline_comments[key])}"
+                    line += f" // {jsonc_comment(inline_comments[key])}"
                 output.append(f"{line},")
                 index += 1
         return "{\n" + "\n".join(output) + f"\n{indent}}}"
@@ -945,7 +945,7 @@ def convert_to_jsonc_str(item, indent_level=0):
             return "[\n" + ",\n".join(output) + f",\n{indent}]"
     else:
         # Leaf node
-        json_value = html_safe_json_str(item)
+        json_value = json_str(item)
         return json_value
 
 

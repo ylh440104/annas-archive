@@ -76,23 +76,24 @@ FAST_DOWNLOAD_DOMAINS = [
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
-FAST_DOWNLOAD_DOMAINS2 = [
-    x
-    for x in [
-        "asuycdg5.org",
-        "http://62.182.80.139:6060",
-        "asuycdg5.org",
-        "http://62.182.80.139:6060",
-        "asuycdg5.org",
-        "http://62.182.80.139:6060",
-        "http://45.151.91.208:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
-        "wbsg8v.xyz",
-        "http://45.3.63.28:6060",
-    ]
-    if x is not None
-]  # KEEP SAME LENGTH (1)
+FAST_DOWNLOAD_DOMAINS2 = FAST_DOWNLOAD_DOMAINS # TODO: restore when asuycdg5.org is back
+# FAST_DOWNLOAD_DOMAINS2 = [
+#     x
+#     for x in [
+#         "asuycdg5.org",
+#         "http://62.182.80.139:6060",
+#         "asuycdg5.org",
+#         "http://62.182.80.139:6060",
+#         "asuycdg5.org",
+#         "http://62.182.80.139:6060",
+#         "http://45.151.91.208:6060",
+#         "b4mcx2ml.net",
+#         "http://93.123.118.11:6060",
+#         "wbsg8v.xyz",
+#         "http://45.3.63.28:6060",
+#     ]
+#     if x is not None
+# ]  # KEEP SAME LENGTH (1)
 SECURE_LINK_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
     "http://93.123.118.11:6060": "b4mcx2ml.net",

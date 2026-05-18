@@ -271,6 +271,9 @@ def generate_torrents_page():
 @dyn.get("/dyn/torrents/latest_aac_meta/<string:collection>.torrent")
 @allthethings.utils.no_cache()
 def torrents_latest_aac_page(collection):
+    if re.fullmatch(r"[A-Za-z0-9_]+", collection or "") is None:
+        return "Invalid collection", 400
+
     with mariapersist_engine.connect() as connection:
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.DictCursor)

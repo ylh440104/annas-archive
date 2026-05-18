@@ -149,15 +149,17 @@ def account_index_post_page():
         )
         mariapersist_session.commit()
 
-        account_token = jwt.encode(payload={"a": account_id, "iat": datetime.datetime.now(tz=datetime.timezone.utc)}, key=SECRET_KEY, algorithm="HS256")
+        account_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
+        account_token = jwt.encode(payload={"a": account_id, "iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": account_token_expires}, key=SECRET_KEY, algorithm="HS256")
         resp = make_response(redirect("/account/", code=302))
         resp.set_cookie(
             key=allthethings.utils.ACCOUNT_COOKIE_NAME,
             value=allthethings.utils.strip_jwt_prefix(account_token),
-            expires=datetime.datetime(9999, 1, 1),
+            expires=account_token_expires,
             httponly=True,
             secure=g.secure_domain,
             domain=g.base_domain,
+            samesite="Lax",
         )
         return resp
 

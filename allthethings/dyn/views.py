@@ -1316,7 +1316,7 @@ def account_buy_membership():
             response.raise_for_status()
             donation_json["payment3_request"] = response.json()
             if str(donation_json["payment3_request"]["code"]) != "1":
-                print(f"Warning payment3_request error: {donation_json['payment3_request']=} for {orjson.dumps(payment3_body).decode()=}")
+                print(f"Warning payment3_request error: {donation_json['payment3_request']=} for payment3_body={orjson.dumps({**payment3_body, 'sign': '[redacted]'}).decode()}")
                 return orjson.dumps({"error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")})
 
         if method in ["payment1b_alipay", "payment1b_alipay_cc", "payment1b_wechat", "payment1c_alipay", "payment1c_alipay_cc", "payment1c_wechat"]:
@@ -1443,7 +1443,7 @@ def account_buy_membership():
                             "error": gettext("dyn.buy_membership.error.unknown", email="https://annas-archive.gl/contact")
                             + " Error code: "
                             + allthethings.utils.print_and_get_secure_error_md5_str(
-                                f"unknown error in payment2 with code missing: {donation_json['payment2_request']} /// {curlify2.to_curl(response.request)}"
+                                f"unknown error in payment2 with code missing: {donation_json['payment2_request']} /// request_url={response.request.url}"
                             )
                         }
                     )
@@ -1564,13 +1564,13 @@ def log_search():
 @dyn.get("/dyn/payment1b_notify/")
 @allthethings.utils.no_cache()
 def payment1b_notify():
-    return payment1_common_notify(PAYMENT1B_KEY, "payment1b_notify")
+    return payment1_common_notify(PAYMENT1B_KEY, PAYMENT1B_ID, "payment1b_notify")
 
 
 @dyn.get("/dyn/payment1c_notify/")
 @allthethings.utils.no_cache()
 def payment1c_notify():
-    return payment1_common_notify(PAYMENT1C_KEY, "payment1c_notify")
+    return payment1_common_notify(PAYMENT1C_KEY, PAYMENT1C_ID, "payment1c_notify")
 
 
 # @dyn.get("/dyn/payment1d_notify/")
@@ -1579,7 +1579,7 @@ def payment1c_notify():
 #     return payment1_common_notify(PAYMENT1D_KEY, 'payment1d_notify')
 
 
-def payment1_common_notify(sign_key, data_key):
+def payment1_common_notify(sign_key, expected_pid, data_key):
     data = {
         # Note that these are sorted by key.
         "money": request.args.get("money"),
@@ -1590,10 +1590,13 @@ def payment1_common_notify(sign_key, data_key):
         "trade_status": request.args.get("trade_status"),
         "type": request.args.get("type"),
     }
+    if data["pid"] != expected_pid:
+        print(f"Warning: failed {data_key} request because of unexpected pid.")
+        return "fail"
     sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + sign_key
     sign = hashlib.md5((sign_str).encode()).hexdigest()
-    if sign != request.args.get("sign"):
-        print(f"Warning: failed {data_key} request because of incorrect signature {sign_str} /// {dict(request.args)}.")
+    if not hmac.compare_digest(sign, request.args.get("sign", "")):
+        print(f"Warning: failed {data_key} request because of incorrect signature for out_trade_no={data['out_trade_no']}.")
         return "fail"
     if data["trade_status"] == "TRADE_SUCCESS":
         with mariapersist_engine.connect() as connection:
@@ -1610,14 +1613,20 @@ def payment1_common_notify(sign_key, data_key):
 @dyn.post("/dyn/payment2_notify/")
 @allthethings.utils.no_cache()
 def payment2_notify():
-    sign_str = orjson.dumps(dict(sorted(request.json.items())))
-    if request.headers.get(PAYMENT2_SIG_HEADER) != hmac.new(PAYMENT2_HMAC.encode(), sign_str, hashlib.sha512).hexdigest():
-        print(f"Warning: failed payment2_notify request because of incorrect signature {sign_str} /// {dict(sorted(request.json.items()))}.")
+    payload = request.get_json(silent=True) or {}
+    sign_str = orjson.dumps(dict(sorted(payload.items())))
+    expected_sig = hmac.new(PAYMENT2_HMAC.encode(), sign_str, hashlib.sha512).hexdigest()
+    if not hmac.compare_digest(request.headers.get(PAYMENT2_SIG_HEADER or "", ""), expected_sig):
+        print("Warning: failed payment2_notify request because of incorrect signature.")
         return "Bad request", 404
+    payment_id = payload.get("payment_id")
+    if not allthethings.utils.is_safe_payment2_id(payment_id):
+        print("Warning: failed payment2_notify request because of invalid payment_id.")
+        return "Bad request", 400
     with mariapersist_engine.connect() as connection:
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.DictCursor)
-        _payment2_status, payment2_request_success, _payment2_confirmed = allthethings.utils.payment2_check(lambda: cursor, request.json["payment_id"])
+        _payment2_status, payment2_request_success, _payment2_confirmed = allthethings.utils.payment2_check(lambda: cursor, payment_id)
         if not payment2_request_success:
             return "Error happened", 404
     return ""
@@ -1637,8 +1646,8 @@ def payment3_notify():
     }
     sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
     sign = hashlib.md5((sign_str).encode()).hexdigest()
-    if sign != request.form.get("sign", ""):
-        print(f"Warning: failed payment3_status_callback request because of incorrect signature {sign_str} /// {dict(request.args)}.")
+    if not hmac.compare_digest(sign, request.form.get("sign", "")):
+        print(f"Warning: failed payment3_status_callback request because of incorrect signature for mchOrderId={data['mchOrderId']}.")
         return "FAIL"
     if str(data["status"]) in ["2", "3"]:
         with mariapersist_engine.connect() as connection:
@@ -1689,9 +1698,9 @@ def payment3_notify():
 @dyn.post("/dyn/gc_notify/")
 @allthethings.utils.no_cache()
 def gc_notify():
-    sig = request.headers["X-GC-NOTIFY-SIG"]
-    if sig != GC_NOTIFY_SIG:
-        print(f"Warning: gc_notify message has incorrect signature: {sig=}")
+    sig = request.headers.get("X-GC-NOTIFY-SIG", "")
+    if not hmac.compare_digest(sig, GC_NOTIFY_SIG or ""):
+        print("Warning: gc_notify message has incorrect signature")
         return "", 404
 
     time.sleep(random.random() * 8)

@@ -8,7 +8,6 @@ import pymysql
 import hashlib
 import hmac
 import httpx
-import curlify2
 import babel.numbers as babel_numbers
 import io
 import random

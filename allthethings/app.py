@@ -431,7 +431,10 @@ def extensions(app):
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         # TODO: replace 'unsafe-inline' declarations with 'nonce-{g.csp_nonce}'. https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/work_items/331
-        response.headers.setdefault("Content-Security-Policy", f"default-src 'self'; img-src * data: blob:; connect-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'")
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src * data: blob:; connect-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'",
+        )
         if g.secure_domain:
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 

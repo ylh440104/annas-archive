@@ -76,7 +76,7 @@ FAST_DOWNLOAD_DOMAINS = [
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
-FAST_DOWNLOAD_DOMAINS2 = FAST_DOWNLOAD_DOMAINS # TODO: restore when asuycdg5.org is back
+FAST_DOWNLOAD_DOMAINS2 = FAST_DOWNLOAD_DOMAINS  # TODO: restore when asuycdg5.org is back
 # FAST_DOWNLOAD_DOMAINS2 = [
 #     x
 #     for x in [

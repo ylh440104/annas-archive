@@ -2375,16 +2375,20 @@ def payment2_check_recent_days(since_days, sleep_seconds):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
         datetime_from = datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(days=int(since_days))
+        print(f"Querying list of donations {datetime_from=}")
         # Don't close "payment2" quote, so we also catch strings like "payment2cashapp".
         cursor.execute(
             'SELECT * FROM mariapersist_donations WHERE created >= %(datetime_from)s AND processing_status IN (0,2,3,4,6) AND json LIKE \'%%"method":"payment2%%\'', {"datetime_from": datetime_from}
         )
+        print("Getting list of donations")
         donations = list(cursor.fetchall())
+        print(f"Found donations {len(donations)=}")
         for donation in tqdm.tqdm(donations, bar_format="{l_bar}{bar}{r_bar} {eta}"):
             donation_json = orjson.loads(donation["json"])
             payment2_status, payment2_request_success, payment2_confirmed = allthethings.utils.payment2_check(
-                lambda: allthethings.utils.get_cursor_ping(mariapersist_session), donation_json["payment2_request"]["payment_id"]
+                lambda: allthethings.utils.get_cursor_ping(mariapersist_session), str(donation_json["payment2_request"]["payment_id"])
             )
+            # print(f"{payment2_status=}, {payment2_request_success=}, {payment2_confirmed=}")
             if not payment2_request_success:
                 raise Exception("Not payment2_request_success in donation_page")
             if payment2_confirmed:

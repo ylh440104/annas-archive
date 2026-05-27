@@ -1622,7 +1622,7 @@ def payment2_notify():
     if not hmac.compare_digest(request.headers.get(PAYMENT2_SIG_HEADER or "", ""), expected_sig):
         print("Warning: failed payment2_notify request because of incorrect signature.")
         return "Bad request", 404
-    payment_id = payload.get("payment_id")
+    payment_id = str(payload.get("payment_id"))
     if not allthethings.utils.is_safe_payment2_id(payment_id):
         print("Warning: failed payment2_notify request because of invalid payment_id.")
         return "Bad request", 400

@@ -411,7 +411,7 @@ def donation_page(donation_or_receipt_id):
 
             mariapersist_session.connection().connection.ping(reconnect=True)
             cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
-            payment2_status, payment2_request_success, _payment2_confirmed = allthethings.utils.payment2_check(lambda: cursor, donation_json["payment2_request"]["payment_id"])
+            payment2_status, payment2_request_success, _payment2_confirmed = allthethings.utils.payment2_check(lambda: cursor, str(donation_json["payment2_request"]["payment_id"]))
             if not payment2_request_success:
                 # TODO:TRANSLATE (and change dyn.buy_membership.error.unknown to this text too)
                 return "An unexpected error occurred with the donation, please try again in a few minutes. If this keeps happening, please email us.", 500

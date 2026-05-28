@@ -3482,21 +3482,30 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
             scimag_thousand_dir = scimag_id // 1000
             scimag_filename = urllib.parse.quote(source_record["scimag_archive_path"].replace("\\", "/"))
 
-            scimag_torrent_path = f"external/scihub/sm_{scimag_hundredthousand_dir:03}00000-{scimag_hundredthousand_dir:03}99999.torrent"
-            if scimag_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
-                additional["torrent_paths"].append(
-                    {
-                        "collection": "scihub",
-                        "torrent_path": scimag_torrent_path,
-                        "file_level1": f"libgen.scimag{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999.zip",
-                        "file_level2": scimag_filename,
-                    }
-                )
-
             if scimag_id <= 87599999:
                 add_partner_servers(f"g4/scimag/{scimag_hundredthousand_dir:03}00000/{scimag_thousand_dir:05}000/{scimag_filename}", "scimag", aarecord, additional)
+                scimag_torrent_path = f"external/scihub/sm_{scimag_hundredthousand_dir:03}00000-{scimag_hundredthousand_dir:03}99999.torrent"
+                if scimag_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
+                    additional["torrent_paths"].append(
+                        {
+                            "collection": "scihub",
+                            "torrent_path": scimag_torrent_path,
+                            "file_level1": f"libgen.scimag{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999.zip",
+                            "file_level2": scimag_filename,
+                        }
+                    )
             else:
-                add_partner_servers(f"gi/lglihard/scimag/libgen.scimag{scimag_hundredthousand_dir:03}00000-{scimag_hundredthousand_dir:03}00999/{scimag_filename}", "scimag", aarecord, additional)
+                add_partner_servers(f"gi/lglihard/scimag/libgen.scimag{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999/{scimag_filename}", "scimag", aarecord, additional)
+                scimag_torrent_path = f"external/scihub/sm_{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999.torrent"
+                if scimag_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
+                    additional["torrent_paths"].append(
+                        {
+                            "collection": "scihub",
+                            "torrent_path": scimag_torrent_path,
+                            "file_level1": f"libgen.scimag{scimag_thousand_dir:05}000-{scimag_thousand_dir:05}999.zip",
+                            "file_level2": scimag_filename,
+                        }
+                    )
 
         lglicomics_id = source_record["comics_id"]
         if lglicomics_id > 0 and lglicomics_id < 2899000:  # 004_lgli_upload_hardlink.sh

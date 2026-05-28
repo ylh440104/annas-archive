@@ -430,11 +430,14 @@ def extensions(app):
         response.headers.setdefault("Referrer-Policy", "same-origin")
         response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
-        # TODO: replace 'unsafe-inline' declarations with 'nonce-{g.csp_nonce}'. https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/work_items/331
-        response.headers.setdefault(
-            "Content-Security-Policy",
-            "default-src 'self'; img-src * data: blob:; connect-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'",
-        )
+        # https://software.annas-archive.gl/AnnaArchivist/annas-archive/-/work_items/331
+        # TODO: replace 'connect-src', 'frame-src', 'worker-src' and 'style-src' loose declarations with more specific ones (make sure /scidb and /view keep working)
+        # TODO: Bring back CSP but only with thorough testing of /scidb and /view (see README for /view test files)
+        # TODO: replace 'unsafe-inline' declarations with 'nonce-{g.csp_nonce}'.
+        # response.headers.setdefault(
+        #     "Content-Security-Policy",
+        #     "default-src 'self'; img-src * data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' data: blob: *; object-src 'none'; connect-src 'self' data: blob: *; frame-src data: blob: *; worker-src data: blob: *",
+        # )
         if g.secure_domain:
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 

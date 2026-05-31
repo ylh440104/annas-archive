@@ -412,6 +412,20 @@ class TestErrorCases:
         with pytest.raises(ValueError, match="must have a non-empty 'href'"):
             translate_html.translate_jinja_template(None, html)
 
+    def test_empty_tmsgid_raises_error(self):
+        """An empty t-msgid attribute raises a clear error (not silently keyed off '')."""
+        html = '<p t-msgid="">Hello</p>'
+
+        with pytest.raises(ValueError, match="empty t-msgid"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_relative_link_without_path_raises_error(self):
+        """A relative <a> href with no path (e.g. a bare fragment) raises a clear error."""
+        html = '<p t-msgid="msg">Click <a href="#section">here</a></p>'
+
+        with pytest.raises(ValueError, match="must have a path"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestJinjaPreservation:
     """Tests for preserving existing Jinja expressions during processing."""

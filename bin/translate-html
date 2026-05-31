@@ -60,7 +60,6 @@ def is_external_link(href: str) -> bool:
     # trusted build-time templates (not untrusted input), so a spoofed host can't reach here.
     # A real allowlist would also regress legit sister-domain links, so the loose match is fine.
     url = urllib.parse.urlparse(href)
-    assert url, f"Invalid URL: {href}"
     # An empty scheme paired with a hostname is a protocol-relative URL (//host/...); treat it
     # as external too. The hostname check still excludes relative paths, fragments, and mailto:.
     return url.scheme in ("http", "https", "") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
@@ -105,7 +104,6 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     """
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
-    assert url, f"Invalid URL: {href}"
 
     domain = url.hostname
 
@@ -138,7 +136,8 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
             domain = domain[:-3]
     else:
         # If the URL has no hostname, treat it as a relative link, and extract the filename or last path segment.
-        assert url.path, f"<a> tag with a relative URL must have a path. Found in block '{keypath}'."
+        if not url.path:
+            raise ValueError(f"<a> tag with a relative URL must have a path. Found in block '{keypath}'.")
         if url.path.startswith("/blog/"):
             domain = "blog"
         else:
@@ -472,7 +471,8 @@ class HTMLTranslator:
         data_key, translation_key = next(((k, v) for k, v in new_data.items() if k[1] == "t-msgid"), (None, None))
         if data_key:
             del new_data[data_key]
-        assert translation_key, f"expected a t-msgid but didn't find one on {token}"
+        if not translation_key:
+            raise ValueError(f"<{token['name']}> has an empty t-msgid attribute; t-msgid must be non-empty.")
 
         marker_id = f"__TRANSLATION_MARKER_{uuid.uuid4().hex}__"
         self.context_stack.append(TranslationContext(tag=token["name"], key=translation_key, marker=marker_id))

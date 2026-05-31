@@ -605,6 +605,27 @@ class TestSlugifyUrl:
         result = slugify_url("https://annas-archive.org/page", keypath="test", attrs_dict=attrs_dict)
         assert "annas_archive" in result
 
+    def test_slugify_does_not_trust_spoofed_wikipedia_host(self):
+        """A hostname like wikipedia.org.evil.com must not be keyed as 'wikipedia'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://wikipedia.org.evil.com/foo", keypath="test", attrs_dict={})
+        assert result == "wikipedia_org_evil"
+
+    def test_slugify_does_not_trust_spoofed_github_host(self):
+        """A hostname like github.com.evil.com must not be keyed as 'github'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://github.com.evil.com/a/b", keypath="test", attrs_dict={})
+        assert result == "github_com_evil"
+
+    def test_slugify_does_not_trust_spoofed_gitlab_host(self):
+        """A hostname like gitlab.com.evil.com must not be keyed as 'gitlab'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://gitlab.com.evil.com/a/b", keypath="test", attrs_dict={})
+        assert result == "gitlab_com_evil"
+
     def test_slugify_numeric_prefix(self):
         """Test that numeric-starting keys get 'a_' prefix."""
         from translate_html import slugify_url

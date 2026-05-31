@@ -612,6 +612,13 @@ class TestSlugifyUrl:
         result = slugify_url("/about", keypath="test", attrs_dict=attrs_dict)
         assert result == "about"
 
+    def test_slugify_relative_url_trailing_slash(self):
+        """A relative URL ending in '/' uses the last non-empty path segment, not an empty key."""
+        from translate_html import slugify_url
+
+        result = slugify_url("/some/dir/", keypath="test", attrs_dict={})
+        assert result == "dir"
+
     def test_slugify_with_fragment(self):
         """Test that URL fragments are included in the key."""
         from translate_html import slugify_url

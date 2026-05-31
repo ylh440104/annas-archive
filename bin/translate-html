@@ -129,7 +129,9 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
         if url.path.startswith("/blog/"):
             domain = "blog"
         else:
-            domain = url.path.split("/")[-1]  # Use the last segment of the path as the domain.
+            # Use the last non-empty path segment as the domain, so a trailing slash
+            # (e.g. "/some/dir/") keys off "dir" rather than an empty string.
+            domain = url.path.strip("/").split("/")[-1]
             domain = domain.split(".")[0]  # Remove any file extension.
 
     # Replace dots and dashes with underscores to create a valid key.

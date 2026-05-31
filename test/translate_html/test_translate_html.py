@@ -195,6 +195,12 @@ class TestManualPlaceholders:
         assert messages[0].string == "Hello <span {user_name}>User</span>"
         assert "user_name=" in result
 
+    def test_manual_key_invalid_identifier_raises(self):
+        """A t-key that isn't a valid identifier must raise, not emit an invalid gettext kwarg."""
+        html = '<p t-msgid="msg">Click <a href="/page" t-key="foo-bar">here</a></p>'
+        with pytest.raises(ValueError, match="not a valid identifier"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestJinjaExpressions:
     """Tests for t-expr tags with Jinja expressions."""
@@ -220,6 +226,13 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg"><t-expr>{{ value }}</t-expr></p>'
 
         with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_expression_invalid_key_raises(self):
+        """A t-expr t-key that isn't a valid identifier must raise."""
+        html = '<p t-msgid="msg"><t-expr t-key="foo-bar">{{ value }}</t-expr></p>'
+
+        with pytest.raises(ValueError, match="not a valid identifier"):
             translate_html.translate_jinja_template(None, html)
 
     def test_expression_with_literal_number(self):
@@ -576,6 +589,13 @@ class TestPlaceholderTags:
         html = '<p t-msgid="msg"><t-placeholder></t-placeholder></p>'
 
         with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_placeholder_invalid_key_raises(self):
+        """A t-placeholder t-key that isn't a valid identifier must raise."""
+        html = '<p t-msgid="msg">x<t-placeholder t-key="foo-bar"></t-placeholder></p>'
+
+        with pytest.raises(ValueError, match="not a valid identifier"):
             translate_html.translate_jinja_template(None, html)
 
     def test_placeholder_with_content_ignored(self):

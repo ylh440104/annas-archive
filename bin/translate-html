@@ -74,6 +74,19 @@ def secure_external_link(href: str, attrs_dict: dict[str, str | None]):
         attrs_dict["target"] = "_blank"
 
 
+def validate_placeholder_key(key: str, *, keypath: str) -> str:
+    """Ensure a manual t-key is usable as a gettext() keyword argument.
+
+    Placeholder keys are emitted as keyword arguments (gettext('msg', key=...)), so a key
+    that isn't a valid identifier (e.g. 'foo-bar') would produce a Jinja syntax error at
+    render time. Auto-generated <a> keys are already validated in slugify_url; this guards
+    the manual t-key paths the same way.
+    """
+    if not key.isidentifier():
+        raise ValueError(f"t-key {key!r} in block {keypath!r} is not a valid identifier; it must work as a gettext keyword argument.")
+    return key
+
+
 def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -> str:
     """
     Generate a readable, unique placeholder key for a URL.
@@ -565,6 +578,7 @@ class HTMLTranslator:
             if tag == "t-expr":
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-expr> tag is missing 't-key' attribute.")
+                key = validate_placeholder_key(key, keypath=parent_translation_key)
                 self.current_t_expr_info = TranslationExprInfo(key=key, value="")
                 return
 
@@ -574,13 +588,14 @@ class HTMLTranslator:
                 # in the gettext() call but not in the actual translation.
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-placeholder> tag is missing 't-key' attribute.")
+                key = validate_placeholder_key(key, keypath=parent_translation_key)
                 placeholders[key] = '""'
                 self.inside_t_placeholder = True
                 return
 
             elif "t-key" in attrs_dict:
                 # Manual placeholder key specified with t-key attribute
-                placeholder_key = str(attrs_dict.pop("t-key"))
+                placeholder_key = validate_placeholder_key(str(attrs_dict.pop("t-key")), keypath=parent_translation_key)
                 if tag == "a" and (href := attrs_dict.get("href", None)) is not None:
                     if is_external_link(href):
                         secure_external_link(href, attrs_dict)

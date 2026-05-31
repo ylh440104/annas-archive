@@ -89,6 +89,19 @@ class TestBasicTranslation:
         # < and > should be escaped as &lt; and &gt; in the translation string
         assert messages[0].string == "Use &lt; and &gt; to compare"
 
+    def test_nonkeyed_nested_tag_attribute_escaping(self):
+        """Non-keyed nested-tag attribute values are escaped: % is doubled and quotes don't break the msgstr."""
+        html = "<p t-msgid=\"m\">A <span data-pct=\"100%\" title='say &quot;hi&quot;'>x</span> b</p>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+        msgstr = messages[0].string
+
+        # % must be doubled so the msgstr stays a valid Python %-format template (gettext substitutes with %).
+        assert "100%%" in msgstr
+        rendered = msgstr % {}  # must not raise ValueError
+        assert 'data-pct="100%"' in rendered
+        # The double-quote in the value must not terminate the attribute and corrupt the markup.
+        assert 'say "hi"' in rendered
+
 
 class TestLinkPlaceholders:
     """Tests for automatic link placeholder generation."""

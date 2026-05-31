@@ -772,5 +772,19 @@ class TestScriptAndStylePreservation:
         assert "=&gt;" not in result
 
 
+class TestOutputFilename:
+    """Tests for deriving an output filename from a source filename."""
+
+    def test_j2_extension_becomes_html(self):
+        from translate_html import output_filename_for
+
+        assert output_filename_for("page.html.j2") == "page.html"
+
+    def test_non_j2_filename_unchanged(self):
+        from translate_html import output_filename_for
+
+        assert output_filename_for("page.html") == "page.html"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

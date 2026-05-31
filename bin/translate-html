@@ -55,6 +55,13 @@ def find_project_root(start: Path) -> Path:
     raise FileNotFoundError(f"No pyproject.toml found in any ancestor of {start}")
 
 
+def output_filename_for(name: str) -> str:
+    """Map a source filename to its output name: ``*.html.j2`` becomes ``*.html``, otherwise unchanged."""
+    if name.endswith(".html.j2"):
+        return f"{name.rsplit('.html.j2', 1)[0]}.html"
+    return name
+
+
 def is_external_link(href: str) -> bool:
     # The prefix-only match treats `annas-archive.<attacker>` as internal, but hrefs come from
     # trusted build-time templates (not untrusted input), so a spoofed host can't reach here.
@@ -235,45 +242,19 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                     yield data
                     continue
 
-                case {"type": "StartTagWithJinjaAttr" | "EmptyTagWithJinjaAttr", "data": dict(data)}:
+                case {"type": "StartTag" | "EmptyTag" | "StartTagWithJinjaAttr" | "EmptyTagWithJinjaAttr", "data": dict(data)}:
                     yield f"<{token['name']}"
 
                     for (namespace, name), value in token["data"].items():
                         yield f" {name}"
                         if "JINJA_PLACEHOLDER=" in value:
-                            # If a placeholder is in the value, render the attribute raw, without escaping.
+                            # A placeholder in the value is rendered raw, without escaping, so the
+                            # restore pass can recover the original Jinja. Only *WithJinjaAttr tokens
+                            # carry such a value (JinjaPlaceholderFilter classifies them by it), so
+                            # this branch is inert for plain StartTag/EmptyTag tokens.
                             yield f'="{value}"'
-                        else:
-                            # Otherwise, use the default escaping
-                            if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
-                                yield "="
-                                # if we're in here, we're going to print the value
-                                if self.escape_lt_in_attrs:
-                                    # ask sax to convert &lt; back to < right after it does the other conversion
-                                    yield quoteattr(value, {"&lt;": "<"})
-                                else:
-                                    yield quoteattr(value)
-
-                    if token["name"] in html5lib.constants.voidElements and self.use_trailing_solidus:
-                        if self.space_before_trailing_solidus:
-                            yield " "
-                        yield "/"
-
-                    yield ">"
-                    if token["name"] in html5lib.constants.rcdataElements:
-                        in_cdata = True
-                    continue
-
-                case {"type": "StartTag" | "EmptyTag", "data": dict(data)}:
-                    yield f"<{token['name']}"
-
-                    for (namespace, name), value in token["data"].items():
-                        yield f" {name}"
-
-                        # Otherwise, use the default escaping
-                        if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
+                        elif not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
                             yield "="
-                            # if we're in here, we're going to print the value
                             if self.escape_lt_in_attrs:
                                 # ask sax to convert &lt; back to < right after it does the other conversion
                                 yield quoteattr(value, {"&lt;": "<"})
@@ -1071,22 +1052,12 @@ if __name__ == "__main__":
 
             output_path = None
             if args.in_place:
-                if input_file.name.endswith(".html.j2"):
-                    stem = input_file.name.rsplit(".html.j2", 1)[0]
-                    output_filename = f"{stem}.html"
-                    output_path = input_file.parent / output_filename
-                else:
-                    # Overwrite the original file if not a .html.j2 file
-                    output_path = input_file
+                # Writes alongside the source; for a non-.html.j2 file this is the original file.
+                output_path = input_file.parent / output_filename_for(input_file.name)
             elif args.output_dir:
                 output_dir = Path(args.output_dir)
                 output_dir.mkdir(parents=True, exist_ok=True)
-                if input_file.name.endswith(".html.j2"):
-                    stem = input_file.name.rsplit(".html.j2", 1)[0]
-                    output_filename = f"{stem}.html"
-                else:
-                    output_filename = input_file.name
-                output_path = output_dir / output_filename
+                output_path = output_dir / output_filename_for(input_file.name)
             elif args.output_file:
                 # This branch is only taken when there is one file
                 output_path = Path(args.output_file)

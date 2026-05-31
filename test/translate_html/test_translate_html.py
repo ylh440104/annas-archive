@@ -512,6 +512,17 @@ class TestOptionTagSpecialHandling:
         assert "opt1" in msg_ids
         assert "opt2" in msg_ids
 
+    def test_duplicate_tmsgid_across_options_raises(self):
+        """A t-msgid reused across separate <option> tags must raise, like the top-level path."""
+        html = """
+            <select>
+                <option><span t-msgid="dup">First</span></option>
+                <option><span t-msgid="dup">Second</span></option>
+            </select>
+        """
+        with pytest.raises(ValueError, match="Duplicate t-msgid: 'dup'"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestPlaceholderTags:
     """Tests for t-placeholder tags that create empty placeholders."""

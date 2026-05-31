@@ -383,10 +383,13 @@ class HTMLTranslator:
                 # Use a new translator instance to process the inner content.
                 rewritten_content, inner_messages = translate_jinja_template(self.file_path, content)
 
-                # Merge the translations collected from the inner content.
+                # Merge the translations collected from the inner content, rejecting duplicate
+                # keys just like the top-level path so a reused t-msgid can't silently drop a
+                # translation.
                 for msg in inner_messages:
-                    if msg.id not in self.translations:
-                        self.translations[cast(str, msg.id)] = cast(str, msg.string)
+                    if msg.id in self.translations:
+                        raise ValueError(f"Duplicate t-msgid: {msg.id!r} already exists.")
+                    self.translations[cast(str, msg.id)] = cast(str, msg.string)
 
                 return f"{start_tag}{rewritten_content}{end_tag}"
             return match.group(0)

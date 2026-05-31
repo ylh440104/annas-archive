@@ -426,6 +426,13 @@ class TestErrorCases:
         with pytest.raises(ValueError, match="must have a path"):
             translate_html.translate_jinja_template(None, html)
 
+    def test_unknown_placeholder_id_raises_error(self):
+        """A placeholder-shaped token with an unknown id must raise, not silently vanish."""
+        html = "<p>x<!-- JINJA_PLACEHOLDER=" + "0" * 32 + " -->y</p>"
+
+        with pytest.raises(ValueError, match="placeholder"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestJinjaPreservation:
     """Tests for preserving existing Jinja expressions during processing."""

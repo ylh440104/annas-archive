@@ -900,7 +900,12 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         Converts placeholder comments back into the original Jinja expressions.
         """
         placeholder_id = match.group(1)
-        return translator.jinja_expr_map.get(placeholder_id, "")
+        if placeholder_id not in translator.jinja_expr_map:
+            # The id matched the placeholder shape but was never registered, so substituting ""
+            # would silently delete content. Surface it instead (e.g. the sentinel appears
+            # literally in the source, or an id was mangled).
+            raise ValueError(f"No Jinja expression found for placeholder id {placeholder_id!r}; refusing to drop content.")
+        return translator.jinja_expr_map[placeholder_id]
 
     # Then, hide any Jinja tags that are NOT inside comments
     html_with_placeholders = jinja_pattern.sub(hide_jinja, template_content)

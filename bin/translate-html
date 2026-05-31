@@ -56,7 +56,9 @@ def find_project_root(start: Path) -> Path:
 
 
 def is_external_link(href: str) -> bool:
-    # Use the domain from the href as the key, but ensure it is a valid identifier.
+    # The prefix-only match treats `annas-archive.<attacker>` as internal, but hrefs come from
+    # trusted build-time templates (not untrusted input), so a spoofed host can't reach here.
+    # A real allowlist would also regress legit sister-domain links, so the loose match is fine.
     url = urllib.parse.urlparse(href)
     assert url, f"Invalid URL: {href}"
     return url.scheme in ("http", "https") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)

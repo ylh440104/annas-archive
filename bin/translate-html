@@ -61,7 +61,9 @@ def is_external_link(href: str) -> bool:
     # A real allowlist would also regress legit sister-domain links, so the loose match is fine.
     url = urllib.parse.urlparse(href)
     assert url, f"Invalid URL: {href}"
-    return url.scheme in ("http", "https") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
+    # An empty scheme paired with a hostname is a protocol-relative URL (//host/...); treat it
+    # as external too. The hostname check still excludes relative paths, fragments, and mailto:.
+    return url.scheme in ("http", "https", "") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
 
 
 def secure_external_link(href: str, attrs_dict: dict[str, str | None]):

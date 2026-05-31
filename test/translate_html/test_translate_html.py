@@ -124,6 +124,14 @@ class TestLinkPlaceholders:
         assert '"rel": "noopener noreferrer nofollow"' in result
         assert '"target": "_blank"' in result
 
+    def test_protocol_relative_link_security(self):
+        """Protocol-relative external links (//host/...) also get security attributes."""
+        html = '<p t-msgid="msg">Visit <a href="//example.com/page">example</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert '"rel": "noopener noreferrer nofollow"' in result
+        assert '"target": "_blank"' in result
+
     def test_wikipedia_link_naming(self):
         """Test that Wikipedia links get descriptive placeholder names."""
         html = '<p t-msgid="msg">See <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Wikipedia</a></p>'

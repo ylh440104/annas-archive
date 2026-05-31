@@ -347,8 +347,12 @@ class HTMLTranslator:
     file_path: Path | None = None
 
     jinja_placeholder_ident = r"JINJA_PLACEHOLDER=([a-f0-9]{32})"
-    jinja_placeholder_attr_ident = r'jinja-placeholder="([a-f0-9]{32})"'
-    jinja_placeholder_attr_in_value_ident = r"jinja-placeholder=([a-f0-9]{32})"
+    # Jinja inside an opening tag is hidden as a uniquely-named boolean attribute
+    # (jinja-placeholder-<id>) so that several fragments can coexist in one tag without
+    # html5lib collapsing duplicate attribute names. It serializes with ="" when it stands
+    # alone between attributes, or bare when embedded inside another attribute's value.
+    jinja_placeholder_attr_ident = r'jinja-placeholder-([a-f0-9]{32})=""'
+    jinja_placeholder_attr_in_value_ident = r"jinja-placeholder-([a-f0-9]{32})"
     jinja_placeholder_pattern = re.compile(jinja_placeholder_ident)
     jinja_placeholder_attr_pattern = re.compile(jinja_placeholder_attr_ident)
     jinja_placeholder_attr_in_value_pattern = re.compile(jinja_placeholder_attr_in_value_ident)
@@ -798,16 +802,18 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
     This two-phase approach allows html5lib to parse templates containing Jinja
     without treating Jinja syntax as invalid HTML.
 
-    NOTE: this probably doesn't handle Jinja inside of HTML attributes, but I think it
-    works - as long as the Jinja syntax is still technically valid HTML. This is likely
-    why certain pages can't be translated yet.
+    Jinja inside an opening tag (between or within attributes) is hidden as a uniquely-named
+    placeholder attribute, so multiple fragments in one tag — including ones containing '>',
+    such as `{% if a > b %}checked{% endif %}` — round-trip without corruption.
     """
 
     translator = HTMLTranslator(file_path=file_path)
 
     jinja_pattern = re.compile(r"({%.*?%}|{{.*?}}|{#.*?#})", re.DOTALL)
     comment_pattern = re.compile(r"<!--.*?-->", re.DOTALL)
-    opening_tag_pattern = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.DOTALL)
+    # Consume whole Jinja fragments inside the tag so a '>' within them (e.g. `{% if a > b %}`)
+    # doesn't prematurely end the opening-tag span.
+    opening_tag_pattern = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b(?:{{.*?}}|{%.*?%}|{#.*?#}|[^>])*>", re.DOTALL)
     placeholder_comment_pattern = re.compile(rf"<!-- {translator.jinja_placeholder_ident} -->")
     placeholder_attr_pattern = re.compile(rf"{translator.jinja_placeholder_attr_ident}")
     placeholder_attr_in_value_pattern = re.compile(rf"{translator.jinja_placeholder_attr_in_value_ident}")
@@ -830,8 +836,8 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         Hide all pre-existing Jinja tags as HTML comments.
 
         Converts Jinja expressions like {{ foo }} into placeholder comments like
-        <!-- JINJA_PLACEHOLDER=abc123 --> (or attributes like
-        jinja-placeholder=1234) so that html5lib can parse the template.
+        <!-- JINJA_PLACEHOLDER=abc123 --> (or uniquely-named attributes like
+        jinja-placeholder-abc123) so that html5lib can parse the template.
 
         The original expression is stored in translator.jinja_expr_map for later
         use.
@@ -844,9 +850,10 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         placeholder_id = uuid.uuid4().hex
         translator.jinja_expr_map[placeholder_id] = match.group(1)
 
-        # If the match starts inside an opening tag, wrap it in a custom attribute placeholder.
+        # If the match starts inside an opening tag, wrap it in a uniquely-named attribute
+        # placeholder so multiple fragments in one tag survive html5lib's de-duplication.
         if is_in_html_opening_tag(match.start()):
-            return f"jinja-placeholder={placeholder_id}"
+            return f"jinja-placeholder-{placeholder_id}"
 
         # Otherwise, insert an HTML comment placeholder.
         return f"<!-- JINJA_PLACEHOLDER={placeholder_id} -->"

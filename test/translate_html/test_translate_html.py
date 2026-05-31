@@ -465,6 +465,20 @@ class TestEdgeCases:
         result, messages = translate_html.translate_jinja_template(None, html)
         assert result == html
 
+    def test_tag_level_jinja_containing_gt(self):
+        """Multiple tag-level Jinja fragments, including one with '>', must survive intact."""
+        html = "<input {% if a > b %}checked{% endif %}>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Both fragments and the attribute survive, in order, with no leftover placeholder
+        # or injected HTML comment.
+        assert "{% if a > b %}" in result
+        assert "{% endif %}" in result
+        assert "checked" in result
+        assert result.index("{% if a > b %}") < result.index("checked") < result.index("{% endif %}")
+        assert "jinja-placeholder" not in result
+        assert "<!--" not in result
+
 
 class TestOptionTagSpecialHandling:
     """Tests for special handling of <option> tags."""

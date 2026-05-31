@@ -44,6 +44,14 @@ class TestBasicTranslation:
         assert "{{ gettext('welcome') }}" in result
         assert messages[0].string == "Welcome to <strong>our site</strong>!"
 
+    def test_nested_same_name_tag(self):
+        """A nested element sharing the block's tag name must not close the block early."""
+        html = '<div t-msgid="n1">outer <div>inner</div> end</div>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "outer <div>inner</div> end"
+        assert result.strip() == "<div>{{ gettext('n1') }}</div>"
+
     def test_multiple_translation_blocks(self):
         """Test multiple t-msgid blocks in the same document."""
         html = """

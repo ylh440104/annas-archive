@@ -148,6 +148,21 @@ class TestLinkPlaceholders:
         # Should include org and repo in the key
         assert "github_anthropics_anthropic_sdk_python=" in result
 
+    def test_github_subdomain_link_naming(self):
+        """A github.com subdomain is classified as github and still gets the org/repo path title."""
+        html = '<p t-msgid="msg">See <a href="https://www.github.com/anthropics/claude">repo</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # The path-title dispatch uses the same classification as the domain block.
+        assert "github_anthropics_claude=" in result
+
+    def test_bare_wikipedia_link_naming(self):
+        """A bare wikipedia.org host (no language subdomain) is classified as wikipedia and gets the article title."""
+        html = '<p t-msgid="msg">See <a href="https://wikipedia.org/wiki/Python">wiki</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "wikipedia_python=" in result
+
     def test_duplicate_link_reuse(self):
         """Test that identical links reuse the same placeholder."""
         html = """

@@ -100,15 +100,18 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     if is_external_link(href):
         secure_external_link(href, attrs_dict)
 
+    # Canonical site for the host, if it's one we recognize. This single classification drives
+    # both the domain key and the path-title handling below, so the two can't drift apart.
+    site = None
     if domain:
         if re.match(r"^(.*\.)?annas-archive\.", domain):
-            domain = "annas_archive"
+            site = domain = "annas_archive"
         elif re.match(r"^(.*\.)?wikipedia\.org$", domain):
-            domain = "wikipedia"
+            site = domain = "wikipedia"
         elif re.match(r"^(.*\.)?github\.com$", domain):
-            domain = "github"
+            site = domain = "github"
         elif re.match(r"^(.*\.)?gitlab\.com$", domain):
-            domain = "gitlab"
+            site = domain = "gitlab"
 
         if domain.startswith("www."):
             domain = domain[4:]
@@ -136,13 +139,16 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     if url.path and url.path != "/":
         path_parts = []
 
-        match url.hostname:
-            case str(hostname) if hostname.endswith(".wikipedia.org"):
+        # Dispatch on the canonical site classified by the domain block above (not url.hostname),
+        # so the same hosts that block recognizes also get path-title handling, regardless of
+        # subdomain (e.g. www.github.com, or a bare wikipedia.org).
+        match site:
+            case "wikipedia":
                 # Use the last part of the path as the key, removing any file extension.
                 path_parts = urllib.parse.unquote_plus(url.path.lower().strip("/").replace("_", " ")).split("/")
                 if path_parts:
                     attr_key_segments.append(path_parts[-1].replace("'", ""))
-            case "github.com":
+            case "github":
                 # For GitHub links, use the repository name and the path.
                 path_parts = urllib.parse.unquote_plus(url.path.lower().strip("/").replace("_", " ")).split("/")
                 match path_parts[:2]:

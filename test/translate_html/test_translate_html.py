@@ -228,6 +228,13 @@ class TestJinjaExpressions:
         with pytest.raises(ValueError, match="missing 't-key' attribute"):
             translate_html.translate_jinja_template(None, html)
 
+    def test_nested_expression_raises(self):
+        """A nested <t-expr> must raise rather than silently clobbering the outer key."""
+        html = '<p t-msgid="msg"><t-expr t-key="a"><t-expr t-key="b">30</t-expr></t-expr></p>'
+
+        with pytest.raises(ValueError, match="cannot be nested"):
+            translate_html.translate_jinja_template(None, html)
+
     def test_expression_invalid_key_raises(self):
         """A t-expr t-key that isn't a valid identifier must raise."""
         html = '<p t-msgid="msg"><t-expr t-key="foo-bar">{{ value }}</t-expr></p>'
@@ -628,6 +635,13 @@ class TestPlaceholderTags:
         html = '<p t-msgid="msg">x<t-placeholder t-key="foo-bar"></t-placeholder></p>'
 
         with pytest.raises(ValueError, match="not a valid identifier"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_nested_placeholder_raises(self):
+        """A nested <t-placeholder> must raise rather than leaving placeholder state inconsistent."""
+        html = '<p t-msgid="msg"><t-placeholder t-key="a"><t-placeholder t-key="b"></t-placeholder></t-placeholder></p>'
+
+        with pytest.raises(ValueError, match="cannot be nested"):
             translate_html.translate_jinja_template(None, html)
 
     def test_placeholder_with_content_ignored(self):

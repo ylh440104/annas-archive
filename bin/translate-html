@@ -576,6 +576,10 @@ class HTMLTranslator:
             placeholders = parent_context_info.placeholders
 
             if tag == "t-expr":
+                # current_t_expr_info is single-element state cleared on the matching end tag, so a
+                # nested (or otherwise still-open) <t-expr> would clobber it; reject it loudly.
+                if self.current_t_expr_info is not None:
+                    raise ValueError(f"<t-expr> started while a previous <t-expr> (t-key={self.current_t_expr_info.key!r}) is still open; <t-expr> cannot be nested.")
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-expr> tag is missing 't-key' attribute.")
                 key = validate_placeholder_key(key, keypath=parent_translation_key)
@@ -586,6 +590,10 @@ class HTMLTranslator:
                 # t-placeholder creates a placeholder with an empty value, without adding anything
                 # to the translation string. This is useful for placeholders that are only used
                 # in the gettext() call but not in the actual translation.
+                # inside_t_placeholder is cleared on the matching end tag, so a nested (or still-open)
+                # <t-placeholder> would leave the flag inconsistent; reject it loudly.
+                if self.inside_t_placeholder:
+                    raise ValueError("<t-placeholder> started while a previous <t-placeholder> is still open; <t-placeholder> cannot be nested.")
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-placeholder> tag is missing 't-key' attribute.")
                 key = validate_placeholder_key(key, keypath=parent_translation_key)

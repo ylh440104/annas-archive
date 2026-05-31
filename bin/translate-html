@@ -378,8 +378,6 @@ class HTMLTranslator:
     jinja_placeholder_attr_ident = r'jinja-placeholder-([a-f0-9]{32})=""'
     jinja_placeholder_attr_in_value_ident = r"jinja-placeholder-([a-f0-9]{32})"
     jinja_placeholder_pattern = re.compile(jinja_placeholder_ident)
-    jinja_placeholder_attr_pattern = re.compile(jinja_placeholder_attr_ident)
-    jinja_placeholder_attr_in_value_pattern = re.compile(jinja_placeholder_attr_in_value_ident)
 
     def _convert_attrs(self, attrs: dict) -> dict[str, str | None]:
         """Converts html5lib's attribute dictionary format to a simple dict."""

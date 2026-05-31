@@ -453,6 +453,17 @@ class TestEdgeCases:
         assert len(messages) == 1
         assert messages[0].string == ""
 
+    def test_tmsgid_with_apostrophe(self):
+        """A t-msgid containing an apostrophe yields a syntactically valid gettext call."""
+        import jinja2
+
+        html = "<p t-msgid=\"it's_here\">Hello</p>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].id == "it's_here"
+        # The generated template must parse as valid Jinja: the apostrophe must not break the literal.
+        jinja2.Environment().parse(result)
+
     def test_whitespace_handling(self):
         """Test that whitespace is preserved in translation strings."""
         html = '<p t-msgid="spaces">  Multiple   spaces  </p>'

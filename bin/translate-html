@@ -749,7 +749,9 @@ class HTMLTranslator:
                 # Build and insert the complete gettext() call
                 key, placeholders, marker = current_info.key, current_info.placeholders, current_info.marker
 
-                gettext_args = [f"'{key}'"]
+                # repr() produces a properly-quoted/escaped string literal so a key containing a
+                # quote (e.g. "it's_here") doesn't break the generated Jinja gettext() call.
+                gettext_args = [repr(key)]
                 for p_key, p_expression in placeholders.items():
                     gettext_args.append(f"{p_key}={p_expression}")
                 gettext_call = f"{{{{ gettext({', '.join(gettext_args)}) }}}}"

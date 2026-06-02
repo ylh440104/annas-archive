@@ -344,6 +344,7 @@ def extensions(app):
         g.stats_tagline = gettext("layout.index.header.tagline_new3", **new_stats)
 
         g.is_membership_double = allthethings.utils.get_is_membership_double()
+        g.is_membership_extra_month = allthethings.utils.get_is_membership_extra_month()
 
         # From https://hds-nabavi.medium.com/the-percent-of-the-month-completed-using-python-5eb4678e5847
         today = datetime.date.today().day

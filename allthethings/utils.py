@@ -1208,6 +1208,16 @@ def get_is_membership_double_with_leeway():
     return get_is_membership_double() or (now.strftime("%Y-%m") == "2026-04" and now.day <= 2)
 
 
+def get_is_membership_extra_month():
+    now = datetime.datetime.now(tz=datetime.timezone.utc)
+    return now.strftime("%Y-%m") in ["2026-06"]  # Remember to set to ONE MONTH LATER a few lines below
+
+
+def get_is_membership_extra_month_with_leeway():
+    now = datetime.datetime.now(tz=datetime.timezone.utc)
+    return get_is_membership_extra_month() or (now.strftime("%Y-%m") == "2026-07" and now.day <= 2)
+
+
 def get_account_fast_download_info(mariapersist_session, account_id):
     mariapersist_session.connection().connection.ping(reconnect=True)
     cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
@@ -1779,6 +1789,8 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     new_tier = int(donation_json["tier"])
     datetime_today = datetime.datetime.combine(datetime.datetime.now(tz=datetime.timezone.utc).date(), datetime.datetime.min.time())
     new_membership_expiration = datetime_today + datetime.timedelta(days=1) + datetime.timedelta(days=31 * int(donation_json["duration"]))
+    if allthethings.utils.get_is_membership_extra_month_with_leeway() and donation_json["duration"] > 1:
+        new_membership_expiration += datetime.timedelta(days=31)
 
     bonus_downloads = 0
     # ref_account_id = donation_json.get('ref_account_id')

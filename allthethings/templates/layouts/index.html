@@ -114,7 +114,7 @@
               </div>
             </div>
           </div> -->
-          {% if g.is_membership_double %}
+          {% if g.is_membership_double or g.is_membership_extra_month %}
             <div class="bg-[#ff005b] hidden js-fundraiser-banner">
               <div class="max-w-[1280px] mx-auto px-4 py-2 text-[#fff] flex justify-center">
                 <div>
@@ -131,7 +131,11 @@
                       <div style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: white; border-radius: 100%; box-shadow: 0 0 3px #00000069;"></div>
                     </div>
                   </div>
-                  <div>➡️ {{ gettext('layout.index.header.banner.fundraiser.now') | replace('<strong>' | safe, '<strong style="color:#a0d7ff">' | safe) }} {{ gettext('layout.index.header.banner.fundraiser.valid_end_of_month') }} <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/donate">{{ gettext('layout.index.header.nav.donate') }}</a></div>
+                  {% if g.is_membership_double %}
+                    <div>➡️ {{ gettext('layout.index.header.banner.fundraiser.now') | replace('<strong>' | safe, '<strong style="color:#a0d7ff">' | safe) }} {{ gettext('layout.index.header.banner.fundraiser.valid_end_of_month') }} <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/donate">{{ gettext('layout.index.header.nav.donate') }}</a></div>
+                  {% else %}
+                    <div>➡️ {{ gettext('layout.index.header.banner.fundraiser.one_month_extra') | replace('<strong>' | safe, '<strong style="color:#a0d7ff">' | safe) }} <span class="text-xs">{{ gettext('layout.index.header.banner.fundraiser.one_month_extra_caveat1', num=3) }} {{ gettext('layout.index.header.banner.fundraiser.one_month_extra_caveat2') }}</span> <a class="custom-a text-[#fff] hover:text-[#ddd] underline" href="/donate">{{ gettext('layout.index.header.nav.donate') }}</a></div>
+                  {% endif %}
 
                   <!-- <div>
                     {{ gettext('layout.index.header.banner.issues.partners_closed') }}

@@ -2357,16 +2357,15 @@ def reprocess_gift_cards(since_days):
         datetime_from = datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(days=int(since_days))
         print(f"Get from mariapersist_donations since {datetime_from=}")
         cursor.execute(
-            "SELECT * FROM mariapersist_donations WHERE created >= %(datetime_from)s AND processing_status IN (0,1,2,3,4,6) AND json LIKE '%%\"gc_notify_debug\"%%' ORDER BY created DESC", {"datetime_from": datetime_from}
+            "SELECT * FROM mariapersist_donations WHERE created >= %(datetime_from)s AND processing_status IN (0,1,2,3,4,6) AND json LIKE '%%\"gc_notify_debug\"%%' ORDER BY created DESC",
+            {"datetime_from": datetime_from},
         )
         for donation in tqdm.tqdm(list(cursor.fetchall()), bar_format="{l_bar}{bar}{r_bar} {eta}"):
             for debug_data in orjson.loads(donation["json"])["gc_notify_debug"]:
                 if "email_data" in debug_data:
                     allthethings.utils.gc_notify(cursor, debug_data["email_data"].encode(), dont_store_errors=True)
         print(f"Get from mariapersist_giftcards since {datetime_from=}")
-        cursor.execute(
-            "SELECT * FROM mariapersist_giftcards WHERE created >= %(datetime_from)s ORDER BY created DESC", {"datetime_from": datetime_from}
-        )
+        cursor.execute("SELECT * FROM mariapersist_giftcards WHERE created >= %(datetime_from)s ORDER BY created DESC", {"datetime_from": datetime_from})
         for giftcard in tqdm.tqdm(list(cursor.fetchall()), bar_format="{l_bar}{bar}{r_bar} {eta}"):
             allthethings.utils.gc_notify(cursor, giftcard["email_data"], dont_store_errors=True)
 
@@ -2384,14 +2383,15 @@ def payment2_check_recent_days(since_days, sleep_seconds):
         print(f"Querying list of donations {datetime_from=}")
         # Don't close "payment2" quote, so we also catch strings like "payment2cashapp".
         cursor.execute(
-            'SELECT donation_id, JSON_UNQUOTE(JSON_EXTRACT(json, "$.payment2_request.payment_id")) AS payment_id FROM mariapersist_donations WHERE created >= %(datetime_from)s AND processing_status IN (0,2,3,4,6) AND json LIKE \'%%"method":"payment2%%\' ORDER BY created DESC', {"datetime_from": datetime_from}
+            'SELECT donation_id, JSON_UNQUOTE(JSON_EXTRACT(json, "$.payment2_request.payment_id")) AS payment_id FROM mariapersist_donations WHERE created >= %(datetime_from)s AND processing_status IN (0,2,3,4,6) AND json LIKE \'%%"method":"payment2%%\' ORDER BY created DESC',
+            {"datetime_from": datetime_from},
         )
         print("Getting list of donations")
         donations = list(cursor.fetchall())
         print(f"Found donations {len(donations)=}")
         for donation in tqdm.tqdm(donations, bar_format="{l_bar}{bar}{r_bar} {eta}"):
             payment2_status, payment2_request_success, payment2_confirmed = allthethings.utils.payment2_check(
-                lambda: allthethings.utils.get_cursor_ping(mariapersist_session), str(donation['payment_id'])
+                lambda: allthethings.utils.get_cursor_ping(mariapersist_session), str(donation["payment_id"])
             )
             # print(f"{payment2_status=}, {payment2_request_success=}, {payment2_confirmed=}")
             if not payment2_request_success:

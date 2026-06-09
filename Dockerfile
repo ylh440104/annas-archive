@@ -45,7 +45,7 @@ RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg -
 ENV NODE_MAJOR=20
 RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_MAJOR.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
 RUN apt-get update && apt-get install nodejs -y
-RUN npm install webtorrent-cli -g && webtorrent --version
+RUN npm install webtorrent-cli@4.1.0 -g && webtorrent --version
 
 # Install latest, with support for threading for t2sz
 RUN git clone --depth 1 https://github.com/facebook/zstd --branch v1.5.6

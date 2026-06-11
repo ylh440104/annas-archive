@@ -10,7 +10,7 @@ x-app: &default-app
   env_file:
     - ".env"
   restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-  stop_grace_period: "3s"
+  stop_grace_period: "30s"
   tty: true
   volumes:
     - "${DOCKER_WEB_VOLUME:-./public:/app/public}"
@@ -58,7 +58,7 @@ services:
     image: "mariadb:10.10.2"
     profiles: ["mariadb"]
     restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-    stop_grace_period: "3s"
+    stop_grace_period: "120s"
     command: "--init-file /etc/mysql/conf.d/init.sql"
     # entrypoint: mysqld_safe --skip-grant-tables --user=mysql
     volumes:
@@ -87,7 +87,7 @@ services:
     image: "mariadb:10.10.2"
     profiles: ["mariapersist"]
     restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-    stop_grace_period: "3s"
+    stop_grace_period: "30s"
     command: "--init-file /etc/mysql/conf.d/init.sql"
     # command: "--init-file /etc/mysql/conf.d/init.sql --tc-heuristic-recover=ROLLBACK"
     # entrypoint: mysqld_safe --skip-grant-tables --user=mysql
@@ -117,7 +117,7 @@ services:
     image: "mariadb:10.10.2"
     profiles: ["mariapersistreplica"]
     restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-    stop_grace_period: "3s"
+    stop_grace_period: "30s"
     command: "--init-file /etc/mysql/conf.d/init.sql  --server_id=${MARIAPERSISTREPLICA_SERVER_ID}"
     # entrypoint: mysqld_safe --skip-grant-tables --user=mysql
     volumes:
@@ -145,7 +145,7 @@ services:
   #   image: "redis:7.0.5-bullseye"
   #   profiles: ["redis"]
   #   restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-  #   stop_grace_period: "3s"
+  #   stop_grace_period: "30s"
   #   volumes:
   #     - "redis:/data"
 

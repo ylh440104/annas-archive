@@ -543,7 +543,7 @@ def referrals_page():
             return allthethings.utils.sign_in_first_message(), 403
 
         cursor.execute(
-            'SELECT cost_cents_usd, created, date(created) as day, json_unquote(json_extract(json, "$.method")) AS method FROM mariapersist_donations WHERE json_extract(json, "$.cookies_ref_id") = %(account_id)s AND processing_status = 1 ORDER BY created DESC LIMIT 10000',
+            'SELECT cost_cents_usd, created, date(created) as day, json_unquote(json_extract(json, "$.method")) AS method FROM mariapersist_donations WHERE json_extract(json, "$.cookies_ref_id") = %(account_id)s AND processing_status = 1 ORDER BY created DESC LIMIT 100000',
             {"account_id": account_id},
         )
         referrals = cursor.fetchall()
@@ -557,7 +557,10 @@ def referrals_page():
             fees = 0.15
             if "amazon" in referral["method"]:
                 fees = 0.30
-            earnings = (1.0 - fees) * total_usd * 0.20
+            earnings_percentage = 0.20
+            if referral["day"] > "2026-07-11" and earnings_total > 2000:
+                earnings_percentage = 0.04
+            earnings = (1.0 - fees) * total_usd * earnings_percentage
             earnings_by_day[referral["day"]] += earnings
             earnings_total += earnings
             counts_by_day[referral["day"]] += 1

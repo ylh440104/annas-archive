@@ -54,12 +54,12 @@ services:
     networks:
       - "mynetwork"
 
-  mailpit:
-    ports:
-      - '127.0.0.1:8025:8025' # web ui
-    network_mode: ""
-    networks:
-      - "mynetwork"
+  # mailpit:
+  #   ports:
+  #     - '127.0.0.1:8025:8025' # web ui
+  #   network_mode: ""
+  #   networks:
+  #     - "mynetwork"
 
 networks:
   mynetwork:

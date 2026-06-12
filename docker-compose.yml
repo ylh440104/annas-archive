@@ -281,11 +281,26 @@ services:
     logging:
       driver: "local"
 
-  mailpit:
-    container_name: 'mailpit'
-    image: 'axllent/mailpit'
-    network_mode: "${NETWORK_MODE:-bridge}"
-    restart: unless-stopped
-    profiles: ["mailpit"]
-    logging:
-      driver: "local"
+  firewall:
+    container_name: firewall
+    build:  "./firewall"
+    cap_add:
+      - "NET_ADMIN"
+    environment:
+      ALLOW_IPS: "${FIREWALL_ALLOW_IPS:-}"
+      INBOUND_PORT: "${FIREWALL_INBOUND_PORT:-8000}"
+      ALLOW_INBOUND_IPS: "${FIREWALL_ALLOW_INBOUND_IPS:-}"
+    ports:
+      - "8000:8000"
+      - "127.0.0.1:9200:9200"
+      - "127.0.0.1:9201:9201"
+    profiles: ["firewall"]
+
+  # mailpit:
+  #   container_name: 'mailpit'
+  #   image: 'axllent/mailpit'
+  #   network_mode: "${NETWORK_MODE:-bridge}"
+  #   restart: unless-stopped
+  #   profiles: ["mailpit"]
+  #   logging:
+  #     driver: "local"

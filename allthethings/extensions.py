@@ -133,7 +133,7 @@ compress = Compress()
 
 mariadb_user = "allthethings"
 mariadb_password = "password"
-mariadb_host = os.getenv("MARIADB_HOST", "mariadb")
+mariadb_host = os.getenv("MARIADB_HOST") or "mariadb"
 mariadb_port = "3306"
 mariadb_db = "allthethings"
 mariadb_url = f"mysql+pymysql://{mariadb_user}:{mariadb_password}@{mariadb_host}:{mariadb_port}/{mariadb_db}?read_timeout=120&write_timeout=120"
@@ -142,11 +142,11 @@ if os.getenv("DATA_IMPORTS_MODE", "") == "1":
     mariadb_url = mariadb_url_no_timeout
 engine = create_engine(mariadb_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=True)
 
-mariapersist_user = os.getenv("MARIAPERSIST_USER", "allthethings")
-mariapersist_password = os.getenv("MARIAPERSIST_PASSWORD", "password")
-mariapersist_host = os.getenv("MARIAPERSIST_HOST", "mariapersist")
-mariapersist_port = os.getenv("MARIAPERSIST_PORT", "3333")
-mariapersist_db = os.getenv("MARIAPERSIST_DATABASE", mariapersist_user)
+mariapersist_user = os.getenv("MARIAPERSIST_USER") or "allthethings"
+mariapersist_password = os.getenv("MARIAPERSIST_PASSWORD") or "password"
+mariapersist_host = os.getenv("MARIAPERSIST_HOST") or "mariapersist"
+mariapersist_port = os.getenv("MARIAPERSIST_PORT") or "3333"
+mariapersist_db = os.getenv("MARIAPERSIST_DATABASE") or mariapersist_user
 mariapersist_url = f"mysql+pymysql://{mariapersist_user}:{mariapersist_password}@{mariapersist_host}:{mariapersist_port}/{mariapersist_db}?read_timeout=120&write_timeout=120"
 mariapersist_engine = create_engine(
     mariapersist_url, future=True, isolation_level="AUTOCOMMIT", pool_size=PYTHON_MAX_THREADS, max_overflow=10, pool_recycle=300, pool_pre_ping=(os.getenv("DATA_IMPORTS_MODE", "") == "1")

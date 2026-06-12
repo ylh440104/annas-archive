@@ -50,8 +50,6 @@ from config.settings import (
     PAYMENT2_PROXIES,
     FAST_PARTNER_SERVER1,
     FAST_PARTNER_SERVER1_IP,
-    HOODPAY_URL,
-    HOODPAY_AUTH,
     PAYMENT3_DOMAIN,
     PAYMENT3_KEY,
     AACID_SMALL_DATA_IMPORTS,
@@ -1893,17 +1891,17 @@ def payment3_check(cursor, donation_id):
     return (payment3_status, True)
 
 
-def hoodpay_check(cursor, hoodpay_id, donation_id):
-    assert HOODPAY_URL
-    hoodpay_status = httpx.get(
-        HOODPAY_URL.split("/v1/businesses/", 1)[0] + "/v1/public/payments/hosted-page/" + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0
-    ).json()["data"]
-    if hoodpay_status["status"] in ["COMPLETED"]:
-        if confirm_membership(cursor, donation_id, "hoodpay_status", hoodpay_status):
-            return (hoodpay_status, True)
-        else:
-            return (hoodpay_status, False)
-    return (hoodpay_status, True)
+# def hoodpay_check(cursor, hoodpay_id, donation_id):
+#     assert HOODPAY_URL
+#     hoodpay_status = httpx.get(
+#         HOODPAY_URL.split("/v1/businesses/", 1)[0] + "/v1/public/payments/hosted-page/" + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0
+#     ).json()["data"]
+#     if hoodpay_status["status"] in ["COMPLETED"]:
+#         if confirm_membership(cursor, donation_id, "hoodpay_status", hoodpay_status):
+#             return (hoodpay_status, True)
+#         else:
+#             return (hoodpay_status, False)
+#     return (hoodpay_status, True)
 
 
 def make_anon_download_uri(limit_multiple, speed_kbps, path, filename, domain):

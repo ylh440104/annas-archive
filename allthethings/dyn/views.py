@@ -31,8 +31,6 @@ from config.settings import (
     PAYMENT2_HMAC,
     PAYMENT2_SIG_HEADER,
     GC_NOTIFY_SIG,
-    HOODPAY_URL,
-    HOODPAY_AUTH,
     PAYMENT3_DOMAIN,
     PAYMENT3_KEY,
 )
@@ -1285,18 +1283,18 @@ def account_buy_membership():
             # 'ref_account_id': allthethings.utils.get_referral_account_id(mariapersist_session, request.cookies.get('ref_id'), account_id),
         }
 
-        if method == "hoodpay":
-            payload = {
-                "metadata": {"donation_id": donation_id},
-                "name": "Anna",
-                "currency": "USD",
-                "amount": round(float(membership_costs["cost_cents_usd"]) / 100.0, 2),
-                "redirectUrl": "https://annas-archive.gl/account",
-                "notifyUrl": f"https://annas-archive.gl/dyn/hoodpay_notify/{donation_id}",
-            }
-            response = httpx.post(HOODPAY_URL, json=payload, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0)
-            response.raise_for_status()
-            donation_json["hoodpay_request"] = response.json()
+        # if method == "hoodpay":
+        #     payload = {
+        #         "metadata": {"donation_id": donation_id},
+        #         "name": "Anna",
+        #         "currency": "USD",
+        #         "amount": round(float(membership_costs["cost_cents_usd"]) / 100.0, 2),
+        #         "redirectUrl": "https://annas-archive.gl/account",
+        #         "notifyUrl": f"https://annas-archive.gl/dyn/hoodpay_notify/{donation_id}",
+        #     }
+        #     response = httpx.post(HOODPAY_URL, json=payload, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+        #     response.raise_for_status()
+        #     donation_json["hoodpay_request"] = response.json()
 
         if method in ["payment3a", "payment3a_cc", "payment3b"]:
             data = {

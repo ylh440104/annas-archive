@@ -438,21 +438,21 @@ def donation_page(donation_or_receipt_id):
             if str(payment3_status["data"]["status"]) == "-2":
                 donation_time_expired = True
 
-        if donation_json["method"] in ["hoodpay"] and donation["processing_status"] == 0:
-            donation_time_left = donation["created"] - datetime.datetime.now() + datetime.timedelta(minutes=30)
-            if donation_time_left < datetime.timedelta(minutes=10):
-                donation_time_left_not_much = True
-            if donation_time_left < datetime.timedelta():
-                donation_time_expired = True
-
-            mariapersist_session.connection().connection.ping(reconnect=True)
-            cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
-
-            hoodpay_status, hoodpay_request_success = allthethings.utils.hoodpay_check(cursor, donation_json["hoodpay_request"]["data"]["id"], str(donation["donation_id"]))
-            if not hoodpay_request_success:
-                raise Exception("Not hoodpay_request_success in donation_page")
-            if hoodpay_status["status"] in ["PENDING", "PROCESSING"]:
-                donation_confirming = True
+        #        if donation_json["method"] in ["hoodpay"] and donation["processing_status"] == 0:
+        #            donation_time_left = donation["created"] - datetime.datetime.now() + datetime.timedelta(minutes=30)
+        #            if donation_time_left < datetime.timedelta(minutes=10):
+        #                donation_time_left_not_much = True
+        #            if donation_time_left < datetime.timedelta():
+        #                donation_time_expired = True
+        #
+        #            mariapersist_session.connection().connection.ping(reconnect=True)
+        #            cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        #
+        #            hoodpay_status, hoodpay_request_success = allthethings.utils.hoodpay_check(cursor, donation_json["hoodpay_request"]["data"]["id"], str(donation["donation_id"]))
+        #            if not hoodpay_request_success:
+        #                raise Exception("Not hoodpay_request_success in donation_page")
+        #            if hoodpay_status["status"] in ["PENDING", "PROCESSING"]:
+        #                donation_confirming = True
 
         if donation_json["method"] in ["amazon", "amazon_co_uk", "amazon_fr", "amazon_it", "amazon_ca", "amazon_de", "amazon_es", "amazon_au", "amazon_jp"]:
             donation_amazon_domain_replace = {

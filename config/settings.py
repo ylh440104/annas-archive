@@ -18,17 +18,17 @@ PAYMENT2_SIG_HEADER = os.getenv("PAYMENT2_SIG_HEADER", None)
 PAYMENT3_DOMAIN = os.getenv("PAYMENT3_DOMAIN", None)
 PAYMENT3_KEY = os.getenv("PAYMENT3_KEY", None)
 GC_NOTIFY_SIG = os.getenv("GC_NOTIFY_SIG", None)
-HOODPAY_URL = os.getenv("HOODPAY_URL", None)
-HOODPAY_AUTH = os.getenv("HOODPAY_AUTH", None)
+# HOODPAY_URL = os.getenv("HOODPAY_URL", None)
+# HOODPAY_AUTH = os.getenv("HOODPAY_AUTH", None)
 FAST_PARTNER_SERVER1 = os.getenv("FAST_PARTNER_SERVER1", None)
 FAST_PARTNER_SERVER1_IP = os.getenv("FAST_PARTNER_SERVER1_IP", None)
 X_AA_SECRET = os.getenv("X_AA_SECRET", None)
-X_AA_SECRET_CF = os.getenv("X_AA_SECRET_CF", None)
-AA_EMAIL = os.getenv("AA_EMAIL", "")
-VALID_OTHER_DOMAINS = os.getenv("VALID_OTHER_DOMAINS", "annas-archive.gl,annas-archive.pk,annas-archive.gd").split(",")
-KNOWN_MIRROR_KEYS = os.getenv("KNOWN_MIRROR_KEYS", "").split(",")
-KNOWN_MIRROR_DOMAIN = os.getenv("KNOWN_MIRROR_DOMAIN", None)
-PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", 20))
+# X_AA_SECRET_CF = os.getenv("X_AA_SECRET_CF", None)
+AA_EMAIL = os.getenv("AA_EMAIL", None) or ""
+VALID_OTHER_DOMAINS = (os.getenv("VALID_OTHER_DOMAINS", None) or "annas-archive.gl,annas-archive.pk,annas-archive.gd").split(",")
+# KNOWN_MIRROR_KEYS = os.getenv("KNOWN_MIRROR_KEYS", "").split(",")
+# KNOWN_MIRROR_DOMAIN = os.getenv("KNOWN_MIRROR_DOMAIN", None)
+PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", None) or 20)
 
 
 # Redis.
@@ -41,8 +41,8 @@ PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", 20))
 #     "include": [],
 # }
 
-ELASTICSEARCH_HOST = os.getenv("ELASTICSEARCH_HOST", "http://elasticsearch:9200")
-ELASTICSEARCHAUX_HOST = os.getenv("ELASTICSEARCHAUX_HOST", "http://elasticsearchaux:9201")
+ELASTICSEARCH_HOST = os.getenv("ELASTICSEARCH_HOST", None) or "http://elasticsearch:9200"
+ELASTICSEARCHAUX_HOST = os.getenv("ELASTICSEARCHAUX_HOST", None) or "http://elasticsearchaux:9201"
 
 # MAIL_USERNAME = 'anna@annas-archive.org'
 # MAIL_DEFAULT_SENDER = ('Anna’s Archive', 'anna@annas-archive.org')
@@ -56,8 +56,8 @@ ELASTICSEARCHAUX_HOST = os.getenv("ELASTICSEARCHAUX_HOST", "http://elasticsearch
 #     MAIL_PORT = 587
 #     MAIL_USE_TLS = True
 
-SLOW_DATA_IMPORTS = str(os.getenv("SLOW_DATA_IMPORTS", "")).lower() in ["1", "true"]
-AACID_SMALL_DATA_IMPORTS = str(os.getenv("AACID_SMALL_DATA_IMPORTS", "")).lower() in ["1", "true"]
+SLOW_DATA_IMPORTS = str(os.getenv("SLOW_DATA_IMPORTS", None) or "").lower() in ["1", "true"]
+AACID_SMALL_DATA_IMPORTS = str(os.getenv("AACID_SMALL_DATA_IMPORTS", None) or "").lower() in ["1", "true"]
 
-FLASK_DEBUG = str(os.getenv("FLASK_DEBUG", "")).lower() in ["1", "true"]
+FLASK_DEBUG = str(os.getenv("FLASK_DEBUG", None) or "").lower() in ["1", "true"]
 DEBUG_TB_INTERCEPT_REDIRECTS = False

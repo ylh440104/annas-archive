@@ -31,7 +31,7 @@ from allthethings.page.views import page
 from allthethings.dyn.views import dyn
 from allthethings.cli.views import cli
 from allthethings.extensions import mariapersist_engine, babel, debug_toolbar, flask_static_digest, mail, compress
-from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS, KNOWN_MIRROR_DOMAIN
+from config.settings import SECRET_KEY, DOWNLOADS_SECRET_KEY, X_AA_SECRET, VALID_OTHER_DOMAINS
 
 import allthethings.utils
 
@@ -215,8 +215,8 @@ def extensions(app):
         #     # if X_AA_SECRET_CF is not None and request.headers.get('x-aa-secret-cf') != X_AA_SECRET_CF and (not request.full_path.startswith('/dyn/up')) and ((request.headers.get('cf-ray') is not None) or (request.headers.get('cf-worker') is not None) or (request.headers.get('cf-visitor') is not None)):
         #     #     return gettext('layout.index.invalid_request', websites=', '.join(VALID_OTHER_DOMAINS))
 
-        if X_AA_SECRET is not None and request.headers.get("x-aa-secret") != X_AA_SECRET and (not request.full_path.startswith("/dyn/up")):
-            return gettext("layout.index.invalid_request", websites=", ".join(VALID_OTHER_DOMAINS))
+        if (X_AA_SECRET or "") != "" and request.headers.get("x-aa-secret") != X_AA_SECRET and (not request.full_path.startswith("/dyn/up")):
+            return "", 500
 
         # Add English as a fallback language to all translations.
         translations = get_translations()
@@ -278,11 +278,11 @@ def extensions(app):
                     return redirect(redir_path, code=301)
                 except Exception:
                     return "", 500
-            elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers["Host"] == KNOWN_MIRROR_DOMAIN):
-                if request.path in ["/dyn/up/databases/"]:
-                    pass
-                else:
-                    return "", 500
+            # elif (KNOWN_MIRROR_DOMAIN is not None) and (request.headers["Host"] == KNOWN_MIRROR_DOMAIN):
+            #     if request.path in ["/dyn/up/databases/"]:
+            #         pass
+            #     else:
+            #         return "", 500
             else:
                 return render_template("page/redirect.html", redirect_url=redir_path), 500
 

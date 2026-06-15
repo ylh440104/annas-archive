@@ -260,7 +260,7 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
         if "description" not in aac_zlib3_book_dict:
             print(f"WARNING WARNING! missing description in aac_zlib3_book_dict: {aac_zlib3_book_dict=} {zlib_book=}")
             print("------------------")
-        zlib_file_unified_data["stripped_description_best"] = strip_description(aac_zlib3_book_dict["description"])
+        zlib_file_unified_data["stripped_description_best"] = strip_description(aac_zlib3_book_dict.get("description") or "")
         zlib_file_unified_data["language_codes"] = get_bcp47_lang_codes(aac_zlib3_book_dict["language"] or "")
         if "date_added" in aac_zlib3_book_dict:
             zlib_file_unified_data["added_date_unified"]["date_zlib_source"] = aac_zlib3_book_dict["date_added"].split("T", 1)[0]
@@ -281,7 +281,7 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
         if aac_zlib3_book_dict["md5_reported"] is not None:
             allthethings.utils.add_identifier_unified(aac_zlib3_book_dict["file_unified_data"], "md5", aac_zlib3_book_dict["md5_reported"])
         allthethings.utils.add_isbns_unified(aac_zlib3_book_dict["file_unified_data"], aac_zlib3_book_dict["isbns"])
-        allthethings.utils.add_isbns_unified(aac_zlib3_book_dict["file_unified_data"], allthethings.utils.get_isbnlike(aac_zlib3_book_dict["description"]))
+        allthethings.utils.add_isbns_unified(aac_zlib3_book_dict["file_unified_data"], allthethings.utils.get_isbnlike(aac_zlib3_book_dict.get("description")))
 
         # WARNING! If we ever use "removed" or "removalReason", make sure to check for anomalies in the data, e.g. "storage":"scimag" seems to always(?) have this set. Example: aacid__zlib3_records__20250120T080203Z__99999998__mXeZmJSgXsu5m9ADXQaNFQ
 

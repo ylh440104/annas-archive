@@ -27,13 +27,15 @@ iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED -j ACCEPT
 # -------------------------
 # Inbound allowlist
 # -------------------------
-# Comma-separated source IPs/CIDRs
-echo "${ALLOW_INBOUND_IPS:-}" | tr ',' '\n' | while read src; do
-  [ -n "$src" ] && iptables -A INPUT -p tcp --dport "$INBOUND_PORT" -s "$src" -j ACCEPT
-done
+# # Comma-separated source IPs/CIDRs
+# echo "${ALLOW_INBOUND_IPS:-}" | tr ',' '\n' | while read src; do
+#   [ -n "$src" ] && iptables -A INPUT -p tcp --dport "$INBOUND_PORT" -s "$src" -j ACCEPT
+# done
 
-# Drop other attempts to the app port explicitly.
-iptables -A INPUT -p tcp --dport "$INBOUND_PORT" -j DROP
+# Comma-separated source IPs/CIDRs and destination ports
+echo "${ALLOW_INBOUND_IPS:-}" | tr ',' '\n' | while IFS= read -r src; do
+  [ -n "$src" ] && iptables -A INPUT -p tcp -s "$src" -m multiport --dports "$INBOUND_PORT" -m conntrack --ctstate NEW -j ACCEPT
+done
 
 # -------------------------
 # Outbound allowlist

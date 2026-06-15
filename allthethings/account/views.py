@@ -558,7 +558,7 @@ def referrals_page():
             if "amazon" in referral["method"]:
                 fees = 0.30
             earnings_percentage = 0.20
-            if referral["day"] > "2026-07-11" and earnings_total > 2000:
+            if referral["day"] > datetime.datetime(2026, 7, 11).date() and earnings_total > 2000:
                 earnings_percentage = 0.04
             earnings = (1.0 - fees) * total_usd * earnings_percentage
             earnings_by_day[referral["day"]] += earnings

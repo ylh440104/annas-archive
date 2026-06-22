@@ -1786,7 +1786,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
 
     new_tier = int(donation_json["tier"])
     datetime_today = datetime.datetime.combine(datetime.datetime.now(tz=datetime.timezone.utc).date(), datetime.datetime.min.time())
-    new_membership_expiration = datetime_today + datetime.timedelta(days=1) + datetime.timedelta(days=31 * int(donation_json["duration"]))
+    new_membership_expiration = datetime_today + datetime.timedelta(days=3) + datetime.timedelta(days=31 * int(donation_json["duration"]))
     if get_is_membership_extra_month_with_leeway() and int(donation_json["duration"]) > 1:
         new_membership_expiration += datetime.timedelta(days=31)
 

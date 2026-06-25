@@ -1567,13 +1567,13 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename"], domain)
+                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain)
             )
             download_url = (
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename"], domain)
+                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain)
             )
 
         render_fields = {
@@ -1846,13 +1846,13 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename"], domain)
+                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain)
             )
             url_short_filename = (
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename_short"], domain)
+                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename_short"], domain)
             )
 
         if canonical_md5 not in account_fast_download_info["recently_downloaded_md5s"]:
@@ -1967,6 +1967,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     slow_server_index = (path_index * len(allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER)) + domain_index + 1
 
     if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[domain_index]:
+        mode_letter = "y"
         # minimum = 100
         targeted_seconds_multiplier *= 0.2
         if daily_download_count_from_ip >= 50:
@@ -1991,6 +1992,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 daily_download_count_from_ip=daily_download_count_from_ip,
             )
     else:
+        mode_letter = "z"
         targeted_seconds_multiplier *= 3.0
 
         if g.known_mirror_mode:
@@ -2005,13 +2007,16 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     # speed = 10000  # doesn't do anything.
 
     url = (
-        ("https://" if not domain.startswith("http://") else "") + domain + "/" + allthethings.utils.make_anon_download_uri(True, speed, path_info["path"], aarecord["additional"]["filename"], domain)
+        ("https://" if not domain.startswith("http://") else "")
+        + domain
+        + "/"
+        + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename"], domain)
     )
     url_short_filename = (
         ("https://" if not domain.startswith("http://") else "")
         + domain
         + "/"
-        + allthethings.utils.make_anon_download_uri(True, speed, path_info["path"], aarecord["additional"]["filename_short"], domain)
+        + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename_short"], domain)
     )
 
     data_md5 = bytes.fromhex(canonical_md5)

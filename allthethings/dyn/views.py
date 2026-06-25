@@ -146,7 +146,7 @@ def api_md5_fast_download():
             ("https://" if not domain.startswith("http://") else "")
             + domain
             + "/"
-            + allthethings.utils.make_anon_download_uri(False, speed, path_info["path"], aarecord["additional"]["filename"], domain)
+            + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain)
         )
 
         if canonical_md5 not in account_fast_download_info["recently_downloaded_md5s"]:

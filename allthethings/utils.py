@@ -100,7 +100,7 @@ SECURE_LINK_DOMAIN_MAP = {
     "http://45.3.63.27:6060": "asuycdg6.org",
     "http://45.3.63.28:6060": "wbsg8v.xyz",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False]  # KEEP SAME LENGTH (2)
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
@@ -108,7 +108,7 @@ def get_slow_download_domains(data_ip, domain_index):
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
     # else:
     #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060"][
+    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
@@ -122,7 +122,7 @@ def get_slowest_download_domains(data_ip, domain_index):
     #     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
     #         domain_index
     #     ]  # KEEP SAME LENGTH (2)
-    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
+    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "b4mcx2ml.net", "http://93.123.118.11:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
@@ -1904,13 +1904,12 @@ def payment3_check(cursor, donation_id):
 #     return (hoodpay_status, True)
 
 
-def make_anon_download_uri(limit_multiple, speed_kbps, path, filename, domain):
-    limit_multiple_field = "y" if limit_multiple else "x"
+def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain):
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
     mapped_domain = SECURE_LINK_DOMAIN_MAP.get(domain, domain)
-    secure_str = f"{mapped_domain}/{limit_multiple_field}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
+    secure_str = f"{mapped_domain}/{mode_letter}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
-    return f"d3/{limit_multiple_field}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
+    return f"d3/{mode_letter}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
 
 
 def get_filepath_raw_from_upload_aac_metadata(upload_aac_metadata):

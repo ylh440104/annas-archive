@@ -35,6 +35,7 @@ import email
 import email.policy
 import py_pinyin_split
 import natsort
+import random
 from sqlalchemy.orm import Session
 
 from flask_babel import gettext, get_babel, force_locale
@@ -1732,6 +1733,22 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
 
 # Keep in sync.
 def confirm_membership(cursor, donation_id, data_key, data_value):
+    for attempt in range(1, 10000):
+        cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
+        cursor.execute("START TRANSACTION")
+        retval = confirm_membership_inner(cursor, donation_id, data_key, data_value)
+        try:
+            cursor.execute("COMMIT")
+            return retval
+        except Exception:
+            if attempt >= 3:
+                raise
+            # Retry clashing transactions with a random delay.
+            time.sleep(random.random() * 2.0)
+    return False
+
+
+def confirm_membership_inner(cursor, donation_id, data_key, data_value):
     cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1", {"donation_id": donation_id})
     donation = cursor.fetchone()
     if donation is None:
@@ -1813,7 +1830,6 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
         "UPDATE mariapersist_donations SET json=%(json)s, processing_status=1, paid_timestamp=NOW() WHERE donation_id = %(donation_id)s LIMIT 1",
         {"donation_id": donation_id, "json": orjson.dumps(donation_json)},
     )
-    cursor.execute("COMMIT")
     return True
 
 

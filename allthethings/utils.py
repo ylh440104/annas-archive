@@ -1731,7 +1731,6 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     return ""
 
 
-# Keep in sync.
 def confirm_membership(cursor, donation_id, data_key, data_value):
     for attempt in range(1, 10000):
         cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
@@ -1748,6 +1747,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     return False
 
 
+# Keep in sync.
 def confirm_membership_inner(cursor, donation_id, data_key, data_value):
     cursor.execute("SELECT * FROM mariapersist_donations WHERE donation_id=%(donation_id)s LIMIT 1", {"donation_id": donation_id})
     donation = cursor.fetchone()

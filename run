@@ -161,7 +161,7 @@ function clean {
 function e2e {
   # Run end-to-end tests
   ./bin/wait-until "curl --fail http://localtest.me:8000/dyn/up/databases/"
-  cmd pytest test-e2e/ "$@"
+  cmd pytest test-e2e/
 }
 
 function check-dumps {
@@ -209,6 +209,9 @@ function check {
 
   printf "\n> Running python tests...\n" >&2
   test
+
+  printf "\n> Running end-to-end tests...\n" >&2
+  e2e
 }
 
 function help {

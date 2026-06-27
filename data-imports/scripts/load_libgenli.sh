@@ -17,7 +17,8 @@ rm -rf libgen_new
 # ONLY for this new db format:
 mkdir libgen_new
 cd libgen_new
-unrar x /temp-dir/libgenli_db/libgen_new*.part001.rar
+# Use `unrar e` instead of `unrar x` because sometimes it contains `libgen_new` as a prefix, and sometimes it doesn't (and there are any subdirectories so this is safe).
+unrar e /temp-dir/libgenli_db/libgen_new*.part001.rar
 cd ..
 chown -R 999:999 libgen_new
 

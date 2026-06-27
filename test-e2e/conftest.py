@@ -1,7 +1,6 @@
 from typing import Generator
 import pytest
-from playwright.sync_api import Page, Playwright, APIRequestContext, expect
-import urllib
+from playwright.sync_api import Page, expect
 
 
 @pytest.fixture()
@@ -20,5 +19,15 @@ def authenticated_page(secret_key: str, page: Page) -> Generator[Page, None, Non
     page.get_by_role("textbox", name="Secret key").fill(secret_key)
     page.get_by_role("button", name="Log in").click()
     expect(page.get_by_text("Membership: None")).to_be_visible()
+    page.goto("http://localtest.me:8000/")
+    yield page
+
+
+@pytest.fixture()
+def member_page(page: Page) -> Generator[Page, None, None]:
+    page.goto("http://localtest.me:8000/account")
+    page.get_by_role("textbox", name="Secret key").fill("ANNATSTVtjuWksccSxir9LSXCenjR")
+    page.get_by_role("button", name="Log in").click()
+    expect(page.get_by_text("Membership: Amazing Archivist")).to_be_visible()
     page.goto("http://localtest.me:8000/")
     yield page

@@ -156,6 +156,7 @@ def get_aac_zlib3_book_dicts(session: Session, key: str, values: list[str]) -> l
         aac_zlib3_books_by_primary_id: dict[str, Zlib3Row] = collections.defaultdict(Zlib3Row)
         # Merge different iterations of books, so even when a book gets "missing":1 later, we still use old
         # metadata where available (note: depends on the sorting below).
+        # UPDATE: We now filter out "missing":1 at the level of AAC ingestion, but we're keeping the same merging logic for now.
         for row in zlib3_rows:
             (raw_aac_zlib3_books_by_primary_id[row["primary_id"]].append(row),)
             new_row: Zlib3Row = aac_zlib3_books_by_primary_id[row["primary_id"]]

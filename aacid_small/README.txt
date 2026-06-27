@@ -17,6 +17,7 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
 - Spam record: 28403296
 - Chinese collection record: 29212943
 - Record with only annabookinfo: 124222665, 124222659
+- Record with only missing aac records: 16619116
 
 # Connections
 - aacid__nexusstc_records__20240516T173540Z__eRfYDiAsk9u9RsE1T4LRiq => isbn13:9780080123011 => OCLC oclc:260

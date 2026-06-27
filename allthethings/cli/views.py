@@ -272,6 +272,9 @@ def mysql_build_aac_tables_internal():
                         return None
                     if b'"seasonTicketProductWsDTO"' in line:
                         return None
+                elif collection == "zlib3_records":
+                    if line.endswith(b',"missing":1}}\n'):
+                        return None
                 elif collection == "zhizhen_records":
                     zhizhen_matches = re.search(rb'"proc_dxid":"([^"]+)"', line)
                     if zhizhen_matches is None:

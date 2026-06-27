@@ -1731,6 +1731,13 @@ def gc_notify(cursor, request_data, dont_store_errors=False):
     return ""
 
 
+# To test:
+# ./run flask shell
+# import allthethings.utils
+# import pymysql
+# from allthethings.extensions import es, all_ex_handles, engine, mariapersist_engine
+# cursor = mariapersist_engine.connect().connection.cursor(pymysql.cursors.DictCursor)
+# allthethings.utils.confirm_membership(cursor, "DONATION_ID_FROM_URL", "payment2_status", {})
 def confirm_membership(cursor, donation_id, data_key, data_value):
     for attempt in range(1, 10000):
         cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")

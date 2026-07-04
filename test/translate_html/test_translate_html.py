@@ -44,6 +44,14 @@ class TestBasicTranslation:
         assert "{{ gettext('welcome') }}" in result
         assert messages[0].string == "Welcome to <strong>our site</strong>!"
 
+    def test_nested_same_name_tag(self):
+        """A nested element sharing the block's tag name must not close the block early."""
+        html = '<div t-msgid="n1">outer <div>inner</div> end</div>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].string == "outer <div>inner</div> end"
+        assert result.strip() == "<div>{{ gettext('n1') }}</div>"
+
     def test_multiple_translation_blocks(self):
         """Test multiple t-msgid blocks in the same document."""
         html = """
@@ -81,6 +89,19 @@ class TestBasicTranslation:
         # < and > should be escaped as &lt; and &gt; in the translation string
         assert messages[0].string == "Use &lt; and &gt; to compare"
 
+    def test_nonkeyed_nested_tag_attribute_escaping(self):
+        """Non-keyed nested-tag attribute values are escaped: % is doubled and quotes don't break the msgstr."""
+        html = "<p t-msgid=\"m\">A <span data-pct=\"100%\" title='say &quot;hi&quot;'>x</span> b</p>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+        msgstr = messages[0].string
+
+        # % must be doubled so the msgstr stays a valid Python %-format template (gettext substitutes with %).
+        assert "100%%" in msgstr
+        rendered = msgstr % {}  # must not raise ValueError
+        assert 'data-pct="100%"' in rendered
+        # The double-quote in the value must not terminate the attribute and corrupt the markup.
+        assert 'say "hi"' in rendered
+
 
 class TestLinkPlaceholders:
     """Tests for automatic link placeholder generation."""
@@ -103,6 +124,14 @@ class TestLinkPlaceholders:
         assert '"rel": "noopener noreferrer nofollow"' in result
         assert '"target": "_blank"' in result
 
+    def test_protocol_relative_link_security(self):
+        """Protocol-relative external links (//host/...) also get security attributes."""
+        html = '<p t-msgid="msg">Visit <a href="//example.com/page">example</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert '"rel": "noopener noreferrer nofollow"' in result
+        assert '"target": "_blank"' in result
+
     def test_wikipedia_link_naming(self):
         """Test that Wikipedia links get descriptive placeholder names."""
         html = '<p t-msgid="msg">See <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Wikipedia</a></p>'
@@ -118,6 +147,21 @@ class TestLinkPlaceholders:
 
         # Should include org and repo in the key
         assert "github_anthropics_anthropic_sdk_python=" in result
+
+    def test_github_subdomain_link_naming(self):
+        """A github.com subdomain is classified as github and still gets the org/repo path title."""
+        html = '<p t-msgid="msg">See <a href="https://www.github.com/anthropics/claude">repo</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # The path-title dispatch uses the same classification as the domain block.
+        assert "github_anthropics_claude=" in result
+
+    def test_bare_wikipedia_link_naming(self):
+        """A bare wikipedia.org host (no language subdomain) is classified as wikipedia and gets the article title."""
+        html = '<p t-msgid="msg">See <a href="https://wikipedia.org/wiki/Python">wiki</a></p>'
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert "wikipedia_python=" in result
 
     def test_duplicate_link_reuse(self):
         """Test that identical links reuse the same placeholder."""
@@ -151,6 +195,12 @@ class TestManualPlaceholders:
         assert messages[0].string == "Hello <span {user_name}>User</span>"
         assert "user_name=" in result
 
+    def test_manual_key_invalid_identifier_raises(self):
+        """A t-key that isn't a valid identifier must raise, not emit an invalid gettext kwarg."""
+        html = '<p t-msgid="msg">Click <a href="/page" t-key="foo-bar">here</a></p>'
+        with pytest.raises(ValueError, match="not a valid identifier"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestJinjaExpressions:
     """Tests for t-expr tags with Jinja expressions."""
@@ -176,6 +226,20 @@ class TestJinjaExpressions:
         html = '<p t-msgid="msg"><t-expr>{{ value }}</t-expr></p>'
 
         with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_nested_expression_raises(self):
+        """A nested <t-expr> must raise rather than silently clobbering the outer key."""
+        html = '<p t-msgid="msg"><t-expr t-key="a"><t-expr t-key="b">30</t-expr></t-expr></p>'
+
+        with pytest.raises(ValueError, match="cannot be nested"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_expression_invalid_key_raises(self):
+        """A t-expr t-key that isn't a valid identifier must raise."""
+        html = '<p t-msgid="msg"><t-expr t-key="foo-bar">{{ value }}</t-expr></p>'
+
+        with pytest.raises(ValueError, match="not a valid identifier"):
             translate_html.translate_jinja_template(None, html)
 
     def test_expression_with_literal_number(self):
@@ -355,6 +419,27 @@ class TestErrorCases:
         with pytest.raises(ValueError, match="must have a non-empty 'href'"):
             translate_html.translate_jinja_template(None, html)
 
+    def test_empty_tmsgid_raises_error(self):
+        """An empty t-msgid attribute raises a clear error (not silently keyed off '')."""
+        html = '<p t-msgid="">Hello</p>'
+
+        with pytest.raises(ValueError, match="empty t-msgid"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_relative_link_without_path_raises_error(self):
+        """A relative <a> href with no path (e.g. a bare fragment) raises a clear error."""
+        html = '<p t-msgid="msg">Click <a href="#section">here</a></p>'
+
+        with pytest.raises(ValueError, match="must have a path"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_unknown_placeholder_id_raises_error(self):
+        """A placeholder-shaped token with an unknown id must raise, not silently vanish."""
+        html = "<p>x<!-- JINJA_PLACEHOLDER=" + "0" * 32 + " -->y</p>"
+
+        with pytest.raises(ValueError, match="placeholder"):
+            translate_html.translate_jinja_template(None, html)
+
 
 class TestJinjaPreservation:
     """Tests for preserving existing Jinja expressions during processing."""
@@ -395,6 +480,17 @@ class TestEdgeCases:
 
         assert len(messages) == 1
         assert messages[0].string == ""
+
+    def test_tmsgid_with_apostrophe(self):
+        """A t-msgid containing an apostrophe yields a syntactically valid gettext call."""
+        import jinja2
+
+        html = "<p t-msgid=\"it's_here\">Hello</p>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        assert messages[0].id == "it's_here"
+        # The generated template must parse as valid Jinja: the apostrophe must not break the literal.
+        jinja2.Environment().parse(result)
 
     def test_whitespace_handling(self):
         """Test that whitespace is preserved in translation strings."""
@@ -457,6 +553,20 @@ class TestEdgeCases:
         result, messages = translate_html.translate_jinja_template(None, html)
         assert result == html
 
+    def test_tag_level_jinja_containing_gt(self):
+        """Multiple tag-level Jinja fragments, including one with '>', must survive intact."""
+        html = "<input {% if a > b %}checked{% endif %}>"
+        result, messages = translate_html.translate_jinja_template(None, html)
+
+        # Both fragments and the attribute survive, in order, with no leftover placeholder
+        # or injected HTML comment.
+        assert "{% if a > b %}" in result
+        assert "{% endif %}" in result
+        assert "checked" in result
+        assert result.index("{% if a > b %}") < result.index("checked") < result.index("{% endif %}")
+        assert "jinja-placeholder" not in result
+        assert "<!--" not in result
+
 
 class TestOptionTagSpecialHandling:
     """Tests for special handling of <option> tags."""
@@ -476,6 +586,17 @@ class TestOptionTagSpecialHandling:
         msg_ids = {msg.id for msg in messages}
         assert "opt1" in msg_ids
         assert "opt2" in msg_ids
+
+    def test_duplicate_tmsgid_across_options_raises(self):
+        """A t-msgid reused across separate <option> tags must raise, like the top-level path."""
+        html = """
+            <select>
+                <option><span t-msgid="dup">First</span></option>
+                <option><span t-msgid="dup">Second</span></option>
+            </select>
+        """
+        with pytest.raises(ValueError, match="Duplicate t-msgid: 'dup'"):
+            translate_html.translate_jinja_template(None, html)
 
 
 class TestPlaceholderTags:
@@ -507,6 +628,20 @@ class TestPlaceholderTags:
         html = '<p t-msgid="msg"><t-placeholder></t-placeholder></p>'
 
         with pytest.raises(ValueError, match="missing 't-key' attribute"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_placeholder_invalid_key_raises(self):
+        """A t-placeholder t-key that isn't a valid identifier must raise."""
+        html = '<p t-msgid="msg">x<t-placeholder t-key="foo-bar"></t-placeholder></p>'
+
+        with pytest.raises(ValueError, match="not a valid identifier"):
+            translate_html.translate_jinja_template(None, html)
+
+    def test_nested_placeholder_raises(self):
+        """A nested <t-placeholder> must raise rather than leaving placeholder state inconsistent."""
+        html = '<p t-msgid="msg"><t-placeholder t-key="a"><t-placeholder t-key="b"></t-placeholder></t-placeholder></p>'
+
+        with pytest.raises(ValueError, match="cannot be nested"):
             translate_html.translate_jinja_template(None, html)
 
     def test_placeholder_with_content_ignored(self):
@@ -543,6 +678,13 @@ class TestSlugifyUrl:
         result = slugify_url("/about", keypath="test", attrs_dict=attrs_dict)
         assert result == "about"
 
+    def test_slugify_relative_url_trailing_slash(self):
+        """A relative URL ending in '/' uses the last non-empty path segment, not an empty key."""
+        from translate_html import slugify_url
+
+        result = slugify_url("/some/dir/", keypath="test", attrs_dict={})
+        assert result == "dir"
+
     def test_slugify_with_fragment(self):
         """Test that URL fragments are included in the key."""
         from translate_html import slugify_url
@@ -558,6 +700,27 @@ class TestSlugifyUrl:
         attrs_dict = {}
         result = slugify_url("https://annas-archive.org/page", keypath="test", attrs_dict=attrs_dict)
         assert "annas_archive" in result
+
+    def test_slugify_does_not_trust_spoofed_wikipedia_host(self):
+        """A hostname like wikipedia.org.evil.com must not be keyed as 'wikipedia'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://wikipedia.org.evil.com/foo", keypath="test", attrs_dict={})
+        assert result == "wikipedia_org_evil"
+
+    def test_slugify_does_not_trust_spoofed_github_host(self):
+        """A hostname like github.com.evil.com must not be keyed as 'github'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://github.com.evil.com/a/b", keypath="test", attrs_dict={})
+        assert result == "github_com_evil"
+
+    def test_slugify_does_not_trust_spoofed_gitlab_host(self):
+        """A hostname like gitlab.com.evil.com must not be keyed as 'gitlab'."""
+        from translate_html import slugify_url
+
+        result = slugify_url("https://gitlab.com.evil.com/a/b", keypath="test", attrs_dict={})
+        assert result == "gitlab_com_evil"
 
     def test_slugify_numeric_prefix(self):
         """Test that numeric-starting keys get 'a_' prefix."""
@@ -607,6 +770,20 @@ class TestScriptAndStylePreservation:
         assert "{{ gettext('msg') }}" in result
         assert "() => 42" in result
         assert "=&gt;" not in result
+
+
+class TestOutputFilename:
+    """Tests for deriving an output filename from a source filename."""
+
+    def test_j2_extension_becomes_html(self):
+        from translate_html import output_filename_for
+
+        assert output_filename_for("page.html.j2") == "page.html"
+
+    def test_non_j2_filename_unchanged(self):
+        from translate_html import output_filename_for
+
+        assert output_filename_for("page.html") == "page.html"
 
 
 if __name__ == "__main__":

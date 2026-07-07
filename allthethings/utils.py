@@ -65,38 +65,41 @@ FAST_DOWNLOAD_DOMAINS = [
         "http://45.3.63.27:6060",
         FAST_PARTNER_SERVER1,
         FAST_PARTNER_SERVER1_IP,
-        "asuycdg5.org",
-        "http://62.182.80.139:6060",
+        "momot.rs",
+        "http://93.123.118.12:6060",
+        "yqrii5.org",
         "http://45.151.91.208:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
         "wbsg8v.xyz",
         "http://45.3.63.28:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
         "wtgadtq.org",
         "http://179.43.143.162:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
-FAST_DOWNLOAD_DOMAINS2 = FAST_DOWNLOAD_DOMAINS  # TODO: restore when asuycdg5.org is back
-# FAST_DOWNLOAD_DOMAINS2 = [
-#     x
-#     for x in [
-#         "asuycdg5.org",
-#         "http://62.182.80.139:6060",
-#         "asuycdg5.org",
-#         "http://62.182.80.139:6060",
-#         "asuycdg5.org",
-#         "http://62.182.80.139:6060",
-#         "http://45.151.91.208:6060",
-#         "b4mcx2ml.net",
-#         "http://93.123.118.11:6060",
-#         "wbsg8v.xyz",
-#         "http://45.3.63.28:6060",
-#         "wtgadtq.org",
-#         "http://179.43.143.162:6060",
-#     ]
-#     if x is not None
-# ]  # KEEP SAME LENGTH (1)
+
+FAST_DOWNLOAD_DOMAINS2 = [
+    x
+    for x in [
+        "momot.rs",
+        "http://93.123.118.12:6060",
+        "momot.rs",
+        "http://93.123.118.12:6060",
+        "momot.rs",
+        "http://93.123.118.12:6060",
+        "yqrii5.org",
+        "http://45.151.91.208:6060",
+        "wbsg8v.xyz",
+        "http://45.3.63.28:6060",
+        "b4mcx2ml.net",
+        "http://93.123.118.11:6060",
+        "wtgadtq.org",
+        "http://179.43.143.162:6060",
+    ]
+    if x is not None
+]  # KEEP SAME LENGTH (1)
+
 SECURE_LINK_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
     "http://93.123.118.11:6060": "b4mcx2ml.net",
@@ -105,30 +108,19 @@ SECURE_LINK_DOMAIN_MAP = {
     "http://45.3.63.27:6060": "asuycdg6.org",
     "http://45.3.63.28:6060": "wbsg8v.xyz",
     "http://179.43.143.162:6060": "wtgadtq.org",
+    "http://45.151.91.208": "yqrii5.org",
 }
 SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
-    # if download_variant(data_ip) == 0:
-    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    # else:
-    #     return ['b4mcx2ml.net', 'b4mcx2ml.net', 'momot.rs'][domain_index] # KEEP SAME LENGTH (2)
-    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "http://45.151.91.208:6060", "http://45.151.91.208:6060", "momot.rs", "http://93.123.118.12:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
+    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "yqrii5.org", "http://45.151.91.208:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
-    # if download_variant(data_ip) == 0:
-    #     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
-    #         domain_index
-    #     ]  # KEEP SAME LENGTH (2)
-    # else:
-    #     return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060"][
-    #         domain_index
-    #     ]  # KEEP SAME LENGTH (2)
-    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "momot.rs", "http://93.123.118.12:6060", "momot.rs", "http://93.123.118.12:6060", "b4mcx2ml.net", "http://93.123.118.11:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
+    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "wtgadtq.org", "http://179.43.143.162:6060", "b4mcx2ml.net", "http://93.123.118.11:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 

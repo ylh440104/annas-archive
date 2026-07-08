@@ -688,14 +688,24 @@ def move_memberships_account_post():
         if account_id_from == account_id_to:
             return "Can't send membership to yourself", 404
 
-        # TODO: Small potential for exploit if someone can make the second query error while the first one runs successfully.
-        cursor.execute(
-            "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, moved_from_membership_id, membership_start) SELECT %(account_id_to)s, membership_tier, membership_expiration, membership_id, GREATEST(membership_start, (CURDATE() + INTERVAL 2 DAY)) FROM mariapersist_memberships WHERE account_id = %(account_id_from)s AND membership_expiration >= (CURDATE() + INTERVAL 2 DAY)",
-            {"account_id_from": account_id_from, "account_id_to": account_id_to},
-        )
-        cursor.execute(
-            "UPDATE mariapersist_memberships SET membership_expiration = (CURDATE() - INTERVAL 1 DAY) WHERE account_id = %(account_id_from)s AND membership_expiration >= CURDATE()",
-            {"account_id_from": account_id_from},
-        )
+        for attempt in range(1, 10000):
+            cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
+            cursor.execute("START TRANSACTION")
+            cursor.execute(
+                "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, moved_from_membership_id, membership_start) SELECT %(account_id_to)s, membership_tier, membership_expiration, membership_id, GREATEST(membership_start, (CURDATE() + INTERVAL 2 DAY)) FROM mariapersist_memberships WHERE account_id = %(account_id_from)s AND membership_expiration >= (CURDATE() + INTERVAL 2 DAY)",
+                {"account_id_from": account_id_from, "account_id_to": account_id_to},
+            )
+            cursor.execute(
+                "UPDATE mariapersist_memberships SET membership_expiration = (CURDATE() - INTERVAL 1 DAY) WHERE account_id = %(account_id_from)s AND membership_expiration >= CURDATE()",
+                {"account_id_from": account_id_from},
+            )
+            try:
+                cursor.execute("COMMIT")
+                break
+            except Exception:
+                if attempt >= 3:
+                    raise
+                # Retry clashing transactions with a random delay.
+                time.sleep(random.random() * 2.0)
 
         return render_template("account/moved_memberships.html", header_active="account")

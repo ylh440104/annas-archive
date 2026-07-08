@@ -55,11 +55,21 @@ def find_project_root(start: Path) -> Path:
     raise FileNotFoundError(f"No pyproject.toml found in any ancestor of {start}")
 
 
+def output_filename_for(name: str) -> str:
+    """Map a source filename to its output name: ``*.html.j2`` becomes ``*.html``, otherwise unchanged."""
+    if name.endswith(".html.j2"):
+        return f"{name.rsplit('.html.j2', 1)[0]}.html"
+    return name
+
+
 def is_external_link(href: str) -> bool:
-    # Use the domain from the href as the key, but ensure it is a valid identifier.
+    # The prefix-only match treats `annas-archive.<attacker>` as internal, but hrefs come from
+    # trusted build-time templates (not untrusted input), so a spoofed host can't reach here.
+    # A real allowlist would also regress legit sister-domain links, so the loose match is fine.
     url = urllib.parse.urlparse(href)
-    assert url, f"Invalid URL: {href}"
-    return url.scheme in ("http", "https") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
+    # An empty scheme paired with a hostname is a protocol-relative URL (//host/...); treat it
+    # as external too. The hostname check still excludes relative paths, fragments, and mailto:.
+    return url.scheme in ("http", "https", "") and url.hostname is not None and not re.match(r"^(.*\.)?annas-archive\.", url.hostname)
 
 
 def secure_external_link(href: str, attrs_dict: dict[str, str | None]):
@@ -68,6 +78,19 @@ def secure_external_link(href: str, attrs_dict: dict[str, str | None]):
         attrs_dict["rel"] = "noopener noreferrer nofollow"
     if "target" not in attrs_dict:
         attrs_dict["target"] = "_blank"
+
+
+def validate_placeholder_key(key: str, *, keypath: str) -> str:
+    """Ensure a manual t-key is usable as a gettext() keyword argument.
+
+    Placeholder keys are emitted as keyword arguments (gettext('msg', key=...)), so a key
+    that isn't a valid identifier (e.g. 'foo-bar') would produce a Jinja syntax error at
+    render time. Auto-generated <a> keys are already validated in slugify_url; this guards
+    the manual t-key paths the same way.
+    """
+    if not key.isidentifier():
+        raise ValueError(f"t-key {key!r} in block {keypath!r} is not a valid identifier; it must work as a gettext keyword argument.")
+    return key
 
 
 def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -> str:
@@ -88,7 +111,6 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     """
     # Use the domain from the href as the key, but ensure it is a valid identifier.
     url = urllib.parse.urlparse(href)
-    assert url, f"Invalid URL: {href}"
 
     domain = url.hostname
 
@@ -96,15 +118,18 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     if is_external_link(href):
         secure_external_link(href, attrs_dict)
 
+    # Canonical site for the host, if it's one we recognize. This single classification drives
+    # both the domain key and the path-title handling below, so the two can't drift apart.
+    site = None
     if domain:
         if re.match(r"^(.*\.)?annas-archive\.", domain):
-            domain = "annas_archive"
-        elif re.match(r"^(.*\.)?wikipedia\.org", domain):
-            domain = "wikipedia"
-        elif re.match(r"^(.*\.)?github\.com", domain):
-            domain = "github"
-        elif re.match(r"^(.*\.)?gitlab\.com", domain):
-            domain = "gitlab"
+            site = domain = "annas_archive"
+        elif re.match(r"^(.*\.)?wikipedia\.org$", domain):
+            site = domain = "wikipedia"
+        elif re.match(r"^(.*\.)?github\.com$", domain):
+            site = domain = "github"
+        elif re.match(r"^(.*\.)?gitlab\.com$", domain):
+            site = domain = "gitlab"
 
         if domain.startswith("www."):
             domain = domain[4:]
@@ -118,11 +143,14 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
             domain = domain[:-3]
     else:
         # If the URL has no hostname, treat it as a relative link, and extract the filename or last path segment.
-        assert url.path, f"<a> tag with a relative URL must have a path. Found in block '{keypath}'."
+        if not url.path:
+            raise ValueError(f"<a> tag with a relative URL must have a path. Found in block '{keypath}'.")
         if url.path.startswith("/blog/"):
             domain = "blog"
         else:
-            domain = url.path.split("/")[-1]  # Use the last segment of the path as the domain.
+            # Use the last non-empty path segment as the domain, so a trailing slash
+            # (e.g. "/some/dir/") keys off "dir" rather than an empty string.
+            domain = url.path.strip("/").split("/")[-1]
             domain = domain.split(".")[0]  # Remove any file extension.
 
     # Replace dots and dashes with underscores to create a valid key.
@@ -132,13 +160,16 @@ def slugify_url(href: str, *, keypath: str, attrs_dict: dict[str, str | None]) -
     if url.path and url.path != "/":
         path_parts = []
 
-        match url.hostname:
-            case str(hostname) if hostname.endswith(".wikipedia.org"):
+        # Dispatch on the canonical site classified by the domain block above (not url.hostname),
+        # so the same hosts that block recognizes also get path-title handling, regardless of
+        # subdomain (e.g. www.github.com, or a bare wikipedia.org).
+        match site:
+            case "wikipedia":
                 # Use the last part of the path as the key, removing any file extension.
                 path_parts = urllib.parse.unquote_plus(url.path.lower().strip("/").replace("_", " ")).split("/")
                 if path_parts:
                     attr_key_segments.append(path_parts[-1].replace("'", ""))
-            case "github.com":
+            case "github":
                 # For GitHub links, use the repository name and the path.
                 path_parts = urllib.parse.unquote_plus(url.path.lower().strip("/").replace("_", " ")).split("/")
                 match path_parts[:2]:
@@ -211,45 +242,19 @@ class UnescapingJinjaSerializer(html5lib.serializer.HTMLSerializer):
                     yield data
                     continue
 
-                case {"type": "StartTagWithJinjaAttr" | "EmptyTagWithJinjaAttr", "data": dict(data)}:
+                case {"type": "StartTag" | "EmptyTag" | "StartTagWithJinjaAttr" | "EmptyTagWithJinjaAttr", "data": dict(data)}:
                     yield f"<{token['name']}"
 
                     for (namespace, name), value in token["data"].items():
                         yield f" {name}"
                         if "JINJA_PLACEHOLDER=" in value:
-                            # If a placeholder is in the value, render the attribute raw, without escaping.
+                            # A placeholder in the value is rendered raw, without escaping, so the
+                            # restore pass can recover the original Jinja. Only *WithJinjaAttr tokens
+                            # carry such a value (JinjaPlaceholderFilter classifies them by it), so
+                            # this branch is inert for plain StartTag/EmptyTag tokens.
                             yield f'="{value}"'
-                        else:
-                            # Otherwise, use the default escaping
-                            if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
-                                yield "="
-                                # if we're in here, we're going to print the value
-                                if self.escape_lt_in_attrs:
-                                    # ask sax to convert &lt; back to < right after it does the other conversion
-                                    yield quoteattr(value, {"&lt;": "<"})
-                                else:
-                                    yield quoteattr(value)
-
-                    if token["name"] in html5lib.constants.voidElements and self.use_trailing_solidus:
-                        if self.space_before_trailing_solidus:
-                            yield " "
-                        yield "/"
-
-                    yield ">"
-                    if token["name"] in html5lib.constants.rcdataElements:
-                        in_cdata = True
-                    continue
-
-                case {"type": "StartTag" | "EmptyTag", "data": dict(data)}:
-                    yield f"<{token['name']}"
-
-                    for (namespace, name), value in token["data"].items():
-                        yield f" {name}"
-
-                        # Otherwise, use the default escaping
-                        if not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
+                        elif not self.minimize_boolean_attributes or (name not in boolean_attrs.get(token["name"], tuple()) and name not in boolean_attrs.get("", tuple())):
                             yield "="
-                            # if we're in here, we're going to print the value
                             if self.escape_lt_in_attrs:
                                 # ask sax to convert &lt; back to < right after it does the other conversion
                                 yield quoteattr(value, {"&lt;": "<"})
@@ -290,6 +295,9 @@ class TranslationContext:
     key: str
     marker: str
     placeholders: dict[str, str] = dataclasses.field(default_factory=dict)
+    # Count of nested elements inlined into the translation string that are still
+    # open, so a matching end tag closes the nested element rather than the block.
+    nested_open: int = 0
 
 
 @dataclasses.dataclass(slots=True)
@@ -344,11 +352,13 @@ class HTMLTranslator:
     file_path: Path | None = None
 
     jinja_placeholder_ident = r"JINJA_PLACEHOLDER=([a-f0-9]{32})"
-    jinja_placeholder_attr_ident = r'jinja-placeholder="([a-f0-9]{32})"'
-    jinja_placeholder_attr_in_value_ident = r"jinja-placeholder=([a-f0-9]{32})"
+    # Jinja inside an opening tag is hidden as a uniquely-named boolean attribute
+    # (jinja-placeholder-<id>) so that several fragments can coexist in one tag without
+    # html5lib collapsing duplicate attribute names. It serializes with ="" when it stands
+    # alone between attributes, or bare when embedded inside another attribute's value.
+    jinja_placeholder_attr_ident = r'jinja-placeholder-([a-f0-9]{32})=""'
+    jinja_placeholder_attr_in_value_ident = r"jinja-placeholder-([a-f0-9]{32})"
     jinja_placeholder_pattern = re.compile(jinja_placeholder_ident)
-    jinja_placeholder_attr_pattern = re.compile(jinja_placeholder_attr_ident)
-    jinja_placeholder_attr_in_value_pattern = re.compile(jinja_placeholder_attr_in_value_ident)
 
     def _convert_attrs(self, attrs: dict) -> dict[str, str | None]:
         """Converts html5lib's attribute dictionary format to a simple dict."""
@@ -376,10 +386,13 @@ class HTMLTranslator:
                 # Use a new translator instance to process the inner content.
                 rewritten_content, inner_messages = translate_jinja_template(self.file_path, content)
 
-                # Merge the translations collected from the inner content.
+                # Merge the translations collected from the inner content, rejecting duplicate
+                # keys just like the top-level path so a reused t-msgid can't silently drop a
+                # translation.
                 for msg in inner_messages:
-                    if msg.id not in self.translations:
-                        self.translations[cast(str, msg.id)] = cast(str, msg.string)
+                    if msg.id in self.translations:
+                        raise ValueError(f"Duplicate t-msgid: {msg.id!r} already exists.")
+                    self.translations[cast(str, msg.id)] = cast(str, msg.string)
 
                 return f"{start_tag}{rewritten_content}{end_tag}"
             return match.group(0)
@@ -437,7 +450,8 @@ class HTMLTranslator:
         data_key, translation_key = next(((k, v) for k, v in new_data.items() if k[1] == "t-msgid"), (None, None))
         if data_key:
             del new_data[data_key]
-        assert translation_key, f"expected a t-msgid but didn't find one on {token}"
+        if not translation_key:
+            raise ValueError(f"<{token['name']}> has an empty t-msgid attribute; t-msgid must be non-empty.")
 
         marker_id = f"__TRANSLATION_MARKER_{uuid.uuid4().hex}__"
         self.context_stack.append(TranslationContext(tag=token["name"], key=translation_key, marker=marker_id))
@@ -541,8 +555,13 @@ class HTMLTranslator:
             placeholders = parent_context_info.placeholders
 
             if tag == "t-expr":
+                # current_t_expr_info is single-element state cleared on the matching end tag, so a
+                # nested (or otherwise still-open) <t-expr> would clobber it; reject it loudly.
+                if self.current_t_expr_info is not None:
+                    raise ValueError(f"<t-expr> started while a previous <t-expr> (t-key={self.current_t_expr_info.key!r}) is still open; <t-expr> cannot be nested.")
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-expr> tag is missing 't-key' attribute.")
+                key = validate_placeholder_key(key, keypath=parent_translation_key)
                 self.current_t_expr_info = TranslationExprInfo(key=key, value="")
                 return
 
@@ -550,15 +569,20 @@ class HTMLTranslator:
                 # t-placeholder creates a placeholder with an empty value, without adding anything
                 # to the translation string. This is useful for placeholders that are only used
                 # in the gettext() call but not in the actual translation.
+                # inside_t_placeholder is cleared on the matching end tag, so a nested (or still-open)
+                # <t-placeholder> would leave the flag inconsistent; reject it loudly.
+                if self.inside_t_placeholder:
+                    raise ValueError("<t-placeholder> started while a previous <t-placeholder> is still open; <t-placeholder> cannot be nested.")
                 if not (key := attrs_dict.get("t-key")):
                     raise ValueError("<t-placeholder> tag is missing 't-key' attribute.")
+                key = validate_placeholder_key(key, keypath=parent_translation_key)
                 placeholders[key] = '""'
                 self.inside_t_placeholder = True
                 return
 
             elif "t-key" in attrs_dict:
                 # Manual placeholder key specified with t-key attribute
-                placeholder_key = str(attrs_dict.pop("t-key"))
+                placeholder_key = validate_placeholder_key(str(attrs_dict.pop("t-key")), keypath=parent_translation_key)
                 if tag == "a" and (href := attrs_dict.get("href", None)) is not None:
                     if is_external_link(href):
                         secure_external_link(href, attrs_dict)
@@ -590,9 +614,18 @@ class HTMLTranslator:
                 self.translations[parent_translation_key] += f"<{tag} {{{attr_key}}}>"
 
             else:
-                # For other tags, just include them with their attributes in the translation string
-                original_attrs = [k if v is None else f'{k}="{v}"' for k, v in attrs_dict.items()]
+                # For other tags, include them with their attributes in the translation string.
+                # Attribute values are HTML-escaped (via quoteattr) so quotes can't break the
+                # markup, and their % signs are doubled like the text path so the msgstr stays a
+                # valid gettext %-format template.
+                original_attrs = [k if v is None else f"{k}={quoteattr(v).replace('%', '%%')}" for k, v in attrs_dict.items()]
                 self.translations[parent_translation_key] += f"<{tag}{' ' if original_attrs else ''}{' '.join(original_attrs)}>"
+
+            # A nested element was inlined into the translation string. Track it (unless it's a
+            # void/self-closing element with no end tag) so its end tag closes the nested element
+            # rather than the surrounding t-msgid block when they share a tag name.
+            if token["type"] == "StartTag":
+                parent_context_info.nested_open += 1
         elif tag == "t-include":
             self._handle_t_include(attrs_dict)
             return
@@ -689,15 +722,23 @@ class HTMLTranslator:
             return
 
         current_info = self.context_stack[-1]
-        current_tag = current_info.tag
 
-        if current_tag == tag:
-            self.context_stack.pop()
-            if isinstance(current_info, TranslationContext):
+        if isinstance(current_info, TranslationContext):
+            # An end tag for a still-open nested element closes that element, not the block,
+            # even when the nested element shares the block's tag name.
+            if current_info.nested_open > 0:
+                current_info.nested_open -= 1
+                self.translations[current_info.key] += f"</{tag}>"
+                return
+
+            if current_info.tag == tag:
+                self.context_stack.pop()
                 # Build and insert the complete gettext() call
                 key, placeholders, marker = current_info.key, current_info.placeholders, current_info.marker
 
-                gettext_args = [f"'{key}'"]
+                # repr() produces a properly-quoted/escaped string literal so a key containing a
+                # quote (e.g. "it's_here") doesn't break the generated Jinja gettext() call.
+                gettext_args = [repr(key)]
                 for p_key, p_expression in placeholders.items():
                     gettext_args.append(f"{p_key}={p_expression}")
                 gettext_call = f"{{{{ gettext({', '.join(gettext_args)}) }}}}"
@@ -710,13 +751,15 @@ class HTMLTranslator:
                 else:
                     console.print(f"[bold red]Internal Error:[/] Could not find translation marker for key '{key}'.")
 
-            self.processed_tokens.append(token)
-        else:
-            # This is a nested tag inside the translation block, add its closing tag to the translation string
-            if isinstance(current_info, TranslationContext):
-                self.translations[current_info.key] += f"</{tag}>"
-            else:
                 self.processed_tokens.append(token)
+            else:
+                # A nested tag inside the translation block; add its closing tag to the string.
+                self.translations[current_info.key] += f"</{tag}>"
+            return
+
+        if current_info.tag == tag:
+            self.context_stack.pop()
+        self.processed_tokens.append(token)
 
     def _handle_comment(self, token: dict) -> None:
         # logger.debug("handle_comment:%s", token)
@@ -781,16 +824,18 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
     This two-phase approach allows html5lib to parse templates containing Jinja
     without treating Jinja syntax as invalid HTML.
 
-    NOTE: this probably doesn't handle Jinja inside of HTML attributes, but I think it
-    works - as long as the Jinja syntax is still technically valid HTML. This is likely
-    why certain pages can't be translated yet.
+    Jinja inside an opening tag (between or within attributes) is hidden as a uniquely-named
+    placeholder attribute, so multiple fragments in one tag — including ones containing '>',
+    such as `{% if a > b %}checked{% endif %}` — round-trip without corruption.
     """
 
     translator = HTMLTranslator(file_path=file_path)
 
     jinja_pattern = re.compile(r"({%.*?%}|{{.*?}}|{#.*?#})", re.DOTALL)
     comment_pattern = re.compile(r"<!--.*?-->", re.DOTALL)
-    opening_tag_pattern = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>", re.DOTALL)
+    # Consume whole Jinja fragments inside the tag so a '>' within them (e.g. `{% if a > b %}`)
+    # doesn't prematurely end the opening-tag span.
+    opening_tag_pattern = re.compile(r"<([a-zA-Z][a-zA-Z0-9]*)\b(?:{{.*?}}|{%.*?%}|{#.*?#}|[^>])*>", re.DOTALL)
     placeholder_comment_pattern = re.compile(rf"<!-- {translator.jinja_placeholder_ident} -->")
     placeholder_attr_pattern = re.compile(rf"{translator.jinja_placeholder_attr_ident}")
     placeholder_attr_in_value_pattern = re.compile(rf"{translator.jinja_placeholder_attr_in_value_ident}")
@@ -813,8 +858,8 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         Hide all pre-existing Jinja tags as HTML comments.
 
         Converts Jinja expressions like {{ foo }} into placeholder comments like
-        <!-- JINJA_PLACEHOLDER=abc123 --> (or attributes like
-        jinja-placeholder=1234) so that html5lib can parse the template.
+        <!-- JINJA_PLACEHOLDER=abc123 --> (or uniquely-named attributes like
+        jinja-placeholder-abc123) so that html5lib can parse the template.
 
         The original expression is stored in translator.jinja_expr_map for later
         use.
@@ -827,9 +872,10 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         placeholder_id = uuid.uuid4().hex
         translator.jinja_expr_map[placeholder_id] = match.group(1)
 
-        # If the match starts inside an opening tag, wrap it in a custom attribute placeholder.
+        # If the match starts inside an opening tag, wrap it in a uniquely-named attribute
+        # placeholder so multiple fragments in one tag survive html5lib's de-duplication.
         if is_in_html_opening_tag(match.start()):
-            return f"jinja-placeholder={placeholder_id}"
+            return f"jinja-placeholder-{placeholder_id}"
 
         # Otherwise, insert an HTML comment placeholder.
         return f"<!-- JINJA_PLACEHOLDER={placeholder_id} -->"
@@ -841,7 +887,12 @@ def translate_jinja_template(file_path: Path | None, template_content: str) -> t
         Converts placeholder comments back into the original Jinja expressions.
         """
         placeholder_id = match.group(1)
-        return translator.jinja_expr_map.get(placeholder_id, "")
+        if placeholder_id not in translator.jinja_expr_map:
+            # The id matched the placeholder shape but was never registered, so substituting ""
+            # would silently delete content. Surface it instead (e.g. the sentinel appears
+            # literally in the source, or an id was mangled).
+            raise ValueError(f"No Jinja expression found for placeholder id {placeholder_id!r}; refusing to drop content.")
+        return translator.jinja_expr_map[placeholder_id]
 
     # Then, hide any Jinja tags that are NOT inside comments
     html_with_placeholders = jinja_pattern.sub(hide_jinja, template_content)
@@ -1001,22 +1052,12 @@ if __name__ == "__main__":
 
             output_path = None
             if args.in_place:
-                if input_file.name.endswith(".html.j2"):
-                    stem = input_file.name.rsplit(".html.j2", 1)[0]
-                    output_filename = f"{stem}.html"
-                    output_path = input_file.parent / output_filename
-                else:
-                    # Overwrite the original file if not a .html.j2 file
-                    output_path = input_file
+                # Writes alongside the source; for a non-.html.j2 file this is the original file.
+                output_path = input_file.parent / output_filename_for(input_file.name)
             elif args.output_dir:
                 output_dir = Path(args.output_dir)
                 output_dir.mkdir(parents=True, exist_ok=True)
-                if input_file.name.endswith(".html.j2"):
-                    stem = input_file.name.rsplit(".html.j2", 1)[0]
-                    output_filename = f"{stem}.html"
-                else:
-                    output_filename = input_file.name
-                output_path = output_dir / output_filename
+                output_path = output_dir / output_filename_for(input_file.name)
             elif args.output_file:
                 # This branch is only taken when there is one file
                 output_path = Path(args.output_file)

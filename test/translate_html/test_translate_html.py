@@ -91,7 +91,7 @@ class TestBasicTranslation:
 
     def test_nonkeyed_nested_tag_attribute_escaping(self):
         """Non-keyed nested-tag attribute values are escaped: % is doubled and quotes don't break the msgstr."""
-        html = "<p t-msgid=\"m\">A <span data-pct=\"100%\" title='say &quot;hi&quot;'>x</span> b</p>"
+        html = '<p t-msgid="m">A <span data-pct="100%" title=\'say &quot;hi&quot;\'>x</span> b</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
         msgstr = messages[0].string
 
@@ -485,7 +485,7 @@ class TestEdgeCases:
         """A t-msgid containing an apostrophe yields a syntactically valid gettext call."""
         import jinja2
 
-        html = "<p t-msgid=\"it's_here\">Hello</p>"
+        html = '<p t-msgid="it\'s_here">Hello</p>'
         result, messages = translate_html.translate_jinja_template(None, html)
 
         assert messages[0].id == "it's_here"

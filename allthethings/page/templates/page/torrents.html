@@ -142,10 +142,10 @@
       <div class="mt-8 group"><span class="text-xl font-bold" id="guide">Guide</span> <a href="#guide" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 text-sm align-[2px]">§</a></div>
 
       <p class="mb-4">
-        The list of torrents is split in three parts:<br>
+        The list of torrents is split in four parts:<br>
         1. The first part is managed and released by Anna’s Archive. These include books, papers, and magazines from websites such as Z-Library and IA. It also includes metadata records from websites such as WorldCat and ISBNdb.<br>
         2. The second part is managed and released by others, such as Library Genesis and Sci-Hub. We include these torrents in order to present a unified list of everything you need to mirror Anna’s Archive.<br>
-        3. Miscellaneous other torrents; not critical to seed and not included in stats or the torrent list generator.<br>
+        3/4. Miscellaneous other torrents (3. released by Anna’s Archive; 4. external releases). Not critical to seed, and not included in stats or the torrent list generator.<br>
       </p>
 
       <p class="mb-4">
@@ -208,11 +208,17 @@
           <p class="mb-0">
             These torrents are managed and released by others. We include these torrents in order to present a unified list of everything you need to mirror Anna’s Archive.
           </p>
-        {% else %}
+        {% elif toplevel == 'other_aa' %}
           <div class="mt-8 group"><span class="text-2xl font-bold" id="other_aa">Other Torrents by Anna’s Archive</span> <a href="#other_aa" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 text-sm align-[2px]">§</a></div>
 
           <p class="mb-0">
-            These are miscellaneous torrents which are not critical to seed, but contain useful data for certain use cases. These torrents are not included in the seeding stats or torrent list generator.
+            These torrents are released by Anna’s Archive, but they are not part of our core text-based collections. They contain metadata, other forms of media, and other miscellaneous useful data. These torrents are not included in the seeding stats or torrent list generator.
+          </p>
+        {% else %}
+          <div class="mt-8 group"><span class="text-2xl font-bold" id="other_aa">Other External Torrents</span> <a href="#other_aa" class="custom-a invisible group-hover:visible text-gray-400 hover:text-gray-500 text-sm align-[2px]">§</a></div>
+
+          <p class="mb-0">
+            These are external torrents that are not part of our core text-based collections. They contain metadata, other forms of media, and other miscellaneous useful data. These torrents are not included in the seeding stats or torrent list generator.
           </p>
         {% endif %}
       {% endif %}
@@ -272,10 +278,12 @@
                 <div class="mb-1 text-sm">Scrape of <a href="https://academia.edu">Academia.edu</a>. Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/academia_edu">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
               {% elif group == 'wikilib' %}
                 <div class="mb-1 text-sm">Scrape of <a href="https://commons.wikimedia.org/wiki/Commons:Library_back_up_project">Wikimedia Commons Library back up project</a>. Largely public domain, but extensive and precarious enough that we thought it warranted additional preservation. Part of the “upload” dataset, but split out into its own torrents page since it’s a large subcollection. <a href="/torrents/wikilib">full list</a><span class="text-xs text-gray-500"> / </span><a href="/datasets/upload">dataset</a></div>
+              {% elif group == 'vrpirates' %}
+                <div class="mb-1 text-sm">Backup of torrents.vrpirates.wiki. <a href="/torrents/vrpirates">full list</a></div>
               {% endif %}
             </td></tr>
 
-            {% if group != 'spotify' %}
+            {% if group not in ['spotify', 'vrpirates'] %}
               {% if detailview %}
                 {% for small_file in small_files %}
                   {{ small_file_row(small_file, 'regular') }}

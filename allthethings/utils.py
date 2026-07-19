@@ -3724,6 +3724,8 @@ def torrent_group_data_from_file_path(file_path):
         group = "wikilib"
     if "upload_files_magazines" in file_path:
         group = "aa_magazines"
+    if "vrpirates" in file_path:
+        group = "vrpirates"
 
     return {"group": group, "aac_meta_group": aac_meta_group}
 
@@ -3734,7 +3736,7 @@ def get_torrents_data(mariapersist_engine):
         cursor = get_cursor_ping_conn(connection)
         # cursor.execute('SELECT mariapersist_small_files.created, mariapersist_small_files.file_path, mariapersist_small_files.metadata, s.metadata AS scrape_metadata, s.created AS scrape_created FROM mariapersist_small_files LEFT JOIN (SELECT mariapersist_torrent_scrapes.* FROM mariapersist_torrent_scrapes INNER JOIN (SELECT file_path, MAX(created) AS max_created FROM mariapersist_torrent_scrapes GROUP BY file_path) s2 ON (mariapersist_torrent_scrapes.file_path = s2.file_path AND mariapersist_torrent_scrapes.created = s2.max_created)) s USING (file_path) WHERE mariapersist_small_files.file_path LIKE "torrents/managed_by_aa/%" GROUP BY mariapersist_small_files.file_path ORDER BY created ASC, scrape_created DESC LIMIT 50000')
         cursor.execute(
-            'SELECT created, file_path, metadata FROM mariapersist_small_files WHERE mariapersist_small_files.file_path LIKE "torrents/%" AND mariapersist_small_files.file_path NOT LIKE "%spotify%" ORDER BY created, file_path LIMIT 50000'
+            'SELECT created, file_path, metadata FROM mariapersist_small_files WHERE mariapersist_small_files.file_path LIKE "torrents/%" AND mariapersist_small_files.file_path NOT LIKE "%spotify%" AND mariapersist_small_files.file_path NOT LIKE "%vrpirates%" ORDER BY created, file_path LIMIT 50000'
         )
         small_files = list(cursor.fetchall())
         cursor.execute(
@@ -3747,6 +3749,7 @@ def get_torrents_data(mariapersist_engine):
         small_file_dicts_grouped_aa = collections.defaultdict(list)
         small_file_dicts_grouped_external = collections.defaultdict(list)
         small_file_dicts_grouped_other_aa = collections.defaultdict(list)
+        small_file_dicts_grouped_other_external = collections.defaultdict(list)
         aac_meta_file_paths_grouped = collections.defaultdict(list)
         seeder_sizes = collections.defaultdict(int)
         group_seeder_sizes = collections.defaultdict(lambda: [0, 0, 0])
@@ -3787,6 +3790,8 @@ def get_torrents_data(mariapersist_engine):
                 list_to_add = small_file_dicts_grouped_external[group]
             elif toplevel == "other_aa":
                 list_to_add = small_file_dicts_grouped_other_aa[group]
+            elif toplevel == "other_external":
+                list_to_add = small_file_dicts_grouped_other_external[group]
             else:
                 list_to_add = small_file_dicts_grouped_aa[group]
             display_name = small_file["file_path"].split("/")[-1]
@@ -3806,7 +3811,8 @@ def get_torrents_data(mariapersist_engine):
                     .replace("torrents/managed_by_aa/annas_archive_data__aacid/", "")
                     .replace(f"torrents/managed_by_aa/{group}/", "")
                     .replace(f"torrents/external/{group}/", "")
-                    .replace(f"torrents/other_aa/{group}/", ""),
+                    .replace(f"torrents/other_aa/{group}/", "")
+                    .replace(f"torrents/other_external/{group}/", ""),
                     "display_name": display_name,
                     "scrape_metadata": scrape_metadata,
                     "scrape_created": scrape_created,
@@ -3834,6 +3840,8 @@ def get_torrents_data(mariapersist_engine):
             small_file_dicts_grouped_aa[key] = natsort.natsorted(small_file_dicts_grouped_aa[key], key=lambda x: list(x.values()))
         for key in small_file_dicts_grouped_other_aa:
             small_file_dicts_grouped_other_aa[key] = natsort.natsorted(small_file_dicts_grouped_other_aa[key], key=lambda x: list(x.values()))
+        for key in small_file_dicts_grouped_other_external:
+            small_file_dicts_grouped_other_external[key] = natsort.natsorted(small_file_dicts_grouped_other_external[key], key=lambda x: list(x.values()))
 
         obsolete_file_paths = [
             "torrents/managed_by_aa/zlib/pilimi-zlib-index-2022-06-28.torrent",
@@ -3853,7 +3861,12 @@ def get_torrents_data(mariapersist_engine):
             obsolete_file_paths.append(item["file_path"])
 
         # Tack on "obsolete" fields, now that we have them
-        for group in list(small_file_dicts_grouped_aa.values()) + list(small_file_dicts_grouped_external.values()) + list(small_file_dicts_grouped_other_aa.values()):
+        for group in (
+            list(small_file_dicts_grouped_aa.values())
+            + list(small_file_dicts_grouped_external.values())
+            + list(small_file_dicts_grouped_other_aa.values())
+            + list(small_file_dicts_grouped_other_external.values())
+        ):
             for item in group:
                 item["obsolete"] = item["file_path"] in obsolete_file_paths
 
@@ -3873,6 +3886,7 @@ def get_torrents_data(mariapersist_engine):
                 "managed_by_aa": dict(sorted(small_file_dicts_grouped_aa.items())),
                 "external": dict(sorted(small_file_dicts_grouped_external.items())),
                 "other_aa": dict(sorted(small_file_dicts_grouped_other_aa.items())),
+                "other_external": dict(sorted(small_file_dicts_grouped_other_external.items())),
             },
             "group_size_strings": group_size_strings,
             "group_num_files": group_num_files,

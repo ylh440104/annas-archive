@@ -1181,7 +1181,7 @@ MEMBERSHIP_METHOD_MAXIMUM_CENTS_NATIVE = {
     "payment3a": 50000,
     "payment3a_cc": round(50000 / MEMBERSHIP_EXCHANGE_RATE_RMB),  # Actual number in USD!
     "payment3b": 50000,
-    "amazon": 10000,  # 60000,
+    "amazon": 20000,  # 60000,
     "amazon_co_uk": 10000,  # 30000,
     "amazon_fr": 10000,  # 30000,
     "amazon_it": 10000,  # 30000,

@@ -7,6 +7,7 @@ import babel
 import functools
 import pymysql
 import collections
+import random
 
 from flask import Blueprint, request, g, render_template, make_response, redirect
 from sqlalchemy import text

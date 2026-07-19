@@ -3438,7 +3438,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                     "file_level2": "",
                 }
             )
-        additional["download_urls"].append((gettext("page.md5.box.download.zlib"), f"https://z-lib.gd/md5/{source_record['md5_reported'].lower()}", ""))
+        additional["download_urls"].append((gettext("page.md5.box.download.zlib"), f"https://z-library.sk/md5/{source_record['md5_reported'].lower()}", ""))
         additional["download_urls"].append(
             (
                 gettext("page.md5.box.download.zlib_tor"),
@@ -3582,7 +3582,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
         shown_click_get = True
 
     for source_record in source_records_by_type["zlib_book"]:
-        additional["download_urls"].append((gettext("page.md5.box.download.zlib"), f"https://z-lib.gd/md5/{source_record['md5_reported'].lower()}", ""))
+        additional["download_urls"].append((gettext("page.md5.box.download.zlib"), f"https://z-library.sk/md5/{source_record['md5_reported'].lower()}", ""))
         additional["download_urls"].append(
             (
                 gettext("page.md5.box.download.zlib_tor"),

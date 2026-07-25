@@ -17,6 +17,13 @@ const darkReaderOptions = {
   darkColorScheme: "Default",
   immediateModify: false,
 };
+const dynamicThemeFixes = {
+  css: `
+    .header.blog-header {
+      background: rgb(165 129 31);
+    }
+  `,
+};
 
 const updateThemeButtons = () => {
   const lightButton = document.getElementById("light-button");
@@ -43,10 +50,10 @@ window.handleThemeSwitch = (theme) => {
       break;
     case "dark":
       localStorage.setItem("theme", "dark");
-      DarkReader.enable(darkReaderOptions);
+      DarkReader.enable(darkReaderOptions, dynamicThemeFixes);
       break;
     default:
-      DarkReader.auto(darkReaderOptions);
+      DarkReader.auto(darkReaderOptions, dynamicThemeFixes);
       localStorage.setItem(
         "theme",
         DarkReader.isEnabled() ? "dark" : "light"

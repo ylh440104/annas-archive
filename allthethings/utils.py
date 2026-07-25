@@ -3621,6 +3621,7 @@ TORRENT_PATHS_PARTIALLY_BROKEN = [
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234348Z--20240823T234349Z.torrent",
     "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__ia2_acsmpdf_files__20240823T234438Z--20240823T234439Z.torrent",
     "torrents/external/scihub/sm_90400000-90499999_fix.torrent",
+    "torrents/other_external/vrpirates/VRPirates_-_Quest_Games_-_Previous_Versions_Part_42.torrent",
 ]
 
 

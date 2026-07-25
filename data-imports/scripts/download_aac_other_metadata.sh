@@ -96,6 +96,8 @@ else
     webtorrent info motw_records.torrent | jq -r '.files[].path' >> files_to_include.txt
     webtorrent info zhizhen_records.torrent | jq -r '.files[].path' >> files_to_include.txt
 
+    cat files_to_include.txt
+
     # Obscure the SFTP password
     SFTP_PASS_OBSCURED=$(rclone obscure "${AAC_SFTP_PASSWORD}")
 

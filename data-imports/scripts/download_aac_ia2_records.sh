@@ -21,6 +21,8 @@ else
     # Parse the list of files from the torrent file
     webtorrent info ia2_records.torrent | jq -r '.files[].path' > files_to_include.txt
 
+    cat files_to_include.txt
+
     # Obscure the SFTP password
     SFTP_PASS_OBSCURED=$(rclone obscure "${AAC_SFTP_PASSWORD}")
 

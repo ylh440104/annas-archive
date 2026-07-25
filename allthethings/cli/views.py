@@ -36,6 +36,8 @@ from allthethings.page.aarecord import get_aarecords_internal_mysql
 
 cli = Blueprint("cli", __name__, template_folder="templates")
 
+TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN = 1000
+
 
 #################################################################################################
 # ./run flask cli dbreset
@@ -882,7 +884,12 @@ def elastic_build_aarecords_job(aarecord_ids):
                             }
                         )
                         for doi in aarecord["file_unified_data"]["identifiers_unified"].get("doi") or []:
-                            temp_md5_with_doi_seen_insert_data.append({"doi": doi.lower().encode()})
+                            doi_binary = doi.lower().encode()
+                            if len(doi_binary) > TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN:
+                                # print(f"WARNING: skipping DOI! DOI binary length exeeds {TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN=}: {len(doi_binary)=} {doi=} {doi_binary=}")
+                                pass # Skipping because it won't match against Sci-Hub DOIs anyway.
+                            else:
+                                temp_md5_with_doi_seen_insert_data.append({"doi": doi_binary})
                     elif aarecord_id_split[0] == "nexusstc":
                         source_records_by_type = allthethings.utils.groupby(aarecord["source_records"], "source_type", "source_record")
                         for source_record in source_records_by_type["aac_nexusstc"]:
@@ -1663,7 +1670,7 @@ def elastic_build_aarecords_main_internal():
         cursor.execute("DROP TABLE IF EXISTS aarecords_all_md5")
         cursor.execute("CREATE TABLE aarecords_all_md5 (md5 BINARY(16) NOT NULL, json_compressed LONGBLOB NOT NULL) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin")
         cursor.execute("DROP TABLE IF EXISTS temp_md5_with_doi_seen")
-        cursor.execute("CREATE TABLE temp_md5_with_doi_seen (doi VARBINARY(1000)) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin")
+        cursor.execute(f"CREATE TABLE temp_md5_with_doi_seen (doi VARBINARY({TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN})) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin")
 
     build_common("computed_all_md5s", lambda batch: [f"md5:{row['primary_id'].hex()}" for row in batch], primary_id_column="md5")
 

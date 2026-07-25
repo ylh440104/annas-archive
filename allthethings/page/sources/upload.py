@@ -323,11 +323,13 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
 
             doi_from_filepath = allthethings.utils.extract_doi_from_filepath(filepath_raw_str)
             if doi_from_filepath is not None:
+                doi_from_filepath = doi_from_filepath.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("doi:") - 10].decode(errors="replace")
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict["file_unified_data"], "doi", doi_from_filepath)
             doi_from_text = allthethings.utils.find_doi_in_text(
                 "\n".join([filepath_raw_str] + aac_upload_book_dict["file_unified_data"]["title_additional"] + aac_upload_book_dict["aa_upload_derived"]["description_cumulative"])
             )
             if doi_from_text is not None:
+                doi_from_text = doi_from_text.encode()[0 : allthethings.utils.AARECORDS_CODES_CODE_LENGTH - len("doi:") - 10].decode(errors="replace")
                 allthethings.utils.add_identifier_unified(aac_upload_book_dict["file_unified_data"], "doi", doi_from_text)
 
             if subcollection == "bpb9v_cadal":

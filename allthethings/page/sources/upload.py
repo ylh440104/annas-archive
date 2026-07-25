@@ -438,6 +438,10 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
 
         if "acm" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
+        elif "academia_edu" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
+        elif "nexus_stc_2026_03" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
         elif "degruyter" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             if any("DeGruyter Journals" in filename for filename in aac_upload_book_dict["aa_upload_derived"]["original_filename_multiple"]):
                 aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
@@ -446,6 +450,8 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
         elif "japanese_manga" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "book_comic"
         elif "magzdb" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "magazine"
+        elif "magazines" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "magazine"
         elif "longquan_archives" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "book_nonfiction"

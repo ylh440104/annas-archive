@@ -3214,7 +3214,21 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
             )
             data_folder_split = aac_upload_file["data_folder"].split("__")
             directory = f"{data_folder_split[2]}_{data_folder_split[3][0:8]}"  # Different than make_temp_anon_aac_path!
-            partner_path = f"g5/upload_files/{directory}/{aac_upload_file['data_folder']}/{aac_upload_file['aacid']}"
+            server = "g5"
+            if directory in [
+                "upload_files_academia_edu_20260325",
+                "upload_files_ipublishcenteral_20260403",
+                "upload_files_jnkrjdw_20260328",
+                "upload_files_yjbxcla_20260327",
+            ]:
+                server = "g7"
+            if directory == "upload_files_academia_edu_20260327" and aac_upload_file['data_folder'] > "annas_archive_data__aacid__upload_files_academia_edu__20260327T022045Z--20260327T022046Z":
+                server = "g7"
+            elif directory in ["upload_files_wikilib_2025_01_20260328"]:
+                server = "g8"
+            elif directory in ["upload_files_magazines_20260405", "upload_files_magazines_20260412"]:
+                server = "g10"
+            partner_path = f"{server}/upload_files/{directory}/{aac_upload_file['data_folder']}/{aac_upload_file['aacid']}"
             add_partner_servers(partner_path, "aa_exclusive", aarecord, additional)
     for source_record in source_records_by_type["aac_hathi"]:
         hathi_id = source_record["hathi_id"]

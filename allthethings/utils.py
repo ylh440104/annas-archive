@@ -61,8 +61,8 @@ FEATURE_FLAGS = {}
 FAST_DOWNLOAD_DOMAINS = [
     x
     for x in [
-        "asuycdg6.org",
-        "http://45.3.63.27:6060",
+        "wtgadtq.org",
+        "http://179.43.143.162:6060",
         FAST_PARTNER_SERVER1,
         FAST_PARTNER_SERVER1_IP,
         "momot.rs",
@@ -73,8 +73,8 @@ FAST_DOWNLOAD_DOMAINS = [
         "http://45.3.63.28:6060",
         "b4mcx2ml.net",
         "http://93.123.118.11:6060",
-        "wtgadtq.org",
-        "http://179.43.143.162:6060",
+        "asuycdg6.org",
+        "http://45.3.63.27:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
@@ -94,8 +94,8 @@ FAST_DOWNLOAD_DOMAINS2 = [
         "http://45.3.63.28:6060",
         "b4mcx2ml.net",
         "http://93.123.118.11:6060",
-        "wtgadtq.org",
-        "http://179.43.143.162:6060",
+        "asuycdg6.org",
+        "http://45.3.63.27:6060",
     ]
     if x is not None
 ]  # KEEP SAME LENGTH (1)
@@ -110,17 +110,17 @@ SECURE_LINK_DOMAIN_MAP = {
     "http://179.43.143.162:6060": "wtgadtq.org",
     "http://45.151.91.208": "yqrii5.org",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False, False, False]  # KEEP SAME LENGTH (2)
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
-    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "yqrii5.org", "http://45.151.91.208:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
+    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "yqrii5.org", "http://45.151.91.208:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "asuycdg6.org", "http://45.3.63.27:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
-    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "wtgadtq.org", "http://179.43.143.162:6060", "b4mcx2ml.net", "http://93.123.118.11:6060", "wtgadtq.org", "http://179.43.143.162:6060"][
+    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "asuycdg6.org", "http://45.3.63.27:6060", "b4mcx2ml.net", "http://93.123.118.11:6060", "asuycdg6.org", "http://45.3.63.27:6060"][
         domain_index
     ]  # KEEP SAME LENGTH (2)
 

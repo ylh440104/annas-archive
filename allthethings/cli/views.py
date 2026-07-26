@@ -877,7 +877,11 @@ def elastic_build_aarecords_job(aarecord_ids):
                                                 "search_access_types": aarecord["search_only_fields"]["search_access_types"],
                                                 "search_record_sources": aarecord["search_only_fields"]["search_record_sources"],
                                                 "search_bulk_torrents": aarecord["search_only_fields"]["search_bulk_torrents"],
-                                            }
+                                            },
+                                            "file_unified_data": {
+                                                "problems": aarecord["file_unified_data"]["problems"],
+                                                "has_meaningful_problems": aarecord["file_unified_data"]["has_meaningful_problems"],
+                                            },
                                         }
                                     )
                                 ),
@@ -887,7 +891,7 @@ def elastic_build_aarecords_job(aarecord_ids):
                             doi_binary = doi.lower().encode()
                             if len(doi_binary) > TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN:
                                 # print(f"WARNING: skipping DOI! DOI binary length exeeds {TEMP_MD5_WITH_DOI_SEEN_MAX_DOI_LEN=}: {len(doi_binary)=} {doi=} {doi_binary=}")
-                                pass # Skipping because it won't match against Sci-Hub DOIs anyway.
+                                pass  # Skipping because it won't match against Sci-Hub DOIs anyway.
                             else:
                                 temp_md5_with_doi_seen_insert_data.append({"doi": doi_binary})
                     elif aarecord_id_split[0] == "nexusstc":

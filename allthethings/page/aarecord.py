@@ -2666,10 +2666,11 @@ def get_aarecords_internal_mysql_finalize(
             aarecord["file_unified_data"]["has_aa_exclusive_downloads"] = additional["has_aa_exclusive_downloads"]
             aarecord["file_unified_data"]["has_torrent_paths"] = 1 if (len(additional["torrent_paths"]) > 0) else 0
             aarecord["file_unified_data"]["has_scidb"] = additional["has_scidb"]
-            aarecord["file_unified_data"]["has_meaningful_problems"] = 1 if len(aarecord["file_unified_data"]["problems"]) > 0 else 0
             aarecord["file_unified_data"]["ol_is_primary_linked"] = additional["ol_is_primary_linked"]
             if additional["has_aa_downloads"]:
                 aarecord["file_unified_data"]["has_meaningful_problems"] = 1 if any([not problem["only_if_no_partner_server"] for problem in aarecord["file_unified_data"]["problems"]]) else 0
+            else:
+                aarecord["file_unified_data"]["has_meaningful_problems"] = 1 if len(aarecord["file_unified_data"]["problems"]) > 0 else 0
             for torrent_path in additional["torrent_paths"]:
                 allthethings.utils.add_classification_unified(aarecord["file_unified_data"], "torrent", torrent_path["torrent_path"])
             for partner_url_path in additional["partner_url_paths"]:
@@ -3222,7 +3223,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 "upload_files_yjbxcla_20260327",
             ]:
                 server = "g7"
-            if directory == "upload_files_academia_edu_20260327" and aac_upload_file['data_folder'] > "annas_archive_data__aacid__upload_files_academia_edu__20260327T022045Z--20260327T022046Z":
+            if directory == "upload_files_academia_edu_20260327" and aac_upload_file["data_folder"] > "annas_archive_data__aacid__upload_files_academia_edu__20260327T022045Z--20260327T022046Z":
                 server = "g7"
             elif directory in ["upload_files_wikilib_2025_01_20260328"]:
                 server = "g8"

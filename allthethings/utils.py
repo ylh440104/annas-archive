@@ -2892,6 +2892,7 @@ SEARCH_INDEX_SHORT_LONG_MAPPING = {
 }
 
 
+# Keep in sync.
 def get_aarecord_id_prefix_is_metadata(id_prefix):
     return id_prefix in [
         "isbndb",
@@ -2929,9 +2930,11 @@ def get_aarecord_id_prefix_is_metadata(id_prefix):
         "motw",
         "duxiu_dxid",
         # Update isbn-visualization/scripts/process-all.sh and isbn-visualization/src/config.ts!
+        # Keep in sync.
     ]
 
 
+# Keep in sync.
 def get_aarecord_search_indexes_for_id_prefix(id_prefix):
     if get_aarecord_id_prefix_is_metadata(id_prefix):
         return ["aarecords_metadata"]
@@ -2943,6 +2946,7 @@ def get_aarecord_search_indexes_for_id_prefix(id_prefix):
         raise Exception(f"Unknown aarecord_id prefix: {id_prefix}")
 
 
+# Keep in sync.
 def get_aarecord_search_index(id_prefix, content_type):
     if get_aarecord_id_prefix_is_metadata(id_prefix):
         return "aarecords_metadata"
@@ -2956,27 +2960,31 @@ def get_aarecord_search_index(id_prefix, content_type):
     else:
         raise Exception(f"Unknown aarecord_id prefix: {id_prefix}")
 
-
+# Keep in sync.
 SEARCH_INDEX_TO_ES_MAPPING = {
     "aarecords": es,
     "aarecords_journals": es_aux,
     "aarecords_digital_lending": es_aux,
     "aarecords_metadata": es_aux,
 }
+# Keep in sync.
 MAIN_SEARCH_INDEXES = ["aarecords", "aarecords_journals"]
+# Keep in sync.
 SEARCH_INDEXES_FOR_KNOWN_MIRRORS = ["aarecords", "aarecords_journals"]
+
 # TODO: Look into https://discuss.elastic.co/t/score-and-relevance-across-the-shards/5371
+# Keep in sync.
 ES_VIRTUAL_SHARDS_NUM = 12
 
-
+# Keep in sync.
 def virtshard_for_hashed_aarecord_id(hashed_aarecord_id):
     return int.from_bytes(hashed_aarecord_id, byteorder="big", signed=False) % ES_VIRTUAL_SHARDS_NUM
 
-
+# Keep in sync.
 def virtshard_for_aarecord_id(aarecord_id):
     return virtshard_for_hashed_aarecord_id(hashlib.md5(aarecord_id.encode()).digest())
 
-
+# Keep in sync.
 def all_virtshards_for_index(index_name):
     return [f"{index_name}__{virtshard}" for virtshard in range(0, ES_VIRTUAL_SHARDS_NUM)]
 

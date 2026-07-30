@@ -333,6 +333,8 @@ services:
     ports:
       - "8000:8000"
       - "3306:3306"
+      - "9200:9200"
+      - "9201:9201"
     profiles: ["firewall"]
 
   # mailpit:

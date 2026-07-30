@@ -873,6 +873,7 @@ def elastic_build_aarecords_job(aarecord_ids):
                                     orjson.dumps(
                                         {
                                             # Note: used in external code.
+                                            # TODO: remove when removed in external code.
                                             "search_only_fields": {
                                                 "search_access_types": aarecord["search_only_fields"]["search_access_types"],
                                                 "search_record_sources": aarecord["search_only_fields"]["search_record_sources"],

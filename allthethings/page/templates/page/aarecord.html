@@ -12,6 +12,14 @@
   {% from 'macros/aarecord_save_lists_button.html' import aarecord_save_lists_button %}
   {% from 'macros/aarecord_inline_info.html' import aarecord_inline_info %}
 
+  {% set download_mgr_links = [
+    (a.html_a('Gopeed', href="https://gopeed.com/", **a.external_link) | safe),
+    (a.html_a('AB Download Manager', href="https://abdownloadmanager.com/", **a.external_link) | safe),
+    (a.html_a('Motrix', href="https://motrix.app/", **a.external_link) | safe),
+    (a.html_a('Persepolis', href="https://persepolisdm.github.io/", **a.external_link) | safe),
+    (a.html_a('DownThemAll', href="https://www.downthemall.org/", **a.external_link) | safe),
+  ] %}
+
   {% if aarecord_id_split[0] == 'doi' %}
     <div class="text-xl mb-1 font-bold mb-4">
       {{ gettext('page.md5.header.scihub', id=aarecord_id_split[1]) }}
@@ -325,8 +333,16 @@
           {% for label, url, extra in aarecord.additional.fast_partner_urls %}
             {% if label %}
               <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" class="js-download-link">{{ label }}</a>
-                <div class="ml-8">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a></div>
+                <span class="ml-2 block sm:inline">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a></span>
               </li>
+
+              {% if loop.index == 12 %}
+                <li class="list-disc">{{ gettext(
+                  'page.md5.box.download.dl_managers.links',
+                  links=(format_list(download_mgr_links, style='standard') | safe),
+                ) }}</li>
+              {% endif %}
+
               {% else %}
               <li class="list-disc">{{ extra | safe }}</li>
             {% endif %}
@@ -400,9 +416,7 @@
             {{ gettext('page.md5.box.download.dl_managers') }}<br>
             {{ gettext(
                 'page.md5.box.download.dl_managers.links',
-                links=(format_list([
-                  (a.html_a('Motrix', href="https://motrix.app/", **a.external_link) | safe),
-                ], style='standard') | safe),
+                links=(format_list(download_mgr_links, style='standard') | safe),
             ) }}
           </li>
           <li class="list-disc pt-2">

@@ -59,45 +59,73 @@ from config.settings import (
 FEATURE_FLAGS = {}
 
 FAST_DOWNLOAD_DOMAINS = [
-    x
-    for x in [
-        "wtgadtq.org",
-        "http://179.43.143.162:6060",
-        FAST_PARTNER_SERVER1,
-        FAST_PARTNER_SERVER1_IP,
-        "momot.rs",
-        "http://93.123.118.12:6060",
-        "yqrii5.org",
-        "http://45.151.91.208:6060",
-        "wbsg8v.xyz",
-        "http://45.3.63.28:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
-        "asuycdg6.org",
-        "http://45.3.63.27:6060",
-    ]
-    if x is not None
+    # Fast servers "f"
+    ("wtgadtq.org", "f"),
+    ("http://179.43.143.162:6060", "f"),
+    (FAST_PARTNER_SERVER1, "f"),
+    (FAST_PARTNER_SERVER1_IP, "f"),
+    ("momot.rs", "f"),
+    ("http://93.123.118.12:6060", "f"),
+    # Fast servers "s"
+    ("wtgadtq.org", "s"),
+    ("http://179.43.143.162:6060", "s"),
+    (FAST_PARTNER_SERVER1, "s"),
+    (FAST_PARTNER_SERVER1_IP, "s"),
+    ("momot.rs", "s"),
+    ("http://93.123.118.12:6060", "s"),
+    # Slow servers "f"
+    ("yqrii5.org", "f"),
+    ("http://45.151.91.208:6060", "f"),
+    ("wbsg8v.xyz", "f"),
+    ("http://45.3.63.28:6060", "f"),
+    ("b4mcx2ml.net", "f"),
+    ("http://93.123.118.11:6060", "f"),
+    ("asuycdg6.org", "f"),
+    ("http://45.3.63.27:6060", "f"),
+    # Slow servers "s"
+    ("yqrii5.org", "s"),
+    ("http://45.151.91.208:6060", "s"),
+    ("wbsg8v.xyz", "s"),
+    ("http://45.3.63.28:6060", "s"),
+    ("b4mcx2ml.net", "s"),
+    ("http://93.123.118.11:6060", "s"),
+    ("asuycdg6.org", "s"),
+    ("http://45.3.63.27:6060", "s"),
 ]  # KEEP SAME LENGTH (1)
 
 FAST_DOWNLOAD_DOMAINS2 = [
-    x
-    for x in [
-        "momot.rs",
-        "http://93.123.118.12:6060",
-        "momot.rs",
-        "http://93.123.118.12:6060",
-        "momot.rs",
-        "http://93.123.118.12:6060",
-        "yqrii5.org",
-        "http://45.151.91.208:6060",
-        "wbsg8v.xyz",
-        "http://45.3.63.28:6060",
-        "b4mcx2ml.net",
-        "http://93.123.118.11:6060",
-        "asuycdg6.org",
-        "http://45.3.63.27:6060",
-    ]
-    if x is not None
+    # Fast servers "f"
+    ("momot.rs", "f"),
+    ("http://93.123.118.12:6060", "f"),
+    ("momot.rs", "f"),
+    ("http://93.123.118.12:6060", "f"),
+    ("momot.rs", "f"),
+    ("http://93.123.118.12:6060", "f"),
+    # Fast servers "s"
+    ("momot.rs", "s"),
+    ("http://93.123.118.12:6060", "s"),
+    ("momot.rs", "s"),
+    ("http://93.123.118.12:6060", "s"),
+    ("momot.rs", "s"),
+    ("http://93.123.118.12:6060", "s"),
+    # Slow servers "f"
+    ("yqrii5.org", "f"),
+    ("http://45.151.91.208:6060", "f"),
+    ("wbsg8v.xyz", "f"),
+    ("http://45.3.63.28:6060", "f"),
+    ("b4mcx2ml.net", "f"),
+    ("http://93.123.118.11:6060", "f"),
+    ("asuycdg6.org", "f"),
+    ("http://45.3.63.27:6060", "f"),
+    # Slow servers "s"
+    ("yqrii5.org", "s"),
+    ("http://45.151.91.208:6060", "s"),
+    ("wbsg8v.xyz", "s"),
+    ("http://45.3.63.28:6060", "s"),
+    ("b4mcx2ml.net", "s"),
+    ("http://93.123.118.11:6060", "s"),
+    ("asuycdg6.org", "s"),
+    ("http://45.3.63.27:6060", "s"),
 ]  # KEEP SAME LENGTH (1)
 
 SECURE_LINK_DOMAIN_MAP = {
@@ -114,23 +142,37 @@ SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, F
 
 
 def get_slow_download_domains(data_ip, domain_index):
-    return ["wbsg8v.xyz", "http://45.3.63.28:6060", "yqrii5.org", "http://45.151.91.208:6060", "wbsg8v.xyz", "http://45.3.63.28:6060", "asuycdg6.org", "http://45.3.63.27:6060"][
-        domain_index
-    ]  # KEEP SAME LENGTH (2)
+    return [
+        ("wbsg8v.xyz", "s"),
+        ("http://45.3.63.28:6060", "s"),
+        ("yqrii5.org", "s"),
+        ("http://45.151.91.208:6060", "s"),
+        ("wbsg8v.xyz", "s"),
+        ("http://45.3.63.28:6060", "s"),
+        ("asuycdg6.org", "s"),
+        ("http://45.3.63.27:6060", "s"),
+    ][domain_index]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
-    return ["b4mcx2ml.net", "http://93.123.118.11:6060", "asuycdg6.org", "http://45.3.63.27:6060", "b4mcx2ml.net", "http://93.123.118.11:6060", "asuycdg6.org", "http://45.3.63.27:6060"][
-        domain_index
-    ]  # KEEP SAME LENGTH (2)
+    return [
+        ("b4mcx2ml.net", "s"),
+        ("http://93.123.118.11:6060", "s"),
+        ("asuycdg6.org", "s"),
+        ("http://45.3.63.27:6060", "s"),
+        ("b4mcx2ml.net", "s"),
+        ("http://93.123.118.11:6060", "s"),
+        ("asuycdg6.org", "s"),
+        ("http://45.3.63.27:6060", "s"),
+    ][domain_index]  # KEEP SAME LENGTH (2)
 
 
 def download_variant(data_ip):
     return ((datetime.datetime.now(tz=datetime.timezone.utc).minute // 10) + int.from_bytes(data_ip, byteorder="big", signed=False)) % 2
 
 
-SCIDB_SLOW_DOWNLOAD_DOMAINS = ["b4mcx2ml.net"]
-SCIDB_FAST_DOWNLOAD_DOMAINS = [FAST_PARTNER_SERVER1 if FAST_PARTNER_SERVER1 is not None else "momot.rs"]
+SCIDB_SLOW_DOWNLOAD_DOMAINS = [("wbsg8v.xyz", "s")]
+SCIDB_FAST_DOWNLOAD_DOMAINS = [(FAST_PARTNER_SERVER1, "f") if FAST_PARTNER_SERVER1 != "example.org" else ("wtgadtq.org", "f")]
 
 DOWN_FOR_MAINTENANCE = False
 
@@ -1924,12 +1966,13 @@ def payment3_check(cursor, donation_id):
 #     return (hoodpay_status, True)
 
 
-def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain):
+# Keep in sync.
+def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain, subserver):
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
     mapped_domain = SECURE_LINK_DOMAIN_MAP.get(domain, domain)
-    secure_str = f"{mapped_domain}/{mode_letter}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
+    secure_str = f"{mapped_domain}/{mode_letter}/{subserver}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
-    return f"d3/{mode_letter}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
+    return f"d3/{mode_letter}/{subserver}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
 
 
 def get_filepath_raw_from_upload_aac_metadata(upload_aac_metadata):
@@ -2960,6 +3003,7 @@ def get_aarecord_search_index(id_prefix, content_type):
     else:
         raise Exception(f"Unknown aarecord_id prefix: {id_prefix}")
 
+
 # Keep in sync.
 SEARCH_INDEX_TO_ES_MAPPING = {
     "aarecords": es,
@@ -2976,13 +3020,16 @@ SEARCH_INDEXES_FOR_KNOWN_MIRRORS = ["aarecords", "aarecords_journals"]
 # Keep in sync.
 ES_VIRTUAL_SHARDS_NUM = 12
 
+
 # Keep in sync.
 def virtshard_for_hashed_aarecord_id(hashed_aarecord_id):
     return int.from_bytes(hashed_aarecord_id, byteorder="big", signed=False) % ES_VIRTUAL_SHARDS_NUM
 
+
 # Keep in sync.
 def virtshard_for_aarecord_id(aarecord_id):
     return virtshard_for_hashed_aarecord_id(hashlib.md5(aarecord_id.encode()).digest())
+
 
 # Keep in sync.
 def all_virtshards_for_index(index_name):

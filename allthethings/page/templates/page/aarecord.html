@@ -83,9 +83,11 @@
           {% endif %}
         </div>
       {% else %}
-        <!-- <a href="/metadata" class="block mt-2 text-xs">{{ gettext('page.md5.header.improve_metadata') }}</a> -->
-        <!-- TODO: don't show this report button on metadata-only records -->
-        <div class="block mt-2 text-xs"><a href="#md5-tab-discussion" onclick="document.querySelector('#md5-tab-discussion').click();"> {{ gettext('page.md5.text.report_quality') }}</a></div>
+        <div class="block mt-2 text-xs">
+          <a href="/metadata">{{ gettext('page.md5.header.improve_metadata') }}</a> / 
+          <!-- TODO: don't show this report button on metadata-only records -->
+          <a href="#md5-tab-discussion" onclick="document.querySelector('#md5-tab-discussion').click();"> {{ gettext('page.md5.text.report_quality') }}</a>
+        </div>
       {% endif %}
     </div>
     <script>

@@ -12,6 +12,10 @@ blog = Blueprint("blog", __name__, template_folder="templates", url_prefix="/blo
 def index():
     return render_template("blog/index.html")
 
+@blog.get("/physical-destruction.html")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def physical_destruction():
+    return render_template("blog/physical-destruction.html")
 
 @blog.get("/llms-txt.html")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
@@ -307,6 +311,13 @@ def rss_xml():
             description="",
             author="Anna and the team",
             pubDate=datetime.datetime(2026, 2, 18),
+        ),
+        Item(
+            title="AI companies destroy physical books — let’s scan rare books before it’s too late",
+            link="https://annas-archive.gl/blog/physical-destruction.html",
+            description="",
+            author="Anna and the team",
+            pubDate=datetime.datetime(2026, 8, 5),
         ),
     ]
 

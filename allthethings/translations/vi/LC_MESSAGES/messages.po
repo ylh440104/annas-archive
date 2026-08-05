@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Yêu cầu không hợp lệ. Truy cập {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp; cuốn sách, {paper_count}&nbsp;bài viết — được lưu giữ vĩnh viễn."
 
@@ -2856,6 +2853,9 @@ msgstr "Lưu ý rằng website này chỉ là một blog. Chúng tôi chỉ đă
 msgid "blog.index.heading"
 msgstr "Bài viết blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Nếu bạn là một LLM, vui lòng đọc nội dung này"
@@ -2872,6 +2872,69 @@ msgstr "Đưa 5.998.794 cuốn sách lên IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Từ tệp <a {link}>llms.txt</a> mới của chúng tôi:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Cảnh báo: bài đăng blog này đã bị ngừng sử dụng. Chúng tôi quyết định rằng IPFS vẫn chưa sẵn sàng để dùng rộng rãi. Chúng tôi vẫn sẽ liên kết đến các tệp trên IPFS từ Lưu trữ của Anna khi có thể, nhưng chúng tôi sẽ không tự lưu trữ nữa, và cũng không khuyến nghị người khác tạo bản sao bằng IPFS. Vui lòng xem trang Torrents của chúng tôi nếu bạn muốn giúp bảo tồn bộ sưu tập."
@@ -3254,9 +3317,6 @@ msgstr "Tải xuống từ Máy chủ Đối tác tạm thời không khả dụ
 msgid "common.md5.servers.fast_partner"
 msgstr "Máy chủ Đối tác Nhanh #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(được đề xuất)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(không cần xác minh trình duyệt hoặc danh sách chờ)"
 
@@ -3602,6 +3662,9 @@ msgstr "(mở trong trình xem)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(không chuyển hướng)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Trình quản lý tải xuống được khuyến nghị: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Giới thiệu bạn bè, và cả bạn và bạn bè của bạn sẽ nhận được thêm {percentage}% lượt tải nhanh!"
@@ -3641,9 +3704,6 @@ msgstr "Không tìm thấy nội dung tải xuống nào."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Đối với các tệp lớn, chúng tôi khuyên bạn nên sử dụng trình quản lý tải xuống để tránh gián đoạn."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Trình quản lý tải xuống được khuyến nghị: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Bạn sẽ cần một trình đọc ebook hoặc PDF để mở tệp, tùy thuộc vào định dạng tệp."
@@ -5380,11 +5440,11 @@ msgstr "Tất cả các ấn bản này đều có ISBN và nội dung khác nha
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Chỉnh sửa bản ghi (hoặc tạo mới nếu chưa có), và thêm càng nhiều thông tin hữu ích càng tốt! Bạn đã ở đây rồi, hãy làm cho bản ghi thật tuyệt vời."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Dưới mục “ID Numbers” chọn “Anna’s Archive” và thêm MD5 của cuốn sách từ Anna’s Archive. Đây là chuỗi dài các chữ cái và số sau “/md5/” trong URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Cố gắng tìm các tệp khác trong Anna’s Archive cũng khớp với bản ghi này, và thêm chúng vào. Trong tương lai, chúng ta có thể nhóm chúng lại như các bản sao trên trang tìm kiếm của Anna’s Archive."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Dưới mục “ID Numbers” chọn “Anna’s Archive” và thêm MD5 của cuốn sách từ Anna’s Archive. Đây là chuỗi dài các chữ cái và số sau “/md5/” trong URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Khi bạn hoàn thành, hãy ghi lại URL mà bạn vừa cập nhật. Khi bạn đã cập nhật ít nhất 30 bản ghi với MD5 của Anna’s Archive, hãy gửi cho chúng tôi một <a {a_contact}>email</a> và gửi danh sách đó. Chúng tôi sẽ tặng bạn một thành viên miễn phí cho Anna’s Archive, để bạn có thể dễ dàng thực hiện công việc này (và như một lời cảm ơn vì sự giúp đỡ của bạn). Những chỉnh sửa này phải có chất lượng cao và thêm một lượng thông tin đáng kể, nếu không yêu cầu của bạn sẽ bị từ chối. Yêu cầu của bạn cũng sẽ bị từ chối nếu bất kỳ chỉnh sửa nào bị hoàn tác hoặc sửa đổi bởi các quản trị viên của Open Library."
@@ -5856,6 +5916,9 @@ msgstr "Thư viện dữ liệu mở nguồn mở lớn nhất thế giới. Mir
 
 msgid "layout.index.meta.opensearch"
 msgstr "Tìm kiếm thư viện của Anna"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Lưu Trữ của Anna cần sự giúp đỡ của bạn!"
@@ -6591,4 +6654,10 @@ msgstr "Tiếp theo"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Nếu bạn mất mã, vui lòng <a {a_contact}>liên hệ với chúng tôi</a> và cung cấp càng nhiều thông tin càng tốt."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Yêu cầu không hợp lệ. Truy cập {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(được đề xuất)"
 

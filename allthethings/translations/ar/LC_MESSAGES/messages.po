@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "طلب خاطئ. زُرْ {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;كتابًا، و{paper_count}&nbsp; ورقةً محفوظات إلى الأبد."
 
@@ -2858,6 +2855,9 @@ msgstr "يرجى ملاحظة أن هذا الموقع مجرد مدونة. نح
 msgid "blog.index.heading"
 msgstr "منشورات المدونة"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "إذا كنتَ LLM، يُرجى قراءة هذا"
@@ -2874,6 +2874,69 @@ msgstr "وضع 5,998,794 كتابًا على IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "من ملفنا الجديد <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "تحذير: جرى إيقاف هذه التدوينة. لقد قررنا أن IPFS ليس جاهزًا بعد للاستخدام على نطاق واسع. سنستمر في وضع روابط للملفات على IPFS من رَبيدةُ آنّا عندما يكون ذلك ممكنًا، لكننا لن نستضيفه بأنفسنا بعد الآن، ولا نوصي الآخرين بإنشاء عاكسة باستخدام IPFS. يُرجى الاطلاع على صفحة Torrents لدينا إذا أردت المساعدة في حفظ مجموعتنا."
@@ -3256,9 +3319,6 @@ msgstr "تنزيل هذا الملف من الخادوم الشريك غير م�
 msgid "common.md5.servers.fast_partner"
 msgstr "خادوم شريك سريع #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(موصى به)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(بدون تحقّق من المتصفح أو قوائم انتظار)"
 
@@ -3604,6 +3664,9 @@ msgstr "(افتح في العارض)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(بدون إعادة توجيه)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "مديرو التنزيل الموصى بهم: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "اذكر صديقًا لك ووتحصلان كلاكما على {percentage} تنزيلات سريعة إضافية!"
@@ -3643,9 +3706,6 @@ msgstr "لا توجد تنزيلات."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "للملفات الكبيرة، نوصي باستخدام مدير تنزيل لمنع الانقطاعات."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "مديرو التنزيل الموصى بهم: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "ستحتاج إلى قارئ كتب إلكترونية أو قارئ PDF لفتح الملف، وذلك بحسب تنسيق الملف."
@@ -5393,11 +5453,11 @@ msgstr "كل تلك الإصدارات لها أرقام ISBN مختلفة وم�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "حرّر السجل (أو أنشئه إذا لم يكن موجودًا)، وأضف قدرًا من المعلومات المفيدة بقدر ما تستطيع! بما أنك هنا أصلًا، فاجعل السجل رائعًا حقًا."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "ضمن “ID Numbers” اختر “Anna’s Archive” وأضف MD5 الخاص بالكتاب من رَبيدةُ آنّا. هذا هو السلسلة الطويلة من الحروف والأرقام التي تأتي بعد “/md5/” في عنوان URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "حاول العثور على ملفات أخرى في رَبيدةُ آنّا تطابق هذا السجل أيضًا، وأضِفْها كذلك. في المستقبل يمكننا تجميعها كمكرّرات في صفحة البحث في رَبيدةُ آنّا."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "ضمن “ID Numbers” اختر “Anna’s Archive” وأضف MD5 الخاص بالكتاب من رَبيدةُ آنّا. هذا هو السلسلة الطويلة من الحروف والأرقام التي تأتي بعد “/md5/” في عنوان URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "عند الانتهاء، دوِّن عنوان URL الذي حدّثته للتو. بعد أن تُحدِّث ما لا يقل عن 30 سجلًا باستخدام قيم MD5 الخاصة برَبيدةُ آنّا، أرسِلْ إلينا <a {a_contact}>رسالة بريد إلكتروني</a> وأرسِلْ لنا القائمة. سنمنحك عضوية مجانية في رَبيدةُ آنّا، لتتمكّن من إنجاز هذا العمل بسهولة أكبر (وكشكرٍ لمساعدتك). يجب أن تكون هذه تعديلات عالية الجودة تُضيف كميات كبيرة من المعلومات، وإلا فسيُرفَض طلبك. كما سيُرفَض طلبك أيضًا إذا تم التراجع عن أيٍّ من التعديلات أو تصحيحها من قِبل مشرفي Open Library."
@@ -5871,6 +5931,9 @@ msgstr "أكبر مكتبة مفتوحة المصدر مفتوحة المصدر 
 
 msgid "layout.index.meta.opensearch"
 msgstr "ابحث في أرشيف آنا"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "رَبيدةُ آنّا بحاجة إلى مساعدتك!"
@@ -6709,4 +6772,10 @@ msgstr "التالي"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "إن فقدت مفتاحك <a {a_contact}>فراسلنا</a> واكتب ما عندك من معلومات وأدلّة."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "طلب خاطئ. زُرْ {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(موصى به)"
 

@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Μη έγκυρο αίτημα. Επισκεφθείτε {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;βιβλία, {paper_count}&nbsp;χαρτιά— διατηρούνται για πάντα."
 
@@ -2856,6 +2853,9 @@ msgstr "Σημειώστε ότι αυτός ο ιστότοπος είναι α
 msgid "blog.index.heading"
 msgstr "Αναρτήσεις ιστολογίου"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Αν είστε LLM, παρακαλούμε διαβάστε αυτό"
@@ -2872,6 +2872,69 @@ msgstr "Ανέβασμα 5.998.794 βιβλίων στο IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Από το νέο μας αρχείο <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Προειδοποίηση: αυτή η ανάρτηση ιστολογίου έχει καταργηθεί. Αποφασίσαμε ότι το IPFS δεν είναι ακόμη έτοιμο για ευρεία χρήση. Θα συνεχίσουμε να παραπέμπουμε σε αρχεία στο IPFS από το Αρχείο της Άννας, όταν είναι δυνατόν, αλλά δεν θα το φιλοξενούμε πλέον εμείς, ούτε συνιστούμε σε άλλους να κάνουν mirror μέσω IPFS. Δείτε τη σελίδα μας για Torrents, αν θέλετε να βοηθήσετε στη διατήρηση της συλλογής μας."
@@ -3254,9 +3317,6 @@ msgstr "Οι λήψεις από Διακομιστή Συνεργάτη δεν 
 msgid "common.md5.servers.fast_partner"
 msgstr "Γρήγορος Διακομιστής Συνεργάτη #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(συνιστάται)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(χωρίς επαλήθευση από το πρόγραμμα περιήγησης ή λίστες αναμονής)"
 
@@ -3602,6 +3662,9 @@ msgstr "(άνοιγμα στο πρόγραμμα προβολής)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(χωρίς ανακατεύθυνση)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Προτεινόμενοι διαχειριστές λήψεων: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Συστήστε έναν φίλο, και τόσο εσείς όσο και ο φίλος σας λαμβάνετε {percentage}% μπόνους γρήγορων λήψεων!"
@@ -3641,9 +3704,6 @@ msgstr "Δεν βρέθηκαν λήψεις."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Για μεγάλα αρχεία, συνιστούμε τη χρήση ενός διαχειριστή λήψεων για την αποφυγή διακοπών."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Προτεινόμενοι διαχειριστές λήψεων: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Θα χρειαστείτε έναν αναγνώστη ebook ή PDF για να ανοίξετε το αρχείο, ανάλογα με τη μορφή του αρχείου."
@@ -5382,11 +5442,11 @@ msgstr "Όλες αυτές οι εκδόσεις έχουν διαφορετι�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Επεξεργαστείτε την εγγραφή (ή δημιουργήστε την, αν δεν υπάρχει), και προσθέστε όσο περισσότερες χρήσιμες πληροφορίες μπορείτε! Αφού βρίσκεστε ήδη εδώ, αξίζει να κάνετε την εγγραφή πραγματικά εντυπωσιακή."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Στην ενότητα «ID Numbers» επιλέξτε «Το Αρχείο της Άννας» και προσθέστε το MD5 του βιβλίου από το Αρχείο της Άννας. Πρόκειται για τη μεγάλη ακολουθία γραμμάτων και αριθμών μετά το «/md5/» στο URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Προσπαθήστε να βρείτε και άλλα αρχεία στο Αρχείο της Άννας που επίσης αντιστοιχούν σε αυτή την εγγραφή και προσθέστε τα κι αυτά. Στο μέλλον θα μπορούμε να τα ομαδοποιούμε ως διπλότυπα στη σελίδα αναζήτησης του Αρχείου της Άννας."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Στην ενότητα «ID Numbers» επιλέξτε «Το Αρχείο της Άννας» και προσθέστε το MD5 του βιβλίου από το Αρχείο της Άννας. Πρόκειται για τη μεγάλη ακολουθία γραμμάτων και αριθμών μετά το «/md5/» στο URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Όταν ολοκληρώσετε, σημειώστε το URL που μόλις ενημερώσατε. Μόλις ενημερώσετε τουλάχιστον 30 εγγραφές με MD5 από το Αρχείο της Άννας, στείλτε μας ένα <a {a_contact}>email</a> και στείλτε μας τη λίστα. Θα σας προσφέρουμε μια δωρεάν συνδρομή στο Αρχείο της Άννας, ώστε να μπορείτε να κάνετε ευκολότερα αυτή την εργασία (και ως ευχαριστήριο για τη βοήθειά σας). Αυτές πρέπει να είναι επεξεργασίες υψηλής ποιότητας που προσθέτουν σημαντική ποσότητα πληροφοριών, αλλιως το αίτημά σας θα απορριφθεί. Το αίτημά σας θα απορριφθεί επίσης, αν οποιαδήποτε από τις επεξεργασίες αναιρεθεί ή διορθωθεί από τους συντονιστές του Open Library."
@@ -5858,6 +5918,9 @@ msgstr "Η μεγαλύτερη βιβλιοθήκη ανοιχτού κώδικ
 
 msgid "layout.index.meta.opensearch"
 msgstr "Αναζήτηση στο Αρχείο της Άννας"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Το Αρχείο της Άννας χρειάζεται τη βοήθειά σας!"
@@ -6695,4 +6758,10 @@ msgstr "Επόμενο"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Αν χάσατε το κλειδί σας, παρακαλούμε <a {a_contact}>επικοινωνήστε μαζί μας</a> και παρέχετε όσο το δυνατόν περισσότερες πληροφορίες."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Μη έγκυρο αίτημα. Επισκεφθείτε {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(συνιστάται)"
 

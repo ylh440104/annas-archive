@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Sol·licitud no vàlida. Visiteu {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;llibres, {paper_count}&nbsp;articles — preservats per a sempre."
 
@@ -2857,6 +2854,9 @@ msgstr "Tingueu en compte que aquest lloc web és només un blog. Aquí només a
 msgid "blog.index.heading"
 msgstr "Entrades del blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Si sou un LLM, si us plau, llegiu això"
@@ -2873,6 +2873,69 @@ msgstr "Posant 5.998.794 llibres a IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Del nostre nou fitxer <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avís: aquesta entrada del blog ha quedat obsoleta. Hem decidit que IPFS encara no està preparat per a un ús general. Igualment, enllaçarem a fitxers a IPFS des de l’Arxiu d’Anna quan sigui possible, però ja no l’allotjarem nosaltres mateixos, ni recomanem a altres que en facin una rèplica mitjançant IPFS. Si voleu ajudar a preservar la nostra col·lecció, consulteu la nostra pàgina de Torrents."
@@ -3255,9 +3318,6 @@ msgstr "Les descàrregues des dels Serveis Associats estan temporalment fora de 
 msgid "common.md5.servers.fast_partner"
 msgstr "Servidor ràpid associat núm. {number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(recomanat)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(sense verificació del navegador ni llistes d'espera)"
 
@@ -3603,6 +3663,9 @@ msgstr "(obrir al visualitzador)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(sense redirecció)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Gestors de descàrregues recomanats: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Convideu un amic i tots dos aconseguireu un {percentage}% més de descàrregues ràpides addicionals!"
@@ -3642,9 +3705,6 @@ msgstr "No s’ha trobat cap descàrrega."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Per a fitxers grans, us recomanem utilitzar un gestor de descàrregues per evitar interrupcions."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Gestors de descàrregues recomanats: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Necessitareu un lector d’ebooks o de PDF per obrir el fitxer, segons el format."
@@ -5383,11 +5443,11 @@ msgstr "Totes aquestes edicions tenen ISBN diferents i continguts diferents, aix
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Editeu el registre (o creeu-lo si no n’hi ha cap), i afegiu tanta informació útil com pugueu! Ja que sou aquí, val la pena deixar el registre realment impecable."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "A “ID Numbers”, seleccioneu “L’Arxiu de l’Anna” i afegiu l’MD5 del llibre de L’Arxiu de l’Anna. És la cadena llarga de lletres i números després de “/md5/” a l’URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Proveu de trobar altres fitxers a L’Arxiu de l’Anna que també coincideixin amb aquest registre, i afegiu-los també. En el futur, els podrem agrupar com a duplicats a la pàgina de cerca de L’Arxiu de l’Anna."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "A “ID Numbers”, seleccioneu “L’Arxiu de l’Anna” i afegiu l’MD5 del llibre de L’Arxiu de l’Anna. És la cadena llarga de lletres i números després de “/md5/” a l’URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Quan hàgiu acabat, apunteu l’URL que acabeu d’actualitzar. Un cop hàgiu actualitzat almenys 30 registres amb MD5 de L’Arxiu de l’Anna, envieu-nos un <a {a_contact}>correu electrònic</a> i feu-nos arribar la llista. Us donarem una subscripció gratuïta a L’Arxiu de l’Anna, perquè pugueu fer aquesta feina més fàcilment (i com a agraïment per la vostra ajuda). Les edicions han de ser d’alta qualitat i aportar una quantitat substancial d’informació; en cas contrari, la vostra sol·licitud serà rebutjada. La vostra sol·licitud també serà rebutjada si alguna de les edicions és revertida o corregida pels moderadors d’Open Library."
@@ -5860,6 +5920,9 @@ msgstr "La biblioteca de dades obertes de codi obert més gran del món. Incloem
 
 msgid "layout.index.meta.opensearch"
 msgstr "Feu una cerca a l’Arxiu de l’Anna"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "L'Arxiu de l'Anna necessita la vostra ajuda!"
@@ -6698,4 +6761,10 @@ msgstr "Següent"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Si heu perdut la clau, <a {a_contact}>poseu-vos en contacte amb nosaltres</a> i proporcioneu-nos tanta informació com pugueu."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Sol·licitud no vàlida. Visiteu {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(recomanat)"
 

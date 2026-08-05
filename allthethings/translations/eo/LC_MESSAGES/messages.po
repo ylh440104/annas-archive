@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Nevalida Peto. Vizitu {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;libroj, {paper_count}&nbsp;paperoj— konservita por ĉiam."
 
@@ -2896,6 +2893,9 @@ msgstr "Rimarku, ke ĉi tiu retejo estas nur blogo. Ni gastigas ĉi tie nur niaj
 msgid "blog.index.heading"
 msgstr "Blogafiŝoj"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Se vi estas LLM, bonvolu legi ĉi tion"
@@ -2912,6 +2912,69 @@ msgstr "Meti 5 998 794 librojn sur IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "El nia nova dosiero <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Averto: ĉi tiu bloga afiŝo estas malrekomendita. Ni decidis, ke IPFS ankoraŭ ne pretas por vasta uzo. Ni ankoraŭ ligos al dosieroj en IPFS el Arĥivo de Anna kiam eble, sed ni ne plu gastigos ĝin mem, nek ni rekomendas al aliaj speguli per IPFS. Bonvolu vidi nian paĝon Torrents, se vi volas helpi konservi nian kolekton."
@@ -3314,9 +3377,6 @@ msgstr "Elŝutoj el Partnera Servilo provizore ne haveblas por ĉi tiu dosiero."
 msgid "common.md5.servers.fast_partner"
 msgstr "Rapida Partnera Servilo #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(rekomendita)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(sen retumila konfirmo aŭ atendlistoj)"
 
@@ -3662,6 +3722,9 @@ msgstr "(malfermi en la spektilo)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(sen alidirektado)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Rekomendataj elŝut-administriloj: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Referencu amikon, kaj kaj vi kaj via amiko ricevos {percentage}% bonusajn rapidajn elŝutojn!"
 
@@ -3700,9 +3763,6 @@ msgstr "Neniuj elŝutoj troviĝis."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Por grandaj dosieroj, ni rekomendas uzi elŝut-administrilon por malhelpi interrompojn."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Rekomendataj elŝut-administriloj: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Vi bezonos e-libron aŭ PDF-legilon por malfermi la dosieron, depende de la dosierformato."
@@ -5440,11 +5500,11 @@ msgstr "Ĉiuj tiuj eldonoj havas malsamajn ISBN-ojn kaj malsaman enhavon, do nep
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Redaktu la rikordon (aŭ kreu ĝin, se neniu ekzistas), kaj aldonu tiom da utilaj informoj, kiom vi povas! Vi ja jam estas ĉi tie, do indas fari la rikordon vere bonega."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Sub “ID Numbers” elektu “La Arkivo de Anna” kaj aldonu la MD5 de la libro el La Arkivo de Anna. Tio estas la longa ĉeno de literoj kaj ciferoj post “/md5/” en la URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Provu trovi aliajn dosierojn en La Arkivo de Anna, kiuj ankaŭ kongruas kun ĉi tiu rikordo, kaj aldonu ankaŭ ilin. Estonte ni povos grupigi ilin kiel duoblaĵojn en la serĉpaĝo de La Arkivo de Anna."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Sub “ID Numbers” elektu “La Arkivo de Anna” kaj aldonu la MD5 de la libro el La Arkivo de Anna. Tio estas la longa ĉeno de literoj kaj ciferoj post “/md5/” en la URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Kiam vi finos, notu la URL-on, kiun vi ĵus ĝisdatigis. Post kiam vi ĝisdatigis almenaŭ 30 rikordojn per MD5-oj de La Arkivo de Anna, sendu al ni <a {a_contact}>retmesaĝon</a> kaj sendu al ni la liston. Ni donos al vi senpagan membrecon por La Arkivo de Anna, por ke vi povu pli facile fari ĉi tiun laboron (kaj kiel dankon pro via helpo). Tiuj redaktoj devas esti altkvalitaj kaj aldoni signifajn kvantojn da informo, alie via peto estos malakceptita. Via peto ankaŭ estos malakceptita, se iu el la redaktoj estos malfarita aŭ korektita de moderigantoj de Open Library."
@@ -5917,6 +5977,9 @@ msgstr "La plej granda malfermkoda, malfermdata biblioteko en la mondo. Spegulas
 
 msgid "layout.index.meta.opensearch"
 msgstr "Serĉi en la Arkivo de Anna"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Arkivo de Anna bezonas vian helpon!"
@@ -6632,4 +6695,10 @@ msgstr "Sekva"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Se vi perdis vian ŝlosilon, bonvolu <a {a_contact}>kontakti nin</a> kaj doni kiom eble plej multe da informoj."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Nevalida Peto. Vizitu {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(rekomendita)"
 

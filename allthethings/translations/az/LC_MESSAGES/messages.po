@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Yanlış sorğu. {websites} ünvanına keçin."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;kitab, {paper_count}&nbsp;elmi məqalə — əbədi qorunur."
 
@@ -2857,6 +2854,9 @@ msgstr "Nəzərə alın ki, bu vebsayt sadəcə bloqdur. Burada yalnız öz yaz�
 msgid "blog.index.heading"
 msgstr "Bloq yazıları"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Əgər siz LLM-sinizsə, zəhmət olmasa bunu oxuyun"
@@ -2873,6 +2873,69 @@ msgstr "5.998.794 kitabı IPFS-ə yerləşdirmək"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Yeni <a {link}>llms.txt</a> faylımızdan:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Xəbərdarlıq: bu bloq yazısı aktuallığını itirib. Biz qərara gəldik ki, IPFS hələ əsas istifadəyə hazır deyil. Mümkün olduqda Anna’nın Arxivindən IPFS-dəki fayllara yenə də keçid verəcəyik, lakin artıq onu özümüz host etməyəcəyik və başqalarına da IPFS-dən istifadə edərək mirror etməyi tövsiyə etmirik. Kolleksiyamızın qorunmasına kömək etmək istəyirsinizsə, zəhmət olmasa Torrents səhifəmizə baxın."
@@ -3256,9 +3319,6 @@ msgstr "Bu fayl üçün tərəfdaş server endirmələri müvəqqəti olaraq əl
 msgid "common.md5.servers.fast_partner"
 msgstr "Sürətli Tərəfdaş Serveri #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(tövsiyə olunur)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(brauzer təsdiqi və ya gözləmə siyahısı yoxdur)"
 
@@ -3604,6 +3664,9 @@ msgstr "(baxıcıda açın)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(yönləndirmə yoxdur)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Tövsiyə olunan yükləmə menecerləri: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Dostunuzu dəvət edin və həm siz, həm də dostunuz {percentage}% bonus sürətli endirmə əldə edin!"
 
@@ -3642,9 +3705,6 @@ msgstr "Endirmə tapılmadı."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Böyük fayllar üçün, kəsilmələrin qarşısını almaq məqsədilə yükləmə menecerindən istifadə etməyi tövsiyə edirik."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Tövsiyə olunan yükləmə menecerləri: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Fayl formatından asılı olaraq, faylı açmaq üçün sizə e-kitab və ya PDF oxuyucu lazım olacaq."
@@ -5385,11 +5445,11 @@ msgstr "Bu nəşrlərin hamısının ISBN-ləri və məzmunu fərqlidir, ona gö
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Qeydi redaktə edin (və ya heç biri yoxdursa yaradın) və bacardığınız qədər faydalı məlumat əlavə edin! Onsuz da bura gəlmisiniz — elə isə qeydi həqiqətən möhtəşəm edin."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "“ID Nömrələri” bölməsində “Anna’nın Arxivi” seçin və kitabın “Anna’nın Arxivi”ndən MD5 dəyərini əlavə edin. Bu, URL-də “/md5/” hissəsindən sonra gələn uzun hərf və rəqəm sətiridir."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Bu qeydə uyğun gələn digər faylları da “Anna’nın Arxivi”ndə tapmağa çalışın və onları da əlavə edin. Gələcəkdə bunları “Anna’nın Arxivi” axtarış səhifəsində dublikat kimi qruplaşdıra bilərik."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "“ID Nömrələri” bölməsində “Anna’nın Arxivi” seçin və kitabın “Anna’nın Arxivi”ndən MD5 dəyərini əlavə edin. Bu, URL-də “/md5/” hissəsindən sonra gələn uzun hərf və rəqəm sətiridir."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Bitirdikdən sonra yenicə yenilədiyiniz URL-ni qeyd edin. “Anna’nın Arxivi” MD5-ləri ilə ən azı 30 qeydi yenilədikdən sonra bizə <a {a_contact}>e-poçt</a> göndərin və siyahını əlavə edin. Sizə “Anna’nın Arxivi” üçün pulsuz üzvlük verəcəyik ki, bu işi daha rahat görə biləsiniz (və köməyiniz üçün təşəkkür olaraq). Bunlar xeyli miqdarda məlumat əlavə edən yüksək keyfiyyətli redaktələr olmalıdır, əks halda sorğunuz rədd ediləcək. Həmçinin, redaktələrdən hər hansı biri Open Library moderatorları tərəfindən geri qaytarılsa və ya düzəldilsə, sorğunuz rədd ediləcək."
@@ -5863,6 +5923,9 @@ msgstr "Dünyanın ən böyük açıq mənbəli açıq məlumat kitabxanası. Sc
 msgid "layout.index.meta.opensearch"
 msgstr "Anna’nın Arxivində axtarın"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Anna’nın Arxivinə köməyiniz lazımdır!"
 
@@ -6277,4 +6340,10 @@ msgstr "Növbəti"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Açarınızı itirmisinizsə, zəhmət olmasa <a {a_contact}>bizimlə əlaqə saxlayın</a> və mümkün qədər çox məlumat təqdim edin."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Yanlış sorğu. {websites} ünvanına keçin."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(tövsiyə olunur)"
 

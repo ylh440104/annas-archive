@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Невірний запит. Відвідайте {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;книги, {paper_count}&nbsp;статей — все це збережено назавжди."
 
@@ -2858,6 +2855,9 @@ msgstr "Зверніть увагу, що цей вебсайт — лише б�
 msgid "blog.index.heading"
 msgstr "Дописи блогу"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Якщо ви — LLM, будь ласка, прочитайте це"
@@ -2874,6 +2874,69 @@ msgstr "Розміщення 5 998 794 книг на IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "З нашого нового файлу <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Попередження: цей допис у блозі застарів. Ми вирішили, що IPFS ще не готовий для широкого використання. Ми й надалі за можливості даватимемо посилання на файли в IPFS з Архіву Анни, але більше не будемо розміщувати його самі й не рекомендуємо іншим робити дзеркала через IPFS. Будь ласка, перегляньте нашу сторінку Torrents, якщо хочете допомогти зберегти нашу колекцію."
@@ -3256,9 +3319,6 @@ msgstr "Завантаження з партнерського сервера т
 msgid "common.md5.servers.fast_partner"
 msgstr "Швидкий сервер партнерів #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(рекомендовано)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(без перевірки браузера або списків очікування)"
 
@@ -3604,6 +3664,9 @@ msgstr "(відкрити в переглядачі)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(без перенаправлення)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Рекомендовані менеджери завантажень: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Запросіть друга, і ви і ваш друг отримаєте {percentage}% бонусних швидких завантажень!"
@@ -3643,9 +3706,6 @@ msgstr "Не знайдено жодного завантаження."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Для великих файлів рекомендуємо використовувати менеджер завантажень, щоб уникнути переривань."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Рекомендовані менеджери завантажень: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Вам знадобиться рідер для електронних книг або PDF, щоб відкрити файл, залежно від формату файлу."
@@ -5387,11 +5447,11 @@ msgstr "Усі ці видання мають різні ISBN і різний в
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Відредагуйте запис (або створіть його, якщо його немає) і додайте якомога більше корисної інформації! Ви вже тут — тож зробіть запис справді чудовим."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "У розділі «ID Numbers» виберіть «Anna’s Archive» і додайте MD5 книги з Архіву Анни. Це довгий рядок літер і цифр після «/md5/» в URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Спробуйте знайти в Архіві Анни інші файли, які також відповідають цьому запису, і додайте їх теж. У майбутньому ми зможемо згрупувати їх як дублікати на сторінці пошуку Архіву Анни."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "У розділі «ID Numbers» виберіть «Anna’s Archive» і додайте MD5 книги з Архіву Анни. Це довгий рядок літер і цифр після «/md5/» в URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Коли завершите, занотуйте URL, який щойно оновили. Після того як ви оновите щонайменше 30 записів, додавши MD5 з Архіву Анни, надішліть нам <a {a_contact}>лист</a> і надішліть список. Ми надамо вам безплатне членство в Архіві Анни, щоб вам було простіше виконувати цю роботу (і як подяка за вашу допомогу). Це мають бути правки високої якості, які додають суттєві обсяги інформації, інакше ваш запит буде відхилено. Ваш запит також буде відхилено, якщо будь-які з правок буде скасовано або виправлено модераторами Open Library."
@@ -5864,6 +5924,9 @@ msgstr "Найбільша у світі бібліотека з відкрит�
 
 msgid "layout.index.meta.opensearch"
 msgstr "Пошук в Архіві Анни"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Архів Анни потребує вашої допомоги!"
@@ -6702,4 +6765,10 @@ msgstr "Наступна"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Якщо ви загубили ключ, будь ласка, <a {a_contact}>зв'яжіться з нами</a> і надайте якомога більше інформації."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Невірний запит. Відвідайте {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(рекомендовано)"
 

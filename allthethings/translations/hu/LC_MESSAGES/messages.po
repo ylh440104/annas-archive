@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Érvénytelen kérelem. Látogatás {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;könyveket, {paper_count}&nbsp;papírokat — örökre megőrizve."
 
@@ -2869,6 +2866,9 @@ msgstr "Vegye figyelembe, hogy ez a weboldal csupán egy blog. Itt kizárólag a
 msgid "blog.index.heading"
 msgstr "Blogbejegyzések"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Ha Ön egy LLM, kérjük, olvassa el ezt"
@@ -2885,6 +2885,69 @@ msgstr "5 998 794 könyv felhelyezése IPFS-re"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Az új <a {link}>llms.txt</a> fájlunkból:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Figyelmeztetés: ez a blogbejegyzés elavulttá lett nyilvánítva. Úgy döntöttünk, hogy az IPFS még nem áll készen a széles körű használatra. Amikor lehetséges, továbbra is hivatkozunk az IPFS-en lévő fájlokra az Anna Archívumából, de többé nem fogjuk mi magunk hosztolni, és nem is ajánljuk másoknak, hogy IPFS-sel tükrözzenek. Ha szeretne segíteni gyűjteményünk megőrzésében, kérjük, nézze meg a Torrentek oldalunkat."
@@ -3272,9 +3335,6 @@ msgstr "A partnerszerveres letöltések átmenetileg nem érhetők el ehhez a f�
 msgid "common.md5.servers.fast_partner"
 msgstr "Gyors Partner Szerver #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(ajánlott)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(nincs böngésző-ellenőrzés vagy várólista)"
 
@@ -3620,6 +3680,9 @@ msgstr "(megnyitás megtekintőben)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(nincs átirányítás)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Ajánlott letöltéskezelők: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Ajánljon egy barátot, és Ön és a barátja is {percentage}% bónusz gyors letöltést kap!"
 
@@ -3658,9 +3721,6 @@ msgstr "Nem található letöltés."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Nagy fájlok esetén javasoljuk letöltéskezelő használatát a megszakítások megelőzésére."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Ajánlott letöltéskezelők: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "A fájl megnyitásához a fájlformátumtól függően e-könyv- vagy PDF-olvasóra lesz szüksége."
@@ -5399,11 +5459,11 @@ msgstr "Mindezeknek a kiadásoknak eltérő ISBN-számuk és eltérő tartalmuk 
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Szerkessze a rekordot (vagy hozza létre, ha még nem létezik), és adjon hozzá annyi hasznos információt, amennyit csak tud! Úgyis itt van már, érdemes igazán nagyszerűvé tenni a rekordot."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Az „ID Numbers” alatt válassza az „Anna’s Archive” lehetőséget, és adja hozzá a könyv MD5-jét az Anna Archívumából. Ez az URL-ben az „/md5/” után álló hosszú betű- és számsor."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Próbáljon meg más, az Anna Archívumában található fájlokat is találni, amelyek szintén illeszkednek ehhez a rekordhoz, és azokat is adja hozzá. A jövőben ezeket duplikátumként csoportosíthatjuk az Anna Archívuma keresési oldalán."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Az „ID Numbers” alatt válassza az „Anna’s Archive” lehetőséget, és adja hozzá a könyv MD5-jét az Anna Archívumából. Ez az URL-ben az „/md5/” után álló hosszú betű- és számsor."
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.5"
@@ -5878,6 +5938,9 @@ msgstr "A világ legnagyobb nyílt forráskódú nyílt adatkönyvtára. Tükrö
 
 msgid "layout.index.meta.opensearch"
 msgstr "Keresés Anna Archívumában"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Az Anna’s Archive-nak szüksége van az Ön segítségére!"
@@ -6716,4 +6779,10 @@ msgstr "Következő"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Ha elveszítette a kulcsát, kérjük, <a {a_contact}>lépjen kapcsolatba velünk</a>, és adjon meg a lehető legtöbb információt."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Érvénytelen kérelem. Látogatás {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(ajánlott)"
 

@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Permintaan tidak ditemukan. Kunjungi halamam {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;buku, {paper_count}&nbsp;dokumen — dilestarikan selamanya."
 
@@ -2854,6 +2851,9 @@ msgstr "Perlu diketahui bahwa situs web ini hanyalah sebuah blog. Kami hanya mem
 msgid "blog.index.heading"
 msgstr "Postingan blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Jika Anda adalah sebuah LLM, harap baca ini"
@@ -2870,6 +2870,69 @@ msgstr "Menempatkan 5.998.794 buku di IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Dari berkas <a {link}>llms.txt</a> kami yang baru:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Peringatan: posting blog ini sudah tidak digunakan lagi. Kami memutuskan bahwa IPFS belum siap untuk penggunaan utama. Kami tetap akan menautkan ke berkas di IPFS dari Arsip Anna bila memungkinkan, tetapi kami tidak akan lagi meng-host-nya sendiri, dan kami juga tidak menyarankan orang lain membuat mirror menggunakan IPFS. Silakan lihat halaman Torrents kami jika Anda ingin membantu melestarikan koleksi kami."
@@ -3252,9 +3315,6 @@ msgstr "Server Mitra untuk sementara tidak tersedia untuk mengunduh dokumen ini.
 msgid "common.md5.servers.fast_partner"
 msgstr "Unduhan jalur cepat rekan #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(disarankan)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(tanpa verifikasi peramban atau daftar tunggu)"
 
@@ -3600,6 +3660,9 @@ msgstr "(buka di penampil)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(tanpa pengalihan)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Pengelola unduhan yang direkomendasikan: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Bagikan ke teman dan dapatkan {percentage}% bonus unduhan jalur cepat buat kamu dan temanmu!"
 
@@ -3638,9 +3701,6 @@ msgstr "Tidak ada unduhan yang ditemukan."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Untuk berkas berukuran besar, kami menyarankan penggunaan pengelola unduhan untuk mencegah gangguan."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Pengelola unduhan yang direkomendasikan: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Anda akan memerlukan pembaca ebook atau PDF untuk membuka berkas, tergantung format berkasnya."
@@ -5379,11 +5439,11 @@ msgstr "Semua edisi tersebut memiliki ISBN yang berbeda dan konten yang berbeda,
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Sunting catatan tersebut (atau buat jika belum ada), dan tambahkan sebanyak mungkin informasi yang berguna! Anda sudah berada di sini sekarang, sekalian saja buat catatannya benar-benar luar biasa."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Di bagian “Nomor ID”, pilih “Arsip Anna” dan tambahkan MD5 buku dari Arsip Anna. Ini adalah rangkaian panjang huruf dan angka setelah “/md5/” pada URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Cobalah mencari berkas lain di Arsip Anna yang juga cocok dengan catatan ini, lalu tambahkan juga. Ke depannya, kami dapat mengelompokkannya sebagai duplikat di halaman pencarian Arsip Anna."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Di bagian “Nomor ID”, pilih “Arsip Anna” dan tambahkan MD5 buku dari Arsip Anna. Ini adalah rangkaian panjang huruf dan angka setelah “/md5/” pada URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Setelah selesai, catat URL yang baru saja Anda perbarui. Setelah Anda memperbarui setidaknya 30 catatan dengan MD5 Arsip Anna, kirimkan <a {a_contact}>email</a> kepada kami dan sertakan daftarnya. Kami akan memberikan keanggotaan gratis untuk Arsip Anna, agar Anda dapat lebih mudah melakukan pekerjaan ini (dan sebagai ucapan terima kasih atas bantuan Anda). Suntingan harus berkualitas tinggi dan menambahkan informasi yang substansial; jika tidak, permintaan Anda akan ditolak. Permintaan Anda juga akan ditolak jika ada suntingan yang dibatalkan atau dikoreksi oleh moderator Open Library."
@@ -5855,6 +5915,9 @@ msgstr "Pustaka sumber terbuka terbesar di dunia. Alternatif dari Sci-Hub, Libra
 
 msgid "layout.index.meta.opensearch"
 msgstr "Cari di Arsip Anna"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Arsip Anna membutuhkan bantuan Anda!"
@@ -6692,4 +6755,10 @@ msgstr "Berikutnya"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Bila anda kehilangan kode rahasia, mohon <a {a_contact}>hubungi kami</a> dan berikan keterangan informasi selengkap-lengkapnya."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Permintaan tidak ditemukan. Kunjungi halamam {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(disarankan)"
 

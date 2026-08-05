@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Ugyldig anmodning. Besøg {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;bøger, {paper_count}&nbsp;artikler — bevaret for evigt."
 
@@ -2857,6 +2854,9 @@ msgstr "Bemærk, at dette website blot er en blog. Vi hoster kun vores egne ord 
 msgid "blog.index.heading"
 msgstr "Blogindlæg"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Hvis du er en LLM, så læs dette"
@@ -2873,6 +2873,69 @@ msgstr "At lægge 5.998.794 bøger på IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Fra vores nye <a {link}>llms.txt</a>-fil:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Advarsel: dette blogindlæg er forældet. Vi har besluttet, at IPFS endnu ikke er klar til primetime. Vi vil stadig linke til filer på IPFS fra Annas Arkiv, når det er muligt, men vi vil ikke længere hoste det selv, og vi anbefaler heller ikke andre at spejle via IPFS. Se venligst vores Torrents-side, hvis du vil hjælpe med at bevare vores samling."
@@ -3255,9 +3318,6 @@ msgstr "Downloads fra partnerserveren er midlertidigt ikke tilgængelige for den
 msgid "common.md5.servers.fast_partner"
 msgstr "Hurtig partnerserver nr. {number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(anbefalet)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ingen browserverifikation eller ventelister)"
 
@@ -3603,6 +3663,9 @@ msgstr "(åbn i fremviser)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ingen omdirigering)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Anbefalede downloadmanagere: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Anbefal en ven, og både du og din ven får {percentage}% bonus-hurtige downloads!"
 
@@ -3641,9 +3704,6 @@ msgstr "Ingen downloads fundet."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Til store filer anbefaler vi at bruge en downloadmanager for at undgå afbrydelser."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Anbefalede downloadmanagere: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Du skal bruge en ebook- eller PDF-læser for at åbne filen, afhængigt af filformatet."
@@ -5382,11 +5442,11 @@ msgstr "Alle disse udgaver har forskellige ISBN’er og forskelligt indhold, så
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Redigér posten (eller opret den, hvis ingen findes), og tilføj så mange nyttige oplysninger som muligt! Du er her jo alligevel, så du kan lige så godt gøre posten rigtig fantastisk."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Under ”ID Numbers” vælger du ”Annas Arkiv” og tilføjer bogens MD5 fra Annas Arkiv. Det er den lange streng af bogstaver og tal efter ”/md5/” i URL’en."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Prøv at finde andre filer i Annas Arkiv, der også matcher denne post, og tilføj dem også. I fremtiden kan vi gruppere dem som dubletter på Annas Arkivs søgeside."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Under ”ID Numbers” vælger du ”Annas Arkiv” og tilføjer bogens MD5 fra Annas Arkiv. Det er den lange streng af bogstaver og tal efter ”/md5/” i URL’en."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Når du er færdig, så skriv URL’en ned, som du lige har opdateret. Når du har opdateret mindst 30 poster med Annas Arkiv-MD5’er, så send os en <a {a_contact}>e-mail</a> og send os listen. Vi giver dig et gratis medlemskab til Annas Arkiv, så du lettere kan udføre dette arbejde (og som tak for din hjælp). Det skal være redigeringer af høj kvalitet, der tilføjer væsentlige mængder information, ellers bliver din anmodning afvist. Din anmodning bliver også afvist, hvis nogen af redigeringerne bliver rullet tilbage eller rettet af Open Library-moderatorer."
@@ -5860,6 +5920,9 @@ msgstr "Verdens største open source-bibliotek med åbne data. Spejler Sci-Hub, 
 msgid "layout.index.meta.opensearch"
 msgstr "Søg i Annas Arkiv"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Annas Arkiv har brug for din hjælp!"
 
@@ -6274,4 +6337,10 @@ msgstr "Næste"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Hvis du har mistet din nøgle, bedes du <a {a_contact}>kontakte os</a> og give så mange oplysninger som muligt."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Ugyldig anmodning. Besøg {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(anbefalet)"
 

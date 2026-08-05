@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Անվավեր հարցում։ Այցելեք {websites}։"
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp; գրքեր, {paper_count}&nbsp; հոդվածներ — պահպանված ընդմիշտ։"
 
@@ -2869,6 +2866,9 @@ msgstr "Նկատի ունեցեք, որ այս կայքը պարզապես բլ�
 msgid "blog.index.heading"
 msgstr "Բլոգային գրառումներ"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Եթե դուք LLM եք, խնդրում ենք կարդալ սա"
@@ -2885,6 +2885,69 @@ msgstr "5,998,794 գիրք տեղադրելը IPFS-ում"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Մեր նոր <a {link}>llms.txt</a> ֆայլից՝"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Զգուշացում․ այս բլոգային գրառումը հնացել է։ Մենք որոշել ենք, որ IPFS-ը դեռ պատրաստ չէ լայն կիրառման։ Հնարավորության դեպքում մենք դեռ կտրամադրենք IPFS-ում գտնվող ֆայլերի հղումներ «Աննայի արխիվ»-ից, բայց այլևս ինքներս այն չենք հոստի, և նաև խորհուրդ չենք տալիս մյուսներին հայելապատկերել IPFS-ի միջոցով։ Եթե ցանկանում եք օգնել պահպանել մեր հավաքածուն, խնդրում ենք տեսնել մեր Torrents էջը։"
@@ -3268,9 +3331,6 @@ msgstr "Գործընկեր սերվերից ներբեռնումները այս 
 msgid "common.md5.servers.fast_partner"
 msgstr "Արագ գործընկեր սերվեր #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(խորհուրդ է տրվում)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(առանց զննարկչի ստուգման կամ սպասման ցուցակների)"
 
@@ -3616,6 +3676,9 @@ msgstr "(բացել դիտարկիչում)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(առանց վերահղման)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Առաջարկվող ներբեռնման կառավարիչներ՝ {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Խորհուրդ տվեք ընկերոջը, և դուք երկուսդ էլ կստանաք {percentage}% բոնուսային արագ ներբեռնումներ։"
@@ -3655,9 +3718,6 @@ msgstr "Ներբեռնումներ չեն գտնվել։"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Մեծ ֆայլերի դեպքում խորհուրդ ենք տալիս օգտագործել ներբեռնումների կառավարիչ՝ ընդհատումներից խուսափելու համար։"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Առաջարկվող ներբեռնման կառավարիչներ՝ {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Ֆայլը բացելու համար ձեզ անհրաժեշտ կլինի էլեկտրոնային գրքի կամ PDF-ի ընթերցիչ՝ կախված ֆայլի ձևաչափից։"
@@ -5399,11 +5459,11 @@ msgstr "Այս բոլոր հրատարակությունները ունեն տա
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Խմբագրեք գրառումը (կամ ստեղծեք այն, եթե չկա), և ավելացրեք հնարավորինս շատ օգտակար տեղեկություն։ Միևնույն է՝ արդեն այստեղ եք, ուրեմն կարելի է գրառումը դարձնել իսկապես հիանալի։"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "«ID Numbers»-ում ընտրեք «Աննայի արխիվը» և ավելացրեք գրքի MD5-ը «Աննայի արխիվից»։ Սա URL-ում “/md5/”-ից հետո գտնվող տառերի և թվերի երկար շղթան է։"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Փորձեք Աննայի արխիվում գտնել այլ ֆայլեր, որոնք նույնպես համապատասխանում են այս գրառմանը, և դրանք էլ ավելացրեք։ Հետագայում մենք կարող ենք դրանք խմբավորել որպես կրկնօրինակներ՝ Աննայի արխիվի որոնման էջում։"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "«ID Numbers»-ում ընտրեք «Աննայի արխիվը» և ավելացրեք գրքի MD5-ը «Աննայի արխիվից»։ Սա URL-ում “/md5/”-ից հետո գտնվող տառերի և թվերի երկար շղթան է։"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Երբ ավարտեք, գրանցեք հենց նոր թարմացրած URL-ը։ Երբ Աննայի արխիվի MD5-երով թարմացրած լինեք առնվազն 30 գրառում, ուղարկեք մեզ <a {a_contact}>էլ․ նամակ</a> և ուղարկեք ցուցակը։ Մենք ձեզ կտրամադրենք Աննայի արխիվի անվճար անդամակցություն, որպեսզի ավելի հեշտ կարողանաք կատարել այս աշխատանքը (և որպես շնորհակալություն ձեր օգնության համար)։ Սրանք պետք է լինեն բարձրորակ խմբագրումներ, որոնք ավելացնում են էական քանակի տեղեկատվություն, հակառակ դեպքում ձեր դիմումը կմերժվի։ Ձեր դիմումը նաև կմերժվի, եթե խմբագրումներից որևէ մեկը հետ շրջվի կամ ուղղվի Open Library-ի մոդերատորների կողմից։"
@@ -5879,6 +5939,9 @@ msgstr "Աշխարհի ամենամեծ բաց կոդով և բաց տվյալն
 msgid "layout.index.meta.opensearch"
 msgstr "Որոնել Աննայի Արխիվում"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Աննայի Արխիվը ձեր օգնության կարիքն ունի։"
 
@@ -6293,4 +6356,10 @@ msgstr "Հաջորդը"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Եթե կորցրել եք ձեր բանալին, խնդրում ենք <a {a_contact}>կապ հաստատել մեզ հետ</a> և տրամադրել հնարավորինս շատ տեղեկություն։"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Անվավեր հարցում։ Այցելեք {websites}։"
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(խորհուրդ է տրվում)"
 

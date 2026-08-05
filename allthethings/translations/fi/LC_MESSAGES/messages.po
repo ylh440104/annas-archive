@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Virheellinen pyyntö. Siirry osoitteeseen {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;kirjaa, {paper_count}&nbsp;tutkimusartikkelia — säilytetty ikuisesti."
 
@@ -2856,6 +2853,9 @@ msgstr "Huomaa, että tämä verkkosivusto on vain blogi. Julkaisemme täällä 
 msgid "blog.index.heading"
 msgstr "Blogikirjoitukset"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Jos olet LLM, lue tämä"
@@ -2872,6 +2872,69 @@ msgstr "5 998 794 kirjan vieminen IPFS:ään"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Uudesta <a {link}>llms.txt</a>-tiedostostamme:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Varoitus: tämä blogikirjoitus on vanhentunut. Olemme päättäneet, ettei IPFS ole vielä valmis laajamittaiseen käyttöön. Linkitämme silti tiedostoihin IPFS:ssä Annan arkistosta aina kun mahdollista, mutta emme enää isännöi sitä itse emmekä suosittele muille peilaamista IPFS:n kautta. Katso Torrents-sivumme, jos haluat auttaa kokoelmamme säilyttämisessä."
@@ -3254,9 +3317,6 @@ msgstr "Kumppanipalvelimen lataukset eivät ole tilapäisesti saatavilla tälle 
 msgid "common.md5.servers.fast_partner"
 msgstr "Nopea kumppanipalvelin #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(suositeltu)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ei selaintarkistusta tai jonotuslistoja)"
 
@@ -3602,6 +3662,9 @@ msgstr "(avaa katseluohjelmassa)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ei uudelleenohjausta)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Suositellut lataustenhallinnat: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Suosittele ystävää, ja sekä sinä että ystäväsi saatte {percentage}% bonusta nopeisiin latauksiin!"
 
@@ -3640,9 +3703,6 @@ msgstr "Latauksia ei löytynyt."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Suurille tiedostoille suosittelemme lataustenhallintaa keskeytysten estämiseksi."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Suositellut lataustenhallinnat: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Tarvitset tiedoston avaamiseen e-kirja- tai PDF-lukijan tiedostomuodosta riippuen."
@@ -5382,11 +5442,11 @@ msgstr "Kaikilla näillä painoksilla on eri ISBN:t ja eri sisältö, joten varm
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Muokkaa tietuetta (tai luo se, jos sitä ei ole), ja lisää niin paljon hyödyllistä tietoa kuin voit! Olet jo täällä, joten kannattaa samalla tehdä tietueesta todella erinomainen."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Valitse ”Tunnistenumerot”-kohdassa ”Annan arkisto” ja lisää kirjan MD5 Annan arkistosta. Se on URL-osoitteessa ”/md5/”-kohdan jälkeen oleva pitkä kirjain- ja numerosarja."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Yritä löytää Annan arkistosta myös muita tiedostoja, jotka vastaavat tätä tietuetta, ja lisää nekin. Jatkossa voimme ryhmitellä ne kaksoiskappaleiksi Annan arkiston hakusivulla."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Valitse ”Tunnistenumerot”-kohdassa ”Annan arkisto” ja lisää kirjan MD5 Annan arkistosta. Se on URL-osoitteessa ”/md5/”-kohdan jälkeen oleva pitkä kirjain- ja numerosarja."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Kun olet valmis, kirjaa ylös URL-osoite, jonka juuri päivitit. Kun olet päivittänyt vähintään 30 tietuetta Annan arkiston MD5-tunnisteilla, lähetä meille <a {a_contact}>sähköposti</a> ja lähetä listasi. Annamme sinulle ilmaisen jäsenyyden Annan arkistoon, jotta voit tehdä tätä työtä helpommin (ja kiitokseksi avustasi). Muokkausten on oltava laadukkaita ja lisättävä merkittävästi tietoa, muuten pyyntösi hylätään. Pyyntösi hylätään myös, jos Open Libraryn moderaattorit kumoavat tai korjaavat jonkin muokkauksista."
@@ -5860,6 +5920,9 @@ msgstr "Maailman suurin avoimen lähdekoodin avoimen datan kirjasto. Peilaa Sci-
 msgid "layout.index.meta.opensearch"
 msgstr "Hae Annan arkistosta"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Annan arkisto tarvitsee apuasi!"
 
@@ -6274,4 +6337,10 @@ msgstr "Seuraava"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Jos kadotit avaimesi, <a {a_contact}>ota meihin yhteyttä</a> ja anna mahdollisimman paljon tietoja."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Virheellinen pyyntö. Siirry osoitteeseen {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(suositeltu)"
 

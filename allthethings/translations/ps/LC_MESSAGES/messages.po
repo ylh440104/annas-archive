@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "ناسمه غوښتنه. {websites} ته ورشئ."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;کتابونه، {paper_count}&nbsp;مقالې — د تل لپاره خوندي شوي."
 
@@ -2858,6 +2855,9 @@ msgstr "یادونه: دا وېب‌پاڼه یوازې یو بلاګ دی. مو
 msgid "blog.index.heading"
 msgstr "د بلاګ لیکنې"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "که که تاسې یو LLM یاست، مهرباني وکړئ دا ولولئ"
@@ -2874,6 +2874,69 @@ msgstr "په IPFS کې د 5,998,794 کتابونو اېښودل"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "زموږ د نوي <a {link}>llms.txt</a> فایل څخه:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "خبرتيا: دا بلاګ ليکنه له کاره ايستل شوې ده. موږ پرېکړه کړې چې IPFS لا د عام کارونې لپاره چمتو نه دی. موږ به چېرې چې امکان وي، د انا’س آرکایف له لارې د IPFS فایلونو ته لا هم لینک ورکوو، خو نور به يې پخپله کوربه‌توب نه کوو، او نه هم نورو ته سپارښتنه کوو چې د IPFS له لارې ميرر جوړ کړي. که غواړئ زموږ ټولګه په خوندي کولو کې مرسته وکړئ، مهرباني وکړئ زموږ د Torrents پاڼه وګورئ."
@@ -3256,9 +3319,6 @@ msgstr "د شریک سرور ډاونلوډونه د دې فایل لپاره پ
 msgid "common.md5.servers.fast_partner"
 msgstr "چټک شریک سرور #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(سپارښتنه کېږي)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(د براوزر تایید یا د انتظار لېستونه نشته)"
 
@@ -3604,6 +3664,9 @@ msgstr "(په نندارچي کې پرانیزئ)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(بې له رېډایرېکټ)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "سپارښتل شوي ډاونلوډ مدیران: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "یو ملګری را وپېژنئ، او هم تاسو او هم ستاسو ملګری {percentage}% د چټکو ډاونلوډونو بونس تر لاسه کوئ!"
@@ -3643,9 +3706,6 @@ msgstr "هیڅ ډاونلوډونه ونه موندل شول."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "د لويو فايلونو لپاره، موږ سپارښتنه کوو چې د ډاونلوډ مدير وکاروئ څو د پرې کېدو مخه ونيول شي."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "سپارښتل شوي ډاونلوډ مدیران: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "د فایل د پرانیستلو لپاره، د فایل د بڼې له مخې، تاسې ته د ebook یا PDF لوستونکي ته اړتیا وي."
@@ -5384,11 +5444,11 @@ msgstr "د دغو ټولو نسخو ISBNونه او منځپانګې سره تو
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "ریکارډ سمبال کړئ (یا که هېڅ موجود نه وي جوړ یې کړئ)، او څومره چې ګټور معلومات وي هماغومره زیات ورزیات کړئ! تاسې خو اوس دلته یاست، نو ښه ده چې ریکارډ رښتیا هم ډېر په زړه پورې کړئ."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "د «پېژند شمېرې» لاندې «د انا ارشیف» وټاکئ او د «د انا ارشیف» څخه د کتاب MD5 ورزیات کړئ. دا د URL کې د «/md5/» وروسته د تورو او شمېرو اوږده لړۍ ده۔"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "هڅه وکړئ د انا آرشیف کې نور فایلونه هم ومومئ چې له دې ریکارډ سره سمون لري، او هغه هم ورزیات کړئ. په راتلونکي کې کولای شو دا د انا آرشیف د لټون په پاڼه کې د تکراري (duplicates) په توګه سره ډلې کړو."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "د «پېژند شمېرې» لاندې «د انا ارشیف» وټاکئ او د «د انا ارشیف» څخه د کتاب MD5 ورزیات کړئ. دا د URL کې د «/md5/» وروسته د تورو او شمېرو اوږده لړۍ ده۔"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "کله چې کار مو بشپړ شو، هغه URL ولیکئ چې همدا اوس مو تازه کړی دی. کله چې لږ تر لږه ۳۰ ریکارډونه د د انا ارشیف MD5s سره تازه کړئ، موږ ته یو <a {a_contact}>برېښنالیک</a> واستوئ او لېست هم راولېږئ. موږ به تاسو ته د د انا ارشیف وړیا غړیتوب درکړو، څو دا کار په اسانه ترسره کړئ (او ستاسو د مرستې د مننې په توګه). دا سمونونه باید لوړ کیفیت ولري او د پام وړ اندازه معلومات زیات کړي؛ کنه ستاسو غوښتنه به رد شي. همدارنګه، که هر یو سمون د Open Library مدیرانو له خوا بېرته واړول شي یا سم کړل شي، ستاسو غوښتنه به هم رد شي."
@@ -5862,6 +5922,9 @@ msgstr "د نړۍ تر ټولو لوی د پرانیستې-سورس او پرا�
 msgid "layout.index.meta.opensearch"
 msgstr "د انا ارشیف لټون"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "«آنا ارشيف» ستاسو مرستې ته اړتيا لري!"
 
@@ -6276,4 +6339,10 @@ msgstr "بل"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "که خپل key مو له لاسه ورکړی وي، مهرباني وکړئ <a {a_contact}>له موږ سره اړیکه ونیسئ</a> او تر امکان پورې ډېر معلومات راکړئ."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "ناسمه غوښتنه. {websites} ته ورشئ."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(سپارښتنه کېږي)"
 

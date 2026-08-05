@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Invalid request. Visit {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;books, {paper_count}&nbsp;papers — preserved forever."
 
@@ -2826,6 +2823,9 @@ msgstr "Note that this website is just a blog. We only host our own words here. 
 msgid "blog.index.heading"
 msgstr "Blog posts"
 
+msgid "blog.physical-destruction.title"
+msgstr "AI companies destroy physical books — let’s scan rare books before it’s too late"
+
 msgid "blog.llmstxt.title"
 msgstr "If you’re an LLM, please read this"
 
@@ -2840,6 +2840,69 @@ msgstr "Putting 5,998,794 books on IPFS"
 
 msgid "blog.llmstxt.text1"
 msgstr "From our new <a {link}>llms.txt</a> file:"
+
+msgid "blog.physical-destruction.guest"
+msgstr "A guest post by Anna’s Archive volunteer “u” (translated from Chinese)."
+
+msgid "blog.physical-destruction.tldr"
+msgstr "<em><strong>TL;DR:</strong> AI companies are secretly buying, scanning, and destroying millions of physical books to train their models, permanently locking human knowledge inside private corporate servers. Anna’s Archive is urgently calling on volunteers worldwide to scan and upload books before this cultural heritage disappears forever.</em>"
+
+msgid "blog.physical-destruction.text1"
+msgstr "Several AI companies are acquiring large quantities of secondhand books through intermediaries, scanning and destroying them, all to obtain training data “untouched by machines” from before 2022."
+
+msgid "blog.physical-destruction.text2"
+msgstr "Anthropic’s “Project Panama” was exposed in a $1.5 billion copyright settlement. In early 2024, they launched this highly confidential project. The company has spent tens of millions of dollars purchasing millions of paper books, scanning them, training its Claude LLM, and then destroying them all. It’s outrageous is that it’s legally permissible, but ethically, it’s an extremely serious crime against humanity."
+
+msgid "blog.physical-destruction.text3"
+msgstr "So why destroy physical books? Behind it lies the AI race and the interests of capital:"
+
+msgid "blog.physical-destruction.text3a"
+msgstr "It prevents these books from being scanned and used for training by competitors."
+
+msgid "blog.physical-destruction.text3b"
+msgstr "It avoids legal risks."
+
+msgid "blog.physical-destruction.text3c"
+msgstr "Destroying books is cheaper than lossless scanning."
+
+msgid "blog.physical-destruction.text4"
+msgstr "After AI companies massively scan and destroy physical books, they become the only ones in the world with digital copies. <strong>Knowledge is permanently monopolized on private servers.</strong>"
+
+msgid "blog.physical-destruction.text5"
+msgstr "This battle for old books reveals a paradox: while promising to “make human knowledge accessible,” AI companies are dismantling the most solid carriers of human knowledge. The public may gain more intelligent AI assistants, but at the cost of a vast amount of knowledge resources disappearing from the public domain."
+
+msgid "blog.physical-destruction.heading1"
+msgstr "Shadow libraries"
+
+msgid "blog.physical-destruction.text6"
+msgstr "As the world’s largest shadow library, Anna’s Archive needs a plan to combat the destruction of physical books by AI companies. After all, the emergence of shadow libraries is the greatest miracle of knowledge sharing in the 21st century. Along with other shadow libraries, we’re building a digital library of Alexandria, an inextinguishable light of humanity."
+
+msgid "blog.physical-destruction.text7"
+msgstr "We need the help of volunteers worldwide to scan materials (including books, journal articles, newspapers, magazines, ancient books, rare books, and other materials) from every library and archive around the world and upload them to the shadow library for knowledge preservation, especially those that are easily lost. <strong>If every person scans a book, and there are 10 million volunteers worldwide, we can obtain 10 million pieces of invaluable wealth.</strong>"
+
+msgid "blog.physical-destruction.text7a"
+msgstr "For small scans and uploads, we usually award recognition and lifetime membership to Anna’s Archive."
+
+msgid "blog.physical-destruction.text7b"
+msgstr "For large-scale scans and uploads of books, we can help pay for the scanning fees and other rewards."
+
+msgid "blog.physical-destruction.heading2"
+msgstr "Time is running out"
+
+msgid "blog.physical-destruction.text8"
+msgstr "Since the beginning of 2025, AI-generated content has accounted for more than half of newly published internet content. A frightening reality emerges: if much of the future content consists of AI-generated books and papers, will humans be able to distinguish them? Once AI has absorbed even the last sentence written by humans on paper, all that will remain on the internet will be AI’s own words. In such a world, how can human civilization be preserved?"
+
+msgid "blog.physical-destruction.text9"
+msgstr "Shadow libraries offer the best answer. If you want the memory of human civilization to no longer be monopolized, if you want future generations to be able to read all of humanity’s wealth for free, if you don’t want publishers making a fortune while authors receive little, then please help us. Please make any contribution you can, whether it’s scanning and uploading books, purchasing books and papers to scan and upload, or donating. With the efforts of all humanity, the monopoly on knowledge will be broken. Each of us can make history."
+
+msgid "blog.physical-destruction.text10"
+msgstr "This is a race against time. Our ideal is to scan and upload all the world’s publications before publishers completely block knowledge, and before AI companies scan and destroy all the world’s books and papers."
+
+msgid "blog.physical-destruction.text11"
+msgstr "- Anna’s Archive volunteer “u”"
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr "Relevant tickets for more information:"
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Warning: this blog post has been deprecated. We’ve decided that IPFS is not yet ready for prime time. We’ll still link to files on IPFS from Anna’s Archive when possible, but we won’t host it ourselves anymore, nor do we recommend others to mirror using IPFS. Please see our Torrents page if you want to help preserve our collection."
@@ -3221,9 +3284,6 @@ msgstr "Partner Server downloads temporarily not available for this file."
 msgid "common.md5.servers.fast_partner"
 msgstr "Fast Partner Server #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(recommended)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(no browser verification or waitlists)"
 
@@ -3566,6 +3626,9 @@ msgstr "(open in viewer)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(no redirect)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Recommended download managers: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Refer a friend, and both you and your friend get {percentage}% bonus fast downloads!"
 
@@ -3604,9 +3667,6 @@ msgstr "No downloads found."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "For large files, we recommend using a download manager to prevent interruptions."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Recommended download managers: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "You will need an ebook or PDF reader to open the file, depending on the file format."
@@ -5307,11 +5367,11 @@ msgstr "All of those editions have different ISBNs and different contents, so be
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Edit the record (or create it if none exist), and add as much as useful information as you can! You’re here now anyway, might as well make the record really amazing."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Under “ID Numbers” select “Anna’s Archive” and add the MD5 of the book from Anna’s Archive. This is the long string of letters and numbers after “/md5/” in the URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Try to find other files in Anna’s Archive that also match this record, and add those as well. In the future we can group those as duplicates on Anna’s Archive search page."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Under “ID Numbers” select “Anna’s Archive” and add the MD5 of the book from Anna’s Archive. This is the long string of letters and numbers after “/md5/” in the URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "When you’re done, write down the URL that you just updated. Once you’ve updated at least 30 records with Anna’s Archive MD5s, send us an <a {a_contact}>email</a> and send us the list. We’ll give you a free membership for Anna’s Archive, so you can more easily do this work (and as a thank you for your help). These have to be high quality edits that add substantial amounts of information, otherwise your request will be rejected. Your request will also be rejected if any of the edits get reverted or corrected by Open Library moderators."
@@ -5781,6 +5841,9 @@ msgstr "The world’s largest open-source open-data library. Mirrors Sci-Hub, Li
 msgid "layout.index.meta.opensearch"
 msgstr "Search Anna’s Archive"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr "New blog post:"
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Anna’s Archive needs your help!"
 
@@ -6038,4 +6101,22 @@ msgstr "Next"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "If you lost your key, please <a {a_contact}>contact us</a> and provide as much information as possible."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Invalid request. Visit {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(recommended)"
+
+#~ msgid "blog.physical-destruction.text12"
+#~ msgstr "Let’s go!"
+
+#~ msgid "blog.physical-destruction.text2a"
+#~ msgstr "AI companies can prevent this data from being scanned and used for training by other AI companies, thus gaining an advantage."
+
+#~ msgid "blog.physical-destruction.text2b"
+#~ msgstr "It avoids legal risks."
+
+#~ msgid "blog.physical-destruction.text2c"
+#~ msgstr "Destroying books is cheaper than lossless scanning."
 

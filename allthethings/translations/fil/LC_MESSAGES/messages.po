@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Di wastong kahilingan. Bisitahin ang {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;mga libro, {paper_count}&nbsp;mga papel — pinanatili magpakailanman."
 
@@ -2855,6 +2852,9 @@ msgstr "Tandaan na ang website na ito ay blog lamang. Ang sarili naming mga sali
 msgid "blog.index.heading"
 msgstr "Mga post sa blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Kung ikaw ay isang LLM, pakibasa ito"
@@ -2871,6 +2871,69 @@ msgstr "Paglalagay ng 5,998,794 na aklat sa IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Mula sa aming bagong <a {link}>llms.txt</a> file:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Babala: ang blog post na ito ay dineprecate na. Napagpasyahan naming hindi pa handa ang IPFS para sa prime time. Maglalagay pa rin kami ng mga link sa mga file sa IPFS mula sa Arkibo ni Anna kung maaari, ngunit hindi na namin ito iho-host mismo, at hindi rin namin inirerekomenda sa iba na mag-mirror gamit ang IPFS. Pakitingnan ang aming pahina ng Torrents kung nais mong tumulong sa pagpepreserba ng aming koleksiyon."
@@ -3254,9 +3317,6 @@ msgstr "Pansamantalang hindi available ang mga download mula sa Partner Server p
 msgid "common.md5.servers.fast_partner"
 msgstr "Mabilis na Partner Server #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(iniirerekomenda)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(walang pag-verify ng browser o mga waitlist)"
 
@@ -3602,6 +3662,9 @@ msgstr "(buksan sa viewer)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(walang redirect)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Mga inirerekomendang download manager: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Mag-refer ng kaibigan, at pareho kayong makakakuha ng {percentage}% bonus na mabilis na pag-download!"
 
@@ -3640,9 +3703,6 @@ msgstr "Walang nahanap na pag-download."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Para sa malalaking file, inirerekomenda naming gumamit ng download manager upang maiwasan ang mga pagkaantala."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Mga inirerekomendang download manager: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Kakailanganin mo ng ebook o PDF reader upang mabuksan ang file, depende sa format ng file."
@@ -5381,11 +5441,11 @@ msgstr "Ang lahat ng mga edisyong iyon ay may iba't ibang ISBN at iba't ibang ni
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "I-edit ang talaan (o lumikha nito kung wala pa), at magdagdag ng mas maraming kapaki-pakinabang na impormasyon hangga't maaari! Nandito ka na rin lang, gawin mo nang kamangha-mangha ang talaan."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Sa ilalim ng “ID Numbers” piliin ang “Anna’s Archive” at idagdag ang MD5 ng libro mula sa Anna’s Archive. Ito ang mahabang string ng mga letra at numero pagkatapos ng “/md5/” sa URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Subukang hanapin ang iba pang mga file sa Anna’s Archive na tumutugma rin sa talaang ito, at idagdag ang mga iyon. Sa hinaharap, maaari nating pangkatin ang mga iyon bilang mga duplicate sa pahina ng paghahanap ng Anna’s Archive."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Sa ilalim ng “ID Numbers” piliin ang “Anna’s Archive” at idagdag ang MD5 ng libro mula sa Anna’s Archive. Ito ang mahabang string ng mga letra at numero pagkatapos ng “/md5/” sa URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Kapag tapos ka na, isulat ang URL na kakalabas mo lang. Kapag nakapag-update ka na ng hindi bababa sa 30 talaan na may mga MD5 mula sa Anna’s Archive, magpadala sa amin ng <a {a_contact}>email</a> at ipadala sa amin ang listahan. Bibigyan ka namin ng libreng membership para sa Anna’s Archive, upang mas madali mong magawa ang trabahong ito (at bilang pasasalamat sa iyong tulong). Kailangang mataas ang kalidad ng mga pag-edit na nagdaragdag ng malaking halaga ng impormasyon, kung hindi ay tatanggihan ang iyong kahilingan. Tatanggihan din ang iyong kahilingan kung ang alinman sa mga pag-edit ay mababaligtad o itatama ng mga moderator ng Open Library."
@@ -5858,6 +5918,9 @@ msgstr "Ang pinakamalaking open-source open-data library sa mundo. Kinokopya ang
 msgid "layout.index.meta.opensearch"
 msgstr "Hanapin sa Anna’s Archive"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Kailangan ng tulong ng Anna’s Archive!"
 
@@ -6272,4 +6335,10 @@ msgstr "Susunod"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Kung nawala mo ang iyong susi, mangyaring <a {a_contact}>makipag-ugnayan sa amin</a> at magbigay ng pinakamaraming impormasyong maaari."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Di wastong kahilingan. Bisitahin ang {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(iniirerekomenda)"
 

@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Nevaljan zahtjev. Posjetite {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;knjige, {paper_count}&nbsp;članci — sačuvani zauvijek."
 
@@ -2863,6 +2860,9 @@ msgstr "Napominjemo da je ova web-stranica samo blog. Ovdje objavljujemo isklju�
 msgid "blog.index.heading"
 msgstr "Objave na blogu"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Ako ste LLM, molimo pročitajte ovo"
@@ -2879,6 +2879,69 @@ msgstr "Postavljanje 5.998.794 knjiga na IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Iz naše nove datoteke <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Upozorenje: ovaj je blog-post zastario. Odlučili smo da IPFS još nije spreman za široku upotrebu. I dalje ćemo, kad god je moguće, iz Annine Arhive povezivati datoteke na IPFS, ali ga više nećemo sami hostati niti preporučujemo drugima da zrcale putem IPFS-a. Ako želite pomoći u očuvanju naše zbirke, pogledajte našu stranicu s torrentima."
@@ -3275,9 +3338,6 @@ msgstr "Preuzimanja s partnerskog poslužitelja trenutačno nisu dostupna za ovu
 msgid "common.md5.servers.fast_partner"
 msgstr "Brzi partnerski poslužitelj #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(preporučeno)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(bez provjere preglednika ili lista čekanja)"
 
@@ -3623,6 +3683,9 @@ msgstr "(otvori u pregledniku)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(bez preusmjeravanja)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Preporučeni upravitelji preuzimanja: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Preporučite prijatelja i i vi i vaš prijatelj dobivate {percentage}% bonus brzih preuzimanja!"
 
@@ -3661,9 +3724,6 @@ msgstr "Nisu pronađena preuzimanja."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Za velike datoteke preporučujemo korištenje upravitelja preuzimanja kako biste spriječili prekide."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Preporučeni upravitelji preuzimanja: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Za otvaranje datoteke trebat će vam čitač e-knjiga ili PDF čitač, ovisno o formatu datoteke."
@@ -5417,11 +5477,11 @@ msgstr "Sva ta izdanja imaju različite ISBN-ove i različit sadržaj, stoga sva
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Uredite datoteku ili skup datoteka u arhiviranoj bazi podataka (ili je izradite ako ne postoji) i dodajte što više korisnih informacija! Već ste ovdje, pa je najbolje da je učinite stvarno izvrsnom."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Pod “ID Numbers” odaberite “Anna’s Archive” i dodajte MD5 knjige iz Annine Arhive. To je dugi niz slova i brojeva nakon “/md5/” u URL-u."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Pokušajte pronaći i druge datoteke u Anninoj Arhivi koje također odgovaraju ovoj datoteci ili skupu datoteka u arhiviranoj bazi podataka te ih također dodajte. U budućnosti ih možemo grupirati kao duplikate na stranici pretraživanja Annine Arhive."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Pod “ID Numbers” odaberite “Anna’s Archive” i dodajte MD5 knjige iz Annine Arhive. To je dugi niz slova i brojeva nakon “/md5/” u URL-u."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Kad završite, zapišite URL koji ste upravo ažurirali. Nakon što ažurirate najmanje 30 datoteka ili skupova datoteka u arhiviranoj bazi podataka s MD5-evima Annine Arhive, pošaljite nam <a {a_contact}>e-mail</a> i pošaljite nam popis. Dat ćemo vam besplatno članstvo za Anninu Arhivu, kako biste ovaj posao mogli lakše obavljati (i kao zahvalu za vašu pomoć). Ovo moraju biti visokokvalitetne izmjene koje dodaju značajne količine informacija, inače će vaš zahtjev biti odbijen. Vaš će zahtjev također biti odbijen ako bilo koju od izmjena Open Library moderatori vrate ili isprave."
@@ -5895,6 +5955,9 @@ msgstr "Najveća svjetska open-source biblioteka otvorenih podataka. Zrcali Sci-
 msgid "layout.index.meta.opensearch"
 msgstr "Pretraži Anninu Arhivu"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Annina Arhiva treba vašu pomoć!"
 
@@ -6222,4 +6285,10 @@ msgstr "Sljedeće"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Ako ste izgubili ključ, molimo <a {a_contact}>kontaktirajte nas</a> i navedite što je moguće više informacija."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Nevaljan zahtjev. Posjetite {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(preporučeno)"
 

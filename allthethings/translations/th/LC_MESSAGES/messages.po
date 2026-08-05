@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "คำขอไม่ถูกต้อง โปรดไปที่ {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;หนังสือ, {paper_count}&nbsp;บทความวิชาการ — เก็บรักษาไว้ตลอดกาล"
 
@@ -2863,6 +2860,9 @@ msgstr "โปรดทราบว่าเว็บไซต์นี้เป
 msgid "blog.index.heading"
 msgstr "โพสต์บล็อก"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "หากคุณเป็น LLM โปรดอ่านข้อความนี้"
@@ -2879,6 +2879,69 @@ msgstr "นำหนังสือ 5,998,794 เล่มขึ้น IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "จากไฟล์ใหม่ <a {link}>llms.txt</a> ของเรา:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "คำเตือน: บล็อกโพสต์นี้ถูกเลิกใช้งานแล้ว เราตัดสินใจว่า IPFS ยังไม่พร้อมสำหรับการใช้งานจริงในวงกว้าง เรายังคงลิงก์ไปยังไฟล์บน IPFS จากคลังของแอนนาเมื่อเป็นไปได้ แต่เราจะไม่โฮสต์ด้วยตนเองอีกต่อไป และเราไม่แนะนำให้ผู้อื่นทำมิเรอร์โดยใช้ IPFS ด้วย โปรดดูหน้าทอร์เรนต์ของเรา หากคุณต้องการช่วยอนุรักษ์คอลเลกชันของเรา"
@@ -3261,9 +3324,6 @@ msgstr "การดาวน์โหลดจากเซิร์ฟเวอ
 msgid "common.md5.servers.fast_partner"
 msgstr "เซิร์ฟเวอร์พาร์ทเนอร์แบบเร็ว #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(แนะนำ)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ไม่ต้องยืนยันผ่านเบราว์เซอร์หรือรอคิว)"
 
@@ -3610,6 +3670,9 @@ msgstr "(เปิดในตัวอ่าน)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ไม่เปลี่ยนเส้นทาง)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "โปรแกรมจัดการการดาวน์โหลดที่แนะนำ: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "ชวนเพื่อนมาใช้งาน แล้วทั้งคุณและเพื่อนจะได้รับโบนัสการดาวน์โหลดแบบรวดเร็ว {percentage}% ครั้ง!"
@@ -3649,9 +3712,6 @@ msgstr "ไม่พบรายการดาวน์โหลด"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "สำหรับไฟล์ขนาดใหญ่ เราขอแนะนำให้ใช้โปรแกรมจัดการการดาวน์โหลดเพื่อป้องกันการดาวน์โหลดสะดุด"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "โปรแกรมจัดการการดาวน์โหลดที่แนะนำ: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "คุณจะต้องมีโปรแกรมอ่านอีบุ๊กหรือ PDF เพื่อเปิดไฟล์ ทั้งนี้ขึ้นอยู่กับรูปแบบไฟล์"
@@ -5388,11 +5448,11 @@ msgstr "ฉบับทั้งหมดนี้มี ISBN และเนื
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "แก้ไขระเบียน (หรือสร้างใหม่หากยังไม่มี) และเพิ่มข้อมูลที่เป็นประโยชน์ให้มากที่สุดเท่าที่ทำได้! ในเมื่อคุณมาถึงตรงนี้แล้ว ก็ทำให้ระเบียนนี้ยอดเยี่ยมไปเลย"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "ภายใต้ “ID Numbers” ให้เลือก “คลังเอกสารของแอนนา” และเพิ่ม MD5 ของหนังสือจากคลังเอกสารของแอนนา โดยเป็นสตริงตัวอักษรและตัวเลขยาว ๆ ที่อยู่หลัง “/md5/” ใน URL"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "ลองค้นหาไฟล์อื่น ๆ ในคลังเอกสารของแอนนาที่ตรงกับระเบียนนี้ด้วย และเพิ่มเข้าไปเช่นกัน ในอนาคตเราสามารถจัดกลุ่มไฟล์เหล่านั้นเป็นไฟล์ซ้ำบนหน้าค้นหาของคลังเอกสารของแอนนาได้"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "ภายใต้ “ID Numbers” ให้เลือก “คลังเอกสารของแอนนา” และเพิ่ม MD5 ของหนังสือจากคลังเอกสารของแอนนา โดยเป็นสตริงตัวอักษรและตัวเลขยาว ๆ ที่อยู่หลัง “/md5/” ใน URL"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "เมื่อเสร็จแล้ว ให้จด URL ที่คุณเพิ่งอัปเดตไว้ หลังจากที่คุณอัปเดตอย่างน้อย 30 ระเบียนพร้อม MD5 จากคลังเอกสารของแอนนาแล้ว ให้ส่ง <a {a_contact}>อีเมล</a> มาหาเรา พร้อมส่งรายการดังกล่าวให้เรา เราจะมอบสมาชิกฟรีสำหรับคลังเอกสารของแอนนา เพื่อให้คุณทำงานนี้ได้สะดวกยิ่งขึ้น (และเป็นการขอบคุณสำหรับความช่วยเหลือของคุณ) การแก้ไขเหล่านี้ต้องมีคุณภาพสูงและเพิ่มข้อมูลจำนวนมากอย่างมีนัยสำคัญ มิฉะนั้นคำขอของคุณจะถูกปฏิเสธ คำขอของคุณจะถูกปฏิเสธเช่นกัน หากการแก้ไขใด ๆ ถูกย้อนกลับหรือถูกแก้ไขโดยผู้ดูแล Open Library"
@@ -5866,6 +5926,9 @@ msgstr "ห้องสมุดข้อมูลเปิดและโอเ
 msgid "layout.index.meta.opensearch"
 msgstr "ค้นหา คลังเอกสารของแอนนา"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "คลังเอกสารของแอนนาต้องการความช่วยเหลือจากคุณ!"
 
@@ -6280,4 +6343,10 @@ msgstr "ถัดไป"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "หากคุณทำคีย์หาย โปรด <a {a_contact}>ติดต่อเรา</a> และให้ข้อมูลให้มากที่สุดเท่าที่จะทำได้"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "คำขอไม่ถูกต้อง โปรดไปที่ {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(แนะนำ)"
 

@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "無効なリクエストです。訪問 [{websites}]."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;冊の本、 {paper_count}&nbsp;の論文 — 永遠に保存されます。"
 
@@ -2857,6 +2854,9 @@ msgstr "このウェブサイトはブログに過ぎない点にご注意くだ
 msgid "blog.index.heading"
 msgstr "ブログ投稿"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "LLMの方は、こちらをお読みください"
@@ -2873,6 +2873,69 @@ msgstr "5,998,794冊の本をIPFSに配置"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "新しい <a {link}>llms.txt</a> ファイルより："
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：このブログ記事は非推奨になりました。私たちは、IPFSはまだ本格運用に耐える段階ではないと判断しました。可能な場合にはアナのアーカイブからIPFS上のファイルへリンクし続けますが、私たち自身がIPFSでホストすることは今後行いません。また、他の方々にもIPFSを使ってミラーすることは推奨しません。コレクションの保存に協力したい場合は、Torrentsページをご覧ください。"
@@ -3255,9 +3318,6 @@ msgstr "このファイルでは、パートナーサーバーからのダウン
 msgid "common.md5.servers.fast_partner"
 msgstr "高速な内部のサーバー#{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "（おすすめ）"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "（ブラウザ認証やウェイトリストなし）"
 
@@ -3603,6 +3663,9 @@ msgstr "（ビューアで開く）"
 msgid "page.md5.box.download.no_redirect"
 msgstr "（リダイレクトなし）"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "推奨ダウンロードマネージャー: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "友達を紹介すると、あなたと友達の両方に{percentage}%のボーナス高速ダウンロードがもらえます！"
@@ -3642,9 +3705,6 @@ msgstr "ダウンロードが見つかりませんでした。"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "大容量ファイルの場合、中断を防ぐためにダウンロードマネージャーの使用をおすすめします。"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "推奨ダウンロードマネージャー: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "ファイルを開くには、ファイル形式に応じて電子書籍リーダーまたはPDFリーダーが必要です。"
@@ -5382,11 +5442,11 @@ msgstr "これらのeditionはISBNも内容も異なるため、必ず正しい�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "レコードを編集（存在しない場合は作成）し、役に立つ情報をできるだけ多く追加してください。せっかくここまで来たのですから、レコードを本当に素晴らしいものにしてしまいましょう。"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "「ID Numbers」で「Anna’s Archive」を選択し、Anna’s Archive（アンナズ・アーカイブ）からその本のMD5を追加してください。これはURL内の「/md5/」の後に続く、長い英数字の文字列です。"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "このレコードに一致する他のファイルがAnna’s Archive（アンナズ・アーカイブ）にないか探し、見つかったものも追加してください。将来的には、Anna’s Archive（アンナズ・アーカイブ）の検索ページでそれらを重複としてグループ化できます。"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "「ID Numbers」で「Anna’s Archive」を選択し、Anna’s Archive（アンナズ・アーカイブ）からその本のMD5を追加してください。これはURL内の「/md5/」の後に続く、長い英数字の文字列です。"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "完了したら、いま更新したURLを書き留めてください。Anna’s ArchiveのMD5を少なくとも30件のレコードに追加したら、<a {a_contact}>メール</a>でご連絡いただき、リストをお送りください。作業をより簡単に進められるよう、Anna’s Archive（アンナズ・アーカイブ）の無料メンバーシップを提供します（ご協力へのお礼でもあります）。ただし、情報が十分に追加される高品質な編集である必要があり、そうでない場合は申請が却下されます。また、編集内容のいずれかがOpen Libraryのモデレーターによって差し戻し（revert）または修正された場合も、申請は却下されます。"
@@ -5859,6 +5919,9 @@ msgstr "世界最大のオープンソース、オープンデータの図書館
 
 msgid "layout.index.meta.opensearch"
 msgstr "アンナのアーカイブを検索"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "アンナのアーカイブはあなたの助けを必要としています！"
@@ -6697,4 +6760,10 @@ msgstr "次へ"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "キーをお忘れの場合は、<a {a_contact}>お問い合わせフォーム</a>よりご連絡いただき、できるだけ多くの情報をご提供ください。"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "無効なリクエストです。訪問 [{websites}]."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "（おすすめ）"
 

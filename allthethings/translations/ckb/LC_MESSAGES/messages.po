@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "داواکاری هەڵە. تکایە سەردانی ئەم وێبسایتە {websites} بکە."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;کتێبەکانمان، {paper_count}&nbsp;پەرتووک — بۆ هەمیشە پارێزراوە."
 
@@ -3560,6 +3557,9 @@ msgstr "تێبینی بکە کە ئەم ماڵپەڕە تەنها بلاگێکە
 msgid "blog.index.heading"
 msgstr "پەیامە بلاگەکان"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "ئەگەر تۆ LLM ـیت، تکایە ئەمە بخوێنەوە"
@@ -3579,6 +3579,69 @@ msgstr "دانانی 5,998,794 کتێب لە IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "لە پەڕگەی نوێی <a {link}>llms.txt</a> ـمان:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 #, fuzzy
 msgid "blog.books-on-ipfs.deprecated"
@@ -4082,10 +4145,6 @@ msgid "common.md5.servers.fast_partner"
 msgstr "بەڕێوەبەری خێرا هاوپەیمان #{number}"
 
 #, fuzzy
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(پێشنیارکراو)"
-
-#, fuzzy
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(بێ پشتڕاستکردنەوەی وێبگەڕ یان لیستی چاوەڕوان)"
 
@@ -4542,6 +4601,10 @@ msgid "page.md5.box.download.no_redirect"
 msgstr "(بە بەرزکردنەوە)"
 
 #, fuzzy
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "بەڕێوەبەرانی داگرتنی پێشنیارکراو: {links}"
+
+#, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "هاوڕێکت بانگ بکە، و هەردووکتان {percentage}% بۆنوس داگرتنی خێرا بەدەست دەهێنن!"
 
@@ -4592,10 +4655,6 @@ msgstr "هیچ داگرتنێک نەدۆزرایەوە."
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
 msgstr "بۆ فایلە گەورەکان، پێشنیار دەکەین بەکارهێنانی بەڕێوەبەرێکی داگرتن بۆ ڕاگرتنی قەدەغەکردنەکان."
-
-#, fuzzy
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "بەڕێوەبەرانی داگرتنی پێشنیارکراو: {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.readers"
@@ -6859,12 +6918,12 @@ msgid "page.metadata.openlib.howto.item.3"
 msgstr "تۆمارەکە دەستکاری بکە (یان دروست بکە ئەگەر هیچ تۆمارێك نییە)، و زانیارییەکی زۆر و بەسوود زیاد بکە! ئێستا لێرایت، باشە تۆمارەکە بەرزەوەری بکە."
 
 #, fuzzy
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "لەژێر \"ژمارەی ناساندن\" \"ئەرشیفی ئانا\" هەڵبژێرە و MD5ی کتێبەکە لە ئەرشیفی ئانا زیاد بکە. ئەمە ئەو زنجیرەی درێژەی پیت و ژمارەکانە کە دوای \"/md5/\" لە URLەکەدا دێت."
-
-#, fuzzy
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "هەوڵ بدە فایلەکانی تر لە ئەرشیفی ئانا بدۆزیەوە کە هەمان تۆمار پەیوەندیدار دەبێت، و ئەوانیش زیاد بکە. لە داهاتوودا دەتوانین ئەوان گروپ بکەین وەک دووبارە لە پەڕەی گەڕانی ئەرشیفی ئانا."
+
+#, fuzzy
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "لەژێر \"ژمارەی ناساندن\" \"ئەرشیفی ئانا\" هەڵبژێرە و MD5ی کتێبەکە لە ئەرشیفی ئانا زیاد بکە. ئەمە ئەو زنجیرەی درێژەی پیت و ژمارەکانە کە دوای \"/md5/\" لە URLەکەدا دێت."
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.5"
@@ -7490,6 +7549,9 @@ msgstr "گەورەترین پەنجەی فەرمیی داتای کراوەی ف�
 msgid "layout.index.meta.opensearch"
 msgstr "گەڕان لە ئەرشیڤی ئەنە"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 #, fuzzy
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "ئەرشیڤی ئەنە پێویستی بە یارمەتییەکەت هەیە!"
@@ -7942,4 +8004,10 @@ msgstr "دواتر"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "ئەگەر توشەکەت لەدەستدا، تکایە <a {a_contact}>پەیوەندیمان پێوە بکە</a> و زانیاری زۆرترین پێشکەش بکە."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "داواکاری هەڵە. تکایە سەردانی ئەم وێبسایتە {websites} بکە."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(پێشنیارکراو)"
 

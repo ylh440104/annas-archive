@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Cerere invalidă. Vizitează {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;cărți, {paper_count}&nbsp;articole științifice — conservate pentru totdeauna."
 
@@ -2857,6 +2854,9 @@ msgstr "Rețineți că acest site este doar un blog. Găzduim aici doar propriil
 msgid "blog.index.heading"
 msgstr "Postări pe blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Dacă sunteți un LLM, vă rugăm să citiți acest lucru"
@@ -2873,6 +2873,69 @@ msgstr "Punerea a 5.998.794 de cărți pe IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Din noul nostru fișier <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Avertisment: această postare de blog a fost depreciată. Am decis că IPFS nu este încă pregătit pentru utilizare la scară largă. Vom continua să facem legături către fișiere pe IPFS din Arhiva Annei atunci când este posibil, dar nu îl vom mai găzdui noi înșine și nici nu recomandăm altora să facă oglindă folosind IPFS. Vă rugăm să vedeți pagina noastră de Torrente dacă doriți să ajutați la păstrarea colecției noastre."
@@ -3255,9 +3318,6 @@ msgstr "Descărcările de pe Serverul Partener nu sunt disponibile temporar pent
 msgid "common.md5.servers.fast_partner"
 msgstr "Server partener rapid #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(recomandat)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(fără verificare în browser sau liste de așteptare)"
 
@@ -3603,6 +3663,9 @@ msgstr "(deschideți în vizualizator)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(fără redirecționare)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Manageri de descărcări recomandați: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Recomandă un prieten, iar atât tu, cât și prietenul tău primiți {percentage}% descărcări rapide bonus!"
@@ -3642,9 +3705,6 @@ msgstr "Nu s-au găsit descărcări."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Pentru fișiere mari, recomandăm utilizarea unui manager de descărcări pentru a preveni întreruperile."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Manageri de descărcări recomandați: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Veți avea nevoie de un cititor de ebook-uri sau de PDF pentru a deschide fișierul, în funcție de formatul acestuia."
@@ -5385,11 +5445,11 @@ msgstr "Toate aceste ediții au ISBN-uri diferite și conținut diferit, așa c�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Editați înregistrarea (sau creați-o dacă nu există niciuna) și adăugați cât mai multe informații utile posibil! Oricum sunteți deja aici, așa că merită să faceți înregistrarea cu adevărat extraordinară."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "La „ID Numbers”, selectați „Arhiva Annei” și adăugați MD5-ul cărții din Arhiva Annei. Acesta este șirul lung de litere și cifre după „/md5/” în URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Încercați să găsiți și alte fișiere în Arhiva Annei care se potrivesc cu această înregistrare și adăugați-le și pe acelea. Pe viitor le putem grupa ca duplicate în pagina de căutare din Arhiva Annei."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "La „ID Numbers”, selectați „Arhiva Annei” și adăugați MD5-ul cărții din Arhiva Annei. Acesta este șirul lung de litere și cifre după „/md5/” în URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Când ați terminat, notați URL-ul pe care tocmai l-ați actualizat. După ce ați actualizat cel puțin 30 de înregistrări cu MD5-uri din Arhiva Annei, trimiteți-ne un <a {a_contact}>email</a> și expediați-ne lista. Vă vom oferi un abonament gratuit la Arhiva Annei, ca să puteți face această muncă mai ușor (și ca mulțumire pentru ajutor). Acestea trebuie să fie editări de înaltă calitate, care adaugă cantități substanțiale de informații; altfel, cererea dvs. va fi respinsă. Cererea dvs. va fi respinsă și dacă oricare dintre editări este anulată sau corectată de moderatorii Open Library."
@@ -5862,6 +5922,9 @@ msgstr "Cea mai mare bibliotecă open-source și open-data din lume. Oglindește
 
 msgid "layout.index.meta.opensearch"
 msgstr "Căutați în Arhiva Annei"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Arhiva Annei are nevoie de ajutorul dumneavoastră!"
@@ -6696,4 +6759,10 @@ msgstr "Următorul"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Dacă v-ați pierdut cheia, vă rugăm să <a {a_contact}>ne contactați</a> și să furnizați cât mai multe informații posibil."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Cerere invalidă. Vizitează {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(recomandat)"
 

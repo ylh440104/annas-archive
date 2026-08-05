@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "בקשה לא תקינה. בקרו ב־{websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;ספרים, {paper_count}&nbsp;ניירות— נשמר לנצח."
 
@@ -2872,6 +2869,9 @@ msgstr "שימו לב שהאתר הזה הוא בלוג בלבד. אנחנו מ�
 msgid "blog.index.heading"
 msgstr "פוסטים בבלוג"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "אם אתם LLM, אנא קראו את זה"
@@ -2888,6 +2888,69 @@ msgstr "העלאת 5,998,794 ספרים ל־IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "מתוך קובץ <a {link}>llms.txt</a> החדש שלנו:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "אזהרה: פוסט הבלוג הזה הוצא משימוש. החלטנו ש־IPFS עדיין לא מוכן לשימוש נרחב. עדיין נקשר לקבצים ב־IPFS מארכיון של אנה כשאפשר, אך לא נאחסן זאת בעצמנו יותר, וגם איננו ממליצים לאחרים לשקף באמצעות IPFS. אנא ראו את עמוד הטורנטים שלנו אם אתם רוצים לעזור לשמר את האוסף שלנו."
@@ -3271,9 +3334,6 @@ msgstr "הורדות משרת שותף אינן זמינות זמנית עבור
 msgid "common.md5.servers.fast_partner"
 msgstr "שרת חברים מהיר #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(מומלץ)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ללא אימות דפדפן או רשימות המתנה)"
 
@@ -3619,6 +3679,9 @@ msgstr "(פתחו במציג)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(ללא הפניה)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "מנהלי הורדות מומלצים: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "הפנו חבר, וגם אתם וגם החבר שלכם תקבלו {percentage}% הורדות מהירות בונוס!"
@@ -3658,9 +3721,6 @@ msgstr "לא נמצאו הורדות."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "לקבצים גדולים, אנו ממליצים להשתמש במנהל הורדות כדי למנוע הפרעות."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "מנהלי הורדות מומלצים: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "תזדקקו לקורא ספרים אלקטרוניים או לקורא PDF כדי לפתוח את הקובץ, בהתאם לפורמט הקובץ."
@@ -5400,11 +5460,11 @@ msgstr "לכל המהדורות הללו יש ISBN שונים ותכנים שו�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "ערכו את הרשומה (או צרו אותה אם אינה קיימת), והוסיפו כמה שיותר מידע שימושי! אתם כבר כאן, אז כדאי להפוך את הרשומה לממש מדהימה."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "תחת „מספרי מזהה” בחרו „ארכיון אנה” והוסיפו את ה‑MD5 של הספר מתוך ארכיון אנה. זהו המחרוזת הארוכה של אותיות ומספרים שמופיעה אחרי „/md5/” ב‑URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "נסו למצוא קבצים נוספים בארכיון אנה שתואמים גם הם לרשומה הזו, והוסיפו גם אותם. בעתיד נוכל לקבץ אותם ככפילויות בדף החיפוש של ארכיון אנה."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "תחת „מספרי מזהה” בחרו „ארכיון אנה” והוסיפו את ה‑MD5 של הספר מתוך ארכיון אנה. זהו המחרוזת הארוכה של אותיות ומספרים שמופיעה אחרי „/md5/” ב‑URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "כשתסיימו, רשמו לעצמכם את ה‑URL שזה עתה עדכנתם. לאחר שתעדכנו לפחות 30 רשומות עם MD5 של ארכיון אנה, שלחו לנו <a {a_contact}>אימייל</a> ושלחו לנו את הרשימה. ניתן לכם חברות חינם בארכיון אנה, כדי שתוכלו לבצע את העבודה הזו בקלות רבה יותר (וגם כתודה על העזרה שלכם). אלה חייבות להיות עריכות באיכות גבוהה שמוסיפות כמות משמעותית של מידע, אחרת הבקשה שלכם תידחה. הבקשה שלכם תידחה גם אם אחת מהעריכות תבוטל או תתוקן על ידי המודרטורים של Open Library."
@@ -5879,6 +5939,9 @@ msgstr "ספריית ה־open-source וה־open-data הגדולה בעולם. מ
 
 msgid "layout.index.meta.opensearch"
 msgstr "חיפוש בארכיון של אנה"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "ארכיון אנה זקוק לעזרתכם!"
@@ -6486,4 +6549,10 @@ msgstr "הבא"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "אם איבדתם את המפתח שלכם, אנא <a {a_contact}>צרו קשר</a> וספקו כמה שיותר מידע."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "בקשה לא תקינה. בקרו ב־{websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(מומלץ)"
 

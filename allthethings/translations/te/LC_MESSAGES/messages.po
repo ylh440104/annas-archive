@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "చెల్లని అభ్యర్థన. సందర్శించండి {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;పుస్తకాలు, {paper_count}&nbsp;పేపర్లు — శాశ్వతంగా సంరక్షించబడ్డాయి."
 
@@ -3758,6 +3755,9 @@ msgstr "ఈ వెబ్‌సైట్ కేవలం ఒక బ్లాగ�
 msgid "blog.index.heading"
 msgstr "బ్లాగ్ పోస్టులు"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "మీరు LLM అయితే, దయచేసి ఇది చదవండి"
@@ -3777,6 +3777,69 @@ msgstr "5,998,794 పుస్తకాలను IPFS పై ఉంచడం"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "మా కొత్త <a {link}>llms.txt</a> ఫైల్ నుండి:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 #, fuzzy
 msgid "blog.books-on-ipfs.deprecated"
@@ -4280,10 +4343,6 @@ msgid "common.md5.servers.fast_partner"
 msgstr "ఫాస్ట్ పార్ట్నర్ సర్వర్ #{number}"
 
 #, fuzzy
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(సిఫార్సు చేయబడింది)"
-
-#, fuzzy
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(బ్రౌజర్ ధృవీకరణ లేదా వేచివుండే జాబితాలు లేవు)"
 
@@ -4740,6 +4799,10 @@ msgid "page.md5.box.download.no_redirect"
 msgstr "(పునర్నిర్దేశం లేదు)"
 
 #, fuzzy
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "సిఫార్సు చేసిన డౌన్‌లోడ్ మేనేజర్లు: {links}"
+
+#, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "మిత్రుని సూచించండి, మీరు మరియు మీ మిత్రుడు {percentage}% బోనస్ ఫాస్ట్ డౌన్‌లోడ్స్ పొందండి!"
 
@@ -4790,10 +4853,6 @@ msgstr "డౌన్‌లోడ్స్ కనుగొనబడలేదు."
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
 msgstr "పెద్ద ఫైళ్ల కోసం, అంతరాయాలు లేకుండా డౌన్‌లోడ్ మేనేజర్‌ను ఉపయోగించమని సిఫార్సు చేస్తున్నాము."
-
-#, fuzzy
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "సిఫార్సు చేసిన డౌన్‌లోడ్ మేనేజర్లు: {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.readers"
@@ -7058,12 +7117,12 @@ msgid "page.metadata.openlib.howto.item.3"
 msgstr "రికార్డును సవరించండి (లేదా ఏదైనా లేకపోతే సృష్టించండి), మరియు ఎంతగానో ఉపయోగకరమైన సమాచారాన్ని జోడించండి! మీరు ఇక్కడ ఉన్నారు కాబట్టి, రికార్డును నిజంగా అద్భుతంగా చేయండి."
 
 #, fuzzy
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "“ID Numbers” కింద “Anna’s Archive”ని ఎంచుకుని, Anna’s Archive నుండి పుస్తకానికి సంబంధించిన MD5ని జోడించండి. ఇది URLలో “/md5/” తర్వాత ఉండే అక్షరాలు మరియు సంఖ్యల పొడవైన స్ట్రింగ్."
-
-#, fuzzy
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Anna’s Archiveలో ఈ రికార్డుకు సరిపోలే ఇతర ఫైళ్లను కనుగొనడానికి ప్రయత్నించండి, మరియు వాటిని కూడా జోడించండి. భవిష్యత్తులో, Anna’s Archive శోధన పేజీలో వాటిని డూప్లికేట్లుగా సమూహం చేయవచ్చు."
+
+#, fuzzy
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "“ID Numbers” కింద “Anna’s Archive”ని ఎంచుకుని, Anna’s Archive నుండి పుస్తకానికి సంబంధించిన MD5ని జోడించండి. ఇది URLలో “/md5/” తర్వాత ఉండే అక్షరాలు మరియు సంఖ్యల పొడవైన స్ట్రింగ్."
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.5"
@@ -7689,6 +7748,9 @@ msgstr "ప్రపంచంలోనే అతిపెద్ద ఓపెన�
 msgid "layout.index.meta.opensearch"
 msgstr "అన్నా యొక్క ఆర్కైవ్‌ను శోధించండి"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 #, fuzzy
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "అన్నా యొక్క ఆర్కైవ్ మీ సహాయాన్ని కోరుకుంటోంది!"
@@ -8142,4 +8204,10 @@ msgstr "తదుపరి"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "మీ కీ కోల్పోయినట్లయితే, దయచేసి <a {a_contact}>మమ్మల్ని సంప్రదించండి</a> మరియు సాధ్యమైనంత సమాచారం ఇవ్వండి."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "చెల్లని అభ్యర్థన. సందర్శించండి {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(సిఫార్సు చేయబడింది)"
 

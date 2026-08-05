@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "請求無效。請到訪 {websites}。"
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;本書、{paper_count}&nbsp;篇論文——永久保存。"
 
@@ -2860,6 +2857,9 @@ msgstr "請留意：呢個網站只係一個網誌。我哋淨係喺呢度發佈
 msgid "blog.index.heading"
 msgstr "網誌文章"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "如果你係 LLM，請閱讀呢段內容"
@@ -2876,6 +2876,69 @@ msgstr "將 5,998,794 本書放上 IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "摘自我哋最新嘅 <a {link}>llms.txt</a> 檔案："
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：呢篇博客文章已被棄用。我哋決定 IPFS 仍未適合正式大規模使用。我哋仍然會盡可能由安娜嘅檔案連結到 IPFS 上嘅檔案，但我哋唔會再自行託管，亦唔建議其他人用 IPFS 做鏡像。如果你想幫手保存我哋嘅館藏，請參閱我哋嘅 Torrents 頁面。"
@@ -3263,10 +3326,6 @@ msgstr "呢個檔案嘅合作夥伴伺服器下載暫時未能使用。"
 msgid "common.md5.servers.fast_partner"
 msgstr "快速合作夥伴伺服器 #{number}"
 
-#, fuzzy
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "（推薦）"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "（毋使瀏覽器驗證或排隊等候名單）"
 
@@ -3612,6 +3671,9 @@ msgstr "（喺檢視器開啟）"
 msgid "page.md5.box.download.no_redirect"
 msgstr "（唔重新導向）"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "建議下載管理器：{links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "推薦朋友，您同您朋友都可以獲得 {percentage}% 額外快速下載！"
@@ -3651,9 +3713,6 @@ msgstr "搵唔到任何下載。"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "如檔案較大，我哋建議使用下載管理器，避免下載中斷。"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "建議下載管理器：{links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "視乎檔案格式，你需要使用電子書或 PDF 閱讀器先可以開啟檔案。"
@@ -5398,11 +5457,11 @@ msgstr "以上每個版次都有唔同嘅 ISBN，同埋內容亦可能唔同，�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "編輯該記錄（如果冇就建立一個），然後加入你覺得有用嘅資訊，越多越好！既然你都嚟到，不如順手令個記錄做到超正。"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "喺「ID Numbers」下面揀選「安娜檔案庫」，然後加入呢本書喺安娜檔案庫嘅 MD5。呢個就係 URL 入面「/md5/」之後嗰段好長嘅字母同數字串。"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "盡量搵吓安娜檔案庫入面其他同呢條記錄相符嘅檔案，亦都一併加入。將來我哋可以喺安娜檔案庫搜尋頁面將佢哋歸類做重複項。"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "喺「ID Numbers」下面揀選「安娜檔案庫」，然後加入呢本書喺安娜檔案庫嘅 MD5。呢個就係 URL 入面「/md5/」之後嗰段好長嘅字母同數字串。"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "完成之後，請記低你啱啱更新咗嘅 URL。當你至少更新咗 30 條記錄，加咗安娜檔案庫 MD5 之後，請寄一封 <a {a_contact}>電郵</a> 畀我哋，並附上清單。我哋會送你一個安娜檔案庫嘅免費會員資格，方便你更容易完成呢項工作（亦都多謝你嘅幫手）。呢啲必須係高質素嘅編輯，並且新增大量有用資訊，否則你嘅申請會被拒絕。如果任何一項編輯被 Open Library 管理員回退或更正，你嘅申請同樣會被拒絕。"
@@ -5881,6 +5940,9 @@ msgstr "全球最大嘅開源開放資料圖書館。鏡像 Sci-Hub、Library Ge
 msgid "layout.index.meta.opensearch"
 msgstr "搜尋 安娜嘅檔案庫"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "安娜嘅檔案庫 需要你幫手！"
 
@@ -6296,4 +6358,10 @@ msgstr "下一頁"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "如果你遺失咗密鑰，請<a {a_contact}>聯絡我哋</a>並提供盡可能多嘅資料。"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "請求無效。請到訪 {websites}。"
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "（推薦）"
 

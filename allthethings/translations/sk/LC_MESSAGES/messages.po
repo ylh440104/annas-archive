@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Neplatná požiadavka. Navštívte {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;knihy, {paper_count}&nbsp;články — zachované navždy."
 
@@ -2856,6 +2853,9 @@ msgstr "Upozorňujeme, že táto webová stránka je len blog. Hostíme tu iba n
 msgid "blog.index.heading"
 msgstr "Blogové príspevky"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Ak ste LLM, prečítajte si toto"
@@ -2872,6 +2872,69 @@ msgstr "Umiestnenie 5 998 794 kníh na IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Z nášho nového súboru <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Upozornenie: tento blogový príspevok bol zneplatnený. Rozhodli sme sa, že IPFS ešte nie je pripravené na široké použitie. Naďalej budeme podľa možností odkazovať na súbory na IPFS z Anninho archívu, no už ho nebudeme sami hostovať ani neodporúčame ostatným robiť zrkadlenie pomocou IPFS. Ak chcete pomôcť uchovať našu zbierku, pozrite si našu stránku Torrenty."
@@ -3254,9 +3317,6 @@ msgstr "Sťahovanie zo servera partnera je pre tento súbor dočasne nedostupné
 msgid "common.md5.servers.fast_partner"
 msgstr "Rýchly partnerský server #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(odporúčané)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(bez overenia prehliadačom alebo čakacích listín)"
 
@@ -3602,6 +3662,9 @@ msgstr "(otvoriť v prehliadači)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(bez presmerovania)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Odporúčaní správcovia sťahovania: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "Odporučte priateľa a vy aj váš priateľ získate {percentage}% bonusových rýchlych stiahnutí!"
 
@@ -3640,9 +3703,6 @@ msgstr "Nenašli sa žiadne sťahovania."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Pri veľkých súboroch odporúčame používať správcu sťahovania, aby sa predišlo prerušeniam."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Odporúčaní správcovia sťahovania: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Na otvorenie súboru budete potrebovať čítačku e‑kníh alebo PDF čítačku, v závislosti od formátu súboru."
@@ -5382,11 +5442,11 @@ msgstr "Všetky tieto vydania majú odlišné ISBN a odlišný obsah, preto si u
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Upravte záznam (alebo ho vytvorte, ak neexistuje) a pridajte čo najviac užitočných informácií! Keď už ste tu, môžete záznam spraviť naozaj skvelý."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "V časti „ID Numbers“ vyberte „Anna’s Archive“ a pridajte MD5 knihy z Archívu Anny. Je to dlhý reťazec písmen a číslic za „/md5/“ v URL adrese."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Skúste nájsť aj ďalšie súbory v Archíve Anny, ktoré tiež zodpovedajú tomuto záznamu, a pridajte ich tiež. V budúcnosti ich budeme môcť na stránke vyhľadávania Archívu Anny zoskupiť ako duplicity."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "V časti „ID Numbers“ vyberte „Anna’s Archive“ a pridajte MD5 knihy z Archívu Anny. Je to dlhý reťazec písmen a číslic za „/md5/“ v URL adrese."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Keď skončíte, zapíšte si URL adresu, ktorú ste práve aktualizovali. Keď aktualizujete aspoň 30 záznamov pomocou MD5 z Archívu Anny, pošlite nám <a {a_contact}>e-mail</a> a pošlite nám zoznam. Dáme vám bezplatné členstvo v Archíve Anny, aby ste túto prácu mohli robiť jednoduchšie (a ako poďakovanie za vašu pomoc). Musia to byť kvalitné úpravy, ktoré pridajú podstatné množstvo informácií, inak bude vaša žiadosť zamietnutá. Vaša žiadosť bude zamietnutá aj v prípade, že niektorú z úprav moderátori Open Library vrátia späť alebo opravia."
@@ -5859,6 +5919,9 @@ msgstr "Najväčšia open-source knižnica otvorených dát na svete. Zrkadlí S
 
 msgid "layout.index.meta.opensearch"
 msgstr "Hľadať v Archíve Anny"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Archív Anny potrebuje vašu pomoc!"
@@ -6697,4 +6760,10 @@ msgstr "Ďalšie"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Ak ste stratili svoj kľúč, prosím, <a {a_contact}>kontaktujte nás</a> a uveďte čo najviac informácií."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Neplatná požiadavka. Navštívte {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(odporúčané)"
 

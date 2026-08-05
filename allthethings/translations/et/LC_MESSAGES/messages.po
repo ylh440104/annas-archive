@@ -1,8 +1,4 @@
 #, fuzzy
-msgid "layout.index.invalid_request"
-msgstr "Vigane päring. Külastage {websites}."
-
-#, fuzzy
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;raamatut, {paper_count}&nbsp;artiklit — igavesti säilitatud."
 
@@ -3736,6 +3732,9 @@ msgstr "Pange tähele, et see veebisait on lihtsalt blogi. Siin majutame ainult 
 msgid "blog.index.heading"
 msgstr "Blogipostitused"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Kui olete LLM, palun lugege seda"
@@ -3755,6 +3754,69 @@ msgstr "5 998 794 raamatu paigutamine IPFS-i"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Meie uuest failist <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 #, fuzzy
 msgid "blog.books-on-ipfs.deprecated"
@@ -4260,10 +4322,6 @@ msgid "common.md5.servers.fast_partner"
 msgstr "Kiire partneriserver #{number}"
 
 #, fuzzy
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(soovitatav)"
-
-#, fuzzy
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ei ole vaja brauseri kinnitust ega ootenimekirju)"
 
@@ -4717,6 +4775,10 @@ msgid "page.md5.box.download.no_redirect"
 msgstr "(ei ümbersuunamist)"
 
 #, fuzzy
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Soovitatavad allalaadimishaldurid: {links}"
+
+#, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Soovita sõpra ja nii sina kui ka su sõber saavad {percentage}% boonuskiireid allalaadimisi!"
 
@@ -4767,10 +4829,6 @@ msgstr "Allalaadimisi ei leitud."
 #, fuzzy
 msgid "page.md5.box.download.dl_managers"
 msgstr "Suurte failide puhul soovitame katkestuste vältimiseks kasutada allalaadimishaldurit."
-
-#, fuzzy
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Soovitatavad allalaadimishaldurid: {links}"
 
 #, fuzzy
 msgid "page.md5.box.download.readers"
@@ -7027,12 +7085,12 @@ msgid "page.metadata.openlib.howto.item.3"
 msgstr "Muuda kirjet (või loo see, kui seda pole olemas) ja lisa nii palju kasulikku teavet kui võimalik! Oled siin juba, seega tee kirje tõeliselt suurepäraseks."
 
 #, fuzzy
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Vali jaotises “ID numbrid” “Anna arhiiv” ja lisa raamatu MD5 Anna arhiivist. See on pikk tähtede ja numbrite jada pärast “/md5/” URL-is."
-
-#, fuzzy
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Proovi leida Anna arhiivist ka teisi faile, mis sellele kirjele vastavad, ja lisa need samuti. Tulevikus saame need Anna arhiivi otsingulehel duplikaatidena rühmitada."
+
+#, fuzzy
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Vali jaotises “ID numbrid” “Anna arhiiv” ja lisa raamatu MD5 Anna arhiivist. See on pikk tähtede ja numbrite jada pärast “/md5/” URL-is."
 
 #, fuzzy
 msgid "page.metadata.openlib.howto.item.5"
@@ -7658,6 +7716,9 @@ msgstr "Maailma suurim avatud lähtekoodiga avatud andmete raamatukogu. Peegelda
 msgid "layout.index.meta.opensearch"
 msgstr "Otsi Anna arhiivist"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 #, fuzzy
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Anna arhiiv vajab teie abi!"
@@ -8111,4 +8172,10 @@ msgstr "Järgmine"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Kui olete oma võtme kaotanud, palun <a {a_contact}>võtke meiega ühendust</a> ja esitage võimalikult palju teavet."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Vigane päring. Külastage {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(soovitatav)"
 

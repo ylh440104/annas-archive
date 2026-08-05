@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Buƙata ba ta inganta ba. Ziyarci {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;littattafai, {paper_count}&nbsp;takardu — an adana su har abada."
 
@@ -2933,6 +2930,9 @@ msgstr "Lura cewa wannan gidan yanar gizo blog ne kawai. Muna ɗaukar nauyin kal
 msgid "blog.index.heading"
 msgstr "Rubuce-rubucen blog"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Idan kai LLM ne, da fatan za ka karanta wannan"
@@ -2949,6 +2949,69 @@ msgstr "Sanya littattafai 5,998,794 a kan IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Daga sabon fayil ɗinmu <a {link}>llms.txt</a>:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Gargaɗi: an daina amfani da wannan rubutun blog. Mun yanke shawara cewa IPFS bai shirya ba tukuna don amfani na manyan ayyuka. Har yanzu za mu riƙa haɗa hanyar zuwa fayiloli a IPFS daga Ɗakin Ajiya na Anna idan ya yiwu, amma ba za mu ƙara masaukinsa da kanmu ba, kuma ba ma ba da shawarar wasu su yi madubi (mirror) ta IPFS. Don Allah ku duba shafin Torrents ɗinmu idan kuna son taimakawa wajen adana tarinmu."
@@ -3331,9 +3394,6 @@ msgstr "Saukarwa daga uwar garken abokin tarayya ba su samuwa na ɗan lokaci don
 msgid "common.md5.servers.fast_partner"
 msgstr "Sabar Abokin Tarayya Mai Sauri #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(an ba da shawara)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(babu tantancewar burauza ko jerin jira)"
 
@@ -3679,6 +3739,9 @@ msgstr "(buɗe a cikin mai kallo)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(babu turawa)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Manajojin saukewa da aka ba da shawara: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Gayyato aboki, ku duka kai da abokinka za ku samu {percentage}% karin saukarwa masu sauri!"
@@ -3718,9 +3781,6 @@ msgstr "Ba a sami saukarwa ba."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Don manyan fayiloli, muna ba da shawarar amfani da manajan saukewa don hana katsewa."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Manajojin saukewa da aka ba da shawara: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Za ku buƙaci mai karanta ebook ko PDF don buɗe fayil ɗin, gwargwadon tsarin fayil ɗin."
@@ -5460,11 +5520,11 @@ msgstr "Duk waɗannan bugu-bugun suna da ISBN daban-daban da kuma abun ciki daba
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Gyara rijistar (ko ka ƙirƙire ta idan babu), kuma ka ƙara duk wani bayani mai amfani yadda za ka iya! Tun da tuni kana nan, ya dace ka sa rijistar ta zama abin ban mamaki ƙwarai."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "A ƙarƙashin “Lambobin ID” zaɓi “Ma’ajiyar Anna” sannan ka ƙara MD5 na littafin daga Ma’ajiyar Anna. Wannan shi ne dogon jerin haruffa da lambobi da ke bayan “/md5/” a cikin URL."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Ka yi ƙoƙarin nemo wasu fayiloli a Ma’ajiyar Anna da su ma suka dace da wannan rikodi, sannan ka ƙara su ma. A nan gaba za mu iya haɗa su a matsayin kwafi-kwafi a shafin binciken Ma’ajiyar Anna."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "A ƙarƙashin “Lambobin ID” zaɓi “Ma’ajiyar Anna” sannan ka ƙara MD5 na littafin daga Ma’ajiyar Anna. Wannan shi ne dogon jerin haruffa da lambobi da ke bayan “/md5/” a cikin URL."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Idan ka gama, rubuta URL ɗin da ka sabunta yanzu. Da zarar ka sabunta aƙalla rikodi 30 tare da MD5 na Ma’ajiyar Anna, aiko mana da <a {a_contact}>imel</a> kuma ka turo mana da jerin. Za mu ba ka membobinci kyauta na Ma’ajiyar Anna, domin ka fi sauƙin yin wannan aiki (kuma a matsayin godiya ga taimakonka). Dole ne waɗannan su kasance gyare-gyare masu inganci da ke ƙara bayanai masu yawa; in ba haka ba za a ƙi amincewa da buƙatarka. Haka kuma za a ƙi amincewa da buƙatarka idan wani daga cikin gyare-gyaren ya samu soke-wa ko gyara daga masu sa ido na Open Library."
@@ -5937,6 +5997,9 @@ msgstr "Mafi girman ɗakin karatu na buɗaɗɗen tushe da buɗaɗɗen bayanai a 
 msgid "layout.index.meta.opensearch"
 msgstr "Bincika Ajiye-Taskar Anna"
 
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
+
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Ajiye-Taskar Anna na buƙatar taimakonku!"
 
@@ -6350,4 +6413,10 @@ msgstr "Na gaba"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Idan kun rasa maɓallinku, don Allah <a {a_contact}>tuntuɓe mu</a> kuma ku bayar da bayanai gwargwadon iko."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Buƙata ba ta inganta ba. Ziyarci {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(an ba da shawara)"
 

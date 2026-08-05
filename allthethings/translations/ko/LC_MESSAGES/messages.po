@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "잘못된 요청입니다. {websites}를 방문하십시오."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;책, {paper_count}&nbsp;논문 — 영원히 보존됨."
 
@@ -2838,6 +2835,9 @@ msgstr "이 웹사이트는 단지 블로그라는 점을 유의해 주세요. �
 msgid "blog.index.heading"
 msgstr "블로그 게시글"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 msgid "blog.llmstxt.title"
 msgstr "LLM이시라면, 이것을 읽어 주세요"
 
@@ -2852,6 +2852,69 @@ msgstr "IPFS에 5,998,794권의 책 올리기"
 
 msgid "blog.llmstxt.text1"
 msgstr "새 <a {link}>llms.txt</a> 파일에서 발췌:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "경고: 이 블로그 글은 더 이상 유효하지 않습니다. 저희는 IPFS가 아직 실사용(프로덕션) 단계에 적합하지 않다고 판단했습니다. 가능할 때에는 안나의 아카이브에서 IPFS의 파일로 계속 링크하겠지만, 더 이상 저희가 직접 호스팅하지는 않으며, 다른 분들께도 IPFS를 사용한 미러를 권장하지 않습니다. 컬렉션 보존에 도움을 주고 싶으시다면 Torrents 페이지를 확인해 주세요."
@@ -3234,9 +3297,6 @@ msgstr "이 파일에 대해 파트너 서버 다운로드가 일시적으로 �
 msgid "common.md5.servers.fast_partner"
 msgstr "고속 파트너 서버 #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(추천)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(브라우저 인증이나 대기 없음)"
 
@@ -3582,6 +3642,9 @@ msgstr "(뷰어로 열기)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(리디렉션 없음)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "추천 다운로드 매니저: {links}"
+
 msgid "layout.index.header.banner.refer"
 msgstr "친구를 추천하면, 당신과 친구 모두 {percentage}% 보너스 고속 다운로드를 받습니다!"
 
@@ -3620,9 +3683,6 @@ msgstr "다운로드를 찾을 수 없습니다."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "대용량 파일의 경우, 중도에 멈추는 것을 방지하기 위해 다운로드 매니저를 사용하는 것을 권장합니다."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "추천 다운로드 매니저: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "파일 형식에 따라 파일을 열기 위해 전자책 또는 PDF 리더가 필요합니다."
@@ -5330,11 +5390,11 @@ msgstr "이 모든 판본은 서로 다른 ISBN과 내용을 가지고 있으므
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "기록을 편집하거나 (존재하지 않는 경우 새로 생성하여) 가능한 많은 유용한 정보를 추가하세요! 당신이 어차피 지금 여기 있는만큼, 기록을 정말 멋지게 만들어 보는것도 좋잖아요."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "“ID 번호” 아래에서 “Anna's Archive”를 선택하고 안나의 아카이브에서 책의 MD5를 추가하세요. 이는 URL에서 “/md5/” 뒤에 나오는 긴 문자열입니다."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "안나의 아카이브에서 이 기록과 일치하는 다른 파일을 찾아 추가하세요. 나중에 안나의 아카이브 검색 페이지에서 중복으로 그룹화할 수 있습니다."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "“ID 번호” 아래에서 “Anna's Archive”를 선택하고 안나의 아카이브에서 책의 MD5를 추가하세요. 이는 URL에서 “/md5/” 뒤에 나오는 긴 문자열입니다."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "작업이 끝나면 방금 업데이트한 URL을 적어두세요. Anna’s Archive MD5로 최소 30개의 기록을 업데이트한 후, <a {a_contact}>이메일</a>을 보내 목록을 보내주세요. 이 작업을 더 쉽게 할 수 있도록 (그리고 도움에 대한 감사의 표시로) 안나의 아카이브의 무료 멤버십을 드리겠습니다.이 작업은 많은 양의 정보를 추가하는 고품질 편집이어야 하며, 그렇지 않으면 요청이 거부됩니다. 또한 Open Library 관리자에 의해 편집이 되돌려지거나 수정된 경우에도 요청이 거부됩니다."
@@ -5803,6 +5863,9 @@ msgstr "세계 최대의 오픈 소스 오픈 데이터 도서관. Sci-Hub, Libr
 
 msgid "layout.index.meta.opensearch"
 msgstr "안나의 아카이브 검색"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "안나의 아카이브가 여러분의 도움이 필요합니다!"
@@ -6517,4 +6580,10 @@ msgstr "다음"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "키를 분실하셨다면, <a {a_contact}>저희에게 연락</a>하시고 가능한 많은 정보를 제공해 주세요."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "잘못된 요청입니다. {websites}를 방문하십시오."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(추천)"
 

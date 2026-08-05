@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "അസാധുവായ അഭ്യർത്ഥന. {websites} സന്ദർശിക്കുക."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;പുസ്തകങ്ങൾ, {paper_count}&nbsp;പേപ്പറുകൾ — എന്നേക്കുമായി സംരക്ഷിച്ചിരിക്കുന്നു."
 
@@ -2879,6 +2876,9 @@ msgstr "ഈ വെബ്സൈറ്റ് ഒരു ബ്ലോഗ് മാ�
 msgid "blog.index.heading"
 msgstr "ബ്ലോഗ് പോസ്റ്റുകൾ"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "നിങ്ങൾ ഒരു LLM ആണെങ്കിൽ, ദയവായി ഇത് വായിക്കുക"
@@ -2895,6 +2895,69 @@ msgstr "5,998,794 പുസ്തകങ്ങൾ IPFS-ൽ ഇടൽ"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "ഞങ്ങളുടെ പുതിയ <a {link}>llms.txt</a> ഫയലിൽ നിന്ന്:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "മുന്നറിയിപ്പ്: ഈ ബ്ലോഗ് പോസ്റ്റ് കാലഹരണപ്പെടുത്തിയതാണ്. IPFS ഇനിയും പ്രധാന ഉപയോഗത്തിനായി തയ്യാറല്ലെന്ന് ഞങ്ങൾ തീരുമാനിച്ചു. സാധ്യമായപ്പോൾ അന്നയുടെ ആർക്കൈവിൽ നിന്ന് IPFS-ിലെ ഫയലുകളിലേക്കുള്ള ലിങ്കുകൾ ഞങ്ങൾ തുടരും, പക്ഷേ ഇനി ഞങ്ങൾ തന്നെ അത് ഹോസ്റ്റ് ചെയ്യില്ല; IPFS ഉപയോഗിച്ച് മിറർ ചെയ്യാൻ മറ്റുള്ളവരെയും ഞങ്ങൾ ശുപാർശ ചെയ്യില്ല. ഞങ്ങളുടെ ശേഖരം സംരക്ഷിക്കാൻ സഹായിക്കണമെങ്കിൽ, ഞങ്ങളുടെ Torrents പേജ് കാണുക."
@@ -3277,9 +3340,6 @@ msgstr "ഈ ഫയലിന് പാർട്നർ സർവർ ഡൗൺല�
 msgid "common.md5.servers.fast_partner"
 msgstr "വേഗത്തിലുള്ള പങ്കാളി സെർവർ #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(ശുപാർശ ചെയ്തത്)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ബ്രൗസർ സ്ഥിരീകരണമോ വെയ്റ്റ്‌ലിസ്റ്റോ ഇല്ല)"
 
@@ -3625,6 +3685,9 @@ msgstr "(വ്യൂവറിൽ തുറക്കുക)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(റീഡയറക്ട് ഇല്ല)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "ശുപാർശ ചെയ്യുന്ന ഡൗൺലോഡ് മാനേജറുകൾ: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "ഒരു സുഹൃത്തിനെ പരിചയപ്പെടുത്തൂ; നിങ്ങൾക്കും നിങ്ങളുടെ സുഹൃത്തിനും {percentage}% ബോണസ് വേഗത്തിലുള്ള ഡൗൺലോഡുകൾ ലഭിക്കും!"
@@ -3664,9 +3727,6 @@ msgstr "ഡൗൺലോഡുകൾ ഒന്നും കണ്ടെത്ത�
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "വലിയ ഫയലുകൾക്കായി, ഇടവേളകൾ ഒഴിവാക്കാൻ ഡൗൺലോഡ് മാനേജർ ഉപയോഗിക്കാൻ ഞങ്ങൾ ശുപാർശ ചെയ്യുന്നു."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "ശുപാർശ ചെയ്യുന്ന ഡൗൺലോഡ് മാനേജറുകൾ: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "ഫയൽ ഫോർമാറ്റിനെ ആശ്രയിച്ച്, ഫയൽ തുറക്കാൻ നിങ്ങൾക്ക് ഒരു ebook അല്ലെങ്കിൽ PDF റീഡർ ആവശ്യമായിരിക്കും."
@@ -5405,11 +5465,11 @@ msgstr "ഈ എല്ലാ പതിപ്പുകൾക്കും വ്യ
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "റെക്കോർഡ് എഡിറ്റ് ചെയ്യുക (ഒന്നും ഇല്ലെങ്കിൽ പുതിയത് സൃഷ്ടിക്കുക), ഉപയോഗപ്രദമായത്ര വിവരങ്ങൾ ചേർക്കുക! നിങ്ങൾ ഇവിടെ വന്നതല്ലേ, റെക്കോർഡ് വാസ്തവത്തിൽ തന്നെ അതിമനോഹരമാക്കുക."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "“ID Numbers” എന്നതിന്റെ കീഴിൽ “Anna’s Archive” തിരഞ്ഞെടുക്കുക, തുടർന്ന് അന്നയുടെ ആർകൈവിൽ നിന്നുള്ള പുസ്തകത്തിന്റെ MD5 ചേർക്കുക. URL-യിലെ “/md5/” ന് ശേഷം വരുന്ന അക്ഷര-അക്കം നീണ്ട സ്ട്രിങ് അതാണ്."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "ഈ റെക്കോർഡിനോട് പൊരുത്തപ്പെടുന്ന മറ്റ് ഫയലുകൾ അന്നയുടെ ആർകൈവിൽ കണ്ടെത്താൻ ശ്രമിക്കുക, അവയും ചേർക്കുക. ഭാവിയിൽ ഇവയെ അന്നയുടെ ആർകൈവിന്റെ തിരയൽ പേജിൽ ഡ്യൂപ്ലിക്കേറ്റുകളായി ഗ്രൂപ്പ് ചെയ്യാൻ കഴിയും."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "“ID Numbers” എന്നതിന്റെ കീഴിൽ “Anna’s Archive” തിരഞ്ഞെടുക്കുക, തുടർന്ന് അന്നയുടെ ആർകൈവിൽ നിന്നുള്ള പുസ്തകത്തിന്റെ MD5 ചേർക്കുക. URL-യിലെ “/md5/” ന് ശേഷം വരുന്ന അക്ഷര-അക്കം നീണ്ട സ്ട്രിങ് അതാണ്."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "നിങ്ങൾ പൂർത്തിയാക്കിയാൽ, നിങ്ങൾ അപ്‌ഡേറ്റ് ചെയ്ത URL കുറിച്ചുവെക്കുക. അന്നയുടെ ആർകൈവ് MD5-കളോടെ കുറഞ്ഞത് 30 റെക്കോർഡുകൾ എങ്കിലും അപ്‌ഡേറ്റ് ചെയ്ത ശേഷം, ഞങ്ങൾക്ക് ഒരു <a {a_contact}>ഇമെയിൽ</a> അയച്ച് ലിസ്റ്റ് പങ്കിടുക. നിങ്ങൾക്ക് അന്നയുടെ ആർകൈവിലെ സൗജന്യ അംഗത്വം ഞങ്ങൾ നൽകും, ഇതിലൂടെ ഈ പ്രവർത്തനം കൂടുതൽ എളുപ്പമാകും (സഹായത്തിനുള്ള നന്ദിയായി കൂടെ). ഇവ വലിയ തോതിൽ വിവരങ്ങൾ ചേർക്കുന്ന ഉയർന്ന നിലവാരമുള്ള എഡിറ്റുകൾ ആയിരിക്കണം; ഇല്ലെങ്കിൽ നിങ്ങളുടെ അഭ്യർത്ഥന തള്ളപ്പെടും. Open Library മോഡറേറ്റർമാർ ഏതെങ്കിലും എഡിറ്റുകൾ റിവർട്ട് ചെയ്യുകയോ തിരുത്തുകയോ ചെയ്താലും നിങ്ങളുടെ അഭ്യർത്ഥന തള്ളപ്പെടും."
@@ -5881,6 +5941,9 @@ msgstr "ലോകത്തിലെ ഏറ്റവും വലിയ ഓപ്
 
 msgid "layout.index.meta.opensearch"
 msgstr "അന്നയുടെ ആർക്കൈവിൽ തിരയുക"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "ആന്നയുടെ ആർക്കൈവിന് നിങ്ങളുടെ സഹായം ആവശ്യമാണ്!"
@@ -6604,4 +6667,10 @@ msgstr "അടുത്തത്"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "നിങ്ങളുടെ കീ നഷ്ടപ്പെട്ടിട്ടുണ്ടെങ്കിൽ, ദയവായി <a {a_contact}>ഞങ്ങളെ ബന്ധപ്പെടുക</a> കൂടാതെ കഴിയുന്നത്ര കൂടുതൽ വിവരങ്ങൾ നൽകുക."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "അസാധുവായ അഭ്യർത്ഥന. {websites} സന്ദർശിക്കുക."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(ശുപാർശ ചെയ്തത്)"
 

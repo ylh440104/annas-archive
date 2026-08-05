@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "Negaliojanti užklausa. Apsilankykite {websites}."
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;knygų, {paper_count}&nbsp;straipsnių — amžinai išsaugoti."
 
@@ -2858,6 +2855,9 @@ msgstr "Atkreipkite dėmesį, kad ši svetainė yra tik tinklaraštis. Čia talp
 msgid "blog.index.heading"
 msgstr "Tinklaraščio įrašai"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "Jei esate LLM, prašome perskaityti tai"
@@ -2874,6 +2874,69 @@ msgstr "5 998 794 knygų patalpinimas į IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "Iš mūsų naujo <a {link}>llms.txt</a> failo:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "Įspėjimas: šis tinklaraščio įrašas yra pasenęs. Nusprendėme, kad IPFS dar nėra pasirengęs plačiam naudojimui. Vis tiek, kai įmanoma, iš Anos Archyvo pateiksime nuorodas į failus IPFS tinkle, tačiau patys jo nebepalaikysime ir nerekomenduojame kitiems atkartoti naudojant IPFS. Jei norite padėti išsaugoti mūsų kolekciją, apsilankykite mūsų „Torrentų“ puslapyje."
@@ -3257,9 +3320,6 @@ msgstr "Partnerio serverio atsisiuntimai laikinai nepasiekiami šiam failui."
 msgid "common.md5.servers.fast_partner"
 msgstr "Greitasis partnerio serveris #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(rekomenduojama)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(nėra naršyklės patikrinimo ar eilės)"
 
@@ -3605,6 +3665,9 @@ msgstr "(atidaryti peržiūros lange)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(be nukreipimo)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "Rekomenduojamos atsisiuntimo tvarkyklės: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "Pakvieskite draugą, ir jūs abu gausite {percentage}% papildomų greitų atsisiuntimų!"
@@ -3644,9 +3707,6 @@ msgstr "Jokių atsisiuntimų nerasta."
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "Dideliems failams rekomenduojame naudoti atsisiuntimo tvarkyklę, kad išvengtumėte trigdžių."
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "Rekomenduojamos atsisiuntimo tvarkyklės: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "Jums reikės el. knygų arba PDF skaitytuvo, kad atidarytumėte failą (priklausomai nuo formato)."
@@ -5387,11 +5447,11 @@ msgstr "Visi šie leidimai turi skirtingus ISBN ir skirtingą turinį, todėl b�
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "Redaguokite įrašą (arba sukurkite jį, jei jo nėra) ir pridėkite kuo daugiau naudingos informacijos! Jūs jau čia, tad kodėl gi nepadarius įrašo išties puikaus."
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "Skiltyje „ID Numbers“ pasirinkite „Anos archyvas“ ir pridėkite knygos MD5 iš Anos archyvo. Tai ilga raidžių ir skaičių seka URL adrese po „/md5/“."
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "Pabandykite rasti ir kitus Anos archyvo failus, kurie taip pat atitinka šį įrašą, ir juos pridėkite. Ateityje galėsime juos sugrupuoti kaip dublikatus Anos archyvo paieškos puslapyje."
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "Skiltyje „ID Numbers“ pasirinkite „Anos archyvas“ ir pridėkite knygos MD5 iš Anos archyvo. Tai ilga raidžių ir skaičių seka URL adrese po „/md5/“."
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "Kai baigsite, užsirašykite ką tik atnaujintą URL. Kai atnaujinsite bent 30 įrašų su Anos archyvo MD5, atsiųskite mums <a {a_contact}>el. laišką</a> ir atsiųskite sąrašą. Suteiksime jums nemokamą Anos archyvo narystę, kad galėtumėte lengviau atlikti šį darbą (ir kaip padėką už jūsų pagalbą). Redagavimai turi būti aukštos kokybės ir papildyti reikšmingais informacijos kiekiais, kitaip jūsų prašymas bus atmestas. Jūsų prašymas taip pat bus atmestas, jei kurį nors redagavimą Open Library moderatoriai atšauks arba pataisys."
@@ -5864,6 +5924,9 @@ msgstr "Didžiausia pasaulyje atvirojo kodo atvirųjų duomenų biblioteka. Apim
 
 msgid "layout.index.meta.opensearch"
 msgstr "Ieškoti Anna's Archive"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "Anos Archyvui reikia jūsų pagalbos!"
@@ -6681,4 +6744,10 @@ msgstr "Kitas"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "Jei praradote savo kodą, prašome <a {a_contact}>susisiekti su mumis</a> ir pateikti kuo daugiau informacijos."
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "Negaliojanti užklausa. Apsilankykite {websites}."
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(rekomenduojama)"
 

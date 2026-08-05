@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "無效的請求。訪問{websites}。"
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;圖書, {paper_count}&nbsp;文件— 永遠保存."
 
@@ -2852,6 +2849,9 @@ msgstr "請注意，本網站僅為部落格。我們在此只刊載我們自己
 msgid "blog.index.heading"
 msgstr "部落格文章"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "如果您是 LLM，請閱讀此內容"
@@ -2868,6 +2868,69 @@ msgstr "將 5,998,794 本書放上 IPFS"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "摘自我們新的 <a {link}>llms.txt</a> 檔案："
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "警告：這篇部落格文章已被棄用。我們已決定 IPFS 尚未準備好用於正式場景。之後在可能的情況下，我們仍會從安娜的檔案館連結到 IPFS 上的檔案，但我們將不再自行託管，也不建議其他人使用 IPFS 進行鏡像。若你想協助保存我們的館藏，請參閱我們的 Torrents 頁面。"
@@ -3250,9 +3313,6 @@ msgstr "合作夥伴伺服器暫時無法下載此檔案。"
 msgid "common.md5.servers.fast_partner"
 msgstr "合作伙伴快速伺服器 #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "（推薦）"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "（無需瀏覽器驗證或排隊等待）"
 
@@ -3598,6 +3658,9 @@ msgstr "（在檢視器中開啟）"
 msgid "page.md5.box.download.no_redirect"
 msgstr "（不重新導向）"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "建議的下載管理器：{links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "推薦朋友，您和您的朋友都可以獲得 {percentage}% 獎勵快速下載！"
@@ -3637,9 +3700,6 @@ msgstr "未找到下載檔案。"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "對於大型檔案，我們建議使用下載管理器以避免中斷。"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "建議的下載管理器：{links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "您需要依檔案格式使用電子書或 PDF 閱讀器來開啟檔案。"
@@ -5376,11 +5436,11 @@ msgstr "以上各版本都有不同的 ISBN 與不同的內容，所以請務必
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "編輯該紀錄（若不存在則建立），並盡可能加入有用資訊！既然都來了，不如把紀錄完善到令人驚豔。"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "在「ID Numbers」中選擇「Anna’s Archive」，並填入安娜的檔案庫中該書的 MD5。也就是 URL 中「/md5/」之後那串很長的英數字串。"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "試著在安娜檔案中尋找也符合此筆記錄的其他檔案，並一併新增。未來我們可以在安娜檔案的搜尋頁面將這些分組為重複項目。"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "在「ID Numbers」中選擇「Anna’s Archive」，並填入安娜的檔案庫中該書的 MD5。也就是 URL 中「/md5/」之後那串很長的英數字串。"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "完成後，請記下你剛更新的 URL。當你已為至少 30 筆記錄補上安娜檔案的 MD5 後，請寄一封 <a {a_contact}>電子郵件</a> 給我們，並附上清單。我們會提供你安娜檔案的免費會員資格，讓你更容易進行這項工作（也作為感謝你的協助）。這些編輯必須是高品質的修改，並新增大量實質資訊，否則你的申請將被拒絕。若任何一筆編輯被 Open Library 管理員回退或更正，你的申請也會被拒絕。"
@@ -5853,6 +5913,9 @@ msgstr "全球最大的開源開放數據圖書館。鏡像了Sci-Hub、Library 
 
 msgid "layout.index.meta.opensearch"
 msgstr "于安娜的檔案中搜尋"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "安娜的檔案館需要您的協助！"
@@ -6688,4 +6751,10 @@ msgstr "下一個"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "如果您遺失了金鑰，請<a {a_contact}>聯絡我們</a>並提供盡可能多的資訊。"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "無效的請求。訪問{websites}。"
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "（推薦）"
 

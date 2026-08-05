@@ -1,6 +1,3 @@
-msgid "layout.index.invalid_request"
-msgstr "अमान्य अनुरोध। {websites} मा जानुहोस्।"
-
 msgid "layout.index.header.tagline_new3"
 msgstr "📈&nbsp;{book_count}&nbsp;पुस्तकहरू{paper_count}&nbsp;पानाहरू - सधैँको लागि सुरक्षित।"
 
@@ -2878,6 +2875,9 @@ msgstr "ध्यान दिनुहोस्: यो वेबसाइट �
 msgid "blog.index.heading"
 msgstr "ब्लग पोस्टहरू"
 
+msgid "blog.physical-destruction.title"
+msgstr ""
+
 #, fuzzy
 msgid "blog.llmstxt.title"
 msgstr "यदि तपाईं LLM हुनुहुन्छ भने, कृपया यो पढ्नुहोस्"
@@ -2894,6 +2894,69 @@ msgstr "IPFS मा 5,998,794 पुस्तकहरू राख्नु"
 #, fuzzy
 msgid "blog.llmstxt.text1"
 msgstr "हाम्रो नयाँ <a {link}>llms.txt</a> फाइलबाट:"
+
+msgid "blog.physical-destruction.guest"
+msgstr ""
+
+msgid "blog.physical-destruction.tldr"
+msgstr ""
+
+msgid "blog.physical-destruction.text1"
+msgstr ""
+
+msgid "blog.physical-destruction.text2"
+msgstr ""
+
+msgid "blog.physical-destruction.text3"
+msgstr ""
+
+msgid "blog.physical-destruction.text3a"
+msgstr ""
+
+msgid "blog.physical-destruction.text3b"
+msgstr ""
+
+msgid "blog.physical-destruction.text3c"
+msgstr ""
+
+msgid "blog.physical-destruction.text4"
+msgstr ""
+
+msgid "blog.physical-destruction.text5"
+msgstr ""
+
+msgid "blog.physical-destruction.heading1"
+msgstr ""
+
+msgid "blog.physical-destruction.text6"
+msgstr ""
+
+msgid "blog.physical-destruction.text7"
+msgstr ""
+
+msgid "blog.physical-destruction.text7a"
+msgstr ""
+
+msgid "blog.physical-destruction.text7b"
+msgstr ""
+
+msgid "blog.physical-destruction.heading2"
+msgstr ""
+
+msgid "blog.physical-destruction.text8"
+msgstr ""
+
+msgid "blog.physical-destruction.text9"
+msgstr ""
+
+msgid "blog.physical-destruction.text10"
+msgstr ""
+
+msgid "blog.physical-destruction.text11"
+msgstr ""
+
+msgid "blog.physical-destruction.relevant_tickets"
+msgstr ""
 
 msgid "blog.books-on-ipfs.deprecated"
 msgstr "चेतावनी: यो ब्लग पोस्ट अब अप्रचलित (deprecated) गरिएको छ। हामीले IPFS अझै “prime time” का लागि तयार छैन भन्ने निर्णय गरेका छौँ। सम्भव हुँदा हामी अन्नाको अभिलेखबाट IPFS मा रहेका फाइलहरूमा लिङ्क त गर्नेछौँ, तर हामी अब यसलाई आफैं होस्ट गर्ने छैनौँ, न त अरूलाई IPFS प्रयोग गरेर मिरर गर्न सिफारिस गर्छौँ। हाम्रो सङ्कलन संरक्षणमा सहयोग गर्न चाहनुहुन्छ भने कृपया हाम्रो Torrents पृष्ठ हेर्नुहोस्।"
@@ -3276,9 +3339,6 @@ msgstr "यो फाइलका लागि पार्टनर सर्�
 msgid "common.md5.servers.fast_partner"
 msgstr "छिटो साझेदार सर्भर #{number}"
 
-msgid "common.md5.servers.fast_partner.recommended2"
-msgstr "(सिफारिस गरिएको)"
-
 msgid "common.md5.servers.no_browser_verification_or_waitlists"
 msgstr "(ब्राउजर प्रमाणीकरण वा प्रतीक्षासूची बिना)"
 
@@ -3624,6 +3684,9 @@ msgstr "(दर्शकमा खोल्नुहोस्)"
 msgid "page.md5.box.download.no_redirect"
 msgstr "(रिडाइरेक्ट छैन)"
 
+msgid "page.md5.box.download.dl_managers.links"
+msgstr "सिफारिस गरिएका डाउनलोड म्यानेजरहरू: {links}"
+
 #, fuzzy
 msgid "layout.index.header.banner.refer"
 msgstr "साथीलाई सिफारिस गर्नुहोस्, र तपाईं र तपाईंका साथी दुवैले {percentage}% बोनस छिटो डाउनलोडहरू पाउनुहुन्छ!"
@@ -3663,9 +3726,6 @@ msgstr "कुनै डाउनलोड फेला परेन।"
 
 msgid "page.md5.box.download.dl_managers"
 msgstr "ठूला फाइलहरूका लागि, डाउनलोडमा अवरोध नआओस् भनेर डाउनलोड म्यानेजर प्रयोग गर्न सिफारिस गर्छौँ।"
-
-msgid "page.md5.box.download.dl_managers.links"
-msgstr "सिफारिस गरिएका डाउनलोड म्यानेजरहरू: {links}"
 
 msgid "page.md5.box.download.readers"
 msgstr "फाइल ढाँचा अनुसार फाइल खोल्न तपाईंलाई ebook वा PDF रिडर आवश्यक पर्छ।"
@@ -5404,11 +5464,11 @@ msgstr "यी सबै संस्करणका ISBN फरक हुन्
 msgid "page.metadata.openlib.howto.item.3"
 msgstr "रेकर्ड सम्पादन गर्नुहोस् (वा कुनै पनि छैन भने सिर्जना गर्नुहोस्), र सम्भव भएसम्म उपयोगी जानकारी थप्नुहोस्! जे भए पनि तपाईं यहाँ आइपुगिसक्नुभएको छ, त्यसैले रेकर्डलाई साँच्चै उत्कृष्ट बनाइदिनुहोस्।"
 
-msgid "page.metadata.openlib.howto.item.4"
-msgstr "“ID Numbers” अन्तर्गत “Anna’s Archive” चयन गर्नुहोस् र अन्नाको अभिलेखबाट उक्त पुस्तकको MD5 थप्नुहोस्। यो URL मा “/md5/” पछाडि आउने अक्षर र अंकहरूको लामो स्ट्रिङ हो।"
-
 msgid "page.metadata.openlib.howto.item.4.1"
 msgstr "अन्नाको अभिलेखमा यही रेकर्डसँग मिल्ने अन्य फाइलहरू पनि फेला पार्ने प्रयास गर्नुहोस्, र ती पनि थप्नुहोस्। भविष्यमा हामीले अन्नाको अभिलेखको खोज पृष्ठमा तीलाई डुप्लिकेटका रूपमा समूहबद्ध गर्न सक्छौँ।"
+
+msgid "page.metadata.openlib.howto.item.4"
+msgstr "“ID Numbers” अन्तर्गत “Anna’s Archive” चयन गर्नुहोस् र अन्नाको अभिलेखबाट उक्त पुस्तकको MD5 थप्नुहोस्। यो URL मा “/md5/” पछाडि आउने अक्षर र अंकहरूको लामो स्ट्रिङ हो।"
 
 msgid "page.metadata.openlib.howto.item.5"
 msgstr "तपाईं सक्नु भएपछि, तपाईंले भर्खरै अद्यावधिक गरेको URL लेखेर राख्नुहोस्। अन्नाको अभिलेखका MD5 सहित कम्तिमा 30 रेकर्ड अद्यावधिक गरेपछि, हामीलाई <a {a_contact}>इमेल</a> पठाउनुहोस् र सूची पठाउनुहोस्। हामी तपाईंलाई अन्नाको अभिलेखको निःशुल्क सदस्यता दिनेछौँ, ताकि तपाईंले यो काम अझ सजिलै गर्न सक्नुहोस् (र सहयोगका लागि धन्यवादस्वरूप)। यी सम्पादनहरू उच्च गुणस्तरका हुनुपर्छ र पर्याप्त मात्रामा जानकारी थपिएको हुनुपर्छ, नत्र तपाईंको अनुरोध अस्वीकार गरिनेछ। साथै, Open Library का मोडरेटरहरूले कुनै पनि सम्पादन उल्ट्याए वा सच्याएमा पनि तपाईंको अनुरोध अस्वीकार गरिनेछ।"
@@ -5881,6 +5941,9 @@ msgstr "विश्वकै सबैभन्दा ठूलो खुला
 
 msgid "layout.index.meta.opensearch"
 msgstr "अन्नाको अभिलेख खोज्नुहोस्"
+
+msgid "layout.index.header.banner.new_blog_text"
+msgstr ""
 
 msgid "layout.index.header.banner.fundraiser.help"
 msgstr "अन्नाको अभिलेखागारलाई तपाईंको सहयोग चाहिन्छ!"
@@ -6482,4 +6545,10 @@ msgstr "अर्को"
 
 #~ msgid "page.login.lost_key"
 #~ msgstr "यदि तपाईंले आफ्नो कुञ्जी हराउनुभएको छ भने, कृपया <a {a_contact}>हामीलाई सम्पर्क गर्नुहोस्</a> र सम्भव भएसम्म धेरै जानकारी प्रदान गर्नुहोस्।"
+
+#~ msgid "layout.index.invalid_request"
+#~ msgstr "अमान्य अनुरोध। {websites} मा जानुहोस्।"
+
+#~ msgid "common.md5.servers.fast_partner.recommended2"
+#~ msgstr "(सिफारिस गरिएको)"
 

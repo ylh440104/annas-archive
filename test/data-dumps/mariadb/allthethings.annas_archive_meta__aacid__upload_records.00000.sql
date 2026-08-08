@@ -10,6 +10,8 @@ INSERT INTO `annas_archive_meta__aacid__upload_records` VALUES("aacid__upload_re
 ,("aacid__upload_records_aaaaarg__20240627T210559Z__5043625__cprpttQTCCxSnHtFv5TxzK"," 5043625","9634cd44ceb8e5598553b19eeae6d93e",150114,5994,"a5990dd4965a9d4790655a3bd013609a",0)
 ,("aacid__upload_records_aaaaarg__20240627T210604Z__5086012__JyEozDeryqpB4vWFqMLT6X","5086012","b6b884b30179add94c388e72d077cdb0",2219,1813,"f5a39931b95ca5b2fe530e282654a206",0)
 ,("aacid__upload_records_aaaaarg__20240627T210623Z__5258294__hNiRQeumdzfZGApKddQoMq"," 5258294","78114f8bec21f5e84067548c6bad220b",156108,6632,"a495f99ccbf4394c4613dc49a24c0fca",0)
+,("aacid__upload_records_academia_edu__20260323T100102Z__18877540__6uXx4t8mKWmqN5t3pN4tg2","18877540","e36a204e23d4def739ce5be494e66555",617175,19419,"e8086ce5ecb66b16bad42fee9bb6f57b",0)
+,("aacid__upload_records_academia_edu__20260324T062344Z__56620703__48rvbW83wj7c2mQvHb9j3t","56620703","0870ff1c40761d4c73e8cbc5f4b2b4bc",636594,14911,"e0a438530b8b5dae3e351ee1f3a8f856",0)
 ,("aacid__upload_records_acm__20240627T224628Z__10003946__aSGpf3q5Ve2nfXBbGk88Mo","10003946","adbba0721183ffb3ea62a4a6bdc264be",50057,1704,"9fb8358ba7362efca3a7370638df7490",0)
 ,("aacid__upload_records_acm__20240627T224943Z__11484719__hj9eAdnv8724ENULDgSmTt","11484719","a6f0e784f67114741fc8acb87cbc177e",46248,3809,"dbaf7154794851360962afaa5538fdc9",0)
 ,("aacid__upload_records_airitibooks__20241223T193941Z__280896__VVBPhQj9E7vnnG6kHykdhK","280896","3f9561459a12039fba4797a163dd4b53",266380,29516,"c4324531b90df4bed43dfac3f43cb8a3",0)

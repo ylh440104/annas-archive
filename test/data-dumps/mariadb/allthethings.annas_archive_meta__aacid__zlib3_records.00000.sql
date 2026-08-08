@@ -19,6 +19,7 @@ INSERT INTO `annas_archive_meta__aacid__zlib3_records` VALUES("aacid__zlib3_reco
 ,("aacid__zlib3_records__20240809T181126Z__10__hagEdakbQNjc9D9yQ3vZGX","10","14ac6512e0a7bd2d2e0f37e658acaf3a",21568,1093)
 ,("aacid__zlib3_records__20240809T183033Z__11__5zmBNX6GdGFcwZ8Wko5byH","11","89b7a54f3ad98f316e1902129b26fd56",22661,1025)
 ,("aacid__zlib3_records__20240809T183033Z__11__SLVsXMkGX6UxxTAJ95QoTg","11","89b7a54f3ad98f316e1902129b26fd56",23686,482)
+,("aacid__zlib3_records__20240809T183445Z__12219239__BTb6RLkJ2uMd28rVJofdbn","12219239","e36a204e23d4def739ce5be494e66555",207774,3821)
 ,("aacid__zlib3_records__20240809T183923Z__12__3mb443QSzAQfpeiVUajvw9","12","3e60936c4489a1dbe6b356ee3f5af4e4",24168,1061)
 ,("aacid__zlib3_records__20240809T183923Z__12__5Gx545tKg5LdKzssZgLqq7","12","3e60936c4489a1dbe6b356ee3f5af4e4",25229,500)
 ,("aacid__zlib3_records__20240809T184221Z__13__PGnrXER92XygbWm7u658qX","13","6eb5001b677fdc38ca0637042e45d51e",25729,496)

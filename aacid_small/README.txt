@@ -61,6 +61,9 @@ docker exec -it web bash -c 'for f in /app/aacid_small/*.jsonl; do echo "Process
   - aacid__upload_records_chinese_2025_10__20251027T001008Z__356023__4oEoVUyoNnP8JJowZzTbW9 / aacid__upload_files_chinese_2025_10__20251026T233347Z__T2yhoC3BmYYND5PfBNztG8
   - aacid__upload_records_duxiu_epub__20240627T211626Z__5689553__E87FJtY3tHG4r3VdnfKqEC / aacid__upload_files_duxiu_epub__20240510T045054Z__ACEPBGitTY6SEmsBYdaN2t
 - Prioritize `upload/duxiu_main/v/djvu/` filenames over `upload/duxiu_main2/国学大师资源库/guji` filenames, and mark these folders as containing CADAL instead of Duxiu: aacid__upload_records_duxiu_main__20240627T215636Z__7047861__o8uhpK74SBdoXhoVmipPDG / aacid__upload_records_duxiu_main2__20250115T165157Z__1435512__9jFnhkSxgDs2BnyXjwmcVT / aacid__upload_files_duxiu_main__20240526T022910Z__nAFdBbuHziiafLx3AQXyEb
+- academia_edu files, to make sure they only get tagged with "journal_article" if there's no other metadata available
+  - One with also a zlib3 record: aacid__upload_files_academia_edu__20260327T064818Z__ghNBtKeo6gcsqQ9VvJY7jd / aacid__upload_records_academia_edu__20260323T100102Z__18877540__6uXx4t8mKWmqN5t3pN4tg2 / aacid__zlib3_records__20240809T183445Z__12219239__BTb6RLkJ2uMd28rVJofdbn
+  - One without any other records: aacid__upload_files_academia_edu__20260324T105545Z__ktkZKzrKWQFEUAmFygiyRZ / aacid__upload_records_academia_edu__20260324T062344Z__56620703__48rvbW83wj7c2mQvHb9j3t
 
 # DuXiu
 - Record from 2024, file from 2025, should have `duxiu/initial_release/` filepath prefix: aacid__duxiu_records__20240305T000000Z__CXyWUjB4F9UUjvdgvWaRSZ / aacid__duxiu_files__20250127T143347Z__JgZoFbbqMNEgHDctxFEquh

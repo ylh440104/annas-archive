@@ -10,6 +10,8 @@ INSERT INTO `annas_archive_meta__aacid__upload_files` VALUES("aacid__upload_file
 ,("aacid__upload_files_aaaaarg__20240510T042523Z__22KTew6TAkQbvmNuhWRJbC","3bd65b2854d5630ae97fe20bbcfdc905",NULL,1344,406)
 ,("aacid__upload_files_aaaaarg__20240510T042523Z__HTNaeoyLAQivpUARsrpf3h","ac45422767acb6a93f162bfd9f89ca73",NULL,2073,343)
 ,("aacid__upload_files_aaaaarg__20240510T042523Z__SwrpgL5nCEkKb3vE286xxz","9634cd44ceb8e5598553b19eeae6d93e",NULL,2416,344)
+,("aacid__upload_files_academia_edu__20260324T105545Z__ktkZKzrKWQFEUAmFygiyRZ","0870ff1c40761d4c73e8cbc5f4b2b4bc",NULL,21586,399)
+,("aacid__upload_files_academia_edu__20260327T064818Z__ghNBtKeo6gcsqQ9VvJY7jd","e36a204e23d4def739ce5be494e66555",NULL,21186,400)
 ,("aacid__upload_files_acm__20240525T222031Z__XX9e5tKC2kKXARNXPLtw53","adbba0721183ffb3ea62a4a6bdc264be",NULL,2760,287)
 ,("aacid__upload_files_acm__20240525T232722Z__EjYzFqWDsMfofNx6uwaZFe","a6f0e784f67114741fc8acb87cbc177e",NULL,3047,280)
 ,("aacid__upload_files_airitibooks__20241216T032911Z__knZfkvKo7C5Bb4B7QVfiLJ","3f9561459a12039fba4797a163dd4b53",NULL,11946,414)

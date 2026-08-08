@@ -557,6 +557,14 @@ def UNIFIED_DATA_MERGE_EXCEPT(excluded: list[str]) -> dict[str, list[str]]:
     return {"___excluded": excluded}
 
 
+def UNIFIED_DATA_MERGE_EXCEPT_VALUES(record_types: list[str], excluded_values: list[str]) -> dict[str, Any]:
+    return {"___excluded_values": {"record_types": record_types, "excluded_values": excluded_values}}
+
+
+def UNIFIED_DATA_MERGE_ONLY_IF_EXCLUSIVE(record_types: list[str]) -> dict[str, list[str]]:
+    return {"___only_if_exclusive": record_types}
+
+
 def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]], iterations: list[Any]) -> tuple[str, list[str], dict[str, Any]]:
     best_str = ""
     multiple_str = []
@@ -566,20 +574,27 @@ def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]]
         for source_type, field_name in iteration:
             if source_type == UNIFIED_DATA_MERGE_ALL:
                 for found_source_type in source_records_by_type:
-                    expanded_iteration.append((found_source_type, field_name))
+                    expanded_iteration.append((found_source_type, field_name, []))
             elif type(source_type) is dict and "___excluded" in source_type:
                 for found_source_type in source_records_by_type:
                     if found_source_type not in source_type["___excluded"]:
-                        expanded_iteration.append((found_source_type, field_name))
+                        expanded_iteration.append((found_source_type, field_name, []))
+            elif type(source_type) is dict and "___excluded_values" in source_type:
+                for found_source_type in source_type["___excluded_values"]["record_types"]:
+                    expanded_iteration.append((found_source_type, field_name, source_type["___excluded_values"]["excluded_values"]))
+            elif type(source_type) is dict and "___only_if_exclusive" in source_type:
+                if len([inner_source_record for inner_source_records in source_records_by_type.values() for inner_source_record in inner_source_records]) == 1:
+                    for found_source_type in source_type["___only_if_exclusive"]:
+                        expanded_iteration.append((found_source_type, field_name, []))
             elif type(source_type) is list:
                 for found_source_type in source_type:
-                    expanded_iteration.append((found_source_type, field_name))
+                    expanded_iteration.append((found_source_type, field_name, []))
             elif type(source_type) is str:
-                expanded_iteration.append((source_type, field_name))
+                expanded_iteration.append((source_type, field_name, []))
             else:
                 raise Exception(f"Unexpected {source_type=} in merge_file_unified_data_strings")
         new_strings_this_iteration = []
-        for source_type, field_name in expanded_iteration:
+        for source_type, field_name, excluded_values in expanded_iteration:
             for source_record in source_records_by_type[source_type]:
                 if field_name.endswith("_best"):
                     strings_to_add = [(source_record["file_unified_data"][field_name])]
@@ -588,6 +603,8 @@ def merge_file_unified_data_strings(source_records_by_type: dict[str, list[Any]]
                 else:
                     raise Exception(f"Unsupported field_name in merge_file_unified_data_strings: {field_name}")
                 for string_to_add in strings_to_add:
+                    if string_to_add in excluded_values:
+                        continue
                     string = string_to_add.strip()
                     multiple_str.append(string)
                     new_strings_this_iteration.append(string)
@@ -2061,7 +2078,9 @@ def get_aarecords_internal_mysql_finalize(
         aarecord["file_unified_data"]["content_type_best"], _content_type_additional, debug_by_id[aarecord_id]["content_type_provenance"] = merge_file_unified_data_strings(
             source_records_primary_linked_meta_and_first_pass_by_type,
             [
-                [("aac_upload", "content_type_best")],  # Here aac_upload is actually high quality since it's all hardcoded.
+                # Here aac_upload is actually high quality since it's all hardcoded, except journal_articles have a bit too many false positives to completely
+                # move into the separate index..
+                [(UNIFIED_DATA_MERGE_EXCEPT_VALUES(["aac_upload"], ["journal_article"]), "content_type_best")],
                 [("lgrsnf_book", "content_type_best")],
                 [("lgrsfic_book", "content_type_best")],
                 [("lgli_file", "content_type_best")],
@@ -2073,8 +2092,10 @@ def get_aarecords_internal_mysql_finalize(
                 [("ol_book_dicts_primary_linked", "content_type_best")],
                 [("scihub_doi", "content_type_best")],
                 # `aac_hathi`: we don't get `content_type_best`.
-                [(UNIFIED_DATA_MERGE_EXCEPT(["oclc", "aac_libby", "aac_isbngrp", "aac_oclc_library"]), "content_type_best")],
-                [(UNIFIED_DATA_MERGE_ALL, "content_type_best")],
+                [(UNIFIED_DATA_MERGE_EXCEPT(["aac_upload", "oclc", "aac_libby", "aac_isbngrp", "aac_oclc_library"]), "content_type_best")],
+                [(UNIFIED_DATA_MERGE_EXCEPT(["aac_upload"]), "content_type_best")],
+                # For aac_upload journal_articles, only tag them as such if they don't have any other metadata whatsoever.
+                [(UNIFIED_DATA_MERGE_ONLY_IF_EXCLUSIVE(["aac_upload"]), "content_type_best")],
             ],
         )
         if aarecord["file_unified_data"]["content_type_best"] == "":

@@ -18,7 +18,7 @@ rm -rf libgen_new
 mkdir libgen_new
 cd libgen_new
 # Use `unrar e` instead of `unrar x` because sometimes it contains `libgen_new` as a prefix, and sometimes it doesn't (and there are any subdirectories so this is safe).
-unrar e /temp-dir/libgenli_db/libgen_new*.part001.rar
+unrar e $(ls -t /temp-dir/libgenli_db/libgen_new*.part001.rar | head -1)
 cd ..
 chown -R 999:999 libgen_new
 

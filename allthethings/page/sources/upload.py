@@ -336,7 +336,7 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
                 cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
                 if cadal_ssno_filename is not None:
                     allthethings.utils.add_identifier_unified(aac_upload_book_dict["file_unified_data"], "cadal_ssno", cadal_ssno_filename)
-            if (subcollection in ["duxiu_epub", "duxiu_main", "duxiu_main2", "woz9ts_duxiu"]) and (not filepath_raw_str.rsplit("/", 1)[-1].startswith("TS")):
+            if (subcollection in ["duxiu_epub", "duxiu_main", "duxiu_main2", "woz9ts_duxiu", "duxiu_main_202602"]) and (not filepath_raw_str.rsplit("/", 1)[-1].startswith("TS")):
                 if ("/guji/" in filepath_raw_str_lower) or (".djvu" in filepath_raw_str_lower) or ("/djvu/" in filepath_raw_str_lower) or ("cadal" in filepath_raw_str_lower):
                     cadal_ssno_filename = allthethings.utils.extract_ssid_or_ssno_from_filepath(filepath_raw_str)
                     if cadal_ssno_filename is not None:
@@ -443,6 +443,10 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
         elif "academia_edu" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
         elif "nexus_stc_2026_03" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
+        elif "us_gov_tech_reports" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
+        elif "r_theses" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
         elif "degruyter" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             if any("DeGruyter Journals" in filename for filename in aac_upload_book_dict["aa_upload_derived"]["original_filename_multiple"]):

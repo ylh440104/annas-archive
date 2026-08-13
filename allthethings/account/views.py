@@ -544,7 +544,7 @@ def referrals_page():
             return allthethings.utils.sign_in_first_message(), 403
 
         cursor.execute(
-            'SELECT cost_cents_usd, created, date(created) as day, json_unquote(json_extract(json, "$.method")) AS method FROM mariapersist_donations WHERE json_extract(json, "$.cookies_ref_id") = %(account_id)s AND processing_status = 1 ORDER BY created DESC LIMIT 100000',
+            'SELECT cost_cents_usd, created, date(created) as day, json_unquote(json_extract(json, "$.method")) AS method FROM mariapersist_donations WHERE json_extract(json, "$.cookies_ref_id") = %(account_id)s AND processing_status = 1 ORDER BY created ASC LIMIT 100000',
             {"account_id": account_id},
         )
         referrals = cursor.fetchall()
@@ -570,7 +570,7 @@ def referrals_page():
         return render_template(
             "account/referrals.html",
             header_active="account/referrals",
-            earnings_by_day=[{"day": day, "earnings": babel.numbers.format_currency(earnings, "USD", locale=get_locale())} for day, earnings in earnings_by_day.items()],
+            earnings_by_day=list(reversed([{"day": day, "earnings": babel.numbers.format_currency(earnings, "USD", locale=get_locale())} for day, earnings in earnings_by_day.items()])),
             counts_by_day=counts_by_day,
             account_id=account_id,
             earnings_total=babel.numbers.format_currency(earnings_total, "USD", locale=get_locale()),

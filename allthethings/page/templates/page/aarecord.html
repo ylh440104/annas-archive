@@ -465,6 +465,9 @@
       <script>
         (function() {
           const md5 = {{ aarecord_id_split[1] | tojson }};
+
+          navigator.sendBeacon("/dyn/log_md5?md5=" + md5);
+
           for (const el of document.querySelectorAll(".js-download-link")) {
             // Increase counter when clicked.
             el.addEventListener("click", function() {

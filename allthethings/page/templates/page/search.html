@@ -311,7 +311,9 @@
           {% elif search_dict.search_index_short == 'digital_lending' and search_input != '' %}
             document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = {{ ((search_dict.primary_hits_total_obj.value | string) + ('+' if search_dict.primary_hits_total_obj.relation == 'gte' else '')) | tojson }}
           {% elif search_dict.search_index_short == 'meta' and search_input != '' %}
-            document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = {{ ((search_dict.primary_hits_total_obj.value | string) + ('+' if search_dict.primary_hits_total_obj.relation == 'gte' else '')) | tojson }}
+            if (document.querySelector('.js-search-tab-count-aarecords_metadata')) {
+              document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = {{ ((search_dict.primary_hits_total_obj.value | string) + ('+' if search_dict.primary_hits_total_obj.relation == 'gte' else '')) | tojson }}
+            }
           {% endif %}
 
           // "text/css" for DDOS-GUARD caching.
@@ -326,7 +328,9 @@
               document.querySelector('.js-search-tab-count-aarecords_digital_lending').innerText = json.aarecords_digital_lending.value != -1 ? `${json.aarecords_digital_lending.timed_out ? '~' : ''}${json.aarecords_digital_lending.value_formatted}${json.aarecords_digital_lending.relation == 'gte' ? '+' : ''}` : '';
             {% endif %}
             {% if search_dict.search_index_short != 'meta' or search_input == '' %}
-              document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''}` : '';
+              if (document.querySelector('.js-search-tab-count-aarecords_metadata')) {
+                document.querySelector('.js-search-tab-count-aarecords_metadata').innerText = json.aarecords_metadata.value != -1 ? `${json.aarecords_metadata.timed_out ? '~' : ''}${json.aarecords_metadata.value_formatted}${json.aarecords_metadata.relation == 'gte' ? '+' : ''}` : '';
+              }
             {% endif %}
 
             if (json.aarecords_journals.value > 0) {

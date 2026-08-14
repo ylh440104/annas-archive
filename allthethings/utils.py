@@ -898,7 +898,7 @@ def add_nocache_to_headers(headers):
 DDG_CHECK_COOKIE_NAME = "aa_ddg_check"
 
 
-def check_for_recent_ddg_cookie(minutes=None, resp=None):
+def check_for_recent_ddg_cookie(minutes=None):
     assert SECRET_KEY
 
     ddg_check = None
@@ -913,8 +913,7 @@ def check_for_recent_ddg_cookie(minutes=None, resp=None):
     if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))):
         ddg_check_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
         ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires}, key=SECRET_KEY, algorithm="HS256")
-        if resp is None:
-            resp = flask.make_response(flask.redirect(flask.request.full_path))
+        resp = flask.make_response(flask.redirect(flask.request.full_path))
         resp.set_cookie(
             key=DDG_CHECK_COOKIE_NAME,
             value=strip_jwt_prefix(ddg_check_token),
@@ -928,7 +927,7 @@ def check_for_recent_ddg_cookie(minutes=None, resp=None):
             if cookie_name.startswith("__ddg") or cookie_name.startswith("ddg"):
                 resp.delete_cookie(cookie_name, path="/", domain=flask.g.base_domain)
         return resp
-    return resp
+    return None
 
 
 def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None):
@@ -937,7 +936,7 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None)
             return ddg_cookie_resp
     else:
         if not check_is_member(flask.request.cookies, mariapersist_engine):
-            return check_for_recent_ddg_cookie(minutes=minutes, resp=flask.redirect(flask.request.full_path + "&check=1"))
+            return flask.redirect(flask.request.full_path + "&check=1")
     return None
 
 

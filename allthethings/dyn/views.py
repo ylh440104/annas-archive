@@ -1195,7 +1195,7 @@ def search_counts_page():
                     if "hits" in result:
                         result["hits"]["total"]["value_formatted"] = babel_numbers.format_decimal(result["hits"]["total"]["value"], locale=get_locale())
                         total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]] = result["hits"]["total"]
-                    if result["timed_out"]:
+                    if result.get("timed_out"):
                         total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]]["timed_out"] = True
                         any_timeout = True
                     total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]]["took"] = result["took"]

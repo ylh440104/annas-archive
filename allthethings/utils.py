@@ -953,34 +953,36 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None,
     if flask.request.args.get("check") in [1, "1"]:
         if (ddg_cookie_resp := check_for_recent_ddg_cookie(minutes=10)) is not None:
             return ddg_cookie_resp
-    else:
-        if (account_id := check_skip_browser_checks_and_get_account_id(flask.request.cookies, mariapersist_engine)) is not None:
-            print(f"Member accessing protected url: {account_id=} {member_protected_page_type=} {flask.request.url=}")
+        return None
 
-            if member_protected_page_type is not None:
-                with mariapersist_engine.connect() as connection:
-                    cursor = get_cursor_ping_conn(connection)
-                    hour_since_epoch = int(time.time() / 3600)
-                    cursor.execute(
-                        "INSERT INTO mariapersist_member_protected_page_hourly (account_id, hour_since_epoch, page_type, count) VALUES (%(account_id)s, %(hour_since_epoch)s, %(page_type)s, 1) ON DUPLICATE KEY UPDATE count = count + 1 RETURNING count",
-                        {"account_id": account_id, "hour_since_epoch": hour_since_epoch, "page_type": MEMBER_PROTECTED_PAGE_TYPES[member_protected_page_type]},
+    if (account_id := check_skip_browser_checks_and_get_account_id(flask.request.cookies, mariapersist_engine)) is not None:
+        print(f"Member accessing protected url: {account_id=} {member_protected_page_type=} {flask.request.url=}")
+
+        if member_protected_page_type is not None:
+            with mariapersist_engine.connect() as connection:
+                cursor = get_cursor_ping_conn(connection)
+                hour_since_epoch = int(time.time() / 3600)
+                cursor.execute(
+                    "INSERT INTO mariapersist_member_protected_page_hourly (account_id, hour_since_epoch, page_type, count) VALUES (%(account_id)s, %(hour_since_epoch)s, %(page_type)s, 1) ON DUPLICATE KEY UPDATE count = count + 1 RETURNING count",
+                    {"account_id": account_id, "hour_since_epoch": hour_since_epoch, "page_type": MEMBER_PROTECTED_PAGE_TYPES[member_protected_page_type]},
+                )
+                count_for_account_and_hour_and_type = fetch_one_field(cursor)
+                cursor.execute("COMMIT")
+
+                if (member_max_per_hour_per_type is not None) and (count_for_account_and_hour_and_type > member_max_per_hour_per_type):
+                    print(
+                        f"Member exceeded hourly protected page count; giving captcha {account_id=} {member_protected_page_type=} {count_for_account_and_hour_and_type=} {member_max_per_hour_per_type=} {flask.request.url=}"
                     )
-                    count_for_account_and_hour_and_type = fetch_one_field(cursor)
-                    cursor.execute("COMMIT")
-
-                    if (member_max_per_hour_per_type is not None) and (count_for_account_and_hour_and_type > member_max_per_hour_per_type):
-                        print(
-                            f"Member exceeded hourly protected page count; giving captcha {account_id=} {member_protected_page_type=} {count_for_account_and_hour_and_type=} {member_max_per_hour_per_type=} {flask.request.url=}"
-                        )
-                    else:
-                        return None
-            else:
-                return None
-
-        if flask.request.full_path.endswith("&check=1"):
-            return flask.redirect(flask.request.full_path)
+                else:
+                    return None
         else:
-            return flask.redirect(flask.request.full_path + "&check=1")
+            return None
+
+    if flask.request.full_path.endswith("&check=1"):
+        return flask.redirect(flask.request.full_path)
+    else:
+        return flask.redirect(flask.request.full_path + "&check=1")
+
     raise Exception("Unreachable in check_for_recent_ddg_cookie_or_membership")
 
 

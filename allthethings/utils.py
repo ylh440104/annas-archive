@@ -36,6 +36,7 @@ import email.policy
 import py_pinyin_split
 import natsort
 import random
+import string
 from sqlalchemy.orm import Session
 
 from flask_babel import gettext, get_babel, force_locale
@@ -910,9 +911,11 @@ def check_for_recent_ddg_cookie(minutes=None):
         except jwt.exceptions.InvalidTokenError:
             pass
 
-    if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))):
+
+    if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))) or ((flask.request.cookies.get("__ddg5_") or "_INVALID_") != (ddg_check.get("ddg5") or "_INVALID2_")):
+        ddg5 = ''.join(random.choices(string.ascii_letters + string.digits, k=16))
         ddg_check_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
-        ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires}, key=SECRET_KEY, algorithm="HS256")
+        ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires, "ddg5": ddg5}, key=SECRET_KEY, algorithm="HS256")
         resp = flask.make_response(flask.redirect(flask.request.full_path))
         resp.set_cookie(
             key=DDG_CHECK_COOKIE_NAME,
@@ -926,6 +929,15 @@ def check_for_recent_ddg_cookie(minutes=None):
         for cookie_name in flask.request.cookies:
             if cookie_name.startswith("__ddg") or cookie_name.startswith("ddg"):
                 resp.delete_cookie(cookie_name, path="/", domain=flask.g.base_domain)
+        # This is undocumented in DDOS-Guard, but changing ddg5 forces a recheck, and they will keep our new value, so we can verify it against our signed JWT.
+        resp.set_cookie(
+            key="__ddg5_",
+            value=ddg5,
+            expires=None,
+            httponly=True,
+            secure=False,
+            domain=flask.g.base_domain,
+        )
         return resp
     return None
 
@@ -939,7 +951,10 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None)
             account_id = get_UNCHECKED_account_id(flask.request.cookies)
             print(f"Member accessing protected url: {account_id=} {flask.request.url=}")
         else:
-            return flask.redirect(flask.request.full_path + "&check=1")
+            if flask.request.full_path.endswith("&check=1"):
+                return flask.redirect(flask.request.full_path)
+            else:
+                return flask.redirect(flask.request.full_path + "&check=1")
     return None
 
 

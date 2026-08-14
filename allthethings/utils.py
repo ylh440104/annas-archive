@@ -935,7 +935,10 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None)
         if (ddg_cookie_resp := check_for_recent_ddg_cookie(minutes=10)) is not None:
             return ddg_cookie_resp
     else:
-        if not check_is_member(flask.request.cookies, mariapersist_engine):
+        if check_skip_browser_checks(flask.request.cookies, mariapersist_engine):
+            account_id = get_UNCHECKED_account_id(flask.request.cookies)
+            print(f"Member accessing protected url: {account_id=} {flask.request.url=}")
+        else:
             return flask.redirect(flask.request.full_path + "&check=1")
     return None
 
@@ -1104,6 +1107,17 @@ def check_is_member(cookies, mariapersist_engine):
         return False
 
 
+def check_skip_browser_checks(cookies, mariapersist_engine):
+    with Session(mariapersist_engine) as mariapersist_session:
+        cursor = get_cursor_ping(mariapersist_session)
+        account_id = get_active_account_id_from_cookies(cursor, cookies)
+        if account_id is not None:
+            account_fast_download_info = get_account_fast_download_info(mariapersist_session, account_id)
+            if account_fast_download_info is not None:
+                return account_fast_download_info["skip_browser_checks"]
+        return False
+
+
 @functools.cache
 def membership_tier_names(display_lang):
     with force_locale(display_lang):
@@ -1201,6 +1215,13 @@ MEMBERSHIP_TELEGRAM_URL = {
     "3": "",
     "4": MEMBERS_TELEGRAM_URL,
     "5": MEMBERS_TELEGRAM_URL,
+}
+MEMBERSHIP_SKIP_BROWSER_CHECKS = {
+    "1": False,
+    "2": False,
+    "3": True,
+    "4": True,
+    "5": True,
 }
 MEMBERSHIP_EXCHANGE_RATE_RMB = 7.25
 MEMBERSHIP_EXCHANGE_RATE_JPY = 150.0
@@ -1348,6 +1369,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
         "recently_downloaded_md5s": recently_downloaded_md5s,
         "downloads_per_day": downloads_per_day,
         "telegram_url": MEMBERSHIP_TELEGRAM_URL[max_tier],
+        "skip_browser_checks": MEMBERSHIP_SKIP_BROWSER_CHECKS[max_tier],
         "downloads_done_today": downloads_done_today,
         # Warning: this only turns True when a user has at least one membership:
         "skip_memberships_limit": skip_memberships_limit,

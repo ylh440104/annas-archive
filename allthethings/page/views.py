@@ -817,7 +817,7 @@ def codes_prefix_matcher(s: bytes) -> bytes:
 @page.post("/codes/")
 @allthethings.utils.no_cache()
 def codes_page() -> ResponseReturnValue:
-    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine, member_protected_page_type="codes", member_max_per_hour_per_type=60 * 3)) is not None:
         return ddg_cookie_resp
 
     DIR_LIST_LIMIT = 5000
@@ -1385,7 +1385,7 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
-    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine, member_protected_page_type="aarecord", member_max_per_hour_per_type=60 * 10)) is not None:
         return ddg_cookie_resp
 
     with Session(engine):
@@ -1480,7 +1480,7 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
         # TODO:TRANSLATE
         return "Only available on the primary websites " + ", ".join(g.official_domains), 404
 
-    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine, member_protected_page_type="scidb", member_max_per_hour_per_type=60 * 1)) is not None:
         return ddg_cookie_resp
 
     doi_input = doi_input.strip().replace("\n", "")

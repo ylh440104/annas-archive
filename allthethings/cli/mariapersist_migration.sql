@@ -284,3 +284,12 @@ CREATE TABLE mariapersist_giftcards (
 
 INSERT INTO mariapersist_accounts (account_id, display_name) VALUES ("ANNATST", "ANNATST");
 INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration) VALUES ("ANNATST", 5, NOW() + INTERVAL 10 YEAR);
+
+CREATE TABLE mariapersist_member_protected_page_hourly (
+    `account_id` CHAR(7) NOT NULL,
+    `hour_since_epoch` BIGINT NOT NULL,
+    `page_type` TINYINT(1) NOT NULL, # allthethings.utils.MEMBER_PROTECTED_PAGE_TYPES
+    `count` INT NOT NULL,
+    PRIMARY KEY (`account_id`,`hour_since_epoch`,`page_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+

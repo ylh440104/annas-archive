@@ -502,7 +502,9 @@ def search_page() -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
-    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=5)) is not None:
+    if (
+        ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=5, member_protected_page_type="search", member_max_per_hour_per_type=60 * 3)
+    ) is not None:
         return ddg_cookie_resp
 
     search_input = request.args.get("q", "").strip()

@@ -1560,6 +1560,7 @@ def log_search():
     #         mariapersist_session.commit()
     return ""
 
+
 @dyn.post("/dyn/log_md5")
 @allthethings.utils.no_cache()
 def log_md5():

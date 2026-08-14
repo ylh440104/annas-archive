@@ -3076,7 +3076,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 break  # Sometimes paths end in "/" or "\"
             filepath_from_codes_split_so_far = f"{filepath_from_codes_split_so_far}{new_part}"
             code_base64 = base64.b64encode(f"filepath:{filepath_from_codes_split_so_far}".encode()).decode()
-            filepath_from_codes_parts.append((new_part, f"/member_codes?prefix_b64={code_base64}"))
+            filepath_from_codes_parts.append((new_part, f"/codes?prefix_b64={code_base64}"))
             filepath_from_codes_split_pos += 2
 
     additional["original_filename_best_name_only"] = (

@@ -16,7 +16,7 @@ import urllib.parse
 import cachetools
 import threading
 
-from flask import g, Blueprint, render_template, make_response, redirect, request, url_for, send_from_directory
+from flask import g, Blueprint, render_template, make_response, redirect, request, send_from_directory, url_for
 from flask.typing import ResponseReturnValue
 from allthethings.extensions import engine, es, es_aux, mariapersist_engine
 from sqlalchemy import text
@@ -799,21 +799,7 @@ def torrents_group_page(group: str) -> ResponseReturnValue:
 @page.get("/member_codes/")
 @allthethings.utils.no_cache()
 def member_codes_page() -> ResponseReturnValue:
-    prefix_arg = request.args.get("prefix") or ""
-    if len(prefix_arg) > 0:
-        prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
-        return redirect(f"/member_codes?prefix_b64={prefix_b64_redirect}", code=301)
-
-    with Session(mariapersist_engine) as mariapersist_session:
-        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
-        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
-        if account_id is None:
-            return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
-
-        account_fast_download_info = allthethings.utils.get_account_fast_download_info(mariapersist_session, account_id)
-        if account_fast_download_info is None:
-            return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
-    return codes_page()
+    return redirect(url_for("page.codes_page", **request.args), code=302)  # type: ignore[arg-type]
 
 
 def code_make_label(bytestr: bytes) -> str:
@@ -831,6 +817,9 @@ def codes_prefix_matcher(s: bytes) -> bytes:
 @page.post("/codes/")
 @allthethings.utils.no_cache()
 def codes_page() -> ResponseReturnValue:
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+        return ddg_cookie_resp
+
     DIR_LIST_LIMIT = 5000
     PREFIX_EXPANSION_LIMIT = 500
     INTERESTING_LABELS = [
@@ -888,7 +877,7 @@ def codes_page() -> ResponseReturnValue:
         prefix_arg = request.args.get("prefix") or ""
         if len(prefix_arg) > 0:
             prefix_b64_redirect = base64.b64encode(prefix_arg.encode()).decode()
-            return redirect(f"/member_codes?prefix_b64={prefix_b64_redirect}", code=301)
+            return redirect(f"/codes?prefix_b64={prefix_b64_redirect}", code=301)
 
         prefix_b64 = request.args.get("prefix_b64") or ""
         try:
@@ -1027,7 +1016,7 @@ def codes_page() -> ResponseReturnValue:
                         {
                             "label": label,
                             "records": last_record["row_number_order_by_code"] - first_record["row_number_order_by_code"] + 1,
-                            "link": f"/member_codes?prefix_b64={code_b64}",
+                            "link": f"/codes?prefix_b64={code_b64}",
                             "highlight": highlight,
                         }
                     )
@@ -1049,7 +1038,7 @@ def codes_page() -> ResponseReturnValue:
                             "label": label if prefix_is_dir else (f"{label}⋯"),
                             "codes": last_record["dense_rank_order_by_code"] - first_record["dense_rank_order_by_code"] + 1,
                             "records": last_record["row_number_order_by_code"] - first_record["row_number_order_by_code"] + 1,
-                            "link": f"/member_codes?prefix_b64={longest_prefix_b64}",
+                            "link": f"/codes?prefix_b64={longest_prefix_b64}",
                             "highlight": highlight,
                             "code_item": allthethings.utils.make_code_for_display({"key": label[:-1], "value": ""}) if prefix_bytes == b"" else None,
                         }
@@ -1072,14 +1061,14 @@ def codes_page() -> ResponseReturnValue:
 
             dir_path = None
             if prefix_is_dir:
-                dir_path = [{"label": code_make_label(code_prefix + b":"), "link": f'/member_codes?prefix_b64={base64.b64encode(code_prefix + b":").decode()}'}]
+                dir_path = [{"label": code_make_label(code_prefix + b":"), "link": f'/codes?prefix_b64={base64.b64encode(code_prefix + b":").decode()}'}]
                 next_from = len(code_prefix) + 1
                 for i, char in enumerate(prefix_bytes):
                     if char in [ord("/"), ord("\\")]:
                         dir_path.append(
                             {
                                 "label": code_make_label(prefix_bytes[next_from : i + 1]),
-                                "link": f"/member_codes?prefix_b64={base64.b64encode(prefix_bytes[:i+1]).decode()}",
+                                "link": f"/codes?prefix_b64={base64.b64encode(prefix_bytes[:i+1]).decode()}",
                             }
                         )
                         next_from = i + 1
@@ -1396,6 +1385,9 @@ def render_aarecord(record_id: str) -> ResponseReturnValue:
     if allthethings.utils.DOWN_FOR_MAINTENANCE:
         return render_template("page/maintenance.html", header_active="home/maintenance")
 
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+        return ddg_cookie_resp
+
     with Session(engine):
         ids = [record_id]
         if not allthethings.utils.validate_aarecord_ids(ids):
@@ -1488,6 +1480,9 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
         # TODO:TRANSLATE
         return "Only available on the primary websites " + ", ".join(g.official_domains), 404
 
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie_or_membership(mariapersist_engine)) is not None:
+        return ddg_cookie_resp
+
     doi_input = doi_input.strip().replace("\n", "")
 
     if doi_input != doi_input.lower():
@@ -1514,14 +1509,8 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
         return render_template("page/scidb.html", **render_fields)
 
     fast_scidb = False
-    # verified = False
-    # if str(request.args.get("scidb_verified") or "") == "1":
-    #     verified = True
     if allthethings.utils.check_is_member(request.cookies, mariapersist_engine):
         fast_scidb = True
-        # verified = True
-    # if not verified:
-    #     return redirect(f"/scidb/{doi_input}?scidb_verified=1", code=302)
 
     with Session(engine):
         try:
@@ -1923,6 +1912,9 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     #         no_cloudflare=True,
     #         canonical_md5=canonical_md5,
     #     )
+
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie(minutes=2)) is not None:
+        return ddg_cookie_resp
 
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]) or canonical_md5 != md5_input:
         return redirect(f"/md5/{md5_input}", code=302)

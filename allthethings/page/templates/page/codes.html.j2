@@ -29,12 +29,12 @@
     </div>
   {% endif %}
 
-  <form action="/member_codes" method="get" class="mt-4">
+  <form action="/codes" method="get" class="mt-4">
     <div class="mb-1">
       <input name="prefix" value="{{ prefix_label }}" placeholder="{{ gettext('page.codes.prefix') }}" class="js-slash-focus grow bg-black/6.7 px-2 py-1 mr-2 rounded text-sm w-full">
     </div>
     <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600 text-sm" type="submit">{{ gettext('common.form.go') }}</button>
-    <a href="/member_codes" class="custom-a bg-[#777] hover:bg-[#999] text-white py-1 px-3 rounded text-sm">{{ gettext('common.form.reset') }}</a>
+    <a href="/codes" class="custom-a bg-[#777] hover:bg-[#999] text-white py-1 px-3 rounded text-sm">{{ gettext('common.form.reset') }}</a>
     {% set search_start = '/search?q="{}"'.format(prefix_label) %}
     <a class="custom-a bg-[#777] hover:bg-[#999] text-white py-1 px-3 rounded text-sm" href="{{ search_start }}">{{ gettext('page.codes.search_archive_start') }}</a>
   </form>
@@ -50,7 +50,7 @@
       <div class="font-bold" t-msgid="page.codes.known_code_prefix">Known code prefix <q><t-expr t-key=key>{{ code_item.key }}</t-expr></q></div>
       <table class="text-sm">
         <tbody>
-        <tr class=""><td class="pr-8 pb-1" t-msgid="page.codes.code_prefix">Prefix</td><td><a href="/member_codes?prefix={{ code_item.key }}:"><q>{{ code_item.key }}</q></a></td></tr>
+        <tr class=""><td class="pr-8 pb-1" t-msgid="page.codes.code_prefix">Prefix</td><td><a href="/codes?prefix={{ code_item.key }}:"><q>{{ code_item.key }}</q></a></td></tr>
         <tr class=""><td class="pr-8 pb-1" t-msgid="page.codes.code_label">Label</td><td>{{ code_item.info.label }}</td></tr>
         {% if code_item.info.description %}
         <tr class=""><td class="pr-8 pb-1" t-msgid="page.codes.code_description">Description</td><td class="py-2">{{ code_item.info.description }}</td></tr>

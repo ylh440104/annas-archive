@@ -582,6 +582,9 @@ def referrals_page():
 @account.get("/account/recover-secret-key/")
 @allthethings.utils.no_cache()
 def recover_secret_key_get():
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie(minutes=2)) is not None:
+        return ddg_cookie_resp
+
     return render_template("account/recover_secret_key.html", header_active="account/recover-secret-key", secret_key=None, error=None)
 
 
@@ -589,6 +592,9 @@ def recover_secret_key_get():
 @account.post("/account/recover-secret-key/")
 @allthethings.utils.no_cache()
 def recover_secret_key_post():
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie(minutes=2)) is not None:
+        return ddg_cookie_resp
+
     time.sleep(3)  # Slow down brute-force attempts
 
     identifier = request.form.get("identifier", "").strip()

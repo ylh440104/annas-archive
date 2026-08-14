@@ -212,7 +212,7 @@
             <!-- NOTE: Never set. Keeping in case we ever want to bring it back. -->
             <div class="mt-4 mb-2" style="font-size: 90%; color: #555">{{ gettext('page.search.header.update_info', last_data_refresh_date=(g.last_data_refresh_date | dateformat('long')), a_datasets=(dict(href="/datasets") | xmlattr)) }}</div>
 
-            <div class="mt-4 mb-2 hidden" style="font-size: 90%; color: #555">{{ gettext('page.search.header.codes_explorer', a_href=(' href=\"/member_codes\"' | safe) ) }}</div>
+            <div class="mt-4 mb-2 hidden" style="font-size: 90%; color: #555">{{ gettext('page.search.header.codes_explorer', a_href=(' href=\"/codes\"' | safe) ) }}</div>
           {% endif %}
         </div>
       </div>

@@ -895,6 +895,52 @@ def add_nocache_to_headers(headers):
     headers.add("X-AA-Debug-Cloudflare-CDN-Cache-Control", "no-cache,must-revalidate,max-age=0,s-maxage=0,stale-if-error=0")
 
 
+DDG_CHECK_COOKIE_NAME = "aa_ddg_check"
+
+
+def check_for_recent_ddg_cookie(minutes=None, resp=None):
+    assert SECRET_KEY
+
+    ddg_check = None
+    if DDG_CHECK_COOKIE_NAME in flask.request.cookies:
+        try:
+            ddg_check = jwt.decode(
+                jwt=JWT_PREFIX + flask.request.cookies[DDG_CHECK_COOKIE_NAME], key=SECRET_KEY, algorithms=["HS256"], options={"verify_signature": True, "require": ["iat"], "verify_iat": True}
+            )
+        except jwt.exceptions.InvalidTokenError:
+            pass
+
+    if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))):
+        ddg_check_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
+        ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires}, key=SECRET_KEY, algorithm="HS256")
+        if resp is None:
+            resp = flask.make_response(flask.redirect(flask.request.full_path))
+        resp.set_cookie(
+            key=DDG_CHECK_COOKIE_NAME,
+            value=strip_jwt_prefix(ddg_check_token),
+            expires=ddg_check_token_expires,
+            httponly=True,
+            secure=flask.g.secure_domain,
+            domain=flask.g.base_domain,
+            samesite="Lax",
+        )
+        for cookie_name in flask.request.cookies:
+            if cookie_name.startswith("__ddg") or cookie_name.startswith("ddg"):
+                resp.delete_cookie(cookie_name, path="/", domain=flask.g.base_domain)
+        return resp
+    return resp
+
+
+def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None):
+    if flask.request.args.get("check") in [1, "1"]:
+        if (ddg_cookie_resp := check_for_recent_ddg_cookie(minutes=10)) is not None:
+            return ddg_cookie_resp
+    else:
+        if not check_is_member(flask.request.cookies, mariapersist_engine):
+            return check_for_recent_ddg_cookie(minutes=minutes, resp=flask.redirect(flask.request.full_path + "&check=1"))
+    return None
+
+
 @functools.cache
 def get_md5_report_type_mapping(display_lang):
     with force_locale(display_lang):

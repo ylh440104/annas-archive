@@ -74,7 +74,7 @@ def databases():
         if not es_handle.ping():
             raise Exception(f"es_handle.ping failed for {es_name=}!")
         es_health_result = es_handle.cluster.health()
-        if es_health_result["status"] != "green" or es_health_result["timed_out"]:
+        if es_health_result["status"] != "green" or es_health_result.get("timed_out"):
             raise Exception(f"es_health_result failure for {es_name=} {es_health_result=}!")
     return "ok"
 
@@ -1198,7 +1198,7 @@ def search_counts_page():
                     if result.get("timed_out"):
                         total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]]["timed_out"] = True
                         any_timeout = True
-                    total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]]["took"] = result["took"]
+                    total_by_index_long[multi_searches[i * 2]["index"][0].split("__", 1)[0]]["took"] = result.get("took")
         except Exception as err:
             total_by_index_long["_errors"].append(allthethings.utils.print_and_get_secure_error_md5(err))
             pass

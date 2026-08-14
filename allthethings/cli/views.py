@@ -2036,7 +2036,7 @@ def mysql_build_smallstats_internal():
                     .search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, track_total_hits=True, aggs=allthethings.utils.search_query_aggs(), timeout="100s")
                     .body
                 )
-                if aggs_search_results_raw_by_search_index_long[search_index_long]["timed_out"]:
+                if aggs_search_results_raw_by_search_index_long[search_index_long].get("timed_out"):
                     raise Exception(f"Timed out: {search_index_long=}")
             except Exception:
                 # Simple retry, just once.
@@ -2045,9 +2045,10 @@ def mysql_build_smallstats_internal():
                     .search(index=allthethings.utils.all_virtshards_for_index(search_index_long), size=0, track_total_hits=True, aggs=allthethings.utils.search_query_aggs(), timeout="100s")
                     .body
                 )
-                if aggs_search_results_raw_by_search_index_long[search_index_long]["timed_out"]:
+                if aggs_search_results_raw_by_search_index_long[search_index_long].get("timed_out"):
                     raise Exception(f"Timed out: {search_index_long=}")
-            del aggs_search_results_raw_by_search_index_long[search_index_long]["took"]
+            if "took" in aggs_search_results_raw_by_search_index_long[search_index_long]:
+                del aggs_search_results_raw_by_search_index_long[search_index_long]["took"]
 
         smallstats_json = {
             "dataset_stats": dataset_stats,

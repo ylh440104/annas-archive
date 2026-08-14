@@ -911,9 +911,8 @@ def check_for_recent_ddg_cookie(minutes=None):
         except jwt.exceptions.InvalidTokenError:
             pass
 
-
     if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))) or ((flask.request.cookies.get("__ddg5_") or "_INVALID_") != (ddg_check.get("ddg5") or "_INVALID2_")):
-        ddg5 = ''.join(random.choices(string.ascii_letters + string.digits, k=16))
+        ddg5 = "".join(random.choices(string.ascii_letters + string.digits, k=16))
         ddg_check_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
         ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires, "ddg5": ddg5}, key=SECRET_KEY, algorithm="HS256")
         resp = flask.make_response(flask.redirect(flask.request.full_path))

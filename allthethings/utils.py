@@ -897,6 +897,7 @@ def add_nocache_to_headers(headers):
 
 
 DDG_CHECK_COOKIE_NAME = "aa_ddg_check"
+DDG_CHECK_DEFAULT_MINUTES = 15
 
 
 def check_for_recent_ddg_cookie(minutes=None):
@@ -911,7 +912,11 @@ def check_for_recent_ddg_cookie(minutes=None):
         except jwt.exceptions.InvalidTokenError:
             pass
 
-    if (ddg_check is None) or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or 10))) or ((flask.request.cookies.get("__ddg5_") or "_INVALID_") != (ddg_check.get("ddg5") or "_INVALID2_")):
+    if (
+        (ddg_check is None)
+        or (ddg_check["iat"] < (int(time.time()) - 60 * (minutes or DDG_CHECK_DEFAULT_MINUTES)))
+        or ((flask.request.cookies.get("__ddg5_") or "_INVALID_") != (ddg_check.get("ddg5") or "_INVALID2_"))
+    ):
         ddg5 = "".join(random.choices(string.ascii_letters + string.digits, k=16))
         ddg_check_token_expires = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(days=90)
         ddg_check_token = jwt.encode(payload={"iat": datetime.datetime.now(tz=datetime.timezone.utc), "exp": ddg_check_token_expires, "ddg5": ddg5}, key=SECRET_KEY, algorithm="HS256")
@@ -951,7 +956,7 @@ MEMBER_PROTECTED_PAGE_TYPES = {
 
 def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None, member_protected_page_type=None, member_max_per_hour_per_type=None):
     if flask.request.args.get("check") in [1, "1"]:
-        if (ddg_cookie_resp := check_for_recent_ddg_cookie(minutes=10)) is not None:
+        if (ddg_cookie_resp := check_for_recent_ddg_cookie(minutes=minutes)) is not None:
             return ddg_cookie_resp
         return None
 

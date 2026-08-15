@@ -1913,7 +1913,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     #         canonical_md5=canonical_md5,
     #     )
 
-    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie(minutes=2)) is not None:
+    if (ddg_cookie_resp := allthethings.utils.check_for_recent_ddg_cookie(minutes=7)) is not None:
         return ddg_cookie_resp
 
     if not allthethings.utils.validate_canonical_md5s([canonical_md5]) or canonical_md5 != md5_input:

@@ -3046,7 +3046,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
             cover_url = non_broken_covers[0]
         else:
             cover_url = ""
-    cover_url = cover_url.replace("s3proxy.cdn-zlib.sk/covers299", "covers.z-lib.sk/covers400")
+    cover_url = cover_url.replace("s3proxy.cdn-zlib.sk/covers299", "covers.z-lib.gd/covers400")
 
     # The order of filepath matters, particularly with upload_records due to `attempt_fix_chinese_filepath` (which often results in garbled text).
     # Deprioritize `upload/duxiu_main2/国学大师资源库/guji` since it's worse than `upload/duxiu_main/v/djvu/`

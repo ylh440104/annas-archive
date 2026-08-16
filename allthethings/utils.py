@@ -960,7 +960,9 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None,
             return ddg_cookie_resp
         return None
 
-    if (account_id := check_skip_browser_checks_and_get_account_id(flask.request.cookies, mariapersist_engine)) is not None:
+    if (account_id_and_skip_browser_checks_factor := check_skip_browser_checks_and_get_account_id(flask.request.cookies, mariapersist_engine)) is not None:
+        account_id, skip_browser_checks_factor = account_id_and_skip_browser_checks_factor
+
         print(f"Member accessing protected url: {account_id=} {member_protected_page_type=} {flask.request.url=}")
 
         if member_protected_page_type is not None:
@@ -974,7 +976,7 @@ def check_for_recent_ddg_cookie_or_membership(mariapersist_engine, minutes=None,
                 count_for_account_and_hour_and_type = fetch_one_field(cursor)
                 cursor.execute("COMMIT")
 
-                if (member_max_per_hour_per_type is not None) and (count_for_account_and_hour_and_type > member_max_per_hour_per_type):
+                if (member_max_per_hour_per_type is not None) and (count_for_account_and_hour_and_type > (member_max_per_hour_per_type * skip_browser_checks_factor)):
                     print(
                         f"Member exceeded hourly protected page count; giving captcha {account_id=} {member_protected_page_type=} {count_for_account_and_hour_and_type=} {member_max_per_hour_per_type=} {flask.request.url=}"
                     )
@@ -1162,8 +1164,8 @@ def check_skip_browser_checks_and_get_account_id(cookies, mariapersist_engine):
         if account_id is not None:
             account_fast_download_info = get_account_fast_download_info(mariapersist_session, account_id)
             if account_fast_download_info is not None:
-                if account_fast_download_info["skip_browser_checks"]:
-                    return account_id
+                if account_fast_download_info["skip_browser_checks_factor"] > 0:
+                    return account_id, account_fast_download_info["skip_browser_checks_factor"]
         return None
 
 
@@ -1265,12 +1267,12 @@ MEMBERSHIP_TELEGRAM_URL = {
     "4": MEMBERS_TELEGRAM_URL,
     "5": MEMBERS_TELEGRAM_URL,
 }
-MEMBERSHIP_SKIP_BROWSER_CHECKS = {
-    "1": False,
-    "2": False,
-    "3": True,
-    "4": True,
-    "5": True,
+MEMBERSHIP_SKIP_BROWSER_CHECKS_FACTOR = {
+    "1": 0,
+    "2": 0.2,
+    "3": 1,
+    "4": 1,
+    "5": 1,
 }
 MEMBERSHIP_EXCHANGE_RATE_RMB = 7.25
 MEMBERSHIP_EXCHANGE_RATE_JPY = 150.0
@@ -1418,7 +1420,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
         "recently_downloaded_md5s": recently_downloaded_md5s,
         "downloads_per_day": downloads_per_day,
         "telegram_url": MEMBERSHIP_TELEGRAM_URL[max_tier],
-        "skip_browser_checks": MEMBERSHIP_SKIP_BROWSER_CHECKS[max_tier],
+        "skip_browser_checks_factor": MEMBERSHIP_SKIP_BROWSER_CHECKS_FACTOR[max_tier],
         "downloads_done_today": downloads_done_today,
         # Warning: this only turns True when a user has at least one membership:
         "skip_memberships_limit": skip_memberships_limit,

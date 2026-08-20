@@ -1822,16 +1822,20 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 return render_template("page/aarecord_not_found.html", header_active="search", not_found_field=md5_input), 404
             aarecord: AarecordWithAdditional = aarecords[0]
             speed = 50000
-            domain, subserver = "", ""
+            domain, subserver, ip_domain = "", "", ""
             try:
                 if account_fast_download_info["downloads_done_today"] > 800:
-                    domain, subserver = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+                    domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
                     speed = 3000
                 else:
-                    domain, subserver = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+                    domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
                 path_info = aarecord["additional"]["partner_url_paths"][path_index]
             except Exception:
                 return redirect(f"/md5/{md5_input}", code=302)
+
+            if (request.args.get("ip") == "1") or (request.args.get("ipshort") == "1"):
+                domain = ip_domain
+
             url = (
                 ("https://" if not domain.startswith("http://") else "")
                 + domain

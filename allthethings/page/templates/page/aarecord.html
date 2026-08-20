@@ -335,10 +335,10 @@
           {% for label, url, extra in aarecord.additional.fast_partner_urls %}
             {% if label %}
               <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" class="js-download-link">{{ label }}</a>
-                <span class="ml-2 block sm:inline">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a></span>
+                <span class="ml-2 block sm:inline">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a> <a class="text-xs" href="{{ url }}?ip=1">(ip)<!-- TODO:TRANSLATE --></a></span>
               </li>
 
-              {% if loop.index == 12 %}
+              {% if loop.index == 6 %}
                 <li class="list-disc">{{ gettext(
                   'page.md5.box.download.dl_managers.links',
                   links=(format_list(download_mgr_links, style='standard') | safe),

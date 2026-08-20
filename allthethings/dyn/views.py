@@ -132,12 +132,13 @@ def api_md5_fast_download():
             return api_md5_fast_download_get_json(None, {"error": "Not a member"}), 403, {"Content-Type": "text/json; charset=utf-8"}
 
         speed = 50000
+        domain, subserver, ip_domain = "", "", ""
         try:
             if account_fast_download_info["downloads_done_today"] > 800:
-                domain, subserver = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+                domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
                 speed = 3000
             else:
-                domain, subserver = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+                domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
             path_info = aarecord["additional"]["partner_url_paths"][path_index]
         except Exception:
             return api_md5_fast_download_get_json(None, {"error": "Invalid domain_index or path_index"}), 400, {"Content-Type": "text/json; charset=utf-8"}

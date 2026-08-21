@@ -75,6 +75,8 @@
             </div>
           {% endif %}
 
+          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600 mb-2 w-full" type="submit">{{ gettext('page.search.submit') }}</button>
+
           <div class="font-bold mb-1">{{ gettext('page.search.filters.order_by.header') }}</div>
           <div>
             <select class="pr-8 mb-4 bg-black/6.7 px-2 py-1 rounded max-w-full" name="sort">
@@ -205,7 +207,7 @@
             </select>
           </div>
           
-          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600 mb-2" type="submit">{{ gettext('page.search.submit') }}</button>
+          <button class="px-4 py-1 bg-[#0195ff] text-white rounded hover:bg-blue-600 mb-2 w-full" type="submit">{{ gettext('page.search.submit') }}</button>
           <span class="js-spinner hidden opacity-50 mb-[-5px] ml-1 text-xl text-[#555] inline-block icon-[svg-spinners--ring-resize]"></span>
 
           {% if g.last_data_refresh_date %}

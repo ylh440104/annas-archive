@@ -68,7 +68,7 @@ FAST_DOWNLOAD_DOMAINS = [
     ("wtgadtq.org", "s", "http://179.43.143.162:6060"),
     (FAST_PARTNER_SERVER1, "s", "http://" + FAST_PARTNER_SERVER1_IP),
     ("momot.rs", "s", "http://93.123.118.12:6060"),
-    # Fast servers "f"
+    # Slow servers "f"
     ("yqrii5.org", "f", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
     ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
@@ -81,15 +81,15 @@ FAST_DOWNLOAD_DOMAINS = [
 ]  # KEEP SAME LENGTH (1)
 
 FAST_DOWNLOAD_DOMAINS2 = [
-    # Fast servers "f"
-    ("momot.rs", "f", "http://93.123.118.12:6060"),
-    ("momot.rs", "f", "http://93.123.118.12:6060"),
-    ("momot.rs", "f", "http://93.123.118.12:6060"),
     # Fast servers "s"
     ("momot.rs", "s", "http://93.123.118.12:6060"),
     ("momot.rs", "s", "http://93.123.118.12:6060"),
     ("momot.rs", "s", "http://93.123.118.12:6060"),
-    # Fast servers "f"
+    # Fast servers "s"
+    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    # Slow servers "f"
     ("yqrii5.org", "f", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
     ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
@@ -1371,7 +1371,7 @@ def get_account_fast_download_info(mariapersist_session, account_id):
     downloads_per_day += bonus_downloads
 
     hours_window = 24
-    if downloads_per_day < 500:  # More leeway for smaller accounts, so people are less likely to get confused
+    if downloads_per_day < 450:  # More leeway for smaller accounts, so people are less likely to get confused
         hours_window = 18
 
     cursor.execute(
@@ -2058,12 +2058,14 @@ def payment3_check(cursor, donation_id):
 
 
 # Keep in sync.
-def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain, subserver):
+def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain, subserver, account_id):
     expiry = int((datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(hours=2)).timestamp())
     mapped_domain = SECURE_LINK_DOMAIN_MAP.get(domain, domain)
-    secure_str = f"{mapped_domain}/{mode_letter}/{subserver}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
+    if (account_id or "") == "":
+        account_id = "anon"
+    secure_str = f"{mapped_domain}/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
-    return f"d3/{mode_letter}/{subserver}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
+    return f"d4/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
 
 
 def get_filepath_raw_from_upload_aac_metadata(upload_aac_metadata):

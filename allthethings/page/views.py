@@ -1556,13 +1556,13 @@ def scidb_page(doi_input: str) -> ResponseReturnValue:
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver)
+                + allthethings.utils.make_anon_download_uri("y", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver, "")
             )
             download_url = (
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver)
+                + allthethings.utils.make_anon_download_uri("y", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver, "")
             )
 
         render_fields = {
@@ -1823,12 +1823,15 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
             aarecord: AarecordWithAdditional = aarecords[0]
             speed = 50000
             domain, subserver, ip_domain = "", "", ""
+            mode_letter = ""
             try:
-                if account_fast_download_info["downloads_done_today"] > 800:
+                if account_fast_download_info["downloads_done_today"] > 600:
                     domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
                     speed = 3000
+                    mode_letter = "x"
                 else:
                     domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+                    mode_letter = "X"
                 path_info = aarecord["additional"]["partner_url_paths"][path_index]
             except Exception:
                 return redirect(f"/md5/{md5_input}", code=302)
@@ -1840,13 +1843,13 @@ def md5_fast_download(md5_input: str, path_index: int, domain_index: int) -> Res
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver)
+                + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver, account_id)
             )
             url_short_filename = (
                 ("https://" if not domain.startswith("http://") else "")
                 + domain
                 + "/"
-                + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename_short"], domain, subserver)
+                + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename_short"], domain, subserver, account_id)
             )
 
         if canonical_md5 not in account_fast_download_info["recently_downloaded_md5s"]:
@@ -2003,22 +2006,22 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     speed = compute_download_speed(path_info["targeted_seconds"] * targeted_seconds_multiplier, aarecord["file_unified_data"]["filesize_best"], minimum, maximum)
     # speed = 10000  # doesn't do anything.
 
-    url = (
-        ("https://" if not domain.startswith("http://") else "")
-        + domain
-        + "/"
-        + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver)
-    )
-    url_short_filename = (
-        ("https://" if not domain.startswith("http://") else "")
-        + domain
-        + "/"
-        + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename_short"], domain, subserver)
-    )
-
     data_md5 = bytes.fromhex(canonical_md5)
     with Session(mariapersist_engine) as mariapersist_session:
         account_id = allthethings.utils.get_UNCHECKED_account_id(request.cookies)  # Don't check, for performance
+
+        url = (
+            ("https://" if not domain.startswith("http://") else "")
+            + domain
+            + "/"
+            + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver, account_id or "")
+        )
+        url_short_filename = (
+            ("https://" if not domain.startswith("http://") else "")
+            + domain
+            + "/"
+            + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename_short"], domain, subserver, account_id or "")
+        )
 
         mariapersist_session.connection().execute(
             # pyrefly: ignore [missing-attribute, not-callable]
@@ -2036,19 +2039,19 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
         )  # type: ignore[misc]
         mariapersist_session.commit()
 
-    return render_template(
-        "page/partner_download.html",
-        header_active="search",
-        aarecords=[aarecord],
-        slow_server_index=slow_server_index,
-        url=url,
-        url_short_filename=url_short_filename,
-        warning=warning,
-        canonical_md5=canonical_md5,
-        daily_download_count_from_ip=daily_download_count_from_ip,
-        copy_url=domain.startswith("http://"),
-        # pseudo_ipv4=f"{data_pseudo_ipv4[0]}.{data_pseudo_ipv4[1]}.{data_pseudo_ipv4[2]}.{data_pseudo_ipv4[3]}",
-    )
+        return render_template(
+            "page/partner_download.html",
+            header_active="search",
+            aarecords=[aarecord],
+            slow_server_index=slow_server_index,
+            url=url,
+            url_short_filename=url_short_filename,
+            warning=warning,
+            canonical_md5=canonical_md5,
+            daily_download_count_from_ip=daily_download_count_from_ip,
+            copy_url=domain.startswith("http://"),
+            # pseudo_ipv4=f"{data_pseudo_ipv4[0]}.{data_pseudo_ipv4[1]}.{data_pseudo_ipv4[2]}.{data_pseudo_ipv4[3]}",
+        )
 
 
 @page.get("/ipfs_downloads/<path:aarecord_id>")

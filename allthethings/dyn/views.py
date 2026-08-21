@@ -133,12 +133,15 @@ def api_md5_fast_download():
 
         speed = 50000
         domain, subserver, ip_domain = "", "", ""
+        mode_letter = ""
         try:
-            if account_fast_download_info["downloads_done_today"] > 800:
+            if account_fast_download_info["downloads_done_today"] > 600:
                 domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
                 speed = 3000
+                mode_letter = "x"
             else:
                 domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS[domain_index]
+                mode_letter = "X"
             path_info = aarecord["additional"]["partner_url_paths"][path_index]
         except Exception:
             return api_md5_fast_download_get_json(None, {"error": "Invalid domain_index or path_index"}), 400, {"Content-Type": "text/json; charset=utf-8"}
@@ -147,7 +150,7 @@ def api_md5_fast_download():
             ("https://" if not domain.startswith("http://") else "")
             + domain
             + "/"
-            + allthethings.utils.make_anon_download_uri("x", speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver)
+            + allthethings.utils.make_anon_download_uri(mode_letter, speed, path_info["path"], aarecord["additional"]["filename"], domain, subserver, account_id)
         )
 
         if canonical_md5 not in account_fast_download_info["recently_downloaded_md5s"]:

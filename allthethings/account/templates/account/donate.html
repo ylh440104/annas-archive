@@ -64,7 +64,7 @@
 
   <div class="js-membership-section-tier">
     <div class="flex flex-wrap justify-between md:overflow-hidden">
-      {% call membership_tier('2', 2, 7, 'md:min-w-[170px] md:w-[21%]') %}
+      {% call membership_tier('2', 3, 7, 'md:min-w-[170px] md:w-[21%]') %}
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🚀 {{ fast_downloads(MEMBERSHIP_DOWNLOADS_PER_DAY['2'], 2.0) | safe }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} ⌛&nbsp;<strong>No waitlist<!-- TODO:TRANSLATE --></strong></li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 💁‍♀️&nbsp;<strong>No ads<!-- TODO:TRANSLATE --></strong></li>
@@ -74,14 +74,14 @@
         <!-- <li class="relative mb-1">{{ checkmark_icon | safe }} {{ gettext('page.donate.perks.credits') }}</li> -->
       {% endcall %}
 
-      {% call membership_tier('3', 3, 10, 'md:min-w-[180px] md:w-[21%]') %}
+      {% call membership_tier('3', 4, 10, 'md:min-w-[180px] md:w-[21%]') %}
         <li class="text-sm relative mb-1">{{ gettext('page.donate.perks.previous_plus') }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🚀 {{ fast_downloads(MEMBERSHIP_DOWNLOADS_PER_DAY['3'], 2.0) | safe }}</li>
         <!-- <li class="relative mb-1">{{ checkmark_icon | safe }} {{ gettext('page.donate.perks.early_access') }}</li> -->
         <li class="relative mb-1">{{ checkmark_icon | safe }} ⚡️&nbsp;<strong>No browser checks<!-- TODO:TRANSLATE --></strong><div class="text-xs text-gray-500">Only for normal browser use. For scripts please use our <a href="/torrents/aa_derived_mirror_metadata">metadata torrents</a>.<!-- TODO:TRANSLATE --></div></li>
       {% endcall %}
 
-      {% call membership_tier('4', 10, 30, 'md:min-w-[180px] md:w-[23%]') %}
+      {% call membership_tier('4', 11, 30, 'md:min-w-[180px] md:w-[23%]') %}
         <li class="text-sm relative mb-1">{{ gettext('page.donate.perks.previous_plus') }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🚀 {{ fast_downloads(MEMBERSHIP_DOWNLOADS_PER_DAY['4'], 2.0) | safe }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 😼 {{ gettext('page.donate.perks.exclusive_telegram') }}</li>

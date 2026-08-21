@@ -3238,9 +3238,15 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
             directory = f"{data_folder_split[2]}_{data_folder_split[3][0:8]}"  # Different than make_temp_anon_aac_path!
             server = "g5"
             if directory in [
+                "upload_files_academia_edu_20260324",
                 "upload_files_academia_edu_20260325",
+                "upload_files_duxiu_main_202602_20260804",
                 "upload_files_ipublishcenteral_20260403",
                 "upload_files_jnkrjdw_20260328",
+                "upload_files_r_journals_20260821",
+                "upload_files_r_theses_20260806",
+                "upload_files_us_gov_tech_reports_20260805",
+                "upload_files_us_gov_tech_reports_20260806",
                 "upload_files_yjbxcla_20260327",
             ]:
                 server = "g7"

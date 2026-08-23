@@ -22,5 +22,13 @@
       {% endif %}
       {{ aarecord_list(aarecords_downloaded_later) }}
     {% endif %}
+
+    {% from 'macros/pagination.html' import pagination %}
+    <div class="mt-6 text-center hidden md:block">
+      {{ pagination(pagination_pages_with_dots_large, pagination_base_url, page_value, True) }}
+    </div>
+    <div class="mt-6 text-center md:hidden">
+      {{ pagination(pagination_pages_with_dots_small, pagination_base_url, page_value, False) }}
+    </div>
   {% endif %}
 {% endblock %}

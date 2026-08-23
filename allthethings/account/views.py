@@ -1,5 +1,6 @@
 import datetime
 import time
+import urllib.parse
 import jwt
 import shortuuid
 import orjson
@@ -83,6 +84,9 @@ def account_secret_key_page():
         return allthethings.utils.secret_key_from_account_id(account["account_id"])
 
 
+DOWNLOADED_PAGE_SIZE = 100
+
+
 @account.get("/account/downloaded")
 @account.get("/account/downloaded/")
 @allthethings.utils.no_cache()
@@ -94,21 +98,34 @@ def account_downloaded_page():
         if account_id is None:
             return redirect("/account/", code=302)
 
-        cursor.execute("SELECT * FROM mariapersist_downloads WHERE account_id = %(account_id)s ORDER BY timestamp DESC LIMIT 3000", {"account_id": account_id})
+        page_value = 1
+        try:
+            page_value = int(request.args.get("page", "").strip())
+        except Exception:
+            pass
+        page_value = max(1, page_value)
+
+        cursor.execute("SELECT * FROM mariapersist_downloads WHERE account_id = %(account_id)s ORDER BY timestamp DESC LIMIT 5000", {"account_id": account_id})
         downloads = list(cursor.fetchall())
 
-        cursor.execute("SELECT * FROM mariapersist_fast_download_access WHERE account_id = %(account_id)s ORDER BY timestamp DESC LIMIT 3000", {"account_id": account_id})
+        cursor.execute("SELECT * FROM mariapersist_fast_download_access WHERE account_id = %(account_id)s ORDER BY timestamp DESC LIMIT 5000", {"account_id": account_id})
         fast_downloads = list(cursor.fetchall())
 
         # TODO: This merging is not great, because the lists will get out of sync, so you get a gap toward the end.
+        # Better to do the merging at the SQL level, and also move the pagination there. When doing that, make sure performance stays good!
         fast_downloads_ids_only = set([(download["timestamp"], f"md5:{download['md5'].hex()}") for download in fast_downloads])
         merged_downloads = sorted(set([(download["timestamp"], f"md5:{download['md5'].hex()}") for download in (downloads + fast_downloads)]), reverse=True)
+
+        total_pages = max(1, 1 + (max(0, len(merged_downloads) - 1) // DOWNLOADED_PAGE_SIZE))
+        page_value = min(page_value, total_pages)
+        page_downloads = merged_downloads[(page_value - 1) * DOWNLOADED_PAGE_SIZE : page_value * DOWNLOADED_PAGE_SIZE]
+
         aarecords_downloaded_by_id = {}
-        if len(downloads) > 0:
-            aarecords_downloaded_by_id = {record["id"]: record for record in get_aarecords_elasticsearch(list(set([row[1] for row in merged_downloads])))}
+        if len(page_downloads) > 0:
+            aarecords_downloaded_by_id = {record["id"]: record for record in get_aarecords_elasticsearch(list(set([row[1] for row in page_downloads])))}
         aarecords_downloaded = [
             {**aarecords_downloaded_by_id.get(row[1]), "extra_download_timestamp": row[0], "extra_was_fast_download": (row in fast_downloads_ids_only)}
-            for row in merged_downloads
+            for row in page_downloads
             if row[1] in aarecords_downloaded_by_id
         ]
         cutoff_18h = datetime.datetime.utcnow() - datetime.timedelta(hours=18)
@@ -116,7 +133,14 @@ def account_downloaded_page():
         aarecords_downloaded_later = [row for row in aarecords_downloaded if row["extra_download_timestamp"] < cutoff_18h]
 
         return render_template(
-            "account/downloaded.html", header_active="account/downloaded", aarecords_downloaded_last_18h=aarecords_downloaded_last_18h, aarecords_downloaded_later=aarecords_downloaded_later
+            "account/downloaded.html",
+            header_active="account/downloaded",
+            aarecords_downloaded_last_18h=aarecords_downloaded_last_18h,
+            aarecords_downloaded_later=aarecords_downloaded_later,
+            page_value=page_value,
+            pagination_base_url=request.path + "?" + urllib.parse.urlencode([(k, v) for k, values in request.args.lists() for v in values if k != "page"] + [("page", "")]),
+            pagination_pages_with_dots_large=allthethings.utils.build_pagination_pages_with_dots(total_pages, page_value, True),
+            pagination_pages_with_dots_small=allthethings.utils.build_pagination_pages_with_dots(total_pages, page_value, False),
         )
 
 

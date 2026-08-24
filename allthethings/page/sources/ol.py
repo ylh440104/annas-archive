@@ -285,17 +285,17 @@ def get_ol_book_dicts(session: Session, key: str, values: list[str]) -> list[OlB
         for ol_book_dict in ol_book_dicts:
             ol_book_dict["work"] = None
             if "works" in ol_book_dict["edition"]["json"] and len(ol_book_dict["edition"]["json"]["works"]) > 0:
-                key = ol_book_dict["edition"]["json"]["works"][0]["key"]
-                works_ol_keys.append(key)
+                work_ol_key = ol_book_dict["edition"]["json"]["works"][0]["key"]
+                works_ol_keys.append(work_ol_key)
         if len(works_ol_keys) > 0:
             cursor.execute("SELECT * FROM ol_base WHERE ol_key IN %(ol_key)s", {"ol_key": list(dict.fromkeys(works_ol_keys))})
             ol_works_by_key = {ol_work["ol_key"]: ol_work for ol_work in cursor.fetchall()}
             for ol_book_dict in ol_book_dicts:
                 ol_book_dict["work"] = None
                 if "works" in ol_book_dict["edition"]["json"] and len(ol_book_dict["edition"]["json"]["works"]) > 0:
-                    key = ol_book_dict["edition"]["json"]["works"][0]["key"]
-                    if key in ol_works_by_key:
-                        ol_book_dict["work"] = cast(OlWork, dict(ol_works_by_key[key]))
+                    work_ol_key2 = ol_book_dict["edition"]["json"]["works"][0]["key"]
+                    if work_ol_key2 in ol_works_by_key:
+                        ol_book_dict["work"] = cast(OlWork, dict(ol_works_by_key[work_ol_key2]))
                         ol_book_dict["work"]["json"] = orjson.loads(cast(str, ol_book_dict["work"]["json"]))  # type: ignore[index]
 
         # Load authors

@@ -67,11 +67,11 @@ def get_isbndb_dicts(session: Session, key: str, canonical_isbn13s: list[str]) -
                 isbndb_books[isbndb10["isbn13"] + "-" + isbndb10["isbn10"]] = {**isbndb10, "source_isbn": isbndb_dict["isbn10"], "matchtype": "ISBN-10"}
         isbndb13_all = isbndb13_grouped[canonical_isbn13]
         for isbndb13 in isbndb13_all:
-            key = isbndb13["isbn13"] + "-" + isbndb13["isbn10"]
-            if key in isbndb_books:
-                isbndb_books[key]["matchtype"] = "ISBN-10 and ISBN-13"
+            book_key = isbndb13["isbn13"] + "-" + isbndb13["isbn10"]
+            if book_key in isbndb_books:
+                isbndb_books[book_key]["matchtype"] = "ISBN-10 and ISBN-13"
             else:
-                isbndb_books[key] = {**isbndb13, "source_isbn": canonical_isbn13, "matchtype": "ISBN-13"}
+                isbndb_books[book_key] = {**isbndb13, "source_isbn": canonical_isbn13, "matchtype": "ISBN-13"}
 
         for isbndb_book in isbndb_books.values():
             json_data: IsbndbBookJson = cast(IsbndbBookJson, orjson.loads(isbndb_book["json"]))

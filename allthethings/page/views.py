@@ -2101,17 +2101,17 @@ def random_file_page() -> ResponseReturnValue:
         session.connection().connection.ping(reconnect=True)
         cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
         cursor.execute(
-            "SELECT LOWER(HEX(md5)) AS md5 FROM computed_all_md5s WHERE md5 >= %(random_key)s ORDER BY md5 LIMIT 1",
+            "SELECT LOWER(HEX(md5)) AS output_md5 FROM computed_all_md5s WHERE md5 >= %(random_key)s ORDER BY md5 LIMIT 1",
             {"random_key": os.urandom(16)},
         )
         record = cursor.fetchone()
         if record is None:
             # The random key sorted after every md5 in the table, so wrap around to the first one.
-            cursor.execute("SELECT LOWER(HEX(md5)) AS md5 FROM computed_all_md5s ORDER BY md5 LIMIT 1")
+            cursor.execute("SELECT LOWER(HEX(md5)) AS output_md5 FROM computed_all_md5s ORDER BY md5 LIMIT 1")
             record = cursor.fetchone()
         if record is None:
             return "No records to pick from.", 503
     # Deliberately not cached, so that every visit picks a new record.
-    response = make_response(redirect(f"/md5/{record['md5']}", code=302))
+    response = make_response(redirect(f"/md5/{record['output_md5']}", code=302))
     allthethings.utils.add_nocache_to_headers(response.headers)
     return response

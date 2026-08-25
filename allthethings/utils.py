@@ -64,6 +64,10 @@ FAST_DOWNLOAD_DOMAINS = [
     ("wtgadtq.org", "f", "http://179.43.143.162:6060"),
     (FAST_PARTNER_SERVER1, "f", "http://" + FAST_PARTNER_SERVER1_IP),
     ("momot.rs", "f", "http://93.123.118.12:6060"),
+    # Fast servers "f2"
+    ("wtgadtq.org", "f2", "http://179.43.143.162:6060"),
+    (FAST_PARTNER_SERVER1, "f2", "http://" + FAST_PARTNER_SERVER1_IP),
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
     # Fast servers "s"
     ("wtgadtq.org", "s", "http://179.43.143.162:6060"),
     (FAST_PARTNER_SERVER1, "s", "http://" + FAST_PARTNER_SERVER1_IP),
@@ -73,6 +77,11 @@ FAST_DOWNLOAD_DOMAINS = [
     ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
     ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
     ("asuycdg6.org", "f", "http://45.3.63.27:6060"),
+    # Slow servers "f2"
+    ("yqrii5.org", "f2", "http://45.151.91.208:6060"),
+    ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
+    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "s"
     ("yqrii5.org", "s", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "s", "http://45.3.63.28:6060"),
@@ -81,19 +90,28 @@ FAST_DOWNLOAD_DOMAINS = [
 ]  # KEEP SAME LENGTH (1)
 
 FAST_DOWNLOAD_DOMAINS2 = [
+    # Fast servers "f2"
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
+    # Fast servers "f2"
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
+    ("momot.rs", "f2", "http://93.123.118.12:6060"),
     # Fast servers "s"
     ("momot.rs", "s", "http://93.123.118.12:6060"),
     ("momot.rs", "s", "http://93.123.118.12:6060"),
     ("momot.rs", "s", "http://93.123.118.12:6060"),
-    # Fast servers "s"
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
-    # Slow servers "f"
-    ("yqrii5.org", "f", "http://45.151.91.208:6060"),
-    ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
-    ("asuycdg6.org", "f", "http://45.3.63.27:6060"),
+    # Slow servers "f2"
+    ("yqrii5.org", "f2", "http://45.151.91.208:6060"),
+    ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
+    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
+    # Slow servers "f2"
+    ("yqrii5.org", "f2", "http://45.151.91.208:6060"),
+    ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
+    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "s"
     ("yqrii5.org", "s", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "s", "http://45.3.63.28:6060"),

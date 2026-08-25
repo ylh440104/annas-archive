@@ -516,6 +516,7 @@
               <div><a href="/donate" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'donate' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.donate') }}</a></div>
               <div><a href="/scidb" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/scidb' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">🧬 {{ gettext('page.home.scidb.header') }}</a></div>
               <div><a href="/faq" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] {% if (not is_footer) and header_active == 'home/faq' %}text-black font-bold bg-gray-300 border-l-4 border-l-[#0096ff] pl-3{% else %}pl-4{% endif %}">{{ gettext('layout.index.header.nav.faq') }}</a></div>
+              <div><a href="/random-file" class="custom-a block hover:text-black hover:bg-gray-300 text-sm pr-4 py-[2px] pl-4"><!--TODO:TRANSLATE-->Random file</a></div>
               <span class="sm:max-w-[110px]"></span> <!-- To get tailwind to pick up on it -->
               <div class="text-xs px-4 py-[2px] mt-1"><select class="p-1 rounded text-gray-500 max-w-full {% if is_footer %}sm:max-w-[110px]{% endif %}" onchange="handleChangeLang(event)">
                 {% for lang_code, lang_name, lang_name_current_locale in g.languages %}

@@ -2085,3 +2085,33 @@ def ipfs_downloads(aarecord_id: str) -> str | tuple[str, int]:
         ipfs_urls=ipfs_urls,
         original_path=allthethings.utils.path_for_aarecord_id(aarecord_id),
     )
+
+
+@page.get("/random-file")
+@page.get("/random-file/")
+def random_file_page() -> ResponseReturnValue:
+    # Seek to a random position in the primary key index of "computed_all_md5s" and take the
+    # first record at or after it. It's a single index seek, so it stays fast regardless
+    #  of table size unlike ORDER BY RAND()
+    # This is not perfectly uniform: a record's chance of being picked is proportional to the
+    # gap between it and the preceding md5, so some records come up several times more often
+    # than others. Every record stays reachable, which is good enough for a "surprise me" button.
+    # True uniformity would need a table keyed by a contiguous integer to index into.
+    with Session(engine) as session:
+        session.connection().connection.ping(reconnect=True)
+        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
+        cursor.execute(
+            "SELECT LOWER(HEX(md5)) AS md5 FROM computed_all_md5s WHERE md5 >= %(random_key)s ORDER BY md5 LIMIT 1",
+            {"random_key": os.urandom(16)},
+        )
+        record = cursor.fetchone()
+        if record is None:
+            # The random key sorted after every md5 in the table, so wrap around to the first one.
+            cursor.execute("SELECT LOWER(HEX(md5)) AS md5 FROM computed_all_md5s ORDER BY md5 LIMIT 1")
+            record = cursor.fetchone()
+        if record is None:
+            return "No records to pick from.", 503
+    # Deliberately not cached, so that every visit picks a new record.
+    response = make_response(redirect(f"/md5/{record['md5']}", code=302))
+    allthethings.utils.add_nocache_to_headers(response.headers)
+    return response

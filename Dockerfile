@@ -5,18 +5,19 @@ WORKDIR /app/assets
 ARG UID=1000
 ARG GID=1000
 
-RUN apt-get update \
-    && apt-get install -y build-essential \
-    && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man \
-    && apt-get clean \
-    && groupmod -g "${GID}" node && usermod -u "${UID}" -g "${GID}" node \
-    && mkdir -p /node_modules && chown node:node -R /node_modules /app
+RUN apt-get update
+RUN apt-get install -y build-essential
+RUN rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man
+RUN apt-get clean
+RUN groupmod -g "${GID}" node && usermod -u "${UID}" -g "${GID}" node
+RUN mkdir -p /node_modules && chown node:node -R /node_modules /app
 
 USER node
 
 COPY --chown=node:node assets/package.json assets/*yarn* ./
 
-RUN yarn install && yarn cache clean
+RUN yarn install
+RUN yarn cache clean
 
 ARG NODE_ENV="production"
 ENV NODE_ENV="${NODE_ENV}" \
@@ -37,23 +38,65 @@ FROM --platform=linux/amd64 python:3.12-slim-bullseye AS app
 WORKDIR /app
 
 RUN sed -i -e's/ main/ main contrib non-free archive stretch /g' /etc/apt/sources.list
-RUN apt-get update && apt-get install -y build-essential curl libpq-dev python3-dev default-libmysqlclient-dev aria2 unrar unzip p7zip curl python3 python3-pip ctorrent mariadb-client pv rclone gcc g++ make wget git cmake ca-certificates curl gnupg sshpass p7zip-full p7zip-rar libatomic1 libglib2.0-0 pigz parallel shellcheck jq libpcre2-dev imagemagick retry
+RUN apt-get update
+RUN apt-get install -y build-essential
+RUN apt-get install -y curl
+RUN apt-get install -y libpq-dev
+RUN apt-get install -y python3-dev
+RUN apt-get install -y default-libmysqlclient-dev
+RUN apt-get install -y aria2
+RUN apt-get install -y unrar
+RUN apt-get install -y unzip
+RUN apt-get install -y p7zip
+RUN apt-get install -y curl
+RUN apt-get install -y python3
+RUN apt-get install -y python3-pip
+RUN apt-get install -y ctorrent
+RUN apt-get install -y mariadb-client
+RUN apt-get install -y pv
+RUN apt-get install -y rclone
+RUN apt-get install -y gcc
+RUN apt-get install -y g++
+RUN apt-get install -y make
+RUN apt-get install -y wget
+RUN apt-get install -y git
+RUN apt-get install -y cmake
+RUN apt-get install -y ca-certificates
+RUN apt-get install -y curl
+RUN apt-get install -y gnupg
+RUN apt-get install -y sshpass
+RUN apt-get install -y p7zip-full
+RUN apt-get install -y p7zip-rar
+RUN apt-get install -y libatomic1
+RUN apt-get install -y libglib2.0-0
+RUN apt-get install -y pigz
+RUN apt-get install -y parallel
+RUN apt-get install -y shellcheck
+RUN apt-get install -y jq
+RUN apt-get install -y libpcre2-dev
+RUN apt-get install -y imagemagick
+RUN apt-get install -y retry
 
 # https://github.com/nodesource/distributions
 RUN mkdir -p /etc/apt/keyrings
 RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
 ENV NODE_MAJOR=20
 RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_MAJOR.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
-RUN apt-get update && apt-get install nodejs -y
-RUN npm install webtorrent-cli@4.1.0 -g && webtorrent --version
+RUN apt-get update
+RUN apt-get install nodejs -y
+RUN npm install webtorrent-cli@4.1.0 -g
+RUN webtorrent --version
 
 # Install latest, with support for threading for t2sz
 RUN git clone --depth 1 https://github.com/facebook/zstd --branch v1.5.6
-RUN cd zstd && make && make install
+RUN cd zstd && make
+RUN cd zstd && make install
 # Install t2sz
 RUN git clone --depth 1 https://github.com/martinellimarco/t2sz --branch v1.1.2
 RUN mkdir t2sz/build
-RUN cd t2sz/build && cmake .. -DCMAKE_BUILD_TYPE="Release" && make && make install
+RUN cd t2sz/build && cmake .. -DCMAKE_BUILD_TYPE="Release" 
+RUN cd t2sz/build && make
+RUN cd t2sz/build && make install
 # Env for t2sz finding latest libzstd
 ENV LD_LIBRARY_PATH=/usr/local/lib
 
@@ -81,7 +124,12 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=tmpfs,target=/usr/share/doc \
     --mount=type=tmpfs,target=/usr/share/man \
-    playwright install chromium --with-deps
+    playwright install-deps chromium
+RUN --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=tmpfs,target=/usr/share/doc \
+    --mount=type=tmpfs,target=/usr/share/man \
+    playwright install chromium --only-shell
 
 # Download models
 RUN echo 'import fast_langdetect; fast_langdetect.detect("dummy")' | python3

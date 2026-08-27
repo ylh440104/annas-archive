@@ -686,6 +686,19 @@ def account_id_from_secret_key(secret_key):
     return account_id
 
 
+def account_has_special_apis(mariapersist_session, account_id):
+    mariapersist_session.connection().connection.ping(reconnect=True)
+    cursor = mariapersist_session.connection().connection.cursor(pymysql.cursors.DictCursor)
+    cursor.execute(
+        "SELECT special_apis FROM mariapersist_accounts WHERE account_id = %(account_id)s AND status = 0 LIMIT 1",
+        {"account_id": account_id},
+    )
+    account = cursor.fetchone()
+    if account is None:
+        return False
+    return account["special_apis"] == 1
+
+
 @functools.cache
 def get_domain_lang_code(locale):
     if locale.script == "Hant":

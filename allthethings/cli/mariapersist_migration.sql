@@ -293,3 +293,4 @@ CREATE TABLE mariapersist_member_protected_page_hourly (
     PRIMARY KEY (`account_id`,`hour_since_epoch`,`page_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+ALTER TABLE mariapersist_accounts ADD COLUMN `special_apis` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=may use APIs under /dyn/api/ that require it

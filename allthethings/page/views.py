@@ -1604,6 +1604,7 @@ def protect_db_page(request: Any) -> ResponseReturnValue | None:
 @page.get("/db/aarecord_mysql_debug/<path:aarecord_id>.json.html")
 @page.get("/db/aarecord_mysql_debug/<path:aarecord_id>.json.flat")
 @allthethings.utils.no_cache()
+# IMPORTANT: Keep in sync with api_aarecord_elasticsearch.
 def db_aarecord_json(aarecord_id: str) -> ResponseReturnValue:
     if protect_return_val := protect_db_page(request):
         return protect_return_val
@@ -1628,6 +1629,8 @@ def db_aarecord_json(aarecord_id: str) -> ResponseReturnValue:
     if len(aarecords) == 0:
         return render_db_page(request, '{"error":"Record not found"}', 404)
 
+    aarecord = allthethings.utils.strip_partner_urls_from_aarecord(aarecords[0])
+
     aarecord_comments: CommentsDict = {
         "id": (
             "before",
@@ -1638,10 +1641,7 @@ def db_aarecord_json(aarecord_id: str) -> ResponseReturnValue:
         "search_only_fields": ("before", ["Data that is used during searching."]),
         "additional": ("before", ["Data that is derived at a late stage, and not stored in the search index."]),
     }
-    aarecord = add_comments_to_dict(aarecords[0], aarecord_comments)
-
-    aarecord["additional"].pop("fast_partner_urls")
-    aarecord["additional"].pop("slow_partner_urls")
+    aarecord = add_comments_to_dict(aarecord, aarecord_comments)
     return render_db_page(request, aarecord, 200)
 
 

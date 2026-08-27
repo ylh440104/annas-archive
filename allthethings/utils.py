@@ -4268,3 +4268,14 @@ with open(os.path.dirname(os.path.realpath(__file__)) + "/page/hathi_upload_inde
             hathi_id_prefix = line.split(".", 1)[0]
             HATHI_UPLOAD_INDEX[f"{line}.pdf".encode()] = line
             HATHI_UPLOAD_INDEX[f"{hathi_id_prefix}.pdf".encode()] = line
+
+
+def strip_partner_urls_from_aarecord(aarecord):
+    return {
+        **aarecord,
+        "additional": {
+            **aarecord["additional"],
+            "fast_partner_urls": None,
+            "slow_partner_urls": None,
+        },
+    }

@@ -27,8 +27,7 @@ CREATE TABLE mariapersist_accounts (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 ALTER TABLE mariapersist_accounts ADD COLUMN `status` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=deleted
 ALTER TABLE mariapersist_accounts ADD COLUMN `skip_memberships_limit` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=no limit to number of memberships
-
-ALTER TABLE mariapersist_accounts MODIFY `status` TINYINT NOT NULL DEFAULT 0;
+ALTER TABLE mariapersist_accounts ADD COLUMN `special_apis` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=may use APIs under /dyn/api/ that require it
 
 CREATE TABLE mariapersist_account_logins (
     `account_id` CHAR(7) NOT NULL,
@@ -282,7 +281,7 @@ CREATE TABLE mariapersist_giftcards (
     UNIQUE INDEX (`link`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-INSERT INTO mariapersist_accounts (account_id, display_name) VALUES ("ANNATST", "ANNATST");
+INSERT INTO mariapersist_accounts (account_id, display_name, special_apis) VALUES ("ANNATST", "ANNATST", 1);
 INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration) VALUES ("ANNATST", 5, NOW() + INTERVAL 10 YEAR);
 
 CREATE TABLE mariapersist_member_protected_page_hourly (
@@ -292,5 +291,3 @@ CREATE TABLE mariapersist_member_protected_page_hourly (
     `count` INT NOT NULL,
     PRIMARY KEY (`account_id`,`hour_since_epoch`,`page_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-ALTER TABLE mariapersist_accounts ADD COLUMN `special_apis` TINYINT NOT NULL DEFAULT 0; # 0=normal, 1=may use APIs under /dyn/api/ that require it

@@ -177,19 +177,21 @@ def api_md5_fast_download():
 
 
 def api_aarecord_get_json(aarecord, other_fields):
-    return allthethings.utils.nice_json({
-        "///aarecord": [
-            "This API returns the same record as /db/aarecord_elasticsearch/, for callers that cannot run a browser.",
-            "It requires an account with the `special_apis` flag set.",
-            "A successful request returns status code 200 and an `aarecord` field.",
-            "Bad responses use a different status code, `aarecord` set to null, and an `error` field.",
-            "Accepted query parameters:",
-            "- `key` (required): the secret key for your account.",
-            "Example: /dyn/api/aarecord_elasticsearch/md5:d6e1dc51a50726f00ec438af21952a45.json?key=YOUR_SECRET_KEY",
-        ],
-        "aarecord": aarecord,
-        **other_fields,
-    })
+    return allthethings.utils.nice_json(
+        {
+            "///aarecord": [
+                "This API returns the same record as /db/aarecord_elasticsearch/, for callers that cannot run a browser.",
+                "It requires an account with the `special_apis` flag set.",
+                "A successful request returns status code 200 and an `aarecord` field.",
+                "Bad responses use a different status code, `aarecord` set to null, and an `error` field.",
+                "Accepted query parameters:",
+                "- `key` (required): the secret key for your account.",
+                "Example: /dyn/api/aarecord_elasticsearch/md5:d6e1dc51a50726f00ec438af21952a45.json?key=YOUR_SECRET_KEY",
+            ],
+            "aarecord": aarecord,
+            **other_fields,
+        }
+    )
 
 
 # IMPORTANT: Keep in sync with db_aarecord_json.
@@ -197,12 +199,6 @@ def api_aarecord_get_json(aarecord, other_fields):
 @allthethings.utils.no_cache()
 def api_aarecord_elasticsearch(aarecord_id):
     key_input = request.args.get("key", "")
-
-    # /dyn/ skips the DDoS-Guard check, so reject without hitting the database or
-    # ElasticSearch: both checks below are pure computation.
-    aarecord_id = aarecord_id[0:100]
-    if not re.fullmatch(r"[a-z0-9_]+:[A-Za-z0-9_.\-]+", aarecord_id):
-        return api_aarecord_get_json(None, {"error": "Invalid aarecord_id"}), 400, {"Content-Type": "text/json; charset=utf-8"}
 
     account_id = allthethings.utils.account_id_from_secret_key(key_input)
     if account_id is None:
@@ -218,9 +214,7 @@ def api_aarecord_elasticsearch(aarecord_id):
     if len(aarecords) == 0:
         return api_aarecord_get_json(None, {"error": "Record not found"}), 404, {"Content-Type": "text/json; charset=utf-8"}
 
-    aarecord = aarecords[0]
-    aarecord["additional"].pop("fast_partner_urls", None)
-    aarecord["additional"].pop("slow_partner_urls", None)
+    aarecord = allthethings.utils.strip_partner_urls_from_aarecord(aarecords[0])
 
     return api_aarecord_get_json(aarecord, {}), 200, {"Content-Type": "text/json; charset=utf-8"}
 

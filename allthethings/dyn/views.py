@@ -1296,7 +1296,7 @@ def account_buy_membership():
         #         "redirectUrl": "https://annas-archive.gl/account",
         #         "notifyUrl": f"https://annas-archive.gl/dyn/hoodpay_notify/{donation_id}",
         #     }
-        #     response = httpx.post(HOODPAY_URL, json=payload, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+        #     response = httpx.post(HOODPAY_URL, json=payload, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxy=PAYMENT2_PROXIES, timeout=10.0)
         #     response.raise_for_status()
         #     donation_json["hoodpay_request"] = response.json()
 
@@ -1316,7 +1316,7 @@ def account_buy_membership():
             sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
             sign = hashlib.md5((sign_str).encode()).hexdigest()
             payment3_body = {**data, "sign": sign}
-            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/create-order", data=payment3_body, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/create-order", data=payment3_body, proxy=PAYMENT2_PROXIES, timeout=10.0)
             response.raise_for_status()
             donation_json["payment3_request"] = response.json()
             if str(donation_json["payment3_request"]["code"]) != "1":
@@ -1411,7 +1411,7 @@ def account_buy_membership():
                 response = httpx.post(
                     PAYMENT2_URL,
                     headers={"x-api-key": PAYMENT2_API_KEY},
-                    proxies=PAYMENT2_PROXIES,
+                    proxy=PAYMENT2_PROXIES,
                     timeout=10.0,
                     json={
                         "price_amount": round(float(membership_costs["cost_cents_usd"]) * (1.03 if price_currency == "usd" else 1.0) / 100.0, 2),
@@ -1468,11 +1468,12 @@ def account_buy_membership():
             "ip": allthethings.utils.canonical_ip_bytes(request.remote_addr),
             "json": orjson.dumps(donation_json),
         }
-        mariapersist_session.execute(
-            "INSERT INTO mariapersist_donations (donation_id, receipt_id, account_id, cost_cents_usd, cost_cents_native_currency, native_currency_code, processing_status, donation_type, ip, json) VALUES (:donation_id, :receipt_id, :account_id, :cost_cents_usd, :cost_cents_native_currency, :native_currency_code, :processing_status, :donation_type, :ip, :json)",
+        cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+        cursor.execute(
+            "INSERT INTO mariapersist_donations (donation_id, receipt_id, account_id, cost_cents_usd, cost_cents_native_currency, native_currency_code, processing_status, donation_type, ip, json) VALUES (%(donation_id)s, %(receipt_id)s, %(account_id)s, %(cost_cents_usd)s, %(cost_cents_native_currency)s, %(native_currency_code)s, %(processing_status)s, %(donation_type)s, %(ip)s, %(json)s)",
             data,
         )
-        mariapersist_session.commit()
+        cursor.execute("COMMIT")
 
         return orjson.dumps({"redirect_url": "/account/donations/" + data["donation_id"]}), {"Content-Type": "text/json; charset=utf-8"}
 

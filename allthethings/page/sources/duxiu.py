@@ -914,12 +914,12 @@ def get_duxiu_dicts(session: Session, key: str, values: list[str], include_deep_
             )
             langdetect_response: LangDetectResponse = {}
             try:
-                langdetect_response = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string))
+                langdetect_response = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string)[0])
             except Exception:
                 pass
             duxiu_dict["aa_duxiu_derived"]["debug_language_codes"] = {"langdetect_response": langdetect_response}
 
-            if langdetect_response.get("lang") in ["zh", "ja", "ko"] and cast(float, langdetect_response.get("score", 0)) > 0.5:  # Somewhat arbitrary cutoff for any CJK lang.
+            if langdetect_response.get("lang") in ["zh", "ja", "ko"] and cast(float, langdetect_response.get("score", 0)) > 0.4:  # Somewhat arbitrary cutoff for any CJK lang.
                 duxiu_dict["file_unified_data"]["language_codes"] = ["zh"]
 
         duxiu_dict["file_unified_data"]["title_best"] = next(iter(duxiu_dict["aa_duxiu_derived"]["title_additional"]), "")

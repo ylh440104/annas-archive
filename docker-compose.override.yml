@@ -48,8 +48,8 @@ services:
       - "mynetwork"
 
   kibana:
-    ports:
-      - "${KIBANA_PORT_FORWARD:-127.0.0.1:5601}:5601"
+    # ports:
+    #   - "${KIBANA_PORT_FORWARD:-127.0.0.1:5601}:5601"
     network_mode: ""
     networks:
       - "mynetwork"

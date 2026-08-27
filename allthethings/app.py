@@ -136,7 +136,8 @@ def extensions(app):
     with app.app_context():
         try:
             with Session(mariapersist_engine) as mariapersist_session:
-                mariapersist_session.execute("SELECT 1")
+                cursor = allthethings.utils.get_cursor_ping(mariapersist_session)
+                cursor.execute("SELECT 1")
         except Exception:
             if os.getenv("DATA_IMPORTS_MODE", "") == "1":
                 # print("Ignoring mariapersist not being online because DATA_IMPORTS_MODE=1")

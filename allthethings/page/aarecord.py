@@ -1883,7 +1883,7 @@ def get_aarecords_internal_mysql_finalize(
                 + aarecord["file_unified_data"]["stripped_description_additional"]
             )
             try:
-                language_detection_data = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string))
+                language_detection_data = cast(LangDetectResponse, fast_langdetect.detect(language_detect_string)[0])
                 if language_detection_data["score"] > 0.5:  # Somewhat arbitrary cutoff
                     language_detection = language_detection_data["lang"]
                     aarecord["file_unified_data"]["language_codes_detected"] = [get_bcp47_lang_codes(language_detection)[0]]

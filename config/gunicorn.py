@@ -4,7 +4,11 @@ import multiprocessing
 import os
 
 from glob import glob
-from distutils.util import strtobool
+
+
+def strtobool(value):
+    return value.lower() in {"y", "yes", "t", "true", "on", "1"}
+
 
 bind = f"0.0.0.0:{os.getenv('PORT', None) or '8000'}"
 accesslog = "-"

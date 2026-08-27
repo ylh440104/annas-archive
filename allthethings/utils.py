@@ -2008,7 +2008,7 @@ def payment2_check(get_cursor, payment_id, depth=0, seen=None):
     payment2_status = None
     for attempt in [1, 2, 3, 4, 5]:
         try:
-            payment2_request = httpx.get(f"{PAYMENT2_URL}{payment_id}", headers={"x-api-key": PAYMENT2_API_KEY}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            payment2_request = httpx.get(f"{PAYMENT2_URL}{payment_id}", headers={"x-api-key": PAYMENT2_API_KEY}, proxy=PAYMENT2_PROXIES, timeout=10.0)
             payment2_request.raise_for_status()
             payment2_status = payment2_request.json()
             break
@@ -2043,7 +2043,7 @@ def payment3_check(cursor, donation_id):
             }
             sign_str = "&".join([f"{k}={v}" for k, v in data.items()]) + "&key=" + PAYMENT3_KEY
             sign = hashlib.md5((sign_str).encode()).hexdigest()
-            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/order-info", data={**data, "sign": sign}, proxies=PAYMENT2_PROXIES, timeout=10.0)
+            response = httpx.post(f"https://{PAYMENT3_DOMAIN}/api/deposit/order-info", data={**data, "sign": sign}, proxy=PAYMENT2_PROXIES, timeout=10.0)
             response.raise_for_status()
             payment3_status = response.json()
             if str(payment3_status["code"]) != "1":
@@ -2065,7 +2065,7 @@ def payment3_check(cursor, donation_id):
 # def hoodpay_check(cursor, hoodpay_id, donation_id):
 #     assert HOODPAY_URL
 #     hoodpay_status = httpx.get(
-#         HOODPAY_URL.split("/v1/businesses/", 1)[0] + "/v1/public/payments/hosted-page/" + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxies=PAYMENT2_PROXIES, timeout=10.0
+#         HOODPAY_URL.split("/v1/businesses/", 1)[0] + "/v1/public/payments/hosted-page/" + hoodpay_id, headers={"Authorization": f"Bearer {HOODPAY_AUTH}"}, proxy=PAYMENT2_PROXIES, timeout=10.0
 #     ).json()["data"]
 #     if hoodpay_status["status"] in ["COMPLETED"]:
 #         if confirm_membership(cursor, donation_id, "hoodpay_status", hoodpay_status):
@@ -3688,7 +3688,7 @@ def get_torrents_json_aa_currently_seeding_by_torrent_path():
         connection.connection.ping(reconnect=True)
         cursor = connection.connection.cursor(pymysql.cursors.DictCursor)
         cursor.execute("SELECT json FROM torrents_json LIMIT 1")
-        return {row["url"].split("dyn/small_file/torrents/", 1)[1]: row["aa_currently_seeding"] for row in orjson.loads(cursor.fetchone()["json"])}
+        return {row["url"].split("dyn/small_file/torrents/", 1)[1]: row["aa_currently_seeding"] for row in orjson.loads(fetch_one_field(cursor) or "")}
 
 
 @functools.cache

@@ -1004,6 +1004,7 @@ def codes_page() -> ResponseReturnValue:
 
                 if (first_record["code"] == last_record["code"]) and (prefix_bytes != b""):
                     code = first_record["code"]
+                    assert isinstance(code, bytes)
                     code_b64 = base64.b64encode(code).decode()
                     label = code_make_label(code)
                     highlight = None
@@ -1023,6 +1024,8 @@ def codes_page() -> ResponseReturnValue:
                 else:
                     longest_prefix = new_prefix
                     if prefix_bytes != b"":
+                        assert isinstance(first_record["code"], bytes)
+                        assert isinstance(last_record["code"], bytes)
                         longest_prefix = os.path.commonprefix([first_record["code"], last_record["code"]])
                     label = code_make_label(longest_prefix)
                     highlight = None
@@ -1108,15 +1111,7 @@ def md5_page(md5_input: str) -> ResponseReturnValue:
 @page.get("/ia/<string:ia_input>/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
 def ia_page(ia_input: str) -> ResponseReturnValue:
-    with Session(engine) as session:
-        session.connection().connection.ping(reconnect=True)
-        cursor = session.connection().connection.cursor(pymysql.cursors.DictCursor)
-        count = cursor.execute("SELECT md5 FROM aa_ia_2023_06_files WHERE ia_id = %(ia_input)s LIMIT 1", {"ia_input": ia_input})
-        if count > 0:
-            md5 = cursor.fetchone()["md5"]
-            return redirect(f"/md5/{md5}", code=301)
-
-        return render_aarecord(f"ia:{ia_input}")
+    return render_aarecord(f"ia:{ia_input}")
 
 
 @page.get("/isbn/<string:isbn_input>")

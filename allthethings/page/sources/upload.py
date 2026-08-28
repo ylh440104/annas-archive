@@ -448,6 +448,8 @@ def get_aac_upload_book_dicts(session: Session, key: str, values: list[str]) -> 
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
         elif "r_theses" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
+        elif "r_journals" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
+            aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"
         elif "degruyter" in aac_upload_book_dict["aa_upload_derived"]["subcollection_multiple"]:
             if any("DeGruyter Journals" in filename for filename in aac_upload_book_dict["aa_upload_derived"]["original_filename_multiple"]):
                 aac_upload_book_dict["file_unified_data"]["content_type_best"] = "journal_article"

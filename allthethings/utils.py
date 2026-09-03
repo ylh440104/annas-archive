@@ -3908,6 +3908,12 @@ def torrent_group_data_from_file_path(file_path):
         group = "aa_magazines"
     if "vrpirates" in file_path:
         group = "vrpirates"
+    if "r_theses" in file_path:
+        group = "r_collection"
+    if "r_journals" in file_path:
+        group = "r_collection"
+    if "us_gov_tech_reports" in file_path:
+        group = "r_collection"
 
     return {"group": group, "aac_meta_group": aac_meta_group}
 

@@ -2955,7 +2955,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
         additional["fast_partner_urls"].append(
             (
                 (
-                    gettext("common.md5.servers.fast_partner", number=len(additional["fast_partner_urls"]) + 1) + ((" ⭐️") if (len(additional["fast_partner_urls"]) < 9) else "")
+                    gettext("common.md5.servers.fast_partner", number=len(additional["fast_partner_urls"]) + 1) + ((" ⭐️") if (len(additional["fast_partner_urls"]) < 6) else "")
                     # gettext("common.md5.servers.fast_partner.recommended2")
                 ),
                 "/fast_download/" + aarecord["id"][len("md5:") :] + "/" + str(len(additional["partner_url_paths"])) + "/" + str(index),

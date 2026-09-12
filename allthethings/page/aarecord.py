@@ -3571,7 +3571,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 )  # Note: no leading zero
 
         lglimagz_id = source_record["magz_id"]
-        if lglimagz_id > 0 and lglimagz_id < 1816000:  # 004_lgli_upload_hardlink.sh
+        if lglimagz_id > 0 and lglimagz_id <= 1953000:  # 004_lgli_upload_hardlink.sh
             lglimagz_thousands_dir = (lglimagz_id // 1000) * 1000
             lglimagz_filename = f"{source_record['md5'].lower()}.{aarecord['file_unified_data']['extension_best']}"
             if lglimagz_id < 1363000:

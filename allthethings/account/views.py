@@ -244,6 +244,8 @@ def list_page(list_id):
         if list_record is None:
             return "List not found", 404
         account = allthethings.utils.get_active_or_inactive_account_by_id(cursor, list_record["account_id"])
+        if account is None:
+            return "List not found", 404
 
         cursor.execute("SELECT * FROM mariapersist_list_entries WHERE list_id = %(list_id)s ORDER BY updated DESC LIMIT 10000", {"list_id": list_id})
         list_entries = cursor.fetchall()

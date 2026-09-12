@@ -1941,7 +1941,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     # minimum = 10
     # maximum = 100
     minimum = 50
-    maximum = 700
+    maximum = 500
     targeted_seconds_multiplier = 1.0
     warning = False
     # # These waitlist_max_wait_time_seconds values must be multiples, under the current modulo scheme.
@@ -1964,13 +1964,13 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     if allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER[domain_index]:
         mode_letter = "y"
         # minimum = 100
-        targeted_seconds_multiplier *= 0.2
+        targeted_seconds_multiplier *= 0.3
         if daily_download_count_from_ip >= 50:
+            minimum = 50
+            maximum = 500
+        else:
             minimum = 200
             maximum = 1000
-        else:
-            minimum = 500
-            maximum = 3000
 
         WAITLIST_DOWNLOAD_WINDOW_SECONDS = 15
         hashed_md5_bytes = int.from_bytes(hashlib.sha256(bytes.fromhex(canonical_md5) + HASHED_DOWNLOADS_SECRET_KEY).digest(), byteorder="big")
@@ -1989,6 +1989,8 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     else:
         mode_letter = "z"
         targeted_seconds_multiplier *= 3.0
+        minimum = 20
+        maximum = 200
 
         if g.known_mirror_mode:
             return render_template(

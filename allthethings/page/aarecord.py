@@ -211,7 +211,14 @@ def get_aarecord_sources(aarecord: Aarecord) -> list[str]:
         dict.fromkeys(
             [
                 # Should match /datasets/<aarecord_source>!!
-                *(["duxiu"] if len(source_records_by_type["duxiu"]) > 0 else []),
+                *(
+                    ["duxiu"]
+                    if (
+                        (len(source_records_by_type["duxiu"]) > 0)
+                        or (any(["duxiu" in filepath or "bpb9v_direct" in filepath for filepath in (aarecord["file_unified_data"]["identifiers_unified"].get("filepath") or [])]))
+                    )
+                    else []
+                ),
                 *(["edsebk"] if (aarecord_id_split[0] == "edsebk" and len(source_records_by_type["aac_edsebk"]) > 0) else []),
                 *(["ia"] if len(source_records_by_type["ia_record"]) > 0 else []),
                 *(["isbndb"] if (aarecord_id_split[0] == "isbndb" and len(source_records_by_type["isbndb"]) > 0) else []),
@@ -262,6 +269,9 @@ def get_aarecord_sources(aarecord: Aarecord) -> list[str]:
                 *(["zjjd"] if (aarecord_id_split[0] == "zjjd" and len(source_records_by_type["aac_zjjd"]) > 0) else []),
                 *(["motw"] if (aarecord_id_split[0] == "motw" and len(source_records_by_type["aac_motw"]) > 0) else []),
                 *(["zhizhen"] if (aarecord_id_split[0] == "duxiu_dxid" and len(source_records_by_type["aac_zhizhen"]) > 0) else []),
+                *(["wikilib"] if (any([filepath.startswith("upload/wikilib") for filepath in (aarecord["file_unified_data"]["identifiers_unified"].get("filepath") or [])])) else []),
+                *(["cqvip"] if (any([filepath.startswith("upload/r_journals") for filepath in (aarecord["file_unified_data"]["identifiers_unified"].get("filepath") or [])])) else []),
+                *(["academia_edu"] if (any([filepath.startswith("upload/academia_edu") for filepath in (aarecord["file_unified_data"]["identifiers_unified"].get("filepath") or [])])) else []),
             ]
         )
     )
@@ -2921,6 +2931,9 @@ def get_record_sources_mapping(display_lang: str) -> dict[str, str]:
             "oclc_library": "oclc_library",  # TODO:TRANSLATE
             "motw": "motw",  # TODO:TRANSLATE
             "zhizhen": "zhizhen",  # TODO:TRANSLATE
+            "wikilib": "wikilib",  # TODO:TRANSLATE
+            "cqvip": "cqvip",  # TODO:TRANSLATE
+            "academia_edu": "Academia.edu",  # TODO:TRANSLATE
         }
 
 

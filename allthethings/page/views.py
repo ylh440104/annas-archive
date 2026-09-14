@@ -662,6 +662,27 @@ def datasets_zhizhen_page() -> ResponseReturnValue:
     return redirect("/datasets/other_metadata", code=302)
 
 
+@page.get("/datasets/wikilib")
+@page.get("/datasets/wikilib/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def datasets_wikilib_page() -> ResponseReturnValue:
+    return redirect("/datasets/upload", code=302)
+
+
+@page.get("/datasets/cqvip")
+@page.get("/datasets/cqvip/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def datasets_cqvip_page() -> ResponseReturnValue:
+    return redirect("/datasets/upload", code=302)
+
+
+@page.get("/datasets/academia_edu")
+@page.get("/datasets/academia_edu/")
+@allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)
+def datasets_academia_edu_page() -> ResponseReturnValue:
+    return redirect("/datasets/upload", code=302)
+
+
 @page.get("/datasets/hathi")
 @page.get("/datasets/hathi/")
 @allthethings.utils.public_cache(minutes=5, cloudflare_minutes=60 * 3)

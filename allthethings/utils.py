@@ -3816,14 +3816,12 @@ def torrent_group_data_from_file_path(file_path):
     aac_data_prefix = "torrents/managed_by_aa/annas_archive_data__aacid/annas_archive_data__aacid__"
     if file_path.startswith(aac_data_prefix):
         group = file_path[len(aac_data_prefix) :].split("__", 1)[0]
+    if "upload" in file_path:
+        group = "upload"
     if "zlib3" in file_path:
         group = "zlib"
     if "_ia2_" in file_path:
         group = "ia"
-    if "duxiu" in file_path:
-        group = "duxiu"
-    if "upload" in file_path:
-        group = "upload"
     if "magzdb_records" in file_path:  # To not get magzdb from 'upload' collection.
         group = "magzdb"
     if "nexusstc" in file_path:
@@ -3900,8 +3898,6 @@ def torrent_group_data_from_file_path(file_path):
         group = "nexusstc"
     if "magzdb" in file_path:
         group = "magzdb"
-    if "duxiu" in file_path:
-        group = "duxiu"
     if "wikilib" in file_path:
         group = "wikilib"
     if "upload_files_magazines" in file_path:
@@ -3914,6 +3910,10 @@ def torrent_group_data_from_file_path(file_path):
         group = "r_collection"
     if "us_gov_tech_reports" in file_path:
         group = "r_collection"
+    if "duxiu" in file_path:
+        group = "duxiu"  # Also check duxiu in get_aarecord_sources when editing this
+    if "bpb9v_direct" in file_path:
+        group = "duxiu"  # Also check duxiu in get_aarecord_sources when editing this
 
     return {"group": group, "aac_meta_group": aac_meta_group}
 

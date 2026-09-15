@@ -5,12 +5,14 @@ import argparse
 import concurrent.futures
 
 
-def deep_sorted(obj):
-    """Sort nested dicts and lists"""
+def deep_sorted(key, obj):
+    if key in ["fast_partner_urls", "slow_partner_urls"]:
+        return deep_sorted(None, obj[0:2])
+
     if isinstance(obj, dict):
-        return {k: deep_sorted(v) for k, v in sorted(obj.items(), key=str)}
+        return {k: deep_sorted(k, v) for k, v in sorted(obj.items(), key=str)}
     elif isinstance(obj, (list, tuple)):
-        return obj.__class__(sorted((deep_sorted(e) for e in obj), key=str))
+        return obj.__class__(sorted((deep_sorted(None, e) for e in obj), key=str))
     else:
         return obj
 
@@ -25,7 +27,7 @@ def sort_file(file):
             records = orjsonl.load(file)
 
     with open(file, "wb") as f:
-        f.write(orjson.dumps(deep_sorted(records), option=orjson.OPT_APPEND_NEWLINE | orjson.OPT_INDENT_2))
+        f.write(orjson.dumps(deep_sorted(None, records), option=orjson.OPT_APPEND_NEWLINE | orjson.OPT_INDENT_2))
 
 
 if __name__ == "__main__":

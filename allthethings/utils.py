@@ -131,7 +131,7 @@ SECURE_LINK_DOMAIN_MAP = {
     "http://179.43.143.162:6060": "wtgadtq.org",
     "http://45.151.91.208": "yqrii5.org",
 }
-SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, False, False, False, False]  # KEEP SAME LENGTH (2)
+SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER = [True, True, True, True, True, True, True, True, False, False, False, False, False, False, False, False]  # KEEP SAME LENGTH (2)
 
 
 def get_slow_download_domains(data_ip, domain_index):
@@ -140,15 +140,31 @@ def get_slow_download_domains(data_ip, domain_index):
         ("http://45.3.63.28:6060", "s"),
         ("momot.rs", "s"),
         ("http://93.123.118.12:6060", "s"),
+        ("wbsg8v.xyz", "f2"),
+        ("http://45.3.63.28:6060", "f2"),
+        ("momot.rs", "f2"),
+        ("http://93.123.118.12:6060", "f2"),
         ("wbsg8v.xyz", "s"),
         ("http://45.3.63.28:6060", "s"),
         ("asuycdg6.org", "s"),
         ("http://45.3.63.27:6060", "s"),
+        ("wbsg8v.xyz", "f2"),
+        ("http://45.3.63.28:6060", "f2"),
+        ("asuycdg6.org", "f2"),
+        ("http://45.3.63.27:6060", "f2"),
     ][domain_index]  # KEEP SAME LENGTH (2)
 
 
 def get_slowest_download_domains(data_ip, domain_index):
     return [
+        ("b4mcx2ml.net", "s"),
+        ("http://93.123.118.11:6060", "s"),
+        ("asuycdg6.org", "s"),
+        ("http://45.3.63.27:6060", "s"),
+        ("b4mcx2ml.net", "s"),
+        ("http://93.123.118.11:6060", "s"),
+        ("asuycdg6.org", "s"),
+        ("http://45.3.63.27:6060", "s"),
         ("b4mcx2ml.net", "s"),
         ("http://93.123.118.11:6060", "s"),
         ("asuycdg6.org", "s"),

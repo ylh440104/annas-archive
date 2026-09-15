@@ -1967,7 +1967,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     warning = False
     # # These waitlist_max_wait_time_seconds values must be multiples, under the current modulo scheme.
     # # Also WAITLIST_DOWNLOAD_WINDOW_SECONDS gets subtracted from it.
-    waitlist_max_wait_time_seconds = path_info["targeted_seconds"]
+    waitlist_max_wait_time_seconds = path_info["targeted_seconds"] * 2.0
     domain, subserver = domain_and_subserver_slow
     if daily_download_count_from_ip >= 20:
         domain, subserver = domain_and_subserver_slowest

@@ -3214,28 +3214,28 @@ def attempt_fix_chinese_uninterrupted_text(text):
 
 
 FILEPATH_PREFIXES_TO_HOW_USEFUL_AS_CODES = {
-    "zlib": 0,
+    "zlib": 0,  # Z-lib is ingesting everything, so rank it lower than everything else
     "zlibzh": 0,
-    "ia": 0,
-    "hathi": 0,
-    "huawen_library": 0,
-    "ptpress": 0,
-    "duxiu_dxid": 0,
-    "scihub": 1,  # has DOI
-    "zjjd": 1,  # has ISBN
-    "wanfang": 1,  # has name
-    "duxiu": 2,
-    "lgli": 2,
-    "lgrsfic": 2,
-    "lgrsnf": 2,
-    "nexusstc": 2,
-    "trantor": 3,
-    "chinese_architecture": 3,
-    "twlibrary": 3,  # Same quality as upload, but upload can lead people to discover other collections.
-    "motw": 3,  # Same quality as upload, but upload can lead people to discover other collections.
-    "upload": 4,
-    "hentai": 5,  # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
-    "magzdb": 5,
+    "ia": 1,
+    "hathi": 1,
+    "huawen_library": 1,
+    "ptpress": 1,
+    "duxiu_dxid": 1,
+    "scihub": 2,  # has DOI
+    "zjjd": 2,  # has ISBN
+    "wanfang": 2,  # has name
+    "duxiu": 3,
+    "lgli": 3,
+    "lgrsfic": 3,
+    "lgrsnf": 3,
+    "nexusstc": 3,
+    "trantor": 4,
+    "chinese_architecture": 4,
+    "twlibrary": 4,  # Same quality as upload, but upload can lead people to discover other collections.
+    "motw": 4,  # Same quality as upload, but upload can lead people to discover other collections.
+    "upload": 5,
+    "hentai": 6,  # Supersedes the upload path, even though it's not that good. Doesn't conflict with other ones.
+    "magzdb": 6,
 }
 
 

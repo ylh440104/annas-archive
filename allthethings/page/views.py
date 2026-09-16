@@ -1967,7 +1967,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
     warning = False
     # # These waitlist_max_wait_time_seconds values must be multiples, under the current modulo scheme.
     # # Also WAITLIST_DOWNLOAD_WINDOW_SECONDS gets subtracted from it.
-    waitlist_max_wait_time_seconds = path_info["targeted_seconds"] * 2.0
+    waitlist_max_wait_time_seconds = path_info["targeted_seconds"] * 2
     domain, subserver = domain_and_subserver_slow
     if daily_download_count_from_ip >= 20:
         domain, subserver = domain_and_subserver_slowest
@@ -1996,7 +1996,7 @@ def md5_slow_download(md5_input: str, path_index: int, domain_index: int) -> Res
         WAITLIST_DOWNLOAD_WINDOW_SECONDS = 15
         hashed_md5_bytes = int.from_bytes(hashlib.sha256(bytes.fromhex(canonical_md5) + HASHED_DOWNLOADS_SECRET_KEY).digest(), byteorder="big")
         seconds_since_epoch = int(time.time())
-        wait_seconds = ((hashed_md5_bytes - seconds_since_epoch) % waitlist_max_wait_time_seconds) - WAITLIST_DOWNLOAD_WINDOW_SECONDS
+        wait_seconds = ((hashed_md5_bytes - seconds_since_epoch) % int(waitlist_max_wait_time_seconds)) - WAITLIST_DOWNLOAD_WINDOW_SECONDS
         if wait_seconds > 1:
             return render_template(
                 "page/partner_download.html",

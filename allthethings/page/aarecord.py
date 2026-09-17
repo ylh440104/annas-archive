@@ -3273,7 +3273,7 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
                 server = "g7"
             elif directory in ["upload_files_wikilib_2025_01_20260328"]:
                 server = "g8"
-            elif directory in ["upload_files_magazines_20260405", "upload_files_magazines_20260412"]:
+            elif directory in ["upload_files_magazines_20260404", "upload_files_magazines_20260405", "upload_files_magazines_20260412"]:
                 server = "g10"
             partner_path = f"{server}/upload_files/{directory}/{aac_upload_file['data_folder']}/{aac_upload_file['aacid']}"
             add_partner_servers(partner_path, "aa_exclusive", aarecord, additional)

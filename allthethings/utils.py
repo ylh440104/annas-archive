@@ -1928,6 +1928,7 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
         except Exception:
             if attempt >= 3:
                 raise
+            cursor.execute("ROLLBACK")
             # Retry clashing transactions with a random delay.
             time.sleep(random.random() * 2.0)
     return False

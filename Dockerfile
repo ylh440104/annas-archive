@@ -33,11 +33,23 @@ CMD ["bash"]
 
 ###############################################################################
 
-FROM --platform=linux/amd64 python:3.12-slim-bullseye AS app
+FROM --platform=linux/amd64 python:3.12-slim-trixie AS app
 
 WORKDIR /app
 
-RUN sed -i -e's/ main/ main contrib non-free archive stretch /g' /etc/apt/sources.list
+RUN cat > /etc/apt/sources.list.d/debian.sources <<'EOF'
+Types: deb
+URIs: https://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
 RUN apt-get update
 RUN apt-get install -y build-essential
 RUN apt-get install -y curl
@@ -102,7 +114,7 @@ ENV LD_LIBRARY_PATH=/usr/local/lib
 
 RUN npm install elasticdump@6.112.0 -g
 
-RUN wget https://github.com/mydumper/mydumper/releases/download/v0.19.3-3/mydumper_0.19.3-3.bullseye_amd64.deb
+RUN wget https://github.com/mydumper/mydumper/releases/download/v0.20.1-1/mydumper_0.20.1-1.trixie_amd64.deb
 RUN dpkg -i mydumper_*.deb
 
 RUN rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man

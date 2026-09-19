@@ -212,6 +212,8 @@ function check {
 
   printf "\n> Running end-to-end tests...\n" >&2
   e2e
+
+  # TODO: add version of check-dumps that verifies, not modifies
 }
 
 function help {

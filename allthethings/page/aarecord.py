@@ -2960,8 +2960,8 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
     if modifier == "scimag":
         targeted_seconds = 5
     if temporarily_unavailable:
-        additional["fast_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable")))
-        additional["slow_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable")))
+        additional["fast_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable"), False))
+        additional["slow_partner_urls"].append(("", "", gettext("page.md5.box.download.temporarily_unavailable"), False))
         return
     # When changing the domains, don't forget to change md5_fast_download and md5_slow_download.
     for index in range(len(allthethings.utils.FAST_DOWNLOAD_DOMAINS)):
@@ -2973,6 +2973,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
                 ),
                 "/fast_download/" + aarecord["id"][len("md5:") :] + "/" + str(len(additional["partner_url_paths"])) + "/" + str(index),
                 gettext("common.md5.servers.no_browser_verification_or_waitlists") if len(additional["fast_partner_urls"]) == 0 else "",
+                (index == 0 and len(additional["fast_partner_urls"]) > 0),
             )
         )
     for index in range(len(allthethings.utils.SLOW_DOWNLOAD_DOMAINS_SLIGHTLY_FASTER)):
@@ -2983,6 +2984,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
                         gettext("common.md5.servers.slow_partner", number=len(additional["slow_partner_urls"]) + 1),
                         "/slow_download/" + aarecord["id"][len("md5:") :] + "/" + str(len(additional["partner_url_paths"])) + "/" + str(index),
                         "",
+                        (index == 0 and len(additional["slow_partner_urls"]) > 0),
                     )
                 )
             else:
@@ -2994,6 +2996,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
                         gettext("common.md5.servers.slow_partner", number=len(additional["slow_partner_urls"]) + 1),
                         "/slow_download/" + aarecord["id"][len("md5:") :] + "/" + str(len(additional["partner_url_paths"])) + "/" + str(index),
                         gettext("common.md5.servers.faster_with_waitlist"),
+                        (index == 0 and len(additional["slow_partner_urls"]) > 0),
                     )
                 )
             else:
@@ -3002,6 +3005,7 @@ def add_partner_servers(path: str, modifier: str, aarecord: Aarecord, additional
                         gettext("common.md5.servers.slow_partner", number=len(additional["slow_partner_urls"]) + 1),
                         "/slow_download/" + aarecord["id"][len("md5:") :] + "/" + str(len(additional["partner_url_paths"])) + "/" + str(index),
                         gettext("common.md5.servers.slow_no_waitlist"),
+                        (index == 0 and len(additional["slow_partner_urls"]) > 0),
                     )
                 )
     additional["partner_url_paths"].append({"path": path, "targeted_seconds": targeted_seconds})
@@ -3730,11 +3734,17 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     additional["scidb_info"] = allthethings.utils.scidb_info(aarecord, additional)
     if additional["scidb_info"] is not None:
         additional["fast_partner_urls"] = [
-            (gettext("page.md5.box.download.scidb"), f"/scidb?doi={additional['scidb_info']['doi']}", gettext("common.md5.servers.no_browser_verification"))
+            (gettext("page.md5.box.download.scidb"), f"/scidb?doi={additional['scidb_info']['doi']}", gettext("common.md5.servers.no_browser_verification"), False)
         ] + additional["fast_partner_urls"]
+        # Add line above the next item
+        if len(additional["fast_partner_urls"]) > 1:
+            additional["fast_partner_urls"][1] = (additional["fast_partner_urls"][1][0], additional["fast_partner_urls"][1][1], additional["fast_partner_urls"][1][2], True)
         additional["slow_partner_urls"] = [
-            (gettext("page.md5.box.download.scidb"), f"/scidb?doi={additional['scidb_info']['doi']}", gettext("common.md5.servers.no_browser_verification"))
+            (gettext("page.md5.box.download.scidb"), f"/scidb?doi={additional['scidb_info']['doi']}", gettext("common.md5.servers.no_browser_verification"), False)
         ] + additional["slow_partner_urls"]
+        # Add line above the next item
+        if len(additional["slow_partner_urls"]) > 1:
+            additional["slow_partner_urls"][1] = (additional["slow_partner_urls"][1][0], additional["slow_partner_urls"][1][1], additional["slow_partner_urls"][1][2], True)
         additional["has_scidb"] = 1
 
     additional["ol_primary_linked_source_records"] = [source_record["source_record"] for source_record in aarecord["source_records"] if source_record["source_type"] == "ol_book_dicts_primary_linked"]

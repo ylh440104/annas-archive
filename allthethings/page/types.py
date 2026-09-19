@@ -1355,9 +1355,6 @@ class Aarecord(TypedDict, total=False):
     _score: float
 
 
-type TriStr = tuple[str, str, str]
-
-
 class TopBox(TypedDict):
     meta_information: list[str]
     cover_missing_hue_deg: int
@@ -1422,11 +1419,11 @@ class AarecordAdditional(TypedDict, total=False):
     filename_short: str
     ipfs_urls: list[dict[str, str]]
     top_box: TopBox
-    download_urls: list[TriStr]
+    download_urls: list[tuple[str, str, str]]
     partner_url_paths: list[PartnerUrlPath]
     scidb_info: ScidbInfo | None
-    fast_partner_urls: list[TriStr]
-    slow_partner_urls: list[TriStr]
+    fast_partner_urls: list[tuple[str, str, str, bool]]
+    slow_partner_urls: list[tuple[str, str, str, bool]]
     has_aa_downloads: int
     has_aa_exclusive_downloads: int
     has_scidb: int

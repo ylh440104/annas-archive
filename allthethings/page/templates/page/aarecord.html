@@ -332,7 +332,10 @@
         <p class="mb-1 hidden js-fast-download-member-header-valid-for">{{ gettext('page.md5.box.download.header_fast_member_valid_for') }}</p>
 
         <ul class="list-inside mb-4 ml-1">
-          {% for label, url, extra in aarecord.additional.fast_partner_urls %}
+          {% for label, url, extra, line_above in aarecord.additional.fast_partner_urls %}
+            {% if line_above %}
+              <li><hr class="mt-2 mb-1 max-w-[700px]" /></li>
+            {% endif %}
             {% if label %}
               <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" class="js-download-link">{{ label }}</a>
                 <span class="ml-2 block sm:inline">{% if (aarecord.file_unified_data.extension_best | lower) in viewer_supported_extensions.values() | sum(start=[]) %}<a class="text-xs" href="{{ url }}?viewer=1">{{ gettext('page.md5.box.download.open_in_viewer') }}</a>{% endif %} <a class="text-xs" href="{{ url }}?no_redirect=1">{{ gettext('page.md5.box.download.no_redirect') }}</a> <a class="text-xs" href="{{ url }}?short=1">(short filename)<!-- TODO:TRANSLATE --></a> <a class="text-xs" href="{{ url }}?ip=1">(ip)<!-- TODO:TRANSLATE --></a></span>
@@ -359,7 +362,10 @@
         <h3 class="mt-4 mb-1 text-xl font-bold">{{ gettext('page.md5.box.download.header_slow_only') }}</h3>
         <p class="mb-1">{{ gettext('page.md5.box.download.trusted_partners') }} {{ gettext('page.md5.box.download.slow_faq', a_slow=(' href="/faq#slow"' | safe)) }} {{ gettext("common.md5.servers.browser_verification_unlimited", a_browser=' href="/browser_verification" ' | safe) }}</p>
         <ul class="list-inside mb-4 ml-1">
-          {% for label, url, extra in aarecord.additional.slow_partner_urls %}
+          {% for label, url, extra, line_above in aarecord.additional.slow_partner_urls %}
+            {% if line_above %}
+              <li><hr class="mt-2 mb-1 max-w-[700px]" /></li>
+            {% endif %}
             {% if label %}
               <li class="list-disc"><a href="{{ url }}" rel="noopener noreferrer nofollow" {% if (not url.startswith("/")) %}target="_blank"{% endif %} class="js-download-link">{{ label }}</a> {{ extra | safe }}</li>
             {% else %}

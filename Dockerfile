@@ -1,4 +1,4 @@
-FROM node:16.15.1-bullseye-slim AS assets
+FROM node:22-slim AS assets
 
 WORKDIR /app/assets
 

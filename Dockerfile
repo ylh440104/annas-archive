@@ -50,6 +50,7 @@ Suites: trixie-security
 Components: main contrib non-free non-free-firmware
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
+
 RUN apt-get update
 RUN apt-get install -y build-essential
 RUN apt-get install -y curl

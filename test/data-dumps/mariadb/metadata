@@ -4,7 +4,6 @@ quote-character = BACKTICK
 [myloader_session_variables]
 SQL_MODE='NO_AUTO_VALUE_ON_ZERO,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION' /*!40101
 
-
 [`allthethings`.`aa_ia_2023_06_files`]
 real_table_name=aa_ia_2023_06_files
 rows = 1
@@ -504,3 +503,5 @@ rows = 100
 [`allthethings`.`zlib_isbn`]
 real_table_name=zlib_isbn
 rows = 100
+[config]
+max-statement-size = 2445883

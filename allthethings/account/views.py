@@ -724,15 +724,15 @@ def move_memberships_account_post():
         for attempt in range(1, 10000):
             cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
             cursor.execute("START TRANSACTION")
-            cursor.execute(
-                "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, moved_from_membership_id, membership_start) SELECT %(account_id_to)s, membership_tier, membership_expiration, membership_id, GREATEST(membership_start, (CURDATE() + INTERVAL 2 DAY)) FROM mariapersist_memberships WHERE account_id = %(account_id_from)s AND membership_expiration >= (CURDATE() + INTERVAL 2 DAY)",
-                {"account_id_from": account_id_from, "account_id_to": account_id_to},
-            )
-            cursor.execute(
-                "UPDATE mariapersist_memberships SET membership_expiration = (CURDATE() - INTERVAL 1 DAY) WHERE account_id = %(account_id_from)s AND membership_expiration >= CURDATE()",
-                {"account_id_from": account_id_from},
-            )
             try:
+                cursor.execute(
+                    "INSERT INTO mariapersist_memberships (account_id, membership_tier, membership_expiration, moved_from_membership_id, membership_start) SELECT %(account_id_to)s, membership_tier, membership_expiration, membership_id, GREATEST(membership_start, (CURDATE() + INTERVAL 2 DAY)) FROM mariapersist_memberships WHERE account_id = %(account_id_from)s AND membership_expiration >= (CURDATE() + INTERVAL 2 DAY)",
+                    {"account_id_from": account_id_from, "account_id_to": account_id_to},
+                )
+                cursor.execute(
+                    "UPDATE mariapersist_memberships SET membership_expiration = (CURDATE() - INTERVAL 1 DAY) WHERE account_id = %(account_id_from)s AND membership_expiration >= CURDATE()",
+                    {"account_id_from": account_id_from},
+                )
                 cursor.execute("COMMIT")
                 break
             except Exception:

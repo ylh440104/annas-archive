@@ -1921,8 +1921,8 @@ def confirm_membership(cursor, donation_id, data_key, data_value):
     for attempt in range(1, 10000):
         cursor.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
         cursor.execute("START TRANSACTION")
-        retval = confirm_membership_inner(cursor, donation_id, data_key, data_value)
         try:
+            retval = confirm_membership_inner(cursor, donation_id, data_key, data_value)
             cursor.execute("COMMIT")
             return retval
         except Exception:

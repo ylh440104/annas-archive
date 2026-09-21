@@ -219,6 +219,136 @@ def api_aarecord_elasticsearch(aarecord_id):
     return api_aarecord_get_json(aarecord, {}), 200, {"Content-Type": "text/json; charset=utf-8"}
 
 
+API_ACTIVITY_LIMIT = 1000
+
+
+def api_activity_get_json(other_fields):
+    return allthethings.utils.nice_json(
+        {
+            "///activity": [
+                "This API returns md5 reports, comments and reactions created between two timestamps, oldest first.",
+                "It requires an account with the `special_apis` flag set.",
+                "Bad responses use a status code other than 200 and an `error` field.",
+                "Accepted query parameters:",
+                "- `key` (required): the secret key for your account.",
+                "- `since` (required): timestamp in server time, inclusive, e.g. 2026-09-01T00:00:00.",
+                "- `until` (optional): timestamp in server time, exclusive. Defaults to now.",
+                f"Each list has at most {API_ACTIVITY_LIMIT} rows. If `truncated` is true, ask again with a smaller window.",
+                "Reactions are filtered on `updated`, since their type can change. Removed reactions are deleted and do not show up.",
+                "The text of an md5 report is in the comment with resource `md5_report:<md5_report_id>`.",
+                "Example: /dyn/api/activity.json?key=YOUR_SECRET_KEY&since=2026-09-01T00:00:00",
+            ],
+            **other_fields,
+        }
+    )
+
+
+@dyn.get("/dyn/api/activity.json")
+@allthethings.utils.no_cache()
+def api_activity():
+    key_input = request.args.get("key", "")
+
+    account_id = allthethings.utils.account_id_from_secret_key(key_input)
+    if account_id is None:
+        return api_activity_get_json({"error": "Invalid secret key"}), 401, {"Content-Type": "text/json; charset=utf-8"}
+
+    with Session(mariapersist_engine) as mariapersist_session:
+        if not allthethings.utils.account_has_special_apis(mariapersist_session, account_id):
+            return api_activity_get_json({"error": "Account not allowed to use special APIs"}), 403, {"Content-Type": "text/json; charset=utf-8"}
+
+    try:
+        since = datetime.datetime.fromisoformat(request.args.get("since", "").strip())
+        until_input = request.args.get("until", "").strip()
+        until = datetime.datetime.fromisoformat(until_input) if until_input else datetime.datetime.now()
+    except ValueError:
+        return api_activity_get_json({"error": "Invalid `since` or `until`"}), 400, {"Content-Type": "text/json; charset=utf-8"}
+
+    params = {"since": since, "until": until, "limit": API_ACTIVITY_LIMIT + 1}
+    with mariapersist_engine.connect() as connection:
+        cursor = allthethings.utils.get_cursor_ping_conn(connection)
+        cursor.execute(
+            "SELECT mariapersist_md5_report.md5_report_id, mariapersist_md5_report.created, mariapersist_md5_report.md5, mariapersist_md5_report.type, mariapersist_md5_report.better_md5, mariapersist_md5_report.account_id, mariapersist_accounts.display_name "
+            "FROM mariapersist_md5_report "
+            "INNER JOIN mariapersist_accounts ON (mariapersist_md5_report.account_id = mariapersist_accounts.account_id) "
+            "WHERE mariapersist_md5_report.created >= %(since)s AND mariapersist_md5_report.created < %(until)s "
+            "ORDER BY mariapersist_md5_report.created, mariapersist_md5_report.md5_report_id "
+            "LIMIT %(limit)s",
+            params,
+        )
+        md5_reports = cursor.fetchall()
+
+        cursor.execute(
+            "SELECT mariapersist_comments.comment_id, mariapersist_comments.created, mariapersist_comments.resource, mariapersist_comments.content, mariapersist_comments.account_id, mariapersist_accounts.display_name "
+            "FROM mariapersist_comments "
+            "INNER JOIN mariapersist_accounts ON (mariapersist_comments.account_id = mariapersist_accounts.account_id) "
+            "WHERE mariapersist_comments.created >= %(since)s AND mariapersist_comments.created < %(until)s "
+            "ORDER BY mariapersist_comments.created, mariapersist_comments.comment_id "
+            "LIMIT %(limit)s",
+            params,
+        )
+        comments = cursor.fetchall()
+
+        cursor.execute(
+            "SELECT mariapersist_reactions.reaction_id, mariapersist_reactions.created, mariapersist_reactions.updated, mariapersist_reactions.resource, mariapersist_reactions.type, mariapersist_reactions.account_id, mariapersist_accounts.display_name "
+            "FROM mariapersist_reactions "
+            "INNER JOIN mariapersist_accounts ON (mariapersist_reactions.account_id = mariapersist_accounts.account_id) "
+            "WHERE mariapersist_reactions.updated >= %(since)s AND mariapersist_reactions.updated < %(until)s "
+            "ORDER BY mariapersist_reactions.updated, mariapersist_reactions.reaction_id "
+            "LIMIT %(limit)s",
+            params,
+        )
+        reactions = cursor.fetchall()
+
+    truncated = len(md5_reports) > API_ACTIVITY_LIMIT or len(comments) > API_ACTIVITY_LIMIT or len(reactions) > API_ACTIVITY_LIMIT
+
+    return (
+        api_activity_get_json(
+            {
+                "since": since,
+                "until": until,
+                "truncated": truncated,
+                "md5_reports": [
+                    {
+                        "md5_report_id": row["md5_report_id"],
+                        "created": row["created"],
+                        "md5": row["md5"].hex(),
+                        "type": row["type"],
+                        "better_md5": row["better_md5"].hex() if row["better_md5"] is not None else None,
+                        "account_id": row["account_id"],
+                        "display_name": row["display_name"],
+                    }
+                    for row in md5_reports[:API_ACTIVITY_LIMIT]
+                ],
+                "comments": [
+                    {
+                        "comment_id": row["comment_id"],
+                        "created": row["created"],
+                        "resource": row["resource"],
+                        "content": row["content"],
+                        "account_id": row["account_id"],
+                        "display_name": row["display_name"],
+                    }
+                    for row in comments[:API_ACTIVITY_LIMIT]
+                ],
+                "reactions": [
+                    {
+                        "reaction_id": row["reaction_id"],
+                        "created": row["created"],
+                        "updated": row["updated"],
+                        "resource": row["resource"],
+                        "type": row["type"],
+                        "account_id": row["account_id"],
+                        "display_name": row["display_name"],
+                    }
+                    for row in reactions[:API_ACTIVITY_LIMIT]
+                ],
+            }
+        ),
+        200,
+        {"Content-Type": "text/json; charset=utf-8"},
+    )
+
+
 def make_torrent_url(file_path):
     return f"{g.full_domain}/dyn/small_file/{file_path}"
 

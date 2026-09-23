@@ -223,7 +223,7 @@ API_ACTIVITY_LIMIT = 1000
 
 
 def api_activity_get_json(other_fields):
-    return allthethings.utils.nice_json(
+    return orjson.dumps(
         {
             "///activity": [
                 "This API returns md5 reports, comments and reactions created between two timestamps, oldest first.",
@@ -239,7 +239,9 @@ def api_activity_get_json(other_fields):
                 "Example: /dyn/api/activity.json?key=YOUR_SECRET_KEY&since=2026-09-01T00:00:00",
             ],
             **other_fields,
-        }
+        },
+        option=orjson.OPT_INDENT_2,
+        default=str,
     )
 
 

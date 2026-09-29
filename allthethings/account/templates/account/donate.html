@@ -155,7 +155,7 @@
         {{ donate_button('payment1b_alipay_cc', gettext('page.donate.payment.buttons.bank_card_app') + " 1", discount_percent=0, large=True) }}
         <!-- {{ donate_button('payment1c_alipay_cc', gettext('page.donate.payment.buttons.bank_card_app'), discount_percent=0, large=True) }} -->
         <!-- {{ donate_button('payment1d_alipay_cc', gettext('page.donate.payment.buttons.bank_card_app'), discount_percent=0, large=True) }} -->
-        {{ donate_button('payment3a_cc', gettext('page.donate.payment.buttons.bank_card_app') + " 2" + " [temporarily unavailable]", discount_percent=0, large=False) }}
+        {{ donate_button('payment3a_cc', gettext('page.donate.payment.buttons.bank_card_app') + " 2", discount_percent=0, large=False) }}
 
         {{ donate_button('payment2', gettext('page.donate.payment.buttons.crypto', bitcoin_icon=''), discount_percent=30, large=True) }}
         {{ donate_button('payment2cashapp', gettext('page.donate.payment.buttons.cashapp', bitcoin_icon=''), discount_percent=30) }}
@@ -215,8 +215,8 @@
             donate_button('payment1b_wechat', gettext('page.donate.payment.buttons.wechat') + ' <span class="whitespace-nowrap text-xs">变体R</span>' | safe, discount_percent=0),
             donate_button('payment1c_alipay', gettext('page.donate.payment.buttons.alipay') + ' <span class="whitespace-nowrap text-xs">变体S</span>' | safe, discount_percent=0),
             donate_button('payment1c_wechat', gettext('page.donate.payment.buttons.wechat') + ' <span class="whitespace-nowrap text-xs">变体S</span>' | safe, discount_percent=0),
-            donate_button('payment3a', gettext('page.donate.payment.buttons.alipay') + ' <span class="whitespace-nowrap text-xs">变体T</span> [temporarily unavailable]' | safe, discount_percent=0),
-            donate_button('payment3b', gettext('page.donate.payment.buttons.wechat') + ' <span class="whitespace-nowrap text-xs">变体T</span> [temporarily unavailable]' | safe, discount_percent=0),
+            donate_button('payment3a', gettext('page.donate.payment.buttons.alipay') + ' <span class="whitespace-nowrap text-xs">变体T</span>' | safe, discount_percent=0),
+            donate_button('payment3b', gettext('page.donate.payment.buttons.wechat') + ' <span class="whitespace-nowrap text-xs">变体T</span>' | safe, discount_percent=0),
           ]) | join('')
         }}
 

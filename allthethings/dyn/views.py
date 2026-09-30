@@ -1598,7 +1598,19 @@ def account_buy_membership():
                 donation_json["payment2_request"] = response.json()
             except httpx.HTTPError as err:
                 return orjson.dumps(
-                    {"error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact") + " Error code: " + allthethings.utils.print_and_get_secure_error_md5(err)}
+                    {
+                        "error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact")
+                        + " Error code: "
+                        + allthethings.utils.print_and_get_secure_error_md5(err, omit_traceback=True)
+                    }
+                )
+            except orjson.JSONDecodeError as err:
+                return orjson.dumps(
+                    {
+                        "error": gettext("dyn.buy_membership.error.try_again", email="https://annas-archive.gl/contact")
+                        + " Error code: "
+                        + allthethings.utils.print_and_get_secure_error_md5(err, omit_traceback=True)
+                    }
                 )
             except Exception as err:
                 return orjson.dumps(

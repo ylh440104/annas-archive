@@ -5,7 +5,7 @@ ADD scripts/rarity /app/scripts/rarity
 WORKDIR /app/scripts/rarity
 RUN cargo build --release
 
-FROM rust:1.85 AS oxipng
+FROM rust:1.99 AS oxipng
 RUN cargo install oxipng
 
 # pnpm base

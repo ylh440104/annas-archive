@@ -3515,17 +3515,18 @@ def get_additional_for_aarecord(aarecord: EsHitSource) -> AarecordAdditional:
     # IMPORTANT: has to be after all other `add_partner_servers` calls (see below)!
     for source_record in source_records_by_type["lgli_file"]:
         lglilibgen_id = source_record["libgen_id"]
-        if lglilibgen_id >= 2473000 and lglilibgen_id < 6623000:  # 004_lgli_upload_hardlink.sh
+        if lglilibgen_id is not None:  # 004_lgli_upload_hardlink.sh
             lglilibgen_thousands_dir = (lglilibgen_id // 1000) * 1000
-            lglilibgen_filename = source_record["md5"].lower()
-            ########## has to be after all other `add_partner_servers` calls because of this (lgli has deduplicated their files against zlib and other releases):
-            if len(additional["fast_partner_urls"]) == 0:
-                add_partner_servers(f"gi/lglihard/libgen/repository/{lglilibgen_thousands_dir}/{lglilibgen_filename}", "", aarecord, additional)
-                lglilibgen_torrent_path = f"external/libgen_li_non_fic/r_{lglilibgen_thousands_dir}.torrent"  # Note: no leading zeroes
-                if lglilibgen_torrent_path.replace(".torrent", "_minus_libgen.is,zlib.torrent") in torrents_json_aa_currently_seeding_by_torrent_path:
-                    lglilibgen_torrent_path = lglilibgen_torrent_path.replace(".torrent", "_minus_libgen.is,zlib.torrent")
-                if lglilibgen_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
-                    additional["torrent_paths"].append({"collection": "libgen_li_non_fic", "torrent_path": lglilibgen_torrent_path, "file_level1": lglilibgen_filename, "file_level2": ""})
+            if lglilibgen_thousands_dir in allthethings.utils.LIBGENLI_LIBGEN_THOUSAND_DIRS:
+                lglilibgen_filename = source_record["md5"].lower()
+                ########## has to be after all other `add_partner_servers` calls because of this (lgli has deduplicated their files against zlib and other releases):
+                if len(additional["fast_partner_urls"]) == 0:
+                    add_partner_servers(f"gi/lglihard/libgen/repository/{lglilibgen_thousands_dir}/{lglilibgen_filename}", "", aarecord, additional)
+                    lglilibgen_torrent_path = f"external/libgen_li_non_fic/r_{lglilibgen_thousands_dir}.torrent"  # Note: no leading zeroes
+                    if lglilibgen_torrent_path.replace(".torrent", "_minus_libgen.is,zlib.torrent") in torrents_json_aa_currently_seeding_by_torrent_path:
+                        lglilibgen_torrent_path = lglilibgen_torrent_path.replace(".torrent", "_minus_libgen.is,zlib.torrent")
+                    if lglilibgen_torrent_path in torrents_json_aa_currently_seeding_by_torrent_path:
+                        additional["torrent_paths"].append({"collection": "libgen_li_non_fic", "torrent_path": lglilibgen_torrent_path, "file_level1": lglilibgen_filename, "file_level2": ""})
 
         lglific_id = source_record["fiction_id"]
         if lglific_id > 0 and lglific_id < 6695000:  # 004_lgli_upload_hardlink.sh

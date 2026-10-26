@@ -24,6 +24,7 @@ INSERT INTO `annas_archive_meta_aac_filenames` VALUES("airitibooks_records","ann
 ,("magzdb_records","annas_archive_meta__aacid__magzdb_records__20240906T130340Z--20240906T130340Z.jsonl.seekable.zst")
 ,("motw_records","annas_archive_meta__aacid__motw_records__20251201T000000Z--20251201T000000Z.jsonl.seekable.zst")
 ,("nexusstc_records","annas_archive_meta__aacid__nexusstc_records__20240130T000000Z--20240305T000000Z.jsonl.seekable.zst")
+,("openlib_links","annas_archive_meta__aacid__openlib_links__20261020T000000Z--20261020T000000Z.jsonl.seekable.zst")
 ,("ptpress_records","annas_archive_meta__aacid__ptpress_records__20251108T000000Z--20251108T000000Z.jsonl.seekable.zst")
 ,("rgb_records","annas_archive_meta__aacid__rgb_records__20240919T161201Z--20240919T161201Z.jsonl.seekable.zst")
 ,("sciencereading_records","annas_archive_meta__aacid__sciencereading_records__20251108T000000Z--20251108T000000Z.jsonl.seekable.zst")

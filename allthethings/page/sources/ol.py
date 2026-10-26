@@ -64,6 +64,8 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
     for item in ol_book_dict["edition"]["json"].get("dewey_number") or []:
         allthethings.utils.add_classification_unified(ol_book_dict["edition"], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING["dewey_number"], item)
     for classification_type, items in (ol_book_dict["edition"]["json"].get("classifications") or {}).items():
+        if classification_type == "annas_archive": # Legacy field; removed from OL now.
+            continue
         if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
             # Sometimes identifiers are incorrectly in the classifications list
             for item in items:
@@ -85,8 +87,8 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
         for item in ol_book_dict["work"]["json"].get("dewey_number") or []:
             allthethings.utils.add_classification_unified(ol_book_dict["work"], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING["dewey_number"], item)
         for classification_type, items in (ol_book_dict["work"]["json"].get("classifications") or {}).items():
-            if classification_type == "annas_archive":
-                print(f"Warning: annas_archive field mistakenly put in 'classifications' on work {ol_book_dict['work']['ol_key']=}")
+            if classification_type == "annas_archive": # Legacy field; removed from OL now.
+                continue
             if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
                 # Sometimes identifiers are incorrectly in the classifications list
                 for item in items:
@@ -107,6 +109,8 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
     if "ocaid" in ol_book_dict["edition"]["json"]:
         allthethings.utils.add_identifier_unified(ol_book_dict["edition"], "ocaid", ol_book_dict["edition"]["json"]["ocaid"])
     for identifier_type, items in (ol_book_dict["edition"]["json"].get("identifiers") or {}).items():
+        if identifier_type == "annas_archive": # Legacy field; removed from OL now.
+            continue
         if "isbn" in identifier_type or identifier_type == "ean":
             allthethings.utils.add_isbns_unified(ol_book_dict["edition"], items)
             continue
@@ -280,6 +284,16 @@ def get_ol_book_dicts(session: Session, key: str, values: list[str]) -> list[OlB
             ol_book_dict["edition"]["json"] = orjson.loads(cast(str, ol_book_dict["edition"]["json"]))
             ol_book_dicts.append(ol_book_dict)
 
+        # Load md5 links from bookmeta.cx
+        bookmeta_md5s_by_ol_edition = collections.defaultdict(list)
+        if len(ol_book_dicts) > 0:
+            cursor.execute(
+                "SELECT primary_id, ol_edition FROM annas_archive_meta__aacid__openlib_links WHERE ol_edition IN %(ol_edition)s",
+                {"ol_edition": [ol_book_dict["ol_edition"] for ol_book_dict in ol_book_dicts]},
+            )
+            for row in cursor.fetchall():
+                bookmeta_md5s_by_ol_edition[row["ol_edition"]].append(row["primary_id"])
+
         # Load works
         works_ol_keys = []
         for ol_book_dict in ol_book_dicts:
@@ -360,6 +374,8 @@ def get_ol_book_dicts(session: Session, key: str, values: list[str]) -> list[OlB
         for ol_book_dict in ol_book_dicts:
             ol_book_dict["file_unified_data"] = process_ol_book_dict(ol_book_dict)
             allthethings.utils.add_identifier_unified(ol_book_dict["file_unified_data"], "ol", ol_book_dict["ol_edition"])
+            for bookmeta_md5 in bookmeta_md5s_by_ol_edition[ol_book_dict["ol_edition"]]:
+                allthethings.utils.add_identifier_unified(ol_book_dict["file_unified_data"], "md5", bookmeta_md5)
 
             for item in ol_book_dict["edition"]["json"].get("subjects") or []:
                 allthethings.utils.add_classification_unified(

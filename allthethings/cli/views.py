@@ -201,6 +201,8 @@ def mysql_build_aac_tables_internal():
                 extra_index_fields["dont_index_file"] = "TINYINT NOT NULL"
             elif collection in ["hathitrust_records", "hathitrust_files"]:
                 extra_index_fields["pairtree_filename"] = "VARCHAR(250) NOT NULL"
+            elif collection == "openlib_links":
+                extra_index_fields["ol_edition"] = "VARCHAR(250) NOT NULL"
 
             def build_insert_data(line, byte_offset):
                 if SLOW_DATA_IMPORTS:
@@ -344,6 +346,9 @@ def mysql_build_aac_tables_internal():
                 elif collection == "hathitrust_files":
                     json = orjson.loads(line)
                     return_data["pairtree_filename"] = json["metadata"]["filepath"]
+                elif collection == "openlib_links":
+                    json = orjson.loads(line)
+                    return_data["ol_edition"] = json["metadata"]["ol"]
                 return return_data
 
             AAC_CHUNK_SIZE = 100000

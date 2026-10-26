@@ -15,6 +15,6 @@ CREATE TABLE `aarecords_codes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin ROW_FORMAT=COMPRESSED
  PARTITION BY RANGE  COLUMNS(`code`)
 (PARTITION `discard` VALUES LESS THAN ('') ENGINE = InnoDB,
- PARTITION `p0` VALUES LESS THAN ('date_hentai_meta_scrape;') ENGINE = InnoDB,
+ PARTITION `p0` VALUES LESS THAN ('date_lgli_source;') ENGINE = InnoDB,
  PARTITION `p1` VALUES LESS THAN ('oclc_library;') ENGINE = InnoDB,
  PARTITION `p2` VALUES LESS THAN ('zlib_category_name;') ENGINE = InnoDB);

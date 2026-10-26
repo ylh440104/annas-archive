@@ -55,6 +55,7 @@ docker exec -it aa-data-import--web /scripts/download_aac_ia2_acsmpdf_files.sh #
 docker exec -it aa-data-import--web /scripts/download_aac_ia2_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/download_aac_magzdb_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/download_aac_nexusstc_records.sh # CANNOT BE SKIPPED
+docker exec -it aa-data-import--web /scripts/download_aac_openlib_links.sh # CANNOT BE SKIPPED -- md5 to OpenLibrary edition links from bookmeta.cx, not a torrent.
 docker exec -it aa-data-import--web /scripts/download_aac_upload_files.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/download_aac_upload_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/download_aac_worldcat.sh # CANNOT BE SKIPPED
@@ -79,6 +80,7 @@ docker exec -it aa-data-import--web /scripts/load_aac_ia2_acsmpdf_files.sh # CAN
 docker exec -it aa-data-import--web /scripts/load_aac_ia2_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/load_aac_magzdb_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/load_aac_nexusstc_records.sh # CANNOT BE SKIPPED
+docker exec -it aa-data-import--web /scripts/load_aac_openlib_links.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/load_aac_upload_files.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/load_aac_upload_records.sh # CANNOT BE SKIPPED
 docker exec -it aa-data-import--web /scripts/load_aac_worldcat.sh # CANNOT BE SKIPPED

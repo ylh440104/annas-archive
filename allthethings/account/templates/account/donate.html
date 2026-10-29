@@ -87,7 +87,7 @@
         <li class="relative mb-1">{{ checkmark_icon | safe }} 😼 {{ gettext('page.donate.perks.exclusive_telegram') }}</li>
       {% endcall %}
 
-      {% call membership_tier('5', 35, 100, 'md:min-w-[240px] md:w-[29%]') %}
+      {% call membership_tier('5', 42, 120, 'md:min-w-[240px] md:w-[29%]') %}
         <li class="text-sm relative mb-1">{{ gettext('page.donate.perks.previous_plus') }}</li>
         <li class="relative mb-1">{{ checkmark_icon | safe }} 🚀 {{ fast_downloads(MEMBERSHIP_DOWNLOADS_PER_DAY['5'], 2.0) | safe }}</li>
         <!-- <li class="relative mb-1">{{ checkmark_icon | safe }} 🤗 {{ gettext('page.donate.perks.adopt', div_months=(' class="text-gray-500 text-sm" ' | safe)) }}</li> -->

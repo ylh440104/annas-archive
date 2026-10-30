@@ -14,7 +14,7 @@ import pytest
 TRANSLATIONS_DIR = Path(__file__).parent.parent.parent / "allthethings" / "translations"
 OLD_STYLE_PLACEHOLDER_RE = re.compile(r"%\([a-zA-Z_]\w*\)s")
 
-PLACEHOLDER_RE = re.compile(r"(?<!\{)\{([a-zA-Z_]\w*)\}(?!\})")
+PLACEHOLDER_RE = re.compile(r"\{([^{}]*)\}")
 
 TAG_RE = re.compile(r"<(/?)(\w+)(\s[^>]*)?\s*(/?)>")
 VOID_TAGS = {
@@ -118,8 +118,8 @@ def _collect_old_style_placeholders() -> list[tuple[str, str, str, str]]:
 
 
 def _find_placeholders(s: str) -> set[str]:
-    """Find all {key} placeholders in a string."""
-    return set(PLACEHOLDER_RE.findall(s))
+    """Find all {key} placeholders in a string, ignoring escaped {{ and }} braces."""
+    return set(PLACEHOLDER_RE.findall(s.replace("{{", "").replace("}}", "")))
 
 
 def _build_english_placeholders() -> dict[str, set[str]]:

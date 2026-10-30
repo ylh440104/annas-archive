@@ -1,4 +1,5 @@
 import os
+import string
 
 from flask_babel import Babel, Domain
 from flask_debugtoolbar import DebugToolbarExtension
@@ -32,32 +33,73 @@ class OrjsonSerializer(JSONSerializer):
             raise SerializationError(s, e)
 
 
+class _SafeTranslationFormatter(string.Formatter):
+    """Allow only bare identifier placeholders ({key} or {key:d}); reject attribute/index traversal."""
+
+    def __init__(self, escape_func=None):
+        super().__init__()
+        self._escape_func = escape_func
+
+    def get_field(self, field_name, args, kwargs):
+        if not isinstance(field_name, str) or not field_name.isidentifier():
+            raise ValueError(f"Invalid translation placeholder: {field_name!r}")
+        return kwargs[field_name], field_name
+
+    def convert_field(self, value, conversion):
+        if conversion is not None:
+            raise ValueError(f"Unsupported translation conversion: {conversion!r}")
+        return value
+
+    def format_field(self, value, format_spec):
+        if format_spec not in ("", "d"):
+            raise ValueError(f"Unsupported translation format spec: {format_spec!r}")
+        if self._escape_func is not None:
+            if hasattr(value, "__html_format__"):
+                rv = value.__html_format__(format_spec)
+            elif hasattr(value, "__html__"):
+                rv = value.__html__()
+            else:
+                rv = super().format_field(value, str(format_spec))
+            return str(self._escape_func(rv))
+        return super().format_field(value, format_spec)
+
+
+_PLAIN_FORMATTER = _SafeTranslationFormatter()
+_MARKUP_FORMATTER = _SafeTranslationFormatter(Markup.escape)
+
+
+def _safe_format(s, **variables):
+    if isinstance(s, Markup):
+        return Markup(_MARKUP_FORMATTER.vformat(s, (), variables))
+    return _PLAIN_FORMATTER.vformat(s, (), variables)
+
+
 # Monkey-patch Flask-Babel's Domain to use {}-style format strings instead of %()s
 # If translations break, check to see if flask-babel has changed the implementation.
 def _gettext(self, string, **variables):
     t = self.get_translations()
     s = t.ugettext(string)
-    return s if not variables else s.format(**variables)
+    return s if not variables else _safe_format(s, **variables)
 
 
 def _ngettext(self, singular, plural, num, **variables):
     variables.setdefault("num", num)
     t = self.get_translations()
     s = t.ungettext(singular, plural, num)
-    return s if not variables else s.format(**variables)
+    return s if not variables else _safe_format(s, **variables)
 
 
 def _pgettext(self, context, string, **variables):
     t = self.get_translations()
     s = t.upgettext(context, string)
-    return s if not variables else s.format(**variables)
+    return s if not variables else _safe_format(s, **variables)
 
 
 def _npgettext(self, context, singular, plural, num, **variables):
     variables.setdefault("num", num)
     t = self.get_translations()
     s = t.unpgettext(context, singular, plural, num)
-    return s if not variables else s.format(**variables)
+    return s if not variables else _safe_format(s, **variables)
 
 
 Domain.gettext = _gettext
@@ -73,7 +115,7 @@ def _format_gettext(__context, rv, **variables):
         rv = Markup(rv)
     if not variables:
         return rv
-    return rv.format(**variables) if isinstance(rv, Markup) else rv.format(**variables)
+    return _safe_format(rv, **variables)
 
 
 def _make_new_gettext(func):

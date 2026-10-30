@@ -137,6 +137,8 @@ def api_md5_fast_download():
         try:
             if account_fast_download_info["downloads_done_today"] > 600:
                 domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS2[domain_index]
+                if account_fast_download_info["downloads_done_today"] > 1200:
+                    domain, subserver, ip_domain = allthethings.utils.FAST_DOWNLOAD_DOMAINS3[domain_index]
                 speed = 3000
                 mode_letter = "x"
             else:

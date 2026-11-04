@@ -64,7 +64,7 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
     for item in ol_book_dict["edition"]["json"].get("dewey_number") or []:
         allthethings.utils.add_classification_unified(ol_book_dict["edition"], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING["dewey_number"], item)
     for classification_type, items in (ol_book_dict["edition"]["json"].get("classifications") or {}).items():
-        if classification_type == "annas_archive": # Legacy field; removed from OL now.
+        if classification_type == "annas_archive":  # Legacy field; removed from OL now.
             continue
         if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
             # Sometimes identifiers are incorrectly in the classifications list
@@ -87,7 +87,7 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
         for item in ol_book_dict["work"]["json"].get("dewey_number") or []:
             allthethings.utils.add_classification_unified(ol_book_dict["work"], allthethings.utils.OPENLIB_TO_UNIFIED_CLASSIFICATIONS_MAPPING["dewey_number"], item)
         for classification_type, items in (ol_book_dict["work"]["json"].get("classifications") or {}).items():
-            if classification_type == "annas_archive": # Legacy field; removed from OL now.
+            if classification_type == "annas_archive":  # Legacy field; removed from OL now.
                 continue
             if classification_type in allthethings.utils.OPENLIB_TO_UNIFIED_IDENTIFIERS_MAPPING:
                 # Sometimes identifiers are incorrectly in the classifications list
@@ -109,7 +109,7 @@ def process_ol_book_dict(ol_book_dict: OlBookDict) -> FileUnifiedData:
     if "ocaid" in ol_book_dict["edition"]["json"]:
         allthethings.utils.add_identifier_unified(ol_book_dict["edition"], "ocaid", ol_book_dict["edition"]["json"]["ocaid"])
     for identifier_type, items in (ol_book_dict["edition"]["json"].get("identifiers") or {}).items():
-        if identifier_type == "annas_archive": # Legacy field; removed from OL now.
+        if identifier_type == "annas_archive":  # Legacy field; removed from OL now.
             continue
         if "isbn" in identifier_type or identifier_type == "ean":
             allthethings.utils.add_isbns_unified(ol_book_dict["edition"], items)

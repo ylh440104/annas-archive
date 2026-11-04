@@ -31,8 +31,8 @@ VALID_OTHER_DOMAINS = (os.getenv("VALID_OTHER_DOMAINS", None) or "annas-archive.
 PYTHON_MAX_THREADS = int(os.getenv("PYTHON_MAX_THREADS", None) or 20)
 
 # Exclude newer ones like Brotli which are more prone to exploits.
-COMPRESS_ALGORITHM = ['gzip', 'deflate']
-COMPRESS_ALGORITHM_STREAMING = ['deflate']
+COMPRESS_ALGORITHM = ["gzip", "deflate"]
+COMPRESS_ALGORITHM_STREAMING = ["deflate"]
 
 
 # Redis.

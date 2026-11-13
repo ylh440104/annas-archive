@@ -109,6 +109,7 @@
 
           <div class="hidden js-comments-reply-{{ comment_dict.comment_id }}">
             <div class="[html.aa-logged-in_&]:hidden">{{ gettext('page.md5.quality.logged_out_login', a_login=(' href="/login"' | safe)) }}</div>
+            {% if has_ever_been_member %}
             <form class="[html:not(.aa-logged-in)_&]:hidden" onsubmit='window.submitForm(event, "/dyn/comments/comment:" + {{ comment_dict.comment_id | tojson }})'>
               <fieldset>
                 <textarea required name="content" class="grow bg-black/6.7 px-2 py-1 mb-1 rounded w-full h-[50px] max-w-[500px]" placeholder=""></textarea>
@@ -120,6 +121,9 @@
               <div class="hidden js-success">✅ {{ gettext('page.md5.quality.comment_thanks') }}</div>
               <div class="hidden js-failure mb-4">❌ {{ gettext('page.md5.quality.comment_error') }}</div>
             </form>
+            {% else %}
+            <div class="[html:not(.aa-logged-in)_&]:hidden"><a href="/donate">Become a member</a> to comment.<!-- TODO:TRANSLATE --></div>
+            {% endif %}
           </div>
         </div>
       {% endif %}
@@ -130,3 +134,7 @@
 {% for comment_dict in comment_dicts %}
   {{ comment_base(comment_dict) }}
 {% endfor %}
+
+{% if hidden_reports_count > 0 %}
+  <div class="text-sm text-[#555]">{{ hidden_reports_count }} hidden report{% if hidden_reports_count != 1 %}s{% endif %}<!-- TODO:TRANSLATE --></div>
+{% endif %}

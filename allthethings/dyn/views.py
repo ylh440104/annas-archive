@@ -706,6 +706,7 @@ def md5_summary(md5_input):
         user_reaction = None
         downloads_left = 0
         is_member = 0
+        has_ever_been_member = 0
         download_still_active = 0
         if account_id is not None:
             cursor.execute(
@@ -719,6 +720,8 @@ def md5_summary(md5_input):
                 downloads_left = account_fast_download_info["downloads_left"]
                 if canonical_md5 in account_fast_download_info["recently_downloaded_md5s"]:
                     download_still_active = 1
+            if allthethings.utils.check_has_ever_been_member(cursor, account_id):
+                has_ever_been_member = 1
 
         # "text/css" for DDOS-GUARD caching.
         r = make_response(
@@ -732,6 +735,7 @@ def md5_summary(md5_input):
                     "user_reaction": user_reaction,
                     "downloads_left": downloads_left,
                     "is_member": is_member,
+                    "has_ever_been_member": has_ever_been_member,
                     "download_still_active": download_still_active,
                 }
             ),
@@ -859,6 +863,9 @@ def put_comment(resource):
         account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
         if account_id is None:
             return allthethings.utils.sign_in_first_message(), 403
+        if not allthethings.utils.check_has_ever_been_member(cursor, account_id):
+            # TODO:TRANSLATE
+            return "Only members can comment.", 403
 
         resource_type = get_resource_type(resource)
         if resource_type not in ["md5", "comment"]:
@@ -1022,10 +1029,28 @@ def md5_reports(md5_input):
             for comment_dict in get_comment_dicts(cursor, ([f"md5:{canonical_md5}"] + list(report_dicts_by_resource.keys())))
         ]
 
+        account_id = allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies)
+
+        has_ever_been_member_by_account_id = {}
+        for comment_dict in comment_dicts:
+            if comment_dict["report_dict"] is not None and comment_dict["account_id"] not in has_ever_been_member_by_account_id:
+                has_ever_been_member_by_account_id[comment_dict["account_id"]] = allthethings.utils.check_has_ever_been_member(cursor, comment_dict["account_id"])
+        all_comment_dicts_count = len(comment_dicts)
+        comment_dicts = [
+            comment_dict
+            for comment_dict in comment_dicts
+            if comment_dict["report_dict"] is None or comment_dict["account_id"] == account_id or has_ever_been_member_by_account_id[comment_dict["account_id"]]
+        ]
+        hidden_reports_count = all_comment_dicts_count - len(comment_dicts)
+
+        has_ever_been_member = account_id is not None and allthethings.utils.check_has_ever_been_member(cursor, account_id)
+
         return render_template(
             "dyn/comments.html",
             comment_dicts=comment_dicts,
-            current_account_id=allthethings.utils.get_active_account_id_from_cookies(cursor, request.cookies),
+            current_account_id=account_id,
+            has_ever_been_member=has_ever_been_member,
+            hidden_reports_count=hidden_reports_count,
             reload_url=f"/dyn/md5_reports/{canonical_md5}",
             md5_report_type_mapping=allthethings.utils.get_md5_report_type_mapping(allthethings.utils.get_base_lang_code(get_locale())),
         )
@@ -1079,13 +1104,14 @@ def activity():
     with mariapersist_engine.connect() as connection:
         cursor = allthethings.utils.get_cursor_ping_conn(connection)
         cursor.execute(
-            """
+            f"""
             SELECT * FROM (
                 SELECT "md5_report" AS activity_type, mariapersist_md5_report.md5_report_id, mariapersist_md5_report.type AS md5_report_type, mariapersist_md5_report.md5, mariapersist_md5_report.better_md5, mariapersist_comments.account_id, mariapersist_md5_report.created, mariapersist_comments.content, mariapersist_accounts.display_name, NULL AS comment_resource, NULL AS parent_comment_resource, NULL AS parent_md5_report_md5, NULL AS reaction_resource, NULL AS reaction_type
                 FROM mariapersist_md5_report
                 INNER JOIN mariapersist_comments ON (mariapersist_comments.resource = CONCAT("md5_report:", mariapersist_md5_report.md5_report_id) AND mariapersist_md5_report.account_id = mariapersist_comments.account_id)
                 INNER JOIN mariapersist_accounts ON (mariapersist_comments.account_id = mariapersist_accounts.account_id)
                 WHERE (%(filter_type)s IS NULL OR mariapersist_md5_report.type = %(filter_type)s)
+                    AND {allthethings.utils.has_ever_been_member_sql("mariapersist_comments.account_id")}
                 ORDER BY CASE %(randomize)s WHEN 'true' THEN RAND() ELSE mariapersist_md5_report.created END DESC
                 LIMIT 100
             ) md5_reports UNION SELECT * FROM (

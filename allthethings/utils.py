@@ -1214,6 +1214,15 @@ def check_is_member(cookies, mariapersist_engine):
         return False
 
 
+def has_ever_been_member_sql(account_id_sql):
+    return f"EXISTS (SELECT 1 FROM mariapersist_accounts INNER JOIN mariapersist_memberships USING (account_id) WHERE mariapersist_accounts.account_id = {account_id_sql} AND (mariapersist_memberships.membership_start <= CURDATE() OR mariapersist_memberships.membership_start IS NULL) AND mariapersist_accounts.status = 0)"
+
+
+def check_has_ever_been_member(cursor, account_id):
+    cursor.execute(f"SELECT {has_ever_been_member_sql('%(account_id)s')}", {"account_id": account_id})
+    return fetch_one_field(cursor) == 1
+
+
 def check_skip_browser_checks_and_get_account_id(cookies, mariapersist_engine):
     with Session(mariapersist_engine) as mariapersist_session:
         cursor = get_cursor_ping(mariapersist_session)

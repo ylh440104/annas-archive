@@ -1431,12 +1431,12 @@ def get_is_membership_double_with_leeway():
 
 def get_is_membership_extra_month():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return now.strftime("%Y-%m") in ["2026-08"]  # Remember to set to ONE MONTH LATER a few lines below
+    return now.strftime("%Y-%m") in ["2026-11"]  # Remember to set to ONE MONTH LATER a few lines below
 
 
 def get_is_membership_extra_month_with_leeway():
     now = datetime.datetime.now(tz=datetime.timezone.utc)
-    return get_is_membership_extra_month() or (now.strftime("%Y-%m") == "2026-09" and now.day <= 2)
+    return get_is_membership_extra_month() or (now.strftime("%Y-%m") == "2026-12" and now.day <= 2)
 
 
 def get_account_fast_download_info(mariapersist_session, account_id):

@@ -2157,9 +2157,11 @@ def make_anon_download_uri(mode_letter, speed_kbps, path, filename, domain, subs
     mapped_domain = SECURE_LINK_DOMAIN_MAP.get(domain, domain)
     if (account_id or "") == "":
         account_id = "anon"
-    secure_str = f"{mapped_domain}/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{path},{DOWNLOADS_SECRET_KEY}"
+    single_quoted_path = urllib.parse.quote(path)
+    double_quoted_path = urllib.parse.quote(single_quoted_path)
+    secure_str = f"{mapped_domain}/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{single_quoted_path},{DOWNLOADS_SECRET_KEY}"
     md5 = base64.urlsafe_b64encode(hashlib.md5(secure_str.encode("utf-8")).digest()).decode("utf-8").rstrip("=")
-    return f"d4/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{urllib.parse.quote(path)}~/{md5}/{filename}"
+    return f"d4/{mode_letter}/{account_id}/{subserver}/{expiry}/{speed_kbps}/{double_quoted_path}~/{md5}/{filename}"
 
 
 def get_filepath_raw_from_upload_aac_metadata(upload_aac_metadata):

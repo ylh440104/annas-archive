@@ -49,6 +49,7 @@ INSERT INTO `aarecords_codes_main_without_id` VALUES("aacid:aacid__airitibooks_r
 ,("aacid:aacid__ebscohost_records__20240823T161746Z__dNKnzFACHDdK3LMXwKKT7g","md5:86cc11d4e61ced2a36995b8d009ef962")
 ,("aacid:aacid__gbooks_records__20240920T051416Z__GETzR5Zximcxw4kAvBisvM","md5:99aaa193197795a2064fd7d6bda0c3c1")
 ,("aacid:aacid__goodreads_records__20240913T115838Z__28223767__63Nx8yezHvKn6jPAEJCrfX","md5:3a662f5921336b88982ceea7169add23")
+,("aacid:aacid__hathitrust_files__20250227T120812Z__22GT7yrb3SpiFbNagtGGv8","md5:50ddda7ef741abe47d8372903027deca")
 ,("aacid:aacid__hathitrust_records__20100625T193029Z__h8JbjXuvpZDXReaGSz7i6h","md5:a2eae39e86f303ec8857f22caab32404")
 ,("aacid:aacid__hathitrust_records__20230505T141431Z__WB2SiCfx5q4DJETuByMSd4","md5:50ddda7ef741abe47d8372903027deca")
 ,("aacid:aacid__hentai_records__20241229T110308Z__AjWDgvvER3XDwkjhDoVX4e","md5:d75006978793a7766d23f9f648095a6b")

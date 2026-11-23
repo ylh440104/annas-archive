@@ -2297,6 +2297,7 @@ def get_aac_hathi_book_dicts(session: Session, key: str, values: list[str]) -> l
 
         if key == "md5":
             assert aac_file is not None
+            allthethings.utils.add_identifier_unified(aac_hathi_book_dict["file_unified_data"], "aacid", aac_file["aacid"])
             allthethings.utils.add_identifier_unified(aac_hathi_book_dict["file_unified_data"], "filepath", allthethings.utils.prefix_filepath("hathi", aac_file["metadata"]["filepath"]))
             aac_hathi_book_dict["file_unified_data"]["extension_best"] = "zip"
             aac_hathi_book_dict["file_unified_data"]["filesize_best"] = aac_file["metadata"]["filesize"]

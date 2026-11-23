@@ -1408,12 +1408,12 @@ MEMBERSHIP_METHOD_MAXIMUM_CENTS_NATIVE = {
     "payment3b": 50000,
     "amazon": 20000,  # 60000,
     "amazon_co_uk": 10000,  # 30000,
-    "amazon_fr": 10000,  # 30000,
-    "amazon_it": 10000,  # 30000,
-    "amazon_ca": 10000,  # 60000,
-    "amazon_de": 10000,  # 30000,
-    "amazon_es": 10000,  # 30000,
-    "amazon_au": 10000,  # 60000,
+    "amazon_fr": 12000,  # 30000,
+    "amazon_it": 12000,  # 30000,
+    "amazon_ca": 17000,  # 60000,
+    "amazon_de": 12000,  # 30000,
+    "amazon_es": 12000,  # 30000,
+    "amazon_au": 17000,  # 60000,
     "amazon_jp": 500000,  # round(500000 / MEMBERSHIP_EXCHANGE_RATE_JPY), # Actual number in USD!
 }
 MEMBERSHIP_MAX_BONUS_DOWNLOADS = 10000

@@ -538,13 +538,23 @@ def mysql_build_computed_all_md5s_internal():
     cursor.execute("LOAD INDEX INTO CACHE annas_archive_meta__aacid__upload_records, annas_archive_meta__aacid__nexusstc_records__multiple_md5")
     print("Inserting from 'annas_archive_meta__aacid__nexusstc_records__multiple_md5'")
     cursor.execute("INSERT IGNORE INTO computed_all_md5s (md5, first_source) SELECT UNHEX(md5), 14 FROM annas_archive_meta__aacid__nexusstc_records__multiple_md5 WHERE UNHEX(md5) IS NOT NULL")
+    print("Load indexes of annas_archive_meta__aacid__hathitrust_records")
+    cursor.execute("LOAD INDEX INTO CACHE annas_archive_meta__aacid__hathitrust_records")
     print("Load indexes of annas_archive_meta__aacid__hathitrust_files")
     cursor.execute("LOAD INDEX INTO CACHE annas_archive_meta__aacid__hathitrust_files")
-    print("Inserting from 'annas_archive_meta__aacid__hathitrust_files'")
+    print("Inserting from 'annas_archive_meta__aacid__hathitrust_records' and 'annas_archive_meta__aacid__hathitrust_files'")
     cursor.execute(
-        "INSERT IGNORE INTO computed_all_md5s (md5, first_source) SELECT UNHEX(annas_archive_meta__aacid__hathitrust_files.primary_id), 15 FROM annas_archive_meta__aacid__hathitrust_files WHERE annas_archive_meta__aacid__hathitrust_files.primary_id IS NOT NULL"
+        "INSERT IGNORE INTO computed_all_md5s (md5, first_source) SELECT UNHEX(annas_archive_meta__aacid__hathitrust_files.primary_id), 15 FROM annas_archive_meta__aacid__hathitrust_files JOIN annas_archive_meta__aacid__hathitrust_records USING (pairtree_filename) WHERE annas_archive_meta__aacid__hathitrust_files.primary_id IS NOT NULL"
     )
+    print("Determine number_of_hathitrust_files_without_record")
+    cursor.execute(
+        "SELECT COUNT(*) FROM annas_archive_meta__aacid__hathitrust_files LEFT JOIN annas_archive_meta__aacid__hathitrust_records USING (pairtree_filename) WHERE annas_archive_meta__aacid__hathitrust_files.primary_id IS NOT NULL AND annas_archive_meta__aacid__hathitrust_records.aacid IS NULL LIMIT 1"
+    )
+    number_of_hathitrust_files_without_record = cursor.fetchone()[0]
+    if number_of_hathitrust_files_without_record > 100:
+        raise Exception(f"{number_of_hathitrust_files_without_record=} too large!")
     cursor.close()
+    print(f"Determined {number_of_hathitrust_files_without_record=}")
     print("Done mysql_build_computed_all_md5s_internal!")
     # engine_multi = create_engine(mariadb_url_no_timeout, connect_args={"client_flag": CLIENT.MULTI_STATEMENTS})
     # cursor = engine_multi.raw_connection().cursor()

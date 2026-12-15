@@ -2424,8 +2424,8 @@ def payment2_check_recent_days(since_days, sleep_seconds):
             payment2_status, payment2_request_success, payment2_confirmed = allthethings.utils.payment2_check(
                 lambda: allthethings.utils.get_cursor_ping(mariapersist_session), str(donation["payment_id"])
             )
-            # print(f"{payment2_status=}, {payment2_request_success=}, {payment2_confirmed=}")
             if not payment2_request_success:
+                print(f"{payment2_status=}, {payment2_request_success=}, {payment2_confirmed=}")
                 raise Exception("Not payment2_request_success in donation_page")
             if payment2_confirmed:
                 print(f"CONFIRMED: {donation['donation_id']=}")

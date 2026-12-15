@@ -69,24 +69,24 @@ FAST_DOWNLOAD_DOMAINS = [
     (FAST_PARTNER_SERVER1, "f2", "http://" + FAST_PARTNER_SERVER1_IP),
     ("yqrii5.org", "f2", "http://45.151.91.208:6060"),
     # Hybrid servers "f"/"f2"/"s"
-    ("momot.rs", "f", "http://93.123.118.12:6060"),
-    ("momot.rs", "f2", "http://93.123.118.12:6060"),
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    ("momot.rs", "f", "http://181.214.125.12:6060"),
+    ("momot.rs", "f2", "http://181.214.125.12:6060"),
+    ("momot.rs", "s", "http://181.214.125.12:6060"),
     # Fast servers "s"
     ("wtgadtq.org", "s", "http://179.43.143.162:6060"),
     (FAST_PARTNER_SERVER1, "s", "http://" + FAST_PARTNER_SERVER1_IP),
     ("yqrii5.org", "s", "http://45.151.91.208:6060"),
     # Slow servers "f"
     ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f", "http://45.3.63.27:6060"),
     # Slow servers "f2"
     ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f2", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "s"
     ("wbsg8v.xyz", "s", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "s", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "s", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "s", "http://45.3.63.27:6060"),
 ]  # KEEP SAME LENGTH (1)
 
@@ -100,24 +100,24 @@ FAST_DOWNLOAD_DOMAINS2 = [
     ("wbsg8v.xyz", "f2", "http://45.151.91.208:6060"),
     ("b4mcx2ml.net", "f2", "http://45.151.91.208:6060"),
     # Hybrid servers "f"/"f2"/"s"
-    ("momot.rs", "f", "http://93.123.118.12:6060"),
-    ("momot.rs", "f2", "http://93.123.118.12:6060"),
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    ("momot.rs", "f", "http://181.214.125.12:6060"),
+    ("momot.rs", "f2", "http://181.214.125.12:6060"),
+    ("momot.rs", "s", "http://181.214.125.12:6060"),
     # Fast+Slow servers "s"
     ("yqrii5.org", "s", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "s", "http://45.151.91.208:6060"),
     ("b4mcx2ml.net", "s", "http://45.151.91.208:6060"),
     # Slow servers "f"
     ("wbsg8v.xyz", "f", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f", "http://45.3.63.27:6060"),
     # Slow servers "f2"
     ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f2", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "s"
     ("wbsg8v.xyz", "s", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "s", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "s", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "s", "http://45.3.63.27:6060"),
 ]  # KEEP SAME LENGTH (1)
 
@@ -131,24 +131,24 @@ FAST_DOWNLOAD_DOMAINS3 = [
     ("wbsg8v.xyz", "f2", "http://45.151.91.208:6060"),
     ("b4mcx2ml.net", "f2", "http://45.151.91.208:6060"),
     # Hybrid servers "f2"/"f2"/"s"
-    ("momot.rs", "f2", "http://93.123.118.12:6060"),
-    ("momot.rs", "f2", "http://93.123.118.12:6060"),
-    ("momot.rs", "s", "http://93.123.118.12:6060"),
+    ("momot.rs", "f2", "http://181.214.125.12:6060"),
+    ("momot.rs", "f2", "http://181.214.125.12:6060"),
+    ("momot.rs", "s", "http://181.214.125.12:6060"),
     # Fast+Slow servers "s"
     ("yqrii5.org", "s", "http://45.151.91.208:6060"),
     ("wbsg8v.xyz", "s", "http://45.151.91.208:6060"),
     ("b4mcx2ml.net", "s", "http://45.151.91.208:6060"),
     # Slow servers "f2"
     ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f2", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "f2"
     ("wbsg8v.xyz", "f2", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "f2", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "f2", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "f2", "http://45.3.63.27:6060"),
     # Slow servers "s"
     ("wbsg8v.xyz", "s", "http://45.3.63.28:6060"),
-    ("b4mcx2ml.net", "s", "http://93.123.118.11:6060"),
+    ("b4mcx2ml.net", "s", "http://181.214.125.11:6060"),
     ("asuycdg6.org", "s", "http://45.3.63.27:6060"),
 ]  # KEEP SAME LENGTH (1)
 
@@ -158,8 +158,8 @@ assert len(FAST_DOWNLOAD_DOMAINS) == len(FAST_DOWNLOAD_DOMAINS3)
 
 SECURE_LINK_DOMAIN_MAP = {
     FAST_PARTNER_SERVER1_IP: FAST_PARTNER_SERVER1,
-    "http://93.123.118.11:6060": "b4mcx2ml.net",
-    "http://93.123.118.12:6060": "momot.rs",
+    "http://181.214.125.11:6060": "b4mcx2ml.net",
+    "http://181.214.125.12:6060": "momot.rs",
     "http://62.182.80.139:6060": "asuycdg5.org",
     "http://45.3.63.27:6060": "asuycdg6.org",
     "http://45.3.63.28:6060": "wbsg8v.xyz",
@@ -174,11 +174,11 @@ def get_slow_download_domains(data_ip, domain_index):
         ("wbsg8v.xyz", "s"),
         ("http://45.3.63.28:6060", "s"),
         ("momot.rs", "s"),
-        ("http://93.123.118.12:6060", "s"),
+        ("http://181.214.125.12:6060", "s"),
         ("wbsg8v.xyz", "f2"),
         ("http://45.3.63.28:6060", "f2"),
         ("momot.rs", "f2"),
-        ("http://93.123.118.12:6060", "f2"),
+        ("http://181.214.125.12:6060", "f2"),
         ("wbsg8v.xyz", "s"),
         ("http://45.3.63.28:6060", "s"),
         ("asuycdg6.org", "s"),
@@ -193,19 +193,19 @@ def get_slow_download_domains(data_ip, domain_index):
 def get_slowest_download_domains(data_ip, domain_index):
     return [
         ("b4mcx2ml.net", "s"),
-        ("http://93.123.118.11:6060", "s"),
+        ("http://181.214.125.11:6060", "s"),
         ("asuycdg6.org", "s"),
         ("http://45.3.63.27:6060", "s"),
         ("b4mcx2ml.net", "s"),
-        ("http://93.123.118.11:6060", "s"),
+        ("http://181.214.125.11:6060", "s"),
         ("asuycdg6.org", "s"),
         ("http://45.3.63.27:6060", "s"),
         ("b4mcx2ml.net", "s"),
-        ("http://93.123.118.11:6060", "s"),
+        ("http://181.214.125.11:6060", "s"),
         ("asuycdg6.org", "s"),
         ("http://45.3.63.27:6060", "s"),
         ("b4mcx2ml.net", "s"),
-        ("http://93.123.118.11:6060", "s"),
+        ("http://181.214.125.11:6060", "s"),
         ("asuycdg6.org", "s"),
         ("http://45.3.63.27:6060", "s"),
     ][domain_index]  # KEEP SAME LENGTH (2)
